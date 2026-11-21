@@ -17,6 +17,7 @@
  * Every circuit keeps a generated PQP diagram (CircuitDiagramLink); the
  * Diagram button shows it in a Diagram Editor and links a Dirac editor.
  */
+import { latexToUnicode } from '../../core/LatexSymbols.js';
 import CircuitDocument, { MAX_QUBITS } from './CircuitDocument.js';
 import DocumentStore from '../DocumentStore.js';
 import { derivedDiagram } from './CircuitDiagramLink.js';
@@ -183,8 +184,13 @@ export default class CircuitEditor {
     this.inspParamWrap.append('Phase');
     this.inspParamEl = document.createElement('input');
     this.inspParamEl.type = 'text'; this.inspParamEl.spellcheck = false;
-    this.inspParamEl.placeholder = 'π/4, -π/2, α, …';
-    this.inspParamEl.addEventListener('change', () => this._setParam(this.inspParamEl.value.trim()));
+    this.inspParamEl.placeholder = 'π/4, \\pi/2, \\alpha, …';
+    this.inspParamEl.title = 'Phase. You can type LaTeX: \\pi/4 → π/4, \\alpha → α, \\frac{\\pi}{2} → π/2';
+    this.inspParamEl.addEventListener('change', () => {
+      const v = latexToUnicode(this.inspParamEl.value.trim());
+      this.inspParamEl.value = v;
+      this._setParam(v);
+    });
     this.inspParamEl.addEventListener('keydown', e => {
       e.stopPropagation();
       if (e.key === 'Enter' || e.key === 'Escape') { this.inspParamEl.blur(); this.stageWrap.focus({ preventScroll: true }); }

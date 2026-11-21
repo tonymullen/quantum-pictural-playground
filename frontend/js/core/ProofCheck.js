@@ -222,6 +222,58 @@ function _addRat(a, b) {
   return { num: num / d, den: den / d };
 }
 
+/* ---- Random substitution outside proofs (the Dirac editor's Verify) ---- */
+
+/** A seeded random source, so a check gives the same answer each time. */
+export const seededRandom = seed => _rng(seed);
+
+/** The names of the symbols a diagram uses, sorted. */
+export const diagramSymbols = ir => [...new Set(_symbolsOf(ir))].sort();
+
+/**
+ * Contract a diagram with each symbol given a random value, drawn on demand
+ * and kept in `values`, so a second evaluation (or a formula, through
+ * symbolValues) sees the same values.
+ */
+export function evaluateWithRandomSymbols(ir, values, rand, assumptions = {}) {
+  return _evaluate(ir, values, rand, assumptions);
+}
+
+/**
+ * The values `evaluateWithRandomSymbols` chose, looked up by name for a Dirac
+ * formula (DiracEval's SymbolValues). |ψ⟩ is the state ψ, ⟨π| the effect π
+ * (PQP §3.4.4) or, failing one, the adjoint of the state π; any other name is
+ * a box, a scalar or a phase (as its angle). `missing` collects the names the
+ * diagram has no value for.
+ */
+export function symbolValues(values) {
+  const boxes = new Map();               // label → [{ i, o, t }]
+  for (const [key, t] of values) {
+    const m = /^box:(.*):(\d+)→(\d+)$/.exec(key);
+    if (!m) continue;
+    if (!boxes.has(m[1])) boxes.set(m[1], []);
+    boxes.get(m[1]).push({ i: +m[2], o: +m[3], t });
+  }
+  const missing = new Set();
+  const of = (name, pick) => {
+    const found = pick(boxes.get(name) || []);
+    if (!found) missing.add(name);
+    return found || null;
+  };
+  const state = list => (list.find(b => b.i === 0 && b.o > 0) || {}).t;
+  const effect = list => (list.find(b => b.o === 0 && b.i > 0) || {}).t;
+  return {
+    missing,
+    ket: name => of(name, list => state(list) || (effect(list) && Tensor.dagger(effect(list)))),
+    bra: name => of(name, list => effect(list) || (state(list) && Tensor.dagger(state(list)))),
+    op: name => {
+      const phase = values.get('phase:' + name);
+      if (phase) return new Tensor(1, 1, [[phase.toRadians(), 0]]);
+      return of(name, list => (list.find(b => b.i === b.o) || list[0] || {}).t);
+    },
+  };
+}
+
 /* ---- Random values ---- */
 
 /** Small seeded PRNG (mulberry32), so checks are reproducible. */

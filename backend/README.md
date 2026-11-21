@@ -44,6 +44,8 @@ user's data. Someone else's workbook is a 404, never a 403, so ids reveal nothin
 | `POST /api/workbooks` | `{ workbook }` | `201 { id, revision: 1 }` |
 | `PUT /api/workbooks/:id` | `{ workbook, revision }` | `{ id, revision }`. `revision` is the one you loaded: if it was saved elsewhere since, **409** (and the current revision), so a stale tab never overwrites newer work |
 | `DELETE /api/workbooks/:id` | | `204`. Soft: the workbook is kept, marked deleted |
+| `GET /api/progress` | | `{ progress: { <exercise id>: entry } }`: the user's progress through the textbook's exercises (below) |
+| `POST /api/progress/events` | `{ events }` | `{ accepted, ignored }`. Activity events from the app and the textbook (up to 200 at a time), folded into the user's progress; events not about an exercise are ignored |
 
 A `workbook` is exactly what the app saves (`frontend/js/workbooks/Workbook.js`,
 `format: "qpp-workbook"`). The server checks its shape and recomputes its
@@ -56,13 +58,28 @@ can later be checked with the same proof checker students see.
 **users**
 
 ```js
-{ _id, displayName, email, identities: [{ provider, subject }], createdAt, lastSeenAt }
+{ _id, displayName, email, identities: [{ provider, subject }], createdAt, lastSeenAt,
+  progress: { <exercise id>: { firstSeenAt, lastActiveAt, hints: [n], submissions, bestPassed, total,
+                               lastSubmission: { at, passed, total, failed: [check label] },
+                               solvedAt, goalsSolved: [proof name] } } }
 ```
 
 A person is a user; a way of signing in is an *identity*. One user can link
 several identities (Google and GitHub alike), and an identity belongs to one
 user (unique index). There is no global role: being an instructor is a
 membership in a class, so the same person can teach one class and take another.
+
+`progress` has one entry per textbook exercise (ids like `pqp03-ex05`), built from the activity events the app
+and the textbook send (`src/progress.js`, `frontend/js/core/ProgressSync.js`):
+- opening the exercise or its starter sets `firstSeenAt`;
+- each hint opened is added to `hints`;
+- each Submit counts in `submissions`, raises `bestPassed` and replaces `lastSubmission`;
+- the first Submit where every check passes sets `solvedAt`;
+- a goal proof seen solved is added to `goalsSolved`.
+
+The API reports a `status` for each entry: `opened`, `attempted` or `solved`. Times are the server's. Scores are
+as the browser's grader reported them; re-grading submitted work on the server, with the same checker, can come
+later. Class progress for instructors will be a query over these entries.
 
 **workbooks**
 

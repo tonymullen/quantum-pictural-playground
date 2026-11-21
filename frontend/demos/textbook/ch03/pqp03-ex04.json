@@ -535,7 +535,7 @@
   "children": [
    {
     "type": "leaf",
-    "editorType": "Exercise",
+    "editorType": "Exercise Area",
     "state": {}
    },
    {
@@ -574,6 +574,26 @@
   "level": 1,
   "statement": "The workbook has four diagrams: **A**, **A moved**, **B** and **B crossed**. Each proof starts from one of them. In the proof **A = ?**, use **Insert diagram…** to add *A moved* as the next step; in **B = ?** (choose it in the Proof menu), add *B crossed*.\n\nOne proof checks and the other does not. Look closely at where each wire goes, and explain the difference in the second step's **rule…** box.",
   "done": "A = A moved shows ✓; B = B crossed shows ✗; and your note says what distinguishes them (compare PQP equations (3.5) and (3.6)).",
-  "book": "textbook/ch03.html#ex-3-4"
+  "book": "textbook/ch03.html#ex-3-4",
+  "checks": [
+   {
+    "kind": "proof",
+    "proof": "A = ?",
+    "status": "ok",
+    "last": "A moved",
+    "label": "“A = ?” ends with A moved, and checks"
+   },
+   {
+    "kind": "proof",
+    "proof": "B = ?",
+    "status": "fail",
+    "last": "B crossed",
+    "notes": true,
+    "label": "“B = ?” ends with B crossed, and you wrote a note on its step"
+   }
+  ],
+  "ungraded": [
+   "what your note says distinguishes the two"
+  ]
  }
 }

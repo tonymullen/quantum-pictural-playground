@@ -30,7 +30,7 @@
   "children": [
    {
     "type": "leaf",
-    "editorType": "Exercise",
+    "editorType": "Exercise Area",
     "state": {}
    },
    {
@@ -63,8 +63,19 @@
   "number": "3.1",
   "title": "A state, a box and an effect",
   "level": 1,
-  "statement": "In the Diagram Editor, add a **state**, a **box** and an **effect** with the toolbar buttons, and wire them into a column: drag from the state's output handle to the box's input, and from the box's output to the effect. Double-click a node to rename it: call them ψ, f and π.\n\nNow press **Generate** in the Dirac Formula Editor. Compare the order of the symbols in the formula with the order of the boxes in the picture.",
+  "statement": "In the Diagram Editor, add a **state**, a **box** and an **effect** with the toolbar buttons, and wire them into a column: drag from the state's output handle to the box's input, and from the box's output to the effect. Double-click a node to rename it: call them ψ, f and π (type `\\psi` and `\\pi` in the Label field; LaTeX is turned into the symbol).\n\nNow press **Generate** in the Dirac Formula Editor. Compare the order of the symbols in the formula with the order of the boxes in the picture.",
   "done": "Generate shows $\\langle \\pi | f | \\psi \\rangle$, and you can say why the formula reads right to left while the diagram reads bottom to top.",
-  "book": "textbook/ch03.html#ex-3-1"
+  "book": "textbook/ch03.html#ex-3-1",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "My diagram",
+    "equals": "\\langle \\pi | f | \\psi \\rangle",
+    "label": "My diagram is the state ψ, then the box f, then the effect π"
+   }
+  ],
+  "ungraded": [
+   "why the formula reads right to left"
+  ]
  }
 }

@@ -14,7 +14,7 @@
  *                 open the Playground on that workbook (in a new tab)
  *   Exercises     <section class="exercise" data-exercise="pqp03-ex04"> … hints … </section>:
  *                 the heading, statement and "done when" come from the starter workbook
- *                 itself (one source for the book and the Exercise panel); the page
+ *                 itself (one source for the book and the Exercise Area); the page
  *                 adds only the hints
  *   Hints         <details class="hint" data-exercise="pqp03-ex04" data-n="1">; opening one is
  *                 logged (js/core/Activity.js), as is opening a starter
@@ -29,10 +29,18 @@ import Activity from '../../js/core/Activity.js';
 import DiagramDocument from '../../js/editors/DiagramEditor/DiagramDocument.js';
 import { drawThumbnail } from '../../js/editors/EquationEditor/EquationEditor.js';
 import { ORIENTATIONS } from '../../js/core/FlowDirection.js';
-import { DemoStore } from '../../js/workbooks/WorkbookStores.js';
+import { DemoStore, RemoteWorkbookStore } from '../../js/workbooks/WorkbookStores.js';
+import apiBase from '../../js/core/ApiBase.js';
+import { connectProgress } from '../../js/core/ProgressSync.js';
 import { renderMiniMarkup } from '../../js/core/MiniMarkup.js';
 
 globalThis.QPP_PAGE = 'textbook';
+
+// Hints opened and starters followed are recorded with the student's progress, if there is a backend
+(async () => {
+  const base = apiBase();
+  if (base && await RemoteWorkbookStore.probe({ baseUrl: base })) connectProgress(base);
+})();
 const APP = '../index.html';
 const page = location.pathname.split('/').pop() || 'index.html';
 const demos = new DemoStore({ base: '../demos/' });
@@ -190,7 +198,9 @@ async function buildExercise(sec) {
       + `<span class="exercise-level l${ex.level}">${LEVELS[ex.level] || ''}</span></div>`
       + renderMiniMarkup(ex.statement)
       + `<p><a class="starter" data-demo="${id}"></a></p>`
-      + (ex.done ? `<p class="done"><strong>You’re done when:</strong> ${renderMiniMarkup(ex.done).replace(/^<p>|<\/p>$/g, '')}</p>` : '');
+      + (ex.done ? `<p class="done"><strong>You’re done when:</strong> ${renderMiniMarkup(ex.done).replace(/^<p>|<\/p>$/g, '')}</p>` : '')
+      + (ex.checks && ex.checks.length ? `<p class="graded">Press <strong>Submit</strong> in the starter’s Exercise Area to check your work.`
+        + (ex.ungraded && ex.ungraded.length ? ` It cannot check ${escapeHTML(ex.ungraded.join('; '))}: that part is up to you.` : '') + '</p>' : '');
   } catch (e) {
     head.innerHTML = `<p class="fig-error">(Exercise ${escapeHTML(id)} unavailable: ${escapeHTML(e.message)})</p>`;
   }

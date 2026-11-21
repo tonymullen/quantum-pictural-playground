@@ -18,6 +18,8 @@ import { verify, verifyStatusDisplay } from './Verify.js';
 import parseDirac, { ParseError } from './DiracParser.js';
 import evalDirac, { DiracEvalError, evalProcess } from './DiracEval.js';
 import { evaluateDiagram } from './ProcessDirac.js';
+import C from './Complex.js';
+import { seededRandom, diagramSymbols, evaluateWithRandomSymbols, symbolValues } from './ProofCheck.js';
 
 /**
  * @typedef {'synced'|'stale-diagram'|'stale-dirac'|'not-equivalent'|'unavailable'} SyncState
@@ -47,6 +49,23 @@ export default class SyncController {
     // Subscribe to diagram changes
     this._onDocChange = () => this._onDiagramChanged();
     this.doc.onChange(this._onDocChange);
+  }
+
+  /**
+   * Verify `latex` against `doc` once, as the Dirac editor's Verify would
+   * (used by the exercise grader). `exact` is true only for equality on the
+   * nose, not up to a number.
+   * @returns {{ status: string, hint?: string, scalar?: object, exact: boolean }}
+   */
+  static check(doc, latex) {
+    const sc = new SyncController(doc);
+    try {
+      sc.diracLatex = latex;
+      sc.verifyNow();
+      const r = sc.lastVerifyResult || { status: 'unavailable', hint: 'Nothing to check' };
+      const exact = r.status === 'equivalent' && (!r.scalar || C.eq(r.scalar, C.ONE, Config.numericTolerance));
+      return { ...r, exact };
+    } finally { sc.destroy(); }
   }
 
   /** Subscribe to sync-state changes. */
@@ -118,13 +137,15 @@ export default class SyncController {
     // (summing over any Σ indices; a doubled diagram gives its process in the doubled picture)
     const { tensor: diagTensor, symbolic, reason } = evaluateDiagram(ir);
 
+    if (!diagTensor && symbolic) {
+      // Boxes, states or phases named by symbols (f, ψ, α): check by random substitution
+      this._verifySymbolic(ir);
+      this._notify();
+      return;
+    }
     if (!diagTensor) {
       this.state = 'unavailable';
-      this.lastVerifyResult = {
-        status: 'unavailable',
-        hint: symbolic ? 'Diagram contains symbolic generators — cannot verify numerically'
-                       : (reason || 'Could not evaluate diagram')
-      };
+      this.lastVerifyResult = { status: 'unavailable', hint: reason || 'Could not evaluate diagram' };
       this._notify();
       return;
     }
@@ -191,6 +212,78 @@ export default class SyncController {
     this.lastVerifyResult = verify(diagTensor, diracTensor);
     this.state = this.lastVerifyResult.status === 'equivalent' ? 'synced' : 'not-equivalent';
     this._notify();
+  }
+
+  /**
+   * Verify against a diagram with symbols, as the proof checker does: each
+   * symbol gets a random value, the same in the diagram and the formula, and
+   * the comparison is repeated with fresh values. A pass on every trial means
+   * they agree as functions of the symbols (with overwhelming probability);
+   * one failure is a definite counterexample.
+   */
+  _verifySymbolic(ir, trials = 3) {
+    const set = (state, hint, extra = {}) => {
+      this.state = state;
+      this.lastVerifyResult = { status: state === 'synced' ? 'equivalent' : state, hint, ...extra };
+    };
+    this.lastDiagramTensor = null;
+    if (!this.diracLatex) {
+      set('unavailable', 'Enter a Dirac expression to verify against the diagram, or click Generate');
+      return;
+    }
+    let ast;
+    try { ast = parseDirac(this.diracLatex); }
+    catch (e) {
+      if (e instanceof ParseError) { set('unavailable', `Parse error at position ${e.pos}: ${e.message}`); return; }
+      throw e;
+    }
+    const names = diagramSymbols(ir);
+    const rand = seededRandom(12345);
+    let first = null;
+    for (let k = 0; k < trials; k++) {
+      const values = new Map();
+      const d = evaluateWithRandomSymbols(ir, values, rand);
+      if (!d.tensor) { set('unavailable', d.reason || 'Could not evaluate diagram'); return; }
+      const symbols = symbolValues(values);
+      let t;
+      try {
+        if (ir.doubled && ir.boundaryKinds) {
+          const r = evalProcess(ast, ir.boundaryKinds, { symbols });
+          if (r.leak) { set('not-equivalent', r.hint); return; }
+          t = r.tensor;
+        } else if (ast.type === 'map') {
+          throw new DiracEvalError('ρ ↦ … describes a quantum process, but this diagram is a linear map (no thick wires) — write it as an operator');
+        } else t = evalDirac(ast, { symbols });
+      } catch (e) {
+        if (e instanceof DiracEvalError) { set('not-equivalent', e.message); return; }
+        set('unavailable', `Error: ${e.message}`); return;
+      }
+      if (!t) {
+        const absent = [...symbols.missing];
+        set('unavailable', absent.length
+          ? `The formula uses ${absent.join(', ')}, which ${absent.length === 1 ? 'is' : 'are'} not in the diagram, so there is nothing to check ${absent.length === 1 ? 'it' : 'them'} against`
+          : 'Expression contains symbolic operators that cannot be evaluated numerically');
+        return;
+      }
+      const r = verify(d.tensor, t);
+      if (r.status !== 'equivalent') {
+        set('not-equivalent', r.hint && r.hint.startsWith('Shape') ? r.hint
+          : `Not equal (a random choice of ${names.join(', ')} tells them apart)`);
+        return;
+      }
+      if (!first) first = r;
+      else if (!C.eq(first.scalar, r.scalar, Config.numericTolerance)) {
+        // (Two numbers always differ by a factor, so for a scalar diagram just say they differ.)
+        const scalarDiagram = d.tensor.rows === 1 && d.tensor.cols === 1;
+        set('not-equivalent', scalarDiagram
+          ? `Not equal (a random choice of ${names.join(', ')} tells them apart)`
+          : `They differ by a factor that depends on ${names.join(', ')}, so they are not equal even up to a number`);
+        return;
+      }
+    }
+    const how = `for random values of ${names.join(', ')} (${trials} checks)`;
+    const exact = C.eq(first.scalar, C.ONE, Config.numericTolerance);
+    set('synced', exact ? `Equal ${how}` : `${first.hint} ${how}`, { scalar: first.scalar, symbols: names });
   }
 
   /**

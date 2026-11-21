@@ -22,7 +22,7 @@ import C from '../../core/Complex.js';
 const MAX_DIM = 64;           // matrices up to 64 × 64 (6 qubits) are drawn
 
 export default class NumbersView {
-  static get typeName() { return 'Numbers'; }
+  static get typeName() { return 'Numbers Editor'; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};

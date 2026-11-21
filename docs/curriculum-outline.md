@@ -35,7 +35,7 @@ A draft for review. Nothing here is built yet.
    - ★★ **Practice:** apply an idea to a new case with no step-by-step guidance (about 4);
    - ★★★ **Challenge:** a proof, an explanation, or a small investigation (about 2–3).
 
-   Exercises have graded hints (no solutions). Every exercise has its own starter workbook (blank if no starter material is needed). Each exercise says how you know you are done, usually "the proof's chain is all ✓" or "the Numbers panel shows …".
+   Exercises have graded hints (no solutions). Every exercise has its own starter workbook (blank if no starter material is needed). Each exercise says how you know you are done, usually "the proof's chain is all ✓" or "the Numbers Editor shows …".
 5. **Summary.** A dictionary table (picture ↔ formula) for the chapter.
 6. **References** for the chapter (they also feed a global bibliography page).
 
@@ -100,7 +100,7 @@ Sources: Dirac 1939; Nielsen & Chuang §2.1.
 - the PQP shapes for f, fᵀ, f†, f̄;
 - symbolic boxes in proofs (checking by random substitution, and what a pass means);
 - proof assumptions (U unitary);
-- the Numbers panel's matrix view.
+- the Numbers Editor's matrix view.
 
 **Two notations:**
 - process–state duality ↔ the Choi–Jamiołkowski isomorphism (Choi 1975; Jamiołkowski 1972);
@@ -134,7 +134,7 @@ Sources: Dirac 1939; Nielsen & Chuang §2.1.
 
 **New in the Playground:**
 - sums Σᵢ over a basis;
-- the Numbers panel in depth (colour map, unitary/causal flags, hovering for values);
+- the Numbers Editor in depth (colour map, unitary/causal flags, hovering for values);
 - the Dirac editor's sums;
 - linked highlighting between a term, its nodes and its gate.
 
@@ -432,7 +432,7 @@ Its ideas become Playground features instead (§9).
 | Symbolic boxes and phases, random-substitution checks | 4 | 5, 9 |
 | Assumptions (unitary, causal, isometry) | 4 / 6 | 6, 7 |
 | Sums Σᵢ | 5 | 6, 7, 8 |
-| Numbers panel (matrix, flags, Born bars, density operator, Bloch sphere) | 4 / 5 / 6 | 7, 11, 13 |
+| Numbers Editor (matrix, flags, Born bars, density operator, Bloch sphere) | 4 / 5 / 6 | 7, 11, 13 |
 | Dirac editor (generate, verify, familiar / PQP forms, hover links) | 3 / 5 / 6 | every chapter |
 | Doubled picture, white dots, strict typing | 6 / 8 | 7, 9, 12 |
 | One-click spider rewrites | 8 / 9 | 9, 11, 12 |
@@ -494,7 +494,7 @@ Its ideas become Playground features instead (§9).
 - **Solutions: hints only.**
   - Each exercise has graded, collapsible hints in the book.
   - No solution workbooks are shipped.
-  - Hint reveals and answer checks are designed as events, so that student-activity logging can record them later through `backend/`.
+  - Hint reveals and answer checks are events (`js/core/Activity.js`). With a backend they are recorded as each student's progress on their user record (`backend/src/progress.js`).
 - **Chapter 14 (Quantomatic): omitted as a chapter.** Its ideas are taken up as Playground features instead (§9).
 - **Starters: one workbook per exercise, in a folder per chapter.** For example, *Textbook ▸ Chapter 4 ▸ Exercises ▸ 4.3 Slide f round a cap*, with id `pqp04-ex03`.
 - **Edition: the author's PDF.** Section numbers follow its outline. Page numbers, where needed at all, are PDF page labels.

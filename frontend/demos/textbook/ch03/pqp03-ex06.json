@@ -190,7 +190,7 @@
   "children": [
    {
     "type": "leaf",
-    "editorType": "Exercise",
+    "editorType": "Exercise Area",
     "state": {}
    },
    {
@@ -243,6 +243,22 @@
   "level": 2,
   "statement": "The Circuit Editor builds circuits from gates; its PQP diagram is shown below it with the ∘⊗ layers switched on. (The CNOT is drawn as a green and a red dot joined by a line — a picture PQP explains in Chapter 9. For now, treat the pair as one box with two inputs and two outputs.)\n\n- (a) Write the whole circuit, starting state included, as one formula using ⊗ and composition, in the Dirac Formula Editor, and press **Verify**. Remember that composition is written right to left: $BA$ means *A first*.\n- (b) Add a gate in a new column of the circuit and extend your formula to match.\n- (c) PQP Theorem 3.22 says a diagram is a circuit exactly when it has no directed cycles. Describe a diagram that is not a circuit.",
   "done": "Verify shows ✓ Equivalent for your formula, before and after (b).",
-  "book": "textbook/ch03.html#ex-3-6"
+  "book": "textbook/ch03.html#ex-3-6",
+  "checks": [
+   {
+    "kind": "circuit",
+    "doc": "Two gates",
+    "minColumns": 3,
+    "label": "(b) The circuit has a gate in a new column"
+   },
+   {
+    "kind": "formula",
+    "doc": "Two gates",
+    "label": "(a, b) Your formula is the whole circuit, as it is now"
+   }
+  ],
+  "ungraded": [
+   "(c) a diagram that is not a circuit"
+  ]
  }
 }

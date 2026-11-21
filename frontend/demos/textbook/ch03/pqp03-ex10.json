@@ -219,7 +219,7 @@
   "children": [
    {
     "type": "leaf",
-    "editorType": "Exercise",
+    "editorType": "Exercise Area",
     "state": {}
    },
    {
@@ -240,6 +240,30 @@
   "level": 3,
   "statement": "The two proofs look alike: **H twice is nothing** checks, **f twice is nothing?** does not.\n\n- (a) The Playground interprets every diagram in one process theory: linear maps on qubits (PQP Chapter 5). A box with a symbol for a label, like f, stands for *any* such map, and the checker tries random ones. Explain both results.\n- (b) PQP §3.1.4 distinguishes *diagram equations*, true in every process theory just by deforming the picture, from *process equations*, true in a particular theory. Which kind is each claim? Is either a diagram equation?\n- (c) Build one proof of each kind yourself: a diagram equation with symbolic boxes, and a process equation with concrete ones (a state labelled 0 or +, an H box, a number).",
   "done": "You have answered (a) and (b) in the proofs' rule notes or on paper, and your two proofs from (c) show ✓.",
-  "book": "textbook/ch03.html#ex-3-10"
+  "book": "textbook/ch03.html#ex-3-10",
+  "checks": [
+   {
+    "kind": "newProof",
+    "exclude": [
+     "H twice is nothing",
+     "f twice is nothing?"
+    ],
+    "symbolic": true,
+    "label": "(c) A proof of your own that uses only symbols and checks"
+   },
+   {
+    "kind": "newProof",
+    "exclude": [
+     "H twice is nothing",
+     "f twice is nothing?"
+    ],
+    "symbolic": false,
+    "label": "(c) A proof of your own with a concrete piece that checks"
+   }
+  ],
+  "ungraded": [
+   "(a) your explanation of both results",
+   "(b) which kind each claim is"
+  ]
  }
 }

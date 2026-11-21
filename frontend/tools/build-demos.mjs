@@ -78,7 +78,8 @@ for (const ch of CHAPTERS) {
   ch.exercises.forEach((ex, k) => {
     const number = `${n}.${k + 1}`, id = `pqp${pad(n)}-ex${pad(k + 1)}`;
     const book = `textbook/${ch.page}#ex-${n}-${k + 1}`;
-    const exercise = { id, chapter: n, number, title: ex.title, level: ex.level, statement: ex.statement, done: ex.done, book };
+    const exercise = { id, chapter: n, number, title: ex.title, level: ex.level, statement: ex.statement, done: ex.done, book,
+      ...(ex.checks ? { checks: ex.checks } : {}), ...(ex.ungraded ? { ungraded: ex.ungraded } : {}) };
     add(build({ ...ex, id, name: `${number} ${ex.title}`, description: ex.summary }, {
       file: `${dir}/${id}.json`, folder: ['Textbook', chapterFolder, 'Exercises'], exercise, book, mayFail: ex.mayFail || [] }));
   });

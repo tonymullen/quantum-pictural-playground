@@ -11,11 +11,22 @@
  *   Composition via wires → product (later applied first in PQP)
  *   Closed loop of boxes/cups/caps → Tr(…)
  *
- * Limitation: composition is printed by juxtaposition in topological order,
- * which is exact for chains but not for components with parallel branches.
+ * Composition is first tried as juxtaposition in topological order (g f |ψ⟩),
+ * which is exact for chains but not for every component with parallel
+ * branches, crossings, cups or caps. Each candidate is checked against the
+ * diagram by random substitution (ProofCheck), and when the short form is
+ * wrong the component is written in layers instead: one ⊗ layer per box,
+ * identities on the other wires, SWAPs where wires cross, and cups and caps as
+ * Σᵢ|ii⟩ and Σᵢ⟨ii|. That form is always the diagram's map, even when it is
+ * not the most readable one. If no form passes, no formula is given.
  */
-import { GenKind } from './IR.js';
+import { GenKind, WireType } from './IR.js';
 import { generatorTensor } from './Interpret.js';
+import Tensor from './Tensor.js';
+import Config from './Config.js';
+import parseDirac from './DiracParser.js';
+import evalDirac from './DiracEval.js';
+import { seededRandom, evaluateWithRandomSymbols, symbolValues, parsePhaseExpr } from './ProofCheck.js';
 
 const GREEK = { 'α': '\\alpha', 'β': '\\beta', 'γ': '\\gamma', 'δ': '\\delta',
   'θ': '\\theta', 'φ': '\\phi', 'ϕ': '\\phi', 'ψ': '\\psi', 'λ': '\\lambda',
@@ -23,20 +34,40 @@ const GREEK = { 'α': '\\alpha', 'β': '\\beta', 'γ': '\\gamma', 'δ': '\\delta
 const toTex = s => s.replace(/[αβγδθφϕψλμωπ]/g, ch => GREEK[ch] + ' ').trim();
 
 /**
+ * The note shown with a symbolic formula: which names are symbols, and how
+ * they are checked. ["ψ", "f", "π"] → "ψ, f and π are symbols (checked with random values)".
+ */
+export function symbolNote(names) {
+  if (!names.length) return '';
+  const list = names.length === 1 ? names[0]
+    : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  return `${list} ${names.length === 1 ? 'is a symbol' : 'are symbols'} (checked with random values)`;
+}
+
+/**
  * @param {import('./IR.js').IRGraph} comp — a connected component
- * @returns {{ latex: string, assumptions: string[], isSum: boolean }}
+ * @returns {{ latex: string, symbols: string[], isSum: boolean }}
+ *   symbols — the component's symbol names, sorted, without repeats
  */
 export default function symbolicPrint(comp) {
   const nodes = Array.from(comp.nodes.values());
-  const assumptions = [];
-  for (const n of nodes) assumptions.push(..._nodeAssumptions(n));
+  const symbols = [...new Set(nodes.flatMap(_nodeSymbols))].sort();
 
   // Single-node case (most common for lone symbolic generators)
   if (nodes.length === 1) {
     const { latex, isSum } = _nodeToLatex(nodes[0]);
-    return { latex, assumptions, isSum };
+    return { latex, symbols, isSum };
   }
 
+  const short = _shortForm(comp, nodes);
+  if (!_checkable(comp) || _agrees(comp, short)) return { latex: short, symbols, isSum: false };
+  const layered = _layeredForm(comp);
+  if (layered && _agrees(comp, layered)) return { latex: layered, symbols, isSum: false, layered: true };
+  return { latex: '', symbols, isSum: false };
+}
+
+/** The short form: a trace for a closed loop, else juxtaposition in topological order. */
+function _shortForm(comp, nodes) {
   // Closed loop with no states/effects → Tr(...)
   const open = comp.openPorts();
   const closed = open.inputs.length === 0 && open.outputs.length === 0;
@@ -44,8 +75,7 @@ export default function symbolicPrint(comp) {
     n.kind === GenKind.STATE || n.kind === GenKind.EFFECT);
   if (closed && !hasStateOrEffect) {
     const labels = nodes.filter(n => !generatorTensor(n)).map(n => _opName(n));
-    if (labels.length > 0)
-      return { latex: `\\operatorname{Tr}(${labels.join(' ')})`, assumptions, isSum: false };
+    if (labels.length > 0) return `\\operatorname{Tr}(${labels.join(' ')})`;
   }
 
   // Topological-order composition (later = higher = leftmost)
@@ -54,8 +84,105 @@ export default function symbolicPrint(comp) {
     .filter(n => !(generatorTensor(n) && (n.kind === GenKind.CUP || n.kind === GenKind.CAP)))
     .map(n => { const r = _nodeToLatex(n); return r.isSum ? `(${r.latex})` : r.latex; });
   // Merge adjacent ⟨a| |b⟩ into ⟨a|b⟩
-  const latex = factors.join(' ').replace(/\\langle ([^|]*)\| \|([^|]*)\\rangle/g, '\\langle $1|$2\\rangle');
-  return { latex, assumptions, isSum: false };
+  return factors.join(' ').replace(/\\langle ([^|]*)\| \|([^|]*)\\rangle/g, '\\langle $1|$2\\rangle');
+}
+
+/* ---- Checking a formula against the component ---- */
+
+/** Only thin-wire (linear map) components are checked; doubled ones are printed as before. */
+function _checkable(comp) {
+  return !comp.edges.some(e => e.wireType && e.wireType !== WireType.QUBIT)
+    && ![...comp.nodes.values()].some(n => [...n.inPorts, ...n.outPorts].some(p => p.wireType && p.wireType !== WireType.QUBIT));
+}
+
+/**
+ * Does the formula give exactly the component's map, for random values of its
+ * symbols? (Two trials, the same values on both sides.) If the component
+ * itself can't be evaluated (too large), the formula is trusted.
+ */
+function _agrees(comp, latex, trials = 2) {
+  if (!latex) return false;
+  let ast;
+  try { ast = parseDirac(latex); } catch { return false; }
+  const rand = seededRandom(9001);
+  for (let k = 0; k < trials; k++) {
+    const values = new Map();
+    let d;
+    try { d = evaluateWithRandomSymbols(comp, values, rand); } catch { return true; }
+    if (!d.tensor) return true;
+    let t;
+    try { t = evalDirac(ast, { symbols: symbolValues(values) }); } catch { return false; }
+    if (!t || t.rows !== d.tensor.rows || t.cols !== d.tensor.cols
+        || !Tensor.equal(d.tensor, t, Config.numericTolerance)) return false;
+  }
+  return true;
+}
+
+/* ---- The layered form ---- */
+
+/**
+ * Write a component as a product of layers, first layer rightmost. The wires
+ * crossing the current height are kept as an ordered list; each node in turn
+ * (topological order) has its input wires brought together, in port order, by
+ * adjacent SWAPs, and is applied there with identities on the other wires.
+ * Finally the wires are put into the component's output order.
+ * @returns {string|null}
+ */
+function _layeredForm(comp) {
+  const sorted = _topoSort(comp);
+  if (!sorted) return null;
+  const used = new Set([...comp.nodes.values()].map(n => n.label));
+  const idx = ['i', 'j', 'k', 'm', 'n', 'p', 'q'].find(x => !used.has(x)) || 'i';
+  const inKey = (nodeId, port) => `in:${nodeId}:${port}`;     // a wire, named by the input port it feeds
+  const outKey = (nodeId, port) => `out:${nodeId}:${port}`;   // … or by the open output it ends at
+  const feeds = new Map();                                      // "srcNode:port" → wire key
+  for (const e of comp.edges) feeds.set(`${e.srcNodeId}:${e.srcPort}`, inKey(e.tgtNodeId, e.tgtPort));
+
+  let wires = comp.inputBoundary.map(b => inKey(b.nodeId, b.portIndex));
+  const layers = [];
+  const ids = k => Array(k).fill('I');
+  const layer = (before, middle, after) => {
+    const fs = [...ids(before), middle, ...ids(after)];
+    layers.push(fs.length > 1 ? `(${fs.join(' \\otimes ')})` : fs[0]);
+  };
+  // Bring the wire at position `from` to position `to` (to ≤ from) with adjacent swaps
+  const moveLeft = (from, to) => {
+    for (let k = from; k > to; k--) {
+      layer(k - 1, '\\operatorname{SWAP}', wires.length - k - 1);
+      [wires[k - 1], wires[k]] = [wires[k], wires[k - 1]];
+    }
+  };
+  // Put the wires in the order `want` (a permutation of `wires`)
+  const arrange = want => {
+    for (let t = 0; t < want.length; t++) {
+      const at = wires.indexOf(want[t]);
+      if (at < 0) return false;
+      moveLeft(at, t);
+    }
+    return true;
+  };
+
+  for (const n of [...sorted].reverse()) {           // _topoSort returns latest first
+    const ins = n.inPorts.map((_, p) => inKey(n.id, p));
+    if (ins.some(w => !wires.includes(w))) return null;
+    // Gather the inputs, in port order, from the leftmost of them: each later one
+    // still lies to the right of the ones already placed, so it only moves left
+    const at = ins.length ? Math.min(...ins.map(w => wires.indexOf(w))) : wires.length;
+    ins.forEach((w, p) => moveLeft(wires.indexOf(w), at + p));
+    const outs = n.outPorts.map((_, p) => feeds.get(`${n.id}:${p}`) || outKey(n.id, p));
+    layer(at, _layerLatex(n, idx), wires.length - at - ins.length);
+    wires.splice(at, ins.length, ...outs);
+  }
+  if (!arrange(comp.outputBoundary.map(b => outKey(b.nodeId, b.portIndex)))) return null;
+  return layers.length ? layers.slice().reverse().join(' ') : null;
+}
+
+/** A node as one layer's middle factor (cups and caps as basis sums). */
+function _layerLatex(n, idx) {
+  if (n.kind === GenKind.CUP && generatorTensor(n)) return `(\\sum_{${idx}} |${idx}${idx}\\rangle)`;
+  if (n.kind === GenKind.CAP && generatorTensor(n)) return `(\\sum_{${idx}} \\langle ${idx}${idx}|)`;
+  const { latex, isSum } = _nodeToLatex(n);
+  return isSum ? `(${latex})` : latex;
 }
 
 function _opName(n) {
@@ -94,19 +221,21 @@ function _spiderLatex(n) {
   const [a, b] = n.kind === GenKind.Z_SPIDER ? ['0', '1'] : ['+', '-'];
   const term = (s) => (n.totalOut ? `|${s.repeat(n.totalOut)}\\rangle` : '')
                     + (n.totalIn ? `\\langle ${s.repeat(n.totalIn)}|` : '');
-  const phase = n.phaseSymbolic ? `e^{i ${toTex(n.label)}}`
+  const sym = toTex(n.label || '');
+  const phase = n.phaseSymbolic ? `e^{i ${/^\\?[A-Za-z]+$/.test(sym) ? sym : `(${sym})`}}`
     : (n.phase && !n.phase.isZero()) ? `e^{i ${n.phase.toLatex()}}` : '';
   const t0 = term(a) || '1', t1 = term(b) || '';
   return { latex: `${t0} + ${phase}${t1}`, isSum: true };
 }
 
-function _nodeAssumptions(n) {
+/** The symbol names a node uses: its label, or the symbols in its phase (α+β → α, β). */
+function _nodeSymbols(n) {
   if (generatorTensor(n)) return [];
-  if (n.phaseSymbolic) return [`Symbolic phase ${n.label} on ${n.kind === GenKind.Z_SPIDER ? 'Z' : 'X'} spider`];
-  const kind = n.totalIn === 0 && n.totalOut === 1 ? 'state'
-             : n.totalIn === 1 && n.totalOut === 0 ? 'effect'
-             : 'box';
-  return [`Symbolic ${kind}: no matrix given for ${n.label || n.kind}`];
+  if (n.phaseSymbolic) {
+    const expr = parsePhaseExpr(n.label);
+    return expr ? Object.keys(expr.symbols) : [n.label];
+  }
+  return [n.label || n.kind];
 }
 
 function _topoSort(graph) {

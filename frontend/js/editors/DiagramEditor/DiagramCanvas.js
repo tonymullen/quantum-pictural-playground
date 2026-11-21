@@ -373,7 +373,7 @@ export default class DiagramCanvas {
 
   _selectionChanged() {
     if (this.hooks.onSelectionChange) this.hooks.onSelectionChange();
-    // e.g. the Numbers panel shows the matrix of the selection
+    // e.g. the Numbers Editor shows the matrix of the selection
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection',
       { detail: { docId: this.doc.id, nodeIds: this.selectedNodes().map(n => n.id) } }));
   }

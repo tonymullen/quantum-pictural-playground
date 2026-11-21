@@ -3,7 +3,7 @@
  *
  * Text: textbook/ch03.html. Every exercise here has a starter workbook
  * (Demos ▸ Textbook ▸ Chapter 3 ▸ Exercises); its statement is shown in the
- * workbook's Exercise panel and, with hints, in the book.
+ * workbook's Exercise Area and, with hints, in the book.
  */
 import {
   add, wire, proof, goalProof, diagram, circuit, leaf, split, withExercise,
@@ -111,13 +111,13 @@ demos.push({
     return split('horizontal', 0.5,
       leaf('Diagram Equation Editor', { proofId: upTo.id, selected: 1 }),
       split('vertical', 0.5, leaf('Diagram Editor', { docId: plus0.id, orientation: 'pqp', view: { fitted: true } }),
-        split('horizontal', 0.5, leaf('Dirac Formula Editor', { docId: plus0.id }), leaf('Numbers', { docId: plus0.id }))));
+        split('horizontal', 0.5, leaf('Dirac Formula Editor', { docId: plus0.id }), leaf('Numbers Editor', { docId: plus0.id }))));
   },
 });
 
 /* ---------------- Exercises ----------------
  * Each: title, level (1 ★ warm-up, 2 ★★ practice, 3 ★★★ challenge),
- * statement and done (MiniMarkup, shown in the Exercise panel), summary (the
+ * statement and done (MiniMarkup, shown in the Exercise Area), summary (the
  * browser's one-liner), build() → layout. Numbered 3.1, 3.2, … in order.
  */
 
@@ -129,10 +129,14 @@ exercises.push({
   summary: 'Blank starter: build ψ → f → π and read it in Dirac notation.',
   statement: 'In the Diagram Editor, add a **state**, a **box** and an **effect** with the toolbar buttons, and wire them '
     + 'into a column: drag from the state\'s output handle to the box\'s input, and from the box\'s output to the effect. '
-    + 'Double-click a node to rename it: call them ψ, f and π.\n\n'
+    + 'Double-click a node to rename it: call them ψ, f and π (type `\\psi` and `\\pi` in the Label field; LaTeX is turned into the symbol).\n\n'
     + 'Now press **Generate** in the Dirac Formula Editor. Compare the order of the symbols in the formula with the order '
     + 'of the boxes in the picture.',
   done: 'Generate shows $\\langle \\pi | f | \\psi \\rangle$, and you can say why the formula reads right to left while the diagram reads bottom to top.',
+  checks: [
+    { kind: 'diagram', doc: 'My diagram', equals: '\\langle \\pi | f | \\psi \\rangle', label: 'My diagram is the state ψ, then the box f, then the effect π' },
+  ],
+  ungraded: ['why the formula reads right to left'],
   build() {
     const d = diagram('My diagram', () => {});
     return withExercise(split('vertical', 0.62,
@@ -150,6 +154,11 @@ exercises.push({
     + 'Tick **∘⊗** in the Diagram Editor\'s bar to see each diagram as layers composed in sequence, with pieces side '
     + 'by side in a layer. Then Generate each one in the Dirac Formula Editor (it follows the diagram chosen in its menu).',
   done: 'Generate gives $f \\otimes g$ for the first and $g\\,f$ for the second, and the ∘⊗ view shows one layer with a ⊗ in it, and two layers joined by ∘.',
+  checks: [
+    { kind: 'diagram', doc: 'f ⊗ g', equals: 'f \\otimes g', label: '“f ⊗ g” is f and g side by side' },
+    { kind: 'diagram', doc: 'g ∘ f', equals: 'g f', label: '“g ∘ f” is f, then g' },
+  ],
+  ungraded: ['what the ∘⊗ view shows'],
   build() {
     const a = diagram('f ⊗ g', () => {}), b = diagram('g ∘ f', () => {});
     return withExercise(split('vertical', 0.62,
@@ -166,13 +175,19 @@ exercises.push({
     + '$|+\\rangle$ or $|-\\rangle$ (any other label is a symbol). Build three small diagrams, each a state wired '
     + 'into an effect: $\\langle 0|0\\rangle$, $\\langle 1|0\\rangle$ and $\\langle +|0\\rangle$ (use ＋ New in the Diagram '
     + 'Editor\'s bar for each).\n\n'
-    + 'Read each number in the Dirac Formula Editor (Generate) and in the Numbers panel.',
+    + 'Read each number in the Dirac Formula Editor (Generate) and in the Numbers Editor.',
   done: 'You have the three numbers, and you can say which one PQP would call *impossible* (§3.4.2) and why.',
+  checks: [
+    { kind: 'diagram', equals: '\\langle 0|0\\rangle', nodes: { state: ['0'], effect: ['0'] }, label: 'A diagram for ⟨0|0⟩' },
+    { kind: 'diagram', equals: '\\langle 1|0\\rangle', nodes: { state: ['0'], effect: ['1'] }, label: 'A diagram for ⟨1|0⟩' },
+    { kind: 'diagram', equals: '\\langle +|0\\rangle', nodes: { state: ['0'], effect: ['+'] }, label: 'A diagram for ⟨+|0⟩' },
+  ],
+  ungraded: ['which number is impossible, and why'],
   build() {
     const d = diagram('⟨0|0⟩', () => {});
     return withExercise(split('vertical', 0.55,
       leaf('Diagram Editor', { docId: d.id, orientation: 'pqp' }),
-      split('horizontal', 0.5, leaf('Dirac Formula Editor', { docId: d.id }), leaf('Numbers', { docId: d.id }))));
+      split('horizontal', 0.5, leaf('Dirac Formula Editor', { docId: d.id }), leaf('Numbers Editor', { docId: d.id }))));
   },
 });
 
@@ -186,6 +201,11 @@ exercises.push({
     + 'One proof checks and the other does not. Look closely at where each wire goes, and explain the difference in the '
     + 'second step\'s **rule…** box.',
   done: 'A = A moved shows ✓; B = B crossed shows ✗; and your note says what distinguishes them (compare PQP equations (3.5) and (3.6)).',
+  checks: [
+    { kind: 'proof', proof: 'A = ?', status: 'ok', last: 'A moved', label: '“A = ?” ends with A moved, and checks' },
+    { kind: 'proof', proof: 'B = ?', status: 'fail', last: 'B crossed', notes: true, label: '“B = ?” ends with B crossed, and you wrote a note on its step' },
+  ],
+  ungraded: ['what your note says distinguishes the two'],
   build() {
     const A = diagram('A', d => twoColumns(d, 0));
     diagram('A moved', d => twoColumns(d, 90));
@@ -214,6 +234,10 @@ exercises.push({
     + '- (c) Now change the 2 in D₁ to 0. Why does neither = nor ≈ hold any more, and why does Def. 3.39 insist that the numbers be non-zero?',
   done: 'After (b) the proof shows ✓ with =, and you can answer (c).',
   mayFail: ['2·f and f'],
+  checks: [
+    { kind: 'proof', proof: '2·f and f', status: 'ok', relation: '=', first: '2 f', label: '(b) The proof still starts from 2·f, claims =, and checks' },
+  ],
+  ungraded: ['(a) what ≈ claims', '(c) why zero breaks both = and ≈'],
   build() {
     const p = proof('2·f and f', [
       { build: d => { num(d, '2', 120, 220); const w = add(d, NT.IDENTITY, 220, 320), f = add(d, NT.MORPHISM, 220, 220, { label: 'f' }); wire(d, w, 0, f, 0); } },
@@ -234,6 +258,11 @@ exercises.push({
     + '- (b) Add a gate in a new column of the circuit and extend your formula to match.\n'
     + '- (c) PQP Theorem 3.22 says a diagram is a circuit exactly when it has no directed cycles. Describe a diagram that is not a circuit.',
   done: 'Verify shows ✓ Equivalent for your formula, before and after (b).',
+  checks: [
+    { kind: 'circuit', doc: 'Two gates', minColumns: 3, label: '(b) The circuit has a gate in a new column' },
+    { kind: 'formula', doc: 'Two gates', label: '(a, b) Your formula is the whole circuit, as it is now' },
+  ],
+  ungraded: ['(c) a diagram that is not a circuit'],
   build() {
     const c = circuit('Two gates', 2, [[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X']], ['0', '0']);
     return withExercise(split('horizontal', 0.5,
@@ -254,7 +283,10 @@ exercises.push({
     + '- In your new step, select both H boxes (Shift-click) and paste (Cmd/Ctrl+V): the pair is replaced by the wire, reconnected in order — the "same place" rule of PQP Remark 3.16.\n'
     + '- Write the rule you used in the step\'s **rule…** box.\n\n'
     + 'Afterwards, try the one-click way: select the two H boxes and look in the inspector for *Cancel H·H*.',
-  done: 'The Exercise panel shows ✓ Solved.',
+  done: 'The Exercise Area shows ✓ Solved.',
+  checks: [
+    { kind: 'goal', proof: 'Substitute H H = 1', label: 'The proof is solved' },
+  ],
   build() {
     const p = goalProof('Substitute H H = 1', {
       build: d => {
@@ -283,6 +315,12 @@ exercises.push({
     + '- **B** has two outputs. Write it twice: once with $\\otimes$, and once with the kets side by side, $|a\\rangle|b\\rangle$ or $|ab\\rangle$.\n'
     + '- **C** has an effect on only one of two wires: you will need an identity, $I$, on the other.',
   done: 'Verify shows ✓ Equivalent for A, for both forms of B, and for C.',
+  checks: [
+    { kind: 'formula', doc: 'A', label: 'A formula for A' },
+    { kind: 'formula', doc: 'B', tensor: true, label: 'A formula for B with ⊗' },
+    { kind: 'formula', doc: 'B', tensor: false, label: 'A formula for B with the kets side by side' },
+    { kind: 'formula', doc: 'C', label: 'A formula for C' },
+  ],
   build() {
     const A = diagram('A', d => { const s = add(d, NT.STATE, 200, 300, { label: '1' }), x = gate(d, 'X', K.X, 200, 210), e = add(d, NT.EFFECT, 200, 120, { label: '0' }); wire(d, s, 0, x, 0); wire(d, x, 0, e, 0); });
     diagram('B', d => { const s = add(d, NT.STATE, 150, 300, { label: '0' }), h = add(d, NT.HADAMARD, 150, 200); add(d, NT.STATE, 260, 250, { label: '1' }); wire(d, s, 0, h, 0); });
@@ -302,7 +340,11 @@ exercises.push({
     + 'so "zero" here is the number 0 beside a plain wire.\n\n'
     + '- (a) Prove the given equation in **at least two steps**, naming each rule. (Number nodes: a label that reads as a number is that number.)\n'
     + '- (b) On paper: PQP Exercise 3.40 asks you to show that if $f \\approx 0$ then $f = 0$, in a theory with no zero-divisors. Prove it, and say where you use that λ and μ in Def. 3.39 are non-zero.',
-  done: 'The Exercise panel shows ✓ Solved, and you have a proof of (b).',
+  done: 'The Exercise Area shows ✓ Solved, and you have a proof of (b).',
+  checks: [
+    { kind: 'goal', proof: 'Zero eats f', label: '(a) The proof is solved, in at least two steps' },
+  ],
+  ungraded: ['(b) your proof on paper'],
   build() {
     const p = goalProof('Zero eats f', {
       build: d => {
@@ -324,6 +366,11 @@ exercises.push({
     + '- (c) Build one proof of each kind yourself: a diagram equation with symbolic boxes, and a process equation with concrete ones (a state labelled 0 or +, an H box, a number).',
   done: 'You have answered (a) and (b) in the proofs\' rule notes or on paper, and your two proofs from (c) show ✓.',
   mayFail: ['f twice is nothing?'],
+  checks: [
+    { kind: 'newProof', exclude: ['H twice is nothing', 'f twice is nothing?'], symbolic: true, label: '(c) A proof of your own that uses only symbols and checks' },
+    { kind: 'newProof', exclude: ['H twice is nothing', 'f twice is nothing?'], symbolic: false, label: '(c) A proof of your own with a concrete piece that checks' },
+  ],
+  ungraded: ['(a) your explanation of both results', '(b) which kind each claim is'],
   build() {
     const p = proof('H twice is nothing', [
       { build: d => { const a = add(d, NT.HADAMARD, 200, 260), b = add(d, NT.HADAMARD, 200, 170); wire(d, a, 0, b, 0); } },

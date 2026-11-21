@@ -3,7 +3,8 @@
  *
  * Collections (see backend/README.md for the full model):
  *   users       one per person; logins are `identities` (provider + subject), so
- *               one person can sign in with Google and GitHub alike
+ *               one person can sign in with Google and GitHub alike; `progress`
+ *               holds their progress through the textbook's exercises (progress.js)
  *   workbooks   one per saved workbook, owned by a user; `content` is the
  *               workbook JSON exactly as the app saves it (Workbook.js)
  * Planned, for instructors: classes, memberships (user × class, role), assignments.

@@ -5,25 +5,37 @@
  * from KnownGates, tensor products to Kronecker products, products to
  * matrix multiplication, sums to addition, daggers to conjugate transpose.
  *
- * Returns null when the expression is symbolic (e.g. |ψ⟩, α, \frac{1}{\sqrt{n}}).
+ * Returns null when the expression is symbolic (e.g. |ψ⟩, α, \frac{1}{\sqrt{n}}), unless
+ * `symbols` gives the symbols values (see SymbolValues below): the Dirac editor
+ * checks a formula against a symbolic diagram by giving each symbol the same
+ * random value on both sides, as the proof checker does (ProofCheck).
  * Throws DiracEvalError when the expression is concrete but ill-typed
  * (e.g. a dimension mismatch).
  */
+import { GREEK, latexToUnicode } from './LatexSymbols.js';
 import C from './Complex.js';
 import Tensor from './Tensor.js';
 import * as Gates from './KnownGates.js';
 
 export class DiracEvalError extends Error {}
 
+/**
+ * @typedef {object} SymbolValues — values for a formula's symbols (names as in the diagram: ψ, not \psi)
+ * @property {(name: string) => Tensor|null} ket — the state named `name` (a column)
+ * @property {(name: string) => Tensor|null} bra — the effect named `name` (a row)
+ * @property {(name: string) => Tensor|null} op  — the box or scalar named `name`, or a phase (1×1, in radians)
+ */
+
 /** @param {object} ast — from parseDirac()
+ *  @param {{ symbols?: SymbolValues }} [opts]
  *  @returns {Tensor|null} */
-export default function evalDirac(ast) {
+export default function evalDirac(ast, { symbols = null } = {}) {
   if (ast && ast.type === 'map') return null;    // a process ρ ↦ … needs its wire types: evalProcess
-  return _eval(ast);
+  return _withEnv({ ...ENV, symbols }, () => _eval(ast));
 }
 
-/** Values of summed indices and of ρ while evaluating (see indexsum, evalProcess). */
-let ENV = { idx: {}, rho: null };
+/** Values of summed indices, of ρ and of symbols while evaluating (see indexsum, evalProcess). */
+let ENV = { idx: {}, rho: null, symbols: null };
 function _withEnv(env, fn) {
   const saved = ENV; ENV = env;
   try { return fn(); } finally { ENV = saved; }
@@ -42,7 +54,11 @@ function _withEnv(env, fn) {
  * @param {{ in: ('q'|'c')[], out: ('q'|'c')[] }} kinds — the diagram's wires, in ⊗ order
  * @returns {{ tensor: Tensor|null, notation: 'pqp'|'familiar', hint?: string }}
  */
-export function evalProcess(ast, kinds) {
+export function evalProcess(ast, kinds, { symbols = null } = {}) {
+  return _withEnv({ ...ENV, symbols }, () => _evalProcess(ast, kinds));
+}
+
+function _evalProcess(ast, kinds) {
   const dimOf = list => list.reduce((d, k) => d * (k === 'q' ? 4 : 2), 1);
   const inDim = dimOf(kinds.in), outDim = dimOf(kinds.out);
   const opIn = 1 << kinds.in.length, opOut = 1 << kinds.out.length;
@@ -125,7 +141,7 @@ const _isScalar = t => t.rows === 1 && t.cols === 1;
 function _eval(node) {
   switch (node.type) {
     case 'ket': return _evalKet(node.label);
-    case 'bra': { const k = _evalKet(node.label); return k ? Tensor.dagger(k) : null; }
+    case 'bra': return _evalBra(node.label);
     case 'braket': return _evalBraket(node.braLabel, node.ketLabel);
     case 'scalar': return _scalarToTensor(node.value);
     case 'sum': return _evalSum(node.terms);
@@ -135,7 +151,7 @@ function _eval(node) {
     case 'tensorpow': return _evalTensorPow(node.operand, node.n);
     case 'conjugate': { const t = _eval(node.operand); return t ? new Tensor(t.rows, t.cols, t.d.map(C.conj)) : null; }
     case 'transpose': { const t = _eval(node.operand); return t ? Tensor.dagger(new Tensor(t.rows, t.cols, t.d.map(C.conj))) : null; }
-    case 'operator': return node.name === 'ρ' ? ENV.rho : _evalOperator(node.name);
+    case 'operator': return node.name === 'ρ' ? ENV.rho : (_evalOperator(node.name) || _symbol('op', node.name));
     case 'double': { const t = _eval(node.operand); return t ? _double(t) : null; }
     case 'trace': {
       const t = _eval(node.operand);
@@ -194,8 +210,29 @@ function _subst(label) {
   return [...compact].map(ch => idx[ch] ?? ch).join('');
 }
 
+/** A symbol's value from ENV.symbols (a label like \psi is looked up as ψ), or null. */
+const SYMBOL_NAMES = GREEK;
+function _symbol(kind, label) {
+  if (!ENV.symbols) return null;
+  const s = label.trim();
+  const bar = /^\\overline\{(.*)\}$/.exec(s);       // |\overline{ψ}⟩: the conjugate of ψ
+  if (bar) { const t = _symbol(kind, bar[1]); return t ? new Tensor(t.rows, t.cols, t.d.map(C.conj)) : null; }
+  const m = /^\\([a-zA-Z]+)$/.exec(s);
+  return ENV.symbols[kind](m ? (SYMBOL_NAMES[m[1]] || m[1]) : s)
+    || ENV.symbols[kind](latexToUnicode(s)) || null;   // \psi_1 ↔ a label ψ₁
+}
+
+/** A ket: a basis or Bell state, else a symbol's value (a state of the diagram); null if neither. */
+function _evalKet(label) { return _concreteKet(label) || _symbol('ket', label); }
+
+/** A bra: the dagger of a concrete ket, else a symbol's value (PQP §3.4.4: ⟨π| is the effect π). */
+function _evalBra(label) {
+  const k = _concreteKet(label);
+  return k ? Tensor.dagger(k) : _symbol('bra', label);
+}
+
 /** Map a ket label to a column vector, or null if symbolic. */
-function _evalKet(label) {
+function _concreteKet(label) {
   label = _subst(label);
   const bell = label.replace(/^\\/, '').replace(/[{}]/g, '');
   if (BELL[bell]) return Tensor.fromRows(BELL[bell].map(v => [v * s2]));
@@ -205,14 +242,14 @@ function _evalKet(label) {
     return t;
   }
   const compact = label.replace(/\s+/g, '');
-  if (compact !== label && /^[01+-]+$/.test(compact)) return _evalKet(compact);
+  if (compact !== label && /^[01+-]+$/.test(compact)) return _concreteKet(compact);
   return null; // symbolic ket — can't evaluate
 }
 
 function _evalBraket(braLabel, ketLabel) {
-  const bra = _evalKet(braLabel), ket = _evalKet(ketLabel);
+  const bra = _evalBra(braLabel), ket = _evalKet(ketLabel);
   if (!bra || !ket) return null;
-  return _mul(Tensor.dagger(bra), ket);
+  return _mul(bra, ket);
 }
 
 function _scalarToTensor(value) {

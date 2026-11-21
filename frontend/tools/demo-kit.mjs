@@ -86,7 +86,7 @@ export function diagram(name, build) {
   return d;
 }
 
-/** The usual exercise layout: the Exercise panel on the left, the work on the right. */
-export const withExercise = (work, ratio = 0.27) => split('horizontal', ratio, leaf('Exercise', {}), work);
+/** The usual exercise layout: the Exercise Area on the left, the work on the right. */
+export const withExercise = (work, ratio = 0.27) => split('horizontal', ratio, leaf('Exercise Area', {}), work);
 
 export { DocumentStore, DiagramDocument, DiagramNode, NT, DiagramWire, CircuitDocument, ProofDocument, derivedDiagram, Tensor, pullTautChecked };
