@@ -172,7 +172,7 @@
   "children": [
    {
     "type": "leaf",
-    "editorType": "Exercise",
+    "editorType": "Exercise Area",
     "state": {}
    },
    {
@@ -192,7 +192,17 @@
   "title": "Zero eats everything",
   "level": 3,
   "statement": "PQP §3.4.2: if part of a process is impossible, the whole process is — a zero process absorbs everything it is composed with (equations (3.27)). In the Playground the two sides of an equation must have the same wires, so \"zero\" here is the number 0 beside a plain wire.\n\n- (a) Prove the given equation in **at least two steps**, naming each rule. (Number nodes: a label that reads as a number is that number.)\n- (b) On paper: PQP Exercise 3.40 asks you to show that if $f \\approx 0$ then $f = 0$, in a theory with no zero-divisors. Prove it, and say where you use that λ and μ in Def. 3.39 are non-zero.",
-  "done": "The Exercise panel shows ✓ Solved, and you have a proof of (b).",
-  "book": "textbook/ch03.html#ex-3-9"
+  "done": "The Exercise Area shows ✓ Solved, and you have a proof of (b).",
+  "book": "textbook/ch03.html#ex-3-9",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Zero eats f",
+    "label": "(a) The proof is solved, in at least two steps"
+   }
+  ],
+  "ungraded": [
+   "(b) your proof on paper"
+  ]
  }
 }

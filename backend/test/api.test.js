@@ -137,3 +137,54 @@ test('CORS: the frontend’s origin may call the API, others may not', async () 
   assert.equal(otherPre.status, 403);
   assert.throws(() => loadConfig({ NODE_ENV: 'production', AUTH_MODE: 'oauth' }), /ALLOWED_ORIGINS/);
 });
+
+test('progress: activity events are folded into the user document', async () => {
+  const carol = as('carol');
+  const empty = await carol('GET', '/api/progress');
+  assert.deepEqual(empty.body, { progress: {} });
+
+  const r = await carol('POST', '/api/progress/events', { events: [
+    { type: 'starter-opened', workbook: 'pqp03-ex05', page: 'textbook' },
+    { type: 'hint-opened', exercise: 'pqp03-ex05', hint: 2 },
+    { type: 'hint-opened', exercise: 'pqp03-ex05', hint: 1 },
+    { type: 'hint-opened', exercise: 'pqp03-ex05', hint: 2 },
+    { type: 'exercise-submitted', exercise: 'pqp03-ex05', passed: 0, total: 1, failed: ['(b) The proof …'] },
+    { type: 'demo-opened', workbook: 'pqp03-tour' },                 // not about an exercise: ignored
+    { type: 'exercise-submitted', exercise: 'bad.id', passed: 1, total: 1 },   // unsafe id: ignored
+    { type: 'exercise-opened', exercise: 'pqp03-ex07' },
+  ] });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body, { accepted: 6, ignored: 2 });
+
+  let p = (await carol('GET', '/api/progress')).body.progress;
+  assert.deepEqual(Object.keys(p).sort(), ['pqp03-ex05', 'pqp03-ex07']);
+  assert.equal(p['pqp03-ex05'].status, 'attempted');
+  assert.deepEqual(p['pqp03-ex05'].hints, [1, 2], 'each hint counted once');
+  assert.equal(p['pqp03-ex05'].submissions, 1);
+  assert.deepEqual(p['pqp03-ex05'].lastSubmission.failed, ['(b) The proof …']);
+  assert.equal(p['pqp03-ex07'].status, 'opened');
+
+  // A passing submission solves it; a later worse one does not undo that
+  await carol('POST', '/api/progress/events', { events: [
+    { type: 'exercise-submitted', exercise: 'pqp03-ex05', passed: 1, total: 1, failed: [] }] });
+  const solvedAt = (await carol('GET', '/api/progress')).body.progress['pqp03-ex05'].solvedAt;
+  await carol('POST', '/api/progress/events', { events: [
+    { type: 'exercise-submitted', exercise: 'pqp03-ex05', passed: 0, total: 1, failed: ['x'] },
+    { type: 'exercise-solved', exercise: 'pqp03-ex07', proof: 'Substitute H H = 1' }] });
+  p = (await carol('GET', '/api/progress')).body.progress;
+  assert.equal(p['pqp03-ex05'].status, 'solved');
+  assert.equal(p['pqp03-ex05'].solvedAt, solvedAt, 'solved at the first full pass');
+  assert.equal(p['pqp03-ex05'].submissions, 3);
+  assert.equal(p['pqp03-ex05'].bestPassed, 1);
+  assert.equal(p['pqp03-ex05'].lastSubmission.passed, 0);
+  assert.deepEqual(p['pqp03-ex07'].goalsSolved, ['Substitute H H = 1']);
+
+  // It is stored on the user document, and only that user's
+  const u = await db.collection('users').findOne({ 'identities.subject': 'carol' });
+  assert.equal(u.progress['pqp03-ex05'].submissions, 3);
+  assert.deepEqual((await bob('GET', '/api/progress')).body, { progress: {} });
+
+  // Malformed requests
+  assert.equal((await carol('POST', '/api/progress/events', { events: 'no' })).status, 400);
+  assert.equal((await carol('POST', '/api/progress/events', { events: Array(201).fill({}) })).status, 413);
+});

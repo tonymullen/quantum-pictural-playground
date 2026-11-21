@@ -6,29 +6,39 @@
  *   │ statement …                                              │
  *   │ You're done when: …                                      │
  *   │ Proof “…”: ✓ Solved / what is still missing              │
+ *   │ [Submit]  3 of 4 checks pass  ✓ … ✗ … (what is missing)  │
+ *   │ Not checked by the computer: …                           │
  *   │ 📖 Read it in the textbook — the hints are there          │
  *   └──────────────────────────────────────────────────────────┘
  *
  * The exercise comes with the workbook (Session.current.exercise) and stays
  * with any copy saved from it. Proofs with a goal (ProofDocument.goal) show
  * their progress live; solving one is logged (Activity).
+ *
+ * Exercises with `checks` get a Submit button: the grader (ExerciseGrader)
+ * runs them on the work as it is now and says, for each, whether it passes
+ * and if not what is still missing. `ungraded` lists the parts it cannot
+ * check. Each submission is logged.
  */
 import Session from '../../workbooks/WorkbookSession.js';
 import DocumentStore from '../DocumentStore.js';
 import Activity from '../../core/Activity.js';
 import { renderMiniMarkup } from '../../core/MiniMarkup.js';
+import { gradeExercise } from '../../core/ExerciseGrader.js';
 
 export const LEVELS = { 1: '★ Warm-up', 2: '★★ Practice', 3: '★★★ Challenge' };
 
 export default class ExercisePanel {
-  static get typeName() { return 'Exercise'; }
+  static get typeName() { return 'Exercise Area'; }
 
   constructor(containerEl) {
     this.container = containerEl;
     this.el = document.createElement('div');
     this.el.className = 'exercise-panel';
     this.container.appendChild(this.el);
-    this._onChange = () => this._schedule();
+    this._grade = null;          // the last submission's results, kept until the exercise changes
+    this._gradeFor = null;
+    this._onChange = () => { if (this._grade) this._grade.stale = true; this._schedule(); };
     Session.onChange(this._onChange);
     DocumentStore.onAnyChange(this._onChange);
     DocumentStore.onListChange(this._onChange);
@@ -77,6 +87,7 @@ export default class ExercisePanel {
         Activity.log('exercise-solved', { exercise: ex.id, proof: p.name });
       } else if (!st.solved) ExercisePanel._solved.delete(key);
     }
+    if (ex.checks && ex.checks.length) this._renderSubmit(ex);
     if (ex.book && /^textbook\/[\w./#-]+$/.test(ex.book)) {
       const a = document.createElement('a');
       a.className = 'exercise-book'; a.href = ex.book; a.target = '_blank'; a.rel = 'noopener';
@@ -84,6 +95,81 @@ export default class ExercisePanel {
       a.addEventListener('click', () => Activity.log('exercise-book-opened', { exercise: ex.id }));
       el.appendChild(a);
     }
+  }
+
+  /** The Submit button, the last submission's results, and what is not auto-graded. */
+  _renderSubmit(ex) {
+    if (this._gradeFor !== ex.id) { this._grade = null; this._gradeFor = ex.id; }
+    const box = document.createElement('div');
+    box.className = 'exercise-grade';
+    const bar = document.createElement('div');
+    bar.className = 'exercise-grade-bar';
+    const btn = document.createElement('button');
+    btn.className = 'exercise-submit';
+    btn.textContent = this._grade ? 'Submit again' : 'Submit';
+    btn.title = 'Check your work against this exercise';
+    btn.addEventListener('click', () => this.submit());
+    bar.appendChild(btn);
+    const g = this._grade;
+    if (g) {
+      const all = g.passed === g.total;
+      bar.appendChild(this._span(all ? `✓ All ${g.total} checks pass` : `${g.passed} of ${g.total} checks pass`,
+        'exercise-grade-score ' + (all ? 'solved' : 'open')));
+      if (g.stale) bar.appendChild(this._span('· changed since', 'exercise-dim'));
+    }
+    box.appendChild(bar);
+    if (g) {
+      const ul = document.createElement('ul');
+      ul.className = 'exercise-grade-list';
+      for (const r of g.results) {
+        const li = document.createElement('li');
+        li.className = r.ok ? 'ok' : 'fail';
+        li.append(this._span(r.ok ? '✓' : '✗', 'exercise-grade-mark'), this._span(r.label, 'exercise-grade-label'));
+        if (r.detail) li.append(this._span(r.ok ? ` (${r.detail})` : ` — ${r.detail}`, 'exercise-grade-detail'));
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+    if (ex.ungraded && ex.ungraded.length) {
+      const u = document.createElement('div');
+      u.className = 'exercise-ungraded';
+      u.appendChild(this._span('Not checked by the computer: ', 'exercise-dim'));
+      u.appendChild(document.createTextNode(ex.ungraded.join('; ')));
+      box.appendChild(u);
+    }
+    this.el.appendChild(box);
+  }
+
+  /** Grade the work as it is now (also used by tests and drives). */
+  submit() {
+    const ex = Session.current.exercise;
+    if (!ex || !ex.checks) return null;
+    const g = gradeExercise(ex.checks, { store: DocumentStore, formulas: ExercisePanel.writtenFormulas() });
+    this._grade = { ...g, stale: false };
+    this._gradeFor = ex.id;
+    Activity.log('exercise-submitted', { exercise: ex.id, passed: g.passed, total: g.total,
+      failed: g.results.filter(r => !r.ok).map(r => r.label) });
+    this.render();
+    return g;
+  }
+
+  /**
+   * What the student has written in Dirac Formula Editors: each editor's own
+   * expression (if they typed it, not Generate) for its linked document, and
+   * every saved formula (not tied to a document).
+   */
+  static writtenFormulas() {
+    const out = [];
+    const walk = n => {
+      if (!n) return;
+      if (n.type === 'split') { n.children.forEach(walk); return; }
+      const st = n.state;
+      if (n.editorType !== 'Dirac Formula Editor' || !st) return;
+      if (st.authored && st.text) out.push({ docId: st.docId || null, text: st.text });
+      for (const f of st.formulas || []) out.push({ docId: null, text: f });
+    };
+    walk(Session._layout && Session._layout.serialize());
+    return out;
   }
 
   _p(text, cls) { const p = document.createElement('p'); p.className = cls; p.textContent = text; return p; }

@@ -313,14 +313,19 @@ export default class EquationEditor {
     badge.className = `equation-badge ${cls}`;
     badge.textContent = cls === 'ok' ? '✓' : cls === 'fail' ? '✗' : '?';
     badge.title = result.hint;
-    const note = document.createElement('input');
+    // A textarea so a long rule wraps onto several lines; Enter still ends editing.
+    const note = document.createElement('textarea');
     note.className = 'equation-note';
+    note.rows = 1;
     note.placeholder = 'rule…';
     note.value = st.note;
     note.title = 'The rule used in this step (a note; not checked)';
-    note.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') note.blur(); });
-    note.addEventListener('change', () => this.proof.setNote(i, note.value.trim()));
+    const fit = () => { note.style.height = 'auto'; if (note.scrollHeight) note.style.height = `${note.scrollHeight}px`; };
+    note.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); note.blur(); } });
+    note.addEventListener('input', fit);
+    note.addEventListener('change', () => this.proof.setNote(i, note.value.replace(/\s+/g, ' ').trim()));
     box.append(rel, badge, note);
+    requestAnimationFrame(fit);   // scrollHeight is 0 until the box is in the document
     return box;
   }
 

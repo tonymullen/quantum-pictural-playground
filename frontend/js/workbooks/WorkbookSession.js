@@ -10,6 +10,7 @@
  * Workbooks". A workbook from My Workbooks can be saved in place.
  */
 import DocumentStore from '../editors/DocumentStore.js';
+import Activity from '../core/Activity.js';
 import { captureWorkbook, openWorkbookDocuments } from './Workbook.js';
 import { DemoStore, LocalWorkbookStore, RemoteWorkbookStore } from './WorkbookStores.js';
 
@@ -75,6 +76,7 @@ const Session = {
       const { layout } = openWorkbookDocuments(wb);
       this._layout.loadLayout(layout || this._layout.constructor.defaultSpec());
       this.current = { name: wb.name, description: wb.description || '', origin, storeId, exercise: wb.exercise || null };
+      if (wb.exercise && wb.exercise.id) Activity.log('exercise-opened', { exercise: wb.exercise.id, origin });
     } finally {
       this._loading = false;
       this.dirty = false;

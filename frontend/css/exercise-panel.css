@@ -25,3 +25,21 @@
 .exercise-dim { color: var(--text-secondary); font-style: italic; }
 .exercise-book { display: inline-block; margin-top: 4px; color: var(--accent); text-decoration: none; }
 .exercise-book:hover { text-decoration: underline; }
+.exercise-grade { margin: 10px 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-secondary); max-width: 70ch; }
+.exercise-grade-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.exercise-submit {
+  padding: 3px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+  color: #fff; background: var(--accent-dim, #0e639c); border: 1px solid var(--accent); border-radius: var(--radius-sm);
+}
+.exercise-submit:hover { background: var(--accent); }
+.exercise-grade-score { font-size: 12px; font-weight: 600; }
+.exercise-grade-score.solved { color: #b5e0a0; }
+.exercise-grade-score.open { color: var(--text-bright); }
+.exercise-panel .exercise-grade-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; }
+.exercise-grade-list li { margin: 3px 0; padding-left: 18px; text-indent: -18px; }
+.exercise-grade-mark { display: inline-block; width: 18px; text-indent: 0; font-weight: bold; }
+.exercise-grade-list li.ok .exercise-grade-mark { color: #6a9955; }
+.exercise-grade-list li.fail .exercise-grade-mark { color: #f44747; }
+.exercise-grade-list li.ok .exercise-grade-detail { color: var(--text-secondary); }
+.exercise-grade-list li.fail .exercise-grade-detail { color: var(--text-secondary); }
+.exercise-ungraded { margin-top: 8px; font-size: 12px; }

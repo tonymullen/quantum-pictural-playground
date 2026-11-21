@@ -14,7 +14,7 @@ import Config from './Config.js';
 import diagramToIR from './DiagramToIR.js';
 import contractIR from './ContractIR.js';
 import classify from './Classify.js';
-import symbolicPrint from './SymbolicPrint.js';
+import symbolicPrint, { symbolNote } from './SymbolicPrint.js';
 import Tensor from './Tensor.js';
 import { scalarLabel } from './CircuitToIR.js';
 
@@ -46,6 +46,7 @@ export function irToDirac(ir) {
   const parts = [];
   const symbolicPre = [];          // symbolic numbers, written in front: λ f
   const infoParts = [];
+  const symbolNames = [];          // symbols across all components, for one note
 
   for (const comp of components) {
     const { tensor, symbolic, reason } = contractIR(comp);
@@ -63,7 +64,8 @@ export function irToDirac(ir) {
     // A symbolic number (λ, or ⟨π|ψ⟩): no wires in or out, so it multiplies the rest
     if (!tensor && !comp.inputBoundary.length && !comp.outputBoundary.length && compResult.latex) {
       symbolicPre.push(compResult);
-      if (compResult.info) infoParts.push(compResult.info);
+      if (compResult.symbols) symbolNames.push(...compResult.symbols);
+      else if (compResult.info) infoParts.push(compResult.info);
       continue;
     }
     // Fold recognition scalar into the global prefactor
@@ -71,7 +73,8 @@ export function irToDirac(ir) {
       scalarPrefactor = C.mul(scalarPrefactor, compResult.scalar);
     }
     parts.push(compResult);
-    if (compResult.info) infoParts.push(compResult.info);
+    if (compResult.symbols) symbolNames.push(...compResult.symbols);
+    else if (compResult.info) infoParts.push(compResult.info);
   }
 
   // Fold a leftover scalar into a factor that is printed as a sum of basis
@@ -117,6 +120,7 @@ export function irToDirac(ir) {
       : (C.isZero(scalarPrefactor) ? '0' : _complexToLatex(scalarPrefactor)) + ' \\cdot ' + (all.length > 1 ? '(' + annotatedParts + ')' : annotatedParts);
   }
 
+  const names = [...new Set(symbolNames)].sort();
   const cats = all.map(p => p.category);
   const overallCat = all.length === 0 ? 'C'
     : cats.includes('D') ? 'D' : cats.includes('F') ? 'F'
@@ -124,8 +128,12 @@ export function irToDirac(ir) {
   const reasons = all.map(p => p.reason).filter(Boolean);
   const overallReason = all.length === 0
     ? (C.isZero(scalarPrefactor) ? 'Evaluates to zero' : 'Scalar')
-    : reasons.length <= 1 ? (reasons[0] || '') : all.length + ' components';
+    : reasons.length <= 1 ? (reasons[0] || '')
+    : cats.every(c => c === 'F') && names.length ? symbolNote(names)
+    : all.length + ' components';
 
+  // One note for every symbol in the diagram, first (not one per component)
+  if (names.length) infoParts.unshift(symbolNote(names));
   const info = infoParts.join(' | ');
   return { latex, info, category: overallCat, reason: overallReason, tensor: null, ir, annotated, links };
 }
@@ -211,8 +219,8 @@ function _translateComponent(tensor, cl, comp) {
   if (!tensor) {
     // Symbolic: generate latex from node labels + structure
     const sp = symbolicPrint(comp);
-    const info = sp.assumptions.length ? sp.assumptions.join('; ') : '';
-    return { latex: sp.latex, isSum: !!sp.isSum, info, category: 'F',
+    const info = symbolNote(sp.symbols);
+    return { latex: sp.latex, isSum: !!sp.isSum, info, symbols: sp.symbols, category: 'F',
       reason: info || 'Symbolic expression' };
   }
   switch (cl.category) {

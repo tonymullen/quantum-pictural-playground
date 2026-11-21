@@ -9,6 +9,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
   <script type="module" src="js/book.js"></script>
 </head>
 <body>
@@ -43,7 +44,9 @@
         state, effect, number and wire.</li>
       <li><strong>Wire</strong> by dragging from a port’s handle to another port. There are no tool modes:
         dragging a node moves it, and dragging a handle wires it.</li>
-      <li><strong>Rename</strong> a node by double-clicking it. Change a box’s number of inputs and outputs in
+      <li><strong>Rename</strong> a node by double-clicking it. The label may be typed in LaTeX:
+        <code>\psi</code> becomes ψ, <code>\pi/2</code> becomes π/2, <code>1/\sqrt{2}</code> becomes 1/√2 and
+        <code>f_1</code> becomes f₁. Change a box’s number of inputs and outputs in
         the inspector, which shows the selected node.</li>
       <li><strong>Select</strong> by clicking, or by Shift-clicking to add to the selection, or by dragging a
         rectangle. Delete the selection with <kbd>Del</kbd> or <span class="ui">🗑</span>. Undo with
@@ -56,8 +59,10 @@
     <h3>The Dirac Formula Editor (bottom left)</h3>
     <p>This editor is linked to a diagram, chosen in its menu. <span class="ui">Generate</span> writes the
       diagram in Dirac notation. <span class="ui">Verify</span> checks a formula you have typed against the
-      diagram. Press Generate now and you get $\langle \pi | f | \psi \rangle$. What this notation means
-      is the last section of this chapter.</p>
+      diagram. Press Generate now and you get $\langle \pi | f | \psi \rangle$, and the bar below shows
+      ✓: ψ, f and π are symbols, so the Playground checks the formula with random choices of them, the same
+      on both sides, as its proof checker does (more on symbols in the box below). What this notation means is
+      the last section of this chapter.</p>
 
     <h3>The Diagram Equation Editor (right)</h3>
     <p>A <em>proof</em> is a row of diagrams, $D_1, D_2, \ldots$. Between each pair is a relation, $=$ or
@@ -75,8 +80,7 @@
       <li><span class="ui">▤ Workbooks</span> opens the Workbook Browser. This workbook is a Demo, so it is
         read-only: if you change it, <span class="ui">Save a copy…</span> keeps your version in My
         Workbooks.</li>
-      <li>Each exercise has a <strong>starter workbook</strong> with an <span class="ui">Exercise</span>
-        panel showing the task. The hints are here in the book.</li>
+      <li>Each exercise has a <strong>starter workbook</strong> with an <span class="ui">Exercise Area</span> showing the task. The hints are here in the book.</li>
     </ul>
 
     <div class="box try">
@@ -84,7 +88,7 @@
       <p>In the Diagram Editor, drag the box f somewhere else. The Dirac formula doesn’t change: the
         Playground, like PQP, cares only about what is connected to what. In the proof on the right, step
         $D_2$ is $D_1$ with f moved, and the checker accepts $D_1 = D_2$. Now split the Dirac panel in two,
-        and switch one half to the <span class="ui">Numbers</span> editor. It has nothing to show yet,
+        and switch one half to the <span class="ui">Numbers Editor</span>. It has nothing to show yet,
         because f is a symbol rather than a particular matrix.</p>
     </div>
 
@@ -109,7 +113,7 @@
         every diagram means something definite, so the Playground can compute with it and check
         equations.</p>
       <p>A box whose label is a symbol, like f, stands for an arbitrary linear map of the right shape. When
-        the checker meets one, it tries random choices; Exercise 3.10 looks at what that does and does not
+        the proof checker or the Dirac editor’s Verify meets one, it tries random choices; Exercise 3.10 looks at what that does and does not
         show. A state or effect labelled 0, 1, + or − is a particular basis vector, and a number node whose
         label reads as a number (2, 1/2, 0, 1/√2, −i) is that number.</p>
     </div>
@@ -318,7 +322,7 @@
     <h2 id="exercises" data-nav="Exercises">Exercises</h2>
     <p>Each exercise has a starter workbook. Open it with the button, or find it under
       <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 3 · Processes as diagrams ▸ Exercises</span>. Its
-      <span class="ui">Exercise</span> panel repeats the task. Save a copy if you want to keep your work.</p>
+      <span class="ui">Exercise Area</span> repeats the task. Save a copy if you want to keep your work.</p>
 
     <section class="exercise" data-exercise="pqp03-ex01">
       <details class="hint" data-n="1"><summary>Hint 1</summary>

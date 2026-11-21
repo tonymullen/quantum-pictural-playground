@@ -43,7 +43,7 @@
   "children": [
    {
     "type": "leaf",
-    "editorType": "Exercise",
+    "editorType": "Exercise Area",
     "state": {}
    },
    {
@@ -79,6 +79,23 @@
   "level": 1,
   "statement": "In the diagram **f ⊗ g**, put two boxes f and g side by side, each on its own wire. In the diagram **g ∘ f** (choose it in the top panel's diagram menu), wire f's output into g's input, with g above f.\n\nTick **∘⊗** in the Diagram Editor's bar to see each diagram as layers composed in sequence, with pieces side by side in a layer. Then Generate each one in the Dirac Formula Editor (it follows the diagram chosen in its menu).",
   "done": "Generate gives $f \\otimes g$ for the first and $g\\,f$ for the second, and the ∘⊗ view shows one layer with a ⊗ in it, and two layers joined by ∘.",
-  "book": "textbook/ch03.html#ex-3-2"
+  "book": "textbook/ch03.html#ex-3-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "f ⊗ g",
+    "equals": "f \\otimes g",
+    "label": "“f ⊗ g” is f and g side by side"
+   },
+   {
+    "kind": "diagram",
+    "doc": "g ∘ f",
+    "equals": "g f",
+    "label": "“g ∘ f” is f, then g"
+   }
+  ],
+  "ungraded": [
+   "what the ∘⊗ view shows"
+  ]
  }
 }

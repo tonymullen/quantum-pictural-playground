@@ -21,8 +21,17 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Learning Quantum Picturalism** (`frontend/textbook/`, linked from the app bar as 📖 Textbook): a tutorial course following PQP chapter by chapter from Chapter 3, written for the Playground. Chapter 3 is done; the curriculum for the rest is in `docs/curriculum-outline.md`
 - **Figures are live**: drawn from the demo workbooks by the app's own drawing code. **Exercise statements** come from their starter workbooks, so the book and the app always agree; the book adds graded hints (no solutions)
 - **Two notations** boxes connect the pictures to Dirac notation (and later density matrices) term by term, each correspondence cited; every citation was checked against its source (`textbook/js/bib.js`, `textbook/references.html`)
-- **Exercise starters**: one workbook per exercise (Demos ▸ Textbook ▸ Chapter N ▸ Exercises), with an **Exercise** panel showing the task. A proof can be an exercise **goal**: its given first and last steps are locked, and it is solved when every step checks, the chain proves the goal's relation (= is not met by ≈), there are enough steps in between, and each step names its rule
-- **Activity**: opening a hint or a starter and solving an exercise are recorded as events (`js/core/Activity.js`), ready for the backend to log student activity
+- **Exercise starters**: one workbook per exercise (Demos ▸ Textbook ▸ Chapter N ▸ Exercises), with an **Exercise Area** showing the task. A proof can be an exercise **goal**: its given first and last steps are locked, and it is solved when every step checks, the chain proves the goal's relation (= is not met by ≈), there are enough steps in between, and each step names its rule
+- **Submit and auto-grading**: each exercise lists what a computer can check (`checks` in `tools/textbook/chNN.mjs`). **Submit** in the Exercise Area runs them on the work as it is (`js/core/ExerciseGrader.js`) and shows ✓ or ✗ for each, with what is still missing (never the answer). The checks:
+  - a diagram is exactly a given Dirac formula, optionally built from given states and effects;
+  - one of the student's own formulas is exactly a diagram, optionally with or without ⊗;
+  - a proof checks (or fails), claims =, still starts from the given diagram, ends with a given one, or names its rules;
+  - a goal proof is solved;
+  - a circuit has a new column;
+  - a proof of the student's own, using only symbols or a concrete piece, checks.
+
+  Explanations and proofs on paper are listed as not checked (`ungraded`)
+- **Activity**: opening a hint or a starter, solving an exercise and each Submit (with its score) are recorded as events (`js/core/Activity.js`). With a backend, they are sent to it in batches (`js/core/ProgressSync.js`; kept and retried if a send fails) and kept as the student's **progress** on their user record: each exercise opened, hints seen, submissions and best score, and when it was solved (see `backend/README.md`)
 
 ### Workbooks
 - **A workbook** is what you save: its circuits, diagrams and proofs, the links between them, and the panel layout (with each panel's state)
@@ -67,7 +76,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Bottom-to-top flow** (PQP convention): inputs from below, outputs above.
   "↑ time" indicator in the canvas corner.
 - **No tool modes** — drag port handles to wire, drag nodes to move, 🗑 deletes the selection. Pan (Alt+drag), Zoom (scroll).
-- **Inspector** — edit the selected node's label/phase and its number of input/output legs
+- **Inspector** — edit the selected node's label/phase and its number of input/output legs. Labels may be typed in LaTeX, previewed as you type and stored as Unicode (`js/core/LatexSymbols.js`): `\psi` → ψ, `\pi/2` → π/2, `1/\sqrt{2}` or `\frac{1}{\sqrt{2}}` → 1/√2, `f_1` → f₁, `U^\dagger` → U†
 - **Spider legs** — wires between two spiders are legs (direction-free, by flexsymmetry): drawn straight between the dots, added on demand, and removed together with the wire
 - **Phase/label editing** — double-click any node
 - **Palette sidebar**, **multiple diagrams**, **undo/redo** (Cmd/Ctrl+Z)
@@ -76,14 +85,14 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 ### Dirac Formula Editor
 - LaTeX textarea with **live KaTeX rendering** and snippet buttons
 - **Linked to diagrams** — dropdown selector for which diagram to sync with
-- **Generate** — diagram → Dirac expression (per-component, with recognition)
-- **Verify** — student expression vs diagram: ✓ Equivalent / ✗ Not equivalent
+- **Generate** — diagram → Dirac expression (per-component, with recognition). A symbolic component is written as a short product (g f |ψ⟩) when that is right, and otherwise in layers, one ⊗ layer per box, with SWAPs where wires cross and cups and caps as Σᵢ|ii⟩ and Σᵢ⟨ii|. Each form is checked against the diagram before it is offered
+- **Verify** — student expression vs diagram: ✓ Equivalent / ✗ Not equivalent. Symbols (f, ψ, π, α) are checked by random substitution, the same on both sides, as in the proof checker
 - **Never overwrites student work** — generated forms shown as suggestions
 - **Quantum processes in two notations, side by side** — a doubled diagram (or a circuit that measures) is written both the familiar way, `ρ ↦ Σ K ρ K†` (or, for a state, its density operator), and in PQP's doubled notation, `Σᵢ |i⟩ ⊗ ⟨i|̂` with `\widehat{f}` = f̄ ⊗ f wire by wire. **Write in** chooses which goes in the editor; either is verified. A classical (thin) wire is a diagonal `|i⟩⟨i|` in the familiar form and a single index in PQP's. Every generated expression is checked against the diagram before it is shown; teleportation comes out as `ρ ↦ ρ` and `\widehat{I}`
 - **Sums over a basis** — `\sum_{i,j} …` (kets and bras labelled i, j take 0 and 1), for diagrams with a Σ and in processes
 
 ### Numbers
-- **A Numbers panel** (any panel's editor menu) shows what a circuit, diagram — or the nodes selected in a diagram — is in numbers: its matrix as a colour map (brightness = size, colour = phase; hover a cell for its value), whether it is unitary or causal, the **Born-rule probabilities** of a state as bars, its **density operator** in the doubled picture (and the probabilities of its classical outcomes), and a **Bloch sphere** for one qubit (pure on the surface, mixed inside)
+- **A Numbers Editor** (any panel's editor menu) shows what a circuit, diagram — or the nodes selected in a diagram — is in numbers: its matrix as a colour map (brightness = size, colour = phase; hover a cell for its value), whether it is unitary or causal, the **Born-rule probabilities** of a state as bars, its **density operator** in the doubled picture (and the probabilities of its classical outcomes), and a **Bloch sphere** for one qubit (pure on the surface, mixed inside)
 
 ### Linking the views
 - **Hover a term** of a generated Dirac expression and the diagram nodes (and circuit step) it comes from light up; hover a node or a gate and its term lights up
@@ -241,7 +250,7 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 | Measure | Drag the meter onto a wire. After it the wire is classical (double line): a gate dropped there is refused, but • / ∘ on it classically controls the other gates of its step. A classical wire ends open (read the bit), 0 / 1 (post-select), or ⏚ (delete) |
 | Move / remove | Drag a placed gate; drag it off the circuit to remove it |
 | Select / delete | Click a gate or a qubit label (q0, q1, …), then 🗑 or **Delete** |
-| Phase of Z(θ), X(θ) | Select the gate, type in the inspector's **Phase** field (π/8, −π/2, α, …) |
+| Phase of Z(θ), X(θ) | Select the gate, type in the inspector's **Phase** field (π/8, −π/2, α, …; LaTeX such as `\pi/8` works too) |
 | Inputs / outputs | Pickers at each end of a wire: open, \|0⟩, \|1⟩, \|+⟩, \|−⟩ (outputs: post-selected effects, or ⏚ discard) |
 | Qubits | **＋ Qubit**; select a qubit label + 🗑 to remove |
 | View | Circuit (time →) or Algebraic (time ←) |

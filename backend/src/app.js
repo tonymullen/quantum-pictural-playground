@@ -6,6 +6,7 @@
 import express from 'express';
 import { authMiddleware, publicUser } from './auth.js';
 import { workbooksRouter } from './workbooks.js';
+import { progressRouter } from './progress.js';
 
 /**
  * CORS: a browser page from an allowed origin may call the API, with
@@ -44,6 +45,7 @@ export function createApp({ db, config }) {
   api.use(authMiddleware({ db, config }));
   api.get('/me', (req, res) => res.json({ user: publicUser(req.user), authMode: config.authMode }));
   api.use('/workbooks', workbooksRouter({ db }));
+  api.use('/progress', progressRouter({ db }));
   api.use((req, res) => res.status(404).json({ error: 'No such API route' }));
   api.use((err, req, res, next) => {          // eslint-disable-line no-unused-vars
     if (err.type === 'entity.too.large') return res.status(413).json({ error: 'That workbook is too large to save' });

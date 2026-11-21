@@ -38,8 +38,9 @@ export default function classify(tensor, symbolic, ir, contractReason = '') {
       const isSpider = n.kind === 'z-spider' || n.kind === 'x-spider';
       symNames.push(isSpider ? `phase ${n.label}` : (n.label || n.kind));
     }
-    const desc = symNames.length
-      ? `Symbolic: no matrix given for ${symNames.join(', ')}`
+    const names = [...new Set(symNames)].sort();
+    const desc = names.length
+      ? `${names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]} ${names.length === 1 ? 'is a symbol' : 'are symbols'} (checked with random values)`
       : 'Contains symbolic generators';
     return { category: 'F', reason: desc };
   }

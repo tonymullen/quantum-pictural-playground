@@ -4,6 +4,8 @@
  * Registers editor types, builds the app bar and the Blender-style layout,
  * and opens the "Getting started" demo workbook.
  */
+import apiBase from './core/ApiBase.js';
+import { connectProgress } from './core/ProgressSync.js';
 import EditorRegistry from './editors/EditorRegistry.js';
 import DiagramEditor from './editors/DiagramEditor/DiagramEditor.js';
 import DiracEditor from './editors/DiracEditor/DiracEditor.js';
@@ -85,14 +87,8 @@ Session.attach(layout);
 //   ?open=<path>.json   a workbook file served with the app (e.g. a test fixture)
 //   otherwise           the Getting started demo
 const params = new URLSearchParams(location.search);
-/** The backend's API (config.js), or null for none. */
-function apiBase() {
-  const c = (window.QPP_CONFIG || {}).apiBase;
-  if (c === false) return null;
-  if (typeof c === 'string' && c) return c;
-  return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:8080/api' : null;
-}
-await Session.connectServer({ baseUrl: apiBase() });   // My Workbooks on the backend, if there is one
+// My Workbooks on the backend, and the student's progress recorded there, if there is one
+if (await Session.connectServer({ baseUrl: apiBase() })) connectProgress(apiBase());
 try {
   const file = params.get('open');
   if (file && /^[\w./-]+\.json$/.test(file) && !file.startsWith('/') && !file.includes('..')) {

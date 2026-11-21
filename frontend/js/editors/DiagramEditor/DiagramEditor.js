@@ -3,6 +3,7 @@
  * Composes DiagramToolbar + DiagramCanvas + palette sidebar.
  * Supports multiple diagrams via DocumentStore.
  */
+import { latexToUnicode } from '../../core/LatexSymbols.js';
 import DiagramCanvas from './DiagramCanvas.js';
 import DiagramToolbar from './DiagramToolbar.js';
 import { rulesFor } from './Rewrites.js';
@@ -215,6 +216,13 @@ export default class DiagramEditor {
 
   /* ---- Inspector: label + leg counts of the selected node ---- */
 
+  /** While a label with LaTeX in it is being typed, show what it will become. */
+  _showLabelPreview() {
+    const v = this.inspLabel.value.trim(), u = latexToUnicode(v);
+    this.inspLabelPreview.hidden = !v || u === v;
+    this.inspLabelPreview.textContent = `→ ${u}`;
+  }
+
   _buildInspector() {
     const el = document.createElement('div');
     el.className = 'diagram-inspector';
@@ -230,19 +238,30 @@ export default class DiagramEditor {
     this.inspLabel = document.createElement('input');
     this.inspLabel.type = 'text';
     this.inspLabel.spellcheck = false;
+    // LaTeX is welcome (\\psi, \\pi/2, 1/\\sqrt{2}, f_1, U^\\dagger): it is stored as Unicode
+    this.inspLabel.placeholder = 'e.g. f, \\psi, \\pi/2';
+    this.inspLabel.title = 'Label. You can type LaTeX: \\psi → ψ, \\alpha → α, \\pi/2 → π/2, 1/\\sqrt{2} → 1/√2, f_1 → f₁, U^\\dagger → U†';
+    this.inspLabel.addEventListener('input', () => this._showLabelPreview());
     this.inspLabel.addEventListener('change', () => {
       const n = this._inspNode();
-      if (n) this.canvas.setLabel(n, this.inspLabel.value.trim());
+      const label = latexToUnicode(this.inspLabel.value.trim());
+      this.inspLabel.value = label;
+      this._showLabelPreview();
+      if (n) this.canvas.setLabel(n, label);
     });
     this.inspLabel.addEventListener('keydown', e => {
       e.stopPropagation();
       if (e.key === 'Enter') { this.inspLabel.blur(); this.canvas.canvas.focus({ preventScroll: true }); }
       if (e.key === 'Escape') {
-        const n = this._inspNode(); this.inspLabel.value = n ? n.label : '';
+        const n = this._inspNode(); this.inspLabel.value = n ? n.label : ''; this._showLabelPreview();
         this.inspLabel.blur(); this.canvas.canvas.focus({ preventScroll: true });
       }
     });
     this.inspLabelWrap.appendChild(this.inspLabel);
+    this.inspLabelPreview = document.createElement('span');
+    this.inspLabelPreview.className = 'insp-latex-preview';
+    this.inspLabelPreview.hidden = true;
+    this.inspLabelWrap.appendChild(this.inspLabelPreview);
     el.appendChild(this.inspLabelWrap);
 
     const stepper = (name, get, set) => {
@@ -368,7 +387,7 @@ export default class DiagramEditor {
       for (const b of this.inspLeg.querySelectorAll('button')) b.classList.toggle('on', (b.dataset.thick === 'true') === t);
     }
     if (document.activeElement !== this.inspLabel || this._inspNodeId !== n.id) {
-      this.inspLabel.value = n.label;
+      this.inspLabel.value = n.label; this._showLabelPreview();
     }
     this._inspNodeId = n.id;
     const isSpider = n.type.key === 'z-spider' || n.type.key === 'x-spider';

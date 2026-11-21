@@ -32,6 +32,8 @@ import { captureWorkbook, openWorkbookDocuments, summaryText } from '../js/workb
 import { DemoStore, LocalWorkbookStore } from '../js/workbooks/WorkbookStores.js';
 import { parseScalarLabel } from '../js/core/ScalarLabel.js';
 import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
+import { latexToUnicode } from '../js/core/LatexSymbols.js';
+import { gradeExercise } from '../js/core/ExerciseGrader.js';
 import { copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
 const out = document.getElementById('out');
@@ -1988,7 +1990,7 @@ log('\n=== X5: Exercise workbooks keep their exercise ===');
 {
   DocumentStore.clear();
   const ex = { id: 'pqp03-ex99', chapter: 3, number: '3.99', title: 'T', level: 2, statement: 's', done: 'd', book: 'textbook/ch03.html#ex-3-99' };
-  const wb = captureWorkbook({ name: 'W', exercise: ex }, { type: 'leaf', editorType: 'Exercise', state: {} });
+  const wb = captureWorkbook({ name: 'W', exercise: ex }, { type: 'leaf', editorType: 'Exercise Area', state: {} });
   assert(wb.exercise && wb.exercise.number === '3.99' && wb.exercise !== ex, 'captureWorkbook copies the exercise');
   assert(!('exercise' in captureWorkbook({ name: 'W' }, null)), 'and a workbook that is not an exercise has none');
   const html = renderMiniMarkup('Hello **there** <script>alert(1)</script>\n\n- one\n- two');
@@ -2011,6 +2013,134 @@ log('\n=== X6: Every textbook exercise starter opens, and its goals are true ===
     for (const p of DocumentStore.list('proof')) if (p.goal) { goals++; if (p.checkAll().status !== 'ok' || p.goalStatus().solved) bad.push(`${item.id}: ${p.name}`); }
   }
   assert(list.length >= 10 && goals >= 2 && !bad.length, `${list.length} exercise starters; ${goals} goals, each true and not yet solved${bad.length ? '; bad: ' + bad.join(', ') : ''}`);
+}
+
+log('\n=== X7: Verify checks a formula against a diagram with symbols ===');
+{
+  const sym = (build, latex) => {
+    const d = new DiagramDocument('x7'); build(d);
+    const sc = new SyncController(d);
+    if (latex === undefined) { latex = sc.generateDirac().latex; sc.onDiracChanged(latex, false); }
+    else sc.onDiracChanged(latex);
+    sc.verifyNow();
+    return { latex, state: sc.state, hint: sc.lastVerifyResult.hint };
+  };
+  const tour = d => { const s = addN(d, NT.STATE, 100, 300, { label: 'ψ' }), f = addN(d, NT.MORPHISM, 100, 200, { label: 'f' }), e = addN(d, NT.EFFECT, 100, 100, { label: 'π' }); w(d, s, 0, f, 0); w(d, f, 0, e, 0); };
+  let r = sym(tour);
+  assert(r.state === 'synced' && /random values of f, π, ψ/.test(r.hint), `π∘f∘ψ: the generated ${r.latex} verifies (${r.hint})`);
+  { const d = new DiagramDocument('x7n'); tour(d); const g = diagramToDirac(d);
+    assert(g.info === 'f, π and ψ are symbols (checked with random values)' && g.reason === g.info, `one note for the symbols: “${g.info}”`); }
+  r = sym(tour, '\\langle \\psi | f | \\pi \\rangle');
+  assert(r.state === 'not-equivalent', `with ψ and π swapped it does not: ${r.hint}`);
+  r = sym(tour, '\\langle \\pi | g | \\psi \\rangle');
+  assert(r.state === 'unavailable' && /g, which is not in the diagram/.test(r.hint), `a symbol the diagram lacks is named: ${r.hint}`);
+  r = sym(tour, '2 \\langle \\pi | f | \\psi \\rangle');
+  assert(r.state === 'synced' && /scalar 2/.test(r.hint), `twice it is equal up to 2: ${r.hint}`);
+  const gf = d => { const f = addN(d, NT.MORPHISM, 100, 200, { label: 'f' }), g = addN(d, NT.MORPHISM, 100, 100, { label: 'g' }); w(d, f, 0, g, 0); };
+  r = sym(gf, 'f g');
+  assert(r.state === 'not-equivalent' && sym(gf).state === 'synced', `g∘f is g f, not f g (${r.hint})`);
+  const alpha = d => addN(d, NT.Z_SPIDER, 100, 200, { label: 'α' });
+  r = sym(alpha, '|0\\rangle\\langle 0| + e^{i\\alpha}|1\\rangle\\langle 1|');
+  assert(r.state === 'synced', `a symbolic phase is a random angle: ${r.hint}`);
+  const fused = d => addN(d, NT.Z_SPIDER, 100, 200, { label: 'α+β' });
+  r = sym(fused);
+  assert(r.state === 'synced' && /e\^\{i \(/.test(r.latex), `a compound phase is written e^{i(α+β)}: ${r.latex}`);
+}
+
+log('\n=== X8: Every generated formula in the demos is the diagram (symbols included) ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const demos = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  let n = 0, layered = 0;
+  const bad = [];
+  for (const item of await demos.list()) {
+    openWorkbookDocuments(await demos.load(item.id));
+    for (const d of DocumentStore.list('diagram')) {
+      const sc = new SyncController(d);
+      const g = sc.generateDirac();
+      if (!g || !g.latex) continue;
+      n++;
+      if (/\\sum_\{[a-z]\} (\\langle [a-z]{2}\||\|[a-z]{2}\\rangle)/.test(g.latex)) layered++;
+      sc.onDiracChanged(g.latex, false); sc.verifyNow();
+      if (sc.state !== 'synced') bad.push(`${item.id} / ${d.name}: ${sc.lastVerifyResult.hint}`);
+    }
+  }
+  assert(n >= 90 && !bad.length, `${n} generated formulas, all verified against their diagrams${bad.length ? '; bad: ' + bad.join(' | ') : ''}`);
+  assert(layered >= 5, `${layered} of them written in layers (cups and caps as Σᵢ|ii⟩, Σᵢ⟨ii|) because the short form would be wrong`);
+  // Exercise 3.4: the crossed diagram is no longer printed as the uncrossed one
+  openWorkbookDocuments(await demos.load('pqp03-ex04'));
+  const [B, Bx] = ['B', 'B crossed'].map(name => DocumentStore.list('diagram').find(d => d.name === name));
+  const gB = new SyncController(B).generateDirac().latex, gBx = new SyncController(Bx).generateDirac().latex;
+  assert(gB !== gBx, `Exercise 3.4: B is ${gB}, B crossed is ${gBx}`);
+}
+
+log('\n=== X9: LaTeX in labels ===');
+{
+  const cases = [['\\psi', 'ψ'], ['\\pi/2', 'π/2'], ['1/\\sqrt{2}', '1/√2'], ['\\frac{1}{\\sqrt{2}}', '1/√2'],
+    ['\\frac{\\pi}{4}', 'π/4'], ['f_1', 'f₁'], ['x_{12}', 'x₁₂'], ['U^\\dagger', 'U†'], ['\\alpha +\\beta', 'α+β'],
+    ['\\Psi', 'Ψ'], ['\\foo', '\\foo'], ['plain', 'plain'], ['-\\pi', '-π']];
+  for (const [i, o] of cases) assert(latexToUnicode(i) === o, `${i} → ${latexToUnicode(i)}`);
+  assert(parsePhaseExpr(latexToUnicode('\\pi/2')) !== null, 'A phase typed as \\pi/2 is understood as π/2');
+  assert(parseScalarLabel(latexToUnicode('\\frac{1}{\\sqrt{2}}')) !== null, 'A number typed as \\frac{1}{\\sqrt{2}} is understood as 1/√2');
+  // A label typed as \psi_1 is the symbol ψ₁, and a formula may write it either way
+  const d = new DiagramDocument('t');
+  const s = new DiagramNode(NT.STATE, 0, 0); s.label = latexToUnicode('\\psi_1'); d.nodes.set(s.id, s);
+  for (const f of ['|\\psi_1\\rangle', '|ψ₁\\rangle']) assert(SyncController.check(d, f).exact, `${f} verifies against a state labelled ψ₁`);
+}
+
+log('\n=== X10: The exercise grader ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const demos = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  const grade = (ex, formulas = []) => gradeExercise(ex.checks, { store: DocumentStore, formulas });
+  const named = (kind, n) => DocumentStore.list(kind).find(d => d.name === n);
+  const column = (d, specs) => { let prev = null; specs.forEach(([t, l], k) => { const n = new DiagramNode(t, 200, 300 - 80 * k); n.label = l; d.nodes.set(n.id, n); if (prev) d.wires.push(new DiagramWire(prev.id, 0, n.id, 0)); prev = n; }); };
+  const all = (await demos.list()).filter(i => /^pqp\d\d-ex/.test(i.id));
+  let withChecks = 0, startUnsolved = 0;
+  for (const item of all) {
+    const wb = await demos.load(item.id);
+    if (!wb.exercise.checks) continue;
+    withChecks++;
+    openWorkbookDocuments(wb);
+    if (grade(wb.exercise).passed === 0) startUnsolved++;
+  }
+  assert(withChecks === all.length && startUnsolved === withChecks, `All ${withChecks} exercises have checks, and none passes any on the untouched starter`);
+
+  // 3.1: the right column passes; the wrong order does not
+  let wb = await demos.load('pqp03-ex01'); openWorkbookDocuments(wb);
+  column(named('diagram', 'My diagram'), [[NT.STATE, 'π'], [NT.MORPHISM, 'f'], [NT.EFFECT, 'ψ']]);
+  assert(grade(wb.exercise).passed === 0, '3.1: π, f, ψ in the wrong order does not pass');
+  openWorkbookDocuments(wb);
+  column(named('diagram', 'My diagram'), [[NT.STATE, latexToUnicode('\\psi')], [NT.MORPHISM, 'f'], [NT.EFFECT, latexToUnicode('\\pi')]]);
+  assert(grade(wb.exercise).passed === 1, '3.1: ψ, f, π (typed as \\psi, \\pi) passes');
+
+  // 3.3: the value alone is not enough
+  wb = await demos.load('pqp03-ex03'); openWorkbookDocuments(wb);
+  column(named('diagram', '⟨0|0⟩'), [[NT.STATE, '1'], [NT.EFFECT, '1']]);
+  let g = grade(wb.exercise);
+  assert(!g.results[0].ok && /states and effects/.test(g.results[0].detail), `3.3: ⟨1|1⟩ is not ⟨0|0⟩: ${g.results[0].detail}`);
+
+  // 3.5: = with the number added passes; deleting the 2 from D₁ instead does not
+  wb = await demos.load('pqp03-ex05'); openWorkbookDocuments(wb);
+  let p = named('proof', '2·f and f');
+  const two = new DiagramNode(NT.SCALAR, 100, 200); two.label = '2'; p.steps[1].diagram.nodes.set(two.id, two);
+  assert(grade(wb.exercise).passed === 1, '3.5: adding the number 2 to D₂ passes');
+  openWorkbookDocuments(wb); p = named('proof', '2·f and f');
+  for (const n of [...p.steps[0].diagram.nodes.values()]) if (n.type === NT.SCALAR) p.steps[0].diagram.nodes.delete(n.id);
+  g = grade(wb.exercise);
+  assert(!g.results[0].ok && /first step/.test(g.results[0].detail), `3.5: removing the 2 from D₁ does not: ${g.results[0].detail}`);
+
+  // 3.8: formulas count from the linked editor or the saved list; ⊗ and side-by-side forms are told apart
+  wb = await demos.load('pqp03-ex08'); openWorkbookDocuments(wb);
+  g = grade(wb.exercise, [{ docId: named('diagram', 'A').id, text: '\\langle 0|X|1\\rangle' },
+    { docId: null, text: '(H|0\\rangle) \\otimes |1\\rangle' }, { docId: null, text: '\\langle 1|X|1\\rangle' }]);
+  assert(g.results.map(r => r.ok).join() === 'true,true,false,false', `3.8: A and B-with-⊗ pass, the rest not yet: ${g.results.map(r => r.ok ? '✓' : '✗').join('')}`);
 }
 
 // === Summary ===
