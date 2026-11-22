@@ -532,38 +532,53 @@ export default class DiagramCanvas {
       if (!pieces.has(p)) pieces.set(p, []);
       pieces.get(p).push(n);
     }
+    // Everything below is in world units, so the overlay scales with the diagram like the nodes do
+    // (only the line keeps a minimum width of one screen pixel, so it never vanishes when zoomed out).
     const box = ns => {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const n of ns) { x0 = Math.min(x0, n.x - n.radius); x1 = Math.max(x1, n.x + n.radius); y0 = Math.min(y0, n.y - n.radius); y1 = Math.max(y1, n.y + n.radius); }
+      for (const n of ns) { const e = n.bounds(); x0 = Math.min(x0, e.x0); x1 = Math.max(x1, e.x1); y0 = Math.min(y0, e.y0); y1 = Math.max(y1, e.y1); }
       return { x0, y0, x1, y1 };
     };
+    const PX = 14, PY = 10;                       // outline margin around a layer's nodes
+    const PURPLE = 'rgba(197, 134, 192, 0.95)';
     ctx.save();
-    const pad = this.px(10);
     const order = [...layers.keys()].sort((a, b) => a - b);
-    let prev = null;
-    order.forEach((d, k) => {
+    const outlines = order.map(d => {
       const pieces = [...layers.get(d).values()];
       const b = box(pieces.flat());
+      return { pieces, b, o: { x0: b.x0 - PX, y0: b.y0 - PY, x1: b.x1 + PX, y1: b.y1 + PY } };
+    });
+    const left = Math.min(...outlines.map(l => l.o.x0));
+    // ⊗ and ∘ drawn as shapes (the glyphs come out tiny in most fonts), over a patch of background
+    const op = (kind, x, y) => {
+      const r = kind === '⊗' ? 8 : 6;
+      ctx.save();
+      ctx.fillStyle = '#1e1e1e'; ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = PURPLE; ctx.lineWidth = Math.max(1.6, this.px(1));
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+      if (kind === '⊗') {
+        const d = r * Math.SQRT1_2;
+        ctx.beginPath(); ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d); ctx.stroke();
+      }
+      ctx.restore();
+    };
+    outlines.forEach(({ pieces, b, o }, k) => {
       // the layer
-      ctx.strokeStyle = 'rgba(197, 134, 192, 0.85)'; ctx.lineWidth = this.px(1.5); ctx.setLineDash([this.px(6), this.px(4)]);
-      ctx.strokeRect(b.x0 - pad * 1.6, b.y0 - pad, (b.x1 - b.x0) + pad * 3.2, (b.y1 - b.y0) + pad * 2);
+      ctx.strokeStyle = 'rgba(197, 134, 192, 0.85)'; ctx.lineWidth = Math.max(1.5, this.px(1));
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(o.x0, o.y0, o.x1 - o.x0, o.y1 - o.y0);
       ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(197, 134, 192, 0.95)'; ctx.font = `${this.px(11)}px sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      uprightText(ctx, `${k + 1}`, b.x0 - pad * 1.6 + this.px(6), b.y1 + pad - this.px(7));
-      // ⊗ between the pieces side by side
-      const sorted = pieces.map(ns => ({ ns, b: box(ns) })).sort((p, q) => p.b.x0 - q.b.x0);
-      ctx.font = `bold ${this.px(15)}px serif`; ctx.textAlign = 'center';
-      for (let i = 1; i < sorted.length; i++) {
-        const l = sorted[i - 1].b, r = sorted[i].b;
-        uprightText(ctx, '⊗', (l.x1 + r.x0) / 2, (b.y0 + b.y1) / 2);
+      // its number, outside the outline at its lower left
+      ctx.fillStyle = PURPLE; ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      uprightText(ctx, `${k + 1}`, o.x0 - 5, o.y1 - 7);
+      // ⊗ in the gap between pieces side by side
+      const sorted = pieces.map(ns => box(ns)).sort((p, q) => p.x0 - q.x0);
+      for (let i = 1; i < sorted.length; i++) op('⊗', (sorted[i - 1].x1 + sorted[i].x0) / 2, (b.y0 + b.y1) / 2);
+      // ∘ in the gap between this layer and the one before it (below), at the layers' left edge
+      if (k > 0) {
+        const below = outlines[k - 1].o;
+        op('∘', left, (below.y0 + o.y1) / 2);
       }
-      // ∘ between this layer and the one before (below it)
-      if (prev) {
-        ctx.font = `${this.px(26)}px serif`; ctx.textAlign = 'center';
-        const y = (prev.y0 + b.y1) / 2, x = Math.min(prev.x0, b.x0) - pad * 3.4;
-        uprightText(ctx, '∘', x, y);
-      }
-      prev = b;
     });
     ctx.restore();
   }

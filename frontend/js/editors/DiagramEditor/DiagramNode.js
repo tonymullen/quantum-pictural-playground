@@ -164,6 +164,18 @@ export default class DiagramNode {
     ctx.restore();
   }
 
+  /** The node's extent in world units, as drawn: { x0, y0, x1, y1 }. */
+  bounds() {
+    const s = this.type.shape, r = this.radius;
+    if (s === 'morphbox') { const hw = this._boxWidth() / 2; return { x0: this.x - hw, y0: this.y - r, x1: this.x + hw, y1: this.y + r }; }
+    if (s === 'cup' || s === 'cap') {
+      const py = this.bendPortY(), ey = py + (s === 'cup' ? 1 : -1) * this.bendDepth(), hw = Math.max(r, this.bendWidth() / 2);
+      return { x0: this.x - hw, y0: Math.min(py, ey), x1: this.x + hw, y1: Math.max(py, ey) };
+    }
+    if (s === 'wire') return { x0: this.x - 7, y0: this.y - r, x1: this.x + 7, y1: this.y + r };
+    return { x0: this.x - r, y0: this.y - r, x1: this.x + r, y1: this.y + r };
+  }
+
   /** Width of a morphism box: wide enough for all its ports. */
   _boxWidth() {
     if (this.portXOffsets && this.portXOffsets.length) {

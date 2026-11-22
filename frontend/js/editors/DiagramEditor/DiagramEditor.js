@@ -9,7 +9,7 @@ import DiagramToolbar from './DiagramToolbar.js';
 import { rulesFor } from './Rewrites.js';
 import { NODE_TYPES } from './DiagramNode.js';
 import DocumentStore from '../DocumentStore.js';
-import { ORIENTATIONS } from '../../core/FlowDirection.js';
+import { ORIENTATIONS, firstWireSide, tensorOrderLabels } from '../../core/FlowDirection.js';
 import { TENSOR_ORDERS } from '../../core/IR.js';
 
 /** How an oriented symbol reads: f, fᵀ, f†, f̄ (for states: the adjoint is ⟨ψ|). */
@@ -79,6 +79,7 @@ export default class DiagramEditor {
     if (st.orientation && ORIENTATIONS[st.orientation]) {
       this.canvas.orientation = ORIENTATIONS[st.orientation];
       this.viewSelectEl.value = st.orientation;
+      this._refreshOrderLabels();
     }
     if (st.structure) { this.canvas.showStructure = true; this.structureBox.checked = true; }
     if (st.view) {
@@ -104,6 +105,7 @@ export default class DiagramEditor {
       this.viewSelectEl.value = e.detail.orientation;
       this.canvas.setDocument(doc);
       this.canvas.setOrientation(e.detail.orientation);
+      this._refreshOrderLabels();
       this._refreshDerivedNote();
     };
     window.addEventListener('qpp:show-circuit', this._onShowCircuit);
@@ -155,12 +157,13 @@ export default class DiagramEditor {
     };
     this.viewSelectEl = mkSelect('View', Object.values(ORIENTATIONS).map(o => [o.id, o.label]),
       'Which way time flows in this panel (drawing only — does not change the maths)',
-      id => this.canvas.setOrientation(id));
+      id => { this.canvas.setOrientation(id); this._refreshOrderLabels(); });
     this.orderSelectEl = mkSelect('⊗ order', [
-        ['big-endian', 'First wire first (N&C)'], ['little-endian', 'First wire last (Qiskit)']],
+        ['big-endian', 'Left wire first (N&C)'], ['little-endian', 'Left wire last (Qiskit)']],
       'Which wire is the first tensor factor / leftmost ket digit (a setting of this diagram)',
       order => { const d = DocumentStore.get(this.currentDocId); if (d) d.setTensorOrder(order); });
     this.orderSelectEl.title = Object.values(TENSOR_ORDERS).join('\n');
+    this._refreshOrderLabels();
 
     // Σ over basis indices (PQP's sums): a diagram setting
     const sumLab = document.createElement('label');
@@ -215,6 +218,13 @@ export default class DiagramEditor {
   }
 
   /* ---- Inspector: label + leg counts of the selected node ---- */
+
+  /** Name the first wire in the ⊗-order menu by where it is in this view (left in PQP, top in a circuit view). */
+  _refreshOrderLabels() {
+    if (!this.orderSelectEl || !this.canvas) return;
+    const labels = tensorOrderLabels(firstWireSide(this.canvas.orientation));
+    for (const o of this.orderSelectEl.options) if (labels[o.value]) o.textContent = labels[o.value];
+  }
 
   /** While a label with LaTeX in it is being typed, show what it will become. */
   _showLabelPreview() {

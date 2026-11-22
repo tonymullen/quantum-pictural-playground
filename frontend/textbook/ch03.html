@@ -376,8 +376,8 @@
 
     <section class="exercise" data-exercise="pqp03-ex06">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>Go layer by layer from the bottom: the starting state $|00\rangle$; then H on the first wire with
-          nothing ($I$) on the second; then the CNOT.</p></details>
+        <p>Go layer by layer from the bottom: the starting state $|00\rangle$; then H on the top wire of the circuit
+          (the left wire of its diagram) with nothing ($I$) on the other; then the CNOT.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
         <p>Write it right to left, the last layer leftmost. The editor knows $H$, $I$,
           $\operatorname{CNOT}$ (type <code>\operatorname{CNOT}</code>) and $|00\rangle$. Use brackets around a
@@ -385,6 +385,15 @@
       <details class="hint" data-n="3"><summary>Hint 3</summary>
         <p>For (c): wire a box’s output back into its own input. Follow the wire and you return to where you
           started: a directed cycle.</p></details>
+      <details class="hint" data-n="4"><summary>Hint 4</summary>
+        <p>For (d): the circuit makes the Bell state $\tfrac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$. Swap the two
+          digits of each ket: you get the same state back, so it reads the same whichever wire comes first. That
+          is a property of this state, not a gap in the checker.</p></details>
+      <details class="hint" data-n="5"><summary>Hint 5</summary>
+        <p>To make the order matter, the two wires must end up different, and one gate is not enough: a gate
+          on one wire of the Bell state does the same as its transpose on the other wire (Chapter 4 shows why — the
+          Bell state is a cup, and a box slides round a cup), and $H$, $X$, $Z$, $S$, $T$ all equal their own
+          transposes. Two different gates in a row on one wire, such as $H$ then $X$, do not.</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp03-ex07">
@@ -403,7 +412,7 @@
       <details class="hint" data-n="2"><summary>Hint 2</summary>
         <p>A: read the diagram bottom to top and write it right to left.</p></details>
       <details class="hint" data-n="3"><summary>Hint 3</summary>
-        <p>C: the effect acts on the first wire only, so it is $\langle 0| \otimes I$ applied to the two
+        <p>C: the effect acts on the left wire only, so it is $\langle 0| \otimes I$ applied to the two
           states together.</p></details>
     </section>
 

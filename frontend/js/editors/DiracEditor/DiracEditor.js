@@ -11,6 +11,7 @@
 import DocumentStore from '../DocumentStore.js';
 import SyncController from '../../core/SyncController.js';
 import Highlight from '../../core/Highlight.js';
+import { tensorOrderLabels } from '../../core/FlowDirection.js';
 
 export default class DiracEditor {
   static get typeName() { return 'Dirac Formula Editor'; }
@@ -20,6 +21,9 @@ export default class DiracEditor {
     this.container = containerEl;
     this.formulas = Array.isArray(st.formulas) ? [...st.formulas] : [];  // saved formulas
     this.notation = st.notation === 'pqp' ? 'pqp' : 'familiar';            // for quantum processes
+    // Fill in the generated expression when a document is linked? Off in exercises where the
+    // student writes the formula: the editor then starts empty, and Generate is there if they want it.
+    this.autoGenerate = st.autoGenerate !== false;
     this.syncController = null;
     this.linkedDocId = null;
     this.el = document.createElement('div');
@@ -184,7 +188,8 @@ export default class DiracEditor {
   /** Panel state for workbooks: what is linked, the expression, saved formulas. */
   getState() {
     return { docId: this.linkedDocId, text: this.textarea.value, notation: this.notation,
-      authored: !!(this.syncController && this.syncController.diracAuthored), formulas: [...this.formulas] };
+      authored: !!(this.syncController && this.syncController.diracAuthored), formulas: [...this.formulas],
+      ...(this.autoGenerate ? {} : { autoGenerate: false }) };
   }
 
   /**
@@ -208,7 +213,8 @@ export default class DiracEditor {
       }
       this._updateSyncBar();
       if (restore) this._restoreInto(restore);
-      else this._generateInto();   // its verify refreshes the bar
+      else if (this.autoGenerate) this._generateInto();   // its verify refreshes the bar
+      else this._startEmpty();
       return;
     }
     this._updateSyncBar();
@@ -220,6 +226,18 @@ export default class DiracEditor {
     this.textarea.value = text;
     this._render();
     if (text) { sc.onDiracChanged(text.trim(), false); sc.diracAuthored = authored; sc.verifyNow(); }
+  }
+
+  /** An empty editor for the linked document (nothing generated): the bar asks for an expression. */
+  _startEmpty() {
+    const sc = this.syncController;
+    this.textarea.value = '';
+    this._gen = null;
+    this._showInfoPanel('');
+    this._showComparison(null);
+    sc.diracAuthored = false; sc.diracGenerated = false;
+    this._render();
+    sc.verifyNow();
   }
 
   /** Put the linked document's generated expression in the textarea and verify it now. */
@@ -423,7 +441,8 @@ export default class DiracEditor {
   _updateSyncBar() {
     const doc = this.syncController ? this.syncController.doc : null;
     this.orderNoteEl.textContent = doc
-      ? (doc.tensorOrder === 'little-endian' ? '⊗ order: first wire last (Qiskit)' : '⊗ order: first wire first (N&C)')
+      // the first wire is the top one of a circuit, the left one of a diagram (in its PQP frame)
+      ? `⊗ order: ${tensorOrderLabels(doc.kind === 'circuit' ? 'top' : 'left')[doc.tensorOrder === 'little-endian' ? 'little-endian' : 'big-endian'].replace(/^./, c => c.toLowerCase())}`
       : '';
     if (!this.syncController) {
       this.syncIconEl.textContent = '—';

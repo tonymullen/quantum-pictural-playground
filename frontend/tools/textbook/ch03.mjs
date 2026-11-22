@@ -256,19 +256,22 @@ exercises.push({
     + 'For now, treat the pair as one box with two inputs and two outputs.)\n\n'
     + '- (a) Write the whole circuit, starting state included, as one formula using ⊗ and composition, in the Dirac Formula Editor, and press **Verify**. Remember that composition is written right to left: $BA$ means *A first*.\n'
     + '- (b) Add a gate in a new column of the circuit and extend your formula to match.\n'
-    + '- (c) PQP Theorem 3.22 says a diagram is a circuit exactly when it has no directed cycles. Describe a diagram that is not a circuit.',
-  done: 'Verify shows ✓ Equivalent for your formula, before and after (b).',
+    + '- (c) PQP Theorem 3.22 says a diagram is a circuit exactly when it has no directed cycles. Describe a diagram that is not a circuit.\n'
+    + '- (d) Set the circuit\'s **⊗ order** to *Top wire last (Qiskit)*: the top wire is now the *last* tensor factor. Press **Verify** on your formula. Does it still check? Explain why it might (write out the state after the CNOT and swap its two wires). Then change the circuit so that the order matters, and write a formula that verifies in this order but would not in the other.',
+  done: 'Verify shows ✓ Equivalent for your formula before and after (b); and for (d), in Qiskit order, for a formula that the other order would reject.',
   checks: [
     { kind: 'circuit', doc: 'Two gates', minColumns: 3, label: '(b) The circuit has a gate in a new column' },
-    { kind: 'formula', doc: 'Two gates', label: '(a, b) Your formula is the whole circuit, as it is now' },
+    { kind: 'formula', doc: 'Two gates', label: '(a, b) A formula of yours is the whole circuit, as it is now' },
+    { kind: 'circuit', doc: 'Two gates', order: 'little-endian', label: '(d) The circuit is set to Top wire last (Qiskit)' },
+    { kind: 'formula', doc: 'Two gates', orderMatters: true, label: '(d) A formula of yours verifies in this order, and the other order would reject it' },
   ],
-  ungraded: ['(c) a diagram that is not a circuit'],
+  ungraded: ['(c) a diagram that is not a circuit', '(d) why your formula may still check in the other order'],
   build() {
     const c = circuit('Two gates', 2, [[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X']], ['0', '0']);
     return withExercise(split('horizontal', 0.5,
       split('vertical', 0.45, leaf('Circuit Editor', { docId: c.id }),
         leaf('Diagram Editor', { docId: derivedDiagram(c).id, orientation: 'pqp', structure: true, view: { fitted: true } })),
-      leaf('Dirac Formula Editor', { docId: c.id })));
+      leaf('Dirac Formula Editor', { docId: c.id, autoGenerate: false })));
   },
 });
 
@@ -327,7 +330,7 @@ exercises.push({
     diagram('C', d => { const s = add(d, NT.STATE, 150, 280, { label: '0' }), e = add(d, NT.EFFECT, 150, 170, { label: '0' }); add(d, NT.STATE, 260, 230, { label: '+' }); wire(d, s, 0, e, 0); });
     return withExercise(split('vertical', 0.5,
       leaf('Diagram Editor', { docId: A.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Dirac Formula Editor', { docId: A.id })));
+      leaf('Dirac Formula Editor', { docId: A.id, autoGenerate: false })));
   },
 });
 

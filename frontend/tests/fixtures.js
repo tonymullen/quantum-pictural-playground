@@ -2112,6 +2112,15 @@ log('\n=== X10: The exercise grader ===');
   }
   assert(withChecks === all.length && startUnsolved === withChecks, `All ${withChecks} exercises have checks, and none passes any on the untouched starter`);
 
+  // Where the student writes the formula, the starter's Dirac editor opens empty (nothing generated)
+  for (const id of ['pqp03-ex06', 'pqp03-ex08']) {
+    const leaves = [];
+    const walk = n => n.type === 'split' ? n.children.forEach(walk) : leaves.push(n);
+    walk((await demos.load(id)).layout);
+    const d = leaves.find(l => l.editorType === 'Dirac Formula Editor');
+    assert(d && d.state.autoGenerate === false && !d.state.text, `${id}: the Dirac editor starts empty, without the generated answer`);
+  }
+
   // 3.1: the right column passes; the wrong order does not
   let wb = await demos.load('pqp03-ex01'); openWorkbookDocuments(wb);
   column(named('diagram', 'My diagram'), [[NT.STATE, 'π'], [NT.MORPHISM, 'f'], [NT.EFFECT, 'ψ']]);
@@ -2136,11 +2145,37 @@ log('\n=== X10: The exercise grader ===');
   g = grade(wb.exercise);
   assert(!g.results[0].ok && /first step/.test(g.results[0].detail), `3.5: removing the 2 from D₁ does not: ${g.results[0].detail}`);
 
+  // 3.6 (d): in Qiskit order, the Bell formula still verifies but cannot tell the orders apart; H then X on top can
+  wb = await demos.load('pqp03-ex06'); openWorkbookDocuments(wb);
+  const circ = named('circuit', 'Two gates');
+  const bellF = '\\operatorname{CNOT} (H \\otimes I) |00\\rangle';
+  circ.setTensorOrder('little-endian');
+  g = grade(wb.exercise, [{ docId: circ.id, text: bellF }]);
+  assert(g.results[2].ok && !g.results[3].ok && /both ⊗ orders/.test(g.results[3].detail), `3.6 (d): the Bell formula is not enough: ${g.results[3].detail}`);
+  circ.setCell(2, 0, { gate: 'H' }); circ.setCell(3, 0, { gate: 'X' });
+  const qiskitF = new SyncController(circ).generateDirac().latex;
+  g = grade(wb.exercise, [{ docId: circ.id, text: qiskitF }]);
+  assert(g.passed === g.total, `3.6: with H then X on the top wire, a Qiskit-order formula passes everything (${g.passed}/${g.total})`);
+  assert(circ.tensorOrder === 'little-endian', 'and grading did not touch the student’s circuit');
+
   // 3.8: formulas count from the linked editor or the saved list; ⊗ and side-by-side forms are told apart
   wb = await demos.load('pqp03-ex08'); openWorkbookDocuments(wb);
   g = grade(wb.exercise, [{ docId: named('diagram', 'A').id, text: '\\langle 0|X|1\\rangle' },
     { docId: null, text: '(H|0\\rangle) \\otimes |1\\rangle' }, { docId: null, text: '\\langle 1|X|1\\rangle' }]);
   assert(g.results.map(r => r.ok).join() === 'true,true,false,false', `3.8: A and B-with-⊗ pass, the rest not yet: ${g.results.map(r => r.ok ? '✓' : '✗').join('')}`);
+}
+
+log('\n=== X11: Verify follows the circuit\'s ⊗ order ===');
+{
+  const mk = (cells, order) => { const c = new CircuitDocument('t', 2); for (const [t, q, g] of cells) c.setCell(t, q, { gate: g }); c.setInput(0, '0'); c.setInput(1, '0'); c.setTensorOrder(order); return c; };
+  const ok = (c, f) => SyncController.check(c, f).exact;
+  const x = o => mk([[0, 0, 'X']], o);
+  assert(ok(x('big-endian'), '(X \\otimes I)|00\\rangle') && !ok(x('big-endian'), '(I \\otimes X)|00\\rangle'), 'Top wire first: X on the top wire is X ⊗ I');
+  assert(ok(x('little-endian'), '(I \\otimes X)|00\\rangle') && !ok(x('little-endian'), '(X \\otimes I)|00\\rangle'), 'Top wire last: X on the top wire is I ⊗ X');
+  // The Bell state reads the same both ways, so Exercise 3.6's formula verifies in either order
+  const bell = o => mk([[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X']], o);
+  const f = '\\operatorname{CNOT} (H \\otimes I) |00\\rangle';
+  assert(ok(bell('big-endian'), f) && ok(bell('little-endian'), f), 'CNOT (H ⊗ I)|00⟩ is the Bell state in either order (it is swap-symmetric)');
 }
 
 // === Summary ===

@@ -36,13 +36,14 @@ export const GenKind = {
 
 /**
  * Tensor order: which wire is the first ⊗ factor (the leftmost ket digit).
- * "First wire" is the leftmost in the PQP frame (topmost in a circuit).
+ * "First wire" is the leftmost in the PQP frame (topmost in a circuit); the
+ * menus name it by where it is on screen ("Top wire first", "Left wire first").
  *   big-endian    — first wire = first factor (Nielsen & Chuang, PQP)
  *   little-endian — first wire = last factor  (Qiskit, Quirk)
  */
 export const TENSOR_ORDERS = {
-  'big-endian':    'First wire = first ⊗ factor (Nielsen & Chuang, PQP)',
-  'little-endian': 'First wire = last ⊗ factor (Qiskit, Quirk)',
+  'big-endian':    'Top wire of a circuit (left wire of a PQP diagram) = first ⊗ factor (Nielsen & Chuang, PQP)',
+  'little-endian': 'Top wire of a circuit (left wire of a PQP diagram) = last ⊗ factor (Qiskit, Quirk)',
 };
 
 /** Put a graph's boundary (given in wire order) into the requested tensor order. */

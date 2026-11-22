@@ -302,11 +302,12 @@ Two independent settings:
 | Setting | Where | Options | Changes the maths? |
 |---|---|---|---|
 | **View** — which way time flows | each Diagram Editor panel | PQP (↑), Top-down (↓), Circuit (→), Algebraic (←, as in Wood, Biamonte & Cory: reads like the formula) | No — drawing only |
-| **⊗ order** — which wire is the first tensor factor | each document (diagram or circuit) | First wire first (Nielsen & Chuang, PQP) · First wire last (Qiskit, Quirk) | Yes — Dirac output and verification follow it |
+| **⊗ order** — which wire is the first tensor factor | each document (diagram or circuit) | Top wire first (Nielsen & Chuang, PQP) · Top wire last (Qiskit, Quirk); a Diagram Editor in a PQP view says *Left wire* | Yes — Dirac output and verification follow it |
 
 Documents are stored in the PQP frame; a view is a rotation/reflection of
-it, so changing the view can never change a diagram's meaning. "First wire"
-means leftmost in the PQP view (topmost in the Circuit and Algebraic views).
+it, so changing the view can never change a diagram's meaning. The first wire
+is the leftmost in the PQP views and the topmost in the Circuit and Algebraic views (and in the Circuit Editor);
+the menus name it by where it is in the current view.
 A diagram generated from a circuit takes the circuit's ⊗ order. The Dirac
 editor shows the order of the document it is linked to.
 

@@ -11,17 +11,20 @@
  *       the Dirac formula `equals`. `nodes` ({ state: ['0'], effect: ['0'] })
  *       also fixes the labels on nodes of those types, so a diagram that
  *       merely has the same value does not count.
- *   { kind: 'formula', doc, tensor?, label }
+ *   { kind: 'formula', doc, tensor?, orderMatters?, label }
  *       A formula the student wrote (in a Dirac Formula Editor linked to the
  *       document, or saved in any editor's list) is exactly the document.
  *       tensor: true / false asks for one written with / without ⊗.
+ *       orderMatters (circuits): it must also NOT be the same circuit read in
+ *       the other ⊗ order, so a formula that verifies either way (a symmetric
+ *       state like the Bell state) does not count.
  *   { kind: 'proof', proof, status, relation?, minSteps?, first?, last?, notes?, label }
  *       The proof's overall check is `status` ('ok' or 'fail'); with
  *       relation '=' every step claims =; `first` is a formula the first step
  *       must still equal; `last` names a diagram the last step must be; with
  *       notes every step after the first has a rule note.
  *   { kind: 'goal', proof, label }       a goal proof is solved
- *   { kind: 'circuit', doc, minColumns, label }
+ *   { kind: 'circuit', doc, minColumns?, order?, label }   enough columns; the ⊗ order set to `order`
  *   { kind: 'newProof', exclude, symbolic, label }
  *       A proof of the student's own (not one of `exclude`) that checks, with
  *       ≥ 2 steps: symbolic → every box, state, effect and number is a symbol;
@@ -87,7 +90,16 @@ const GRADERS = {
     if (!doc) return { detail: `There is no diagram called “${c.doc}” any more` };
     const texts = [...new Set(formulas.filter(f => f.text && (f.docId === doc.id || f.docId === null)).map(f => f.text.trim()))];
     const wanted = texts.filter(t => c.tensor === undefined || hasTensor(t) === c.tensor);
-    for (const t of wanted) if (SyncController.check(doc, t).exact) return { ok: true, detail: '' };
+    // the same circuit in the other ⊗ order (a copy: the student's circuit is not touched)
+    const flipped = c.orderMatters && doc.kind === 'circuit'
+      ? doc.constructor.fromJSON({ ...doc.toJSON(), tensorOrder: doc.tensorOrder === 'little-endian' ? 'big-endian' : 'little-endian' }) : null;
+    let either = false;
+    for (const t of wanted) {
+      if (!SyncController.check(doc, t).exact) continue;
+      if (flipped && SyncController.check(flipped, t).exact) { either = true; continue; }
+      return { ok: true, detail: '' };
+    }
+    if (either) return { detail: `Your formula for “${c.doc}” verifies in both ⊗ orders, so it cannot tell them apart yet — change the circuit so that the order makes a difference` };
     const how = c.tensor === true ? ' written with ⊗' : c.tensor === false ? ' written without ⊗' : '';
     if (!wanted.length) return { detail: `No formula${how} for “${c.doc}” yet: write one in the Dirac Formula Editor (choose “${c.doc}” in its menu), or keep it with ＋ Save Formula` };
     return { detail: `None of your formulas${how} for “${c.doc}” is equal to it yet — press Verify to see why` };
@@ -129,8 +141,11 @@ const GRADERS = {
   circuit(c, { store }) {
     const d = byName(store, 'circuit', c.doc);
     if (!d) return { detail: `There is no circuit called “${c.doc}” any more` };
-    return d.columns.length >= c.minColumns ? { ok: true, detail: '' }
-      : { detail: `The circuit has ${d.columns.length} column${d.columns.length === 1 ? '' : 's'}; add a gate in a new one` };
+    if (c.minColumns && d.columns.length < c.minColumns)
+      return { detail: `The circuit has ${d.columns.length} column${d.columns.length === 1 ? '' : 's'}; add a gate in a new one` };
+    if (c.order && d.tensorOrder !== c.order)
+      return { detail: `Set the circuit's ⊗ order to ${c.order === 'little-endian' ? 'Top wire last (Qiskit)' : 'Top wire first (N&C)'}` };
+    return { ok: true, detail: '' };
   },
 
   newProof(c, { store }) {

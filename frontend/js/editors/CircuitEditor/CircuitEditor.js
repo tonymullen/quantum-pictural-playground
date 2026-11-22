@@ -165,7 +165,7 @@ export default class CircuitEditor {
     this.docSelectEl = select([], 'Circuit', id => { const d = DocumentStore.get(id); if (d) this._setDoc(d); });
     this.viewSelectEl = select([['circuit', 'Circuit (time →)'], ['algebraic', 'Algebraic (time ←)']],
       'Which way time flows (drawing only)', v => { this.orientation = v; this.render(); });
-    this.orderSelectEl = select([['big-endian', 'First wire first (N&C)'], ['little-endian', 'First wire last (Qiskit)']],
+    this.orderSelectEl = select([['big-endian', 'Top wire first (N&C)'], ['little-endian', 'Top wire last (Qiskit)']],
       'Which qubit is the first tensor factor / leftmost ket digit', v => this.doc.setTensorOrder(v));
 
     const viewLab = span('View', 'diagram-bar-field'); viewLab.appendChild(this.viewSelectEl);
