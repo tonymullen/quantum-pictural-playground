@@ -8,6 +8,12 @@
  * Opening a workbook replaces every document and every panel. Demos are
  * read-only: changes to an opened demo are kept only by "Save a copy to My
  * Workbooks". A workbook from My Workbooks can be saved in place.
+ *
+ * Exercises, while someone is signed in, keep the student's work by
+ * themselves: the first change to an exercise starter saves a copy to My
+ * Workbooks ("3.8 … (my work)"), later changes are saved to it a moment
+ * after they are made, and opening the exercise again (from the Demos, the
+ * textbook, or a reload) opens that copy. startOver() puts the starter back.
  */
 import DocumentStore from '../editors/DocumentStore.js';
 import Activity from '../core/Activity.js';
@@ -17,7 +23,7 @@ import { DemoStore, LocalWorkbookStore, RemoteWorkbookStore } from './WorkbookSt
 const Session = {
   /** Where workbooks come from: Demos (read-only) and My Workbooks. */
   stores: { demo: new DemoStore(), mine: new LocalWorkbookStore() },
-  /** The signed-in user (from the server), or null when there is no server. */
+  /** The signed-in user (Account.user), or null.  */
   user: null,
   current: { name: 'Untitled workbook', description: '', origin: 'new', storeId: null, exercise: null },
   dirty: false,
@@ -34,18 +40,24 @@ const Session = {
   },
 
   /**
-   * Use the server for My Workbooks if there is one (call once at startup).
-   * Without a server, My Workbooks stays in this browser.
-   * @returns {Promise<boolean>} whether the server is in use
+   * My Workbooks follows the account (call once at startup): on the server
+   * while someone is signed in, otherwise in this browser. A workbook opened
+   * from the other place can no longer be saved in place, so it becomes
+   * unsaved ("Save a copy…" keeps it).
    */
-  async connectServer(opts = {}) {
-    if (!opts.baseUrl) return false;
-    const user = await RemoteWorkbookStore.probe(opts);
-    if (!user) return false;
-    this.user = user;
-    this.stores.mine = new RemoteWorkbookStore({ ...opts, user });
-    this._notify();
-    return true;
+  followAccount(account) {
+    const sync = () => {
+      const user = account.user;
+      const same = user ? (this.user && this.user.id === user.id) : !this.user;
+      this.user = user;
+      if (same && this._followed) return;
+      this._followed = true;
+      this.stores.mine = user ? new RemoteWorkbookStore({ baseUrl: account.baseUrl, user }) : new LocalWorkbookStore();
+      if (this.current.origin === 'mine') this.current = { ...this.current, origin: 'new', storeId: null };
+      this._notify();
+    };
+    account.onChange(sync);
+    sync();
   },
 
   onChange(fn) { this._listeners.add(fn); },
@@ -53,9 +65,63 @@ const Session = {
   _notify() { for (const fn of this._listeners) fn(this); },
 
   markDirty() {
-    if (this._loading || this.dirty) return;
+    if (this._loading) return;
+    this._scheduleAutosave();
+    if (this.dirty) return;
     this.dirty = true;
     this._notify();
+  },
+
+  /* ---- Exercises keep their work (signed in) ---- */
+
+  AUTOSAVE_MS: 1200,
+  /** 'idle' | 'pending' | 'saving' | 'saved' | 'error', and when / why — shown in the Exercise Area. */
+  autosave: { state: 'idle', at: null, error: null },
+
+  /** Does the open workbook save itself? (An exercise, with someone signed in.) */
+  get autosaves() { return !!(this.user && this.current.exercise); },
+
+  _scheduleAutosave() {
+    if (!this.autosaves) return;
+    clearTimeout(this._autosaveTimer);
+    this._autosaveTimer = setTimeout(() => this._autosave(), this.AUTOSAVE_MS);
+    if (this.autosave.state !== 'saving') this._setAutosave('pending');
+  },
+
+  _setAutosave(state, extra = {}) { this.autosave = { ...this.autosave, state, ...extra }; this._notify(); },
+
+  async _autosave() {
+    if (!this.autosaves || !this.dirty) return;
+    if (this._autosaving) { this._scheduleAutosave(); return; }
+    this._autosaving = true;
+    this._setAutosave('saving');
+    try {
+      if (this.current.origin === 'mine') await this.save();
+      else await this.saveCopy(`${this.current.name.replace(/ \(my work\)$/, '')} (my work)`);
+      this._setAutosave('saved', { at: new Date(), error: null });
+    } catch (e) {
+      this._setAutosave('error', { error: e.message });
+    } finally { this._autosaving = false; }
+  },
+
+  /** The student's saved work on an exercise (newest), from My Workbooks, or null. */
+  async findExerciseWork(exerciseId) {
+    if (!this.user || !exerciseId) return null;
+    try {
+      const rows = await this.stores.mine.list();
+      return rows.find(r => r.exerciseId === exerciseId) || null;
+    } catch { return null; }
+  },
+
+  /** Put the exercise's starter back (keeping the student's copy, which the starter now replaces). */
+  async startOver() {
+    const ex = this.current.exercise;
+    if (!ex) return;
+    const wb = await this.stores.demo.load(ex.id);
+    const keep = { origin: this.current.origin, storeId: this.current.storeId, name: this.current.name };
+    this.openJSON(wb, { origin: keep.origin, storeId: keep.storeId });
+    this.current = { ...this.current, name: keep.name };
+    if (keep.origin === 'mine') { this.dirty = true; await this._autosave(); }
   },
 
   /** The open workbook as JSON (documents + layout). */
@@ -63,9 +129,18 @@ const Session = {
     return captureWorkbook({ name, description: this.current.description, exercise: this.current.exercise }, this._layout.serialize());
   },
 
-  /** Open a workbook from a store ('demo' or 'mine'). */
-  async open(origin, id) {
+  /**
+   * Open a workbook from a store ('demo' or 'mine'). An exercise starter
+   * opens the student's own work on it instead, if they have some (signed
+   * in); { fresh: true } opens the starter itself.
+   */
+  async open(origin, id, { fresh = false } = {}) {
+    clearTimeout(this._autosaveTimer);
     const wb = await this.stores[origin].load(id);
+    if (origin === 'demo' && wb.exercise && !fresh) {
+      const mine = await this.findExerciseWork(wb.exercise.id);
+      if (mine) { await this.open('mine', mine.id); return; }
+    }
     this.openJSON(wb, { origin, storeId: id });
   },
 
@@ -76,6 +151,7 @@ const Session = {
       const { layout } = openWorkbookDocuments(wb);
       this._layout.loadLayout(layout || this._layout.constructor.defaultSpec());
       this.current = { name: wb.name, description: wb.description || '', origin, storeId, exercise: wb.exercise || null };
+      this.autosave = { state: origin === 'mine' && wb.exercise ? 'saved' : 'idle', at: null, error: null };
       if (wb.exercise && wb.exercise.id) Activity.log('exercise-opened', { exercise: wb.exercise.id, origin });
     } finally {
       this._loading = false;
@@ -86,6 +162,7 @@ const Session = {
 
   /** Start an empty workbook with the default panels (each creates an empty document). */
   newWorkbook(name = 'Untitled workbook') {
+    clearTimeout(this._autosaveTimer);
     this._loading = true;
     try {
       DocumentStore.clear();

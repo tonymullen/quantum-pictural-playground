@@ -19,7 +19,11 @@ export default class DiracEditor {
   constructor(containerEl, options = {}) {
     const st = options.state || {};
     this.container = containerEl;
-    this.formulas = Array.isArray(st.formulas) ? [...st.formulas] : [];  // saved formulas
+    // Saved formulas, each for one diagram or circuit: { docId, text }. (Older workbooks saved bare
+    // strings; they belong to the document the editor was linked to.)
+    this.formulas = (Array.isArray(st.formulas) ? st.formulas : [])
+      .map(f => (typeof f === 'string' ? { docId: st.docId || null, text: f } : f))
+      .filter(f => f && typeof f.text === 'string');
     this.notation = st.notation === 'pqp' ? 'pqp' : 'familiar';            // for quantum processes
     // Fill in the generated expression when a document is linked? Off in exercises where the
     // student writes the formula: the editor then starts empty, and Generate is there if they want it.
@@ -188,7 +192,7 @@ export default class DiracEditor {
   /** Panel state for workbooks: what is linked, the expression, saved formulas. */
   getState() {
     return { docId: this.linkedDocId, text: this.textarea.value, notation: this.notation,
-      authored: !!(this.syncController && this.syncController.diracAuthored), formulas: [...this.formulas],
+      authored: !!(this.syncController && this.syncController.diracAuthored), formulas: this.formulas.map(f => ({ ...f })),
       ...(this.autoGenerate ? {} : { autoGenerate: false }) };
   }
 
@@ -201,16 +205,16 @@ export default class DiracEditor {
     if (docId && docId === this.linkedDocId && this.syncController) return;
     const prev = this.textarea ? this.textarea.value.trim() : '';
     const wasAuthored = !!(this.syncController && this.syncController.diracAuthored);
+    const prevDocId = this.linkedDocId;
     this.linkedDocId = docId;
     if (this.syncController) { this.syncController.destroy(); this.syncController = null; }
     const doc = docId ? DocumentStore.get(docId) : null;
     if (doc) {
       this.syncController = new SyncController(doc);
-      this.syncController.onStateChange(() => this._updateSyncBar());
-      if (wasAuthored && prev && !this.formulas.includes(prev)) {
-        this.formulas.push(prev);
-        this._renderList();
-      }
+      this.syncController.onStateChange(() => { this._updateSyncBar(); this._renderListSoon(); });
+      // a formula the student wrote for the previous document is kept, saved under that document
+      if (wasAuthored && prev && prevDocId) this._addFormula(prevDocId, prev);
+      this._renderList();
       this._updateSyncBar();
       if (restore) this._restoreInto(restore);
       else if (this.autoGenerate) this._generateInto();   // its verify refreshes the bar
@@ -588,47 +592,83 @@ export default class DiracEditor {
 
   _saveFormula() {
     const latex = this.textarea.value.trim();
-    if (!latex) return;
-    this.formulas.push(latex);
+    if (!latex || !this.linkedDocId) return;
+    this._addFormula(this.linkedDocId, latex);
     this._renderList();
   }
 
+  /** Keep a formula for a document (once). */
+  _addFormula(docId, text) {
+    if (!this.formulas.some(f => f.docId === docId && f.text === text)) this.formulas.push({ docId, text });
+  }
+
+  _renderListSoon() {
+    clearTimeout(this._listTimer);
+    this._listTimer = setTimeout(() => this._renderList(), 50);
+  }
+
+  /**
+   * The saved formulas of the linked diagram or circuit only, each marked
+   * with whether it is that document: ✓ equal, ≈ equal up to a number, ✗ not.
+   * Formulas saved for other documents appear when you choose those.
+   */
   _renderList() {
+    if (!this.listEl) return;
     this.listEl.innerHTML = '';
-    this.formulas.forEach((f, i) => {
+    const doc = this.linkedDocId ? DocumentStore.get(this.linkedDocId) : null;
+    const mine = this.formulas.map((f, i) => ({ ...f, i })).filter(f => doc && f.docId === doc.id);
+    const others = this.formulas.length - mine.length;
+    this.listEl.hidden = !this.formulas.length;
+    if (!this.formulas.length) return;
+    const head = document.createElement('div');
+    head.className = 'dirac-formula-head';
+    head.textContent = doc ? `Saved formulas for “${doc.name}”` : 'Saved formulas';
+    if (others) {
+      const o = document.createElement('span');
+      o.className = 'dirac-formula-others';
+      o.textContent = ` · ${others} more for other diagrams (choose one in “Linked to”)`;
+      head.appendChild(o);
+    }
+    this.listEl.appendChild(head);
+    if (!mine.length) {
+      const none = document.createElement('div');
+      none.className = 'dirac-formula-none';
+      none.textContent = doc ? '＋ Save Formula keeps the expression above here, for this diagram.' : '';
+      this.listEl.appendChild(none);
+    }
+    for (const f of mine) {
       const item = document.createElement('div');
       item.className = 'dirac-formula-item';
+
+      // ✓ / ≈ / ✗: does it equal this document now?
+      const mark = document.createElement('span');
+      let r = null;
+      try { r = SyncController.check(doc, f.text); } catch { /* unparseable: shown as ? */ }
+      const cls = !r ? 'unknown' : r.exact ? 'ok' : r.status === 'equivalent' ? 'scalar' : r.status === 'unavailable' ? 'unknown' : 'fail';
+      mark.className = `formula-mark ${cls}`;
+      mark.textContent = { ok: '✓', scalar: '≈', fail: '✗', unknown: '?' }[cls];
+      mark.title = r ? (r.exact ? 'Equal to the diagram' : r.hint || r.status) : 'Could not check';
+      item.appendChild(mark);
 
       const preview = document.createElement('div');
       preview.className = 'formula-preview';
       try {
-        if (typeof katex !== 'undefined') {
-          katex.render(f, preview, { displayMode: false, throwOnError: false });
-        } else {
-          preview.textContent = f;
-        }
-      } catch { preview.textContent = f; }
-
-      item.appendChild(preview);
-
-      // Load into editor on click
+        if (typeof katex !== 'undefined') katex.render(f.text, preview, { displayMode: false, throwOnError: false });
+        else preview.textContent = f.text;
+      } catch { preview.textContent = f.text; }
       preview.style.cursor = 'pointer';
-      preview.addEventListener('click', () => {
-        this.textarea.value = f;
-        this._onTextChanged();
-      });
+      preview.title = 'Put it in the editor';
+      preview.addEventListener('click', () => { this.textarea.value = f.text; this._onTextChanged(); });
+      item.appendChild(preview);
 
       const del = document.createElement('span');
       del.className = 'formula-delete';
       del.textContent = '✕';
-      del.addEventListener('click', () => {
-        this.formulas.splice(i, 1);
-        this._renderList();
-      });
+      del.title = 'Delete this saved formula';
+      del.addEventListener('click', () => { this.formulas.splice(f.i, 1); this._renderList(); });
       item.appendChild(del);
-
       this.listEl.appendChild(item);
-    });
+    }
   }
 
   onResize() { /* no-op */ }

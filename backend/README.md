@@ -26,26 +26,46 @@ code.
 | `PORT` | `8080` | |
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017` | |
 | `DB_NAME` | `qpp` | |
-| `AUTH_MODE` | `dev` | no login yet (see below); refused when `NODE_ENV=production` |
+| `AUTH_MODE` | `password` | sign in with any email and the development password (see below); refused when `NODE_ENV=production` |
+| `DEV_PASSWORD` | `password` | the one password `AUTH_MODE=password` accepts |
+| `SESSION_DAYS` | `30` | how long a login lasts |
+| `COOKIE_SECURE` | off | `1` when the frontend is on another site (HTTPS): the session cookie becomes `SameSite=None; Secure` |
 | `MAX_WORKBOOK_BYTES` | 2 MB | the demos are ~25 KB |
 | `ALLOWED_ORIGINS` | `*` (development) | comma-separated frontend origins allowed to call the API; required in production |
 
 ## API
 
-Every route acts as the current user (`req.user`) and only touches that
-user's data. Someone else's workbook is a 404, never a 403, so ids reveal nothing.
+Every route except `/health`, `/me` and `/auth/*` needs someone signed in
+(otherwise **401**), acts as that user (`req.user`), and only touches data
+they may see. Someone else's workbook or class is a 404, never a 403, so ids
+reveal nothing.
 
 | | | |
 |---|---|---|
 | `GET /api/health` | | `{ ok: true }` (no user needed) |
-| `GET /api/me` | | `{ user: { id, displayName, providers }, authMode }` |
-| `GET /api/workbooks` | | the user's workbooks, newest first, without content: `[{ id, name, description, summary, savedAt, revision }]` |
+| `GET /api/me` | | `{ user: { id, displayName, email, providers } or null, authMode }`; signed out is not an error |
+| `POST /api/auth/login` | `{ email, password }` | `{ user }`, and sets the session cookie. The first login creates the user |
+| `POST /api/auth/logout` | | `204`; ends this session |
+| `GET /api/workbooks` | | the user's workbooks, newest first, without content: `[{ id, name, description, summary, exerciseId, savedAt, revision }]`. `exerciseId` names the textbook exercise a workbook is the student's work on, so the app can reopen it |
 | `GET /api/workbooks/:id` | | `{ id, revision, workbook }` |
 | `POST /api/workbooks` | `{ workbook }` | `201 { id, revision: 1 }` |
 | `PUT /api/workbooks/:id` | `{ workbook, revision }` | `{ id, revision }`. `revision` is the one you loaded: if it was saved elsewhere since, **409** (and the current revision), so a stale tab never overwrites newer work |
 | `DELETE /api/workbooks/:id` | | `204`. Soft: the workbook is kept, marked deleted |
 | `GET /api/progress` | | `{ progress: { <exercise id>: entry } }`: the user's progress through the textbook's exercises (below) |
 | `POST /api/progress/events` | `{ events }` | `{ accepted, ignored }`. Activity events from the app and the textbook (up to 200 at a time), folded into the user's progress; events not about an exercise are ignored |
+| `GET /api/classes` | | my classes: `[{ id, name, role, enrollment, joinCode? }]` (the code only for instructors of a code class) |
+| `POST /api/classes` | `{ name, enrollment }` | `201`, teachers only (else **403**); I become its instructor. `enrollment`: `code` or `email` (below) |
+| `POST /api/classes/join` | `{ code }` | join as a student (only a `code` class; codes ignore case, spaces and dashes) |
+| `GET /api/classes/:id` | | the class and its instructors; instructors also get `students` and `invites` |
+| `PATCH /api/classes/:id` | `{ name?, enrollment? }` | instructors |
+| `POST /api/classes/:id/code` | | a new join code; the old one stops working (instructors) |
+| `POST /api/classes/:id/students` | `{ emails }` (a list, or text) | `{ added, invited, already, invalid }` (instructors) |
+| `DELETE /api/classes/:id/members/:userId` | | remove a student (instructors) |
+| `DELETE /api/classes/:id/invites/:email` | | withdraw an invitation (instructors) |
+| `POST /api/classes/:id/leave` | | a student leaves |
+| `GET /api/classes/:id/progress` | | each student's `progress` (instructors) |
+
+A student asking for an instructor's route gets **403**.
 
 A `workbook` is exactly what the app saves (`frontend/js/workbooks/Workbook.js`,
 `format: "qpp-workbook"`). The server checks its shape and recomputes its
@@ -58,7 +78,7 @@ can later be checked with the same proof checker students see.
 **users**
 
 ```js
-{ _id, displayName, email, identities: [{ provider, subject }], createdAt, lastSeenAt,
+{ _id, displayName, email, roles: ['instructor']?, identities: [{ provider, subject }], createdAt, lastSeenAt,
   progress: { <exercise id>: { firstSeenAt, lastActiveAt, hints: [n], submissions, bestPassed, total,
                                lastSubmission: { at, passed, total, failed: [check label] },
                                solvedAt, goalsSolved: [proof name] } } }
@@ -84,7 +104,7 @@ later. Class progress for instructors will be a query over these entries.
 **workbooks**
 
 ```js
-{ _id, ownerId, name, description, summary: { circuits, diagrams, proofs },
+{ _id, ownerId, name, description, summary: { circuits, diagrams, proofs }, exerciseId,
   format, version, content /* the workbook, as a JSON string */,
   revision, createdAt, updatedAt, deletedAt }
 ```
@@ -93,26 +113,44 @@ later. Class progress for instructors will be a query over these entries.
 assumptions are keyed by symbol), which MongoDB field names can't always
 hold. Whatever needs querying gets its own field.
 
-**Planned, for classes and instructors**
+**sessions** — `{ _id: sha256(token), userId, createdAt, expiresAt }`. The cookie holds the token; the
+database only its hash. A TTL index removes expired sessions.
+
+**classes, memberships, invites**
 
 ```js
-classes      { _id, name, joinCode, createdAt }
-memberships  { classId, userId, role: 'instructor' | 'student', joinedAt }   // unique (classId, userId)
-assignments  { _id, classId, title, starter /* a workbook */, dueAt }
-workbooks    + { classId, assignmentId, progress }    // progress computed on save
+classes      { _id, name, enrollment: 'code' | 'email', joinCode, createdBy, createdAt }   // joinCode unique
+memberships  { classId, userId, role: 'instructor' | 'student', joinedAt, addedBy? }     // unique (classId, userId)
+invites      { classId, email, role: 'student', invitedAt, addedBy }                     // unique (classId, email)
 ```
 
-`progress` will be computed on save with the app's own checker, e.g. for each
-proof how many steps check and the first that doesn't. Then the instructor
-view is a query, not a recomputation. Public users simply have no memberships.
+Only **teachers** can create classes: accounts with `roles: ['instructor']`. Whoever creates a class is its
+instructor. Within a class, roles are memberships, so a teacher can also take someone else's class. Make an account
+a teacher from the command line, with the same `MONGODB_URI` and `DB_NAME` as the server:
 
-## Login (not yet)
+```bash
+npm run teacher -- someone@example.edu            # grant (creates the account if it has never logged in)
+npm run teacher -- someone@example.edu --revoke   # revoke (their classes are kept)
+npm run teacher -- --list
+```
+How students join is the instructor's choice (`enrollment`):
+- **`code`**: students enter the class's six-character join code. Instructors can still add students by email.
+- **`email`**: only instructors add students, by email, and there is no code.
 
-`AUTH_MODE=dev` is the stand-in: every request is a development user,
-`{ provider: 'dev', subject: 'local' }`, created on first use. The
-`X-QPP-Dev-User` header picks another (the tests use it to act as several people).
+Adding an email that has never signed in creates an **invite**. At that person's first login the invite becomes a
+membership. An instructor's class page shows each student's `progress` (see users), so the class view is a query,
+not a recomputation.
 
-Signing in with Google or GitHub will replace only `src/auth.js`: an OAuth
-login ends in a session cookie, and the session resolves to
-`{ provider, subject }`, which the existing `findOrCreateUser` turns into
-`req.user`. The routes don't change.
+Still to come: assignments (a starter workbook and a due date per class), co-instructors, and re-grading
+submissions on the server with the app's own checker.
+
+## Login
+
+`AUTH_MODE=password` is the development stand-in for real sign-in. Any email address logs in with the password
+`password` (`DEV_PASSWORD`), and the first login creates the user. A login ends in a session: a random token in an
+HttpOnly cookie, `qpp_session`. Requests carry it with `credentials: 'include'`. In development, the frontend at
+`localhost:8765` and the API at `localhost:8080` are one site, so the cookie is `SameSite=Lax`.
+
+Signing in with Google or GitHub (`AUTH_MODE=oauth`) will replace only the login route in `src/auth.js`. Like this
+one, it will end in a session. `findOrCreateUser` links each login (`{ provider, subject }`) to a user, so the other
+routes don't change.

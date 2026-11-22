@@ -31,7 +31,18 @@ can be split, merged, resized, and assigned an arbitrary editor type.
   - a proof of the student's own, using only symbols or a concrete piece, checks.
 
   Explanations and proofs on paper are listed as not checked (`ungraded`)
+- **Your work and progress** (signed in): an exercise keeps its own work. Your first change to a starter saves a copy to My Workbooks, "3.8 … (my work)", and later changes save to it a moment after you make them. Opening the exercise again opens your copy, whether from the Demos, the book's starter link or a reload. **Start over** puts the starter back. The Exercise Area also shows what the server has recorded: "✓ Solved Nov 22", or your last submission and the checks it still lacked, and the hints you opened (`js/core/MyProgress.js`). Signed out, it suggests logging in to keep both
 - **Activity**: opening a hint or a starter, solving an exercise and each Submit (with its score) are recorded as events (`js/core/Activity.js`). With a backend, they are sent to it in batches (`js/core/ProgressSync.js`; kept and retried if a send fails) and kept as the student's **progress** on their user record: each exercise opened, hints seen, submissions and best score, and when it was solved (see `backend/README.md`)
+
+### Starting, signing in, and classes
+- **Landing**: the app opens on a new, empty workbook, under a welcome splash (after Blender's) that fades on the first mouse move, key or click. Pointers to the demos, the textbook and logging in are on the splash. A `?demo=<id>` or `?open=<file>` link opens that workbook instead, with no splash. `?nosplash` also skips it.
+- **Log in** (app bar, when the server is running): any email address with the password `password` during development. There are no external sign-in providers yet. The first login creates the account. While you are signed in, My Workbooks and your exercise progress are kept on the server (`js/core/Account.js`, `js/ui/LoginDialog.js`)
+- **👥 Classes** (a panel, `js/editors/ClassesPanel/`):
+  - Teachers create classes, and the creator becomes the class's instructor. A teacher is an account with the instructor role, granted with `npm run teacher -- <email>` in `backend/`. Other accounts can only join classes.
+  - The instructor chooses how students join: **with the class code** (students enter it under *Join a class*; *New code* replaces it), or **only by the instructor, by email**. Adding by email works in either mode.
+  - An address that hasn't logged in yet is invited, and joins the class at its first login.
+  - Instructors see the roster, invitations, and a students × exercises table: ✓ solved, ◐ submitted, · opened, with hints and scores on hover. They can remove students and withdraw invitations.
+  - Students see the class and its instructors, and can leave.
 
 ### Workbooks
 - **A workbook** is what you save: its circuits, diagrams and proofs, the links between them, and the panel layout (with each panel's state)
@@ -54,7 +65,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Symbolic diagrams** (boxes f, states ψ, phases α, α+β, 2α−π/2 …) checked by random substitution — a pass is overwhelming evidence, a fail is a definite counterexample
 - **Assumptions** — "for causal Φ", "U unitary", "V an isometry": the checker samples values satisfying them (causality is linear, so a random causal map is a random point of exactly that set)
 - **Sums** Σᵢ over a basis, drawn as in PQP
-- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity**, **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
+- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
 - **Rewrite by copy and paste** — ＋ Step, select the region to rewrite, Cmd+V the replacement (from any diagram or step): wires reconnect in order, and the step is checked
 
 <table><tr>
@@ -160,7 +171,7 @@ docs/                     # design notes and README images
 
 ```
 js/
-├── app.js                            # Boot: register editors, app bar, open the Getting started demo
+├── app.js                            # Boot: register editors, app bar, account; a new workbook under the splash
 ├── workbooks/
 │   ├── Workbook.js                   # Workbook format: capture / open (documents + layout)
 │   ├── WorkbookStores.js             # Demos (read-only), My Workbooks (browser storage; server stub)

@@ -284,8 +284,9 @@ exercises.push({
     + '- Select D₁ and press **＋ Step**: a copy appears as the next step.\n'
     + '- In the diagram **H H = 1** (right), select the plain wire and copy it (Cmd/Ctrl+C).\n'
     + '- In your new step, select both H boxes (Shift-click) and paste (Cmd/Ctrl+V): the pair is replaced by the wire, reconnected in order — the "same place" rule of PQP Remark 3.16.\n'
-    + '- Write the rule you used in the step\'s **rule…** box.\n\n'
-    + 'Afterwards, try the one-click way: select the two H boxes and look in the inspector for *Cancel H·H*.',
+    + '- Write the rule you used in the step\'s **rule…** box.\n'
+    + '- The wire you pasted is the identity process $1$ drawn as a box, with a dot at each end. PQP lets an identity box joined to other boxes vanish (equation (3.4), Def. 3.8(b)), and that is what the step from your D₂ to the given last step does: name that rule too.\n\n'
+    + 'Afterwards, try the one-click ways: select the two H boxes and look in the inspector for *Cancel H·H*; select an identity box (a Wire node) and look for *Remove identity box (3.4)*.',
   done: 'The Exercise Area shows ✓ Solved.',
   checks: [
     { kind: 'goal', proof: 'Substitute H H = 1', label: 'The proof is solved' },
@@ -315,7 +316,7 @@ exercises.push({
   statement: 'For each of the diagrams **A**, **B** and **C**, write a Dirac expression in the Dirac Formula Editor '
     + '(choose the diagram in its menu) and press **Verify**. Write your own before you look at Generate.\n\n'
     + '- **A** is a state, a box and an effect: the box is the X gate, with matrix $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$.\n'
-    + '- **B** has two outputs. Write it twice: once with $\\otimes$, and once with the kets side by side, $|a\\rangle|b\\rangle$ or $|ab\\rangle$.\n'
+    + '- **B** has two outputs. Write it twice: once with $\\otimes$, and once with the kets side by side, $|a\\rangle|b\\rangle$ or $|ab\\rangle$. Keep each with **＋ Save Formula**: a saved formula belongs to the diagram it was saved for, and the list under the editor shows the chosen diagram\'s, marked ✓ when it equals the diagram.\n'
     + '- **C** has an effect on only one of two wires: you will need an identity, $I$, on the other.',
   done: 'Verify shows ✓ Equivalent for A, for both forms of B, and for C.',
   checks: [

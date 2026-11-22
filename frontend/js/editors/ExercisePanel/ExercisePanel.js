@@ -19,12 +19,18 @@
  * runs them on the work as it is now and says, for each, whether it passes
  * and if not what is still missing. `ungraded` lists the parts it cannot
  * check. Each submission is logged.
+ *
+ * Signed in, it also shows what the server has recorded for this exercise
+ * (solved when, the last submission and what it still lacked) and that the
+ * work is being saved by itself, with Start over to get the starter back.
  */
 import Session from '../../workbooks/WorkbookSession.js';
 import DocumentStore from '../DocumentStore.js';
 import Activity from '../../core/Activity.js';
 import { renderMiniMarkup } from '../../core/MiniMarkup.js';
 import { gradeExercise } from '../../core/ExerciseGrader.js';
+import Account from '../../core/Account.js';
+import MyProgress from '../../core/MyProgress.js';
 
 export const LEVELS = { 1: '★ Warm-up', 2: '★★ Practice', 3: '★★★ Challenge' };
 
@@ -40,6 +46,9 @@ export default class ExercisePanel {
     this._gradeFor = null;
     this._onChange = () => { if (this._grade) this._grade.stale = true; this._schedule(); };
     Session.onChange(this._onChange);
+    this._onProgress = () => this._schedule();
+    MyProgress.onChange(this._onProgress);
+    Account.onChange(this._onProgress);
     DocumentStore.onAnyChange(this._onChange);
     DocumentStore.onListChange(this._onChange);
     this.render();
@@ -87,7 +96,9 @@ export default class ExercisePanel {
         Activity.log('exercise-solved', { exercise: ex.id, proof: p.name });
       } else if (!st.solved) ExercisePanel._solved.delete(key);
     }
+    this._renderRecord(ex);
     if (ex.checks && ex.checks.length) this._renderSubmit(ex);
+    this._renderWork(ex);
     if (ex.book && /^textbook\/[\w./#-]+$/.test(ex.book)) {
       const a = document.createElement('a');
       a.className = 'exercise-book'; a.href = ex.book; a.target = '_blank'; a.rel = 'noopener';
@@ -95,6 +106,71 @@ export default class ExercisePanel {
       a.addEventListener('click', () => Activity.log('exercise-book-opened', { exercise: ex.id }));
       el.appendChild(a);
     }
+  }
+
+  /** What the server has recorded for this exercise (signed in): solved, or the last submission. */
+  _renderRecord(ex) {
+    if (!Account.user) return;
+    if (this._recordFor !== ex.id) { this._recordFor = ex.id; MyProgress.refresh(); }   // e.g. hints opened in the book since
+    const e = MyProgress.get(ex.id);
+    if (!e || (!e.submissions && !e.solvedAt)) return;
+    const when = iso => new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const box = document.createElement('div');
+    box.className = 'exercise-record ' + (e.solvedAt ? 'solved' : 'open');
+    const last = e.lastSubmission;
+    if (e.solvedAt) {
+      box.appendChild(this._span(`✓ Solved ${when(e.solvedAt)}`, 'exercise-record-head'));
+      if (e.total) box.appendChild(this._span(` · every check passed (${e.total} of ${e.total})`, 'exercise-dim'));
+      if (last && last.passed < last.total) box.appendChild(this._p(`Your last submission (${when(last.at)}) passed ${last.passed} of ${last.total}; it still counts as solved.`, 'exercise-dim'));
+    } else if (last) {
+      box.appendChild(this._span(`Last submitted ${when(last.at)}: ${last.passed} of ${last.total} checks`, 'exercise-record-head'));
+      if (last.failed.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'exercise-record-missing';
+        for (const f of last.failed) { const li = document.createElement('li'); li.textContent = f; ul.appendChild(li); }
+        box.appendChild(this._p('Still missing then:', 'exercise-dim'));
+        box.appendChild(ul);
+      }
+    }
+    if (e.hints && e.hints.length) box.appendChild(this._p(`Hints opened: ${e.hints.join(', ')}`, 'exercise-dim'));
+    this.el.appendChild(box);
+  }
+
+  /** Signed in: the work saves itself (and Start over). Signed out: say how to keep it. */
+  _renderWork(ex) {
+    const box = document.createElement('div');
+    box.className = 'exercise-work';
+    if (!Account.reachable) { return; }
+    if (!Account.user) {
+      box.appendChild(this._p('Log in to keep your work on this exercise and your progress.', 'exercise-dim'));
+      this.el.appendChild(box);
+      return;
+    }
+    const a = Session.autosave, c = Session.current;
+    const time = d => d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    let text;
+    if (a.state === 'saving' || a.state === 'pending') text = 'Saving your work…';
+    else if (a.state === 'error') text = `Could not save your work: ${a.error}`;
+    else if (c.origin === 'mine') text = `Your work is saved by itself in My Workbooks as “${c.name}”${a.at ? ` (saved ${time(a.at)})` : ''}.`;
+    else text = 'Your work will be saved by itself to My Workbooks as soon as you change something.';
+    box.appendChild(this._p(text, 'exercise-work-note' + (a.state === 'error' ? ' error' : '')));
+    if (c.origin === 'mine') {
+      const btn = document.createElement('button');
+      btn.className = 'wb-btn exercise-start-over';
+      btn.textContent = 'Start over';
+      btn.title = 'Replace your work with the exercise’s starter (your recorded progress is kept)';
+      btn.addEventListener('click', () => {
+        if (!btn.dataset.armed) {
+          btn.dataset.armed = '1'; btn.textContent = 'Replace your work with the starter? Click again';
+          btn.classList.add('armed');
+          setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Start over'; btn.classList.remove('armed'); } }, 4000);
+          return;
+        }
+        Session.startOver().catch(e => console.error(e));
+      });
+      box.appendChild(btn);
+    }
+    this.el.appendChild(box);
   }
 
   /** The Submit button, the last submission's results, and what is not auto-graded. */
@@ -149,6 +225,7 @@ export default class ExercisePanel {
     this._gradeFor = ex.id;
     Activity.log('exercise-submitted', { exercise: ex.id, passed: g.passed, total: g.total,
       failed: g.results.filter(r => !r.ok).map(r => r.label) });
+    MyProgress.noteSubmission(ex.id, g);
     this.render();
     return g;
   }
@@ -156,7 +233,7 @@ export default class ExercisePanel {
   /**
    * What the student has written in Dirac Formula Editors: each editor's own
    * expression (if they typed it, not Generate) for its linked document, and
-   * every saved formula (not tied to a document).
+   * every saved formula (each saved for the document it was written for).
    */
   static writtenFormulas() {
     const out = [];
@@ -166,7 +243,7 @@ export default class ExercisePanel {
       const st = n.state;
       if (n.editorType !== 'Dirac Formula Editor' || !st) return;
       if (st.authored && st.text) out.push({ docId: st.docId || null, text: st.text });
-      for (const f of st.formulas || []) out.push({ docId: null, text: f });
+      for (const f of st.formulas || []) out.push(typeof f === 'string' ? { docId: null, text: f } : { docId: f.docId || null, text: f.text });
     };
     walk(Session._layout && Session._layout.serialize());
     return out;
@@ -179,6 +256,8 @@ export default class ExercisePanel {
 
   destroy() {
     Session.offChange(this._onChange);
+    MyProgress.offChange(this._onProgress);
+    Account.offChange(this._onProgress);
     DocumentStore.offAnyChange(this._onChange);
     DocumentStore.offListChange(this._onChange);
     if (this._raf) cancelAnimationFrame(this._raf);

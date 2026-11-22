@@ -4,13 +4,14 @@
  * so CORS is answered here for the origins in ALLOWED_ORIGINS.
  */
 import express from 'express';
-import { authMiddleware, publicUser } from './auth.js';
+import { loadUser, requireUser, authRouter, publicUser } from './auth.js';
+import { classesRouter } from './classes.js';
 import { workbooksRouter } from './workbooks.js';
 import { progressRouter } from './progress.js';
 
 /**
  * CORS: a browser page from an allowed origin may call the API, with
- * credentials (for login cookies later). The origin is echoed back, never
+ * credentials (the login cookie). The origin is echoed back, never
  * "*", which credentials don't allow.
  */
 function cors(config) {
@@ -22,8 +23,8 @@ function cors(config) {
       res.set('Access-Control-Allow-Credentials', 'true');
       res.set('Vary', 'Origin');
       if (req.method === 'OPTIONS') {
-        res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
-        res.set('Access-Control-Allow-Headers', 'Content-Type, X-QPP-Dev-User');
+        res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE');
+        res.set('Access-Control-Allow-Headers', 'Content-Type');
         res.set('Access-Control-Max-Age', '600');
         return res.status(204).end();
       }
@@ -42,10 +43,13 @@ export function createApp({ db, config }) {
   const api = express.Router();
   api.use(express.json({ limit: config.maxWorkbookBytes }));
   api.get('/health', (req, res) => res.json({ ok: true }));
-  api.use(authMiddleware({ db, config }));
-  api.get('/me', (req, res) => res.json({ user: publicUser(req.user), authMode: config.authMode }));
-  api.use('/workbooks', workbooksRouter({ db }));
-  api.use('/progress', progressRouter({ db }));
+  api.use(loadUser({ db }));
+  // Who am I: { user } or { user: null } when nobody is signed in (not an error: the app works signed out)
+  api.get('/me', (req, res) => res.json({ user: req.user ? publicUser(req.user) : null, authMode: config.authMode }));
+  api.use('/auth', authRouter({ db, config }));
+  api.use('/workbooks', requireUser, workbooksRouter({ db }));
+  api.use('/progress', requireUser, progressRouter({ db }));
+  api.use('/classes', requireUser, classesRouter({ db }));
   api.use((req, res) => res.status(404).json({ error: 'No such API route' }));
   api.use((err, req, res, next) => {          // eslint-disable-line no-unused-vars
     if (err.type === 'entity.too.large') return res.status(413).json({ error: 'That workbook is too large to save' });

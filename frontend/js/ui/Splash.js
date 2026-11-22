@@ -1,0 +1,62 @@
+/**
+ * Splash — a welcome card over a fresh, empty workbook (after Blender's
+ * splash screen). It is only a greeting: moving the mouse, pressing a key or
+ * clicking makes it fade away, and the empty workbook underneath is ready.
+ *
+ *   showSplash({ signedIn, hasServer })
+ */
+const DIAGRAM = `
+<svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true">
+  <g fill="none" stroke="#b0b0b0" stroke-width="2">
+    <path d="M40 120 V24"/><path d="M110 120 V75"/>
+    <path d="M40 120 C40 145 110 145 110 120"/>
+    <path d="M160 128 V22"/><path d="M110 75 V44"/>
+    <path d="M110 75 H160" stroke-width="1.6"/>
+  </g>
+  <polygon points="22,62 58,62 66,42 30,42" fill="#5b7eaa" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="44" y="57" fill="#fff" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">f</text>
+  <circle cx="110" cy="75" r="11" fill="#6a9955" stroke="#e0e0e0" stroke-width="1.5"/>
+  <circle cx="160" cy="75" r="11" fill="#ce4a4a" stroke="#e0e0e0" stroke-width="1.5"/>
+  <rect x="149" y="98" width="22" height="22" fill="#cca700" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="160" y="114" fill="#1e1e1e" font-size="12" font-weight="bold" font-family="sans-serif" text-anchor="middle">H</text>
+  <!-- an effect (PQP: a triangle pointing up, at the top of its wire) and a state (pointing down, at the bottom) -->
+  <polygon points="96,44 124,44 110,28" fill="#c586c0" stroke="#e0e0e0" stroke-width="1.5"/>
+  <polygon points="146,128 174,128 160,144" fill="#4fc1ff" stroke="#e0e0e0" stroke-width="1.5"/>
+</svg>`;
+
+export function showSplash({ signedIn = false, hasServer = false } = {}) {
+  if (document.querySelector('.splash')) return;
+  const el = document.createElement('div');
+  el.className = 'splash';
+  el.innerHTML = `
+    <div class="splash-card" role="dialog" aria-label="Welcome">
+      <div class="splash-art">${DIAGRAM}</div>
+      <div class="splash-text">
+        <h1>Quantum Pictural Playground</h1>
+        <p class="splash-tag">Draw and analyze quantum processes as diagrams
+        after Coecke &amp; Kissinger’s <i>Picturing Quantum Processes</i>.</p>
+      </div>
+    </div>`;
+  document.body.appendChild(el);
+
+  // Dismiss on the first real movement (not the jitter of the page appearing), a key or a click
+  const shownAt = performance.now();
+  let start = null;
+  const dismiss = () => {
+    window.removeEventListener('mousemove', onMove, true);
+    window.removeEventListener('keydown', dismiss, true);
+    window.removeEventListener('mousedown', dismiss, true);
+    window.removeEventListener('touchstart', dismiss, true);
+    el.classList.add('splash-out');
+    setTimeout(() => el.remove(), 300);
+  };
+  const onMove = e => {
+    if (performance.now() - shownAt < 300) return;
+    if (!start) { start = { x: e.clientX, y: e.clientY }; return; }
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 12) dismiss();
+  };
+  window.addEventListener('mousemove', onMove, true);
+  window.addEventListener('keydown', dismiss, true);
+  window.addEventListener('mousedown', dismiss, true);
+  window.addEventListener('touchstart', dismiss, true);
+}

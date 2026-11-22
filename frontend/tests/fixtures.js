@@ -1866,6 +1866,15 @@ log('\n=== K1: Rewrite rules on a selection ===');
   d = new DiagramDocument('hh');
   const h1 = addN(d, NT.HADAMARD, 100, 200), h2 = addN(d, NT.HADAMARD, 100, 120); w(d, h1, 0, h2, 0);
   assert(go(d, [h1], 'hh').ok && desc(d) === 'identity', 'H·H = a wire');
+  // An identity box (a Wire node) between two boxes vanishes (PQP 3.4); one with an open end is not offered
+  d = new DiagramDocument('idbox');
+  const ps = addN(d, NT.STATE, 100, 300, { label: 'ψ' }), pw = addN(d, NT.IDENTITY, 100, 220), pf = addN(d, NT.MORPHISM, 100, 140, { label: 'f' });
+  w(d, ps, 0, pw, 0); w(d, pw, 0, pf, 0);
+  r = go(d, [pw], 'identity-box');
+  assert(r.ok && r.relation === '=' && desc(d) === 'morphism(f) state(ψ)' && d.wires.length === 1, `An identity box between ψ and f vanishes (=): ${desc(d)}`);
+  d = new DiagramDocument('idopen');
+  const os = addN(d, NT.STATE, 100, 300, { label: 'ψ' }), ow = addN(d, NT.IDENTITY, 100, 220); w(d, os, 0, ow, 0);
+  assert(!rulesFor(d, [ow.id]).some(x => x.id === 'identity-box'), 'An identity box with an open end (the diagram’s own output wire) is not offered');
   // colour change there and back
   d = new DiagramDocument('cc');
   const zc = addN(d, NT.Z_SPIDER, 100, 200, { label: 'α', inputs: 1, outputs: 2 });

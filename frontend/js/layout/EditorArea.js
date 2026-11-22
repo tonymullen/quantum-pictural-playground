@@ -59,10 +59,12 @@ export default class EditorArea {
     splitVBtn.addEventListener('click', () => this.layoutManager.splitArea(this.id, 'vertical'));
     this.actionsEl.appendChild(splitVBtn);
 
-    // Close / merge
+    // Close: a visiting editor (Workbooks, Classes) gives the panel back to the
+    // editor it covered; otherwise the panel itself closes
     const closeBtn = this._makeBtn('✕', 'Close Panel');
-    closeBtn.addEventListener('click', () => this.layoutManager.closeArea(this.id));
+    closeBtn.addEventListener('click', () => { if (!this.closeTransient()) this.layoutManager.closeArea(this.id); });
     this.actionsEl.appendChild(closeBtn);
+    this.closeBtn = closeBtn;
 
     this.headerEl.appendChild(this.actionsEl);
     this.el.appendChild(this.headerEl);
@@ -111,16 +113,15 @@ export default class EditorArea {
     this.setEditorType(newType);
   }
 
-  /** Editor types that only visit a panel (e.g. the Workbook Browser). */
+  /** Editor types that only visit a panel (the Workbook Browser, Classes). */
   _isTransient(type) {
     const cls = EditorRegistry.get(type);
     return !!(cls && cls.transient);
   }
 
-  /** Switch this panel to another editor type (e.g. the app bar's Workbooks button). */
   /**
    * Switch this panel to another editor type. A transient editor (the
-   * Workbook Browser) only visits: the panel remembers the editor it covered,
+   * Workbook Browser, Classes) only visits: the panel remembers the editor it covered,
    * saves that one in workbooks, and showing or closing the visitor is not
    * an edit.
    */
@@ -137,6 +138,8 @@ export default class EditorArea {
     this.selectEl.value = type;
     this._initialState = state;
     this._mountEditor();
+    if (this.closeBtn) this.closeBtn.title = this._isTransient(type) && this._underlying
+      ? `Close (back to the ${this._underlying.editorType})` : 'Close Panel';
     if (!visiting) this.layoutManager._changed();
   }
 

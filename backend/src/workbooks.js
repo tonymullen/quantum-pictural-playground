@@ -1,7 +1,7 @@
 /**
  * /api/workbooks — a user's saved workbooks ("My Workbooks").
  *
- *   GET    /api/workbooks          → [{ id, name, description, summary, savedAt, revision }]  (newest first, no content)
+ *   GET    /api/workbooks          → [{ id, name, description, summary, exerciseId, savedAt, revision }]  (newest first, no content)
  *   GET    /api/workbooks/:id      → { id, revision, workbook }
  *   POST   /api/workbooks          { workbook }            → 201 { id, revision }
  *   PUT    /api/workbooks/:id      { workbook, revision }  → { id, revision }
@@ -52,7 +52,13 @@ const oid = id => {
 };
 
 const listing = w => ({ id: String(w._id), name: w.name, description: w.description, summary: w.summary,
-  savedAt: w.updatedAt.toISOString(), revision: w.revision });
+  exerciseId: w.exerciseId || null, savedAt: w.updatedAt.toISOString(), revision: w.revision });
+
+/** The textbook exercise a workbook is the student's work on (from its `exercise`), or null. */
+const exerciseIdOf = wb => {
+  const id = wb.exercise && wb.exercise.id;
+  return typeof id === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(id) ? id : null;
+};
 
 export function workbooksRouter({ db }) {
   const col = db.collection('workbooks');
@@ -73,7 +79,7 @@ export function workbooksRouter({ db }) {
   }));
 
   const fields = wb => ({ name: wb.name.trim(), description: wb.description || '', summary: summarize(wb.documents),
-    format: wb.format, version: wb.version, content: JSON.stringify(wb) });
+    exerciseId: exerciseIdOf(wb), format: wb.format, version: wb.version, content: JSON.stringify(wb) });
 
   r.post('/', wrap(async (req, res) => {
     const wb = req.body && req.body.workbook;

@@ -128,6 +128,14 @@
   flex: 1;
   overflow: hidden;
 }
+.dirac-formula-head { font-size: 11px; color: var(--text-secondary); padding: 0 6px 4px; }
+.dirac-formula-others { opacity: 0.8; }
+.dirac-formula-none { font-size: 12px; color: var(--text-secondary); padding: 2px 6px; font-style: italic; }
+.dirac-formula-item .formula-mark { flex: none; width: 14px; text-align: center; font-weight: bold; cursor: help; }
+.formula-mark.ok { color: #6a9955; }
+.formula-mark.scalar { color: var(--warning); }
+.formula-mark.fail { color: #f44747; }
+.formula-mark.unknown { color: var(--text-secondary); }
 .dirac-formula-item .formula-delete {
   color: var(--text-secondary);
   cursor: pointer;
