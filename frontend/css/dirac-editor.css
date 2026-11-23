@@ -12,11 +12,14 @@
   align-items: center;
   gap: 4px;
   padding: 2px 6px;
-  height: var(--toolbar-height);
+  flex: none;
   min-height: var(--toolbar-height);
   background: var(--bg-tertiary);
   border-bottom: 1px solid var(--border-color);
+  /* scroll sideways when narrow, never up and down: a horizontal scrollbar adds height instead of covering the buttons */
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
   user-select: none;
 }
 

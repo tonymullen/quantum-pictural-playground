@@ -13,15 +13,16 @@ const DIAGRAM = `
     <path d="M160 128 V22"/><path d="M110 75 V44"/>
     <path d="M110 75 H160" stroke-width="1.6"/>
   </g>
-  <polygon points="22,62 58,62 66,42 30,42" fill="#5b7eaa" stroke="#e0e0e0" stroke-width="1.5"/>
-  <text x="44" y="57" fill="#fff" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">f</text>
+  <!-- the app's shapes (DiagramNode): a PQP box, its left edge vertical and its right edge slanted (wider at the top) -->
+  <polygon points="20,42 60,42 50,62 20,62" fill="#5b7eaa" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="38" y="57" fill="#fff" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">f</text>
   <circle cx="110" cy="75" r="11" fill="#6a9955" stroke="#e0e0e0" stroke-width="1.5"/>
   <circle cx="160" cy="75" r="11" fill="#ce4a4a" stroke="#e0e0e0" stroke-width="1.5"/>
   <rect x="149" y="98" width="22" height="22" fill="#cca700" stroke="#e0e0e0" stroke-width="1.5"/>
   <text x="160" y="114" fill="#1e1e1e" font-size="12" font-weight="bold" font-family="sans-serif" text-anchor="middle">H</text>
-  <!-- an effect (PQP: a triangle pointing up, at the top of its wire) and a state (pointing down, at the bottom) -->
-  <polygon points="96,44 124,44 110,28" fill="#c586c0" stroke="#e0e0e0" stroke-width="1.5"/>
-  <polygon points="146,128 174,128 160,144" fill="#4fc1ff" stroke="#e0e0e0" stroke-width="1.5"/>
+  <!-- an effect at the top of its wire and a state at the bottom: PQP's triangles with one corner clipped -->
+  <polygon points="100,44 120,44 110,24 100,37" fill="#c586c0" stroke="#e0e0e0" stroke-width="1.5"/>
+  <polygon points="150,128 170,128 160,148 150,135" fill="#4fc1ff" stroke="#e0e0e0" stroke-width="1.5"/>
 </svg>`;
 
 export function showSplash({ signedIn = false, hasServer = false } = {}) {
