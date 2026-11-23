@@ -69,6 +69,15 @@ function buildNav() {
   items.push(`<a class="nav-extra" href="${APP}" target="_blank" rel="noopener">Open the Playground ↗</a>`);
   nav.innerHTML = items.join('');
 
+  // The introduction's chapter list, from the same registry (written chapters are links)
+  const toc = document.querySelector('ol.toc-chapters[data-chapters]');
+  if (toc) {
+    toc.start = CHAPTERS[0].n;
+    toc.innerHTML = CHAPTERS.map(ch => ch.page
+      ? `<li><a href="${ch.page}">${ch.title}</a></li>`
+      : `<li class="soon">${ch.title} <em>(in preparation)</em></li>`).join('');
+  }
+
   const pager = document.getElementById('book-pager');
   if (pager) {
     const order = [{ page: 'index.html', label: 'Introduction' }, ...CHAPTERS.filter(c => c.page).map(c => ({ page: c.page, label: `Chapter ${c.n} · ${c.title}` }))];

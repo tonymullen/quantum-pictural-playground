@@ -264,6 +264,22 @@ test('classes: an instructor creates one; students join with its code', async ()
   const prog = await prof('GET', `/api/classes/${id}/progress`);
   assert.equal(prog.body.students[0].progress['pqp03-ex01'].status, 'solved');
 
+  // Drilling into one student: their progress and their exercise work (not their other workbooks)
+  const samId = roster.body.students[0].id;
+  const exWork = { ...demo, name: '3.1 (my work)', exercise: { id: 'pqp03-ex01', number: '3.1' } };
+  const { body: { id: workId } } = await sam('POST', '/api/workbooks', { workbook: exWork });
+  const { body: { id: privateId } } = await sam('POST', '/api/workbooks', { workbook: { ...demo, name: 'Private notes' } });
+  const one = await prof('GET', `/api/classes/${id}/students/${samId}`);
+  assert.equal(one.status, 200);
+  assert.equal(one.body.student.email, 'sam@example.edu');
+  assert.equal(one.body.progress['pqp03-ex01'].status, 'solved');
+  assert.deepEqual(one.body.work.map(w => [w.exerciseId, w.workbookId]), [['pqp03-ex01', workId]], 'exercise work only');
+  const opened = await prof('GET', `/api/classes/${id}/students/${samId}/work/${workId}`);
+  assert.equal(opened.body.workbook.name, '3.1 (my work)');
+  assert.equal((await prof('GET', `/api/classes/${id}/students/${samId}/work/${privateId}`)).status, 404, 'a student’s other workbooks stay private');
+  assert.equal((await sam('GET', `/api/classes/${id}/students/${samId}`)).status, 403, 'students cannot use instructor routes');
+  assert.equal((await prof('GET', `/api/classes/${id}/students/${(await prof('GET', '/api/me')).body.user.id}`)).status, 404, 'only students of the class');
+
   // A student leaves; an instructor cannot
   assert.equal((await sam('POST', `/api/classes/${id}/leave`)).status, 204);
   assert.equal((await sam('GET', `/api/classes/${id}`)).status, 404);

@@ -23,6 +23,11 @@
  *   DELETE /api/classes/:id/invites/:email       withdraw an invitation (instructor)
  *   POST   /api/classes/:id/leave                a student leaves
  *   GET    /api/classes/:id/progress             → { students: [{ id, displayName, email, progress }] }  (instructor)
+ *   GET    /api/classes/:id/students/:userId     → { student, joinedAt, progress, work: [{ exerciseId, workbookId, name, savedAt }] }  (instructor)
+ *   GET    /api/classes/:id/students/:userId/work/:workbookId → { workbook }  a student's saved work on an exercise, to read (instructor)
+ *
+ * Instructors see a student's exercise work only (workbooks that are a
+ * textbook exercise's copy); the student's other workbooks stay private.
  *
  * A class you are not in is a 404, so ids reveal nothing; a student asking
  * for an instructor's route gets 403.
@@ -187,6 +192,42 @@ export function classesRouter({ db }) {
     if (role !== 'student') throw new HttpError(400, 'Instructors cannot leave their own class');
     await members.deleteOne({ classId: c._id, userId: req.user._id });
     res.status(204).end();
+  }));
+
+  /** A student of this class (instructors only): their user record, or 404. */
+  async function studentOf(req) {
+    const { c } = await mine(req, 'instructor');
+    if (!ObjectId.isValid(req.params.userId) || String(new ObjectId(req.params.userId)) !== req.params.userId) throw new HttpError(404, 'No such student');
+    const userId = new ObjectId(req.params.userId);
+    const m = await members.findOne({ classId: c._id, userId, role: 'student' });
+    const u = m && await users.findOne({ _id: userId }, { projection: { displayName: 1, email: 1, progress: 1, lastSeenAt: 1 } });
+    if (!u) throw new HttpError(404, 'No such student in this class');
+    return { c, m, u };
+  }
+
+  r.get('/:id/students/:userId', wrap(async (req, res) => {
+    const { m, u } = await studentOf(req);
+    const progress = {};
+    for (const [id, e] of Object.entries(u.progress || {})) progress[id] = publicEntry(e);
+    const rows = await db.collection('workbooks').find({ ownerId: u._id, deletedAt: null, exerciseId: { $type: 'string' } },
+      { projection: { name: 1, exerciseId: 1, updatedAt: 1 }, sort: { updatedAt: -1 } }).toArray();
+    const seen = new Set(), work = [];
+    for (const w of rows) {                       // the newest copy of each exercise
+      if (seen.has(w.exerciseId)) continue;
+      seen.add(w.exerciseId);
+      work.push({ exerciseId: w.exerciseId, workbookId: String(w._id), name: w.name, savedAt: w.updatedAt.toISOString() });
+    }
+    res.json({ student: { ...person(u), lastSeenAt: u.lastSeenAt ? u.lastSeenAt.toISOString() : null },
+      joinedAt: m.joinedAt.toISOString(), progress, work });
+  }));
+
+  r.get('/:id/students/:userId/work/:workbookId', wrap(async (req, res) => {
+    const { u } = await studentOf(req);
+    const wid = req.params.workbookId;
+    if (!ObjectId.isValid(wid) || String(new ObjectId(wid)) !== wid) throw new HttpError(404, 'No such work');
+    const w = await db.collection('workbooks').findOne({ _id: new ObjectId(wid), ownerId: u._id, deletedAt: null, exerciseId: { $type: 'string' } });
+    if (!w) throw new HttpError(404, 'No such work');
+    res.json({ workbook: JSON.parse(w.content), savedAt: w.updatedAt.toISOString() });
   }));
 
   r.get('/:id/progress', wrap(async (req, res) => {

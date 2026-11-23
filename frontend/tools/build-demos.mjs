@@ -22,8 +22,10 @@ import { DocumentStore } from './demo-kit.mjs';
 import { captureWorkbook, openWorkbookDocuments } from '../js/workbooks/Workbook.js';
 import { DEMOS as SOFTWARE } from './demos/software.mjs';
 import CH03 from './textbook/ch03.mjs';
+import CH04 from './textbook/ch04.mjs';
+import CH05 from './textbook/ch05.mjs';
 
-const CHAPTERS = [CH03];
+const CHAPTERS = [CH03, CH04, CH05];
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'demos');
 const pad = n => String(n).padStart(2, '0');
 

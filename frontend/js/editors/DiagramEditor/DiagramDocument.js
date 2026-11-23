@@ -41,6 +41,9 @@ export default class DiagramDocument {
   offChange(fn) { this._listeners.delete(fn); }
   _notify() { this.fitBends(); for (const fn of this._listeners) fn(this); }
 
+  /** Give the diagram a new name (callers refresh the document menus). */
+  rename(name) { this.name = name; this._notify(); }
+
   /**
    * Cups and caps follow what they are wired to: with both legs wired, each
    * port sits straight under (over) the end it connects to, so the bend is
@@ -48,6 +51,13 @@ export default class DiagramDocument {
    * the two would chase each other.)
    */
   fitBends() {
+    // A leg wired to a box or a wire fits to that port; a leg wired to another cup or cap fits to that
+    // bend's port as it stands, so a few passes settle chains of bends (a snake: cap → cup) with every
+    // leg vertical. Legs left unwired keep the default width.
+    for (let pass = 0; pass < 4; pass++) this._fitBendsOnce();
+  }
+
+  _fitBendsOnce() {
     for (const n of this.nodes.values()) {
       if (!n.isBend()) continue;
       const dir = n.type.shape === 'cup' ? 'out' : 'in';
@@ -55,7 +65,7 @@ export default class DiagramDocument {
         const w = this.wireOnPort(n.id, dir, i);
         if (!w) return null;
         const m = this.nodes.get(dir === 'out' ? w.toNodeId : w.fromNodeId);
-        if (!m || m === n || m.isBend()) return null;
+        if (!m || m === n) return null;
         return (dir === 'out' ? m.getInputPort(w.toPort) : m.getOutputPort(w.fromPort)).x;
       });
       if (xs[0] === null || xs[1] === null) continue;

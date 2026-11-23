@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-4",
+   "id": "circ-16",
    "data": {
     "name": "Bell state",
     "nQubits": 2,
@@ -44,16 +44,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-79",
+   "id": "doc-243",
    "data": {
     "name": "Bell state · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-4",
+    "derivedFrom": "circ-16",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-239",
+      "id": "node-638",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -67,7 +67,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-240",
+      "id": "node-639",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -81,7 +81,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-241",
+      "id": "node-640",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -95,7 +95,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-242",
+      "id": "node-641",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -109,7 +109,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-243",
+      "id": "node-642",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -123,7 +123,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-244",
+      "id": "node-643",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -148,34 +148,34 @@
     ],
     "wires": [
      {
-      "id": "wire-128",
-      "fromNodeId": "node-239",
+      "id": "wire-366",
+      "fromNodeId": "node-638",
       "fromPort": 0,
-      "toNodeId": "node-241",
+      "toNodeId": "node-640",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-129",
-      "fromNodeId": "node-241",
+      "id": "wire-367",
+      "fromNodeId": "node-640",
       "fromPort": 0,
-      "toNodeId": "node-242",
+      "toNodeId": "node-641",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-130",
-      "fromNodeId": "node-240",
+      "id": "wire-368",
+      "fromNodeId": "node-639",
       "fromPort": 0,
-      "toNodeId": "node-243",
+      "toNodeId": "node-642",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-131",
-      "fromNodeId": "node-242",
+      "id": "wire-369",
+      "fromNodeId": "node-641",
       "fromPort": 1,
-      "toNodeId": "node-243",
+      "toNodeId": "node-642",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -184,16 +184,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-80",
+   "id": "doc-244",
    "data": {
     "name": "Bell state = cup step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-245",
+      "id": "node-644",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -207,7 +207,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-246",
+      "id": "node-645",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -221,7 +221,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-247",
+      "id": "node-646",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -235,7 +235,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-248",
+      "id": "node-647",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -249,7 +249,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-249",
+      "id": "node-648",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -263,7 +263,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-250",
+      "id": "node-649",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -288,34 +288,34 @@
     ],
     "wires": [
      {
-      "id": "wire-132",
-      "fromNodeId": "node-245",
+      "id": "wire-370",
+      "fromNodeId": "node-644",
       "fromPort": 0,
-      "toNodeId": "node-247",
+      "toNodeId": "node-646",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-133",
-      "fromNodeId": "node-247",
+      "id": "wire-371",
+      "fromNodeId": "node-646",
       "fromPort": 0,
-      "toNodeId": "node-248",
+      "toNodeId": "node-647",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-134",
-      "fromNodeId": "node-246",
+      "id": "wire-372",
+      "fromNodeId": "node-645",
       "fromPort": 0,
-      "toNodeId": "node-249",
+      "toNodeId": "node-648",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-135",
-      "fromNodeId": "node-248",
+      "id": "wire-373",
+      "fromNodeId": "node-647",
       "fromPort": 1,
-      "toNodeId": "node-249",
+      "toNodeId": "node-648",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -324,16 +324,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-81",
+   "id": "doc-245",
    "data": {
     "name": "Bell state = cup step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-251",
+      "id": "node-650",
       "typeKey": "z-spider",
       "x": 120,
       "y": 520,
@@ -347,7 +347,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-252",
+      "id": "node-651",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -361,7 +361,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-253",
+      "id": "node-652",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -375,7 +375,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-254",
+      "id": "node-653",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -389,7 +389,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-255",
+      "id": "node-654",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -414,26 +414,26 @@
     ],
     "wires": [
      {
-      "id": "wire-136",
-      "fromNodeId": "node-251",
+      "id": "wire-374",
+      "fromNodeId": "node-650",
       "fromPort": 0,
-      "toNodeId": "node-253",
+      "toNodeId": "node-652",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-137",
-      "fromNodeId": "node-252",
+      "id": "wire-375",
+      "fromNodeId": "node-651",
       "fromPort": 0,
-      "toNodeId": "node-254",
+      "toNodeId": "node-653",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-138",
-      "fromNodeId": "node-253",
+      "id": "wire-376",
+      "fromNodeId": "node-652",
       "fromPort": 1,
-      "toNodeId": "node-254",
+      "toNodeId": "node-653",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -442,16 +442,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-82",
+   "id": "doc-246",
    "data": {
     "name": "Bell state = cup step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-256",
+      "id": "node-655",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -465,7 +465,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-257",
+      "id": "node-656",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -479,7 +479,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-258",
+      "id": "node-657",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -493,7 +493,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-259",
+      "id": "node-658",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -518,18 +518,18 @@
     ],
     "wires": [
      {
-      "id": "wire-139",
-      "fromNodeId": "node-256",
+      "id": "wire-377",
+      "fromNodeId": "node-655",
       "fromPort": 0,
-      "toNodeId": "node-258",
+      "toNodeId": "node-657",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-140",
-      "fromNodeId": "node-257",
+      "id": "wire-378",
+      "fromNodeId": "node-656",
       "fromPort": 1,
-      "toNodeId": "node-258",
+      "toNodeId": "node-657",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -538,16 +538,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-83",
+   "id": "doc-247",
    "data": {
     "name": "Bell state = cup step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-260",
+      "id": "node-659",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -561,7 +561,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-261",
+      "id": "node-660",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -575,7 +575,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-262",
+      "id": "node-661",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -600,10 +600,10 @@
     ],
     "wires": [
      {
-      "id": "wire-141",
-      "fromNodeId": "node-260",
+      "id": "wire-379",
+      "fromNodeId": "node-659",
       "fromPort": 1,
-      "toNodeId": "node-261",
+      "toNodeId": "node-660",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -612,16 +612,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-84",
+   "id": "doc-248",
    "data": {
     "name": "Bell state = cup step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-263",
+      "id": "node-662",
       "typeKey": "z-spider",
       "x": 170,
       "y": 360,
@@ -635,7 +635,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-264",
+      "id": "node-663",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -663,16 +663,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-85",
+   "id": "doc-249",
    "data": {
     "name": "Bell state = cup step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-265",
+      "id": "node-664",
       "typeKey": "cup",
       "x": 170,
       "y": 360,
@@ -686,7 +686,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-266",
+      "id": "node-665",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -714,16 +714,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-86",
+   "id": "doc-250",
    "data": {
     "name": "Bell state = cup step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-267",
+      "id": "node-666",
       "typeKey": "cup",
       "x": 170,
       "y": 360,
@@ -742,52 +742,52 @@
   },
   {
    "kind": "proof",
-   "id": "proof-24",
+   "id": "proof-52",
    "data": {
     "name": "Bell state = cup",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-80",
+      "diagram": "doc-244",
       "relation": "≈",
       "note": "",
       "source": {
-       "id": "doc-79",
+       "id": "doc-243",
        "name": "Bell state · diagram"
       }
      },
      {
-      "diagram": "doc-81",
+      "diagram": "doc-245",
       "relation": "=",
       "note": "colour change: H turns the X state into a Z state",
       "source": null
      },
      {
-      "diagram": "doc-82",
+      "diagram": "doc-246",
       "relation": "=",
       "note": "spider fusion (Z)",
       "source": null
      },
      {
-      "diagram": "doc-83",
+      "diagram": "doc-247",
       "relation": "=",
       "note": "spider fusion (X)",
       "source": null
      },
      {
-      "diagram": "doc-84",
+      "diagram": "doc-248",
       "relation": "=",
       "note": "identity removal",
       "source": null
      },
      {
-      "diagram": "doc-85",
+      "diagram": "doc-249",
       "relation": "=",
       "note": "a phase-free Z spider with two outputs is a cup",
       "source": null
      },
      {
-      "diagram": "doc-86",
+      "diagram": "doc-250",
       "relation": "≈",
       "note": "drop the scalar",
       "source": null
@@ -810,14 +810,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-4"
+       "docId": "circ-16"
       }
      },
      {
       "type": "leaf",
       "editorType": "Diagram Equation Editor",
       "state": {
-       "proofId": "proof-24",
+       "proofId": "proof-52",
        "selected": 0
       }
      }
@@ -832,7 +832,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-79",
+       "docId": "doc-243",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -843,7 +843,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "circ-4",
+       "docId": "circ-16",
        "formulas": [
         "\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)",
         "|\\Phi^+\\rangle",

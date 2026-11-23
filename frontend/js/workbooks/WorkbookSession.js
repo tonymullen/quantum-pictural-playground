@@ -1,7 +1,9 @@
 /**
  * WorkbookSession — the workbook that is open right now.
  *
- *   current = { name, description, origin: 'demo'|'mine'|'new', storeId, exercise }
+ *   current = { name, description, origin: 'demo'|'mine'|'new'|'view', storeId, exercise, viewing? }
+ *             ('view': a student's work opened by their instructor, read-only;
+ *              viewing = { student, savedAt })
  *             (exercise: the textbook exercise this workbook is a starter for, or null)
  *   dirty   — true once anything changes after opening or saving
  *
@@ -79,7 +81,7 @@ const Session = {
   autosave: { state: 'idle', at: null, error: null },
 
   /** Does the open workbook save itself? (An exercise, with someone signed in.) */
-  get autosaves() { return !!(this.user && this.current.exercise); },
+  get autosaves() { return !!(this.user && this.current.exercise && this.current.origin !== 'view'); },
 
   _scheduleAutosave() {
     if (!this.autosaves) return;
@@ -144,15 +146,25 @@ const Session = {
     this.openJSON(wb, { origin, storeId: id });
   },
 
+  /** A student's work, for their instructor to read (it can be saved as a copy, never in place). */
+  viewStudentWork(wb, { student, savedAt }) {
+    clearTimeout(this._autosaveTimer);
+    this.openJSON(wb, { origin: 'view', viewing: { student, savedAt } });
+    this.current = { ...this.current, name: `${student} — ${wb.name}` };
+    this._notify();
+  },
+
   /** Open workbook JSON: replaces all documents and panels. */
-  openJSON(wb, { origin, storeId = null }) {
+  openJSON(wb, { origin, storeId = null, viewing = null }) {
     this._loading = true;
     try {
       const { layout } = openWorkbookDocuments(wb);
       this._layout.loadLayout(layout || this._layout.constructor.defaultSpec());
-      this.current = { name: wb.name, description: wb.description || '', origin, storeId, exercise: wb.exercise || null };
+      this.current = { name: wb.name, description: wb.description || '', origin, storeId, exercise: wb.exercise || null,
+        ...(viewing ? { viewing } : {}) };
       this.autosave = { state: origin === 'mine' && wb.exercise ? 'saved' : 'idle', at: null, error: null };
-      if (wb.exercise && wb.exercise.id) Activity.log('exercise-opened', { exercise: wb.exercise.id, origin });
+      // (an instructor looking at a student's work is not working on the exercise)
+      if (wb.exercise && wb.exercise.id && origin !== 'view') Activity.log('exercise-opened', { exercise: wb.exercise.id, origin });
     } finally {
       this._loading = false;
       this.dirty = false;

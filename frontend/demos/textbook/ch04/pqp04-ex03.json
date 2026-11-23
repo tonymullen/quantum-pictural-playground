@@ -1,0 +1,270 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.3 Sliding round a cap",
+ "description": "The half of Prop. 4.30 PQP leaves out: f slides round a cap and comes out transposed.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-121",
+   "data": {
+    "name": "Sliding round a cap step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-36",
+    "nodes": [
+     {
+      "id": "node-359",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-360",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-361",
+      "typeKey": "cap",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-362",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-202",
+      "fromNodeId": "node-359",
+      "fromPort": 0,
+      "toNodeId": "node-362",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-203",
+      "fromNodeId": "node-362",
+      "fromPort": 0,
+      "toNodeId": "node-361",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-204",
+      "fromNodeId": "node-360",
+      "fromPort": 0,
+      "toNodeId": "node-361",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-122",
+   "data": {
+    "name": "Sliding round a cap step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-36",
+    "nodes": [
+     {
+      "id": "node-363",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-364",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-365",
+      "typeKey": "cap",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-366",
+      "typeKey": "morphism",
+      "x": 250,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": true
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-205",
+      "fromNodeId": "node-363",
+      "fromPort": 0,
+      "toNodeId": "node-365",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-206",
+      "fromNodeId": "node-364",
+      "fromPort": 0,
+      "toNodeId": "node-366",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-207",
+      "fromNodeId": "node-366",
+      "fromPort": 0,
+      "toNodeId": "node-365",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-36",
+   "data": {
+    "name": "Sliding round a cap",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-121",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-122",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Diagram Equation Editor",
+    "state": {
+     "proofId": "proof-36",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp04-ex03",
+  "chapter": 4,
+  "number": "4.3",
+  "title": "Sliding round a cap",
+  "level": 1,
+  "statement": "PQP Proposition 4.30 proves that a box on one leg of a **cup** is its transpose on the other leg, and says the same goes for a **cap**. Prove the cap case.\n\n- Fill in the proof **Sliding round a cap**: from f on the cap’s left leg to fᵀ (f rotated) on its right leg.\n- Do it PQP’s way: put a snake into the right-hand leg (4.8), then recognise the definition of the transpose (Def. 4.23).\n- Then try the one-click way: select f and press **S** (Slide) to move it round the bend. *Adapted from PQP Proposition 4.30.*",
+  "done": "The Exercise Area shows ✓ Solved.",
+  "book": "textbook/ch04.html#ex-4-3",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Sliding round a cap",
+    "label": "The proof is solved"
+   }
+  ]
+ }
+}

@@ -96,9 +96,10 @@ export default class ExercisePanel {
         Activity.log('exercise-solved', { exercise: ex.id, proof: p.name });
       } else if (!st.solved) ExercisePanel._solved.delete(key);
     }
-    this._renderRecord(ex);
+    if (Session.current.origin === 'view') this._renderViewing();
+    else this._renderRecord(ex);
     if (ex.checks && ex.checks.length) this._renderSubmit(ex);
-    this._renderWork(ex);
+    if (Session.current.origin !== 'view') this._renderWork(ex);
     if (ex.book && /^textbook\/[\w./#-]+$/.test(ex.book)) {
       const a = document.createElement('a');
       a.className = 'exercise-book'; a.href = ex.book; a.target = '_blank'; a.rel = 'noopener';
@@ -106,6 +107,20 @@ export default class ExercisePanel {
       a.addEventListener('click', () => Activity.log('exercise-book-opened', { exercise: ex.id }));
       el.appendChild(a);
     }
+  }
+
+  /** An instructor is reading a student's work. */
+  _renderViewing() {
+    const v = Session.current.viewing || {};
+    const box = document.createElement('div');
+    box.className = 'exercise-viewing';
+    box.appendChild(this._p(`You are looking at ${v.student || 'a student'}’s work${v.savedAt ? `, as saved ${new Date(v.savedAt).toLocaleString()}` : ''}. It is read-only: your changes are not saved to it (Save a copy… keeps them in your own workbooks). Submit checks it without recording anything.`, 'exercise-viewing-note'));
+    const back = document.createElement('button');
+    back.className = 'wb-btn';
+    back.textContent = '← Back to the class';
+    back.addEventListener('click', () => window.dispatchEvent(new Event('qpp:show-classes')));
+    box.appendChild(back);
+    this.el.appendChild(box);
   }
 
   /** What the server has recorded for this exercise (signed in): solved, or the last submission. */
@@ -223,6 +238,7 @@ export default class ExercisePanel {
     const g = gradeExercise(ex.checks, { store: DocumentStore, formulas: ExercisePanel.writtenFormulas() });
     this._grade = { ...g, stale: false };
     this._gradeFor = ex.id;
+    if (Session.current.origin === 'view') { this.render(); return g; }   // checking a student's work: not your own submission
     Activity.log('exercise-submitted', { exercise: ex.id, passed: g.passed, total: g.total,
       failed: g.results.filter(r => !r.ok).map(r => r.label) });
     MyProgress.noteSubmission(ex.id, g);

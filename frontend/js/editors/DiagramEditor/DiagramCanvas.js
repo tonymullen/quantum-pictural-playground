@@ -160,6 +160,11 @@ export default class DiagramCanvas {
         this._showToast('This leg cannot be removed — you can choose it Thin or Thick', 'warn');
         return;
       }
+      const va = node && node.type.variableArity;
+      if (node && (va === 'out' || va === 'in') && (va === 'out' ? node.outputs : node.inputs) <= 1) {
+        this._showToast('A state or effect keeps at least one leg', 'warn');
+        return;
+      }
       if (node) {
         this.doc.pushUndo();
         this.doc.removeLeg(node, dir, port);
@@ -189,6 +194,9 @@ export default class DiagramCanvas {
    */
   setArity(node, inputs, outputs) {
     inputs = Math.max(0, inputs); outputs = Math.max(0, outputs);
+    const va = node.type.variableArity;          // a state keeps no inputs and at least one output; an effect the reverse
+    if (va === 'out') { inputs = 0; outputs = Math.max(1, outputs); }
+    if (va === 'in') { outputs = 0; inputs = Math.max(1, inputs); }
     if (inputs === node.inputs && outputs === node.outputs) return;
     this.doc.pushUndo();
     while (node.inputs > inputs) this.doc.dropLeg(node, 'in');

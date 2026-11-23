@@ -24,8 +24,16 @@
  *       must still equal; `last` names a diagram the last step must be; with
  *       notes every step after the first has a rule note.
  *   { kind: 'goal', proof, label }       a goal proof is solved
+ *   { kind: 'matrix', doc, of?, op?, kronOf?, is?, isNot?, diagNonNeg?, rank?, schmidtRank?, notEqual?, nodes?, label }
+ *       (a diagram or a circuit; op also 'state': M with its input bent round by a cup)
+ *       The diagram's matrix (it must have numbers, no symbols): `of` + `op`
+ *       ('transpose' | 'adjoint' | 'conjugate') — it is that of the diagram
+ *       `of`; `is` — every listed property holds (matrixKinds: selfAdjoint,
+ *       positive, projector, isometry, unitary); `rank`; `schmidtRank` — a
+ *       state of two wires with that many Schmidt coefficients; `notEqual` —
+ *       it is not the diagram named there; `nodes` as for 'diagram'.
  *   { kind: 'circuit', doc, minColumns?, order?, label }   enough columns; the ⊗ order set to `order`
- *   { kind: 'newProof', exclude, symbolic, label }
+ *   { kind: 'newProof', exclude, symbolic, status?, label }   (status 'fail': its check must fail)
  *       A proof of the student's own (not one of `exclude`) that checks, with
  *       ≥ 2 steps: symbolic → every box, state, effect and number is a symbol;
  *       otherwise → at least one concrete piece (a basis state, H, a spider, a
@@ -36,6 +44,10 @@
 import diagramToIR from './DiagramToIR.js';
 import SyncController from './SyncController.js';
 import { checkStep, diagramSymbols } from './ProofCheck.js';
+import { evaluateDiagram } from './ProcessDirac.js';
+import Tensor from './Tensor.js';
+import C from './Complex.js';
+import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
 
 const toIR = doc => (typeof doc.toIR === 'function' ? doc.toIR() : diagramToIR(doc));
 const STRUCTURAL = new Set(['cup', 'cap', 'swap', 'identity']);
@@ -57,6 +69,16 @@ export function gradeExercise(checks, ctx) {
   return { results, passed: results.filter(r => r.ok).length, total: results.length };
 }
 
+/** The document names an exercise's checks refer to (renaming one would break them). */
+export function namesUsedBy(checks) {
+  const out = new Set();
+  for (const c of checks || []) {
+    for (const k of ['doc', 'proof', 'last']) if (typeof c[k] === 'string') out.add(c[k]);
+    for (const n of c.exclude || []) out.add(n);
+  }
+  return out;
+}
+
 const byName = (store, kind, name) => store.list(kind).find(d => d.name === name) || null;
 
 /** Labels on the nodes of each type in `spec` match it exactly (as multisets). */
@@ -69,18 +91,35 @@ function nodesMatch(doc, spec) {
   return true;
 }
 
+/** A diagram's matrix, or null (symbols, errors, or a doubled process). */
+function numbersOf(doc) {
+  try {
+    const ir = toIR(doc);
+    if (!ir.isValid || ir.doubled) return null;   // (a circuit's toIR gives its IR too)
+    return evaluateDiagram(ir).tensor || null;
+  } catch { return null; }
+}
+const OPS = {
+  transpose: M => { const T = Tensor.zeros(M.cols, M.rows); for (let i = 0; i < M.rows; i++) for (let j = 0; j < M.cols; j++) T.set(j, i, M.get(i, j)); return T; },
+  adjoint: M => Tensor.dagger(M),
+  conjugate: M => new Tensor(M.rows, M.cols, M.d.map(C.conj)),
+  /** (1 ⊗ M) ∘ cup: M's input bent round to the left (PQP (4.5)): amplitude of |i j⟩ is M[j][i]. */
+  state: M => { const S = Tensor.zeros(M.rows * M.cols, 1); for (let i = 0; i < M.cols; i++) for (let j = 0; j < M.rows; j++) S.set(i * M.rows + j, 0, M.get(j, i)); return S; },
+};
+const PROP_NAMES = { selfAdjoint: 'self-adjoint', positive: 'positive', projector: 'a projector', isometry: 'an isometry', unitary: 'unitary' };
+
 const GRADERS = {
   diagram(c, { store }) {
-    const docs = c.doc ? [byName(store, 'diagram', c.doc)].filter(Boolean) : store.list('diagram');
+    const docs = c.doc ? [byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc)].filter(Boolean) : store.list('diagram');
     if (c.doc && !docs.length) return { detail: `There is no diagram called “${c.doc}” any more` };
     let near = null;
     for (const d of docs) {
-      if (!d.nodes.size) continue;
+      if (d.nodes && !d.nodes.size) continue;
       const r = SyncController.check(d, c.equals);
       if (r.exact && nodesMatch(d, c.nodes)) return { ok: true, detail: c.doc ? '' : `“${d.name}”` };
       if (r.exact) near = d;   // the right value, built from other pieces
     }
-    if (c.doc && !docs[0].nodes.size) return { detail: `“${c.doc}” is still empty` };
+    if (c.doc && docs[0].nodes && !docs[0].nodes.size) return { detail: `“${c.doc}” is still empty` };
     if (near) return { detail: `“${near.name}” has the right value, but not from the states and effects asked for` };
     return { detail: c.doc ? `“${c.doc}” is not this yet` : 'No diagram is this yet' };
   },
@@ -131,6 +170,56 @@ const GRADERS = {
     return { ok: true, detail: '' };
   },
 
+  matrix(c, { store }) {
+    const d = byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc);
+    if (!d) return { detail: `There is no diagram called “${c.doc}” any more` };
+    if (d.nodes && !d.nodes.size) return { detail: `“${c.doc}” is still empty` };
+    const T = numbersOf(d);
+    if (!T) return { detail: `“${c.doc}” has no numbers yet (every box needs a matrix: use the ones given, not new symbols)` };
+    if (d.nodes && !nodesMatch(d, c.nodes)) return { detail: `“${c.doc}” is not built from the boxes asked for` };
+    if (c.kronOf) {
+      const [A, B] = c.kronOf.map(n => { const x = byName(store, 'diagram', n); return x && numbersOf(x); });
+      if (!A || !B) return { detail: `“${c.kronOf.join('” or “')}” has no numbers` };
+      const want = Tensor.kron(A, B);
+      if (T.rows !== want.rows || T.cols !== want.cols || !Tensor.equal(T, want, 1e-8))
+        return { detail: `“${c.doc}” is not ${c.kronOf[0]} ⊗ ${c.kronOf[1]}, in that order, yet` };
+    }
+    if (c.of) {
+      const src = byName(store, 'diagram', c.of), S = src && numbersOf(src);
+      if (!S) return { detail: `“${c.of}” has no numbers` };
+      const want = OPS[c.op](S);
+      if (T.rows !== want.rows || T.cols !== want.cols || !Tensor.equal(T, want, 1e-8))
+        return { detail: `“${c.doc}” is not the ${c.op} of “${c.of}” yet (compare their matrices in the Numbers Editor)` };
+    }
+    if (c.is) {
+      const k = matrixKinds(T);
+      const missing = c.is.filter(p => !k[p]);
+      if (missing.length) return { detail: `“${c.doc}” is not ${missing.map(p => PROP_NAMES[p]).join(' or ')}` };
+    }
+    if (c.isNot) {
+      const k = matrixKinds(T);
+      const wrong = c.isNot.filter(p => k[p]);
+      if (wrong.length) return { detail: `“${c.doc}” is ${wrong.map(p => PROP_NAMES[p]).join(' and ')}: look for one that is not` };
+    }
+    if (c.diagNonNeg) {
+      for (let i = 0; i < Math.min(T.rows, T.cols); i++) {
+        const [re, im] = T.get(i, i);
+        if (Math.abs(im) > 1e-9 || re < -1e-9) return { detail: `“${c.doc}” has a diagonal entry that is not a non-negative number` };
+      }
+    }
+    if (c.rank !== undefined && rank(T) !== c.rank) return { detail: `“${c.doc}” has rank ${rank(T)}, not ${c.rank}` };
+    if (c.schmidtRank !== undefined) {
+      if (T.cols !== 1 || T.rows !== 4) return { detail: `“${c.doc}” should be a state of two wires` };
+      const r = schmidtCoefficients(T, 1).length;
+      if (r !== c.schmidtRank) return { detail: `“${c.doc}” has Schmidt rank ${r}, not ${c.schmidtRank} (see Entanglement in the Numbers Editor)` };
+    }
+    if (c.notEqual) {
+      const o = byName(store, 'diagram', c.notEqual), O = o && numbersOf(o);
+      if (O && O.rows === T.rows && O.cols === T.cols && Tensor.equal(O, T, 1e-8)) return { detail: `“${c.doc}” is just “${c.notEqual}” again` };
+    }
+    return { ok: true, detail: '' };
+  },
+
   goal(c, { store }) {
     const p = byName(store, 'proof', c.proof);
     if (!p) return { detail: `There is no proof called “${c.proof}” any more` };
@@ -162,8 +251,9 @@ const GRADERS = {
       return [...st.diagram.nodes.values()].some(n => !STRUCTURAL.has(n.type.key) && !syms.has(n.label));
     }));
     const right = mine.filter(p => p.steps.length >= 2 && kindOk(p));
-    if (right.some(p => p.checkAll().status === 'ok')) return { ok: true, detail: '' };
-    if (right.length) return { detail: 'You have a proof of this kind, but not every step checks yet' };
+    const want = c.status || 'ok';
+    if (right.some(p => p.checkAll().status === want)) return { ok: true, detail: '' };
+    if (right.length) return { detail: want === 'ok' ? 'You have a proof of this kind, but not every step checks yet' : 'You have a proof of this kind, but its check does not fail yet' };
     return { detail: c.symbolic
       ? 'None of your proofs uses only symbols (boxes, states and effects named like f, ψ) and plain wires'
       : 'None of your proofs uses a concrete piece (a state labelled 0 or +, an H box, a number)' };

@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-95",
+   "id": "doc-259",
    "data": {
     "name": "Spider fusion step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-26",
+    "ownerProof": "proof-54",
     "nodes": [
      {
-      "id": "node-303",
+      "id": "node-702",
       "typeKey": "z-spider",
       "x": 200,
       "y": 240,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-304",
+      "id": "node-703",
       "typeKey": "z-spider",
       "x": 200,
       "y": 140,
@@ -50,10 +50,10 @@
     ],
     "wires": [
      {
-      "id": "wire-160",
-      "fromNodeId": "node-303",
+      "id": "wire-398",
+      "fromNodeId": "node-702",
       "fromPort": 0,
-      "toNodeId": "node-304",
+      "toNodeId": "node-703",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -62,16 +62,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-96",
+   "id": "doc-260",
    "data": {
     "name": "Spider fusion step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-26",
+    "ownerProof": "proof-54",
     "nodes": [
      {
-      "id": "node-305",
+      "id": "node-704",
       "typeKey": "z-spider",
       "x": 200,
       "y": 190,
@@ -90,16 +90,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-97",
+   "id": "doc-261",
    "data": {
     "name": "Colour change step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-27",
+    "ownerProof": "proof-55",
     "nodes": [
      {
-      "id": "node-306",
+      "id": "node-705",
       "typeKey": "hadamard",
       "x": 200,
       "y": 270,
@@ -113,7 +113,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-307",
+      "id": "node-706",
       "typeKey": "z-spider",
       "x": 200,
       "y": 190,
@@ -127,7 +127,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-308",
+      "id": "node-707",
       "typeKey": "hadamard",
       "x": 200,
       "y": 110,
@@ -143,18 +143,18 @@
     ],
     "wires": [
      {
-      "id": "wire-161",
-      "fromNodeId": "node-306",
+      "id": "wire-399",
+      "fromNodeId": "node-705",
       "fromPort": 0,
-      "toNodeId": "node-307",
+      "toNodeId": "node-706",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-162",
-      "fromNodeId": "node-307",
+      "id": "wire-400",
+      "fromNodeId": "node-706",
       "fromPort": 0,
-      "toNodeId": "node-308",
+      "toNodeId": "node-707",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -163,16 +163,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-98",
+   "id": "doc-262",
    "data": {
     "name": "Colour change step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-27",
+    "ownerProof": "proof-55",
     "nodes": [
      {
-      "id": "node-309",
+      "id": "node-708",
       "typeKey": "x-spider",
       "x": 200,
       "y": 190,
@@ -191,16 +191,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-99",
+   "id": "doc-263",
    "data": {
     "name": "π-copy step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-28",
+    "ownerProof": "proof-56",
     "nodes": [
      {
-      "id": "node-310",
+      "id": "node-709",
       "typeKey": "x-spider",
       "x": 200,
       "y": 270,
@@ -214,7 +214,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-311",
+      "id": "node-710",
       "typeKey": "z-spider",
       "x": 200,
       "y": 180,
@@ -230,10 +230,10 @@
     ],
     "wires": [
      {
-      "id": "wire-163",
-      "fromNodeId": "node-310",
+      "id": "wire-401",
+      "fromNodeId": "node-709",
       "fromPort": 0,
-      "toNodeId": "node-311",
+      "toNodeId": "node-710",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -242,16 +242,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-100",
+   "id": "doc-264",
    "data": {
     "name": "π-copy step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-28",
+    "ownerProof": "proof-56",
     "nodes": [
      {
-      "id": "node-312",
+      "id": "node-711",
       "typeKey": "z-spider",
       "x": 200,
       "y": 270,
@@ -265,7 +265,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-313",
+      "id": "node-712",
       "typeKey": "x-spider",
       "x": 160,
       "y": 170,
@@ -279,7 +279,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-314",
+      "id": "node-713",
       "typeKey": "x-spider",
       "x": 240,
       "y": 170,
@@ -295,18 +295,18 @@
     ],
     "wires": [
      {
-      "id": "wire-164",
-      "fromNodeId": "node-312",
+      "id": "wire-402",
+      "fromNodeId": "node-711",
       "fromPort": 0,
-      "toNodeId": "node-313",
+      "toNodeId": "node-712",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-165",
-      "fromNodeId": "node-312",
+      "id": "wire-403",
+      "fromNodeId": "node-711",
       "fromPort": 1,
-      "toNodeId": "node-314",
+      "toNodeId": "node-713",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -315,16 +315,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-101",
+   "id": "doc-265",
    "data": {
     "name": "Identity removal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-29",
+    "ownerProof": "proof-57",
     "nodes": [
      {
-      "id": "node-315",
+      "id": "node-714",
       "typeKey": "hadamard",
       "x": 200,
       "y": 250,
@@ -338,7 +338,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-316",
+      "id": "node-715",
       "typeKey": "hadamard",
       "x": 200,
       "y": 150,
@@ -354,10 +354,10 @@
     ],
     "wires": [
      {
-      "id": "wire-166",
-      "fromNodeId": "node-315",
+      "id": "wire-404",
+      "fromNodeId": "node-714",
       "fromPort": 0,
-      "toNodeId": "node-316",
+      "toNodeId": "node-715",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -366,16 +366,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-102",
+   "id": "doc-266",
    "data": {
     "name": "Identity removal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-29",
+    "ownerProof": "proof-57",
     "nodes": [
      {
-      "id": "node-317",
+      "id": "node-716",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -394,16 +394,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-103",
+   "id": "doc-267",
    "data": {
     "name": "Identity removal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-29",
+    "ownerProof": "proof-57",
     "nodes": [
      {
-      "id": "node-318",
+      "id": "node-717",
       "typeKey": "identity",
       "x": 200,
       "y": 200,
@@ -422,19 +422,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-26",
+   "id": "proof-54",
    "data": {
     "name": "Spider fusion",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-95",
+      "diagram": "doc-259",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-96",
+      "diagram": "doc-260",
       "relation": "=",
       "note": "spider fusion",
       "source": null
@@ -444,19 +444,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-27",
+   "id": "proof-55",
    "data": {
     "name": "Colour change",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-97",
+      "diagram": "doc-261",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-98",
+      "diagram": "doc-262",
       "relation": "=",
       "note": "colour change",
       "source": null
@@ -466,19 +466,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-28",
+   "id": "proof-56",
    "data": {
     "name": "π-copy",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-99",
+      "diagram": "doc-263",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-100",
+      "diagram": "doc-264",
       "relation": "=",
       "note": "π-copy",
       "source": null
@@ -488,25 +488,25 @@
   },
   {
    "kind": "proof",
-   "id": "proof-29",
+   "id": "proof-57",
    "data": {
     "name": "Identity removal",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-101",
+      "diagram": "doc-265",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-102",
+      "diagram": "doc-266",
       "relation": "=",
       "note": "H twice is a plain wire (a phase-free spider)",
       "source": null
      },
      {
-      "diagram": "doc-103",
+      "diagram": "doc-267",
       "relation": "=",
       "note": "identity removal",
       "source": null
@@ -524,7 +524,7 @@
     "type": "leaf",
     "editorType": "Diagram Equation Editor",
     "state": {
-     "proofId": "proof-26",
+     "proofId": "proof-54",
      "selected": 1
     }
    },
@@ -532,7 +532,7 @@
     "type": "leaf",
     "editorType": "Dirac Formula Editor",
     "state": {
-     "docId": "doc-95"
+     "docId": "doc-259"
     }
    }
   ]

@@ -10,9 +10,19 @@
  *                        student's progress through the exercises
  *   Teach a class        [name] Create                   (teachers only; you become its instructor)
  *
+ * An instructor drills into a student by clicking their name: every textbook
+ * exercise, chapter by chapter, with its status, when it was solved, the
+ * submissions and best score, what the last submission still lacked, the
+ * hints opened, and Open their work (their saved copy, read-only). The panel
+ * remembers where it was, so it comes back there after reading their work.
+ *
  * Signed out (or with no server) it says what is needed instead.
  */
 import Account from '../../core/Account.js';
+import Session from '../../workbooks/WorkbookSession.js';
+
+/** Where the panel was (the class and student shown), kept while the page is open. */
+const remembered = { open: null, student: null };
 
 const STATUS = { solved: '✓', attempted: '◐', opened: '·' };
 
@@ -33,7 +43,10 @@ export default class ClassesPanel {
     this.el = document.createElement('div');
     this.el.className = 'classes-panel';
     this.container.appendChild(this.el);
-    this.open = st.open || null;          // the class shown in full
+    this.open = st.open || remembered.open || null;   // the class shown in full
+    this.student = remembered.student;                 // the student shown in full (instructors)
+    this.studentDetail = null;
+    this.catalogue = null;                             // the textbook's exercises (from the demos index)
     this.classes = null;                  // my classes (summaries), once loaded
     this.detail = null;                   // the open class: details (+ progress for instructors)
     this.message = null;                  // { text, kind: 'ok'|'error' }
@@ -58,11 +71,29 @@ export default class ClassesPanel {
   }
 
   async _loadDetail() {
-    this.detail = null;
+    this.detail = null; this.studentDetail = null;
+    remembered.open = this.open; remembered.student = this.student;
     if (!this.open) return;
     const d = await Account.api('GET', `/classes/${this.open}`);
-    if (d.role === 'instructor') d.progress = (await Account.api('GET', `/classes/${this.open}/progress`)).students;
+    if (d.role === 'instructor') {
+      d.progress = (await Account.api('GET', `/classes/${this.open}/progress`)).students;
+      if (this.student && d.students.some(s => s.id === this.student)) {
+        this.studentDetail = await Account.api('GET', `/classes/${this.open}/students/${this.student}`);
+        if (!this.catalogue) {
+          try { this.catalogue = (await Session.stores.demo.list()).filter(i => i.exercise); } catch { this.catalogue = []; }
+        }
+      } else this.student = remembered.student = null;
+    }
     this.detail = d;
+  }
+
+  /** Show one student (or, with null, the whole class again). */
+  async _showStudent(id) {
+    this.student = id;
+    this.studentDetail = null;
+    this.render();
+    try { await this._loadDetail(); } catch (e) { this._say(e.message, 'error'); }
+    this.render();
   }
 
   /** Run an API action, show its message, reload. */
@@ -160,6 +191,7 @@ export default class ClassesPanel {
     if (c.role === 'instructor' && c.joinCode) head.appendChild(h('span', 'classes-code-small', c.joinCode));
     head.addEventListener('click', async () => {
       this.open = open ? null : c.id;
+      this.student = null;
       this.detail = null;
       this.render();
       try { await this._loadDetail(); } catch (e) { this._say(e.message, 'error'); }
@@ -184,6 +216,7 @@ export default class ClassesPanel {
   }
 
   _instructorView(d) {
+    if (this.student) return this._studentView1(d);
     const h = this._h, box = h('div', 'classes-body');
 
     // How students join
@@ -270,7 +303,11 @@ export default class ClassesPanel {
     for (const s of d.students) {
       const p = byEmail.get(s.id) || {};
       const tr = h('tr');
-      const who = h('td', 'who'); who.append(h('span', null, s.displayName), h('span', 'classes-dim', ` ${s.email || ''}`));
+      const who = h('td', 'who');
+      const name = h('button', 'classes-student-link', s.displayName);
+      name.title = `${s.displayName}’s progress, exercise by exercise`;
+      name.addEventListener('click', () => this._showStudent(s.id));
+      who.append(name, h('span', 'classes-dim', ` ${s.email || ''}`));
       tr.append(who, h('td', 'num', String(Object.values(p).filter(e => e.status === 'solved').length)));
       for (const id of exIds) {
         const e = p[id];
@@ -293,6 +330,89 @@ export default class ClassesPanel {
       wrap.appendChild(key);
     } else wrap.appendChild(h('p', 'classes-dim', 'No exercise activity yet.'));
     return wrap;
+  }
+
+  /** One student, for their instructor: every exercise, chapter by chapter. */
+  _studentView1(d) {
+    const h = this._h, box = h('div', 'classes-body');
+    const back = h('button', 'wb-btn classes-back', `← All students in ${d.name}`);
+    back.addEventListener('click', () => this._showStudent(null));
+    box.appendChild(back);
+    const sd = this.studentDetail;
+    if (!sd) { box.appendChild(h('p', 'classes-dim', 'Loading…')); return box; }
+    const day = iso => iso ? new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '—';
+    const when = iso => iso ? new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—';
+
+    const head = h('div', 'classes-student-head');
+    head.append(h('span', 'classes-card-name', sd.student.displayName), h('span', 'classes-dim', ` ${sd.student.email || ''}`));
+    box.appendChild(head);
+    box.appendChild(h('p', 'classes-dim', `Joined ${day(sd.joinedAt)} · last seen ${when(sd.student.lastSeenAt)}`));
+
+    const catalogue = (this.catalogue || []).slice();
+    // exercises with activity that the catalogue does not list (e.g. from a newer book) still show
+    for (const id of Object.keys(sd.progress)) if (!catalogue.some(c => c.id === id)) catalogue.push({ id, name: id, exercise: { number: exerciseLabel(id) } });
+    const entries = catalogue.map(c => ({ c, e: sd.progress[c.id] || null, w: sd.work.find(w => w.exerciseId === c.id) || null }));
+    const solved = entries.filter(x => x.e && x.e.status === 'solved').length;
+    const tried = entries.filter(x => x.e && x.e.status === 'attempted').length;
+    const hints = entries.reduce((n, x) => n + (x.e ? x.e.hints.length : 0), 0);
+    box.appendChild(h('p', 'classes-student-summary',
+      `Solved ${solved} of ${catalogue.length} · ${tried} submitted, not yet solved · ${hints} hint${hints === 1 ? '' : 's'} opened`));
+
+    // chapter by chapter
+    const chapterOf = id => { const m = /^pqp(\d\d)-/.exec(id); return m ? Number(m[1]) : null; };
+    const chapters = [...new Set(entries.map(x => chapterOf(x.c.id)))].sort((a, b) => (a ?? 99) - (b ?? 99));
+    for (const ch of chapters) {
+      box.appendChild(h('h4', null, ch ? `Chapter ${ch}` : 'Other'));
+      const wrap = h('div', 'classes-table-wrap');
+      const t = h('table', 'classes-table classes-student-table');
+      const hr = h('tr');
+      for (const col of ['Exercise', 'Status', 'Submissions', 'Hints', 'Last active', '']) hr.appendChild(h('th', null, col));
+      t.appendChild(hr);
+      for (const { c, e, w } of entries.filter(x => chapterOf(x.c.id) === ch)) {
+        const tr = h('tr', e ? e.status : 'none');
+        const title = (c.name || '').replace(/^\d+\.\d+\s*/, '');
+        const ex = h('td', 'exname'); ex.append(h('b', null, c.exercise.number + ' '), document.createTextNode(title));
+        const st = h('td', `status ${e ? e.status : ''}`);
+        if (!e) st.textContent = '— not started';
+        else if (e.status === 'solved') st.textContent = `✓ Solved ${day(e.solvedAt)}`;
+        else if (e.status === 'attempted') {
+          st.textContent = `◐ ${e.lastSubmission ? `${e.lastSubmission.passed} of ${e.lastSubmission.total}` : 'submitted'}`;
+          if (e.lastSubmission && e.lastSubmission.failed.length) {
+            const miss = h('div', 'classes-missing', `Still missing: ${e.lastSubmission.failed.join('; ')}`);
+            st.appendChild(miss);
+          }
+        } else st.textContent = '· opened';
+        const subs = h('td', 'num', e && e.submissions ? `${e.submissions} (best ${e.bestPassed}/${e.total})` : '—');
+        const hn = h('td', 'num', e && e.hints.length ? e.hints.join(', ') : '—');
+        if (e && e.hints.length) hn.title = 'Which hints they opened';
+        const la = h('td', null, e ? when(e.lastActiveAt) : '—');
+        const act = h('td');
+        if (w) {
+          const b = h('button', 'wb-btn', 'Open their work');
+          b.title = `${sd.student.displayName}’s saved work on ${c.exercise.number}, as saved ${when(w.savedAt)} (read-only)`;
+          b.addEventListener('click', () => this._openWork(sd, w));
+          act.appendChild(b);
+        }
+        tr.append(ex, st, subs, hn, la, act);
+        t.appendChild(tr);
+      }
+      wrap.appendChild(t);
+      box.appendChild(wrap);
+    }
+    return box;
+  }
+
+  /** Open a student's saved work on an exercise, read-only, in place of the current workbook. */
+  async _openWork(sd, w) {
+    try {
+      if (Session.dirty && Session.current.origin !== 'view') {
+        this._say('Your open workbook has unsaved changes: save it first (or Save a copy…), then open the student’s work', 'error');
+        this.render();
+        return;
+      }
+      const { workbook, savedAt } = await Account.api('GET', `/classes/${this.open}/students/${sd.student.id}/work/${w.workbookId}`);
+      Session.viewStudentWork(workbook, { student: sd.student.displayName, savedAt });
+    } catch (e) { this._say(e.message, 'error'); this.render(); }
   }
 
   /** A second click confirms (the app has no dialogs): the button asks first. */

@@ -67,6 +67,7 @@ function showClasses() {
   if (area) area.setEditorType(ClassesPanel.typeName);
 }
 classesBtn.addEventListener('click', showClasses);
+window.addEventListener('qpp:show-classes', showClasses);   // e.g. “Back to the class” after reading a student's work
 
 // ---- Account: Log in / who is signed in / Log out ----
 const login = () => openLoginDialog(Account);
@@ -101,7 +102,7 @@ saveBtn.addEventListener('click', save);
 
 function renderBar() {
   const c = Session.current;
-  const where = { demo: 'Demo', mine: 'My Workbooks', new: 'not saved' }[c.origin];
+  const where = { demo: 'Demo', mine: 'My Workbooks', new: 'not saved', view: 'a student’s work, read-only' }[c.origin];
   workbookEl.textContent = `${c.exercise ? `Exercise ${c.exercise.number} · ` : ''}${c.name} (${where})${Session.dirty ? ' ●' : ''}`;
   workbookEl.title = Session.dirty ? 'Unsaved changes' : '';
   saveBtn.textContent = Session.canSave ? 'Save' : 'Save a copy…';

@@ -1,0 +1,149 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.6 The X basis",
+ "description": "H turns |0⟩, |1⟩ into |+⟩, |−⟩; check they are orthonormal (§5.3.5).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 3,
+  "proofs": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-213",
+   "data": {
+    "name": "H|0⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-214",
+   "data": {
+    "name": "H|1⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-215",
+   "data": {
+    "name": "⟨+|−⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-213",
+       "orientation": "pqp"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "doc-213",
+       "autoGenerate": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp05-ex06",
+  "chapter": 5,
+  "number": "5.6",
+  "title": "The X basis",
+  "level": 2,
+  "statement": "PQP §5.3.5: the **X basis** is $|+\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + |1\\rangle)$ and $|-\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle - |1\\rangle)$ (Remark 5.87). Here take the Hadamard H by its matrix $\\tfrac{1}{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ (PQP p. 239; the yellow H box).\n\n- (a) In **H|0⟩** and **H|1⟩**, apply H to the basis states. Verify in the Dirac editor that you get |+⟩ and |−⟩.\n- (b) In **⟨+|−⟩**, build the inner product of your two states, H|1⟩ followed by H|0⟩ turned over: the effect 0, then H turned over (it is its own adjoint), on top of H|1⟩. What number is it, and why does that make |+⟩, |−⟩ orthonormal (Def. 5.5)?\n- (c) PQP *defines* H as the map taking the X basis to the Z basis (Def. 5.91). Why would proving (b) from “H is unitary” then go round in a circle?",
+  "done": "H|0⟩ and H|1⟩ are |+⟩ and |−⟩, and their inner product is built and is 0.",
+  "book": "textbook/ch05.html#ex-5-6",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "H|0⟩",
+    "equals": "|+\\rangle",
+    "nodes": {
+     "state": [
+      "0"
+     ],
+     "hadamard": [
+      ""
+     ]
+    },
+    "label": "(a) “H|0⟩” is H applied to |0⟩, and is |+⟩"
+   },
+   {
+    "kind": "diagram",
+    "doc": "H|1⟩",
+    "equals": "|-\\rangle",
+    "nodes": {
+     "state": [
+      "1"
+     ],
+     "hadamard": [
+      ""
+     ]
+    },
+    "label": "(a) “H|1⟩” is H applied to |1⟩, and is |−⟩"
+   },
+   {
+    "kind": "diagram",
+    "doc": "⟨+|−⟩",
+    "equals": "0",
+    "nodes": {
+     "state": [
+      "1"
+     ],
+     "effect": [
+      "0"
+     ],
+     "hadamard": [
+      "",
+      ""
+     ]
+    },
+    "label": "(b) “⟨+|−⟩” is built from H twice, and is 0"
+   }
+  ],
+  "ungraded": [
+   "(b) why that means orthonormal",
+   "(c) the circularity"
+  ]
+ }
+}

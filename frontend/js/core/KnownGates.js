@@ -71,14 +71,12 @@ export const KNOWN_LIBRARY = [
   { name: '|1⟩', latex: '|1\\rangle', tensor: KET1, nQubits: 1 },
   { name: '|+⟩', latex: '|+\\rangle', tensor: KET_PLUS, nQubits: 1 },
   { name: '|−⟩', latex: '|-\\rangle', tensor: KET_MINUS, nQubits: 1 },
-  // Normalized Bell (matched first for scalar folding)
+  // The cup and the cap: PQP's (unnormalised) Bell state and effect, Σᵢ|ii⟩ and Σᵢ⟨ii| (PQP Remark 5.57)
+  { name: 'the cup, Σᵢ|ii⟩', latex: '(\\sum_{i} |ii\\rangle)', tensor: BELL_PHI_PLUS, nQubits: 2 },
+  { name: 'the cap, Σᵢ⟨ii|', latex: '(\\sum_{i} \\langle ii|)', tensor: BELL_BRA_PHI_PLUS, nQubits: 2 },
+  // The normalised Bell state and effect
   { name: '|Φ⁺⟩', latex: '|\\Phi^+\\rangle', tensor: BELL_PHI_PLUS_NORM, nQubits: 2 },
   { name: '⟨Φ⁺|', latex: '\\langle\\Phi^+|', tensor: BELL_BRA_PHI_PLUS_NORM, nQubits: 2 },
-  // Unnormalized Bell (fallback)
-  { name: '√2|Φ⁺⟩', latex: '(|00\\rangle + |11\\rangle)',
-    tensor: BELL_PHI_PLUS, nQubits: 2 },
-  { name: '√2⟨Φ⁺|', latex: '(\\langle 00| + \\langle 11|)',
-    tensor: BELL_BRA_PHI_PLUS, nQubits: 2 },
 ];
 
 /**
@@ -86,11 +84,12 @@ export const KNOWN_LIBRARY = [
  * Returns { match, name, latex, phase } or null.
  */
 export function recognise(tensor) {
-  for (const entry of KNOWN_LIBRARY) {
+  // An exact match first (the cup is Σᵢ|ii⟩, not √2 times |Φ⁺⟩), then one up to a number
+  const fits = KNOWN_LIBRARY.filter(e => e.tensor.rows === tensor.rows && e.tensor.cols === tensor.cols);
+  for (const entry of fits) if (Tensor.equal(entry.tensor, tensor)) return { name: entry.name, latex: entry.latex, phase: C.ONE };
+  for (const entry of fits) {
     const result = Tensor.equalUpToPhase(entry.tensor, tensor);
-    if (result.equal) {
-      return { name: entry.name, latex: entry.latex, phase: result.phase };
-    }
+    if (result.equal) return { name: entry.name, latex: entry.latex, phase: result.phase };
   }
   return null;
 }

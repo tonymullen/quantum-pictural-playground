@@ -33,6 +33,7 @@ import { DemoStore, LocalWorkbookStore } from '../js/workbooks/WorkbookStores.js
 import { parseScalarLabel } from '../js/core/ScalarLabel.js';
 import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
+import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
 import { gradeExercise } from '../js/core/ExerciseGrader.js';
 import { copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
@@ -137,7 +138,7 @@ log('\n=== F3: Shape mismatch (cup formula vs cap diagram) ===');
 }
 
 // --- F4: Example generates exactly, no scalar ---
-log('\n=== F4: Example → CNOT ⊗ ⟨Φ⁺| ⊗ H, no prefactor ===');
+log('\n=== F4: Example → 1/√2 · (CNOT ⊗ Σᵢ⟨ii| ⊗ H): the cap stays PQP’s cap ===');
 {
   const { doc } = makeExample();
   const r = diagramToDirac(doc);
@@ -146,7 +147,8 @@ log('\n=== F4: Example → CNOT ⊗ ⟨Φ⁺| ⊗ H, no prefactor ===');
   assert(r.latex !== '', 'Parseable latex produced');
   assert(r.latex.includes('otimes'), 'Components joined with ⊗');
   assert(r.latex.includes('langle'), 'Cap component uses bra (langle)');
-  assert(!r.latex.includes('cdot'), 'No scalar prefactor (no \\cdot)');
+  // two phase-free spiders are CNOT/√2; the cap is Σᵢ⟨ii| exactly, not √2⟨Φ⁺|, so the 1/√2 shows up front
+  assert(r.latex.startsWith('\\frac{1}{\\sqrt{2}} \\cdot') && r.latex.includes('\\sum_{i} \\langle ii|'), 'The cap is written Σᵢ⟨ii|, and the spiders’ 1/√2 is a prefactor');
 }
 
 // --- F5: Round-trip on every concrete fixture ---
@@ -2185,6 +2187,42 @@ log('\n=== X11: Verify follows the circuit\'s ⊗ order ===');
   const bell = o => mk([[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X']], o);
   const f = '\\operatorname{CNOT} (H \\otimes I) |00\\rangle';
   assert(ok(bell('big-endian'), f) && ok(bell('little-endian'), f), 'CNOT (H ⊗ I)|00⟩ is the Bell state in either order (it is swap-symmetric)');
+}
+
+log('\n=== X12: Matrix facts for the Numbers Editor (LinAlg) ===');
+{
+  const m = rows => Tensor.fromRows(rows.map(r => r.map(x => Array.isArray(x) ? x : [x, 0])));
+  const near = (xs, ys) => xs.length === ys.length && xs.every((x, i) => Math.abs(x - ys[i]) < 1e-9);
+  const s = Math.SQRT1_2, H = m([[s, s], [s, -s]]), Y = m([[0, [0, -1]], [[0, 1], 0]]), P0 = m([[1, 0], [0, 0]]);
+  let k = matrixKinds(H);
+  assert(k.unitary && k.selfAdjoint && !k.positive && near(k.eigenvalues, [1, -1]), 'H: unitary, self-adjoint, eigenvalues ±1, not positive');
+  assert(near(hermitianEigenvalues(Y), [1, -1]), 'Y (complex entries): eigenvalues ±1');
+  k = matrixKinds(P0);
+  assert(k.projector && k.positive && !k.unitary && rank(P0) === 1, '|0⟩⟨0|: a positive projector of rank 1');
+  const G = m([[1, [2, 1]], [[0, -1], 3]]), GdG = Tensor.mul(Tensor.dagger(G), G);
+  k = matrixKinds(GdG);
+  assert(k.selfAdjoint && k.positive && Math.abs(k.eigenvalues[0] + k.eigenvalues[1] - 16) < 1e-9, 'g†∘g is self-adjoint and positive (eigenvalues sum to tr = 16)');
+  assert(!matrixKinds(m([[0, 1], [0, 0]])).selfAdjoint && near(singularValues(m([[0, 1], [0, 0]])), [1, 0]), 'A nilpotent: not self-adjoint; singular values 1, 0');
+  const iso = m([[1, 0], [0, 0], [0, 1], [0, 0]]);
+  assert(matrixKinds(iso).isometry && !matrixKinds(iso).unitary && rank(iso) === 2, 'A 2 → 4 isometry, rank 2');
+  assert(near(schmidtCoefficients(m([[1], [0], [0], [1]]), 1), [1, 1]), 'The cup: Schmidt coefficients 1, 1 (rank 2: not separable)');
+  assert(schmidtCoefficients(m([[1], [1], [0], [0]]), 1).length === 1, '|0⟩⊗(|0⟩+|1⟩): one Schmidt coefficient (a product)');
+  const ghz = Tensor.zeros(8, 1); ghz.set(0, 0, [s, 0]); ghz.set(7, 0, [s, 0]);
+  assert(schmidtCoefficients(ghz, 1).length === 2 && schmidtCoefficients(ghz, 2).length === 2, 'GHZ: entangled across both cuts');
+}
+
+log('\n=== X13: States and effects on several wires (PQP Def. 4.2) ===');
+{
+  const mk = (type, label, legs) => { const d = new DiagramDocument('w'); const n = new DiagramNode(type, 200, 200); n.label = label; if (type === NT.STATE) n.outputs = legs; else n.inputs = legs; d.nodes.set(n.id, n); return { d, n }; };
+  assert(SyncController.check(mk(NT.STATE, '01', 2).d, '|01\\rangle').exact, 'A two-leg state labelled 01 is |01⟩ (left leg first)');
+  assert(SyncController.check(mk(NT.STATE, '+0', 2).d, '|+\\rangle \\otimes |0\\rangle').exact, 'one basis symbol per leg: +0 is |+⟩ ⊗ |0⟩');
+  assert(SyncController.check(mk(NT.EFFECT, '10', 2).d, '\\langle 10|').exact, 'A two-leg effect labelled 10 is ⟨10|');
+  assert(SyncController.check(mk(NT.STATE, 'ψ', 2).d, '|\\psi\\rangle').exact, 'A symbolic two-leg ψ is checked with a random two-qubit state');
+  assert(mk(NT.STATE, '0', 2).n && SyncController.check(mk(NT.STATE, '0', 2).d, '|00\\rangle').status !== 'equivalent', 'A label with the wrong number of symbols is a name, not a basis state');
+  const { d, n } = mk(NT.STATE, 'ψ', 2); d.flipNode(n, 'adj');
+  assert(n.type === NT.EFFECT && n.inputs === 2 && n.outputs === 0, '† turns a two-leg state into a two-leg effect');
+  const one = mk(NT.STATE, 'ψ', 1).n, three = mk(NT.STATE, 'ψ', 3).n;
+  assert(one._triHalfWidth() === one.radius && three._triHalfWidth() > one._triHalfWidth(), 'One leg keeps the usual size; three legs draw wider');
 }
 
 // === Summary ===

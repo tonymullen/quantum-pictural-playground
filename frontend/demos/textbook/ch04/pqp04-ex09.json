@@ -1,0 +1,376 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.9 Teleportation",
+ "description": "PQP §4.4.4, (4.67): Aleks’s cap comes with an error U; Bob’s fix undoes it. Prove ψ arrives exactly.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-155",
+   "data": {
+    "name": "Teleportation with a fix step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-46",
+    "nodes": [
+     {
+      "id": "node-445",
+      "typeKey": "state",
+      "x": 110,
+      "y": 380,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-446",
+      "typeKey": "cup",
+      "x": 230,
+      "y": 380,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-447",
+      "typeKey": "cap",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-448",
+      "typeKey": "morphism",
+      "x": 190,
+      "y": 250,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     },
+     {
+      "id": "node-449",
+      "typeKey": "morphism",
+      "x": 270,
+      "y": 230,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": true
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-264",
+      "fromNodeId": "node-445",
+      "fromPort": 0,
+      "toNodeId": "node-447",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-265",
+      "fromNodeId": "node-446",
+      "fromPort": 0,
+      "toNodeId": "node-448",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-266",
+      "fromNodeId": "node-448",
+      "fromPort": 0,
+      "toNodeId": "node-447",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-267",
+      "fromNodeId": "node-446",
+      "fromPort": 1,
+      "toNodeId": "node-449",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-156",
+   "data": {
+    "name": "Teleportation with a fix step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-46",
+    "nodes": [
+     {
+      "id": "node-450",
+      "typeKey": "state",
+      "x": 200,
+      "y": 260,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-157",
+   "data": {
+    "name": "Teleportation",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-451",
+      "typeKey": "state",
+      "x": 110,
+      "y": 380,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-452",
+      "typeKey": "cup",
+      "x": 230,
+      "y": 380,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-453",
+      "typeKey": "cap",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-454",
+      "typeKey": "morphism",
+      "x": 190,
+      "y": 250,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     },
+     {
+      "id": "node-455",
+      "typeKey": "morphism",
+      "x": 270,
+      "y": 230,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": true
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-268",
+      "fromNodeId": "node-451",
+      "fromPort": 0,
+      "toNodeId": "node-453",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-269",
+      "fromNodeId": "node-452",
+      "fromPort": 0,
+      "toNodeId": "node-454",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-270",
+      "fromNodeId": "node-454",
+      "fromPort": 0,
+      "toNodeId": "node-453",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-271",
+      "fromNodeId": "node-452",
+      "fromPort": 1,
+      "toNodeId": "node-455",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-46",
+   "data": {
+    "name": "Teleportation with a fix",
+    "assumptions": {
+     "U": "unitary"
+    },
+    "steps": [
+     {
+      "diagram": "doc-155",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-156",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 2,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Equation Editor",
+      "state": {
+       "proofId": "proof-46",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "doc-157",
+       "autoGenerate": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp04-ex09",
+  "chapter": 4,
+  "number": "4.9",
+  "title": "Teleportation",
+  "level": 3,
+  "statement": "PQP §4.4.4. Aleks has a state ψ and shares a cup with Bob. If Aleks could apply a plain **cap** to ψ and his half of the cup, the snake would deliver ψ to Bob exactly: no number, because PQP’s cups and caps are unnormalised (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn turned over), which he can’t choose; he phones Bob which one, and Bob applies a fix, Uᵀ.\n\n- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming each rule.\n- (b) PQP calls one way of avoiding the fix *post-selection*. What is it, and why does PQP call it wasteful?\n- (c) Write the diagram as a formula with ⊗ and ∘ (*adapted from PQP Exercise 4.90*), and check it in the Dirac editor.\n- (d) Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light?",
+  "done": "The Exercise Area shows ✓ Solved, and you have answered (b)–(d).",
+  "book": "textbook/ch04.html#ex-4-9",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Teleportation with a fix",
+    "label": "(a) The proof is solved, in at least two steps"
+   }
+  ],
+  "ungraded": [
+   "(b) post-selection",
+   "(c) the formula",
+   "(d) why the phone call matters"
+  ]
+ }
+}

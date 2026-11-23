@@ -1,0 +1,138 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.10 The cup is not separable",
+ "description": "Why no two states make a cup (Prop. 4.74), and what the Numbers Editor sees: Schmidt rank.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 3,
+  "proofs": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-161",
+   "data": {
+    "name": "The cup",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-467",
+      "typeKey": "cup",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-162",
+   "data": {
+    "name": "A product state",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-163",
+   "data": {
+    "name": "The state of a unitary",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-161",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-161"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp04-ex10",
+  "chapter": 4,
+  "number": "4.10",
+  "title": "The cup is not separable",
+  "level": 3,
+  "statement": "A state of two wires is **⊗-separable** if it is two states side by side (PQP Def. 4.2). PQP Proposition 4.74: if the cup were separable, every process would be ∘-separable, a state after an effect, so “nothing ever happens” (Remark 4.7).\n\n- (a) Prove Proposition 4.74 on paper: suppose the cup is ψ₁ ⊗ ψ₂, and use the snake (4.8) on a box f.\n- (b) In the diagram **A product state**, put two states side by side (any labels with numbers: 0, 1, +, −). In the Numbers Editor, under **Entanglement**, it has one Schmidt coefficient. The cup has two.\n- (c) In the diagram **The state of a unitary**, bend a unitary’s input with a cup: a cup with an H box (or X) on one leg. PQP calls such states maximally non-separable (Def. 4.80). Check that it has two Schmidt coefficients too.\n- (d) “The cup’s matrix has rank 2”: which matrix? (Its four amplitudes as a column have rank 1.)",
+  "done": "You have the proof of (a), and the Numbers Editor shows the Schmidt ranks in (b) and (c).",
+  "book": "textbook/ch04.html#ex-4-10",
+  "checks": [
+   {
+    "kind": "matrix",
+    "doc": "A product state",
+    "schmidtRank": 1,
+    "label": "(b) “A product state” is a separable state of two wires"
+   },
+   {
+    "kind": "matrix",
+    "doc": "The state of a unitary",
+    "schmidtRank": 2,
+    "notEqual": "The cup",
+    "nodes": {
+     "cup": [
+      ""
+     ]
+    },
+    "label": "(c) “The state of a unitary” is a cup with a box on one leg, and not separable"
+   }
+  ],
+  "ungraded": [
+   "(a) the proof",
+   "(d) which matrix has rank 2"
+  ]
+ }
+}

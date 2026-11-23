@@ -17,6 +17,9 @@
  * Every circuit keeps a generated PQP diagram (CircuitDiagramLink); the
  * Diagram button shows it in a Diagram Editor and links a Dirac editor.
  */
+import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRename.js';
+import { namesUsedBy } from '../../core/ExerciseGrader.js';
+import Session from '../../workbooks/WorkbookSession.js';
 import { latexToUnicode } from '../../core/LatexSymbols.js';
 import CircuitDocument, { MAX_QUBITS } from './CircuitDocument.js';
 import DocumentStore from '../DocumentStore.js';
@@ -72,6 +75,9 @@ export default class CircuitEditor {
 
     this._onStoreChange = () => this._refreshDocSelect();
     DocumentStore.onListChange(this._onStoreChange);
+    // whether ✎ is allowed depends on the open workbook (an exercise's documents keep their names)
+    this._onSessionRename = () => this._refreshRenameBtn();
+    Session.onChange(this._onSessionRename);
     window.addEventListener('mousemove', this._mm = e => this._onMouseMove(e));
     window.addEventListener('mouseup', this._mu = e => this._onMouseUp(e));
   }
@@ -91,6 +97,14 @@ export default class CircuitEditor {
     this.render();
   }
 
+  /** ✎ is off for a circuit the open exercise refers to by name. */
+  _refreshRenameBtn() {
+    if (!this.renameBtn) return;
+    const why = this.doc && renameBlockedBy(Session.current.exercise, this.doc.name, namesUsedBy);
+    this.renameBtn.disabled = !!why;
+    this.renameBtn.title = why || 'Rename this circuit (its diagram follows)';
+  }
+
   _refreshDocSelect() {
     const sel = this.docSelectEl;
     sel.innerHTML = '';
@@ -98,12 +112,23 @@ export default class CircuitEditor {
       const o = document.createElement('option'); o.value = d.id; o.textContent = d.name; sel.appendChild(o);
     }
     if (this.doc) sel.value = this.doc.id;
+    this._refreshRenameBtn();
   }
 
   _newCircuit() {
     const n = DocumentStore.list('circuit').length + 1;
     const c = DocumentStore.add(new CircuitDocument(`Circuit ${n}`, 2));
     this._setDoc(c);
+    this._rename(true);
+  }
+
+  /** Name (a new circuit) or rename this one, in place of the circuit menu. Its diagram follows. */
+  _rename(isNew = false) {
+    const c = this.doc;
+    if (!c || renameBlockedBy(Session.current.exercise, c.name, namesUsedBy)) return;
+    renameInPlace(this.docSelectEl, { value: c.name, kind: 'circuit', select: isNew,
+      taken: n => DocumentStore.list('circuit').some(d => d !== c && d.name === n),
+      onCommit: n => { c.rename(n); DocumentStore.notifyListChange(); this._refreshDocSelect(); } });
   }
 
   /** Show this circuit's diagram in a Diagram Editor and link a Dirac editor to it. */
@@ -170,8 +195,9 @@ export default class CircuitEditor {
 
     const viewLab = span('View', 'diagram-bar-field'); viewLab.appendChild(this.viewSelectEl);
     const orderLab = span('⊗ order', 'diagram-bar-field'); orderLab.appendChild(this.orderSelectEl);
-    add(span('Circuit:', 'circuit-dim'), this.docSelectEl,
-      button('＋ New', 'Create a new circuit', () => this._newCircuit()),
+    this.renameBtn = renameButton({ title: 'Rename this circuit (its diagram follows)', onClick: () => this._rename() });
+    add(span('Circuit:', 'circuit-dim'), this.docSelectEl, this.renameBtn,
+      button('＋ New', 'Create a new circuit (then name it)', () => this._newCircuit()),
       button('＋ Qubit', 'Add a qubit (wire)', () => this._addQubit()),
       viewLab, orderLab,
       button('◇ Diagram', 'Show the PQP diagram of this circuit and link the Dirac editor', () => this._showDiagram()));
@@ -574,6 +600,7 @@ export default class CircuitEditor {
     if (this._offHighlight) this._offHighlight();
     if (this.doc) this.doc.offChange(this._onDocChange);
     DocumentStore.offListChange(this._onStoreChange);
+    Session.offChange(this._onSessionRename);
     window.removeEventListener('mousemove', this._mm);
     window.removeEventListener('mouseup', this._mu);
     if (this.drag) this.drag.ghost.remove();

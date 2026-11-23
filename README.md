@@ -19,6 +19,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 
 ### The textbook
 - **Learning Quantum Picturalism** (`frontend/textbook/`, linked from the app bar as 📖 Textbook): a tutorial course following PQP chapter by chapter from Chapter 3, written for the Playground. Chapter 3 is done; the curriculum for the rest is in `docs/curriculum-outline.md`
+- **Chapters written**: 3 (Processes as diagrams), 4 (String diagrams) and 5 (Hilbert space from diagrams), each with demos, ten exercise starters with Submit checks, and hints. PQP citations were checked against the PDF, and every exercise was checked against what PQP actually states
 - **Figures are live**: drawn from the demo workbooks by the app's own drawing code. **Exercise statements** come from their starter workbooks, so the book and the app always agree; the book adds graded hints (no solutions)
 - **Two notations** boxes connect the pictures to Dirac notation (and later density matrices) term by term, each correspondence cited; every citation was checked against its source (`textbook/js/bib.js`, `textbook/references.html`)
 - **Exercise starters**: one workbook per exercise (Demos ▸ Textbook ▸ Chapter N ▸ Exercises), with an **Exercise Area** showing the task. A proof can be an exercise **goal**: its given first and last steps are locked, and it is solved when every step checks, the chain proves the goal's relation (= is not met by ≈), there are enough steps in between, and each step names its rule
@@ -42,6 +43,8 @@ can be split, merged, resized, and assigned an arbitrary editor type.
   - The instructor chooses how students join: **with the class code** (students enter it under *Join a class*; *New code* replaces it), or **only by the instructor, by email**. Adding by email works in either mode.
   - An address that hasn't logged in yet is invited, and joins the class at its first login.
   - Instructors see the roster, invitations, and a students × exercises table: ✓ solved, ◐ submitted, · opened, with hints and scores on hover. They can remove students and withdraw invitations.
+  - **A student's page**: click a student's name. It shows every textbook exercise, chapter by chapter: status, when it was solved, submissions and best score, what the last submission still lacked, hints opened, and when they were last active.
+  - **Open their work**: opens the student's saved copy of an exercise, read-only ("a student's work, read-only" in the app bar). Changes aren't saved to it, Submit checks it without recording anything, and **← Back to the class** returns to their page. Only exercise copies can be opened; a student's other workbooks stay private.
   - Students see the class and its instructors, and can leave.
 
 ### Workbooks
@@ -87,7 +90,8 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Bottom-to-top flow** (PQP convention): inputs from below, outputs above.
   "↑ time" indicator in the canvas corner.
 - **No tool modes** — drag port handles to wire, drag nodes to move, 🗑 deletes the selection. Pan (Alt+drag), Zoom (scroll).
-- **Inspector** — edit the selected node's label/phase and its number of input/output legs. Labels may be typed in LaTeX, previewed as you type and stored as Unicode (`js/core/LatexSymbols.js`): `\psi` → ψ, `\pi/2` → π/2, `1/\sqrt{2}` or `\frac{1}{\sqrt{2}}` → 1/√2, `f_1` → f₁, `U^\dagger` → U†
+- **Names**: ✎ beside a diagram, circuit or proof menu renames it in place; Enter keeps the new name and Escape the old one. **＋ New** opens the same box, with a name suggested. Names are unique within a kind, so a duplicate is refused. A circuit's diagram is named after the circuit and follows its renames. In an exercise, the documents its checks refer to keep their names: their ✎ is disabled and its tooltip says why (`js/ui/InlineRename.js`)
+- **Inspector** — edit the selected node's label/phase and its number of input/output legs. States and effects can have several legs too: PQP draws a state of several systems as one wide triangle (Def. 4.2). A basis label then has one symbol per leg, so `01` is |01⟩. Labels may be typed in LaTeX, previewed as you type and stored as Unicode (`js/core/LatexSymbols.js`): `\psi` → ψ, `\pi/2` → π/2, `1/\sqrt{2}` or `\frac{1}{\sqrt{2}}` → 1/√2, `f_1` → f₁, `U^\dagger` → U†
 - **Spider legs** — wires between two spiders are legs (direction-free, by flexsymmetry): drawn straight between the dots, added on demand, and removed together with the wire
 - **Phase/label editing** — double-click any node
 - **Palette sidebar**, **multiple diagrams**, **undo/redo** (Cmd/Ctrl+Z)

@@ -1,0 +1,173 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.8 Logic gates as linear maps",
+ "description": "CNOT is COPY then XOR (5.48); the Toffoli gate makes AND reversible.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 1,
+  "proofs": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-14",
+   "data": {
+    "name": "Toffoli",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-227",
+   "data": {
+    "name": "COPY then XOR",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-228",
+   "data": {
+    "name": "Toffoli · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-14",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-599",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-600",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-601",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-227",
+       "orientation": "pqp"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "doc-227",
+       "autoGenerate": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp05-ex08",
+  "chapter": 5,
+  "number": "5.8",
+  "title": "Logic gates as linear maps",
+  "level": 2,
+  "statement": "PQP §5.3.4 turns a logic gate into a linear map by summing |output⟩⟨input| over its truth table. COPY is the Z spider with one input and two outputs; XOR is the X spider with two inputs and one output, times √2 (PQP Prop. 5.88).\n\n- (a) In **COPY then XOR**, build CNOT as equation (5.48) says: copy the first wire, then XOR one copy into the second. Add a number √2. Verify it in the Dirac editor against `\\operatorname{CNOT}`. *Adapted from PQP Exercise 5.86.*\n- (b) AND is not unitary and has no inverse (PQP p. 233; Exercise 5.83: a gate is unitary exactly when it is invertible). Going beyond PQP: in the circuit **Toffoli**, put controls on the first two wires and an X on the third. With the third wire starting at |0⟩, what does it end up holding? Check in the Numbers Editor that the gate is unitary.\n- (c) Why can’t a gate with fewer outputs than inputs be unitary?",
+  "done": "Your COPY-then-XOR diagram is CNOT, and your Toffoli circuit is the Toffoli gate.",
+  "book": "textbook/ch05.html#ex-5-8",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "COPY then XOR",
+    "equals": "\\operatorname{CNOT}",
+    "nodes": {
+     "z-spider": [
+      ""
+     ],
+     "x-spider": [
+      ""
+     ]
+    },
+    "label": "(a) “COPY then XOR” is built from a Z and an X spider, and is CNOT"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Toffoli",
+    "equals": "|0\\rangle\\langle 0| \\otimes I \\otimes I + |1\\rangle\\langle 1| \\otimes \\operatorname{CNOT}",
+    "label": "(b) “Toffoli” is the Toffoli gate"
+   }
+  ],
+  "ungraded": [
+   "(b) what the third wire holds",
+   "(c) fewer outputs than inputs"
+  ]
+ }
+}

@@ -12,6 +12,9 @@
  * Each step is checked against the previous one as soon as either changes
  * (ProofCheck: exact, or by random substitution for symbolic f, ψ, α).
  */
+import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRename.js';
+import { namesUsedBy } from '../../core/ExerciseGrader.js';
+import Session from '../../workbooks/WorkbookSession.js';
 import ProofDocument, { ASSUMPTIONS } from './ProofDocument.js';
 import DocumentStore from '../DocumentStore.js';
 import DiagramEditor from '../DiagramEditor/DiagramEditor.js';
@@ -62,6 +65,9 @@ export default class EquationEditor {
 
     this._onStoreChange = () => { this._refreshProofSelect(); this._refreshInsertSelect(); };
     DocumentStore.onListChange(this._onStoreChange);
+    // whether ✎ is allowed depends on the open workbook (an exercise's documents keep their names)
+    this._onSessionRename = () => this._refreshRenameBtn();
+    Session.onChange(this._onSessionRename);
   }
 
   /* ---------------- Documents ---------------- */
@@ -86,7 +92,16 @@ export default class EquationEditor {
     this.render();
   }
 
-  _newProof() { this._setProof(this._createEmptyProof()); }
+  _newProof() { this._setProof(this._createEmptyProof()); this._rename(true); }
+
+  /** Name (a new proof) or rename the open one, in place of the proof menu. */
+  _rename(isNew = false) {
+    const p = this.proof;
+    if (!p || renameBlockedBy(Session.current.exercise, p.name, namesUsedBy)) return;
+    renameInPlace(this.proofSelectEl, { value: p.name, kind: 'proof', select: isNew,
+      taken: n => DocumentStore.list('proof').some(q => q !== p && q.name === n),
+      onCommit: n => { p.rename(n); this._refreshProofSelect(); } });
+  }
 
   /* ---------------- UI ---------------- */
 
@@ -110,7 +125,8 @@ export default class EquationEditor {
     this.insertSelectEl.addEventListener('change', () => this._insertChosen());
 
     bar.append(span('Proof:'), this.proofSelectEl,
-      btn('＋ New', 'Start a new proof', () => this._newProof()),
+      this.renameBtn = renameButton({ title: 'Rename this proof', onClick: () => this._rename() }),
+      btn('＋ New', 'Start a new proof (then name it)', () => this._newProof()),
       btn('＋ Step', 'Duplicate the selected step as the next step (then edit it)', () => this._duplicate()),
       btn('⟿ Taut step', 'Add the selected step pulled taut as the next step: watch the wires straighten, then Apply', () => this._tautStep()),
       this.insertSelectEl,
@@ -135,6 +151,14 @@ export default class EquationEditor {
     this.el.appendChild(bar);
   }
 
+  /** ✎ is off for a proof the open exercise refers to by name. */
+  _refreshRenameBtn() {
+    if (!this.renameBtn) return;
+    const why = this.proof && renameBlockedBy(Session.current.exercise, this.proof.name, namesUsedBy);
+    this.renameBtn.disabled = !!why;
+    this.renameBtn.title = why || 'Rename this proof';
+  }
+
   _refreshProofSelect() {
     const s = this.proofSelectEl;
     s.innerHTML = '';
@@ -142,6 +166,7 @@ export default class EquationEditor {
       const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; s.appendChild(o);
     }
     if (this.proof) s.value = this.proof.id;
+    this._refreshRenameBtn();
   }
 
   _refreshInsertSelect() {
@@ -439,6 +464,7 @@ export default class EquationEditor {
   destroy() {
     if (this.proof) this.proof.offChange(this._onProofChange);
     DocumentStore.offListChange(this._onStoreChange);
+    Session.offChange(this._onSessionRename);
     if (this._pending) cancelAnimationFrame(this._pending);
     if (this.stepEditor) this.stepEditor.destroy();
     this.el.remove();

@@ -64,6 +64,8 @@ reveal nothing.
 | `DELETE /api/classes/:id/invites/:email` | | withdraw an invitation (instructors) |
 | `POST /api/classes/:id/leave` | | a student leaves |
 | `GET /api/classes/:id/progress` | | each student's `progress` (instructors) |
+| `GET /api/classes/:id/students/:userId` | | one student: `{ student, joinedAt, progress, work: [{ exerciseId, workbookId, name, savedAt }] }` (instructors) |
+| `GET /api/classes/:id/students/:userId/work/:workbookId` | | `{ workbook, savedAt }`: the student's saved work on an exercise, to read (instructors). Only exercise copies; a student's other workbooks stay private |
 
 A student asking for an instructor's route gets **403**.
 

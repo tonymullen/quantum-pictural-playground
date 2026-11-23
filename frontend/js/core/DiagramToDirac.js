@@ -230,6 +230,13 @@ function _translateComponent(tensor, cl, comp) {
       return { latex: cl.latex, isSum: false, info, category: 'B', reason: info, scalar: cl.phase || C.ONE };
     }
     case 'C': {
+      // the identity on n wires is I (or I^{⊗n}), not a sum of |i⟩⟨i|
+      if (cl.name === 'Identity' && !cl.phase) {
+        const n = Math.round(Math.log2(tensor.rows));
+        const bent = [...comp.nodes.values()].some(x => x.kind === 'cup' || x.kind === 'cap');
+        const why = bent ? cl.reason : `This is the identity${n === 1 ? ' (a plain wire)' : ` on ${n} wires`}`;
+        return { latex: n === 1 ? 'I' : `I^{\\otimes ${n}}`, isSum: false, info: why, category: 'C', reason: why, tensor };
+      }
       const { latex, nTerms } = _tensorToLatex(tensor);
       return { latex, isSum: nTerms > 1, info: cl.reason, category: 'C', reason: cl.reason, tensor };
     }

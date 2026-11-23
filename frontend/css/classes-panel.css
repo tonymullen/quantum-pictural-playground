@@ -46,3 +46,16 @@
 .classes-table td.solved { color: #6a9955; font-weight: bold; }
 .classes-table td.attempted { color: var(--warning); }
 .classes-table td.opened { color: var(--text-secondary); }
+.classes-student-link { background: none; border: none; padding: 0; color: var(--accent); cursor: pointer; font: inherit; text-align: left; }
+.classes-student-link:hover { text-decoration: underline; }
+.classes-back { align-self: flex-start; }
+.classes-student-head { display: flex; gap: 6px; align-items: baseline; }
+.classes-student-summary { color: var(--text-bright); font-size: 12px; }
+.classes-student-table td { vertical-align: top; }
+.classes-student-table td.exname { white-space: normal; min-width: 180px; }
+.classes-student-table td.status { white-space: normal; min-width: 110px; }
+.classes-student-table td.status.solved { color: #6a9955; font-weight: 600; }
+.classes-student-table td.status.attempted { color: var(--warning); }
+.classes-student-table td.status.opened { color: var(--text-secondary); }
+.classes-student-table tr.none td { color: var(--text-secondary); }
+.classes-missing { font-size: 11px; font-weight: normal; color: var(--text-secondary); margin-top: 2px; }
