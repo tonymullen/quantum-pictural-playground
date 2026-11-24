@@ -342,11 +342,11 @@ exercises.push({
   statement: 'PQP §3.4.2: if part of a process is impossible, the whole process is — a zero process absorbs everything '
     + 'it is composed with (equations (3.27)). In the Playground the two sides of an equation must have the same wires, '
     + 'so "zero" here is the number 0 beside a plain wire.\n\n'
-    + '- (a) Prove the given equation in **at least two steps**, naming each rule. (Number nodes: a label that reads as a number is that number.)\n'
+    + '- (a) Prove the given equation with **two rules**, one after the other (so one diagram of your own in between), naming the rule on each step. (Number nodes: a label that reads as a number is that number.)\n'
     + '- (b) On paper: PQP Exercise 3.40 asks you to show that if $f \\approx 0$ then $f = 0$, in a theory with no zero-divisors. Prove it, and say where you use that λ and μ in Def. 3.39 are non-zero.',
   done: 'The Exercise Area shows ✓ Solved, and you have a proof of (b).',
   checks: [
-    { kind: 'goal', proof: 'Zero eats f', label: '(a) The proof is solved, in at least two steps' },
+    { kind: 'goal', proof: 'Zero eats f', label: '(a) The proof is solved, naming both rules' },
   ],
   ungraded: ['(b) your proof on paper'],
   build() {
@@ -355,7 +355,7 @@ exercises.push({
         const w = add(d, NT.IDENTITY, 140, 330), f = add(d, NT.MORPHISM, 140, 220, { label: 'f' }); wire(d, w, 0, f, 0);
         const s = add(d, NT.STATE, 280, 270, { label: '0' }), e = add(d, NT.EFFECT, 280, 180, { label: '1' }); wire(d, s, 0, e, 0);
       } }, {
-      build: d => { add(d, NT.IDENTITY, 140, 260); num(d, '0', 280, 230); } }, { minSteps: 2 });
+      build: d => { add(d, NT.IDENTITY, 140, 260); num(d, '0', 280, 230); } });
     return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }));
   },
 });

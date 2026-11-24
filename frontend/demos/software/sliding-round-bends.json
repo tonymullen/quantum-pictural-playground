@@ -20,7 +20,7 @@
     "ownerProof": "proof-66",
     "nodes": [
      {
-      "id": "node-750",
+      "id": "node-754",
       "typeKey": "cup",
       "x": 180,
       "y": 260,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-751",
+      "id": "node-755",
       "typeKey": "morphism",
       "x": 168,
       "y": 160,
@@ -50,10 +50,10 @@
     ],
     "wires": [
      {
-      "id": "wire-419",
-      "fromNodeId": "node-750",
+      "id": "wire-421",
+      "fromNodeId": "node-754",
       "fromPort": 0,
-      "toNodeId": "node-751",
+      "toNodeId": "node-755",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -71,7 +71,7 @@
     "ownerProof": "proof-66",
     "nodes": [
      {
-      "id": "node-752",
+      "id": "node-756",
       "typeKey": "cup",
       "x": 180,
       "y": 260,
@@ -85,7 +85,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-754",
+      "id": "node-758",
       "typeKey": "morphism",
       "x": 200,
       "y": 174,
@@ -105,10 +105,10 @@
     ],
     "wires": [
      {
-      "id": "wire-421",
-      "fromNodeId": "node-752",
+      "id": "wire-423",
+      "fromNodeId": "node-756",
       "fromPort": 1,
-      "toNodeId": "node-754",
+      "toNodeId": "node-758",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -126,7 +126,7 @@
     "ownerProof": "proof-67",
     "nodes": [
      {
-      "id": "node-757",
+      "id": "node-761",
       "typeKey": "cap",
       "x": 180,
       "y": 120,
@@ -140,7 +140,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-758",
+      "id": "node-762",
       "typeKey": "morphism",
       "x": 168,
       "y": 220,
@@ -156,10 +156,10 @@
     ],
     "wires": [
      {
-      "id": "wire-423",
-      "fromNodeId": "node-758",
+      "id": "wire-425",
+      "fromNodeId": "node-762",
       "fromPort": 0,
-      "toNodeId": "node-757",
+      "toNodeId": "node-761",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -177,7 +177,7 @@
     "ownerProof": "proof-67",
     "nodes": [
      {
-      "id": "node-759",
+      "id": "node-763",
       "typeKey": "cap",
       "x": 180,
       "y": 120,
@@ -191,7 +191,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-761",
+      "id": "node-765",
       "typeKey": "morphism",
       "x": 200,
       "y": 206,
@@ -211,10 +211,10 @@
     ],
     "wires": [
      {
-      "id": "wire-425",
-      "fromNodeId": "node-761",
+      "id": "wire-427",
+      "fromNodeId": "node-765",
       "fromPort": 0,
-      "toNodeId": "node-759",
+      "toNodeId": "node-763",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -232,7 +232,7 @@
     "ownerProof": "proof-68",
     "nodes": [
      {
-      "id": "node-789",
+      "id": "node-793",
       "typeKey": "morphism",
       "x": 120,
       "y": 260,
@@ -245,115 +245,6 @@
       "tensor": null,
       "portXOffsets": null
      },
-     {
-      "id": "node-790",
-      "typeKey": "cap",
-      "x": 160,
-      "y": 150,
-      "label": "",
-      "inputs": 2,
-      "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": [
-       -40,
-       40
-      ]
-     },
-     {
-      "id": "node-791",
-      "typeKey": "morphism",
-      "x": 200,
-      "y": 260,
-      "label": "b",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-792",
-      "typeKey": "cup",
-      "x": 240,
-      "y": 370,
-      "label": "",
-      "inputs": 0,
-      "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": [
-       -40,
-       40
-      ]
-     },
-     {
-      "id": "node-793",
-      "typeKey": "morphism",
-      "x": 280,
-      "y": 260,
-      "label": "c",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-450",
-      "fromNodeId": "node-789",
-      "fromPort": 0,
-      "toNodeId": "node-790",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-451",
-      "fromNodeId": "node-792",
-      "fromPort": 0,
-      "toNodeId": "node-791",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-452",
-      "fromNodeId": "node-791",
-      "fromPort": 0,
-      "toNodeId": "node-790",
-      "toPort": 1,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-453",
-      "fromNodeId": "node-792",
-      "fromPort": 1,
-      "toNodeId": "node-793",
-      "toPort": 0,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-302",
-   "data": {
-    "name": "The necklace step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-68",
-    "nodes": [
      {
       "id": "node-794",
       "typeKey": "cap",
@@ -415,9 +306,118 @@
       "provenance": null,
       "tensor": null,
       "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-452",
+      "fromNodeId": "node-793",
+      "fromPort": 0,
+      "toNodeId": "node-794",
+      "toPort": 0,
+      "wireType": "qubit"
      },
      {
+      "id": "wire-453",
+      "fromNodeId": "node-796",
+      "fromPort": 0,
+      "toNodeId": "node-795",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-454",
+      "fromNodeId": "node-795",
+      "fromPort": 0,
+      "toNodeId": "node-794",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-455",
+      "fromNodeId": "node-796",
+      "fromPort": 1,
+      "toNodeId": "node-797",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-302",
+   "data": {
+    "name": "The necklace step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-68",
+    "nodes": [
+     {
       "id": "node-798",
+      "typeKey": "cap",
+      "x": 160,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": [
+       -40,
+       40
+      ]
+     },
+     {
+      "id": "node-799",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 260,
+      "label": "b",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-800",
+      "typeKey": "cup",
+      "x": 240,
+      "y": 370,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": [
+       -40,
+       40
+      ]
+     },
+     {
+      "id": "node-801",
+      "typeKey": "morphism",
+      "x": 280,
+      "y": 260,
+      "label": "c",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-802",
       "typeKey": "morphism",
       "x": 200,
       "y": 207,
@@ -437,34 +437,34 @@
     ],
     "wires": [
      {
-      "id": "wire-454",
-      "fromNodeId": "node-796",
-      "fromPort": 0,
-      "toNodeId": "node-795",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-455",
-      "fromNodeId": "node-796",
-      "fromPort": 1,
-      "toNodeId": "node-797",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
       "id": "wire-456",
-      "fromNodeId": "node-798",
+      "fromNodeId": "node-800",
       "fromPort": 0,
-      "toNodeId": "node-794",
-      "toPort": 1,
+      "toNodeId": "node-799",
+      "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-457",
-      "fromNodeId": "node-795",
+      "fromNodeId": "node-800",
+      "fromPort": 1,
+      "toNodeId": "node-801",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-458",
+      "fromNodeId": "node-802",
       "fromPort": 0,
       "toNodeId": "node-798",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-459",
+      "fromNodeId": "node-799",
+      "fromPort": 0,
+      "toNodeId": "node-802",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -482,7 +482,7 @@
     "ownerProof": "proof-68",
     "nodes": [
      {
-      "id": "node-799",
+      "id": "node-803",
       "typeKey": "cap",
       "x": 160,
       "y": 150,
@@ -499,7 +499,7 @@
       ]
      },
      {
-      "id": "node-800",
+      "id": "node-804",
       "typeKey": "morphism",
       "x": 200,
       "y": 260,
@@ -513,7 +513,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-801",
+      "id": "node-805",
       "typeKey": "cup",
       "x": 240,
       "y": 370,
@@ -530,7 +530,7 @@
       ]
      },
      {
-      "id": "node-802",
+      "id": "node-806",
       "typeKey": "morphism",
       "x": 200,
       "y": 207,
@@ -548,7 +548,7 @@
       }
      },
      {
-      "id": "node-803",
+      "id": "node-807",
       "typeKey": "morphism",
       "x": 200,
       "y": 313,
@@ -568,34 +568,34 @@
     ],
     "wires": [
      {
-      "id": "wire-458",
-      "fromNodeId": "node-802",
+      "id": "wire-460",
+      "fromNodeId": "node-806",
       "fromPort": 0,
-      "toNodeId": "node-799",
+      "toNodeId": "node-803",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-459",
-      "fromNodeId": "node-800",
-      "fromPort": 0,
-      "toNodeId": "node-802",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-460",
-      "fromNodeId": "node-801",
-      "fromPort": 0,
-      "toNodeId": "node-803",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
       "id": "wire-461",
-      "fromNodeId": "node-803",
+      "fromNodeId": "node-804",
       "fromPort": 0,
-      "toNodeId": "node-800",
+      "toNodeId": "node-806",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-462",
+      "fromNodeId": "node-805",
+      "fromPort": 0,
+      "toNodeId": "node-807",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-463",
+      "fromNodeId": "node-807",
+      "fromPort": 0,
+      "toNodeId": "node-804",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -613,7 +613,7 @@
     "ownerProof": "proof-68",
     "nodes": [
      {
-      "id": "node-804",
+      "id": "node-808",
       "typeKey": "morphism",
       "x": 200,
       "y": 300,
@@ -627,7 +627,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-805",
+      "id": "node-809",
       "typeKey": "morphism",
       "x": 200,
       "y": 210,
@@ -645,7 +645,7 @@
       }
      },
      {
-      "id": "node-806",
+      "id": "node-810",
       "typeKey": "morphism",
       "x": 200,
       "y": 120,
@@ -661,18 +661,18 @@
     ],
     "wires": [
      {
-      "id": "wire-462",
-      "fromNodeId": "node-804",
+      "id": "wire-464",
+      "fromNodeId": "node-808",
       "fromPort": 0,
-      "toNodeId": "node-805",
+      "toNodeId": "node-809",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-463",
-      "fromNodeId": "node-805",
+      "id": "wire-465",
+      "fromNodeId": "node-809",
       "fromPort": 0,
-      "toNodeId": "node-806",
+      "toNodeId": "node-810",
       "toPort": 0,
       "wireType": "qubit"
      }

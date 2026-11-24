@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-485",
+      "id": "node-489",
       "typeKey": "cup",
       "x": 200,
       "y": 240,
@@ -48,7 +48,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-486",
+      "id": "node-490",
       "typeKey": "cup",
       "x": 200,
       "y": 300,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-487",
+      "id": "node-491",
       "typeKey": "cap",
       "x": 200,
       "y": 150,
@@ -78,18 +78,18 @@
     ],
     "wires": [
      {
-      "id": "wire-286",
-      "fromNodeId": "node-486",
+      "id": "wire-288",
+      "fromNodeId": "node-490",
       "fromPort": 0,
-      "toNodeId": "node-487",
+      "toNodeId": "node-491",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-287",
-      "fromNodeId": "node-486",
+      "id": "wire-289",
+      "fromNodeId": "node-490",
       "fromPort": 1,
-      "toNodeId": "node-487",
+      "toNodeId": "node-491",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -107,7 +107,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-488",
+      "id": "node-492",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -121,7 +121,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-489",
+      "id": "node-493",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -156,7 +156,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-490",
+      "id": "node-494",
       "typeKey": "identity",
       "x": 320,
       "y": 320,
@@ -170,7 +170,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-491",
+      "id": "node-495",
       "typeKey": "morphism",
       "x": 320,
       "y": 220,
@@ -207,18 +207,18 @@
     ],
     "wires": [
      {
-      "id": "wire-288",
-      "fromNodeId": "node-488",
+      "id": "wire-290",
+      "fromNodeId": "node-492",
       "fromPort": 0,
-      "toNodeId": "node-489",
+      "toNodeId": "node-493",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-289",
-      "fromNodeId": "node-490",
+      "id": "wire-291",
+      "fromNodeId": "node-494",
       "fromPort": 0,
-      "toNodeId": "node-491",
+      "toNodeId": "node-495",
       "toPort": 0,
       "wireType": "qubit"
      }

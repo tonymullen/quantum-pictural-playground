@@ -20,109 +20,6 @@
     "ownerProof": "proof-38",
     "nodes": [
      {
-      "id": "node-379",
-      "typeKey": "cup",
-      "x": 180,
-      "y": 380,
-      "label": "",
-      "inputs": 0,
-      "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-380",
-      "typeKey": "cap",
-      "x": 180,
-      "y": 100,
-      "label": "",
-      "inputs": 2,
-      "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-381",
-      "typeKey": "morphism",
-      "x": 210,
-      "y": 300,
-      "label": "f",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-382",
-      "typeKey": "morphism",
-      "x": 210,
-      "y": 210,
-      "label": "g",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-216",
-      "fromNodeId": "node-379",
-      "fromPort": 1,
-      "toNodeId": "node-381",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-217",
-      "fromNodeId": "node-381",
-      "fromPort": 0,
-      "toNodeId": "node-382",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-218",
-      "fromNodeId": "node-382",
-      "fromPort": 0,
-      "toNodeId": "node-380",
-      "toPort": 1,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-219",
-      "fromNodeId": "node-379",
-      "fromPort": 0,
-      "toNodeId": "node-380",
-      "toPort": 0,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-134",
-   "data": {
-    "name": "tr(g∘f) = tr(f∘g) step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-38",
-    "nodes": [
-     {
       "id": "node-383",
       "typeKey": "cup",
       "x": 180,
@@ -155,7 +52,7 @@
       "typeKey": "morphism",
       "x": 210,
       "y": 300,
-      "label": "g",
+      "label": "f",
       "inputs": 1,
       "outputs": 1,
       "phase": null,
@@ -166,6 +63,109 @@
      },
      {
       "id": "node-386",
+      "typeKey": "morphism",
+      "x": 210,
+      "y": 210,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-218",
+      "fromNodeId": "node-383",
+      "fromPort": 1,
+      "toNodeId": "node-385",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-219",
+      "fromNodeId": "node-385",
+      "fromPort": 0,
+      "toNodeId": "node-386",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-220",
+      "fromNodeId": "node-386",
+      "fromPort": 0,
+      "toNodeId": "node-384",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-221",
+      "fromNodeId": "node-383",
+      "fromPort": 0,
+      "toNodeId": "node-384",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-134",
+   "data": {
+    "name": "tr(g∘f) = tr(f∘g) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-38",
+    "nodes": [
+     {
+      "id": "node-387",
+      "typeKey": "cup",
+      "x": 180,
+      "y": 380,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-388",
+      "typeKey": "cap",
+      "x": 180,
+      "y": 100,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-389",
+      "typeKey": "morphism",
+      "x": 210,
+      "y": 300,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-390",
       "typeKey": "morphism",
       "x": 210,
       "y": 210,
@@ -181,34 +181,34 @@
     ],
     "wires": [
      {
-      "id": "wire-220",
-      "fromNodeId": "node-383",
-      "fromPort": 1,
-      "toNodeId": "node-385",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-221",
-      "fromNodeId": "node-385",
-      "fromPort": 0,
-      "toNodeId": "node-386",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
       "id": "wire-222",
-      "fromNodeId": "node-386",
-      "fromPort": 0,
-      "toNodeId": "node-384",
-      "toPort": 1,
+      "fromNodeId": "node-387",
+      "fromPort": 1,
+      "toNodeId": "node-389",
+      "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-223",
-      "fromNodeId": "node-383",
+      "fromNodeId": "node-389",
       "fromPort": 0,
-      "toNodeId": "node-384",
+      "toNodeId": "node-390",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-224",
+      "fromNodeId": "node-390",
+      "fromPort": 0,
+      "toNodeId": "node-388",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-225",
+      "fromNodeId": "node-387",
+      "fromPort": 0,
+      "toNodeId": "node-388",
       "toPort": 0,
       "wireType": "qubit"
      }

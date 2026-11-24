@@ -20,7 +20,7 @@
     "ownerProof": "proof-82",
     "nodes": [
      {
-      "id": "node-994",
+      "id": "node-998",
       "typeKey": "dot",
       "x": 200,
       "y": 230,
@@ -42,7 +42,7 @@
       }
      },
      {
-      "id": "node-995",
+      "id": "node-999",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -64,10 +64,10 @@
     ],
     "wires": [
      {
-      "id": "wire-619",
-      "fromNodeId": "node-994",
+      "id": "wire-621",
+      "fromNodeId": "node-998",
       "fromPort": 0,
-      "toNodeId": "node-995",
+      "toNodeId": "node-999",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -85,7 +85,7 @@
     "ownerProof": "proof-82",
     "nodes": [
      {
-      "id": "node-996",
+      "id": "node-1000",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -113,7 +113,7 @@
     "ownerProof": "proof-83",
     "nodes": [
      {
-      "id": "node-997",
+      "id": "node-1001",
       "typeKey": "dot",
       "x": 200,
       "y": 230,
@@ -135,7 +135,7 @@
       }
      },
      {
-      "id": "node-998",
+      "id": "node-1002",
       "typeKey": "discard",
       "x": 200,
       "y": 150,
@@ -151,10 +151,10 @@
     ],
     "wires": [
      {
-      "id": "wire-620",
-      "fromNodeId": "node-997",
+      "id": "wire-622",
+      "fromNodeId": "node-1001",
       "fromPort": 0,
-      "toNodeId": "node-998",
+      "toNodeId": "node-1002",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -172,7 +172,7 @@
     "ownerProof": "proof-83",
     "nodes": [
      {
-      "id": "node-999",
+      "id": "node-1003",
       "typeKey": "dot",
       "x": 200,
       "y": 190,
@@ -206,7 +206,7 @@
     "ownerProof": "proof-84",
     "nodes": [
      {
-      "id": "node-1000",
+      "id": "node-1004",
       "typeKey": "dot",
       "x": 200,
       "y": 240,
@@ -228,7 +228,7 @@
       }
      },
      {
-      "id": "node-1001",
+      "id": "node-1005",
       "typeKey": "dot",
       "x": 200,
       "y": 140,
@@ -252,10 +252,10 @@
     ],
     "wires": [
      {
-      "id": "wire-621",
-      "fromNodeId": "node-1000",
+      "id": "wire-623",
+      "fromNodeId": "node-1004",
       "fromPort": 0,
-      "toNodeId": "node-1001",
+      "toNodeId": "node-1005",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -273,7 +273,7 @@
     "ownerProof": "proof-84",
     "nodes": [
      {
-      "id": "node-1002",
+      "id": "node-1006",
       "typeKey": "dot",
       "x": 200,
       "y": 190,
@@ -309,119 +309,12 @@
     "ownerProof": "proof-85",
     "nodes": [
      {
-      "id": "node-1003",
-      "typeKey": "state",
-      "x": 200,
-      "y": 240,
-      "label": "ψ",
-      "inputs": 0,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null,
-      "thick": true
-     },
-     {
-      "id": "node-1004",
-      "typeKey": "discard",
-      "x": 200,
-      "y": 150,
-      "label": "",
-      "inputs": 1,
-      "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-622",
-      "fromNodeId": "node-1003",
-      "fromPort": 0,
-      "toNodeId": "node-1004",
-      "toPort": 0,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-366",
-   "data": {
-    "name": "Discarding a pure state: the Born rule step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-85",
-    "nodes": [
-     {
-      "id": "node-1005",
-      "typeKey": "state",
-      "x": 200,
-      "y": 240,
-      "label": "ψ",
-      "inputs": 0,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-1006",
-      "typeKey": "effect",
-      "x": 200,
-      "y": 150,
-      "label": "ψ",
-      "inputs": 1,
-      "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null,
-      "flip": {
-       "v": true,
-       "h": false
-      }
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-623",
-      "fromNodeId": "node-1005",
-      "fromPort": 0,
-      "toNodeId": "node-1006",
-      "toPort": 0,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-367",
-   "data": {
-    "name": "A doubled unitary is causal step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-86",
-    "nodes": [
-     {
       "id": "node-1007",
-      "typeKey": "hadamard",
+      "typeKey": "state",
       "x": 200,
       "y": 240,
-      "label": "",
-      "inputs": 1,
+      "label": "ψ",
+      "inputs": 0,
       "outputs": 1,
       "phase": null,
       "symbolicForm": null,
@@ -459,6 +352,113 @@
   },
   {
    "kind": "diagram",
+   "id": "doc-366",
+   "data": {
+    "name": "Discarding a pure state: the Born rule step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-85",
+    "nodes": [
+     {
+      "id": "node-1009",
+      "typeKey": "state",
+      "x": 200,
+      "y": 240,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1010",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 150,
+      "label": "ψ",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-625",
+      "fromNodeId": "node-1009",
+      "fromPort": 0,
+      "toNodeId": "node-1010",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-367",
+   "data": {
+    "name": "A doubled unitary is causal step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-86",
+    "nodes": [
+     {
+      "id": "node-1011",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1012",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-626",
+      "fromNodeId": "node-1011",
+      "fromPort": 0,
+      "toNodeId": "node-1012",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
    "id": "doc-368",
    "data": {
     "name": "A doubled unitary is causal step",
@@ -468,7 +468,7 @@
     "ownerProof": "proof-86",
     "nodes": [
      {
-      "id": "node-1009",
+      "id": "node-1013",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -496,7 +496,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1010",
+      "id": "node-1014",
       "typeKey": "state",
       "x": 200,
       "y": 330,
@@ -512,7 +512,7 @@
       "process": true
      },
      {
-      "id": "node-1011",
+      "id": "node-1015",
       "typeKey": "dot",
       "x": 200,
       "y": 230,
@@ -534,7 +534,7 @@
       }
      },
      {
-      "id": "node-1012",
+      "id": "node-1016",
       "typeKey": "dot",
       "x": 200,
       "y": 140,
@@ -559,18 +559,18 @@
     ],
     "wires": [
      {
-      "id": "wire-625",
-      "fromNodeId": "node-1010",
+      "id": "wire-627",
+      "fromNodeId": "node-1014",
       "fromPort": 0,
-      "toNodeId": "node-1011",
+      "toNodeId": "node-1015",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-626",
-      "fromNodeId": "node-1011",
+      "id": "wire-628",
+      "fromNodeId": "node-1015",
       "fromPort": 0,
-      "toNodeId": "node-1012",
+      "toNodeId": "node-1016",
       "toPort": 0,
       "wireType": "qubit"
      }

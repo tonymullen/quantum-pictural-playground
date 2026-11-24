@@ -88,6 +88,9 @@ export default class DiagramEditor {
     if (st.view) {
       if (st.view.fitted) this.canvas._fitted = true;      // fits as soon as it has a size
       else Object.assign(this.canvas, { panX: st.view.panX, panY: st.view.panY, zoom: st.view.zoom });
+    } else if (doc.nodes.size || doc.derivedFrom) {
+      // No saved view: show whatever is in it (e.g. the wires of a new circuit's diagram) once the panel has a size
+      this.canvas._fitted = true;
     }
 
     this._refreshDocSelect();

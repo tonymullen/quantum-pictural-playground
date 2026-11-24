@@ -188,15 +188,15 @@ exercises.push({
   statement: 'In PQP the yanking equations are not proved: they are what a cup and a cap must satisfy (§4.1.3, '
     + 'equations (4.8) and (4.11); Theorem 4.8 says why). Pulling a wire taut is their picture.\n\n'
     + '- (a) In the diagram **A snake**, click the canvas and press **T** (Pull taut). Watch the preview straighten it (the scrubber runs it back and forth); **Enter** keeps the result, **Esc** cancels. The snake is a plain wire.\n'
-    + '- (b) The proof **A curl is a wire** starts from a wire with a crossing in it. Prove it equals a plain wire in at least two steps, using only (4.9) (a cup or cap absorbs a crossing) and (4.8) (the snake), and name each in the step’s **rule…** box. *Adapted from PQP Exercise 4.12.*',
+    + '- (b) The proof **A curl is a wire** starts from a wire with a crossing in it and ends with the plain wire. Prove it with two rules, one after the other: (4.9) (a cup or cap absorbs a crossing), then (4.8) (the snake). That takes one diagram of your own in between; name the rule on each of the two steps in its **rule…** box. *Adapted from PQP Exercise 4.12.*',
   done: 'The Exercise Area shows ✓ Solved.',
   checks: [
-    { kind: 'goal', proof: 'A curl is a wire', label: '(b) The proof is solved, in at least two steps' },
+    { kind: 'goal', proof: 'A curl is a wire', label: '(b) The proof is solved, naming both rules' },
   ],
   ungraded: ['(a) what pulling taut shows'],
   build() {
     const sn = diagram('A snake', snake);
-    const p = goalProof('A curl is a wire', { build: curl }, { build: plainWire }, { minSteps: 2 });
+    const p = goalProof('A curl is a wire', { build: curl }, { build: plainWire });
     return withExercise(split('vertical', 0.45,
       leaf('Diagram Editor', { docId: sn.id, orientation: 'pqp', view: { fitted: true } }),
       leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 })));
@@ -209,7 +209,7 @@ exercises.push({
   summary: 'Process–state duality (Thm 4.8): bend f’s input round into a state, then bend it back.',
   statement: 'PQP Theorem 4.8: a process f from A to B and a state of A ⊗ B are the same thing, through bending '
     + 'wires with a cup and a cap (process–state duality, equation (4.5)).\n\n'
-    + '- (a) In the diagram **f as a state**, bend f’s input down and round to the **left** with a cup: you get a state with two outputs.\n'
+    + '- (a) The diagram **f as a state** starts as f on its input wire. Bend f’s input down and round to the **left** with a cup: delete the input wire, add a cup to the left of f, and wire the cup’s right output into f’s input. You get a state with two outputs.\n'
     + '- (b) In the proof **Bend and unbend**, add a step between f and f: your state from (a), with its left output bent back up and over with a cap. Name the rule.\n'
     + '- (c) Which equation of §4.1.3 makes (b) true? *Compare PQP Exercise 4.9, the other direction.*',
   done: 'The Exercise Area shows ✓ Solved, and “f as a state” is f with its input bent by a cup.',
@@ -220,7 +220,7 @@ exercises.push({
   ungraded: ['(c) which equation makes it true'],
   build() {
     diagram('f', fOnWire('f'));
-    const st = diagram('f as a state', () => {});
+    const st = diagram('f as a state', fOnWire('f'));   // f on its input wire: the student bends the input round
     const p = goalProof('Bend and unbend', { build: fOnWire('f') }, { build: fOnWire('f') });
     return withExercise(split('vertical', 0.45,
       leaf('Diagram Editor', { docId: st.id, orientation: 'pqp', view: { fitted: true } }),
@@ -344,7 +344,7 @@ exercises.push({
   statement: 'PQP Definition 4.56: U is **unitary** if U† ∘ U = 1 and U ∘ U† = 1. Proposition 4.57 states that '
     + 'sequential and parallel composites of unitaries are unitary, without a proof. Both proofs here assume '
     + 'U and V are unitary (see **Assume** at the top of the editor).\n\n'
-    + '- (a) **(V∘U)† ∘ (V∘U) = 1**: prove it in at least two steps. What does † do to V ∘ U?\n'
+    + '- (a) **(V∘U)† ∘ (V∘U) = 1**: prove it, cancelling one pair of boxes at a time (one diagram of your own in between, a rule named on each step). What does † do to V ∘ U?\n'
     + '- (b) **(U⊗V)† ∘ (U⊗V) = 1**: prove it.\n'
     + '- (c) Unitarity needs the other equation too, U ∘ U† = 1. Why is it the same proof turned upside down? *Adapted from PQP Proposition 4.57.*',
   done: 'The Exercise Area shows ✓ Solved for both proofs.',
@@ -355,7 +355,7 @@ exercises.push({
   ungraded: ['(c) the other equation'],
   build() {
     const a = { U: 'unitary', V: 'unitary' };
-    const p = goalProof('(V∘U)† ∘ (V∘U) = 1', { build: column(['U', 'V', ['V', 'adj'], ['U', 'adj']]) }, { build: plainWire }, { minSteps: 2, assumptions: a });
+    const p = goalProof('(V∘U)† ∘ (V∘U) = 1', { build: column(['U', 'V', ['V', 'adj'], ['U', 'adj']]) }, { build: plainWire }, { assumptions: a });
     goalProof('(U⊗V)† ∘ (U⊗V) = 1', { build: d => {
       const l = inWire(d, 150, 350), r = inWire(d, 250, 350);
       const u = box(d, 'U', 150, 260), u2 = box(d, 'U', 150, 160, 'adj'), v = box(d, 'V', 250, 260), v2 = box(d, 'V', 250, 160, 'adj');
@@ -373,7 +373,7 @@ exercises.push({
     + 'ψ and his half of the cup, the snake would deliver ψ to Bob exactly: no number, because PQP’s cups and caps '
     + 'are unnormalised (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn '
     + 'turned over), which he can’t choose; he phones Bob which one, and Bob applies a fix, Uᵀ.\n\n'
-    + '- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming each rule.\n'
+    + '- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Three rules, so two diagrams of your own in between: slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming the rule on each step.\n'
     + '- (b) PQP calls one way of avoiding the fix *post-selection*. What is it, and why does PQP call it wasteful?\n'
     + '- (c) Write the diagram as a formula with ⊗ and ∘ (*adapted from PQP Exercise 4.90*), and check it in the Dirac editor.\n'
     + '- (d) Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light?',

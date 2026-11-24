@@ -20,101 +20,6 @@
     "ownerProof": "proof-36",
     "nodes": [
      {
-      "id": "node-359",
-      "typeKey": "identity",
-      "x": 150,
-      "y": 330,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-360",
-      "typeKey": "identity",
-      "x": 250,
-      "y": 330,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-361",
-      "typeKey": "cap",
-      "x": 200,
-      "y": 150,
-      "label": "",
-      "inputs": 2,
-      "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-362",
-      "typeKey": "morphism",
-      "x": 150,
-      "y": 240,
-      "label": "f",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-202",
-      "fromNodeId": "node-359",
-      "fromPort": 0,
-      "toNodeId": "node-362",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-203",
-      "fromNodeId": "node-362",
-      "fromPort": 0,
-      "toNodeId": "node-361",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-204",
-      "fromNodeId": "node-360",
-      "fromPort": 0,
-      "toNodeId": "node-361",
-      "toPort": 1,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-122",
-   "data": {
-    "name": "Sliding round a cap step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-36",
-    "nodes": [
-     {
       "id": "node-363",
       "typeKey": "identity",
       "x": 150,
@@ -159,6 +64,101 @@
      {
       "id": "node-366",
       "typeKey": "morphism",
+      "x": 150,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-204",
+      "fromNodeId": "node-363",
+      "fromPort": 0,
+      "toNodeId": "node-366",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-205",
+      "fromNodeId": "node-366",
+      "fromPort": 0,
+      "toNodeId": "node-365",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-206",
+      "fromNodeId": "node-364",
+      "fromPort": 0,
+      "toNodeId": "node-365",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-122",
+   "data": {
+    "name": "Sliding round a cap step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-36",
+    "nodes": [
+     {
+      "id": "node-367",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-368",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-369",
+      "typeKey": "cap",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-370",
+      "typeKey": "morphism",
       "x": 250,
       "y": 240,
       "label": "f",
@@ -177,26 +177,26 @@
     ],
     "wires": [
      {
-      "id": "wire-205",
-      "fromNodeId": "node-363",
-      "fromPort": 0,
-      "toNodeId": "node-365",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-206",
-      "fromNodeId": "node-364",
-      "fromPort": 0,
-      "toNodeId": "node-366",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
       "id": "wire-207",
-      "fromNodeId": "node-366",
+      "fromNodeId": "node-367",
       "fromPort": 0,
-      "toNodeId": "node-365",
+      "toNodeId": "node-369",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-208",
+      "fromNodeId": "node-368",
+      "fromPort": 0,
+      "toNodeId": "node-370",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-209",
+      "fromNodeId": "node-370",
+      "fromPort": 0,
+      "toNodeId": "node-369",
       "toPort": 1,
       "wireType": "qubit"
      }

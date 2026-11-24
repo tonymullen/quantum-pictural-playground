@@ -65,7 +65,12 @@ export default class DiagramCanvas {
     this.hover = null;     // { kind:'port', nodeId, dir, port } | { kind:'node'|'wire', ... }
     this.selectedPort = null; // { nodeId, dir, port } — a selected leg (view state)
     // Port indices can shift on any edit, so a selected leg does not survive one
-    this._onDocChange = () => { this.selectedPort = null; if (this._taut) this._endTaut(); this._emitHover(null); this.draw(); this._selectionChanged(); };
+    this._onDocChange = () => {
+      this.selectedPort = null; if (this._taut) this._endTaut(); this._emitHover(null);
+      // a circuit's own diagram is laid out afresh on every change: keep it in view until the user pans or zooms
+      if (this.doc.derivedFrom && this._fitted) this.fitToContent(); else this.draw();
+      this._selectionChanged();
+    };
     this.doc.onChange(this._onDocChange);
     this.wrapEl = document.createElement('div');
     this.wrapEl.className = 'diagram-canvas-wrap';
@@ -131,7 +136,8 @@ export default class DiagramCanvas {
     this.doc = doc;
     this.doc.onChange(this._onDocChange);
     this.gesture = null; this.hover = null; this.selectedPort = null;
-    if (doc.derivedFrom) this.fitToContent();  // generated layouts can be anywhere
+    // Show what is in it: fit now, or as soon as the panel has a size (generated layouts can be anywhere)
+    if (doc.nodes.size || doc.derivedFrom) { this._fitted = true; this.fitToContent(); }
     this.draw();
     this._selectionChanged();
   }

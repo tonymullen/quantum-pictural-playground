@@ -20,7 +20,7 @@
     "ownerProof": "proof-40",
     "nodes": [
      {
-      "id": "node-395",
+      "id": "node-399",
       "typeKey": "identity",
       "x": 110,
       "y": 380,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-396",
+      "id": "node-400",
       "typeKey": "cup",
       "x": 220,
       "y": 380,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-397",
+      "id": "node-401",
       "typeKey": "cap",
       "x": 150,
       "y": 90,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-398",
+      "id": "node-402",
       "typeKey": "identity",
       "x": 270,
       "y": 120,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-399",
+      "id": "node-403",
       "typeKey": "morphism",
       "x": 190,
       "y": 290,
@@ -94,7 +94,7 @@
       }
      },
      {
-      "id": "node-400",
+      "id": "node-404",
       "typeKey": "morphism",
       "x": 190,
       "y": 190,
@@ -114,26 +114,10 @@
     ],
     "wires": [
      {
-      "id": "wire-232",
-      "fromNodeId": "node-395",
-      "fromPort": 0,
-      "toNodeId": "node-397",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-233",
-      "fromNodeId": "node-396",
-      "fromPort": 0,
-      "toNodeId": "node-399",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
       "id": "wire-234",
       "fromNodeId": "node-399",
       "fromPort": 0,
-      "toNodeId": "node-400",
+      "toNodeId": "node-401",
       "toPort": 0,
       "wireType": "qubit"
      },
@@ -141,15 +125,31 @@
       "id": "wire-235",
       "fromNodeId": "node-400",
       "fromPort": 0,
-      "toNodeId": "node-397",
-      "toPort": 1,
+      "toNodeId": "node-403",
+      "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-236",
-      "fromNodeId": "node-396",
+      "fromNodeId": "node-403",
+      "fromPort": 0,
+      "toNodeId": "node-404",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-237",
+      "fromNodeId": "node-404",
+      "fromPort": 0,
+      "toNodeId": "node-401",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-238",
+      "fromNodeId": "node-400",
       "fromPort": 1,
-      "toNodeId": "node-398",
+      "toNodeId": "node-402",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -167,7 +167,7 @@
     "ownerProof": "proof-40",
     "nodes": [
      {
-      "id": "node-401",
+      "id": "node-405",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -181,7 +181,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-402",
+      "id": "node-406",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -195,7 +195,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-403",
+      "id": "node-407",
       "typeKey": "morphism",
       "x": 200,
       "y": 200,
@@ -211,18 +211,18 @@
     ],
     "wires": [
      {
-      "id": "wire-237",
-      "fromNodeId": "node-401",
+      "id": "wire-239",
+      "fromNodeId": "node-405",
       "fromPort": 0,
-      "toNodeId": "node-402",
+      "toNodeId": "node-406",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-238",
-      "fromNodeId": "node-402",
+      "id": "wire-240",
+      "fromNodeId": "node-406",
       "fromPort": 0,
-      "toNodeId": "node-403",
+      "toNodeId": "node-407",
       "toPort": 0,
       "wireType": "qubit"
      }

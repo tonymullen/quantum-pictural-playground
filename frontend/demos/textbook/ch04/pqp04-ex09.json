@@ -20,7 +20,7 @@
     "ownerProof": "proof-46",
     "nodes": [
      {
-      "id": "node-445",
+      "id": "node-449",
       "typeKey": "state",
       "x": 110,
       "y": 380,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-446",
+      "id": "node-450",
       "typeKey": "cup",
       "x": 230,
       "y": 380,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-447",
+      "id": "node-451",
       "typeKey": "cap",
       "x": 150,
       "y": 110,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-448",
+      "id": "node-452",
       "typeKey": "morphism",
       "x": 190,
       "y": 250,
@@ -80,7 +80,7 @@
       }
      },
      {
-      "id": "node-449",
+      "id": "node-453",
       "typeKey": "morphism",
       "x": 270,
       "y": 230,
@@ -100,34 +100,34 @@
     ],
     "wires": [
      {
-      "id": "wire-264",
-      "fromNodeId": "node-445",
-      "fromPort": 0,
-      "toNodeId": "node-447",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-265",
-      "fromNodeId": "node-446",
-      "fromPort": 0,
-      "toNodeId": "node-448",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
       "id": "wire-266",
-      "fromNodeId": "node-448",
+      "fromNodeId": "node-449",
       "fromPort": 0,
-      "toNodeId": "node-447",
-      "toPort": 1,
+      "toNodeId": "node-451",
+      "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-267",
-      "fromNodeId": "node-446",
+      "fromNodeId": "node-450",
+      "fromPort": 0,
+      "toNodeId": "node-452",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-268",
+      "fromNodeId": "node-452",
+      "fromPort": 0,
+      "toNodeId": "node-451",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-269",
+      "fromNodeId": "node-450",
       "fromPort": 1,
-      "toNodeId": "node-449",
+      "toNodeId": "node-453",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -145,7 +145,7 @@
     "ownerProof": "proof-46",
     "nodes": [
      {
-      "id": "node-450",
+      "id": "node-454",
       "typeKey": "state",
       "x": 200,
       "y": 260,
@@ -173,7 +173,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-451",
+      "id": "node-455",
       "typeKey": "state",
       "x": 110,
       "y": 380,
@@ -187,7 +187,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-452",
+      "id": "node-456",
       "typeKey": "cup",
       "x": 230,
       "y": 380,
@@ -201,7 +201,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-453",
+      "id": "node-457",
       "typeKey": "cap",
       "x": 150,
       "y": 110,
@@ -215,7 +215,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-454",
+      "id": "node-458",
       "typeKey": "morphism",
       "x": 190,
       "y": 250,
@@ -233,7 +233,7 @@
       }
      },
      {
-      "id": "node-455",
+      "id": "node-459",
       "typeKey": "morphism",
       "x": 270,
       "y": 230,
@@ -253,34 +253,34 @@
     ],
     "wires": [
      {
-      "id": "wire-268",
-      "fromNodeId": "node-451",
-      "fromPort": 0,
-      "toNodeId": "node-453",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-269",
-      "fromNodeId": "node-452",
-      "fromPort": 0,
-      "toNodeId": "node-454",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
       "id": "wire-270",
-      "fromNodeId": "node-454",
+      "fromNodeId": "node-455",
       "fromPort": 0,
-      "toNodeId": "node-453",
-      "toPort": 1,
+      "toNodeId": "node-457",
+      "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-271",
-      "fromNodeId": "node-452",
+      "fromNodeId": "node-456",
+      "fromPort": 0,
+      "toNodeId": "node-458",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-272",
+      "fromNodeId": "node-458",
+      "fromPort": 0,
+      "toNodeId": "node-457",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-273",
+      "fromNodeId": "node-456",
       "fromPort": 1,
-      "toNodeId": "node-455",
+      "toNodeId": "node-459",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -357,7 +357,7 @@
   "number": "4.9",
   "title": "Teleportation",
   "level": 3,
-  "statement": "PQP §4.4.4. Aleks has a state ψ and shares a cup with Bob. If Aleks could apply a plain **cap** to ψ and his half of the cup, the snake would deliver ψ to Bob exactly: no number, because PQP’s cups and caps are unnormalised (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn turned over), which he can’t choose; he phones Bob which one, and Bob applies a fix, Uᵀ.\n\n- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming each rule.\n- (b) PQP calls one way of avoiding the fix *post-selection*. What is it, and why does PQP call it wasteful?\n- (c) Write the diagram as a formula with ⊗ and ∘ (*adapted from PQP Exercise 4.90*), and check it in the Dirac editor.\n- (d) Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light?",
+  "statement": "PQP §4.4.4. Aleks has a state ψ and shares a cup with Bob. If Aleks could apply a plain **cap** to ψ and his half of the cup, the snake would deliver ψ to Bob exactly: no number, because PQP’s cups and caps are unnormalised (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn turned over), which he can’t choose; he phones Bob which one, and Bob applies a fix, Uᵀ.\n\n- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Three rules, so two diagrams of your own in between: slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming the rule on each step.\n- (b) PQP calls one way of avoiding the fix *post-selection*. What is it, and why does PQP call it wasteful?\n- (c) Write the diagram as a formula with ⊗ and ∘ (*adapted from PQP Exercise 4.90*), and check it in the Dirac editor.\n- (d) Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light?",
   "done": "The Exercise Area shows ✓ Solved, and you have answered (b)–(d).",
   "book": "textbook/ch04.html#ex-4-9",
   "checks": [
