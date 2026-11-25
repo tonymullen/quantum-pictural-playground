@@ -1,0 +1,602 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.7 The Bell basis from a circuit",
+ "description": "H then CNOT turns |ij⟩ into PQP’s Bell state B_{2i+j} (Exercise 5.97).",
+ "summary": {
+  "circuits": 4,
+  "diagrams": 0,
+  "proofs": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-6",
+   "data": {
+    "name": "B₀",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-7",
+   "data": {
+    "name": "B₁",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-8",
+   "data": {
+    "name": "B₂",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-9",
+   "data": {
+    "name": "B₃",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-219",
+   "data": {
+    "name": "B₀ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-6",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-555",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-556",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-557",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-558",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-326",
+      "fromNodeId": "node-555",
+      "fromPort": 0,
+      "toNodeId": "node-556",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-327",
+      "fromNodeId": "node-556",
+      "fromPort": 1,
+      "toNodeId": "node-557",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-220",
+   "data": {
+    "name": "B₁ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-7",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-559",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-560",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-561",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-562",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-328",
+      "fromNodeId": "node-559",
+      "fromPort": 0,
+      "toNodeId": "node-560",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-329",
+      "fromNodeId": "node-560",
+      "fromPort": 1,
+      "toNodeId": "node-561",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-221",
+   "data": {
+    "name": "B₂ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-8",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-563",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-564",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-565",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-566",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-330",
+      "fromNodeId": "node-563",
+      "fromPort": 0,
+      "toNodeId": "node-564",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-331",
+      "fromNodeId": "node-564",
+      "fromPort": 1,
+      "toNodeId": "node-565",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-222",
+   "data": {
+    "name": "B₃ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-9",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-567",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-568",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-569",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-570",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-332",
+      "fromNodeId": "node-567",
+      "fromPort": 0,
+      "toNodeId": "node-568",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-333",
+      "fromNodeId": "node-568",
+      "fromPort": 1,
+      "toNodeId": "node-569",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-6"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-6"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp05-ex07",
+  "chapter": 5,
+  "number": "5.7",
+  "title": "The Bell basis from a circuit",
+  "level": 2,
+  "statement": "PQP (5.50) numbers the **Bell basis** $B_0 = \\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$, $B_1 = \\tfrac{1}{\\sqrt2}(|01\\rangle + |10\\rangle)$, $B_2 = \\tfrac{1}{\\sqrt2}(|00\\rangle - |11\\rangle)$, $B_3 = \\tfrac{1}{\\sqrt2}(|01\\rangle - |10\\rangle)$. (Many books order them Φ⁺, Φ⁻, Ψ⁺, Ψ⁻; PQP’s B₁ is Ψ⁺ and B₂ is Φ⁻.)\n\n- (a) The four circuits **B₀** … **B₃** each apply H to the top wire, then CNOT. Choose each one’s starting state (the pickers on the left) so that it makes the Bell state with its number. *Adapted from PQP Exercise 5.97.*\n- (b) Why are the four orthonormal? Use that the circuit is unitary, and PQP Proposition 5.38.\n- (c) B₀ is the cup times a number. Which number?",
+  "done": "Each circuit makes its Bell state.",
+  "book": "textbook/ch05.html#ex-5-7",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "B₀",
+    "equals": "\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)",
+    "label": "(a) B₀"
+   },
+   {
+    "kind": "diagram",
+    "doc": "B₁",
+    "equals": "\\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)",
+    "label": "(a) B₁"
+   },
+   {
+    "kind": "diagram",
+    "doc": "B₂",
+    "equals": "\\frac{1}{\\sqrt{2}}(|00\\rangle - |11\\rangle)",
+    "label": "(a) B₂"
+   },
+   {
+    "kind": "diagram",
+    "doc": "B₃",
+    "equals": "\\frac{1}{\\sqrt{2}}(|01\\rangle - |10\\rangle)",
+    "label": "(a) B₃"
+   }
+  ],
+  "ungraded": [
+   "(b) why they are orthonormal",
+   "(c) B₀ and the cup"
+  ]
+ }
+}

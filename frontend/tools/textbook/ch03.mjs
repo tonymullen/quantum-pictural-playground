@@ -256,19 +256,22 @@ exercises.push({
     + 'For now, treat the pair as one box with two inputs and two outputs.)\n\n'
     + '- (a) Write the whole circuit, starting state included, as one formula using ⊗ and composition, in the Dirac Formula Editor, and press **Verify**. Remember that composition is written right to left: $BA$ means *A first*.\n'
     + '- (b) Add a gate in a new column of the circuit and extend your formula to match.\n'
-    + '- (c) PQP Theorem 3.22 says a diagram is a circuit exactly when it has no directed cycles. Describe a diagram that is not a circuit.',
-  done: 'Verify shows ✓ Equivalent for your formula, before and after (b).',
+    + '- (c) PQP Theorem 3.22 says a diagram is a circuit exactly when it has no directed cycles. Describe a diagram that is not a circuit.\n'
+    + '- (d) Set the circuit\'s **⊗ order** to *Top wire last (Qiskit)*: the top wire is now the *last* tensor factor. Press **Verify** on your formula. Does it still check? Explain why it might (write out the state after the CNOT and swap its two wires). Then change the circuit so that the order matters, and write a formula that verifies in this order but would not in the other.',
+  done: 'Verify shows ✓ Equivalent for your formula before and after (b); and for (d), in Qiskit order, for a formula that the other order would reject.',
   checks: [
     { kind: 'circuit', doc: 'Two gates', minColumns: 3, label: '(b) The circuit has a gate in a new column' },
-    { kind: 'formula', doc: 'Two gates', label: '(a, b) Your formula is the whole circuit, as it is now' },
+    { kind: 'formula', doc: 'Two gates', label: '(a, b) A formula of yours is the whole circuit, as it is now' },
+    { kind: 'circuit', doc: 'Two gates', order: 'little-endian', label: '(d) The circuit is set to Top wire last (Qiskit)' },
+    { kind: 'formula', doc: 'Two gates', orderMatters: true, label: '(d) A formula of yours verifies in this order, and the other order would reject it' },
   ],
-  ungraded: ['(c) a diagram that is not a circuit'],
+  ungraded: ['(c) a diagram that is not a circuit', '(d) why your formula may still check in the other order'],
   build() {
     const c = circuit('Two gates', 2, [[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X']], ['0', '0']);
     return withExercise(split('horizontal', 0.5,
       split('vertical', 0.45, leaf('Circuit Editor', { docId: c.id }),
         leaf('Diagram Editor', { docId: derivedDiagram(c).id, orientation: 'pqp', structure: true, view: { fitted: true } })),
-      leaf('Dirac Formula Editor', { docId: c.id })));
+      leaf('Dirac Formula Editor', { docId: c.id, autoGenerate: false })));
   },
 });
 
@@ -281,8 +284,9 @@ exercises.push({
     + '- Select D₁ and press **＋ Step**: a copy appears as the next step.\n'
     + '- In the diagram **H H = 1** (right), select the plain wire and copy it (Cmd/Ctrl+C).\n'
     + '- In your new step, select both H boxes (Shift-click) and paste (Cmd/Ctrl+V): the pair is replaced by the wire, reconnected in order — the "same place" rule of PQP Remark 3.16.\n'
-    + '- Write the rule you used in the step\'s **rule…** box.\n\n'
-    + 'Afterwards, try the one-click way: select the two H boxes and look in the inspector for *Cancel H·H*.',
+    + '- Write the rule you used in the step\'s **rule…** box.\n'
+    + '- The wire you pasted is the identity process $1$ drawn as a box, with a dot at each end. PQP lets an identity box joined to other boxes vanish (equation (3.4), Def. 3.8(b)), and that is what the step from your D₂ to the given last step does: name that rule too.\n\n'
+    + 'Afterwards, try the one-click ways: select the two H boxes and look in the inspector for *Cancel H·H*; select an identity box (a Wire node) and look for *Remove identity box (3.4)*.',
   done: 'The Exercise Area shows ✓ Solved.',
   checks: [
     { kind: 'goal', proof: 'Substitute H H = 1', label: 'The proof is solved' },
@@ -312,7 +316,7 @@ exercises.push({
   statement: 'For each of the diagrams **A**, **B** and **C**, write a Dirac expression in the Dirac Formula Editor '
     + '(choose the diagram in its menu) and press **Verify**. Write your own before you look at Generate.\n\n'
     + '- **A** is a state, a box and an effect: the box is the X gate, with matrix $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$.\n'
-    + '- **B** has two outputs. Write it twice: once with $\\otimes$, and once with the kets side by side, $|a\\rangle|b\\rangle$ or $|ab\\rangle$.\n'
+    + '- **B** has two outputs. Write it twice: once with $\\otimes$, and once with the kets side by side, $|a\\rangle|b\\rangle$ or $|ab\\rangle$. Keep each with **＋ Save Formula**: a saved formula belongs to the diagram it was saved for, and the list under the editor shows the chosen diagram\'s, marked ✓ when it equals the diagram.\n'
     + '- **C** has an effect on only one of two wires: you will need an identity, $I$, on the other.',
   done: 'Verify shows ✓ Equivalent for A, for both forms of B, and for C.',
   checks: [
@@ -327,7 +331,7 @@ exercises.push({
     diagram('C', d => { const s = add(d, NT.STATE, 150, 280, { label: '0' }), e = add(d, NT.EFFECT, 150, 170, { label: '0' }); add(d, NT.STATE, 260, 230, { label: '+' }); wire(d, s, 0, e, 0); });
     return withExercise(split('vertical', 0.5,
       leaf('Diagram Editor', { docId: A.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Dirac Formula Editor', { docId: A.id })));
+      leaf('Dirac Formula Editor', { docId: A.id, autoGenerate: false })));
   },
 });
 
@@ -338,11 +342,11 @@ exercises.push({
   statement: 'PQP §3.4.2: if part of a process is impossible, the whole process is — a zero process absorbs everything '
     + 'it is composed with (equations (3.27)). In the Playground the two sides of an equation must have the same wires, '
     + 'so "zero" here is the number 0 beside a plain wire.\n\n'
-    + '- (a) Prove the given equation in **at least two steps**, naming each rule. (Number nodes: a label that reads as a number is that number.)\n'
+    + '- (a) Prove the given equation with **two rules**, one after the other (so one diagram of your own in between), naming the rule on each step. (Number nodes: a label that reads as a number is that number.)\n'
     + '- (b) On paper: PQP Exercise 3.40 asks you to show that if $f \\approx 0$ then $f = 0$, in a theory with no zero-divisors. Prove it, and say where you use that λ and μ in Def. 3.39 are non-zero.',
   done: 'The Exercise Area shows ✓ Solved, and you have a proof of (b).',
   checks: [
-    { kind: 'goal', proof: 'Zero eats f', label: '(a) The proof is solved, in at least two steps' },
+    { kind: 'goal', proof: 'Zero eats f', label: '(a) The proof is solved, naming both rules' },
   ],
   ungraded: ['(b) your proof on paper'],
   build() {
@@ -351,7 +355,7 @@ exercises.push({
         const w = add(d, NT.IDENTITY, 140, 330), f = add(d, NT.MORPHISM, 140, 220, { label: 'f' }); wire(d, w, 0, f, 0);
         const s = add(d, NT.STATE, 280, 270, { label: '0' }), e = add(d, NT.EFFECT, 280, 180, { label: '1' }); wire(d, s, 0, e, 0);
       } }, {
-      build: d => { add(d, NT.IDENTITY, 140, 260); num(d, '0', 280, 230); } }, { minSteps: 2 });
+      build: d => { add(d, NT.IDENTITY, 140, 260); num(d, '0', 280, 230); } });
     return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }));
   },
 });

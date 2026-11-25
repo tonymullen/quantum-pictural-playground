@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4 · String diagrams — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Chapter 4</p>
+    <h1>String diagrams</h1>
+    <p class="chapter-pqp">Follows PQP Chapter 4, §4.1–4.4 (printed pages 93–155) <a class="cite" data-key="pqp" data-loc="Ch. 4"></a>.
+      The starred advanced material in §4.6 is not covered.</p>
+
+    <p class="lead">Chapter 3’s diagrams had inputs at the bottom and outputs at the top, and every wire ran
+      upwards. PQP Chapter 4 adds one state and one effect per system, the <em>cup</em> and the <em>cap</em>,
+      and with them wires can bend: an output can be plugged into an output, an input into an input. These
+      are <em>string diagrams</em>. A handful of features of quantum theory then follow from pictures alone:
+      the transpose, the trace, adjoints, the fact that a cup cannot be split into two states, and
+      teleportation.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: bends, slides and turning boxes over</h2>
+    <p>Open the tour workbook beside this page:</p>
+    <p><a class="demo-link" data-demo="pqp04-tour">Open “4.0 Cups, caps and sliding” ↗</a></p>
+
+    <h3>Cups, caps, and pulling taut</h3>
+    <figure class="qpp-figure" data-demo="pqp04-tour" data-diagram="A snake">
+      <figcaption>A snake: a wire that goes up, over a cap, down, round a cup and up again.</figcaption>
+    </figure>
+    <ul>
+      <li>The <span class="ui">∪</span> and <span class="ui">∩</span> buttons in the Diagram Editor’s toolbar add a
+        cup (a state of two wires) and a cap (an effect on two wires). Their width follows their legs: drag the
+        nodes they are wired to and the bend fits itself.</li>
+      <li><strong>Pull taut</strong>: click the canvas and press <kbd>T</kbd>. A preview shows every wire being
+        straightened; the scrubber runs the motion back and forth. <kbd>Enter</kbd> keeps the result, <kbd>Esc</kbd>
+        cancels. The Playground keeps it only if the proof checker agrees the result is the same process. In a
+        proof, <span class="ui">⟿ Taut step</span> makes the pulled-taut diagram the next step.
+        To pull taut <em>part</em> of a diagram, select the pieces at the two ends of that stretch of wire
+        (Shift-click) and press <kbd>T</kbd>: everything along the wire between them is pulled taut too, as long as
+        there is a cup, cap or plain wire in it, and the rest stays exactly as it is.</li>
+      <li><strong>Insert snake</strong>: click a wire and press <kbd>Y</kbd> (or <span class="ui">∿</span>). The
+        wire gets an S-bend, a cap and a cup: the yanking equation (4.8) read backwards.</li>
+      <li><strong>Slide</strong>: select a box that sits on a leg of a cup or a cap and press <kbd>S</kbd>, or drag
+        its slide handle. It moves round the bend to the other leg, and turns over as it goes.</li>
+    </ul>
+
+    <h3>Turning boxes over</h3>
+    <figure class="qpp-figure" data-demo="pqp04-tour" data-diagram="The quartet">
+      <figcaption>f, its transpose fᵀ, its adjoint f† and its conjugate f̄ (PQP p. 122). PQP’s boxes are
+        lopsided on purpose, so that you can see which way up they are.</figcaption>
+    </figure>
+    <p>Select a box, state or effect: the inspector has three buttons that turn it over. <span class="ui">ᵀ</span>
+      rotates it by half a turn (the transpose), <span class="ui">†</span> reflects it top to bottom (the adjoint),
+      and <span class="ui">‾</span> reflects it left to right (the conjugate). This chapter explains what each one
+      means.</p>
+
+    <h3>Proofs about symbols, with assumptions</h3>
+    <figure class="qpp-figure" data-demo="pqp04-tour" data-proof="Sliding round a cup (Prop. 4.30)">
+      <figcaption>A box on one leg of a cup equals its transpose on the other (PQP Prop. 4.30).</figcaption>
+    </figure>
+    <p>As in Chapter 3, the checker tests an equation with symbols such as f by giving each symbol random
+      values, the same on both sides. A pass means the two sides agree as functions of the symbols, with
+      overwhelming probability; a failure is a definite counterexample. Chapter 5 says more about what this is
+      evidence of. Some equations hold only for boxes of a certain kind. The bar under the proof’s name has
+      <span class="ui">Assume</span>: choose a symbol and a property (unitary, isometry, causal), and the checker
+      draws only values with that property.</p>
+
+    <h3>The Numbers Editor, in more detail</h3>
+    <p>For a box with numbers in it, the Numbers Editor now lists its <strong>properties</strong>: whether it is
+      self-adjoint, positive, a projector or an isometry, its rank, and its eigenvalues (or, when it is not
+      self-adjoint, its singular values). For a state of several wires, <strong>Entanglement</strong> shows its
+      Schmidt coefficients across each cut. You will need both in this chapter’s exercises.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-4-1" data-nav="Cups, caps and duality">Cups, caps and process–state duality <small>(PQP §4.1)</small></h2>
+    <p>A state of two systems is <em>⊗-separable</em> if it is two single-system states side by side (PQP
+      Def. 4.2). In the process theory of functions every two-system state is separable (Prop. 4.3), but in
+      relations it is not: the relation $\{(0,0),(1,1)\}$ is not a product of two subsets (Prop. 4.4). Quantum
+      theory, like relations, has non-separable states, and one of them is special enough to get its own
+      picture.</p>
+    <p>PQP introduces, for each system, a state on two copies of it, the <strong>cup</strong>, and an effect, the
+      <strong>cap</strong> (equation (4.4)), drawn as a bent wire. What makes them special is that a wire bent
+      by a cup and then straightened by a cap is the plain wire again: the <em>snake</em> or yanking equations
+      (4.8). Together with the fact that a cup or cap absorbs a crossing, (4.9), these are “the yanking
+      equations” (4.11).</p>
+    <p>Theorem 4.8 explains why these equations are the right ones. Bending a process’s input round with a cup
+      turns a process $f: A \to B$ into a state of $A \otimes B$; bending a leg back up with a cap turns the state
+      into a process again (equation (4.5)). The two bendings undo each other exactly when the snake equations
+      hold. So processes and two-system states are the same thing, written two ways: <em>process–state
+      duality</em>. Exercise 4.2 has you do both bendings.</p>
+    <p>Once outputs can be wired to outputs and inputs to inputs, diagrams are <em>string diagrams</em>
+      (Def. 4.18), and for them only connectivity matters again: any two drawings with the same connections are
+      equal (Thm 4.19). Pulling a wire taut is the picture of this.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: cups, and process–state duality</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>the cup on two qubits</td><td>$|00\rangle + |11\rangle = \sum_i |ii\rangle$</td>
+            <td class="source">an <em>unnormalised</em> Bell state: its squared norm is 2. The Playground’s cup is exactly this. PQP Example* 4.15 calls the normalised Bell state $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$ the quintessential example of a cup; with the normalised state and effect, though, the snake gives $\tfrac12$ times a wire, not a wire.</td></tr>
+          <tr><td>the cap</td><td>$\langle 00| + \langle 11| = \sum_i \langle ii|$</td>
+            <td class="source">the matching effect</td></tr>
+          <tr><td>a process bent into a state, $(1 \otimes f) \circ \cup$</td><td>$\sum_i |i\rangle \otimes f|i\rangle$</td>
+            <td class="source">the Choi–Jamiołkowski correspondence between maps and states <a class="cite" data-key="choi1975"></a> <a class="cite" data-key="jamiolkowski1972"></a>. PQP Remark* 4.11: process–state duality generalises it; §4.7 notes that PQP’s version, which depends on a basis, is Choi’s.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><strong>In the Playground:</strong> <span class="ui">Generate</span> writes a cup as
+        $(\sum_i |ii\rangle)$ and a cap as $(\sum_i \langle ii|)$, the unnormalised forms. It writes
+        $|\Phi^+\rangle$ only for a diagram that really is the normalised Bell state.</p>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-4-2" data-nav="Transpose and trace">Transpose and trace <small>(PQP §4.2)</small></h2>
+    <p>Bend a box’s input up and its output down, with a cup and a cap, and you get a process going the other
+      way: the <strong>transpose</strong> $f^T: B \to A$ (Def. 4.23, equation (4.14)). PQP draws it as the box
+      rotated half a turn (4.15), which the Playground’s <span class="ui">ᵀ</span> does.</p>
+    <figure class="qpp-figure" data-demo="pqp04-transpose" data-proof="The transpose is f bent round (Def. 4.23)">
+      <figcaption>f with its wires bent round equals f rotated: the definition of the transpose (PQP (4.14), (4.15)).</figcaption>
+    </figure>
+    <p>The key fact about the transpose is <strong>sliding</strong> (Prop. 4.30): a box on one leg of a cup equals
+      its transpose on the other leg, and the same for a cap. PQP proves the cup case and leaves the cap case;
+      that is Exercise 4.3. Numbers are their own transposes (Example 4.31), so they slide freely.</p>
+    <div class="box caveat">
+      <p class="box-title">Boxes with several wires</p>
+      <p>PQP’s plain transpose of a box with several wires, made with nested cups and caps, rotates the whole box,
+        so it <em>reverses the order</em> of its wires (4.19). The transpose of linear algebra keeps the order;
+        PQP calls it the <em>algebraic</em> transpose (4.22) and, from p. 112, writes $(\cdot)^T$ for that one. The
+        two agree for one wire, which is all this chapter’s exercises use.</p>
+    </div>
+    <p>The <strong>trace</strong> of a process from a system to itself loops its output back round to its input with
+      a cup and a cap (Def. 4.34, equation (4.23)). Looping only some of the wires gives a <em>partial trace</em>.
+      The trace does not care which box comes first: $\mathrm{tr}(g \circ f) = \mathrm{tr}(f \circ g)$
+      (Prop. 4.35), and PQP proves it twice, by deforming the picture and by sliding the boxes round the loop
+      “like a ferris wheel”. Exercise 4.5 asks for the second proof.</p>
+    <figure class="qpp-figure" data-demo="pqp04-transpose" data-diagram="tr(f)">
+      <figcaption>tr(f): f’s output goes over a cap, down the left, round a cup and back into f (PQP Def. 4.34).</figcaption>
+    </figure>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: transpose and trace</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Matrices</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>$f^T$ (f rotated)</td><td>the transpose matrix $f^T$</td>
+            <td class="source">PQP Remark* 4.43: for linear maps, the algebraic transpose is the usual one. Remark* 4.26 observes that few linear-algebra texts present the transpose as a cup and a cap.</td></tr>
+          <tr><td>the loop, $\mathrm{tr}(f)$</td><td>$\mathrm{Tr}(f) = \sum_i \langle i|f|i\rangle$</td>
+            <td class="source">the trace. Chapter 5 shows why the loop computes this sum.</td></tr>
+          <tr><td>looping only system A</td><td>the partial trace, $\mathrm{Tr}_A$</td>
+            <td class="source">PQP’s subscript names the system traced out, as in physics. In quantum information it is used to define the reduced density operator <a class="cite" data-key="nc2010" data-loc="§2.4.3"></a>; you will meet it with matrices in Chapter 5 and with density operators in Chapter 6.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-4-3" data-nav="Reflecting diagrams">Reflecting diagrams <small>(PQP §4.3)</small></h2>
+    <p>Turn a state upside down and you get an effect: the one that <em>tests for</em> that state. PQP builds the
+      <strong>adjoint</strong> $f^\dagger$ out of this idea: it reflects a diagram top to bottom (4.24). For this to
+      make sense for whole diagrams, it must reflect them as a whole: it undoes itself, keeps $\otimes$ and
+      identities, reverses $\circ$, and swaps cups for caps ((4.27)–(4.31)). The <strong>conjugate</strong>
+      $\bar f$ is then defined as the transpose of the adjoint, which equals the adjoint of the transpose
+      (Def. 4.42): it reflects left to right. With $f$ itself these make PQP’s <em>quartet</em> (p. 122).</p>
+    <figure class="qpp-figure" data-demo="pqp04-adjoints" data-diagram="M, Mᵀ, M†, M̄">
+      <figcaption>A box M with numbers in it, and its quartet. Open the demo to compare the four matrices in the
+        Numbers Editor (Exercise 4.4 asks you to make them yourself).</figcaption>
+    </figure>
+    <p>The adjoint gives everything else in §4.3:</p>
+    <ul>
+      <li>the <strong>inner product</strong> $\langle\varphi|\psi\rangle := \varphi^\dagger \circ \psi$, a state
+        followed by another state turned over; a state is <em>normalised</em> if
+        $\langle\psi|\psi\rangle = 1$ (Def. 4.48);</li>
+      <li><strong>isometries</strong>, $U^\dagger \circ U = 1$ (Def. 4.54), and <strong>unitaries</strong>, which
+        also satisfy $U \circ U^\dagger = 1$ (Def. 4.56). Identities, swaps and composites of unitaries are unitary
+        (Prop. 4.57; Exercise 4.8);</li>
+      <li><strong>positive</strong> processes, those of the form $g^\dagger \circ g$ (Def. 4.60), which are always
+        self-adjoint (Prop. 4.61); and <strong>projectors</strong>, positive and idempotent, $P \circ P = P$
+        (Def. 4.69; equivalently self-adjoint and idempotent, Prop. 4.70).</li>
+    </ul>
+    <figure class="qpp-figure" data-demo="pqp04-adjoints" data-diagram="⟨φ|ψ⟩">
+      <figcaption>The inner product: ψ, then φ turned over (PQP Def. 4.48).</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp04-adjoints" data-proof="U† ∘ U = 1">
+      <figcaption>Checked under the assumption that U is unitary.</figcaption>
+    </figure>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: turning boxes over</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Matrices and Dirac notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>$f^\dagger$, reflected top to bottom</td><td>the conjugate transpose $f^\dagger$</td>
+            <td class="source">the adjoint <a class="cite" data-key="nc2010" data-loc="§2.1.6"></a>. PQP Example* 4.41: in linear maps, PQP’s adjoint is this one.</td></tr>
+          <tr><td>$\bar f$, reflected left to right</td><td>$f^*$: every entry conjugated</td>
+            <td class="source">PQP Remark* 4.43, for the algebraic conjugate</td></tr>
+          <tr><td>a state ψ turned over, $\psi^\dagger$</td><td>$\langle\psi|$, the bra of $|\psi\rangle$</td>
+            <td class="source">This is the link Chapter 3’s caveat promised: in Nielsen and Chuang the bra is always the dual of the ket <a class="cite" data-key="nc2010" data-loc="Fig. 2.1"></a>, and in PQP that is $\psi^\dagger$ (§4.3.3, which amends the Dirac rules).</td></tr>
+          <tr><td>$\varphi^\dagger \circ \psi$</td><td>$\langle\varphi|\psi\rangle$</td>
+            <td class="source">the inner product <a class="cite" data-key="nc2010" data-loc="§2.1.4"></a></td></tr>
+          <tr><td>$f^\dagger = f$</td><td>a Hermitian (self-adjoint) operator</td>
+            <td class="source"><a class="cite" data-key="nc2010" data-loc="§2.1.6"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><strong>In the Playground:</strong> the Dirac editor writes a turned-over box as <code>f^\dagger</code>,
+        and the Numbers Editor’s properties list says whether a matrix is self-adjoint, positive, a projector or an
+        isometry.</p>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-4-4" data-nav="Quantum features">Quantum features from string diagrams <small>(PQP §4.4)</small></h2>
+
+    <h3>The cup cannot be split <small>(§4.4.1)</small></h3>
+    <p>Suppose a cup were two states side by side, $\psi_1 \otimes \psi_2$. Bend any process’s input round with
+      it and pull taut: the process becomes a state after an effect, nothing passing through in between
+      (Prop. 4.74). In particular the plain wire would be like that, and “nothing ever happens” (Remark 4.7). So
+      in any theory where something happens, the cup is not separable, nor is any state that behaves like a cup
+      (Prop. 4.76). Exercise 4.10 has you write the proof and see the same thing in the numbers.</p>
+    <figure class="qpp-figure" data-demo="pqp04-quantum" data-diagram="The cup">
+      <figcaption>The cup. Open the demo: the Numbers Editor’s Entanglement section gives it two Schmidt
+        coefficients, where a product of two states has one.</figcaption>
+    </figure>
+
+    <h3>No cloning <small>(§4.4.2)</small></h3>
+    <p>PQP proves two no-cloning theorems. The first, from cups alone, says that a process that copies every state
+      (and copies a pair of systems by copying each) makes every process separable (Thm 4.84). The second is the
+      familiar one: if a single isometry clones two normalised states, they must be equal or orthogonal
+      (Thm 4.85, Cor. 4.86). It is the theorem of Wootters and Zurek <a class="cite" data-key="wootters1982"></a>
+      and, independently, Dieks <a class="cite" data-key="dieks1982"></a>; Nielsen and Chuang discuss it under
+      “Qubit copying circuit?” <a class="cite" data-key="nc2010" data-loc="§1.3.5"></a>.</p>
+
+    <h3>As if time flows backwards <small>(§4.4.3)</small></h3>
+    <p>Put two boxes on the part of a snake that runs downwards. Read upwards, they seem to happen in one order; follow
+      the wire, and they happen in the other (equation (4.65)). PQP takes care to separate this logical reading
+      from an operational one, in which a cup makes two systems and a cap ends them, and explains why a cap
+      cannot be used to signal into the past. Exercise 4.6 proves the equation.</p>
+
+    <h3>Teleportation <small>(§4.4.4)</small></h3>
+    <p>Aleks has a state ψ and shares a cup with Bob. If Aleks could apply a cap to ψ and his half of the cup, the
+      snake would hand ψ to Bob exactly. PQP’s cups and caps are unnormalised, so no number appears.</p>
+    <figure class="qpp-figure" data-demo="pqp04-quantum" data-proof="Teleportation, with no error">
+      <figcaption>Teleportation with no error is a snake (PQP §4.4.4).</figcaption>
+    </figure>
+    <p>Physics does not let Aleks choose the plain cap: he gets a cap with some error $U_i$ on his leg, one of several,
+      at random. One way out is to try again until the plain cap turns up, which PQP calls
+      <em>post-selection</em>. The better way is for Aleks to tell Bob which error occurred, so that Bob can
+      apply a fix, which undoes it when the error is unitary (equation (4.67)). Exercise 4.9 proves it. The
+      protocol is due to Bennett et al. <a class="cite" data-key="bennett1993"></a>, and Nielsen and Chuang present it
+      as an example circuit <a class="cite" data-key="nc2010" data-loc="§1.3.7"></a>. PQP’s Chapter 6 adds the
+      probabilities of Aleks’s outcomes.</p>
+
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: teleportation is a snake</p>
+      <p>In Dirac notation, teleportation is a page of algebra: expand the state in the Bell basis, collect terms,
+        and recognise the corrections. In the picture it is a bent wire that you pull straight, plus a box that
+        slides round the bend and meets its fix. The picture also shows what the algebra hides: nothing travels
+        from Aleks to Bob through the cup in time order; the wire runs backwards through it.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 4 · String diagrams ▸ Exercises</span>. Signed in,
+      your work is saved by itself; <span class="ui">Submit</span> checks it.</p>
+
+    <section class="exercise" data-exercise="pqp04-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Make D₂ with <span class="ui">＋ Step</span> and edit it: which part of the curl does (4.9) let you
+          straighten first?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>(4.9) says a crossing just before a cap (or just after a cup) can be dropped. Once it is gone, what is
+          left is a snake.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A cup has two outputs and no inputs. Wire its right output into f’s input; its left output is the
+          state’s first wire.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), you need an input again: a wire coming up from the bottom into one leg of a cap, whose other leg
+          is the cup’s left output. Compare the shape with the snake in Exercise 4.1.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>PQP’s proof of the cup case inserts a snake (4.8) into the empty leg, then notices that f together with
+          one cup and one cap is exactly the definition of fᵀ (Def. 4.23).</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For the one-click way: in your new step, select f and press <kbd>S</kbd>. Compare the result with the
+          goal.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Select M in the diagram M, copy it, choose the empty diagram in the Diagram Editor’s menu and paste. Then
+          select the pasted box to see the inspector’s buttons.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Look at where the 2 and the <em>i</em> end up in each matrix, and whether <em>i</em> has turned into −<em>i</em>.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Follow g as it slides: from the loop’s right side over the cap to the left side, down, and round the cup
+          back to the right side, now below f. What does each bend do to it?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A box turned over twice by ᵀ is the box itself (PQP p. 108).</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Slide fᵀ up over the cap, and gᵀ down round the cup. Which leg does each end up on, and which way up?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), PQP §4.4.3 discusses both readings, and why a cap cannot be done with certainty.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Copy g twice into g†∘g, wire one above the other, and press <span class="ui">†</span> on the upper one.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): reflect the picture g†∘g top to bottom. What do you get?</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): an unconnected state and effect form a process with one input (the effect’s) and one output (the
+          state’s). Put a state labelled + in the diagram, put another below it, and turn that one into an effect
+          with <span class="ui">†</span>.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Which two boxes meet in the middle of the column? Under the assumption, what are they together?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c): reflect your whole proof of (a) top to bottom.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The error sits on the leg that runs from the cup up into the cap. Slide it round the cup onto Bob’s leg:
+          it turns over as it goes. Is it then next to the fix?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Two boxes in a row are the transpose of the two in the other order: $f^T g^T = (g f)^T$. Then use
+          $U^\dagger U = 1$.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (b) and (d), PQP §4.4.4 explains both.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp04-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): bend f’s input round with the cup, as in Exercise 4.2, then replace the cup by ψ₁ ⊗ ψ₂ and pull
+          taut. What is left connecting f’s input to its output?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c): H and X are unitary. Wire one of the cup’s outputs into the box.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (d): write the cup’s four amplitudes as a 2 × 2 table, one wire for the rows, the other for the
+          columns. PQP Example* 4.79 links this to the Schmidt rank.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Cups and caps; the yanking equations define them</td><td>(4.4), (4.8), (4.11)</td><td>∪ and ∩; Pull taut (T)</td></tr>
+        <tr><td>Processes are bent states: process–state duality</td><td>Thm 4.8, (4.5)</td><td>A cup on f’s input; Generate writes $\sum_i|ii\rangle$</td></tr>
+        <tr><td>Only connectivity matters, for string diagrams too</td><td>Def. 4.18, Thm 4.19</td><td>Pull taut keeps a result only if the checker agrees</td></tr>
+        <tr><td>The transpose: f with its wires bent; f rotated</td><td>Def. 4.23, (4.15)</td><td>The inspector’s ᵀ</td></tr>
+        <tr><td>Boxes slide round bends and come out transposed</td><td>Prop. 4.30</td><td>Slide (S)</td></tr>
+        <tr><td>The trace is a loop; $\mathrm{tr}(gf) = \mathrm{tr}(fg)$</td><td>Def. 4.34, Prop. 4.35</td><td>A cup and a cap</td></tr>
+        <tr><td>The adjoint reflects whole diagrams; the conjugate is $(f^\dagger)^T$</td><td>(4.24)–(4.31), Def. 4.42</td><td>The inspector’s † and ‾</td></tr>
+        <tr><td>Inner product, isometries, unitaries</td><td>Defs 4.48, 4.54, 4.56; Prop. 4.57</td><td>Assume U unitary</td></tr>
+        <tr><td>Positive processes and projectors</td><td>Defs 4.60, 4.69; Props 4.61, 4.70</td><td>Numbers: properties and eigenvalues</td></tr>
+        <tr><td>The cup is not separable</td><td>Props 4.74, 4.76</td><td>Numbers: Schmidt coefficients</td></tr>
+        <tr><td>No cloning</td><td>Thms 4.84, 4.85</td><td>—</td></tr>
+        <tr><td>Boxes on a backwards wire happen in reverse order</td><td>(4.65)</td><td>Sliding</td></tr>
+        <tr><td>Teleportation is a snake, plus a fix</td><td>§4.4.4, (4.67)</td><td>Assume U unitary; sliding</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

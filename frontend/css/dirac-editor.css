@@ -12,11 +12,14 @@
   align-items: center;
   gap: 4px;
   padding: 2px 6px;
-  height: var(--toolbar-height);
+  flex: none;
   min-height: var(--toolbar-height);
   background: var(--bg-tertiary);
   border-bottom: 1px solid var(--border-color);
+  /* scroll sideways when narrow, never up and down: a horizontal scrollbar adds height instead of covering the buttons */
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
   user-select: none;
 }
 
@@ -128,6 +131,14 @@
   flex: 1;
   overflow: hidden;
 }
+.dirac-formula-head { font-size: 11px; color: var(--text-secondary); padding: 0 6px 4px; }
+.dirac-formula-others { opacity: 0.8; }
+.dirac-formula-none { font-size: 12px; color: var(--text-secondary); padding: 2px 6px; font-style: italic; }
+.dirac-formula-item .formula-mark { flex: none; width: 14px; text-align: center; font-weight: bold; cursor: help; }
+.formula-mark.ok { color: #6a9955; }
+.formula-mark.scalar { color: var(--warning); }
+.formula-mark.fail { color: #f44747; }
+.formula-mark.unknown { color: var(--text-secondary); }
 .dirac-formula-item .formula-delete {
   color: var(--text-secondary);
   cursor: pointer;

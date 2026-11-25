@@ -22,3 +22,7 @@
 .numbers-bloch { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .numbers-tip { position: absolute; z-index: 20; pointer-events: none; padding: 3px 7px; border-radius: 3px; font-size: 11px;
   background: rgba(30, 30, 30, 0.96); border: 1px solid var(--border-color); font-family: var(--font-mono, monospace); white-space: nowrap; }
+.numbers-props { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 6px; font-size: 12px; }
+.numbers-props li { cursor: help; }
+.numbers-props li.yes { color: #b5e0a0; }
+.numbers-props li.no { color: var(--text-secondary); }

@@ -1,0 +1,233 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.10 What a check is worth",
+ "description": "Random substitution, completeness (Thm 5.104), and an equation of your own that fails.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-239",
+   "data": {
+    "name": "An example: f ∘ g = g ∘ f? step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-50",
+    "nodes": [
+     {
+      "id": "node-624",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-625",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 250,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-626",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 160,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-356",
+      "fromNodeId": "node-624",
+      "fromPort": 0,
+      "toNodeId": "node-625",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-357",
+      "fromNodeId": "node-625",
+      "fromPort": 0,
+      "toNodeId": "node-626",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-240",
+   "data": {
+    "name": "An example: f ∘ g = g ∘ f? step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-50",
+    "nodes": [
+     {
+      "id": "node-627",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-628",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 250,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-629",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 160,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-358",
+      "fromNodeId": "node-627",
+      "fromPort": 0,
+      "toNodeId": "node-628",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-359",
+      "fromNodeId": "node-628",
+      "fromPort": 0,
+      "toNodeId": "node-629",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-50",
+   "data": {
+    "name": "An example: f ∘ g = g ∘ f?",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-239",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-240",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Diagram Equation Editor",
+    "state": {
+     "proofId": "proof-50",
+     "selected": 1
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp05-ex10",
+  "chapter": 5,
+  "number": "5.10",
+  "title": "What a check is worth",
+  "level": 3,
+  "statement": "The checker tests an equation between diagrams with symbolic boxes by giving each box a random complex matrix, the same on both sides, and its adjoint the conjugate transpose of that matrix. Each choice is what PQP calls an *interpretation* in linear maps (Def. 5.102; Example 5.103 works one out). PQP Theorem 5.104 (due to Selinger): two string diagrams are equal as diagrams exactly when they agree in **every** interpretation.\n\n- (a) Make a proof of your own, with ＋ New, between two diagrams with symbolic boxes (f, g, …) that are **not** the same diagram, so that its check **fails**. Read the counterexample in the step’s message.\n- (b) Make another proof that checks only because of the particular maps in it (H, a basis state, a spider, a number): true for those, but not a law about all boxes.\n- (c) A failed check is a proof that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex (PQP Thm 5.105 is about relations)?",
+  "done": "You have a failing symbolic proof and a passing concrete one, and you can answer (c).",
+  "book": "textbook/ch05.html#ex-5-10",
+  "checks": [
+   {
+    "kind": "newProof",
+    "exclude": [
+     "An example: f ∘ g = g ∘ f?"
+    ],
+    "symbolic": true,
+    "status": "fail",
+    "label": "(a) A proof of yours with only symbolic boxes, whose check fails"
+   },
+   {
+    "kind": "newProof",
+    "exclude": [
+     "An example: f ∘ g = g ∘ f?"
+    ],
+    "symbolic": false,
+    "label": "(b) A proof of yours with concrete pieces, which checks"
+   }
+  ],
+  "ungraded": [
+   "(c) evidence, completeness and complex numbers"
+  ]
+ }
+}

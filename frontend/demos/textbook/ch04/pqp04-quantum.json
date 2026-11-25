@@ -1,0 +1,204 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.3 The cup, separability and teleportation",
+ "description": "PQP §4.4: the cup is not a product of two states (its Schmidt rank is 2), and teleportation without an error is a snake: ψ arrives at Bob exactly (PQP (4.67), with no error).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-101",
+   "data": {
+    "name": "The cup",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-317",
+      "typeKey": "cup",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-102",
+   "data": {
+    "name": "Teleportation, with no error step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-30",
+    "nodes": [
+     {
+      "id": "node-318",
+      "typeKey": "state",
+      "x": 110,
+      "y": 380,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-319",
+      "typeKey": "cup",
+      "x": 230,
+      "y": 380,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-320",
+      "typeKey": "cap",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-176",
+      "fromNodeId": "node-318",
+      "fromPort": 0,
+      "toNodeId": "node-320",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-177",
+      "fromNodeId": "node-319",
+      "fromPort": 0,
+      "toNodeId": "node-320",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-103",
+   "data": {
+    "name": "Teleportation, with no error step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-30",
+    "nodes": [
+     {
+      "id": "node-321",
+      "typeKey": "state",
+      "x": 200,
+      "y": 260,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-30",
+   "data": {
+    "name": "Teleportation, with no error",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-102",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-103",
+      "relation": "=",
+      "note": "the snake (PQP (4.8)): ψ arrives exactly",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-101",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-101"
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Diagram Equation Editor",
+    "state": {
+     "proofId": "proof-30",
+     "selected": 0
+    }
+   }
+  ]
+ }
+}

@@ -9,8 +9,9 @@
  *   - Cup (∪ / η)        — Bell-state, U-turn wire (0 inputs, 2 outputs)
  *   - Cap (∩ / ε)        — Bell-effect, inverted U-turn (2 inputs, 0 outputs)
  *   - Swap (σ)           — wire crossing (2 inputs, 2 outputs)
- *   - State (triangle)   — named state ψ : I → A (0 inputs, 1 output)
- *   - Effect (triangle)  — named effect : A → I (1 input, 0 outputs)
+ *   - State (triangle)   — named state ψ : I → A ⊗ … (0 inputs, 1 or more outputs: PQP draws a
+ *                          state of several systems as one wide triangle, Def. 4.2)
+ *   - Effect (triangle)  — named effect : A ⊗ … → I (1 or more inputs, 0 outputs)
  *   - Scalar             — I → I (0 inputs, 0 outputs, labeled)
  *   - Wire               — a plain wire segment (identity), 1 → 1
  */
@@ -33,6 +34,9 @@ export function uprightText(ctx, text, x, y) {
 
 let _nodeId = 0;
 
+/** The width of a cup or cap whose legs are not both wired yet (wired, it fits its legs). */
+export const BEND_WIDTH = 40;
+
 /** Node types with an orientation (see DiagramNode.flip). */
 export const ORIENTABLE = new Set(['morphism', 'state', 'effect']);
 /** Node types that can be doubled (drawn thick: PQP's double(f) = f̄ ⊗ f). */
@@ -47,8 +51,8 @@ export const NODE_TYPES = {
   CUP:       { key: 'cup',       label: 'Cup (η)',    color: '#b0b0b0', shape: 'cup',      defIn: 0, defOut: 2 },
   CAP:       { key: 'cap',       label: 'Cap (ε)',    color: '#b0b0b0', shape: 'cap',      defIn: 2, defOut: 0 },
   SWAP:      { key: 'swap',      label: 'Swap (σ)',   color: '#b0b0b0', shape: 'swap',     defIn: 2, defOut: 2 },
-  STATE:     { key: 'state',     label: 'State (ψ)',  color: '#4fc1ff', shape: 'triangle-down', defIn: 0, defOut: 1, defLabel: 'ψ' },
-  EFFECT:    { key: 'effect',    label: 'Effect',     color: '#c586c0', shape: 'triangle-up',   defIn: 1, defOut: 0, defLabel: 'φ' },
+  STATE:     { key: 'state',     label: 'State (ψ)',  color: '#4fc1ff', shape: 'triangle-down', defIn: 0, defOut: 1, defLabel: 'ψ', variableArity: 'out' },
+  EFFECT:    { key: 'effect',    label: 'Effect',     color: '#c586c0', shape: 'triangle-up',   defIn: 1, defOut: 0, defLabel: 'φ', variableArity: 'in' },
   SCALAR:    { key: 'scalar',    label: 'Scalar',     color: '#c586c0', shape: 'scalar',   defIn: 0, defOut: 0, defLabel: 's' },
   IDENTITY:  { key: 'identity',  label: 'Wire',       color: '#b0b0b0', shape: 'wire',     defIn: 1, defOut: 1 },
   // The doubled (CPM / cq) picture of PQP: a white dot is the classical spider
@@ -92,10 +96,10 @@ export default class DiagramNode {
 
   isBend() { return this.type.shape === 'cup' || this.type.shape === 'cap'; }
 
-  /** Distance between a cup's (cap's) two ports. */
+  /** Distance between a cup's (cap's) two ports: its legs' when both are wired, else BEND_WIDTH. */
   bendWidth() {
     const o = this.portXOffsets;
-    return o && o.length === 2 ? Math.abs(o[1] - o[0]) : 24;
+    return o && o.length === 2 ? Math.abs(o[1] - o[0]) : BEND_WIDTH;
   }
 
   /** How far the curve bows past the port line (≈ 0.75 · (2r + 2)). */
@@ -136,7 +140,7 @@ export default class DiagramNode {
         && pyy >= Math.min(py, ey) - 6 && pyy <= Math.max(py, ey) + 6;
     }
     if (s === 'swap') return dx <= r && dy <= r;
-    if (s === 'triangle-down' || s === 'triangle-up') return dx <= r && dy <= r;
+    if (s === 'triangle-down' || s === 'triangle-up') return dx <= this._triHalfWidth() + 4 && dy <= r;
     return dx * dx + dy * dy <= r * r; // circles & scalar
   }
 
@@ -162,6 +166,19 @@ export default class DiagramNode {
     const ly = s === 'triangle-down' ? this.y - 4 : s === 'triangle-up' ? this.y + 4 : this.y;
     uprightText(ctx, this.label, this.x, ly);
     ctx.restore();
+  }
+
+  /** The node's extent in world units, as drawn: { x0, y0, x1, y1 }. */
+  bounds() {
+    const s = this.type.shape, r = this.radius;
+    if (s === 'morphbox') { const hw = this._boxWidth() / 2; return { x0: this.x - hw, y0: this.y - r, x1: this.x + hw, y1: this.y + r }; }
+    if (s === 'cup' || s === 'cap') {
+      const py = this.bendPortY(), ey = py + (s === 'cup' ? 1 : -1) * this.bendDepth(), hw = Math.max(r, this.bendWidth() / 2);
+      return { x0: this.x - hw, y0: Math.min(py, ey), x1: this.x + hw, y1: Math.max(py, ey) };
+    }
+    if (s === 'wire') return { x0: this.x - 7, y0: this.y - r, x1: this.x + 7, y1: this.y + r };
+    if (s === 'triangle-down' || s === 'triangle-up') { const hw = this._triHalfWidth(); return { x0: this.x - hw, y0: this.y - r, x1: this.x + hw, y1: this.y + r }; }
+    return { x0: this.x - r, y0: this.y - r, x1: this.x + r, y1: this.y + r };
   }
 
   /** Width of a morphism box: wide enough for all its ports. */
@@ -233,7 +250,7 @@ export default class DiagramNode {
       for (let i = 0; i < index; i++) if (!side.has(i)) rank++;
       n = count - side.size;
     }
-    const spacing = 24;
+    const spacing = this.isBend() ? BEND_WIDTH : 24;   // a lone cup or cap is a little wider than a box's legs
     const startX = this.x - ((n - 1) * spacing) / 2;
     const { inputYOffset, outputYOffset } = portOffsets(this.radius);
     return { x: startX + rank * spacing, y: this.y + (dir === 'in' ? inputYOffset : outputYOffset) };
@@ -317,8 +334,15 @@ export default class DiagramNode {
     // PQP state/effect: a triangle with one corner clipped. Canonical state: flat
     // top, clipped top-left; its canonical effect is that reflected top↔bottom.
     const canonicalState = (s === 'triangle-down') !== !!(this.flip && this.flip.v);
-    const st = [[-r, -r], [r, -r], [0, r], [-r, -r + 0.7 * r]];
+    const w = this._triHalfWidth();
+    const st = [[-w, -r], [w, -r], [0, r], [-w, -r + 0.7 * r]];
     return canonicalState ? st : st.map(([x, y]) => [x, -y]);
+  }
+
+  /** Half the width of a state or effect: one leg keeps the usual size; more legs widen it to fit them. */
+  _triHalfWidth() {
+    const legs = Math.max(1, this.inputs + this.outputs);
+    return Math.max(this.radius, 12 * legs + 2);
   }
 
   /** The node's outline as the current path (for the selection halo). */

@@ -66,6 +66,21 @@ export const ORIENTATIONS = {
   algebraic: { id: 'algebraic', label: 'Algebraic (time ←)',      arrow: '← time', a: 0, b: 1, c: 1,  d: 0 },
 };
 
+/**
+ * Where the first wire (canonical left) is on screen in a view: 'left',
+ * 'top', 'right' or 'bottom'. PQP views put it on the left, circuit views on top.
+ */
+export function firstWireSide(o) {
+  const { x, y } = orient(o, -1, 0);
+  return Math.abs(x) >= Math.abs(y) ? (x < 0 ? 'left' : 'right') : (y < 0 ? 'top' : 'bottom');
+}
+
+/** Labels for the ⊗-order choices, naming the first wire by where it is in this view. */
+export function tensorOrderLabels(side = 'top') {
+  const W = side[0].toUpperCase() + side.slice(1);
+  return { 'big-endian': `${W} wire first (N&C)`, 'little-endian': `${W} wire last (Qiskit)` };
+}
+
 /** Apply an orientation's linear part to a vector. */
 export function orient(o, x, y) { return { x: o.a * x + o.c * y, y: o.b * x + o.d * y }; }
 

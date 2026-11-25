@@ -1,0 +1,450 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.8 Unitaries compose",
+ "description": "Assuming U and V unitary, prove V∘U and U⊗V are unitary (Prop. 4.57).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 2
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-147",
+   "data": {
+    "name": "(V∘U)† ∘ (V∘U) = 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-42",
+    "nodes": [
+     {
+      "id": "node-421",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-422",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 280,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-423",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 200,
+      "label": "V",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-424",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 120,
+      "label": "V",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     },
+     {
+      "id": "node-425",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 40,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-250",
+      "fromNodeId": "node-421",
+      "fromPort": 0,
+      "toNodeId": "node-422",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-251",
+      "fromNodeId": "node-422",
+      "fromPort": 0,
+      "toNodeId": "node-423",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-252",
+      "fromNodeId": "node-423",
+      "fromPort": 0,
+      "toNodeId": "node-424",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-253",
+      "fromNodeId": "node-424",
+      "fromPort": 0,
+      "toNodeId": "node-425",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-148",
+   "data": {
+    "name": "(V∘U)† ∘ (V∘U) = 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-42",
+    "nodes": [
+     {
+      "id": "node-426",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-149",
+   "data": {
+    "name": "(U⊗V)† ∘ (U⊗V) = 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-43",
+    "nodes": [
+     {
+      "id": "node-427",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 350,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-428",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 350,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-429",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 260,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-430",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 160,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     },
+     {
+      "id": "node-431",
+      "typeKey": "morphism",
+      "x": 250,
+      "y": 260,
+      "label": "V",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-432",
+      "typeKey": "morphism",
+      "x": 250,
+      "y": 160,
+      "label": "V",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-254",
+      "fromNodeId": "node-427",
+      "fromPort": 0,
+      "toNodeId": "node-429",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-255",
+      "fromNodeId": "node-429",
+      "fromPort": 0,
+      "toNodeId": "node-430",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-256",
+      "fromNodeId": "node-428",
+      "fromPort": 0,
+      "toNodeId": "node-431",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-257",
+      "fromNodeId": "node-431",
+      "fromPort": 0,
+      "toNodeId": "node-432",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-150",
+   "data": {
+    "name": "(U⊗V)† ∘ (U⊗V) = 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-43",
+    "nodes": [
+     {
+      "id": "node-433",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-434",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-42",
+   "data": {
+    "name": "(V∘U)† ∘ (V∘U) = 1",
+    "assumptions": {
+     "U": "unitary",
+     "V": "unitary"
+    },
+    "steps": [
+     {
+      "diagram": "doc-147",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-148",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-43",
+   "data": {
+    "name": "(U⊗V)† ∘ (U⊗V) = 1",
+    "assumptions": {
+     "U": "unitary",
+     "V": "unitary"
+    },
+    "steps": [
+     {
+      "diagram": "doc-149",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-150",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Diagram Equation Editor",
+    "state": {
+     "proofId": "proof-42",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp04-ex08",
+  "chapter": 4,
+  "number": "4.8",
+  "title": "Unitaries compose",
+  "level": 2,
+  "statement": "PQP Definition 4.56: U is **unitary** if U† ∘ U = 1 and U ∘ U† = 1. Proposition 4.57 states that sequential and parallel composites of unitaries are unitary, without a proof. Both proofs here assume U and V are unitary (see **Assume** at the top of the editor).\n\n- (a) **(V∘U)† ∘ (V∘U) = 1**: prove it, cancelling one pair of boxes at a time (one diagram of your own in between, a rule named on each step). What does † do to V ∘ U?\n- (b) **(U⊗V)† ∘ (U⊗V) = 1**: prove it.\n- (c) Unitarity needs the other equation too, U ∘ U† = 1. Why is it the same proof turned upside down? *Adapted from PQP Proposition 4.57.*",
+  "done": "The Exercise Area shows ✓ Solved for both proofs.",
+  "book": "textbook/ch04.html#ex-4-8",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "(V∘U)† ∘ (V∘U) = 1",
+    "label": "(a) is solved"
+   },
+   {
+    "kind": "goal",
+    "proof": "(U⊗V)† ∘ (U⊗V) = 1",
+    "label": "(b) is solved"
+   }
+  ],
+  "ungraded": [
+   "(c) the other equation"
+  ]
+ }
+}

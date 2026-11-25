@@ -262,6 +262,545 @@
    }
   },
   {
+   "id": "pqp04-tour",
+   "name": "4.0 Cups, caps and sliding",
+   "description": "The workbook for Chapter 4’s walkthrough: a snake to pull taut (PQP (4.8)); a box sliding round a cup and coming out transposed (Prop. 4.30); and the quartet f, fᵀ, f†, f̄ (PQP p. 122).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Demos"
+   ],
+   "file": "textbook/ch04/pqp04-tour.json",
+   "book": "textbook/ch04.html#playground"
+  },
+  {
+   "id": "pqp04-transpose",
+   "name": "4.1 Transpose and trace",
+   "description": "PQP §4.2: the transpose of f is f with its wires bent by a cup and a cap (Def. 4.23), drawn rotated (4.15); the trace loops a box’s output back to its input (Def. 4.34).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Demos"
+   ],
+   "file": "textbook/ch04/pqp04-transpose.json",
+   "book": "textbook/ch04.html#sec-4-2"
+  },
+  {
+   "id": "pqp04-adjoints",
+   "name": "4.2 Adjoints, conjugates and unitaries",
+   "description": "PQP §4.3: the quartet of a box with real numbers in it, M, Mᵀ, M†, M̄, side by side in the Numbers Editor; the inner product ⟨φ|ψ⟩ = φ† ∘ ψ (Def. 4.48); and U† ∘ U = 1 for a unitary U (Def. 4.56), checked under the assumption that U is unitary.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Demos"
+   ],
+   "file": "textbook/ch04/pqp04-adjoints.json",
+   "book": "textbook/ch04.html#sec-4-3"
+  },
+  {
+   "id": "pqp04-quantum",
+   "name": "4.3 The cup, separability and teleportation",
+   "description": "PQP §4.4: the cup is not a product of two states (its Schmidt rank is 2), and teleportation without an error is a snake: ψ arrives at Bob exactly (PQP (4.67), with no error).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Demos"
+   ],
+   "file": "textbook/ch04/pqp04-quantum.json",
+   "book": "textbook/ch04.html#sec-4-4"
+  },
+  {
+   "id": "pqp04-ex01",
+   "name": "4.1 The yanking equations",
+   "description": "Pull a snake taut; then prove the loop equation (4.10) from (4.8) and (4.9).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex01.json",
+   "book": "textbook/ch04.html#ex-4-1",
+   "exercise": {
+    "number": "4.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqp04-ex02",
+   "name": "4.2 A process is a state, bent",
+   "description": "Process–state duality (Thm 4.8): bend f’s input round into a state, then bend it back.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex02.json",
+   "book": "textbook/ch04.html#ex-4-2",
+   "exercise": {
+    "number": "4.2",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqp04-ex03",
+   "name": "4.3 Sliding round a cap",
+   "description": "The half of Prop. 4.30 PQP leaves out: f slides round a cap and comes out transposed.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex03.json",
+   "book": "textbook/ch04.html#ex-4-3",
+   "exercise": {
+    "number": "4.3",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqp04-ex04",
+   "name": "4.4 The quartet",
+   "description": "Make Mᵀ, M†, M̄ from a box with numbers in it, and read their matrices.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 4,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex04.json",
+   "book": "textbook/ch04.html#ex-4-4",
+   "exercise": {
+    "number": "4.4",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqp04-ex05",
+   "name": "4.5 The trace goes round",
+   "description": "Prove tr(g∘f) = tr(f∘g) by sliding a box round the loop (Prop. 4.35).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex05.json",
+   "book": "textbook/ch04.html#ex-4-5",
+   "exercise": {
+    "number": "4.5",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqp04-ex06",
+   "name": "4.6 As if time flows backwards",
+   "description": "PQP (4.65): boxes on the backwards-running part of a snake happen in reverse order.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex06.json",
+   "book": "textbook/ch04.html#ex-4-6",
+   "exercise": {
+    "number": "4.6",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqp04-ex07",
+   "name": "4.7 Positive processes",
+   "description": "g†∘g is positive and self-adjoint (Def. 4.60, Prop. 4.61); a projector from a normalised state.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex07.json",
+   "book": "textbook/ch04.html#ex-4-7",
+   "exercise": {
+    "number": "4.7",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqp04-ex08",
+   "name": "4.8 Unitaries compose",
+   "description": "Assuming U and V unitary, prove V∘U and U⊗V are unitary (Prop. 4.57).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 2
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex08.json",
+   "book": "textbook/ch04.html#ex-4-8",
+   "exercise": {
+    "number": "4.8",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqp04-ex09",
+   "name": "4.9 Teleportation",
+   "description": "PQP §4.4.4, (4.67): Aleks’s cap comes with an error U; Bob’s fix undoes it. Prove ψ arrives exactly.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex09.json",
+   "book": "textbook/ch04.html#ex-4-9",
+   "exercise": {
+    "number": "4.9",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqp04-ex10",
+   "name": "4.10 The cup is not separable",
+   "description": "Why no two states make a cup (Prop. 4.74), and what the Numbers Editor sees: Schmidt rank.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 4 · String diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch04/pqp04-ex10.json",
+   "book": "textbook/ch04.html#ex-4-10",
+   "exercise": {
+    "number": "4.10",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqp05-tour",
+   "name": "5.0 Sums and matrices",
+   "description": "The workbook for Chapter 5’s walkthrough: a box M with numbers in it, one of its matrix entries ⟨1|M|0⟩ (PQP Def. 5.16), and the resolution of the identity Σᵢ |i⟩⟨i| = 1 as a proof with a sum (Thm 5.31).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Demos"
+   ],
+   "file": "textbook/ch05/pqp05-tour.json",
+   "book": "textbook/ch05.html#playground"
+  },
+  {
+   "id": "pqp05-calculus",
+   "name": "5.1 Matrix calculus",
+   "description": "PQP §5.2: the cup is the column (1, 0, 0, 1) (Remark 5.57); the circle is the dimension, 2 (Cor. 5.33); and M ⊗ N is the Kronecker product of their matrices (Thm 5.53).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Demos"
+   ],
+   "file": "textbook/ch05/pqp05-calculus.json",
+   "book": "textbook/ch05.html#sec-5-2"
+  },
+  {
+   "id": "pqp05-gates",
+   "name": "5.2 Gates, the X basis and the Bell basis",
+   "description": "PQP §5.3: CNOT as COPY then XOR, with the Z and X spiders and √2 (equation (5.48), Prop. 5.88); and the circuit H then CNOT, which turns |ij⟩ into the Bell state B_{2i+j} (Exercise 5.97).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 1,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Demos"
+   ],
+   "file": "textbook/ch05/pqp05-gates.json",
+   "book": "textbook/ch05.html#sec-5-3"
+  },
+  {
+   "id": "pqp05-ex01",
+   "name": "5.1 Reading a matrix entry",
+   "description": "Sandwich M between a basis effect and a basis state: one number of its matrix (Def. 5.16).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex01.json",
+   "book": "textbook/ch05.html#ex-5-1",
+   "exercise": {
+    "number": "5.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqp05-ex02",
+   "name": "5.2 Resolving the identity",
+   "description": "Build Σᵢ |i⟩⟨i| with a sum and see it is a wire (Thm 5.31); the circle is the dimension (Cor. 5.33).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex02.json",
+   "book": "textbook/ch05.html#ex-5-2",
+   "exercise": {
+    "number": "5.2",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqp05-ex03",
+   "name": "5.3 Side by side is Kronecker",
+   "description": "M ⊗ N and N ⊗ M as matrices: the Kronecker product, left wire first (Thm 5.53).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 4,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex03.json",
+   "book": "textbook/ch05.html#ex-5-3",
+   "exercise": {
+    "number": "5.3",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqp05-ex04",
+   "name": "5.4 The trace adds up the diagonal",
+   "description": "Loop M round with a cup and a cap: its trace is the sum of its diagonal entries (5.26).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex04.json",
+   "book": "textbook/ch05.html#ex-5-4",
+   "exercise": {
+    "number": "5.4",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqp05-ex05",
+   "name": "5.5 Cups and caps as matrices",
+   "description": "The cup is the column (1, 0, 0, 1); a box bent into a state is its matrix laid out as a column.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex05.json",
+   "book": "textbook/ch05.html#ex-5-5",
+   "exercise": {
+    "number": "5.5",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqp05-ex06",
+   "name": "5.6 The X basis",
+   "description": "H turns |0⟩, |1⟩ into |+⟩, |−⟩; check they are orthonormal (§5.3.5).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex06.json",
+   "book": "textbook/ch05.html#ex-5-6",
+   "exercise": {
+    "number": "5.6",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqp05-ex07",
+   "name": "5.7 The Bell basis from a circuit",
+   "description": "H then CNOT turns |ij⟩ into PQP’s Bell state B_{2i+j} (Exercise 5.97).",
+   "summary": {
+    "circuits": 4,
+    "diagrams": 0,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex07.json",
+   "book": "textbook/ch05.html#ex-5-7",
+   "exercise": {
+    "number": "5.7",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqp05-ex08",
+   "name": "5.8 Logic gates as linear maps",
+   "description": "CNOT is COPY then XOR (5.48); the Toffoli gate makes AND reversible.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 1,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex08.json",
+   "book": "textbook/ch05.html#ex-5-8",
+   "exercise": {
+    "number": "5.8",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqp05-ex09",
+   "name": "5.9 Self-adjoint is not positive",
+   "description": "f†∘f is positive (a proof); the matrix entries can’t tell you positivity, the eigenvalues can.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 4,
+    "proofs": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex09.json",
+   "book": "textbook/ch05.html#ex-5-9",
+   "exercise": {
+    "number": "5.9",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqp05-ex10",
+   "name": "5.10 What a check is worth",
+   "description": "Random substitution, completeness (Thm 5.104), and an equation of your own that fails.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 5 · Hilbert space from diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/ch05/pqp05-ex10.json",
+   "book": "textbook/ch05.html#ex-5-10",
+   "exercise": {
+    "number": "5.10",
+    "level": 3
+   }
+  },
+  {
    "id": "getting-started",
    "name": "Getting started: the Bell state",
    "description": "One state, four ways. The circuit (H, then CNOT, on |00⟩) prepares the Bell state; the Diagram Editor shows the same circuit as a PQP diagram; the proof simplifies that diagram, one checked rewrite at a time, to a cup; and the Dirac editor writes it out — click a saved formula to check another way of writing the same state. Edit the circuit and its diagram and Dirac follow (the proof keeps its own copies).",

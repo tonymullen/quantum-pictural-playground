@@ -18,6 +18,7 @@ import { copyFragment, pasteFragment } from '../DiagramEditor/Fragment.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
+import { matrixKinds, rank, singularValues, schmidtCoefficients } from '../../core/LinAlg.js';
 
 const MAX_DIM = 64;           // matrices up to 64 × 64 (6 qubits) are drawn
 
@@ -146,6 +147,7 @@ export default class NumbersView {
     }
     this._section('Matrix', 'brightness: size · colour: phase (hover a cell)');
     this._heatmap(T, basisLabels(nOut), basisLabels(nIn));
+    this._properties(T, nIn, nOut);
     if (nIn === 0) {
       const norm2 = T.d.reduce((s, z) => s + C.abs2(z), 0);
       this._section('Measuring every qubit', `Born rule: p(i) = |⟨i|ψ⟩|²${Math.abs(norm2 - 1) > 1e-9 ? ' / ⟨ψ|ψ⟩ (normalised: ⟨ψ|ψ⟩ = ' + round(norm2) + ')' : ''}`);
@@ -156,6 +158,53 @@ export default class NumbersView {
         this._section('Bloch sphere', 'a pure state is on the surface');
         this._bloch(blochOf(rho), `${fmt(a)} |0⟩ + ${fmt(b)} |1⟩`);
       }
+    }
+  }
+
+  /**
+   * What kind of map it is (PQP §4.3, §5.1): self-adjoint, positive, a
+   * projector, an isometry; its rank and, when self-adjoint, its eigenvalues;
+   * for a state of several qubits, how entangled it is across each cut
+   * (Schmidt coefficients: one means a product state).
+   */
+  _properties(T, nIn, nOut) {
+    const k = matrixKinds(T);
+    const rows = [];
+    const yes = (ok, text, why) => rows.push({ ok, text, why });
+    const r = rank(T);
+    if (nIn > 0 && nOut > 0) {
+      if (nIn === nOut) {
+        yes(k.selfAdjoint, 'self-adjoint', 'f† = f');
+        yes(k.positive, 'positive', 'f = g†∘g for some g: self-adjoint with no negative eigenvalue');
+        yes(k.projector, 'a projector', 'positive and P∘P = P');
+      }
+      if (nOut >= nIn && !k.unitary) yes(k.isometry, 'an isometry', 'f†∘f = 1');
+    }
+    this._section('Properties', `rank ${r} (of at most ${Math.min(T.rows, T.cols)})`);
+    if (rows.length) {
+      const ul = document.createElement('ul');
+      ul.className = 'numbers-props';
+      for (const x of rows) {
+        const li = document.createElement('li');
+        li.className = x.ok ? 'yes' : 'no';
+        li.textContent = `${x.ok ? '✓' : '✗'} ${x.ok ? '' : 'not '}${x.text}`;
+        li.title = x.why;
+        ul.appendChild(li);
+      }
+      this.bodyEl.appendChild(ul);
+    }
+    const list = xs => xs.map(round).join(', ');
+    if (k.eigenvalues) this._note(`Eigenvalues: ${list(k.eigenvalues)}`);
+    else if (nIn > 0 && nOut > 0) this._note(`Singular values: ${list(singularValues(T))}`);
+    if (nIn === 0 && nOut >= 2) {
+      const lines = [];
+      for (let a = 1; a < nOut; a++) {
+        const sc = schmidtCoefficients(T, a);
+        const cut = `${a === 1 ? 'wire 1' : `wires 1–${a}`} | ${a + 1 === nOut ? `wire ${nOut}` : `wires ${a + 1}–${nOut}`}`;
+        lines.push(`${cut}: ${sc.length === 1 ? 'a product (Schmidt rank 1)' : `entangled, Schmidt rank ${sc.length}`} — coefficients ${list(sc)}`);
+      }
+      this._section('Entanglement', 'the Schmidt coefficients across each cut, in ⊗ order: one coefficient means a product state');
+      for (const l of lines) this._note(l);
     }
   }
 

@@ -11,7 +11,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "teacher": "node scripts/teacher.js"
   },
   "dependencies": {
     "express": "^5.3.0",

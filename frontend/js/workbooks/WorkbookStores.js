@@ -12,6 +12,7 @@
  * DemoStore            — read-only; the demos shipped with the app (demos/index.json lists them)
  * LocalWorkbookStore   — My Workbooks kept in this browser (when there is no server)
  * RemoteWorkbookStore  — My Workbooks on the backend's API (any origin; see config.js)
+ * AssignmentStore      — read-only; exercises instructors assigned to their classes (load only)
  */
 
 /** Demos: read-only JSON files shipped with the app. */
@@ -166,4 +167,25 @@ export class RemoteWorkbookStore {
     await this._call('DELETE', `/${encodeURIComponent(id)}`);
     this._revisions.delete(id);
   }
+}
+
+/**
+ * Assignments: exercises an instructor assigned to a class (backend
+ * /api/assignments). Only load() — the Classes panel lists them.
+ */
+export class AssignmentStore {
+  /** @param {{ api: Function }|null} account — Account (signed in), or null */
+  constructor(account) {
+    this.readOnly = true;
+    this.label = 'Assignments';
+    this.account = account;
+  }
+  async list() { return []; }
+  async load(id) {
+    if (!this.account) throw new Error('Log in to open your class’s assignments');
+    if (!/^[0-9a-f]{24}$/.test(id)) throw new Error(`Bad assignment id "${id}"`);
+    return (await this.account.api('GET', `/assignments/${id}`)).workbook;
+  }
+  async save() { throw new Error('Assignments are read-only — your work is saved to My Workbooks'); }
+  async remove() { throw new Error('Assignments are read-only'); }
 }

@@ -2,10 +2,15 @@
  * App Entry Point — Quantum Pictural Playground
  *
  * Registers editor types, builds the app bar and the Blender-style layout,
- * and opens the "Getting started" demo workbook.
+ * connects to the server (if there is one) and opens a new, empty workbook
+ * under a welcome splash (or the workbook a ?demo= / ?open= link names).
  */
 import apiBase from './core/ApiBase.js';
 import { connectProgress } from './core/ProgressSync.js';
+import Account from './core/Account.js';
+import { openLoginDialog } from './ui/LoginDialog.js';
+import { showSplash } from './ui/Splash.js';
+import ClassesPanel from './editors/ClassesPanel/ClassesPanel.js';
 import EditorRegistry from './editors/EditorRegistry.js';
 import DiagramEditor from './editors/DiagramEditor/DiagramEditor.js';
 import DiracEditor from './editors/DiracEditor/DiracEditor.js';
@@ -28,6 +33,7 @@ EditorRegistry.register(EquationEditor);
 EditorRegistry.register(NumbersView);
 EditorRegistry.register(WorkbookBrowser);
 EditorRegistry.register(ExercisePanel);
+EditorRegistry.register(ClassesPanel);
 
 // ---- App bar: the open workbook, Save, Workbooks ----
 const bar = document.getElementById('app-bar');
@@ -40,7 +46,10 @@ browseBtn.title = 'Open the Workbook Browser in the focused panel';
 const bookLink = el('a', 'wb-btn app-book', '📖 Textbook');
 bookLink.href = 'textbook/index.html'; bookLink.target = '_blank'; bookLink.rel = 'noopener';
 bookLink.title = 'Learning quantum picturalism with the Playground: the textbook (opens in a new tab)';
-bar.append(title, el('span', 'app-sep', '·'), workbookEl, el('span', 'app-spacer'), bookLink, saveBtn, browseBtn);
+const classesBtn = el('button', 'wb-btn', '👥 Classes');
+classesBtn.title = 'Join a class, or teach one (opens in the focused panel)';
+const accountEl = el('span', 'app-account');
+bar.append(title, el('span', 'app-sep', '·'), workbookEl, el('span', 'app-spacer'), bookLink, saveBtn, browseBtn, classesBtn, accountEl);
 
 /** Show the Workbook Browser (in its panel if one is open, otherwise in the focused panel). */
 function showBrowser() {
@@ -50,6 +59,37 @@ function showBrowser() {
   if (area) area.setEditorType(WorkbookBrowser.typeName);
 }
 browseBtn.addEventListener('click', showBrowser);
+
+/** Show the Classes panel (in its panel if one is open, otherwise in the focused panel). */
+function showClasses() {
+  if ([...layout.areas.values()].some(a => a.editorType === ClassesPanel.typeName)) return;
+  const area = layout.focusedArea();
+  if (area) area.setEditorType(ClassesPanel.typeName);
+}
+classesBtn.addEventListener('click', showClasses);
+window.addEventListener('qpp:show-classes', showClasses);   // e.g. “Back to the class” after reading a student's work
+
+// ---- Account: Log in / who is signed in / Log out ----
+const login = () => openLoginDialog(Account);
+window.addEventListener('qpp:login', login);
+function renderAccount() {
+  accountEl.innerHTML = '';
+  classesBtn.hidden = !Account.reachable;
+  if (!Account.reachable) return;
+  if (!Account.user) {
+    const b = el('button', 'wb-btn app-login', 'Log in');
+    b.title = 'Log in to save your workbooks on the server and join a class';
+    b.addEventListener('click', login);
+    accountEl.appendChild(b);
+    return;
+  }
+  const who = el('span', 'app-user', Account.user.displayName);
+  who.title = `Logged in as ${Account.user.email || Account.user.displayName}`;
+  const out = el('button', 'wb-btn', 'Log out');
+  out.addEventListener('click', () => Account.logout().catch(e => console.error(e)));
+  accountEl.append(who, out);
+}
+Account.onChange(renderAccount);
 window.addEventListener('qpp:close-browser', () => layout.closeTransients());
 
 /** Save in place, or — for a demo or a new workbook — ask for a name in the browser. */
@@ -62,8 +102,11 @@ saveBtn.addEventListener('click', save);
 
 function renderBar() {
   const c = Session.current;
-  const where = { demo: 'Demo', mine: 'My Workbooks', new: 'not saved' }[c.origin];
-  workbookEl.textContent = `${c.exercise ? `Exercise ${c.exercise.number} · ` : ''}${c.name} (${where})${Session.dirty ? ' ●' : ''}`;
+  const where = c.preview ? 'preview, not saved'
+    : { demo: 'Demo', assignment: 'Assignment', mine: 'My Workbooks', new: 'not saved', view: 'a student’s work, read-only' }[c.origin];
+  const ex = c.exercise;
+  const tag = !ex ? '' : ex.draft ? '✎ Exercise draft · ' : /^a-/.test(ex.id || '') ? `Assignment ${ex.number} · ` : `Exercise ${ex.number} · `;
+  workbookEl.textContent = `${tag}${c.name} (${where})${Session.dirty ? ' ●' : ''}`;
   workbookEl.title = Session.dirty ? 'Unsaved changes' : '';
   saveBtn.textContent = Session.canSave ? 'Save' : 'Save a copy…';
   saveBtn.disabled = Session.canSave && !Session.dirty;
@@ -85,24 +128,35 @@ Session.attach(layout);
 // Which workbook to start with:
 //   ?demo=<id>          a demo, e.g. ?demo=spider-rules (shareable link)
 //   ?open=<path>.json   a workbook file served with the app (e.g. a test fixture)
-//   otherwise           the Getting started demo
+//   otherwise           a new, empty workbook, under the welcome splash
 const params = new URLSearchParams(location.search);
-// My Workbooks on the backend, and the student's progress recorded there, if there is one
-if (await Session.connectServer({ baseUrl: apiBase() })) connectProgress(apiBase());
+// The server, if there is one: who is signed in; My Workbooks and progress follow the login
+await Account.connect(apiBase());
+Session.followAccount(Account);
+let progress = null;
+Account.onChange(() => {
+  if (Account.user && !progress) progress = connectProgress(Account.baseUrl);
+  else if (!Account.user && progress) { progress.stop(); progress = null; }
+});
+if (Account.user) progress = connectProgress(Account.baseUrl);
+renderAccount();
 try {
   const file = params.get('open');
   if (file && /^[\w./-]+\.json$/.test(file) && !file.startsWith('/') && !file.includes('..')) {
     const r = await fetch(file, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`Could not load ${file}`);
     Session.openJSON(await r.json(), { origin: 'new' });
+  } else if (params.get('demo')) {
+    await Session.open('demo', params.get('demo'));
   } else {
-    await Session.open('demo', params.get('demo') || 'getting-started');
+    Session.newWorkbook();
+    if (!params.has('nosplash')) showSplash({ signedIn: !!Account.user, hasServer: Account.reachable });
   }
 } catch (e) {
   console.warn('Could not open the starting workbook:', e.message);
-  try { await Session.open('demo', 'getting-started'); } catch { Session.newWorkbook(); }
+  Session.newWorkbook();
 }
 renderBar();
 
 // Expose for debugging (and building circuits from the console)
-window.__QPP = { layout, EditorRegistry, DocumentStore, CircuitDocument, derivedDiagram, Session };
+window.__QPP = { layout, EditorRegistry, DocumentStore, CircuitDocument, derivedDiagram, Session, Account };

@@ -134,12 +134,17 @@ const BASIS = { '0': [1, 0], '1': [0, 1], '+': [_s2, _s2], '-': [_s2, -_s2], '�
  * Returns null if the label is not a basis label.
  */
 export function basisTensor(label, node) {
-  const v = BASIS[(label || '').trim()];
-  if (!v) return null;
-  const canonicalIsState = (node.totalOut === 1) !== !!(node.flip && node.flip.v);
+  // One basis symbol per leg: a two-leg state labelled "01" is |0⟩ ⊗ |1⟩ (left leg first), like the ket |01⟩
+  const legs = node.totalOut + node.totalIn;
+  const chars = [...(label || '').trim()];
+  if (!chars.length || chars.length !== Math.max(1, legs) || !chars.every(ch => BASIS[ch])) return null;
+  let col = [1];
+  for (const ch of chars) { const v = BASIS[ch], next = []; for (const a of col) for (const b of v) next.push(a * b); col = next; }
+  const isStateNow = node.totalIn === 0 && node.totalOut > 0;
+  const canonicalIsState = isStateNow !== !!(node.flip && node.flip.v);
   return canonicalIsState
-    ? Tensor.fromRows([[C.real(v[0])], [C.real(v[1])]])
-    : Tensor.fromRows([[C.real(v[0]), C.real(v[1])]]);
+    ? Tensor.fromRows(col.map(x => [C.real(x)]))
+    : Tensor.fromRows([col.map(x => C.real(x))]);
 }
 
 /**

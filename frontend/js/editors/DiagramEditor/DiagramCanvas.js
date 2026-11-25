@@ -24,7 +24,7 @@ import DiagramWire, { wireCurve, straightCurve, strokeCurve } from './DiagramWir
 import diagramToIR from '../../core/DiagramToIR.js';
 import { Clipboard, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates, describeLegs } from './Fragment.js';
 import DiagramDocument from './DiagramDocument.js';
-import { pullTautChecked, stringPaths, resample } from './PullTaut.js';
+import { pullTautChecked, stringPaths, resample, insertSnake, spanBetween } from './PullTaut.js';
 import { rulesFor, applyRewrite } from './Rewrites.js';
 import Highlight from '../../core/Highlight.js';
 
@@ -65,7 +65,12 @@ export default class DiagramCanvas {
     this.hover = null;     // { kind:'port', nodeId, dir, port } | { kind:'node'|'wire', ... }
     this.selectedPort = null; // { nodeId, dir, port } — a selected leg (view state)
     // Port indices can shift on any edit, so a selected leg does not survive one
-    this._onDocChange = () => { this.selectedPort = null; if (this._taut) this._endTaut(); this._emitHover(null); this.draw(); this._selectionChanged(); };
+    this._onDocChange = () => {
+      this.selectedPort = null; if (this._taut) this._endTaut(); this._emitHover(null);
+      // a circuit's own diagram is laid out afresh on every change: keep it in view until the user pans or zooms
+      if (this.doc.derivedFrom && this._fitted) this.fitToContent(); else this.draw();
+      this._selectionChanged();
+    };
     this.doc.onChange(this._onDocChange);
     this.wrapEl = document.createElement('div');
     this.wrapEl.className = 'diagram-canvas-wrap';
@@ -131,7 +136,8 @@ export default class DiagramCanvas {
     this.doc = doc;
     this.doc.onChange(this._onDocChange);
     this.gesture = null; this.hover = null; this.selectedPort = null;
-    if (doc.derivedFrom) this.fitToContent();  // generated layouts can be anywhere
+    // Show what is in it: fit now, or as soon as the panel has a size (generated layouts can be anywhere)
+    if (doc.nodes.size || doc.derivedFrom) { this._fitted = true; this.fitToContent(); }
     this.draw();
     this._selectionChanged();
   }
@@ -158,6 +164,11 @@ export default class DiagramCanvas {
       const node = this.nodes.get(nodeId);
       if (node && !node.type.variableArity) {
         this._showToast('This leg cannot be removed — you can choose it Thin or Thick', 'warn');
+        return;
+      }
+      const va = node && node.type.variableArity;
+      if (node && (va === 'out' || va === 'in') && (va === 'out' ? node.outputs : node.inputs) <= 1) {
+        this._showToast('A state or effect keeps at least one leg', 'warn');
         return;
       }
       if (node) {
@@ -189,6 +200,9 @@ export default class DiagramCanvas {
    */
   setArity(node, inputs, outputs) {
     inputs = Math.max(0, inputs); outputs = Math.max(0, outputs);
+    const va = node.type.variableArity;          // a state keeps no inputs and at least one output; an effect the reverse
+    if (va === 'out') { inputs = 0; outputs = Math.max(1, outputs); }
+    if (va === 'in') { outputs = 0; inputs = Math.max(1, inputs); }
     if (inputs === node.inputs && outputs === node.outputs) return;
     this.doc.pushUndo();
     while (node.inputs > inputs) this.doc.dropLeg(node, 'in');
@@ -532,38 +546,53 @@ export default class DiagramCanvas {
       if (!pieces.has(p)) pieces.set(p, []);
       pieces.get(p).push(n);
     }
+    // Everything below is in world units, so the overlay scales with the diagram like the nodes do
+    // (only the line keeps a minimum width of one screen pixel, so it never vanishes when zoomed out).
     const box = ns => {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const n of ns) { x0 = Math.min(x0, n.x - n.radius); x1 = Math.max(x1, n.x + n.radius); y0 = Math.min(y0, n.y - n.radius); y1 = Math.max(y1, n.y + n.radius); }
+      for (const n of ns) { const e = n.bounds(); x0 = Math.min(x0, e.x0); x1 = Math.max(x1, e.x1); y0 = Math.min(y0, e.y0); y1 = Math.max(y1, e.y1); }
       return { x0, y0, x1, y1 };
     };
+    const PX = 14, PY = 10;                       // outline margin around a layer's nodes
+    const PURPLE = 'rgba(197, 134, 192, 0.95)';
     ctx.save();
-    const pad = this.px(10);
     const order = [...layers.keys()].sort((a, b) => a - b);
-    let prev = null;
-    order.forEach((d, k) => {
+    const outlines = order.map(d => {
       const pieces = [...layers.get(d).values()];
       const b = box(pieces.flat());
+      return { pieces, b, o: { x0: b.x0 - PX, y0: b.y0 - PY, x1: b.x1 + PX, y1: b.y1 + PY } };
+    });
+    const left = Math.min(...outlines.map(l => l.o.x0));
+    // ⊗ and ∘ drawn as shapes (the glyphs come out tiny in most fonts), over a patch of background
+    const op = (kind, x, y) => {
+      const r = kind === '⊗' ? 8 : 6;
+      ctx.save();
+      ctx.fillStyle = '#1e1e1e'; ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = PURPLE; ctx.lineWidth = Math.max(1.6, this.px(1));
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+      if (kind === '⊗') {
+        const d = r * Math.SQRT1_2;
+        ctx.beginPath(); ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d); ctx.stroke();
+      }
+      ctx.restore();
+    };
+    outlines.forEach(({ pieces, b, o }, k) => {
       // the layer
-      ctx.strokeStyle = 'rgba(197, 134, 192, 0.85)'; ctx.lineWidth = this.px(1.5); ctx.setLineDash([this.px(6), this.px(4)]);
-      ctx.strokeRect(b.x0 - pad * 1.6, b.y0 - pad, (b.x1 - b.x0) + pad * 3.2, (b.y1 - b.y0) + pad * 2);
+      ctx.strokeStyle = 'rgba(197, 134, 192, 0.85)'; ctx.lineWidth = Math.max(1.5, this.px(1));
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(o.x0, o.y0, o.x1 - o.x0, o.y1 - o.y0);
       ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(197, 134, 192, 0.95)'; ctx.font = `${this.px(11)}px sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      uprightText(ctx, `${k + 1}`, b.x0 - pad * 1.6 + this.px(6), b.y1 + pad - this.px(7));
-      // ⊗ between the pieces side by side
-      const sorted = pieces.map(ns => ({ ns, b: box(ns) })).sort((p, q) => p.b.x0 - q.b.x0);
-      ctx.font = `bold ${this.px(15)}px serif`; ctx.textAlign = 'center';
-      for (let i = 1; i < sorted.length; i++) {
-        const l = sorted[i - 1].b, r = sorted[i].b;
-        uprightText(ctx, '⊗', (l.x1 + r.x0) / 2, (b.y0 + b.y1) / 2);
+      // its number, outside the outline at its lower left
+      ctx.fillStyle = PURPLE; ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      uprightText(ctx, `${k + 1}`, o.x0 - 5, o.y1 - 7);
+      // ⊗ in the gap between pieces side by side
+      const sorted = pieces.map(ns => box(ns)).sort((p, q) => p.x0 - q.x0);
+      for (let i = 1; i < sorted.length; i++) op('⊗', (sorted[i - 1].x1 + sorted[i].x0) / 2, (b.y0 + b.y1) / 2);
+      // ∘ in the gap between this layer and the one before it (below), at the layers' left edge
+      if (k > 0) {
+        const below = outlines[k - 1].o;
+        op('∘', left, (below.y0 + o.y1) / 2);
       }
-      // ∘ between this layer and the one before (below it)
-      if (prev) {
-        ctx.font = `${this.px(26)}px serif`; ctx.textAlign = 'center';
-        const y = (prev.y0 + b.y1) / 2, x = Math.min(prev.x0, b.x0) - pad * 3.4;
-        uprightText(ctx, '∘', x, y);
-      }
-      prev = b;
     });
     ctx.restore();
   }
@@ -955,18 +984,27 @@ export default class DiagramCanvas {
   /**
    * Show the wires being pulled taut (PullTaut.js). Nothing changes until
    * Apply; the scrubber runs the motion back and forth.
+   *
+   * With a selection, only it is pulled taut — with everything along the wires
+   * between selected pieces, so selecting the two ends of a stretch is enough
+   * — provided that holds some wiring (a cup, cap, swap or plain wire); what
+   * is outside stays as it is. Otherwise the whole diagram is pulled taut.
    */
   previewPullTaut() {
     if (this._taut) return;
     const after = new DiagramDocument('taut');
     after._restore(this.doc._snapshot());
     after.tensorOrder = this.doc.tensorOrder; after.sumIndices = [...(this.doc.sumIndices || [])];
-    const report = pullTautChecked(after);
+    const only = this.tautScope();
+    const report = pullTautChecked(after, { only });
     if (!report.ok) { this._showToast(report.why, 'warn'); return; }
+    report.selection = !!only;
     const N = 120;
     // Pair each string before with the same string after: by its ends and beads; strings
     // with only open ends look alike, so those are paired left to right
-    const beforePaths = stringPaths(this.doc), afterAll = stringPaths(after);
+    // (a part pulled taut: its strings after are found in what is left of it, plus the bends made for it)
+    const onlyAfter = only && new Set([...[...only].filter(id => after.nodes.has(id)), ...report.added]);
+    const beforePaths = stringPaths(this.doc, { only }), afterAll = stringPaths(after, { only: onlyAfter });
     const group = list => { const g = new Map(); for (const p of list) { if (!g.has(p.key)) g.set(p.key, []); g.get(p.key).push(p); } for (const v of g.values()) v.sort((a, b) => a.points[0].x - b.points[0].x); return g; };
     const bG = group(beforePaths), aG = group(afterAll);
     const match = new Map();
@@ -1013,6 +1051,38 @@ export default class DiagramCanvas {
     }
     this._showTautBar();
     this._playTaut(1);
+  }
+
+  /**
+   * Insert a snake into the selected wire (Y): the yanking equation read
+   * backwards. A selected plain-wire node stands for its wire. One undo step.
+   */
+  insertSnake() {
+    let w = this.wires.filter(x => x.selected);
+    if (w.length !== 1) {
+      const sel = this.selectedNodes();
+      const n = sel.length === 1 && sel[0].type.key === 'identity' ? sel[0] : null;
+      w = n ? [this.doc.wireOnPort(n.id, 'out', 0) || this.doc.wireOnPort(n.id, 'in', 0)].filter(Boolean) : [];
+    }
+    if (w.length !== 1) { this._showToast('Insert snake: click one wire first, then press Y', 'warn'); return null; }
+    this.doc.pushUndo();
+    const made = insertSnake(this.doc, w[0]);
+    if (!made.ok) { this.doc._undoStack.pop(); this._showToast(made.why, 'warn'); return null; }   // (left as it was: no undo step)
+    this._deselectAll();
+    this._commit();
+    this._selectionChanged();
+    this._showToast('Snake inserted (4.8): a cap and a cup, equal to the plain wire', 'info');
+    return made;
+  }
+
+  /**
+   * The part of the diagram T pulls taut: the selection, filled in along the
+   * wires between selected pieces (spanBetween), if that holds any wiring
+   * (a cup, cap, swap or plain wire); else null — all of it.
+   */
+  tautScope() {
+    const span = spanBetween(this.doc, this.selectedNodes().map(n => n.id));
+    return [...span].some(id => ['cup', 'cap', 'swap', 'identity'].includes(this.nodes.get(id).type.key)) ? span : null;
   }
 
   /** Fit the view to two diagrams at once (the preview's start and end). */
@@ -1102,11 +1172,19 @@ export default class DiagramCanvas {
     const ease = x => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
     const t = ease(T.t);
     const saved = new Map();
-    const place = (n, x, y) => { if (!saved.has(n)) saved.set(n, { x: n.x, y: n.y }); n.x = x; n.y = y; };
-    // Nodes in both: slide between their places (anchors nudged, ends aligned)
+    const place = (n, x, y) => { if (!saved.has(n)) saved.set(n, { x: n.x, y: n.y, offsets: n.portXOffsets }); n.x = x; n.y = y; };
+    // A bend's legs as offsets from its middle (its width can change: Pull taut re-fits bends to their legs)
+    const legOffsets = n => (n.portXOffsets && n.portXOffsets.length === 2 ? n.portXOffsets
+      : [0, 1].map(i => (n.type.shape === 'cup' ? n.getOutputPort(i) : n.getInputPort(i)).x - n.x));
+    // Nodes in both: slide between their places (anchors nudged, ends aligned), bends widening as they go
     for (const [id, n] of before.nodes) {
       const m = after.nodes.get(id);
-      if (m && !T.morphNodes.has(id)) place(n, n.x + (m.x - n.x) * t, n.y + (m.y - n.y) * t);
+      if (!m || T.morphNodes.has(id)) continue;
+      place(n, n.x + (m.x - n.x) * t, n.y + (m.y - n.y) * t);
+      if (n.isBend && n.isBend()) {
+        const a = legOffsets(n), b = legOffsets(m);
+        if (a.some((o, i) => Math.abs(o - b[i]) > 0.5)) n.portXOffsets = a.map((o, i) => o + (b[i] - o) * t);
+      }
     }
     for (const [id, m] of after.nodes) {
       const n = before.nodes.get(id);
@@ -1161,7 +1239,7 @@ export default class DiagramCanvas {
         if (t > 0.98) m.draw(ctx);              // until then the moving string draws its shape
       } else alpha(t, () => m.draw(ctx));
     }
-    for (const [n, p] of saved) { n.x = p.x; n.y = p.y; }
+    for (const [n, p] of saved) { n.x = p.x; n.y = p.y; n.portXOffsets = p.offsets; }
   }
 
   _showTautBar() {
@@ -1173,7 +1251,7 @@ export default class DiagramCanvas {
     if (r.beadsTransposed) parts.push(`${r.beadsTransposed} transposed`);
     const label = document.createElement('span');
     label.className = 'taut-label';
-    label.textContent = `Taut: ${parts.join(' · ') || 'straightened'} · = ✓`;
+    label.textContent = `Taut${r.selection ? ' (the selection)' : ''}: ${parts.join(' · ') || 'straightened'} · = ✓`;
     label.title = `${r.removed} bend(s), crossing(s) or plain wire(s) pulled out; ${r.beadsTransposed} box(es) slid round a bend and came out transposed. Checked equal to the original.`;
     const play = document.createElement('button'); play.className = 'taut-btn'; play.title = 'Play again';
     play.addEventListener('click', () => { T.t = T.t > 0.5 ? 0 : T.t; this._playTaut(1); });
@@ -1475,6 +1553,7 @@ export default class DiagramCanvas {
       return;
     }
     if ((e.key === 't' || e.key === 'T') && !mod && !e.altKey) { e.preventDefault(); this.previewPullTaut(); return; }
+    if ((e.key === 'y' || e.key === 'Y') && !mod && !e.altKey) { e.preventDefault(); this.insertSnake(); return; }
     if ((e.key === 's' || e.key === 'S') && !mod && !e.altKey) {
       const hs = this._slideHandles();
       if (hs.length) { e.preventDefault(); this.slide(hs[0].node, hs[0].opt); this._selectionChanged(); }

@@ -5,8 +5,8 @@
  */
 export const CHAPTERS = [
   { n: 3, title: 'Processes as diagrams', page: 'ch03.html' },
-  { n: 4, title: 'String diagrams' },
-  { n: 5, title: 'Hilbert space from diagrams' },
+  { n: 4, title: 'String diagrams', page: 'ch04.html' },
+  { n: 5, title: 'Hilbert space from diagrams', page: 'ch05.html' },
   { n: 6, title: 'Quantum processes' },
   { n: 7, title: 'Quantum measurement' },
   { n: 8, title: 'Picturing classical-quantum processes' },

@@ -110,17 +110,17 @@ Sources: Dirac 1939; Nielsen & Chuang §2.1.
 - no-cloning ↔ Wootters & Zurek 1982 and Dieks 1982;
 - teleportation ↔ Bennett et al. 1993; Nielsen & Chuang §1.3.7.
 
-**Exercises:**
-1. ★ *(starter: a snake)* Prove the yanking equation with Pull taut, and with explicit steps.
-2. ★ Bend f's input round to make a state, then bend it back (process–state duality).
-3. ★ Slide f round a cap. Confirm that fᵀ appears, and compare the two matrices in Numbers.
-4. ★ Draw f, fᵀ, f†, f̄ and check (fᵀ)ᵀ = f and f̄ = (f†)ᵀ.
-5. ★★ Draw tr(f) with a cup and a cap. Prove tr(g∘f) = tr(f∘g) by sliding.
-6. ★★ Partial trace of a two-wire process. Generate its Dirac form and match it to Tr_B.
-7. ★★ Prove (g∘f)† = f†∘g† and (f⊗g)† = f†⊗g†.
-8. ★★ Assuming U and V are unitary, prove that U⊗V and V∘U are unitary.
-9. ★★★ Teleportation, pure and post-selected (§4.4.4). Build it with a Bell effect and a correction, and prove it is a wire up to a number.
-10. ★★★ The cup is not separable (§4.1.1). Give the diagrammatic argument, then confirm it numerically: the cup's matrix has rank 2.
+**Exercises (as built, 2026-11-22; changed from the first plan after checking PQP):**
+1. ★ The yanking equations: pull a snake taut; prove the loop equation (4.10) from (4.8), (4.9). In PQP the snakes are axioms (§4.1.3, Thm 4.8), so they are not "proved"; adapted from PQP Ex. 4.12.
+2. ★ Process–state duality: bend f into a state and back (Thm 4.8; compare Ex. 4.9).
+3. ★ Sliding round a cap: the half of Prop. 4.30 PQP leaves out.
+4. ★ The quartet: Mᵀ, M†, M̄ of a box with numbers, read in Numbers (Defs 4.23, 4.42).
+5. ★★ tr(g∘f) = tr(f∘g) by sliding (Prop. 4.35).
+6. ★★ As if time flows backwards, (4.65). This replaces the partial-trace exercise, which needs matrices (moved to ch. 5, Ex. 5.4(c)).
+7. ★★ Positive processes: g†∘g is positive and self-adjoint; a projector |+⟩⟨+| (Defs 4.60, 4.69, (4.52)). This replaces "(g∘f)† = f†g†", which PQP stipulates ((4.28), Def. 4.97).
+8. ★★ Unitaries compose (Prop. 4.57), assuming U and V unitary.
+9. ★★★ Teleportation (§4.4.4, (4.67)): an error and Bob's fix give ψ *exactly* (PQP's cups are unnormalised); post-selection; the formula (adapted from Ex. 4.90).
+10. ★★★ The cup is not separable: Prop. 4.74 on paper (§4.4.1, not §4.1.1); Schmidt ranks in Numbers.
 
 ---
 
@@ -147,17 +147,17 @@ Sources: Dirac 1939; Nielsen & Chuang §2.1.
 
 Sources: Nielsen & Chuang §2.1–2.2; Watrous ch. 1.
 
-**Exercises:**
-1. ★ Read off one matrix entry of a box by sandwiching it between a basis effect and a basis state. Check it against Numbers.
-2. ★ Prove Σᵢ|i⟩⟨i| = 1 (a sum in a proof).
-3. ★ Look at H, X, Z and CNOT in Numbers. Which are unitary, and why?
-4. ★ Compare the matrix of f⊗g with those of f and g (the Kronecker product).
-5. ★★ Write the cup and the cap as matrices, then as vectors through process–state duality.
-6. ★★ The X basis: build |±⟩ with H and show it is orthonormal.
-7. ★★ Build the four Bell states from circuits, and prove they are orthonormal.
-8. ★★ Classical logic as linear maps (§5.3.4): CNOT as XOR, the Toffoli gate as reversible AND.
-9. ★★★ Show that f†∘f is self-adjoint and positive: give a diagrammatic proof, and inspect the matrix.
-10. ★★★ The checker uses random substitution. Explain why a pass is evidence but not proof, and how completeness (§5.4.1) bears on that. Find an equation whose check can fail, and read its counterexample.
+**Exercises (as built, 2026-11-22; changed from the first plan after checking PQP):**
+1. ★ Matrix entries by sandwiching (Def. 5.16, (5.6)): row from the output, column from the input.
+2. ★ The resolution of the identity (Thm 5.31, a theorem in PQP) as a Σ diagram, and the circle = 2 (Cor. 5.33); why it needs a basis.
+3. ★ ⊗ is Kronecker, left wire first (Thm 5.53; adapted from Ex. 5.54).
+4. ★ The trace adds up the diagonal ((5.26)), and the partial trace's diagonal blocks.
+5. ★★ Cups and caps as matrices; a box bent into a state (Rem. 5.57; adapted from Ex. 5.58).
+6. ★★ The X basis from H, with H given by its matrix (PQP defines H from the X basis, Def. 5.91, so the other way round would be circular).
+7. ★★ The Bell basis from H then CNOT, in PQP's order B₀ = Φ⁺, B₁ = Ψ⁺, B₂ = Φ⁻, B₃ = Ψ⁻ ((5.50); adapted from Ex. 5.97).
+8. ★★ CNOT as COPY then XOR ((5.48), §5.3.5; adapted from Ex. 5.86); the Toffoli gate, which goes beyond PQP.
+9. ★★★ Self-adjoint is not positive: positivity isn't visible in the entries (p. 201) but is in the eigenvalues (Thm 5.71, Prop. 5.44). This replaces "which gates are unitary", where every answer was yes.
+10. ★★★ What a check is worth: a failing symbolic proof and a passing concrete one; completeness (Thm 5.104, Selinger), and why the random numbers are complex (Thm 5.105).
 
 ---
 

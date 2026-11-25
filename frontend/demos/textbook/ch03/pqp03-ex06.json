@@ -228,7 +228,8 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "circ-2"
+       "docId": "circ-2",
+       "autoGenerate": false
       }
      }
     ]
@@ -241,8 +242,8 @@
   "number": "3.6",
   "title": "A circuit is a diagram",
   "level": 2,
-  "statement": "The Circuit Editor builds circuits from gates; its PQP diagram is shown below it with the ∘⊗ layers switched on. (The CNOT is drawn as a green and a red dot joined by a line — a picture PQP explains in Chapter 9. For now, treat the pair as one box with two inputs and two outputs.)\n\n- (a) Write the whole circuit, starting state included, as one formula using ⊗ and composition, in the Dirac Formula Editor, and press **Verify**. Remember that composition is written right to left: $BA$ means *A first*.\n- (b) Add a gate in a new column of the circuit and extend your formula to match.\n- (c) PQP Theorem 3.22 says a diagram is a circuit exactly when it has no directed cycles. Describe a diagram that is not a circuit.",
-  "done": "Verify shows ✓ Equivalent for your formula, before and after (b).",
+  "statement": "The Circuit Editor builds circuits from gates; its PQP diagram is shown below it with the ∘⊗ layers switched on. (The CNOT is drawn as a green and a red dot joined by a line — a picture PQP explains in Chapter 9. For now, treat the pair as one box with two inputs and two outputs.)\n\n- (a) Write the whole circuit, starting state included, as one formula using ⊗ and composition, in the Dirac Formula Editor, and press **Verify**. Remember that composition is written right to left: $BA$ means *A first*.\n- (b) Add a gate in a new column of the circuit and extend your formula to match.\n- (c) PQP Theorem 3.22 says a diagram is a circuit exactly when it has no directed cycles. Describe a diagram that is not a circuit.\n- (d) Set the circuit's **⊗ order** to *Top wire last (Qiskit)*: the top wire is now the *last* tensor factor. Press **Verify** on your formula. Does it still check? Explain why it might (write out the state after the CNOT and swap its two wires). Then change the circuit so that the order matters, and write a formula that verifies in this order but would not in the other.",
+  "done": "Verify shows ✓ Equivalent for your formula before and after (b); and for (d), in Qiskit order, for a formula that the other order would reject.",
   "book": "textbook/ch03.html#ex-3-6",
   "checks": [
    {
@@ -254,11 +255,24 @@
    {
     "kind": "formula",
     "doc": "Two gates",
-    "label": "(a, b) Your formula is the whole circuit, as it is now"
+    "label": "(a, b) A formula of yours is the whole circuit, as it is now"
+   },
+   {
+    "kind": "circuit",
+    "doc": "Two gates",
+    "order": "little-endian",
+    "label": "(d) The circuit is set to Top wire last (Qiskit)"
+   },
+   {
+    "kind": "formula",
+    "doc": "Two gates",
+    "orderMatters": true,
+    "label": "(d) A formula of yours verifies in this order, and the other order would reject it"
    }
   ],
   "ungraded": [
-   "(c) a diagram that is not a circuit"
+   "(c) a diagram that is not a circuit",
+   "(d) why your formula may still check in the other order"
   ]
  }
 }

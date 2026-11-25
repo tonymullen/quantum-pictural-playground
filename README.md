@@ -19,6 +19,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 
 ### The textbook
 - **Learning Quantum Picturalism** (`frontend/textbook/`, linked from the app bar as 📖 Textbook): a tutorial course following PQP chapter by chapter from Chapter 3, written for the Playground. Chapter 3 is done; the curriculum for the rest is in `docs/curriculum-outline.md`
+- **Chapters written**: 3 (Processes as diagrams), 4 (String diagrams) and 5 (Hilbert space from diagrams), each with demos, ten exercise starters with Submit checks, and hints. PQP citations were checked against the PDF, and every exercise was checked against what PQP actually states
 - **Figures are live**: drawn from the demo workbooks by the app's own drawing code. **Exercise statements** come from their starter workbooks, so the book and the app always agree; the book adds graded hints (no solutions)
 - **Two notations** boxes connect the pictures to Dirac notation (and later density matrices) term by term, each correspondence cited; every citation was checked against its source (`textbook/js/bib.js`, `textbook/references.html`)
 - **Exercise starters**: one workbook per exercise (Demos ▸ Textbook ▸ Chapter N ▸ Exercises), with an **Exercise Area** showing the task. A proof can be an exercise **goal**: its given first and last steps are locked, and it is solved when every step checks, the chain proves the goal's relation (= is not met by ≈), there are enough steps in between, and each step names its rule
@@ -31,7 +32,27 @@ can be split, merged, resized, and assigned an arbitrary editor type.
   - a proof of the student's own, using only symbols or a concrete piece, checks.
 
   Explanations and proofs on paper are listed as not checked (`ungraded`)
+- **Your work and progress** (signed in): an exercise keeps its own work. Your first change to a starter saves a copy to My Workbooks, "3.8 … (my work)", and later changes save to it a moment after you make them. Opening the exercise again opens your copy, whether from the Demos, the book's starter link or a reload. **Start over** puts the starter back. The Exercise Area also shows what the server has recorded: "✓ Solved Nov 22", or your last submission and the checks it still lacked, and the hints you opened (`js/core/MyProgress.js`). Signed out, it suggests logging in to keep both
 - **Activity**: opening a hint or a starter, solving an exercise and each Submit (with its score) are recorded as events (`js/core/Activity.js`). With a backend, they are sent to it in batches (`js/core/ProgressSync.js`; kept and retried if a send fails) and kept as the student's **progress** on their user record: each exercise opened, hints seen, submissions and best score, and when it was solved (see `backend/README.md`)
+
+### Starting, signing in, and classes
+- **Landing**: the app opens on a new, empty workbook, under a welcome splash (after Blender's) that fades on the first mouse move, key or click. Pointers to the demos, the textbook and logging in are on the splash. A `?demo=<id>` or `?open=<file>` link opens that workbook instead, with no splash. `?nosplash` also skips it.
+- **Log in** (app bar, when the server is running): any email address with the password `password` during development. There are no external sign-in providers yet. The first login creates the account. While you are signed in, My Workbooks and your exercise progress are kept on the server (`js/core/Account.js`, `js/ui/LoginDialog.js`)
+- **👥 Classes** (a panel, `js/editors/ClassesPanel/`):
+  - Teachers create classes, and the creator becomes the class's instructor. A teacher is an account with the instructor role, granted with `npm run teacher -- <email>` in `backend/`. Other accounts can only join classes.
+  - The instructor chooses how students join: **with the class code** (students enter it under *Join a class*; *New code* replaces it), or **only by the instructor, by email**. Adding by email works in either mode.
+  - An address that hasn't logged in yet is invited, and joins the class at its first login.
+  - Instructors see the roster, invitations, and a students × exercises table: ✓ solved, ◐ submitted, · opened, with hints and scores on hover. They can remove students and withdraw invitations.
+  - **A student's page**: click a student's name. It shows every textbook exercise, chapter by chapter: status, when it was solved, submissions and best score, what the last submission still lacked, hints opened, and when they were last active.
+  - **Open their work**: opens the student's saved copy of an exercise, read-only ("a student's work, read-only" in the app bar). Changes aren't saved to it, Submit checks it without recording anything, and **← Back to the class** returns to their page. Only exercise copies can be opened; a student's other workbooks stay private.
+  - Students see the class, its assignments and its instructors, and can leave.
+  - **Assignments**: teachers write exercises of their own and assign them to a class (below). Students open them from the class; their work saves itself and their submissions are recorded, as for the textbook's exercises. Instructors see them in the progress table (A1, A2, …) and on each student's page, and can **Preview** or **Withdraw** each one.
+- **Writing an exercise** (teachers; `js/editors/ExercisePanel/ExerciseAuthor.js`, `js/core/ExerciseAuthoring.js`): in any workbook's Exercise Area, **✎ Make this workbook an exercise**, or **✎ Make my own version** of a textbook exercise. The Exercise Area becomes a form:
+  - title, level, the task (with a live preview), "you're done when", and the parts the computer doesn't check;
+  - **checks**, from a menu: a diagram is a given value (**Capture from the diagram** takes it from your own answer, optionally with the pieces it must be built from), a proof gets from its first step to its last (a goal), a proof checks, a Dirac formula is written, a matrix's properties, a circuit's gates, a new proof of the student's own. Renaming a document renames it in the checks;
+  - **the starter**: save the workbook as it is now as what students get, then solve it yourself in the same workbook;
+  - **Try them** runs every check on your answer (each should pass) and on the starter (each should fail);
+  - **Assign** to one of your classes, and **Update** it there later. **Preview as a student** shows the Exercise Area as students will see it.
 
 ### Workbooks
 - **A workbook** is what you save: its circuits, diagrams and proofs, the links between them, and the panel layout (with each panel's state)
@@ -54,7 +75,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Symbolic diagrams** (boxes f, states ψ, phases α, α+β, 2α−π/2 …) checked by random substitution — a pass is overwhelming evidence, a fail is a definite counterexample
 - **Assumptions** — "for causal Φ", "U unitary", "V an isometry": the checker samples values satisfying them (causality is linear, so a random causal map is a random point of exactly that set)
 - **Sums** Σᵢ over a basis, drawn as in PQP
-- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity**, **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
+- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
 - **Rewrite by copy and paste** — ＋ Step, select the region to rewrite, Cmd+V the replacement (from any diagram or step): wires reconnect in order, and the step is checked
 
 <table><tr>
@@ -76,7 +97,8 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Bottom-to-top flow** (PQP convention): inputs from below, outputs above.
   "↑ time" indicator in the canvas corner.
 - **No tool modes** — drag port handles to wire, drag nodes to move, 🗑 deletes the selection. Pan (Alt+drag), Zoom (scroll).
-- **Inspector** — edit the selected node's label/phase and its number of input/output legs. Labels may be typed in LaTeX, previewed as you type and stored as Unicode (`js/core/LatexSymbols.js`): `\psi` → ψ, `\pi/2` → π/2, `1/\sqrt{2}` or `\frac{1}{\sqrt{2}}` → 1/√2, `f_1` → f₁, `U^\dagger` → U†
+- **Names**: ✎ beside a diagram, circuit or proof menu renames it in place; Enter keeps the new name and Escape the old one. **＋ New** opens the same box, with a name suggested. Names are unique within a kind, so a duplicate is refused. A circuit's diagram is named after the circuit and follows its renames. In an exercise, the documents its checks refer to keep their names: their ✎ is disabled and its tooltip says why (`js/ui/InlineRename.js`)
+- **Inspector** — edit the selected node's label/phase and its number of input/output legs. States and effects can have several legs too: PQP draws a state of several systems as one wide triangle (Def. 4.2). A basis label then has one symbol per leg, so `01` is |01⟩. Labels may be typed in LaTeX, previewed as you type and stored as Unicode (`js/core/LatexSymbols.js`): `\psi` → ψ, `\pi/2` → π/2, `1/\sqrt{2}` or `\frac{1}{\sqrt{2}}` → 1/√2, `f_1` → f₁, `U^\dagger` → U†
 - **Spider legs** — wires between two spiders are legs (direction-free, by flexsymmetry): drawn straight between the dots, added on demand, and removed together with the wire
 - **Phase/label editing** — double-click any node
 - **Palette sidebar**, **multiple diagrams**, **undo/redo** (Cmd/Ctrl+Z)
@@ -160,7 +182,7 @@ docs/                     # design notes and README images
 
 ```
 js/
-├── app.js                            # Boot: register editors, app bar, open the Getting started demo
+├── app.js                            # Boot: register editors, app bar, account; a new workbook under the splash
 ├── workbooks/
 │   ├── Workbook.js                   # Workbook format: capture / open (documents + layout)
 │   ├── WorkbookStores.js             # Demos (read-only), My Workbooks (browser storage; server stub)
@@ -302,11 +324,12 @@ Two independent settings:
 | Setting | Where | Options | Changes the maths? |
 |---|---|---|---|
 | **View** — which way time flows | each Diagram Editor panel | PQP (↑), Top-down (↓), Circuit (→), Algebraic (←, as in Wood, Biamonte & Cory: reads like the formula) | No — drawing only |
-| **⊗ order** — which wire is the first tensor factor | each document (diagram or circuit) | First wire first (Nielsen & Chuang, PQP) · First wire last (Qiskit, Quirk) | Yes — Dirac output and verification follow it |
+| **⊗ order** — which wire is the first tensor factor | each document (diagram or circuit) | Top wire first (Nielsen & Chuang, PQP) · Top wire last (Qiskit, Quirk); a Diagram Editor in a PQP view says *Left wire* | Yes — Dirac output and verification follow it |
 
 Documents are stored in the PQP frame; a view is a rotation/reflection of
-it, so changing the view can never change a diagram's meaning. "First wire"
-means leftmost in the PQP view (topmost in the Circuit and Algebraic views).
+it, so changing the view can never change a diagram's meaning. The first wire
+is the leftmost in the PQP views and the topmost in the Circuit and Algebraic views (and in the Circuit Editor);
+the menus name it by where it is in the current view.
 A diagram generated from a circuit takes the circuit's ⊗ order. The Dirac
 editor shows the order of the document it is linked to.
 

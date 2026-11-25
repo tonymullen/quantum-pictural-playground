@@ -36,7 +36,8 @@ export default class DiagramToolbar {
       b.className = 'diagram-tool-btn'; b.textContent = text; b.title = title;
       b.addEventListener('click', fn); utilGroup.appendChild(b); return b;
     };
-    if (callbacks.pullTaut) mk('⟿', 'Pull taut (T): straighten the wires — snakes and crossings go, boxes slide round bends (a preview first)', () => callbacks.pullTaut());
+    if (callbacks.pullTaut) mk('⟿', 'Pull taut (T): straighten the wires — snakes and crossings go, boxes slide round bends (a preview first). Select some cups, caps or wires first to pull only those taut', () => callbacks.pullTaut());
+    if (callbacks.insertSnake) mk('∿', 'Insert snake (Y): put a cap and a cup into the selected wire — the yanking equation (4.8) backwards', () => callbacks.insertSnake());
     if (callbacks.copy) mk('⧉', 'Copy the selected nodes (Cmd+C) — paste into any diagram', () => callbacks.copy());
     if (callbacks.paste) mk('📋', 'Paste (Cmd+V). With a matching selection, replaces it; Shift-click or Shift+Cmd+V pastes beside', e => callbacks.paste(e));
     const deleteBtn = document.createElement('button');

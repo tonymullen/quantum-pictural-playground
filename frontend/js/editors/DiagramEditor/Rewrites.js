@@ -3,6 +3,7 @@
  *
  *   spider fusion        two connected spiders of one colour → one; phases add   (PQP 8.1)
  *   identity             a phase-free spider with one input and one output → a wire
+ *   identity box         a Wire node (the identity process 1_A drawn as a box) → a plain wire  (PQP 3.4)
  *   H–H                  two Hadamards in a row → a wire (H is self-inverse)
  *   colour change        Z(α) ↔ X(α) with H on every leg  (and back)            (PQP 9.2)
  *   π-copy               X(π) through Z(α): Z(−α) with X(π) on every other leg  (PQP 9.4)
@@ -162,6 +163,18 @@ const RULES = [
       return n && isSpider(n) && n.inputs === 1 && n.outputs === 1 && isZeroPhase(phaseOf(n.label)) ? { n } : null;
     },
     apply(doc, { n }) { const id = bypass(doc, n); return { nodes: id ? [id] : [] }; },
+  },
+  {
+    // PQP (3.4) and Def. 3.8(b): an identity box connected to another box vanishes
+    id: 'identity-box', name: 'Remove identity box (3.4)', ref: 'an identity box joined to other boxes vanishes (PQP 3.4, Def. 3.8(b))',
+    match(doc, sel) {
+      const n = sel.length === 1 && sel[0];
+      if (!n || n.type.key !== 'identity') return null;
+      const wi = doc.wireOnPort(n.id, 'in', 0), wo = doc.wireOnPort(n.id, 'out', 0);
+      // both ends joined to something else (with an open end, the box is the diagram's own wire)
+      return wi && wo && wi.fromNodeId !== n.id && wo.toNodeId !== n.id ? { n } : null;
+    },
+    apply(doc, { n }) { bypass(doc, n); return { nodes: [] }; },
   },
   {
     id: 'hh', name: 'Cancel H·H', ref: 'H is self-inverse',

@@ -19,7 +19,7 @@ import circuitToDirac from '../js/core/CircuitToDirac.js';
 import { circuitTensor, circuitChannel } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
-import { pullTautChecked, planPullTaut } from '../js/editors/DiagramEditor/PullTaut.js';
+import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
 import { rulesFor, applyRewrite } from '../js/editors/DiagramEditor/Rewrites.js';
 import CircuitDocument from '../js/editors/CircuitEditor/CircuitDocument.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
@@ -33,7 +33,9 @@ import { DemoStore, LocalWorkbookStore } from '../js/workbooks/WorkbookStores.js
 import { parseScalarLabel } from '../js/core/ScalarLabel.js';
 import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
+import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
 import { gradeExercise } from '../js/core/ExerciseGrader.js';
+import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
 import { copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
 const out = document.getElementById('out');
@@ -137,7 +139,7 @@ log('\n=== F3: Shape mismatch (cup formula vs cap diagram) ===');
 }
 
 // --- F4: Example generates exactly, no scalar ---
-log('\n=== F4: Example → CNOT ⊗ ⟨Φ⁺| ⊗ H, no prefactor ===');
+log('\n=== F4: Example → 1/√2 · (CNOT ⊗ Σᵢ⟨ii| ⊗ H): the cap stays PQP’s cap ===');
 {
   const { doc } = makeExample();
   const r = diagramToDirac(doc);
@@ -146,7 +148,8 @@ log('\n=== F4: Example → CNOT ⊗ ⟨Φ⁺| ⊗ H, no prefactor ===');
   assert(r.latex !== '', 'Parseable latex produced');
   assert(r.latex.includes('otimes'), 'Components joined with ⊗');
   assert(r.latex.includes('langle'), 'Cap component uses bra (langle)');
-  assert(!r.latex.includes('cdot'), 'No scalar prefactor (no \\cdot)');
+  // two phase-free spiders are CNOT/√2; the cap is Σᵢ⟨ii| exactly, not √2⟨Φ⁺|, so the 1/√2 shows up front
+  assert(r.latex.startsWith('\\frac{1}{\\sqrt{2}} \\cdot') && r.latex.includes('\\sum_{i} \\langle ii|'), 'The cap is written Σᵢ⟨ii|, and the spiders’ 1/√2 is a prefactor');
 }
 
 // --- F5: Round-trip on every concrete fixture ---
@@ -1866,6 +1869,15 @@ log('\n=== K1: Rewrite rules on a selection ===');
   d = new DiagramDocument('hh');
   const h1 = addN(d, NT.HADAMARD, 100, 200), h2 = addN(d, NT.HADAMARD, 100, 120); w(d, h1, 0, h2, 0);
   assert(go(d, [h1], 'hh').ok && desc(d) === 'identity', 'H·H = a wire');
+  // An identity box (a Wire node) between two boxes vanishes (PQP 3.4); one with an open end is not offered
+  d = new DiagramDocument('idbox');
+  const ps = addN(d, NT.STATE, 100, 300, { label: 'ψ' }), pw = addN(d, NT.IDENTITY, 100, 220), pf = addN(d, NT.MORPHISM, 100, 140, { label: 'f' });
+  w(d, ps, 0, pw, 0); w(d, pw, 0, pf, 0);
+  r = go(d, [pw], 'identity-box');
+  assert(r.ok && r.relation === '=' && desc(d) === 'morphism(f) state(ψ)' && d.wires.length === 1, `An identity box between ψ and f vanishes (=): ${desc(d)}`);
+  d = new DiagramDocument('idopen');
+  const os = addN(d, NT.STATE, 100, 300, { label: 'ψ' }), ow = addN(d, NT.IDENTITY, 100, 220); w(d, os, 0, ow, 0);
+  assert(!rulesFor(d, [ow.id]).some(x => x.id === 'identity-box'), 'An identity box with an open end (the diagram’s own output wire) is not offered');
   // colour change there and back
   d = new DiagramDocument('cc');
   const zc = addN(d, NT.Z_SPIDER, 100, 200, { label: 'α', inputs: 1, outputs: 2 });
@@ -2112,6 +2124,15 @@ log('\n=== X10: The exercise grader ===');
   }
   assert(withChecks === all.length && startUnsolved === withChecks, `All ${withChecks} exercises have checks, and none passes any on the untouched starter`);
 
+  // Where the student writes the formula, the starter's Dirac editor opens empty (nothing generated)
+  for (const id of ['pqp03-ex06', 'pqp03-ex08']) {
+    const leaves = [];
+    const walk = n => n.type === 'split' ? n.children.forEach(walk) : leaves.push(n);
+    walk((await demos.load(id)).layout);
+    const d = leaves.find(l => l.editorType === 'Dirac Formula Editor');
+    assert(d && d.state.autoGenerate === false && !d.state.text, `${id}: the Dirac editor starts empty, without the generated answer`);
+  }
+
   // 3.1: the right column passes; the wrong order does not
   let wb = await demos.load('pqp03-ex01'); openWorkbookDocuments(wb);
   column(named('diagram', 'My diagram'), [[NT.STATE, 'π'], [NT.MORPHISM, 'f'], [NT.EFFECT, 'ψ']]);
@@ -2136,11 +2157,175 @@ log('\n=== X10: The exercise grader ===');
   g = grade(wb.exercise);
   assert(!g.results[0].ok && /first step/.test(g.results[0].detail), `3.5: removing the 2 from D₁ does not: ${g.results[0].detail}`);
 
+  // 3.6 (d): in Qiskit order, the Bell formula still verifies but cannot tell the orders apart; H then X on top can
+  wb = await demos.load('pqp03-ex06'); openWorkbookDocuments(wb);
+  const circ = named('circuit', 'Two gates');
+  const bellF = '\\operatorname{CNOT} (H \\otimes I) |00\\rangle';
+  circ.setTensorOrder('little-endian');
+  g = grade(wb.exercise, [{ docId: circ.id, text: bellF }]);
+  assert(g.results[2].ok && !g.results[3].ok && /both ⊗ orders/.test(g.results[3].detail), `3.6 (d): the Bell formula is not enough: ${g.results[3].detail}`);
+  circ.setCell(2, 0, { gate: 'H' }); circ.setCell(3, 0, { gate: 'X' });
+  const qiskitF = new SyncController(circ).generateDirac().latex;
+  g = grade(wb.exercise, [{ docId: circ.id, text: qiskitF }]);
+  assert(g.passed === g.total, `3.6: with H then X on the top wire, a Qiskit-order formula passes everything (${g.passed}/${g.total})`);
+  assert(circ.tensorOrder === 'little-endian', 'and grading did not touch the student’s circuit');
+
   // 3.8: formulas count from the linked editor or the saved list; ⊗ and side-by-side forms are told apart
   wb = await demos.load('pqp03-ex08'); openWorkbookDocuments(wb);
   g = grade(wb.exercise, [{ docId: named('diagram', 'A').id, text: '\\langle 0|X|1\\rangle' },
     { docId: null, text: '(H|0\\rangle) \\otimes |1\\rangle' }, { docId: null, text: '\\langle 1|X|1\\rangle' }]);
   assert(g.results.map(r => r.ok).join() === 'true,true,false,false', `3.8: A and B-with-⊗ pass, the rest not yet: ${g.results.map(r => r.ok ? '✓' : '✗').join('')}`);
+}
+
+log('\n=== X11: Verify follows the circuit\'s ⊗ order ===');
+{
+  const mk = (cells, order) => { const c = new CircuitDocument('t', 2); for (const [t, q, g] of cells) c.setCell(t, q, { gate: g }); c.setInput(0, '0'); c.setInput(1, '0'); c.setTensorOrder(order); return c; };
+  const ok = (c, f) => SyncController.check(c, f).exact;
+  const x = o => mk([[0, 0, 'X']], o);
+  assert(ok(x('big-endian'), '(X \\otimes I)|00\\rangle') && !ok(x('big-endian'), '(I \\otimes X)|00\\rangle'), 'Top wire first: X on the top wire is X ⊗ I');
+  assert(ok(x('little-endian'), '(I \\otimes X)|00\\rangle') && !ok(x('little-endian'), '(X \\otimes I)|00\\rangle'), 'Top wire last: X on the top wire is I ⊗ X');
+  // The Bell state reads the same both ways, so Exercise 3.6's formula verifies in either order
+  const bell = o => mk([[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X']], o);
+  const f = '\\operatorname{CNOT} (H \\otimes I) |00\\rangle';
+  assert(ok(bell('big-endian'), f) && ok(bell('little-endian'), f), 'CNOT (H ⊗ I)|00⟩ is the Bell state in either order (it is swap-symmetric)');
+}
+
+log('\n=== X12: Matrix facts for the Numbers Editor (LinAlg) ===');
+{
+  const m = rows => Tensor.fromRows(rows.map(r => r.map(x => Array.isArray(x) ? x : [x, 0])));
+  const near = (xs, ys) => xs.length === ys.length && xs.every((x, i) => Math.abs(x - ys[i]) < 1e-9);
+  const s = Math.SQRT1_2, H = m([[s, s], [s, -s]]), Y = m([[0, [0, -1]], [[0, 1], 0]]), P0 = m([[1, 0], [0, 0]]);
+  let k = matrixKinds(H);
+  assert(k.unitary && k.selfAdjoint && !k.positive && near(k.eigenvalues, [1, -1]), 'H: unitary, self-adjoint, eigenvalues ±1, not positive');
+  assert(near(hermitianEigenvalues(Y), [1, -1]), 'Y (complex entries): eigenvalues ±1');
+  k = matrixKinds(P0);
+  assert(k.projector && k.positive && !k.unitary && rank(P0) === 1, '|0⟩⟨0|: a positive projector of rank 1');
+  const G = m([[1, [2, 1]], [[0, -1], 3]]), GdG = Tensor.mul(Tensor.dagger(G), G);
+  k = matrixKinds(GdG);
+  assert(k.selfAdjoint && k.positive && Math.abs(k.eigenvalues[0] + k.eigenvalues[1] - 16) < 1e-9, 'g†∘g is self-adjoint and positive (eigenvalues sum to tr = 16)');
+  assert(!matrixKinds(m([[0, 1], [0, 0]])).selfAdjoint && near(singularValues(m([[0, 1], [0, 0]])), [1, 0]), 'A nilpotent: not self-adjoint; singular values 1, 0');
+  const iso = m([[1, 0], [0, 0], [0, 1], [0, 0]]);
+  assert(matrixKinds(iso).isometry && !matrixKinds(iso).unitary && rank(iso) === 2, 'A 2 → 4 isometry, rank 2');
+  assert(near(schmidtCoefficients(m([[1], [0], [0], [1]]), 1), [1, 1]), 'The cup: Schmidt coefficients 1, 1 (rank 2: not separable)');
+  assert(schmidtCoefficients(m([[1], [1], [0], [0]]), 1).length === 1, '|0⟩⊗(|0⟩+|1⟩): one Schmidt coefficient (a product)');
+  const ghz = Tensor.zeros(8, 1); ghz.set(0, 0, [s, 0]); ghz.set(7, 0, [s, 0]);
+  assert(schmidtCoefficients(ghz, 1).length === 2 && schmidtCoefficients(ghz, 2).length === 2, 'GHZ: entangled across both cuts');
+}
+
+log('\n=== X13: States and effects on several wires (PQP Def. 4.2) ===');
+{
+  const mk = (type, label, legs) => { const d = new DiagramDocument('w'); const n = new DiagramNode(type, 200, 200); n.label = label; if (type === NT.STATE) n.outputs = legs; else n.inputs = legs; d.nodes.set(n.id, n); return { d, n }; };
+  assert(SyncController.check(mk(NT.STATE, '01', 2).d, '|01\\rangle').exact, 'A two-leg state labelled 01 is |01⟩ (left leg first)');
+  assert(SyncController.check(mk(NT.STATE, '+0', 2).d, '|+\\rangle \\otimes |0\\rangle').exact, 'one basis symbol per leg: +0 is |+⟩ ⊗ |0⟩');
+  assert(SyncController.check(mk(NT.EFFECT, '10', 2).d, '\\langle 10|').exact, 'A two-leg effect labelled 10 is ⟨10|');
+  assert(SyncController.check(mk(NT.STATE, 'ψ', 2).d, '|\\psi\\rangle').exact, 'A symbolic two-leg ψ is checked with a random two-qubit state');
+  assert(mk(NT.STATE, '0', 2).n && SyncController.check(mk(NT.STATE, '0', 2).d, '|00\\rangle').status !== 'equivalent', 'A label with the wrong number of symbols is a name, not a basis state');
+  const { d, n } = mk(NT.STATE, 'ψ', 2); d.flipNode(n, 'adj');
+  assert(n.type === NT.EFFECT && n.inputs === 2 && n.outputs === 0, '† turns a two-leg state into a two-leg effect');
+  const one = mk(NT.STATE, 'ψ', 1).n, three = mk(NT.STATE, 'ψ', 3).n;
+  assert(one._triHalfWidth() === one.radius && three._triHalfWidth() > one._triHalfWidth(), 'One leg keeps the usual size; three legs draw wider');
+}
+
+
+
+log('\n=== T3: Pulling taut a selection; inserting a snake (Exercise 4.3, PQP’s way) ===');
+{
+  const same = (a, b) => checkStep(a.toIR(), b.toIR(), '=').status === 'ok';
+  const twin = src => { const t = new DiagramDocument('t'); t._restore(src._snapshot()); return t; };   // a copy keeping the node ids
+  // D₁: f on the left leg of a cap
+  const d = new DiagramDocument('D1');
+  const a = addN(d, NT.IDENTITY, 150, 330), b = addN(d, NT.IDENTITY, 250, 330), k = addN(d, NT.CAP, 200, 150);
+  const f = addN(d, NT.MORPHISM, 150, 240, { label: 'f' });
+  w(d, a, 0, f, 0); w(d, f, 0, k, 0); w(d, b, 0, k, 1);
+  const d1 = DiagramDocument.copyOf(d);
+  // D₂: a snake into the wire below f (the yanking equation, backwards)
+  const under = d.wireOnPort(a.id, 'out', 0);
+  const ins = insertSnake(d, under), { cap, cup } = ins;
+  assert(ins.ok && same(d1, d) && d.nodes.size === 6 && d.wireOnPort(a.id, 'out', 0).toNodeId === cap.id && d.wireOnPort(f.id, 'in', 0).fromNodeId === cup.id,
+    'Insert snake: input → cap → down → cup → up into f, and the same map');
+  const xs = [a.getOutputPort(0).x, cap.getInputPort(0).x, cap.getInputPort(1).x, cup.getOutputPort(0).x, cup.getOutputPort(1).x, f.getInputPort(0).x];
+  assert(cap.getInputPort(0).y < a.getOutputPort(0).y && cup.getOutputPort(1).y > f.getInputPort(0).y && cup.y > cap.y
+    && Math.abs(xs[0] - xs[1]) < 1 && Math.abs(xs[2] - xs[3]) < 1 && Math.abs(xs[4] - xs[5]) < 1 && xs[1] < xs[2] && xs[3] < xs[4],
+    `It is drawn as an S with vertical legs: the input moved left, the cap above the cup (legs at ${xs.map(Math.round).join(', ')})`);
+  assert(f.getInputPort(0).y - a.getOutputPort(0).y <= -150, 'with room for it: f moved up to make the wire tall enough');
+  // Pulling the whole of D₂ taut takes the snake out again: back to D₁, f upright
+  const whole = twin(d);
+  assert(pullTautChecked(whole).ok && !whole.nodes.get(f.id).flip.v && [...whole.nodes.values()].filter(n => n.type.key === 'cap').length === 1, 'Pulling all of D₂ taut: back to f on the left leg (D₁)');
+  // Pulling taut only the big cap, f and the snake's cup: fᵀ on the right leg (Def. 4.23 recognised)
+  const part = twin(d);
+  const r = pullTautChecked(part, { only: new Set([k.id, f.id, cup.id]) });
+  const fT = part.nodes.get(f.id), caps = [...part.nodes.values()].filter(n => n.type.key === 'cap');
+  assert(r.ok && r.beadsTransposed === 1 && fT.flip.v && fT.flip.h, 'Pulling taut the big cap, f and the cup: f comes out transposed');
+  assert(caps.length === 1 && caps[0].id === cap.id && part.wireOnPort(b.id, 'out', 0).toNodeId === f.id && part.wireOnPort(f.id, 'out', 0).toNodeId === cap.id,
+    'on the right leg, under the snake’s own cap, which stayed (it was not selected): fᵀ on the right leg of a cap');
+  assert(part.nodes.get(a.id).x === a.x && part.nodes.get(a.id).y === a.y, 'Nothing outside the selection moves');
+  const d3 = new DiagramDocument('D3');
+  const a3 = addN(d3, NT.IDENTITY, 150, 330), b3 = addN(d3, NT.IDENTITY, 250, 330), k3 = addN(d3, NT.CAP, 200, 150);
+  const f3 = addN(d3, NT.MORPHISM, 250, 240, { label: 'f' }); d3.flipNode(f3, 'T');
+  w(d3, a3, 0, k3, 0); w(d3, b3, 0, f3, 0); w(d3, f3, 0, k3, 1);
+  assert(same(part, d3) && same(d1, d3), 'and it equals D₃, the goal');
+  // Selecting just the two ends of the stretch: what lies between them along the wire comes too
+  const span = spanBetween(d, [k.id, cup.id]);
+  assert(span.size === 3 && span.has(f.id) && !span.has(cap.id), 'Selecting the big cap and the snake’s cup takes in f, between them on the wire (not the snake’s cap)');
+  const part2 = twin(d);
+  assert(pullTautChecked(part2, { only: span }).ok && same(part2, d3) && part2.nodes.get(f.id).flip.v, 'and pulling that taut gives D₃');
+  assert(spanBetween(d, [k.id, b.id]).size === 2, 'Two pieces with nothing between them on one wire: just those two');
+  // Two boxes with a snake between them: selecting the boxes takes in the snake
+  const col = new DiagramDocument('col');
+  const i0 = addN(col, NT.IDENTITY, 100, 500), g1 = addN(col, NT.MORPHISM, 100, 420, { label: 'g' }), h1 = addN(col, NT.MORPHISM, 100, 140, { label: 'h' });
+  w(col, i0, 0, g1, 0); w(col, g1, 0, h1, 0);
+  insertSnake(col, col.wireOnPort(g1.id, 'out', 0));
+  const sp2 = spanBetween(col, [g1.id, h1.id]);
+  assert(sp2.size === 4 && [...sp2].filter(id => ['cap', 'cup'].includes(col.nodes.get(id).type.key)).length === 2, 'Selecting g and h takes in the snake between them');
+  // A selection with nothing to straighten says so
+  const d1k = doc => [...doc.nodes.values()].find(n => n.type.key === 'cap').id;
+  const r2 = pullTautChecked(twin(d1), { only: new Set([d1k(d1)]) });
+  assert(!r2.ok && /selection is already taut/.test(r2.why), 'A taut selection: “The selection is already taut”');
+}
+
+log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
+{
+  const stateDoc = (name, label) => { const d = new DiagramDocument(name); const n = new DiagramNode(NT.STATE, 200, 200); n.label = label; d.nodes.set(n.id, n); return d; };
+  // the starter: "Flip it" holds |0⟩; the author's answer: |1⟩
+  const starterDoc = stateDoc('Flip it', '0');
+  const proof = new ProofDocument('A proof');
+  proof.steps = [{ diagram: stateDoc('s', '0'), relation: '=', note: '', source: null }, { diagram: stateDoc('s', '0'), relation: '=', note: '', source: null }];
+  const starter = { documents: [{ kind: 'diagram', id: 'd1', data: starterDoc.toJSON() },
+    { kind: 'diagram', id: 'p1s0', data: { ...proof.steps[0].diagram.toJSON(), ownerProof: 'p1' } },
+    { kind: 'diagram', id: 'p1s1', data: { ...proof.steps[1].diagram.toJSON(), ownerProof: 'p1' } },
+    { kind: 'proof', id: 'p1', data: { ...proof.toJSON(), steps: [{ diagram: 'p1s0', relation: '=', note: '' }, { diagram: 'p1s1', relation: '=', note: '' }] } }],
+    layout: { type: 'leaf', editorType: 'Diagram Editor', state: { docId: 'd1' } }, savedAt: new Date().toISOString() };
+  const answer = stateDoc('Flip it', '1');
+  const cap = captureFormula(answer);
+  assert(cap.latex && SyncController.check(answer, cap.latex).exact && !SyncController.check(starterDoc, cap.latex).exact, `Capture gives the answer’s exact formula (${cap.latex})`);
+  assert(captureFormula(new DiagramDocument('empty')).error, 'Capturing from an empty diagram says why not');
+  assert(JSON.stringify(captureNodes(answer)) === JSON.stringify({ state: ['1'] }), 'Capture the pieces: one state labelled 1');
+
+  const c = { ...newCheck('diagram', [answer]), equals: cap.latex };
+  assert(c.doc === 'Flip it' && c.label === '“Flip it” is right', 'A new check names the first diagram, with a label that says so');
+  const goal = newCheck('goal', [proof]);
+  const draft = { ...newDraft('Flip a bit'), statement: 'Make |1⟩.', checks: [c, goal], starter };
+  const live = { list: k => (k === 'diagram' ? [answer] : k === 'proof' ? [] : []) };
+  assert(gradeExercise(draft.checks.slice(0, 1), { store: live, formulas: [] }).passed === 1, 'On the author’s answer the check passes');
+  const st = starterStore(draft);
+  const onStarter = gradeExercise(draft.checks, { store: st, formulas: [] });
+  assert(onStarter.passed === 0 && onStarter.total === 2, 'On the starter neither passes (built without touching the open documents)');
+  assert(st.list('proof')[0].goal && st.list('proof')[0].goal.minSteps === 1, 'The goal check makes the starter’s proof a goal');
+
+  const renamed = renameInChecks(draft.checks, 'Flip it', 'Bit');
+  assert(renamed[0].doc === 'Bit' && renamed[0].label === '“Bit” is right' && renamed[1].proof === 'A proof', 'Renaming a document renames it in the checks (and a default label follows)');
+  assert(renameInChecks([{ ...c, label: 'My own words' }], 'Flip it', 'Bit')[0].label === 'My own words', '…but a label the author wrote stays');
+
+  const wb = { format: 'qpp-workbook', version: 1, name: 'Flip a bit', documents: [{ kind: 'diagram', id: 'x', data: answer.toJSON() }], layout: { type: 'leaf', editorType: 'Diagram Editor', state: {} },
+    exercise: { ...draft, assigned: [{ id: 'z' }] } };
+  const out = assignmentWorkbook(wb);
+  assert(!('draft' in out.exercise) && !('starter' in out.exercise) && !('assigned' in out.exercise) && out.exercise.title === 'Flip a bit', 'The assigned copy carries the exercise without the author’s fields');
+  assert(out.documents.length === 4 && out.documents[0].data.nodes.some(n => n.label === '0'), 'It is the starter, not the author’s answer');
+  assert(out.documents.find(d => d.kind === 'proof').data.goal.minSteps === 1, 'Goal proofs are goals in it');
+  assert(out.layout.type === 'split' && out.layout.children[0].editorType === 'Exercise Area', 'An Exercise Area is added where the layout had none');
+  assert(withExerciseArea(out.layout) === out.layout, '…and not twice');
+  const own = draftFrom({ id: 'pqp03-ex04', number: '3.4', book: 'textbook/ch03.html', chapter: 3, title: 'T', checks: [c] });
+  assert(own.draft && !own.id && !own.number && !own.book && own.checks.length === 1, 'My own version of a textbook exercise: a draft with its checks, no id');
 }
 
 // === Summary ===

@@ -3,13 +3,16 @@
  * Composes DiagramToolbar + DiagramCanvas + palette sidebar.
  * Supports multiple diagrams via DocumentStore.
  */
+import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRename.js';
+import { namesUsedBy } from '../../core/ExerciseGrader.js';
+import Session from '../../workbooks/WorkbookSession.js';
 import { latexToUnicode } from '../../core/LatexSymbols.js';
 import DiagramCanvas from './DiagramCanvas.js';
 import DiagramToolbar from './DiagramToolbar.js';
 import { rulesFor } from './Rewrites.js';
 import { NODE_TYPES } from './DiagramNode.js';
 import DocumentStore from '../DocumentStore.js';
-import { ORIENTATIONS } from '../../core/FlowDirection.js';
+import { ORIENTATIONS, firstWireSide, tensorOrderLabels } from '../../core/FlowDirection.js';
 import { TENSOR_ORDERS } from '../../core/IR.js';
 
 /** How an oriented symbol reads: f, fᵀ, f†, f̄ (for states: the adjoint is ⟨ψ|). */
@@ -42,6 +45,7 @@ export default class DiagramEditor {
       togglePalette: () => this._togglePalette(),
       deleteSelected: () => this.canvas.deleteSelected(),
       pullTaut: () => this.canvas.previewPullTaut(),
+      insertSnake: () => this.canvas.insertSnake(),
       copy: () => this.canvas.copySelection(),
       paste: e => this.canvas.paste({ alongside: !!(e && e.shiftKey) }),
     });
@@ -79,17 +83,21 @@ export default class DiagramEditor {
     if (st.orientation && ORIENTATIONS[st.orientation]) {
       this.canvas.orientation = ORIENTATIONS[st.orientation];
       this.viewSelectEl.value = st.orientation;
+      this._refreshOrderLabels();
     }
     if (st.structure) { this.canvas.showStructure = true; this.structureBox.checked = true; }
     if (st.view) {
       if (st.view.fitted) this.canvas._fitted = true;      // fits as soon as it has a size
       else Object.assign(this.canvas, { panX: st.view.panX, panY: st.view.panY, zoom: st.view.zoom });
+    } else if (doc.nodes.size || doc.derivedFrom) {
+      // No saved view: show whatever is in it (e.g. the wires of a new circuit's diagram) once the panel has a size
+      this.canvas._fitted = true;
     }
 
     this._refreshDocSelect();
     this._refreshInspector();
     if (this.embedded) {
-      this._docLabelEl.hidden = this.docSelectEl.hidden = this._newBtnEl.hidden = true;
+      this._docLabelEl.hidden = this.docSelectEl.hidden = this._newBtnEl.hidden = this.renameBtn.hidden = true;
     }
 
     // A circuit editor asked to show its diagram: the first Diagram Editor takes it
@@ -104,6 +112,7 @@ export default class DiagramEditor {
       this.viewSelectEl.value = e.detail.orientation;
       this.canvas.setDocument(doc);
       this.canvas.setOrientation(e.detail.orientation);
+      this._refreshOrderLabels();
       this._refreshDerivedNote();
     };
     window.addEventListener('qpp:show-circuit', this._onShowCircuit);
@@ -126,13 +135,15 @@ export default class DiagramEditor {
     this.docSelectEl.style.maxWidth = '160px';
     this.docSelectEl.addEventListener('change', () => this._onDocSelectChange());
     this.docBarEl.appendChild(this.docSelectEl);
+    this.renameBtn = renameButton({ title: 'Rename this diagram', onClick: () => this._rename() });
+    this.docBarEl.appendChild(this.renameBtn);
 
     const newBtn = document.createElement('button');
     newBtn.className = 'diagram-tool-btn';
     newBtn.style.width = 'auto'; newBtn.style.padding = '0 6px';
     newBtn.style.fontSize = '11px';
     newBtn.textContent = '＋ New';
-    newBtn.title = 'Create new diagram';
+    newBtn.title = 'Create a new diagram (then name it)';
     newBtn.addEventListener('click', () => this._createNewDiagram());
     this.docBarEl.appendChild(newBtn);
     this._newBtnEl = newBtn;
@@ -155,12 +166,13 @@ export default class DiagramEditor {
     };
     this.viewSelectEl = mkSelect('View', Object.values(ORIENTATIONS).map(o => [o.id, o.label]),
       'Which way time flows in this panel (drawing only — does not change the maths)',
-      id => this.canvas.setOrientation(id));
+      id => { this.canvas.setOrientation(id); this._refreshOrderLabels(); });
     this.orderSelectEl = mkSelect('⊗ order', [
-        ['big-endian', 'First wire first (N&C)'], ['little-endian', 'First wire last (Qiskit)']],
+        ['big-endian', 'Left wire first (N&C)'], ['little-endian', 'Left wire last (Qiskit)']],
       'Which wire is the first tensor factor / leftmost ket digit (a setting of this diagram)',
       order => { const d = DocumentStore.get(this.currentDocId); if (d) d.setTensorOrder(order); });
     this.orderSelectEl.title = Object.values(TENSOR_ORDERS).join('\n');
+    this._refreshOrderLabels();
 
     // Σ over basis indices (PQP's sums): a diagram setting
     const sumLab = document.createElement('label');
@@ -196,6 +208,9 @@ export default class DiagramEditor {
     // Listen for store changes (other editors may create/delete docs)
     this._onStoreChange = () => this._refreshDocSelect();
     DocumentStore.onListChange(this._onStoreChange);
+    // whether ✎ is allowed depends on the open workbook (an exercise's documents keep their names)
+    this._onSessionRename = () => this._refreshRenameBtn();
+    Session.onChange(this._onSessionRename);
   }
 
   /** Panel state for workbooks. */
@@ -215,6 +230,13 @@ export default class DiagramEditor {
   }
 
   /* ---- Inspector: label + leg counts of the selected node ---- */
+
+  /** Name the first wire in the ⊗-order menu by where it is in this view (left in PQP, top in a circuit view). */
+  _refreshOrderLabels() {
+    if (!this.orderSelectEl || !this.canvas) return;
+    const labels = tensorOrderLabels(firstWireSide(this.canvas.orientation));
+    for (const o of this.orderSelectEl.options) if (labels[o.value]) o.textContent = labels[o.value];
+  }
 
   /** While a label with LaTeX in it is being typed, show what it will become. */
   _showLabelPreview() {
@@ -359,7 +381,10 @@ export default class DiagramEditor {
     const sp = this.canvas.selectedPort;
     this.inspType.title = '';
     this.inspLabelWrap.hidden = !n;
-    this.inspIn.wrap.hidden = this.inspOut.wrap.hidden = !(n && n.type.variableArity);
+    // a state has only outputs and an effect only inputs (variableArity 'out' / 'in'); boxes and spiders both
+    const va = n && n.type.variableArity;
+    this.inspIn.wrap.hidden = !va || va === 'out';
+    this.inspOut.wrap.hidden = !va || va === 'in';
     this.inspector.hidden = !n && sel.length < 2;
     if (!n) this.inspOrient.hidden = this.inspThick.hidden = this.inspProcess.hidden = this.inspLeg.hidden = true;
     if (!n) {
@@ -394,8 +419,9 @@ export default class DiagramEditor {
     this.inspLabel.placeholder = isSpider ? 'phase: π/2, α, …' : 'name';
     this.inspIn.val.textContent = n.inputs;
     this.inspOut.val.textContent = n.outputs;
-    this.inspIn.minus.disabled = n.inputs === 0;
-    this.inspOut.minus.disabled = n.outputs === 0;
+    // a state or effect keeps at least one leg
+    this.inspIn.minus.disabled = n.inputs === 0 || (n.type.variableArity === 'in' && n.inputs <= 1);
+    this.inspOut.minus.disabled = n.outputs === 0 || (n.type.variableArity === 'out' && n.outputs <= 1);
     this.inspIn.plus.disabled = n.inputs >= this._maxLegs;
     this.inspOut.plus.disabled = n.outputs >= this._maxLegs;
     this._refreshRules(legView ? [] : sel);
@@ -421,6 +447,14 @@ export default class DiagramEditor {
     }
   }
 
+  /** ✎ is off for a circuit's own diagram, and for a diagram the open exercise refers to by name. */
+  _refreshRenameBtn() {
+    if (!this.renameBtn) return;
+    const why = this._renameBlocked(DocumentStore.get(this.currentDocId));
+    this.renameBtn.disabled = !!why;
+    this.renameBtn.title = why || 'Rename this diagram';
+  }
+
   _refreshDocSelect() {
     // Proof steps are edited in the equation editor; listing them here would
     // let two panels edit one step at once (so they are left out)
@@ -433,6 +467,7 @@ export default class DiagramEditor {
       this.docSelectEl.appendChild(opt);
     }
     this.docSelectEl.value = this.currentDocId;
+    this._refreshRenameBtn();
     this._refreshDerivedNote();
   }
 
@@ -456,13 +491,32 @@ export default class DiagramEditor {
     this._refreshDerivedNote();
   }
 
+  /** Why this diagram cannot be renamed here, or null. */
+  _renameBlocked(doc) {
+    if (!doc) return 'No diagram';
+    if (doc.derivedFrom) return 'This diagram is named after its circuit: rename the circuit';
+    return renameBlockedBy(Session.current.exercise, doc.name, namesUsedBy);
+  }
+
+  /** Name (a new diagram) or rename this one, in place of the diagram menu. */
+  _rename(isNew = false) {
+    const doc = DocumentStore.get(this.currentDocId);
+    if (this._renameBlocked(doc)) return;
+    renameInPlace(this.docSelectEl, { value: doc.name, kind: 'diagram', select: isNew,
+      taken: n => DocumentStore.list('diagram').some(d => d !== doc && d.name === n),
+      onCommit: n => { doc.rename(n); DocumentStore.notifyListChange(); this._refreshDocSelect(); } });
+  }
+
   _createNewDiagram() {
-    const name = prompt('Diagram name:', `Diagram ${DocumentStore.list('diagram').length + 1}`);
-    if (!name) return;
+    // a free name: Diagram N, counting up past any taken
+    let k = DocumentStore.list('diagram').length + 1;
+    while (DocumentStore.list('diagram').some(d => d.name === `Diagram ${k}`)) k++;
+    const name = `Diagram ${k}`;
     const doc = DocumentStore.createDiagram(name);
     this.currentDocId = doc.id;
     this.canvas.setDocument(doc);
     this._refreshDocSelect();
+    this._rename(true);
   }
 
   _buildPalette() {
@@ -566,6 +620,7 @@ export default class DiagramEditor {
 
   destroy() {
     DocumentStore.offListChange(this._onStoreChange);
+    Session.offChange(this._onSessionRename);
     window.removeEventListener('qpp:show-circuit', this._onShowCircuit);
     if (this.canvas) this.canvas.destroy();
     this.el.remove();

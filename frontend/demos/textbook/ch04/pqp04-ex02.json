@@ -1,0 +1,315 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.2 A process is a state, bent",
+ "description": "Process–state duality (Thm 4.8): bend f’s input round into a state, then bend it back.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 1
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-113",
+   "data": {
+    "name": "f",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-347",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-348",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-196",
+      "fromNodeId": "node-347",
+      "fromPort": 0,
+      "toNodeId": "node-348",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-114",
+   "data": {
+    "name": "f as a state",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-349",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-350",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-197",
+      "fromNodeId": "node-349",
+      "fromPort": 0,
+      "toNodeId": "node-350",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-115",
+   "data": {
+    "name": "Bend and unbend step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-34",
+    "nodes": [
+     {
+      "id": "node-351",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-352",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-198",
+      "fromNodeId": "node-351",
+      "fromPort": 0,
+      "toNodeId": "node-352",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-116",
+   "data": {
+    "name": "Bend and unbend step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-34",
+    "nodes": [
+     {
+      "id": "node-353",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-354",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-199",
+      "fromNodeId": "node-353",
+      "fromPort": 0,
+      "toNodeId": "node-354",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-34",
+   "data": {
+    "name": "Bend and unbend",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-115",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-116",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-114",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Diagram Equation Editor",
+      "state": {
+       "proofId": "proof-34",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp04-ex02",
+  "chapter": 4,
+  "number": "4.2",
+  "title": "A process is a state, bent",
+  "level": 1,
+  "statement": "PQP Theorem 4.8: a process f from A to B and a state of A ⊗ B are the same thing, through bending wires with a cup and a cap (process–state duality, equation (4.5)).\n\n- (a) The diagram **f as a state** starts as f on its input wire. Bend f’s input down and round to the **left** with a cup: delete the input wire, add a cup to the left of f, and wire the cup’s right output into f’s input. You get a state with two outputs.\n- (b) In the proof **Bend and unbend**, add a step between f and f: your state from (a), with its left output bent back up and over with a cap. Name the rule.\n- (c) Which equation of §4.1.3 makes (b) true? *Compare PQP Exercise 4.9, the other direction.*",
+  "done": "The Exercise Area shows ✓ Solved, and “f as a state” is f with its input bent by a cup.",
+  "book": "textbook/ch04.html#ex-4-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "f as a state",
+    "equals": "(I \\otimes f)(\\sum_{i} |ii\\rangle)",
+    "nodes": {
+     "cup": [
+      ""
+     ],
+     "morphism": [
+      "f"
+     ]
+    },
+    "label": "(a) “f as a state” is f with its input bent left by a cup"
+   },
+   {
+    "kind": "goal",
+    "proof": "Bend and unbend",
+    "label": "(b) The proof is solved"
+   }
+  ],
+  "ungraded": [
+   "(c) which equation makes it true"
+  ]
+ }
+}

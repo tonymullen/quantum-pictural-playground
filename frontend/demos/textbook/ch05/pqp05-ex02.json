@@ -1,0 +1,130 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.2 Resolving the identity",
+ "description": "Build Σᵢ |i⟩⟨i| with a sum and see it is a wire (Thm 5.31); the circle is the dimension (Cor. 5.33).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-191",
+   "data": {
+    "name": "Σᵢ |i⟩⟨i|",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-192",
+   "data": {
+    "name": "The circle",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-191",
+       "orientation": "pqp"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-191"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "doc-191"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp05-ex02",
+  "chapter": 5,
+  "number": "5.2",
+  "title": "Resolving the identity",
+  "level": 1,
+  "statement": "PQP Theorem 5.31, the **resolution of the identity** (5.17): for an orthonormal basis, the plain wire equals the sum over i of the basis effect i followed by the basis state i.\n\n- (a) In the diagram **Σᵢ |i⟩⟨i|**, put an effect labelled i below a state labelled i (not connected), and type i in **Σ over** in the Diagram Editor’s bar. Generate its Dirac form, and check in the Numbers Editor that it is the identity.\n- (b) In **The circle**, close a cup with a cap. PQP Corollary 5.33: the circle is the dimension of the wire. What number is it here?\n- (c) The theorem needs a *basis*. What do you get from just |0⟩⟨0|, a sum over an orthonormal set that is not a basis?",
+  "done": "Σᵢ |i⟩⟨i| is the identity, and the circle is a number.",
+  "book": "textbook/ch05.html#ex-5-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Σᵢ |i⟩⟨i|",
+    "equals": "I",
+    "nodes": {
+     "state": [
+      "i"
+     ],
+     "effect": [
+      "i"
+     ]
+    },
+    "label": "(a) “Σᵢ |i⟩⟨i|” is a sum of |i⟩⟨i|, and the identity"
+   },
+   {
+    "kind": "diagram",
+    "doc": "The circle",
+    "equals": "2",
+    "nodes": {
+     "cup": [
+      ""
+     ],
+     "cap": [
+      ""
+     ]
+    },
+    "label": "(b) “The circle” is a cup closed by a cap"
+   }
+  ],
+  "ungraded": [
+   "(c) an orthonormal set that is not a basis"
+  ]
+ }
+}

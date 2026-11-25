@@ -1,0 +1,285 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.5 The trace goes round",
+ "description": "Prove tr(g∘f) = tr(f∘g) by sliding a box round the loop (Prop. 4.35).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-133",
+   "data": {
+    "name": "tr(g∘f) = tr(f∘g) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-38",
+    "nodes": [
+     {
+      "id": "node-383",
+      "typeKey": "cup",
+      "x": 180,
+      "y": 380,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-384",
+      "typeKey": "cap",
+      "x": 180,
+      "y": 100,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-385",
+      "typeKey": "morphism",
+      "x": 210,
+      "y": 300,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-386",
+      "typeKey": "morphism",
+      "x": 210,
+      "y": 210,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-218",
+      "fromNodeId": "node-383",
+      "fromPort": 1,
+      "toNodeId": "node-385",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-219",
+      "fromNodeId": "node-385",
+      "fromPort": 0,
+      "toNodeId": "node-386",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-220",
+      "fromNodeId": "node-386",
+      "fromPort": 0,
+      "toNodeId": "node-384",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-221",
+      "fromNodeId": "node-383",
+      "fromPort": 0,
+      "toNodeId": "node-384",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-134",
+   "data": {
+    "name": "tr(g∘f) = tr(f∘g) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-38",
+    "nodes": [
+     {
+      "id": "node-387",
+      "typeKey": "cup",
+      "x": 180,
+      "y": 380,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-388",
+      "typeKey": "cap",
+      "x": 180,
+      "y": 100,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-389",
+      "typeKey": "morphism",
+      "x": 210,
+      "y": 300,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-390",
+      "typeKey": "morphism",
+      "x": 210,
+      "y": 210,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-222",
+      "fromNodeId": "node-387",
+      "fromPort": 1,
+      "toNodeId": "node-389",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-223",
+      "fromNodeId": "node-389",
+      "fromPort": 0,
+      "toNodeId": "node-390",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-224",
+      "fromNodeId": "node-390",
+      "fromPort": 0,
+      "toNodeId": "node-388",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-225",
+      "fromNodeId": "node-387",
+      "fromPort": 0,
+      "toNodeId": "node-388",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-38",
+   "data": {
+    "name": "tr(g∘f) = tr(f∘g)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-133",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-134",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Diagram Equation Editor",
+    "state": {
+     "proofId": "proof-38",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp04-ex05",
+  "chapter": 4,
+  "number": "4.5",
+  "title": "The trace goes round",
+  "level": 2,
+  "statement": "The trace of a process loops its output back round to its input with a cup and a cap (PQP Def. 4.34). PQP Proposition 4.35 proves tr(g∘f) = tr(f∘g) two ways: the two diagrams are deformations of each other, and boxes slide round the loop like beads on a necklace.\n\n- Fill in the proof **tr(g∘f) = tr(f∘g)** the second way: slide g round the cap and the cup (**S**, or your own steps), naming each rule.\n- Why can’t the trace tell g∘f and f∘g apart, even though g∘f ≠ f∘g in general?",
+  "done": "The Exercise Area shows ✓ Solved.",
+  "book": "textbook/ch04.html#ex-4-5",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "tr(g∘f) = tr(f∘g)",
+    "label": "The proof is solved"
+   }
+  ],
+  "ungraded": [
+   "why the trace cannot tell them apart"
+  ]
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.3 Side by side is Kronecker",
+ "description": "M ⊗ N and N ⊗ M as matrices: the Kronecker product, left wire first (Thm 5.53).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 4,
+  "proofs": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-195",
+   "data": {
+    "name": "M",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-537",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-538",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "M",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         4,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-318",
+      "fromNodeId": "node-537",
+      "fromPort": 0,
+      "toNodeId": "node-538",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-196",
+   "data": {
+    "name": "N",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-539",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-540",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "N",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-319",
+      "fromNodeId": "node-539",
+      "fromPort": 0,
+      "toNodeId": "node-540",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-197",
+   "data": {
+    "name": "M ⊗ N",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-198",
+   "data": {
+    "name": "N ⊗ M",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-195",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-195"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp05-ex03",
+  "chapter": 5,
+  "number": "5.3",
+  "title": "Side by side is Kronecker",
+  "level": 1,
+  "statement": "PQP Theorem 5.53: the matrix of f ⊗ g is the **Kronecker product** of their matrices, equation (5.32): each entry of f, the left-hand box, multiplies a whole copy of g’s matrix.\n\n- (a) In **M ⊗ N**, put M on the left and N on the right (copy them from their diagrams). In **N ⊗ M**, the other way round.\n- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix?\n- (c) A state and an effect side by side make a process: what is the matrix of $|0\\rangle \\otimes \\langle 1|$? *Adapted from PQP Exercise 5.54.*",
+  "done": "Both diagrams are the Kronecker products, in their orders.",
+  "book": "textbook/ch05.html#ex-5-3",
+  "checks": [
+   {
+    "kind": "matrix",
+    "doc": "M ⊗ N",
+    "kronOf": [
+     "M",
+     "N"
+    ],
+    "label": "(a) “M ⊗ N” is M ⊗ N"
+   },
+   {
+    "kind": "matrix",
+    "doc": "N ⊗ M",
+    "kronOf": [
+     "N",
+     "M"
+    ],
+    "label": "(a) “N ⊗ M” is N ⊗ M"
+   }
+  ],
+  "ungraded": [
+   "(b) the blocks",
+   "(c) a state beside an effect"
+  ]
+ }
+}

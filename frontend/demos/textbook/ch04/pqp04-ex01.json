@@ -1,0 +1,345 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.1 The yanking equations",
+ "description": "Pull a snake taut; then prove the loop equation (4.10) from (4.8) and (4.9).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-107",
+   "data": {
+    "name": "A snake",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-327",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-328",
+      "typeKey": "cup",
+      "x": 220,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-329",
+      "typeKey": "cap",
+      "x": 150,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-330",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-180",
+      "fromNodeId": "node-327",
+      "fromPort": 0,
+      "toNodeId": "node-329",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-181",
+      "fromNodeId": "node-328",
+      "fromPort": 0,
+      "toNodeId": "node-329",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-182",
+      "fromNodeId": "node-328",
+      "fromPort": 1,
+      "toNodeId": "node-330",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-108",
+   "data": {
+    "name": "A curl is a wire step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-32",
+    "nodes": [
+     {
+      "id": "node-331",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-332",
+      "typeKey": "cup",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-333",
+      "typeKey": "swap",
+      "x": 160,
+      "y": 260,
+      "label": "",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-334",
+      "typeKey": "cap",
+      "x": 160,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-335",
+      "typeKey": "identity",
+      "x": 270,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-183",
+      "fromNodeId": "node-331",
+      "fromPort": 0,
+      "toNodeId": "node-333",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-184",
+      "fromNodeId": "node-332",
+      "fromPort": 0,
+      "toNodeId": "node-333",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-185",
+      "fromNodeId": "node-333",
+      "fromPort": 0,
+      "toNodeId": "node-334",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-186",
+      "fromNodeId": "node-333",
+      "fromPort": 1,
+      "toNodeId": "node-334",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-187",
+      "fromNodeId": "node-332",
+      "fromPort": 1,
+      "toNodeId": "node-335",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-109",
+   "data": {
+    "name": "A curl is a wire step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-32",
+    "nodes": [
+     {
+      "id": "node-336",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-32",
+   "data": {
+    "name": "A curl is a wire",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-108",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-109",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-107",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Diagram Equation Editor",
+      "state": {
+       "proofId": "proof-32",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp04-ex01",
+  "chapter": 4,
+  "number": "4.1",
+  "title": "The yanking equations",
+  "level": 1,
+  "statement": "In PQP the yanking equations are not proved: they are what a cup and a cap must satisfy (§4.1.3, equations (4.8) and (4.11); Theorem 4.8 says why). Pulling a wire taut is their picture.\n\n- (a) In the diagram **A snake**, click the canvas and press **T** (Pull taut). Watch the preview straighten it (the scrubber runs it back and forth); **Enter** keeps the result, **Esc** cancels. The snake is a plain wire.\n- (b) The proof **A curl is a wire** starts from a wire with a crossing in it and ends with the plain wire. Prove it with two rules, one after the other: (4.9) (a cup or cap absorbs a crossing), then (4.8) (the snake). That takes one diagram of your own in between; name the rule on each of the two steps in its **rule…** box. *Adapted from PQP Exercise 4.12.*",
+  "done": "The Exercise Area shows ✓ Solved.",
+  "book": "textbook/ch04.html#ex-4-1",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "A curl is a wire",
+    "label": "(b) The proof is solved, naming both rules"
+   }
+  ],
+  "ungraded": [
+   "(a) what pulling taut shows"
+  ]
+ }
+}
