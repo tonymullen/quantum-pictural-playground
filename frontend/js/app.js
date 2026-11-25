@@ -102,8 +102,11 @@ saveBtn.addEventListener('click', save);
 
 function renderBar() {
   const c = Session.current;
-  const where = { demo: 'Demo', mine: 'My Workbooks', new: 'not saved', view: 'a student’s work, read-only' }[c.origin];
-  workbookEl.textContent = `${c.exercise ? `Exercise ${c.exercise.number} · ` : ''}${c.name} (${where})${Session.dirty ? ' ●' : ''}`;
+  const where = c.preview ? 'preview, not saved'
+    : { demo: 'Demo', assignment: 'Assignment', mine: 'My Workbooks', new: 'not saved', view: 'a student’s work, read-only' }[c.origin];
+  const ex = c.exercise;
+  const tag = !ex ? '' : ex.draft ? '✎ Exercise draft · ' : /^a-/.test(ex.id || '') ? `Assignment ${ex.number} · ` : `Exercise ${ex.number} · `;
+  workbookEl.textContent = `${tag}${c.name} (${where})${Session.dirty ? ' ●' : ''}`;
   workbookEl.title = Session.dirty ? 'Unsaved changes' : '';
   saveBtn.textContent = Session.canSave ? 'Save' : 'Save a copy…';
   saveBtn.disabled = Session.canSave && !Session.dirty;

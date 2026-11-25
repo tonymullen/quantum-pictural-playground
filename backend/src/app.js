@@ -8,6 +8,7 @@ import { loadUser, requireUser, authRouter, publicUser } from './auth.js';
 import { classesRouter } from './classes.js';
 import { workbooksRouter } from './workbooks.js';
 import { progressRouter } from './progress.js';
+import { assignmentsRouter } from './assignments.js';
 
 /**
  * CORS: a browser page from an allowed origin may call the API, with
@@ -50,6 +51,7 @@ export function createApp({ db, config }) {
   api.use('/workbooks', requireUser, workbooksRouter({ db }));
   api.use('/progress', requireUser, progressRouter({ db }));
   api.use('/classes', requireUser, classesRouter({ db }));
+  api.use('/assignments', requireUser, assignmentsRouter({ db }));
   api.use((req, res) => res.status(404).json({ error: 'No such API route' }));
   api.use((err, req, res, next) => {          // eslint-disable-line no-unused-vars
     if (err.type === 'entity.too.large') return res.status(413).json({ error: 'That workbook is too large to save' });

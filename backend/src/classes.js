@@ -15,7 +15,7 @@
  *   GET    /api/classes                          → [{ id, name, role, enrollment, joinCode? }]  my classes
  *   POST   /api/classes            { name, enrollment }       → 201 { id }       teachers only; I become its instructor
  *   POST   /api/classes/join       { code }                   → { id, name }     join as a student
- *   GET    /api/classes/:id                      → the class; instructors also get the roster and invitations
+ *   GET    /api/classes/:id                      → the class and its assignments; instructors also get the roster and invitations
  *   PATCH  /api/classes/:id        { name?, enrollment? }     (instructor)
  *   POST   /api/classes/:id/code                 → { joinCode }  a new code (instructor)
  *   POST   /api/classes/:id/students { emails }  → { added, invited, already, invalid }  (instructor)
@@ -27,7 +27,9 @@
  *   GET    /api/classes/:id/students/:userId/work/:workbookId → { workbook }  a student's saved work on an exercise, to read (instructor)
  *
  * Instructors see a student's exercise work only (workbooks that are a
- * textbook exercise's copy); the student's other workbooks stay private.
+ * textbook exercise's copy, or this class's assignments'); the student's
+ * other workbooks stay private, and so do their progress and work on other
+ * classes' assignments.
  *
  * A class you are not in is a 404, so ids reveal nothing; a student asking
  * for an instructor's route gets 403.
@@ -37,6 +39,7 @@ import express from 'express';
 import { ObjectId } from 'mongodb';
 import { normalEmail, HttpError, isInstructor } from './auth.js';
 import { publicEntry } from './progress.js';
+import { classAssignments, assignmentOfExercise } from './assignments.js';
 
 const ENROLLMENT = new Set(['code', 'email']);
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // no 0/O, 1/I
@@ -118,7 +121,8 @@ export function classesRouter({ db }) {
     const withRole = want => ms.filter(m => m.role === want && byId.has(String(m.userId)))
       .map(m => ({ ...person(byId.get(String(m.userId))), joinedAt: m.joinedAt.toISOString() }))
       .sort((a, b) => (a.email || '').localeCompare(b.email || ''));
-    const out = { ...summary(c, role), instructors: withRole('instructor').map(({ id, displayName }) => ({ id, displayName })) };
+    const out = { ...summary(c, role), instructors: withRole('instructor').map(({ id, displayName }) => ({ id, displayName })),
+      assignments: await classAssignments(db, c._id) };
     if (role === 'instructor') {
       out.instructors = withRole('instructor');
       out.students = withRole('student');
@@ -194,6 +198,17 @@ export function classesRouter({ db }) {
     res.status(204).end();
   }));
 
+  /** Which exercise ids an instructor of class `c` may see: the textbook's and the class's own assignments'. */
+  async function visibleIn(c) {
+    const own = new Set((await classAssignments(db, c._id)).map(a => a.exerciseId));
+    return id => !assignmentOfExercise(id) || own.has(id);
+  }
+  const progressIn = (u, visible) => {
+    const progress = {};
+    for (const [id, e] of Object.entries(u.progress || {})) if (visible(id)) progress[id] = publicEntry(e);
+    return progress;
+  };
+
   /** A student of this class (instructors only): their user record, or 404. */
   async function studentOf(req) {
     const { c } = await mine(req, 'instructor');
@@ -206,14 +221,14 @@ export function classesRouter({ db }) {
   }
 
   r.get('/:id/students/:userId', wrap(async (req, res) => {
-    const { m, u } = await studentOf(req);
-    const progress = {};
-    for (const [id, e] of Object.entries(u.progress || {})) progress[id] = publicEntry(e);
+    const { c, m, u } = await studentOf(req);
+    const visible = await visibleIn(c);
+    const progress = progressIn(u, visible);
     const rows = await db.collection('workbooks').find({ ownerId: u._id, deletedAt: null, exerciseId: { $type: 'string' } },
       { projection: { name: 1, exerciseId: 1, updatedAt: 1 }, sort: { updatedAt: -1 } }).toArray();
     const seen = new Set(), work = [];
     for (const w of rows) {                       // the newest copy of each exercise
-      if (seen.has(w.exerciseId)) continue;
+      if (seen.has(w.exerciseId) || !visible(w.exerciseId)) continue;
       seen.add(w.exerciseId);
       work.push({ exerciseId: w.exerciseId, workbookId: String(w._id), name: w.name, savedAt: w.updatedAt.toISOString() });
     }
@@ -222,11 +237,12 @@ export function classesRouter({ db }) {
   }));
 
   r.get('/:id/students/:userId/work/:workbookId', wrap(async (req, res) => {
-    const { u } = await studentOf(req);
+    const { c, u } = await studentOf(req);
+    const visible = await visibleIn(c);
     const wid = req.params.workbookId;
     if (!ObjectId.isValid(wid) || String(new ObjectId(wid)) !== wid) throw new HttpError(404, 'No such work');
     const w = await db.collection('workbooks').findOne({ _id: new ObjectId(wid), ownerId: u._id, deletedAt: null, exerciseId: { $type: 'string' } });
-    if (!w) throw new HttpError(404, 'No such work');
+    if (!w || !visible(w.exerciseId)) throw new HttpError(404, 'No such work');
     res.json({ workbook: JSON.parse(w.content), savedAt: w.updatedAt.toISOString() });
   }));
 
@@ -234,11 +250,8 @@ export function classesRouter({ db }) {
     const { c } = await mine(req, 'instructor');
     const ms = await members.find({ classId: c._id, role: 'student' }).toArray();
     const people = await users.find({ _id: { $in: ms.map(m => m.userId) } }, { projection: { displayName: 1, email: 1, progress: 1 } }).toArray();
-    res.json({ students: people.map(u => {
-      const progress = {};
-      for (const [id, e] of Object.entries(u.progress || {})) progress[id] = publicEntry(e);
-      return { ...person(u), progress };
-    }).sort((a, b) => (a.email || '').localeCompare(b.email || '')) });
+    const visible = await visibleIn(c);
+    res.json({ students: people.map(u => ({ ...person(u), progress: progressIn(u, visible) })).sort((a, b) => (a.email || '').localeCompare(b.email || '')) });
   }));
 
   return r;

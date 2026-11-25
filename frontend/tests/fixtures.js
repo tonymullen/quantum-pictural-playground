@@ -19,7 +19,7 @@ import circuitToDirac from '../js/core/CircuitToDirac.js';
 import { circuitTensor, circuitChannel } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
-import { pullTautChecked, planPullTaut } from '../js/editors/DiagramEditor/PullTaut.js';
+import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
 import { rulesFor, applyRewrite } from '../js/editors/DiagramEditor/Rewrites.js';
 import CircuitDocument from '../js/editors/CircuitEditor/CircuitDocument.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
@@ -35,6 +35,7 @@ import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
 import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
 import { gradeExercise } from '../js/core/ExerciseGrader.js';
+import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
 import { copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
 const out = document.getElementById('out');
@@ -2223,6 +2224,108 @@ log('\n=== X13: States and effects on several wires (PQP Def. 4.2) ===');
   assert(n.type === NT.EFFECT && n.inputs === 2 && n.outputs === 0, '† turns a two-leg state into a two-leg effect');
   const one = mk(NT.STATE, 'ψ', 1).n, three = mk(NT.STATE, 'ψ', 3).n;
   assert(one._triHalfWidth() === one.radius && three._triHalfWidth() > one._triHalfWidth(), 'One leg keeps the usual size; three legs draw wider');
+}
+
+
+
+log('\n=== T3: Pulling taut a selection; inserting a snake (Exercise 4.3, PQP’s way) ===');
+{
+  const same = (a, b) => checkStep(a.toIR(), b.toIR(), '=').status === 'ok';
+  const twin = src => { const t = new DiagramDocument('t'); t._restore(src._snapshot()); return t; };   // a copy keeping the node ids
+  // D₁: f on the left leg of a cap
+  const d = new DiagramDocument('D1');
+  const a = addN(d, NT.IDENTITY, 150, 330), b = addN(d, NT.IDENTITY, 250, 330), k = addN(d, NT.CAP, 200, 150);
+  const f = addN(d, NT.MORPHISM, 150, 240, { label: 'f' });
+  w(d, a, 0, f, 0); w(d, f, 0, k, 0); w(d, b, 0, k, 1);
+  const d1 = DiagramDocument.copyOf(d);
+  // D₂: a snake into the wire below f (the yanking equation, backwards)
+  const under = d.wireOnPort(a.id, 'out', 0);
+  const ins = insertSnake(d, under), { cap, cup } = ins;
+  assert(ins.ok && same(d1, d) && d.nodes.size === 6 && d.wireOnPort(a.id, 'out', 0).toNodeId === cap.id && d.wireOnPort(f.id, 'in', 0).fromNodeId === cup.id,
+    'Insert snake: input → cap → down → cup → up into f, and the same map');
+  const xs = [a.getOutputPort(0).x, cap.getInputPort(0).x, cap.getInputPort(1).x, cup.getOutputPort(0).x, cup.getOutputPort(1).x, f.getInputPort(0).x];
+  assert(cap.getInputPort(0).y < a.getOutputPort(0).y && cup.getOutputPort(1).y > f.getInputPort(0).y && cup.y > cap.y
+    && Math.abs(xs[0] - xs[1]) < 1 && Math.abs(xs[2] - xs[3]) < 1 && Math.abs(xs[4] - xs[5]) < 1 && xs[1] < xs[2] && xs[3] < xs[4],
+    `It is drawn as an S with vertical legs: the input moved left, the cap above the cup (legs at ${xs.map(Math.round).join(', ')})`);
+  assert(f.getInputPort(0).y - a.getOutputPort(0).y <= -150, 'with room for it: f moved up to make the wire tall enough');
+  // Pulling the whole of D₂ taut takes the snake out again: back to D₁, f upright
+  const whole = twin(d);
+  assert(pullTautChecked(whole).ok && !whole.nodes.get(f.id).flip.v && [...whole.nodes.values()].filter(n => n.type.key === 'cap').length === 1, 'Pulling all of D₂ taut: back to f on the left leg (D₁)');
+  // Pulling taut only the big cap, f and the snake's cup: fᵀ on the right leg (Def. 4.23 recognised)
+  const part = twin(d);
+  const r = pullTautChecked(part, { only: new Set([k.id, f.id, cup.id]) });
+  const fT = part.nodes.get(f.id), caps = [...part.nodes.values()].filter(n => n.type.key === 'cap');
+  assert(r.ok && r.beadsTransposed === 1 && fT.flip.v && fT.flip.h, 'Pulling taut the big cap, f and the cup: f comes out transposed');
+  assert(caps.length === 1 && caps[0].id === cap.id && part.wireOnPort(b.id, 'out', 0).toNodeId === f.id && part.wireOnPort(f.id, 'out', 0).toNodeId === cap.id,
+    'on the right leg, under the snake’s own cap, which stayed (it was not selected): fᵀ on the right leg of a cap');
+  assert(part.nodes.get(a.id).x === a.x && part.nodes.get(a.id).y === a.y, 'Nothing outside the selection moves');
+  const d3 = new DiagramDocument('D3');
+  const a3 = addN(d3, NT.IDENTITY, 150, 330), b3 = addN(d3, NT.IDENTITY, 250, 330), k3 = addN(d3, NT.CAP, 200, 150);
+  const f3 = addN(d3, NT.MORPHISM, 250, 240, { label: 'f' }); d3.flipNode(f3, 'T');
+  w(d3, a3, 0, k3, 0); w(d3, b3, 0, f3, 0); w(d3, f3, 0, k3, 1);
+  assert(same(part, d3) && same(d1, d3), 'and it equals D₃, the goal');
+  // Selecting just the two ends of the stretch: what lies between them along the wire comes too
+  const span = spanBetween(d, [k.id, cup.id]);
+  assert(span.size === 3 && span.has(f.id) && !span.has(cap.id), 'Selecting the big cap and the snake’s cup takes in f, between them on the wire (not the snake’s cap)');
+  const part2 = twin(d);
+  assert(pullTautChecked(part2, { only: span }).ok && same(part2, d3) && part2.nodes.get(f.id).flip.v, 'and pulling that taut gives D₃');
+  assert(spanBetween(d, [k.id, b.id]).size === 2, 'Two pieces with nothing between them on one wire: just those two');
+  // Two boxes with a snake between them: selecting the boxes takes in the snake
+  const col = new DiagramDocument('col');
+  const i0 = addN(col, NT.IDENTITY, 100, 500), g1 = addN(col, NT.MORPHISM, 100, 420, { label: 'g' }), h1 = addN(col, NT.MORPHISM, 100, 140, { label: 'h' });
+  w(col, i0, 0, g1, 0); w(col, g1, 0, h1, 0);
+  insertSnake(col, col.wireOnPort(g1.id, 'out', 0));
+  const sp2 = spanBetween(col, [g1.id, h1.id]);
+  assert(sp2.size === 4 && [...sp2].filter(id => ['cap', 'cup'].includes(col.nodes.get(id).type.key)).length === 2, 'Selecting g and h takes in the snake between them');
+  // A selection with nothing to straighten says so
+  const d1k = doc => [...doc.nodes.values()].find(n => n.type.key === 'cap').id;
+  const r2 = pullTautChecked(twin(d1), { only: new Set([d1k(d1)]) });
+  assert(!r2.ok && /selection is already taut/.test(r2.why), 'A taut selection: “The selection is already taut”');
+}
+
+log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
+{
+  const stateDoc = (name, label) => { const d = new DiagramDocument(name); const n = new DiagramNode(NT.STATE, 200, 200); n.label = label; d.nodes.set(n.id, n); return d; };
+  // the starter: "Flip it" holds |0⟩; the author's answer: |1⟩
+  const starterDoc = stateDoc('Flip it', '0');
+  const proof = new ProofDocument('A proof');
+  proof.steps = [{ diagram: stateDoc('s', '0'), relation: '=', note: '', source: null }, { diagram: stateDoc('s', '0'), relation: '=', note: '', source: null }];
+  const starter = { documents: [{ kind: 'diagram', id: 'd1', data: starterDoc.toJSON() },
+    { kind: 'diagram', id: 'p1s0', data: { ...proof.steps[0].diagram.toJSON(), ownerProof: 'p1' } },
+    { kind: 'diagram', id: 'p1s1', data: { ...proof.steps[1].diagram.toJSON(), ownerProof: 'p1' } },
+    { kind: 'proof', id: 'p1', data: { ...proof.toJSON(), steps: [{ diagram: 'p1s0', relation: '=', note: '' }, { diagram: 'p1s1', relation: '=', note: '' }] } }],
+    layout: { type: 'leaf', editorType: 'Diagram Editor', state: { docId: 'd1' } }, savedAt: new Date().toISOString() };
+  const answer = stateDoc('Flip it', '1');
+  const cap = captureFormula(answer);
+  assert(cap.latex && SyncController.check(answer, cap.latex).exact && !SyncController.check(starterDoc, cap.latex).exact, `Capture gives the answer’s exact formula (${cap.latex})`);
+  assert(captureFormula(new DiagramDocument('empty')).error, 'Capturing from an empty diagram says why not');
+  assert(JSON.stringify(captureNodes(answer)) === JSON.stringify({ state: ['1'] }), 'Capture the pieces: one state labelled 1');
+
+  const c = { ...newCheck('diagram', [answer]), equals: cap.latex };
+  assert(c.doc === 'Flip it' && c.label === '“Flip it” is right', 'A new check names the first diagram, with a label that says so');
+  const goal = newCheck('goal', [proof]);
+  const draft = { ...newDraft('Flip a bit'), statement: 'Make |1⟩.', checks: [c, goal], starter };
+  const live = { list: k => (k === 'diagram' ? [answer] : k === 'proof' ? [] : []) };
+  assert(gradeExercise(draft.checks.slice(0, 1), { store: live, formulas: [] }).passed === 1, 'On the author’s answer the check passes');
+  const st = starterStore(draft);
+  const onStarter = gradeExercise(draft.checks, { store: st, formulas: [] });
+  assert(onStarter.passed === 0 && onStarter.total === 2, 'On the starter neither passes (built without touching the open documents)');
+  assert(st.list('proof')[0].goal && st.list('proof')[0].goal.minSteps === 1, 'The goal check makes the starter’s proof a goal');
+
+  const renamed = renameInChecks(draft.checks, 'Flip it', 'Bit');
+  assert(renamed[0].doc === 'Bit' && renamed[0].label === '“Bit” is right' && renamed[1].proof === 'A proof', 'Renaming a document renames it in the checks (and a default label follows)');
+  assert(renameInChecks([{ ...c, label: 'My own words' }], 'Flip it', 'Bit')[0].label === 'My own words', '…but a label the author wrote stays');
+
+  const wb = { format: 'qpp-workbook', version: 1, name: 'Flip a bit', documents: [{ kind: 'diagram', id: 'x', data: answer.toJSON() }], layout: { type: 'leaf', editorType: 'Diagram Editor', state: {} },
+    exercise: { ...draft, assigned: [{ id: 'z' }] } };
+  const out = assignmentWorkbook(wb);
+  assert(!('draft' in out.exercise) && !('starter' in out.exercise) && !('assigned' in out.exercise) && out.exercise.title === 'Flip a bit', 'The assigned copy carries the exercise without the author’s fields');
+  assert(out.documents.length === 4 && out.documents[0].data.nodes.some(n => n.label === '0'), 'It is the starter, not the author’s answer');
+  assert(out.documents.find(d => d.kind === 'proof').data.goal.minSteps === 1, 'Goal proofs are goals in it');
+  assert(out.layout.type === 'split' && out.layout.children[0].editorType === 'Exercise Area', 'An Exercise Area is added where the layout had none');
+  assert(withExerciseArea(out.layout) === out.layout, '…and not twice');
+  const own = draftFrom({ id: 'pqp03-ex04', number: '3.4', book: 'textbook/ch03.html', chapter: 3, title: 'T', checks: [c] });
+  assert(own.draft && !own.id && !own.number && !own.book && own.checks.length === 1, 'My own version of a textbook exercise: a draft with its checks, no id');
 }
 
 // === Summary ===

@@ -56,7 +56,7 @@ reveal nothing.
 | `GET /api/classes` | | my classes: `[{ id, name, role, enrollment, joinCode? }]` (the code only for instructors of a code class) |
 | `POST /api/classes` | `{ name, enrollment }` | `201`, teachers only (else **403**); I become its instructor. `enrollment`: `code` or `email` (below) |
 | `POST /api/classes/join` | `{ code }` | join as a student (only a `code` class; codes ignore case, spaces and dashes) |
-| `GET /api/classes/:id` | | the class and its instructors; instructors also get `students` and `invites` |
+| `GET /api/classes/:id` | | the class, its instructors and its `assignments`; instructors also get `students` and `invites` |
 | `PATCH /api/classes/:id` | `{ name?, enrollment? }` | instructors |
 | `POST /api/classes/:id/code` | | a new join code; the old one stops working (instructors) |
 | `POST /api/classes/:id/students` | `{ emails }` (a list, or text) | `{ added, invited, already, invalid }` (instructors) |
@@ -66,6 +66,14 @@ reveal nothing.
 | `GET /api/classes/:id/progress` | | each student's `progress` (instructors) |
 | `GET /api/classes/:id/students/:userId` | | one student: `{ student, joinedAt, progress, work: [{ exerciseId, workbookId, name, savedAt }] }` (instructors) |
 | `GET /api/classes/:id/students/:userId/work/:workbookId` | | `{ workbook, savedAt }`: the student's saved work on an exercise, to read (instructors). Only exercise copies; a student's other workbooks stay private |
+| `GET /api/assignments?class=<id>` | | the class's assignments: `[{ id, classId, exerciseId, number, title, level, assignedAt, updatedAt }]` (members) |
+| `POST /api/assignments` | `{ classId, workbook }` | `201` the new assignment (the class's instructors). The workbook must be an exercise; the server numbers it (A1, A2, …) and stamps its exercise id `a-<id>` |
+| `GET /api/assignments/:id` | | the assignment and its starter `workbook` (members) |
+| `PUT /api/assignments/:id` | `{ workbook }` | a new version of the starter (instructors). Students' saved work isn't changed; *Start over* gives them the new one |
+| `DELETE /api/assignments/:id` | | `204`; withdraw it (instructors). Students no longer see it; their work and progress are kept |
+
+Instructors see progress and work on the textbook's exercises and on their own class's assignments, not on other
+classes' assignments.
 
 A student asking for an instructor's route gets **403**.
 
@@ -115,6 +123,19 @@ later. Class progress for instructors will be a query over these entries.
 assumptions are keyed by symbol), which MongoDB field names can't always
 hold. Whatever needs querying gets its own field.
 
+**assignments** — an instructor's own exercise, set for one class:
+
+```js
+{ _id, classId, seq, number /* 'A1' */, title, level, content /* the starter workbook, as a JSON string */,
+  createdBy, createdAt, updatedAt, removedAt }
+```
+
+The instructor writes the exercise in a workbook of their own (the Exercise Area's authoring form). That workbook
+keeps their model answer and a saved *starter*; only the starter is sent here, with the statement and checks and
+without the author's fields. Its exercise id `a-<_id>` is what students' progress entries and saved work are keyed
+by, exactly like a textbook exercise's `pqp03-ex05`. `classes.assignmentSeq` counts the class's assignments, so
+numbers are never reused.
+
 **sessions** — `{ _id: sha256(token), userId, createdAt, expiresAt }`. The cookie holds the token; the
 database only its hash. A TTL index removes expired sessions.
 
@@ -143,8 +164,8 @@ Adding an email that has never signed in creates an **invite**. At that person's
 membership. An instructor's class page shows each student's `progress` (see users), so the class view is a query,
 not a recomputation.
 
-Still to come: assignments (a starter workbook and a due date per class), co-instructors, and re-grading
-submissions on the server with the app's own checker.
+Still to come: due dates for assignments, co-instructors, and re-grading submissions on the server with the app's
+own checker.
 
 ## Login
 

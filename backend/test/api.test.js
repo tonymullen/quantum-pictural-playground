@@ -318,3 +318,74 @@ test('classes: an instructor adds students by email, before or after they first 
   assert.equal((await prof('POST', '/api/classes', { name: ' ', enrollment: 'code' })).status, 400);
   assert.equal((await prof('POST', '/api/classes', { name: 'X', enrollment: 'telepathy' })).status, 400);
 });
+
+test('assignments: an instructor assigns their own exercise; students open it; progress and work stay in the class', async () => {
+  const prof = as('prof3@example.edu'), sam = as('sam@example.edu'), tess = as('tess@example.edu');
+  await prof('GET', '/api/me');
+  await makeTeacher('prof3@example.edu');
+  const a = (await prof('POST', '/api/classes', { name: 'Quantum 102' })).body;
+  const other = (await prof('POST', '/api/classes', { name: 'Other class' })).body;
+  await sam('POST', '/api/classes/join', { code: a.joinCode });
+  await tess('POST', '/api/classes/join', { code: other.joinCode });
+
+  const draft = { ...demo, name: 'My exercise (draft)', exercise: { draft: true, title: '  Teleport it  ', level: 2, statement: 'Do it.',
+    checks: [{ kind: 'goal', proof: 'Teleportation', label: 'solved' }], starter: { documents: [], layout: {} }, assigned: [] } };
+  assert.equal((await sam('POST', '/api/assignments', { classId: a.id, workbook: draft })).status, 403, 'students cannot assign');
+  assert.equal((await tess('POST', '/api/assignments', { classId: a.id, workbook: draft })).status, 404, 'nor can outsiders');
+  assert.equal((await prof('POST', '/api/assignments', { classId: a.id, workbook: { ...demo } })).status, 400, 'it must be an exercise');
+  const made = await prof('POST', '/api/assignments', { classId: a.id, workbook: draft });
+  assert.equal(made.status, 201);
+  assert.equal(made.body.number, 'A1');
+  assert.equal(made.body.title, 'Teleport it');
+  assert.equal(made.body.exerciseId, `a-${made.body.id}`);
+  const second = (await prof('POST', '/api/assignments', { classId: a.id, workbook: draft })).body;
+  assert.equal(second.number, 'A2');
+
+  // students see the class's assignments, and open the starter: stamped, without the author's fields
+  const cls = (await sam('GET', `/api/classes/${a.id}`)).body;
+  assert.deepEqual(cls.assignments.map(x => x.number), ['A1', 'A2']);
+  const got = (await sam('GET', `/api/assignments/${made.body.id}`)).body;
+  assert.equal(got.workbook.exercise.id, made.body.exerciseId);
+  assert.equal(got.workbook.exercise.number, 'A1');
+  assert.equal(got.workbook.exercise.className, 'Quantum 102');
+  for (const k of ['draft', 'starter', 'assigned']) assert.equal(got.workbook.exercise[k], undefined, `no ${k}`);
+  assert.equal((await tess('GET', `/api/assignments/${made.body.id}`)).status, 404, 'outsiders cannot open it');
+  assert.equal((await tess('GET', `/api/assignments?class=${a.id}`)).status, 404);
+
+  // a new version of the starter
+  const upd = await prof('PUT', `/api/assignments/${made.body.id}`, { workbook: { ...draft, exercise: { ...draft.exercise, title: 'Teleport it again' } } });
+  assert.equal(upd.status, 200);
+  assert.equal((await sam('GET', `/api/assignments/${made.body.id}`)).body.workbook.exercise.title, 'Teleport it again');
+  assert.equal((await sam('PUT', `/api/assignments/${made.body.id}`, { workbook: draft })).status, 403);
+
+  // the student works on it: progress and saved work are keyed by its exercise id, and the instructor sees them
+  const exId = made.body.exerciseId;
+  await sam('POST', '/api/progress/events', { events: [{ type: 'exercise-submitted', exercise: exId, passed: 1, total: 1, failed: [] }] });
+  const work = { ...got.workbook, name: 'Teleport it (my work)' };
+  const saved = (await sam('POST', '/api/workbooks', { workbook: work })).body;
+  assert.equal((await sam('GET', '/api/workbooks')).body.find(w => w.id === saved.id).exerciseId, exId);
+  const me = (await sam('GET', '/api/me')).body.user;
+  const prog = (await prof('GET', `/api/classes/${a.id}/progress`)).body.students.find(s => s.id === me.id);
+  assert.equal(prog.progress[exId].status, 'solved');
+  const detail = (await prof('GET', `/api/classes/${a.id}/students/${me.id}`)).body;
+  assert.equal(detail.work.find(w => w.exerciseId === exId).workbookId, saved.id);
+  assert.equal((await prof('GET', `/api/classes/${a.id}/students/${me.id}/work/${saved.id}`)).status, 200);
+
+  // another class's instructor does not see work or progress on this class's assignments
+  const prof4 = as('prof4@example.edu');
+  await prof4('GET', '/api/me');
+  await makeTeacher('prof4@example.edu');
+  const c4 = (await prof4('POST', '/api/classes', { name: 'Elsewhere' })).body;
+  await sam('POST', '/api/classes/join', { code: c4.joinCode });
+  const d4 = (await prof4('GET', `/api/classes/${c4.id}/students/${me.id}`)).body;
+  assert.equal(d4.progress[exId], undefined, 'not their assignment’s progress');
+  assert.ok(!d4.work.some(w => w.exerciseId === exId), 'nor its work (textbook work stays visible)');
+  assert.equal((await prof4('GET', `/api/classes/${c4.id}/students/${me.id}/work/${saved.id}`)).status, 404);
+
+  // withdrawing it hides it; the student's progress stays
+  assert.equal((await sam('DELETE', `/api/assignments/${made.body.id}`)).status, 403);
+  assert.equal((await prof('DELETE', `/api/assignments/${made.body.id}`)).status, 204);
+  assert.deepEqual((await sam('GET', `/api/classes/${a.id}`)).body.assignments.map(x => x.number), ['A2']);
+  assert.equal((await sam('GET', `/api/assignments/${made.body.id}`)).status, 404);
+  assert.equal((await sam('GET', '/api/progress')).body.progress[exId].status, 'solved');
+});

@@ -45,7 +45,14 @@ can be split, merged, resized, and assigned an arbitrary editor type.
   - Instructors see the roster, invitations, and a students × exercises table: ✓ solved, ◐ submitted, · opened, with hints and scores on hover. They can remove students and withdraw invitations.
   - **A student's page**: click a student's name. It shows every textbook exercise, chapter by chapter: status, when it was solved, submissions and best score, what the last submission still lacked, hints opened, and when they were last active.
   - **Open their work**: opens the student's saved copy of an exercise, read-only ("a student's work, read-only" in the app bar). Changes aren't saved to it, Submit checks it without recording anything, and **← Back to the class** returns to their page. Only exercise copies can be opened; a student's other workbooks stay private.
-  - Students see the class and its instructors, and can leave.
+  - Students see the class, its assignments and its instructors, and can leave.
+  - **Assignments**: teachers write exercises of their own and assign them to a class (below). Students open them from the class; their work saves itself and their submissions are recorded, as for the textbook's exercises. Instructors see them in the progress table (A1, A2, …) and on each student's page, and can **Preview** or **Withdraw** each one.
+- **Writing an exercise** (teachers; `js/editors/ExercisePanel/ExerciseAuthor.js`, `js/core/ExerciseAuthoring.js`): in any workbook's Exercise Area, **✎ Make this workbook an exercise**, or **✎ Make my own version** of a textbook exercise. The Exercise Area becomes a form:
+  - title, level, the task (with a live preview), "you're done when", and the parts the computer doesn't check;
+  - **checks**, from a menu: a diagram is a given value (**Capture from the diagram** takes it from your own answer, optionally with the pieces it must be built from), a proof gets from its first step to its last (a goal), a proof checks, a Dirac formula is written, a matrix's properties, a circuit's gates, a new proof of the student's own. Renaming a document renames it in the checks;
+  - **the starter**: save the workbook as it is now as what students get, then solve it yourself in the same workbook;
+  - **Try them** runs every check on your answer (each should pass) and on the starter (each should fail);
+  - **Assign** to one of your classes, and **Update** it there later. **Preview as a student** shows the Exercise Area as students will see it.
 
 ### Workbooks
 - **A workbook** is what you save: its circuits, diagrams and proofs, the links between them, and the panel layout (with each panel's state)

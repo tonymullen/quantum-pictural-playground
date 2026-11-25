@@ -42,7 +42,10 @@ export function validateWorkbook(wb) {
   if (!wb.layout || typeof wb.layout !== 'object') bad('layout missing');
   if (wb.exercise !== undefined && wb.exercise !== null) {
     if (typeof wb.exercise !== 'object' || Array.isArray(wb.exercise)) bad('exercise must be an object');
-    if (JSON.stringify(wb.exercise).length > 20000) bad('exercise too long');
+    // (an author's draft also keeps its starter workbook: that counts towards the workbook's size, not here)
+    const { starter, ...rest } = wb.exercise;
+    if (JSON.stringify(rest).length > 50000) bad('exercise too long');
+    if (starter !== undefined && (!starter || typeof starter !== 'object' || !Array.isArray(starter.documents))) bad('the exercise’s starter is malformed');
   }
 }
 

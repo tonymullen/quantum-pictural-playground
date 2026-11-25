@@ -1,10 +1,13 @@
 /**
  * WorkbookSession — the workbook that is open right now.
  *
- *   current = { name, description, origin: 'demo'|'mine'|'new'|'view', storeId, exercise, viewing? }
+ *   current = { name, description, origin: 'demo'|'assignment'|'mine'|'new'|'view', storeId, exercise, viewing?, preview? }
  *             ('view': a student's work opened by their instructor, read-only;
  *              viewing = { student, savedAt })
- *             (exercise: the textbook exercise this workbook is a starter for, or null)
+ *             ('assignment': an exercise an instructor assigned to a class, from the
+ *              server; preview: true when its instructor looks at it as students will)
+ *             (exercise: the exercise this workbook is a starter for — a textbook
+ *              one, a class's assignment, or an author's draft (exercise.draft) — or null)
  *   dirty   — true once anything changes after opening or saving
  *
  * Opening a workbook replaces every document and every panel. Demos are
@@ -16,15 +19,18 @@
  * Workbooks ("3.8 … (my work)"), later changes are saved to it a moment
  * after they are made, and opening the exercise again (from the Demos, the
  * textbook, or a reload) opens that copy. startOver() puts the starter back.
+ * Assignments do the same. An author's draft (no id yet) does not save
+ * itself: it is a workbook like any other until it is assigned.
  */
 import DocumentStore from '../editors/DocumentStore.js';
 import Activity from '../core/Activity.js';
 import { captureWorkbook, openWorkbookDocuments } from './Workbook.js';
-import { DemoStore, LocalWorkbookStore, RemoteWorkbookStore } from './WorkbookStores.js';
+import { DemoStore, LocalWorkbookStore, RemoteWorkbookStore, AssignmentStore } from './WorkbookStores.js';
+import { renameInChecks } from '../core/ExerciseAuthoring.js';
 
 const Session = {
   /** Where workbooks come from: Demos (read-only) and My Workbooks. */
-  stores: { demo: new DemoStore(), mine: new LocalWorkbookStore() },
+  stores: { demo: new DemoStore(), mine: new LocalWorkbookStore(), assignment: new AssignmentStore(null) },
   /** The signed-in user (Account.user), or null.  */
   user: null,
   current: { name: 'Untitled workbook', description: '', origin: 'new', storeId: null, exercise: null },
@@ -37,8 +43,34 @@ const Session = {
   attach(layout) {
     this._layout = layout;
     layout.onChange = () => this.markDirty();
-    DocumentStore.onAnyChange(() => this.markDirty());
-    DocumentStore.onListChange(() => this.markDirty());
+    DocumentStore.onAnyChange(() => { this._followRenames(); this.markDirty(); });
+    DocumentStore.onListChange(() => { this._followRenames(); this.markDirty(); });
+  },
+
+  /**
+   * A draft's checks name documents; when the author renames one, its checks
+   * follow. (Exercises that are not drafts keep their names: the editors
+   * refuse to rename what a check names.)
+   */
+  _followRenames() {
+    const names = new Map(DocumentStore.list().map(d => [d.id, d.name]));
+    const before = this._names;
+    this._names = names;
+    const ex = this.current.exercise;
+    if (this._loading || !before || !ex || !ex.draft) return;
+    let checks = ex.checks;
+    for (const [id, name] of names) {
+      const was = before.get(id);
+      if (was !== undefined && was !== name) checks = renameInChecks(checks, was, name);
+    }
+    if (checks !== ex.checks) this.current = { ...this.current, exercise: { ...ex, checks } };
+  },
+
+  /** Change the open workbook's exercise (authoring a draft); null makes it a plain workbook again. */
+  setExercise(exercise) {
+    this.current = { ...this.current, exercise };
+    this.dirty = true;
+    this._notify();
   },
 
   /**
@@ -55,6 +87,7 @@ const Session = {
       if (same && this._followed) return;
       this._followed = true;
       this.stores.mine = user ? new RemoteWorkbookStore({ baseUrl: account.baseUrl, user }) : new LocalWorkbookStore();
+      this.stores.assignment = new AssignmentStore(user ? account : null);
       if (this.current.origin === 'mine') this.current = { ...this.current, origin: 'new', storeId: null };
       this._notify();
     };
@@ -81,7 +114,10 @@ const Session = {
   autosave: { state: 'idle', at: null, error: null },
 
   /** Does the open workbook save itself? (An exercise, with someone signed in.) */
-  get autosaves() { return !!(this.user && this.current.exercise && this.current.origin !== 'view'); },
+  get autosaves() {
+    const ex = this.current.exercise;
+    return !!(this.user && ex && ex.id && !ex.draft && this.current.origin !== 'view' && !this.current.preview);
+  },
 
   _scheduleAutosave() {
     if (!this.autosaves) return;
@@ -119,11 +155,17 @@ const Session = {
   async startOver() {
     const ex = this.current.exercise;
     if (!ex) return;
-    const wb = await this.stores.demo.load(ex.id);
+    const wb = await this.starterOf(ex);
     const keep = { origin: this.current.origin, storeId: this.current.storeId, name: this.current.name };
     this.openJSON(wb, { origin: keep.origin, storeId: keep.storeId });
     this.current = { ...this.current, name: keep.name };
     if (keep.origin === 'mine') { this.dirty = true; await this._autosave(); }
+  },
+
+  /** The starter of an exercise: a textbook one from the Demos, an assignment from the server. */
+  starterOf(ex) {
+    const m = /^a-([0-9a-f]{24})$/.exec(ex.id || '');
+    return m ? this.stores.assignment.load(m[1]) : this.stores.demo.load(ex.id);
   },
 
   /** The open workbook as JSON (documents + layout). */
@@ -136,14 +178,14 @@ const Session = {
    * opens the student's own work on it instead, if they have some (signed
    * in); { fresh: true } opens the starter itself.
    */
-  async open(origin, id, { fresh = false } = {}) {
+  async open(origin, id, { fresh = false, preview = false } = {}) {
     clearTimeout(this._autosaveTimer);
     const wb = await this.stores[origin].load(id);
-    if (origin === 'demo' && wb.exercise && !fresh) {
+    if ((origin === 'demo' || origin === 'assignment') && wb.exercise && wb.exercise.id && !fresh && !preview) {
       const mine = await this.findExerciseWork(wb.exercise.id);
       if (mine) { await this.open('mine', mine.id); return; }
     }
-    this.openJSON(wb, { origin, storeId: id });
+    this.openJSON(wb, { origin, storeId: id, preview });
   },
 
   /** A student's work, for their instructor to read (it can be saved as a copy, never in place). */
@@ -155,16 +197,17 @@ const Session = {
   },
 
   /** Open workbook JSON: replaces all documents and panels. */
-  openJSON(wb, { origin, storeId = null, viewing = null }) {
+  openJSON(wb, { origin, storeId = null, viewing = null, preview = false }) {
     this._loading = true;
     try {
       const { layout } = openWorkbookDocuments(wb);
       this._layout.loadLayout(layout || this._layout.constructor.defaultSpec());
       this.current = { name: wb.name, description: wb.description || '', origin, storeId, exercise: wb.exercise || null,
-        ...(viewing ? { viewing } : {}) };
-      this.autosave = { state: origin === 'mine' && wb.exercise ? 'saved' : 'idle', at: null, error: null };
-      // (an instructor looking at a student's work is not working on the exercise)
-      if (wb.exercise && wb.exercise.id && origin !== 'view') Activity.log('exercise-opened', { exercise: wb.exercise.id, origin });
+        ...(viewing ? { viewing } : {}), ...(preview ? { preview: true } : {}) };
+      this._names = new Map(DocumentStore.list().map(d => [d.id, d.name]));
+      this.autosave = { state: origin === 'mine' && this.autosaves ? 'saved' : 'idle', at: null, error: null };
+      // (an instructor looking at a student's work, or previewing an assignment, is not working on it)
+      if (wb.exercise && wb.exercise.id && origin !== 'view' && !preview) Activity.log('exercise-opened', { exercise: wb.exercise.id, origin });
     } finally {
       this._loading = false;
       this.dirty = false;
@@ -180,6 +223,7 @@ const Session = {
       DocumentStore.clear();
       this._layout.loadLayout(this._layout.constructor.defaultSpec());
       this.current = { name, description: '', origin: 'new', storeId: null, exercise: null };
+      this._names = new Map(DocumentStore.list().map(d => [d.id, d.name]));
     } finally {
       this._loading = false;
       this.dirty = false;

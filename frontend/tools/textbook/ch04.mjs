@@ -235,7 +235,8 @@ exercises.push({
   statement: 'PQP Proposition 4.30 proves that a box on one leg of a **cup** is its transpose on the other leg, '
     + 'and says the same goes for a **cap**. Prove the cap case.\n\n'
     + '- Fill in the proof **Sliding round a cap**: from f on the cap’s left leg to fᵀ (f rotated) on its right leg.\n'
-    + '- Do it PQP’s way: put a snake into the right-hand leg (4.8), then recognise the definition of the transpose (Def. 4.23).\n'
+    + '- Do it PQP’s way, with one step of your own. Press **＋ Step** to copy D₁. In the copy, click the wire between the input and f and press **Y** (Insert snake): the wire gets an S-bend, a cap and a cup, under f. Name the rule: (4.8), the yanking equation.\n'
+    + '- Now look at that step: the big cap, f and the snake’s **cup** together are the definition of the transpose (Def. 4.23). To see it, select the big cap and the snake’s cup (Shift-click) and press **T**: just that stretch of wire is pulled taut, f with it, and f comes out on the other leg, transposed. That is D₃. Press **Esc** to keep your step as it was, and name the rule on D₃: Def. 4.23.\n'
     + '- Then try the one-click way: select f and press **S** (Slide) to move it round the bend. *Adapted from PQP Proposition 4.30.*',
   done: 'The Exercise Area shows ✓ Solved.',
   checks: [

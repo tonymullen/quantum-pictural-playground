@@ -55,3 +55,44 @@
 .exercise-start-over.armed { border-color: var(--danger); color: var(--danger); }
 .exercise-viewing { margin: 10px 0; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--accent-dim); background: rgba(79, 193, 255, 0.08); max-width: 70ch; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .exercise-viewing .exercise-viewing-note { margin: 0; font-size: 12px; }
+
+/* ----- Writing an exercise (ExerciseAuthor) ----- */
+.exercise-make { margin-top: 10px; }
+.exercise-author-preview { margin-left: auto; }
+.exercise-author-intro { margin-top: 6px; }
+.exercise-author-section { margin: 12px 0; padding-top: 8px; border-top: 1px solid var(--border, #333); max-width: 78ch; display: flex; flex-direction: column; gap: 6px; }
+.exercise-panel h4.exercise-author-h { margin: 0; font-size: 13px; color: var(--text-bright); font-weight: 600; }
+.exercise-author-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.exercise-author-label { font-weight: 600; color: var(--text-bright); font-size: 12px; margin-top: 4px; }
+.exercise-author-note { font-weight: normal; color: var(--text-secondary); font-size: 11.5px; }
+.exercise-author-section input:not([type]), .exercise-author-section input[type=number], .exercise-author-section textarea, .exercise-author-section select {
+  font: inherit; font-size: 12.5px; color: var(--text-primary); background: var(--bg-secondary);
+  border: 1px solid var(--border, #3c3c3c); border-radius: var(--radius-sm); padding: 3px 6px; box-sizing: border-box;
+}
+.exercise-author-title { flex: 1; min-width: 12ch; font-size: 14px !important; font-weight: 600; }
+.exercise-author-statement, .exercise-author-ungraded, .exercise-author-done { width: 100%; resize: vertical; }
+.exercise-author-statement-preview { border-left: 2px solid var(--border, #444); padding: 2px 0 2px 10px; font-size: 12.5px; }
+.exercise-author-check { border: 1px solid var(--border, #3c3c3c); border-radius: var(--radius-sm); padding: 6px 8px; background: var(--bg-secondary); display: flex; flex-direction: column; gap: 4px; }
+.exercise-author-check .exercise-author-row { justify-content: flex-end; }
+.exercise-author-kind { margin-right: auto; font-weight: 600; font-size: 12px; color: var(--accent); }
+.exercise-author-field { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+.exercise-author-field > span:first-child { color: var(--text-secondary); min-width: 9ch; }
+.exercise-author-check-label { flex: 1; min-width: 16ch; }
+.exercise-author-check-body { display: flex; flex-direction: column; gap: 4px; padding-left: 4px; }
+.exercise-author-latex { flex: 1; min-width: 18ch; font-family: var(--font-mono) !important; font-size: 12px !important; }
+.exercise-author-num { width: 7ch; }
+.exercise-author-check-opt { font-size: 12px; display: inline-flex; gap: 4px; align-items: center; margin-right: 10px; }
+.exercise-author-props { display: flex; flex-wrap: wrap; }
+.exercise-author-add { align-self: flex-start; }
+.exercise-author-msg { font-size: 12px; margin: 0; }
+.exercise-author-msg.error { color: var(--danger); }
+.exercise-author-msg.ok { color: #b5e0a0; }
+.exercise-author-trial { display: flex; flex-wrap: wrap; gap: 10px; }
+.exercise-author-trial-col { flex: 1; min-width: 26ch; padding: 6px 8px; border-radius: var(--radius-sm); background: var(--bg-secondary); }
+.exercise-author-trial-head { font-size: 12px; font-weight: 600; }
+.exercise-author-trial-head.solved { color: #b5e0a0; }
+.exercise-author-trial-head.open { color: var(--warning, #cca700); }
+.exercise-author-warn { color: var(--warning, #cca700); }
+.exercise-author-stop { margin-top: 6px; }
+.exercise-author-stop.armed, .exercise-author-section .wb-btn.armed { border-color: var(--danger); color: var(--danger); }
+.exercise-author-section > .exercise-submit { align-self: flex-start; }

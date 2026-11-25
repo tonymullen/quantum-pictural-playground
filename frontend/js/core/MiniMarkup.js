@@ -31,11 +31,16 @@ function inline(text) {
 /** @param {string} text  @returns {string} safe HTML */
 export function renderMiniMarkup(text) {
   if (typeof text !== 'string' || !text.trim()) return '';
+  const isItem = l => /^\s*- /.test(l);
   return text.trim().split(/\n\s*\n/).map(block => {
-    const lines = block.split('\n');
-    if (lines.every(l => /^\s*- /.test(l))) {
-      return '<ul>' + lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('') + '</ul>';
+    // runs of list lines are lists, the lines between them paragraphs (a list may follow a line of text directly)
+    const out = [];
+    for (const l of block.split('\n')) {
+      const last = out[out.length - 1];
+      if (last && last.list === isItem(l)) last.lines.push(l); else out.push({ list: isItem(l), lines: [l] });
     }
-    return `<p>${inline(lines.join(' '))}</p>`;
+    return out.map(run => (run.list
+      ? '<ul>' + run.lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('') + '</ul>'
+      : `<p>${inline(run.lines.join(' '))}</p>`)).join('');
   }).join('');
 }

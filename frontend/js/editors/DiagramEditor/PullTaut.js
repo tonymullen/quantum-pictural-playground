@@ -27,11 +27,21 @@
  *   pullTaut(doc, {align})   → { changed, beadsTransposed, removed, ... }  (edits doc)
  *   pullTautChecked(doc)     → the same, or { ok: false, why } — the result is checked
  *                              equal to the original with the proof checker first
+ *   insertSnake(doc, wire)   → { ok, cap, cup } — the reverse of pulling a snake taut (below)
  *
  * align (default true): a string's open ends (diagram inputs/outputs) line up
  * with it, so it comes out straight. That can move a diagram input or output
  * past another and so change the map; pullTautChecked then falls back to
  * leaving the open ends exactly where they were.
+ *
+ * only (a Set of node ids, optional): pull taut just that part of the
+ * diagram. Wiring and beads outside it count as ends, like any process, so
+ * only the stretches of string inside the selection straighten and the rest
+ * stays where it is. With a snake drawn under f on a cap's leg, pulling taut
+ * the cap, f and the snake's cup (and not the snake's other cap) leaves fᵀ on
+ * the other leg: Def. 4.23 recognised. Every function below takes it.
+ * spanBetween(doc, ids) fills in a selection: everything along a string
+ * between two selected pieces of it (so selecting the cap and the cup is enough).
  */
 import DiagramNode, { NODE_TYPES } from './DiagramNode.js';
 import DiagramWire from './DiagramWire.js';
@@ -56,9 +66,19 @@ function partner(node, dir, port) {
   }
 }
 
-const isWiring = n => WIRING.has(n.type.key);
+/** The part of the diagram being pulled taut (null: all of it). Set for the duration of one exported call. */
+let _only = null;
+const inScope = n => !_only || _only.has(n.id);
+/** Run fn with the scope set to `only` (calls are synchronous, so this cannot leak). */
+function scoped(only, fn) {
+  const was = _only;
+  _only = only && only.size ? only : null;
+  try { return fn(); } finally { _only = was; }
+}
+
+const isWiring = n => WIRING.has(n.type.key) && inScope(n);
 /** A bead: one input and one output, both wired (an open one makes it an end). */
-const isBead = (doc, n) => !isWiring(n) && n.inputs === 1 && n.outputs === 1
+const isBead = (doc, n) => !WIRING.has(n.type.key) && inScope(n) && n.inputs === 1 && n.outputs === 1
   && !!doc.wireOnPort(n.id, 'in', 0) && !!doc.wireOnPort(n.id, 'out', 0);
 
 /**
@@ -151,6 +171,35 @@ function strings(doc) {
   return out;
 }
 
+/**
+ * A selection filled in along the wires: wherever two selected pieces lie on
+ * one string (a wire, followed through cups, caps, swaps, plain wires and
+ * one-wire boxes), everything on the string between them is added.
+ * @param {Iterable<string>} ids — the selected node ids
+ * @returns {Set<string>} the ids, with what lies between them
+ */
+export function spanBetween(doc, ids) {
+  const sel = new Set(ids), out = new Set(sel);
+  if (sel.size < 2) return out;
+  scoped(null, () => {
+    if (typeof doc.refreshLegs === 'function') doc.refreshLegs();
+    for (const st of strings(doc)) {
+      // the string's pieces in order: end, (wiring…, bead) …, wiring…, end
+      const seq = [st.ends[0].nodeId];
+      st.strands.forEach((s, i) => {
+        const w = [...s.wiring];
+        seq.push(...(st.reversed[i] ? w.reverse() : w));
+        if (i < st.beads.length) seq.push(st.beads[i].node.id);
+      });
+      seq.push(st.ends[1].nodeId);
+      const at = seq.map((id, k) => (sel.has(id) ? k : -1)).filter(k => k >= 0);
+      if (at.length < 2) continue;
+      for (let k = at[0]; k <= at[at.length - 1]; k++) out.add(seq[k]);
+    }
+  });
+  return out;
+}
+
 /** A string's slack: bends beyond the ones its ends force, or any crossing. */
 function slack(str, doc) {
   let bends = 0, crossings = 0, wires = 0;
@@ -168,7 +217,8 @@ function slack(str, doc) {
  * What pulling taut would change (no edit).
  * @returns {{ changed: boolean, strings: object[] }}
  */
-export function planPullTaut(doc) {
+export function planPullTaut(doc, { only = null } = {}) { return scoped(only, () => _plan(doc)); }
+function _plan(doc) {
   if (typeof doc.refreshLegs === 'function') doc.refreshLegs();
   const all = strings(doc);
   const touches = new Map();          // wiring node id → strings through it (swaps carry two)
@@ -197,9 +247,11 @@ function transposeBead(n) {
  * should check the result (pullTautChecked does both checks for you).
  * @returns {{ changed: boolean, strings: number, removed: number, beadsTransposed: number, nudged: number }}
  */
-export function pullTaut(doc, { align = true } = {}) {
-  const plan = planPullTaut(doc);
-  const report = { changed: plan.changed, strings: plan.strings.length, removed: 0, beadsTransposed: 0, nudged: 0 };
+export function pullTaut(doc, { align = true, only = null } = {}) { return scoped(only, () => _pull(doc, align)); }
+function _pull(doc, align) {
+  const plan = _plan(doc);
+  // added: the nodes made here (new bends, stubs), so a caller can keep pulling taut the same part
+  const report = { changed: plan.changed, strings: plan.strings.length, removed: 0, beadsTransposed: 0, nudged: 0, added: [] };
   if (!plan.changed) return report;
   const pos = e => {
     const n = doc.nodes.get(e.nodeId);
@@ -222,6 +274,7 @@ export function pullTaut(doc, { align = true } = {}) {
     const n = new DiagramNode(type, x, y);
     n.thick = !!thick;
     doc.nodes.set(n.id, n);
+    report.added.push(n.id);
     return n;
   };
   const wire = (from, fp, to, tp) => doc.wires.push(new DiagramWire(from.id, fp, to.id, tp));
@@ -252,7 +305,8 @@ export function pullTaut(doc, { align = true } = {}) {
       }
       // An end may slide sideways if it only rides the string: a stub, or a
       // one-in-one-out process whose other side is a diagram input/output
-      const movable = e => e.stub || (e.node.inputs === 1 && e.node.outputs === 1 && !isWiring(e.node)
+      // (with a selection, nothing outside it moves)
+      const movable = e => e.stub || (inScope(e.node) && e.node.inputs === 1 && e.node.outputs === 1 && !isWiring(e.node)
         && !(e.kind === 'bottom' ? doc.wireOnPort(e.node.id, 'in', 0) : doc.wireOnPort(e.node.id, 'out', 0)));
       const mA = movable(A), mB = movable(B);
       if (mA && !mB) shift(A, xOf(B));
@@ -369,14 +423,14 @@ function portOf(end) {
  * again without aligning). The caller records the undo step beforehand.
  * @returns {{ ok: boolean, why?: string, aligned?: boolean } & ReturnType<typeof pullTaut>}
  */
-export function pullTautChecked(doc) {
-  const plan = planPullTaut(doc);
-  if (!plan.changed) return { ok: false, changed: false, why: 'Already taut — nothing to straighten' };
+export function pullTautChecked(doc, { only = null } = {}) {
+  const plan = planPullTaut(doc, { only });
+  if (!plan.changed) return { ok: false, changed: false, why: only && only.size ? 'The selection is already taut — nothing in it to straighten' : 'Already taut — nothing to straighten' };
   const before = DiagramDocument.copyOf(doc);
   const snapshot = doc._snapshot();
   let lastWhy = '';
   for (const align of [true, false]) {
-    const report = pullTaut(doc, { align });
+    const report = pullTaut(doc, { align, only });
     const r = checkStep(before.toIR(), doc.toIR(), '=');
     if (r.status === 'ok') return { ok: true, aligned: align, ...report };
     lastWhy = r.hint || r.status;
@@ -415,7 +469,8 @@ function throughWiring(node, a, b) {
  * @returns {{ key: string, points: {x,y}[], beads: { id, at: number }[], thick: boolean, wiring: string[], wires: object[] }[]}
  *   at: the bead's index into points
  */
-export function stringPaths(doc) {
+export function stringPaths(doc, { only = null } = {}) { return scoped(only, () => _paths(doc)); }
+function _paths(doc) {
   if (typeof doc.refreshLegs === 'function') doc.refreshLegs();
   const out = [];
   for (const st of strings(doc)) {
@@ -485,4 +540,69 @@ export function resample(points, n) {
     out.push(lerp(points[j], points[j + 1] || points[j], (s - L[j]) / seg));
   }
   return { points: out, length: total, frac: i => (L[Math.min(i, L.length - 1)] / total) };
+}
+
+/* ---------------- Insert a snake (the yanking equation, backwards) ---------------- */
+
+const SNAKE_W = 40;          // between the snake's three legs
+const SNAKE_SPAN = 150;      // the height it needs, from the wire's bottom end to its top end
+
+/**
+ * Put a snake into a wire: P → Q becomes P → cap ∩ → down → cup ∪ → up → Q,
+ * the yanking equation (4.8) read backwards. In place; the caller records the
+ * undo step.
+ *
+ * A snake's ends are two legs apart, so one end of the wire moves sideways to
+ * make room: the bottom end left (drawn as PQP draws it, the S rising to the
+ * right), or else the top end right. If the wire is short, everything from its
+ * top end up moves up. The result is checked equal to the original; if moving
+ * an end would change the map, the next way is tried.
+ * @returns {{ ok: boolean, why?: string, cap?: DiagramNode, cup?: DiagramNode }}
+ */
+export function insertSnake(doc, w) {
+  const from = doc.nodes.get(w.fromNodeId), to = doc.nodes.get(w.toNodeId);
+  if (!from || !to || !doc.wires.includes(w)) return { ok: false, why: 'That wire is not in this diagram' };
+  const before = DiagramDocument.copyOf(doc);
+  const snapshot = doc._snapshot();
+  let lastWhy = '';
+  for (const move of ['bottom', 'top', 'none']) {
+    const made = _snake(doc, doc.wires.find(x => x.id === w.id), move);
+    const r = checkStep(before.toIR(), doc.toIR(), '=');
+    if (r.status === 'ok') return { ok: true, ...made };
+    lastWhy = r.hint || r.status;
+    doc._restore(snapshot);
+  }
+  return { ok: false, why: `A snake there would change the diagram (${lastWhy}) — left as it was` };
+}
+
+function _snake(doc, w, move) {
+  const from = doc.nodes.get(w.fromNodeId), to = doc.nodes.get(w.toNodeId);
+  // room above: everything from the top end up moves up (the order of things across is kept)
+  const span = from.getOutputPort(w.fromPort).y - to.getInputPort(w.toPort).y;
+  if (span < SNAKE_SPAN) {
+    for (const n of doc.nodes.values()) if (n !== from && n.y <= to.y + 1) n.y -= SNAKE_SPAN - span;
+  }
+  const pA0 = from.getOutputPort(w.fromPort), pB0 = to.getInputPort(w.toPort);
+  // the three legs: rising from P at x0, back down at x0 + W, up to Q at x0 + 2W
+  if (move === 'bottom') from.x += (pB0.x - 2 * SNAKE_W) - pA0.x;
+  else if (move === 'top') to.x += (pA0.x + 2 * SNAKE_W) - pB0.x;
+  const pA = from.getOutputPort(w.fromPort), pB = to.getInputPort(w.toPort);
+  const x0 = move === 'none' ? pB.x - 2 * SNAKE_W : pA.x;
+  const thick = from.portIsThick('out', w.fromPort);
+  const cap = new DiagramNode(NODE_TYPES.CAP, 0, 0), cup = new DiagramNode(NODE_TYPES.CUP, 0, 0);
+  cap.thick = cup.thick = thick;
+  const room = (pA.y - pB.y) / 4;
+  // the cap's legs end in the upper half, the cup's in the lower half (the middle leg runs up from the cup to the cap)
+  const place = (n, cx, portY, port) => { n.x = cx; n.y = 0; n.y = portY - port(n).y; };
+  place(cap, x0 + SNAKE_W / 2, pB.y + room, n => n.getInputPort(0));
+  place(cup, x0 + 1.5 * SNAKE_W, pA.y - room, n => n.getOutputPort(0));
+  cap.portXOffsets = [-SNAKE_W / 2, SNAKE_W / 2];
+  cup.portXOffsets = [-SNAKE_W / 2, SNAKE_W / 2];
+  doc.wires = doc.wires.filter(x => x !== w);
+  doc.nodes.set(cap.id, cap); doc.nodes.set(cup.id, cup);
+  doc.wires.push(new DiagramWire(from.id, w.fromPort, cap.id, 0));   // P rises into the cap's left leg
+  doc.wires.push(new DiagramWire(cup.id, 0, cap.id, 1));             // the middle leg, from the cup up to the cap
+  doc.wires.push(new DiagramWire(cup.id, 1, to.id, w.toPort));       // the cup's right leg rises to Q
+  if (move !== 'none') doc.fitBends();
+  return { cap, cup };
 }

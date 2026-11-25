@@ -3,11 +3,13 @@
  *
  *   Join a class         [code] Join                    (not shown to teachers)
  *   Your classes         one card each; click to open it
- *     as a student       its instructors; Leave
+ *     as a student       its assignments (Open), its instructors; Leave
  *     as an instructor   how students join (with the class code / added by
  *                        email), the code and New code, Add students by
- *                        email, the roster and invitations, and each
- *                        student's progress through the exercises
+ *                        email, its assignments (Preview, Withdraw; they are
+ *                        written in the Exercise Area), the roster and
+ *                        invitations, and each student's progress through
+ *                        the exercises
  *   Teach a class        [name] Create                   (teachers only; you become its instructor)
  *
  * An instructor drills into a student by clicking their name: every textbook
@@ -20,6 +22,8 @@
  */
 import Account from '../../core/Account.js';
 import Session from '../../workbooks/WorkbookSession.js';
+import MyProgress from '../../core/MyProgress.js';
+import { LEVELS } from '../ExercisePanel/ExercisePanel.js';
 
 /** Where the panel was (the class and student shown), kept while the page is open. */
 const remembered = { open: null, student: null };
@@ -204,10 +208,46 @@ export default class ClassesPanel {
     return card;
   }
 
+  /** "A1" for this class's assignments, "3.5" for the textbook's. */
+  _label(id, d = this.detail) {
+    const a = d && (d.assignments || []).find(x => x.exerciseId === id);
+    return a ? a.number : exerciseLabel(id);
+  }
+
+  /** Open a workbook in place of the current one, unless that would lose unsaved changes. */
+  async _openWorkbook(fn) {
+    const c = Session.current;
+    if (Session.dirty && c.origin !== 'view' && !c.preview && !Session.autosaves) {
+      this._say('Your open workbook has unsaved changes: save it first (or Save a copy…)', 'error');
+      this.render();
+      return;
+    }
+    try { await fn(); } catch (e) { this._say(e.message, 'error'); this.render(); }
+  }
+
   _studentView(d) {
     const h = this._h, box = h('div', 'classes-body');
+    const as = d.assignments || [];
+    if (as.length) {
+      const sec = h('div', 'classes-section');
+      sec.appendChild(h('h4', null, `Assignments (${as.length})`));
+      const ul = h('ul', 'classes-assignments');
+      for (const a of as) {
+        const e = MyProgress.get(a.exerciseId);
+        const li = h('li');
+        li.append(h('b', null, `${a.number} `), document.createTextNode(a.title), h('span', 'classes-dim', ` ${LEVELS[a.level] || ''}`));
+        if (e) li.appendChild(h('span', `classes-assign-status ${e.status}`, e.status === 'solved' ? ' ✓ solved' : e.status === 'attempted' ? ' ◐ submitted' : ' · opened'));
+        const open = h('button', 'wb-btn', e ? 'Continue' : 'Open');
+        open.title = 'Open it (your work saves itself in My Workbooks)';
+        open.addEventListener('click', () => this._openWorkbook(() => Session.open('assignment', a.id)));
+        li.appendChild(open);
+        ul.appendChild(li);
+      }
+      sec.appendChild(ul);
+      box.appendChild(sec);
+    }
     box.appendChild(h('p', null, `Instructor${d.instructors.length === 1 ? '' : 's'}: ${d.instructors.map(i => i.displayName).join(', ') || '—'}`));
-    box.appendChild(h('p', 'classes-dim', 'Your progress through the textbook’s exercises is shared with your instructors.'));
+    box.appendChild(h('p', 'classes-dim', 'Your progress through the textbook’s exercises and this class’s assignments, and your saved work on them, are shared with your instructors.'));
     const leave = h('button', 'wb-btn classes-danger', 'Leave this class');
     leave.addEventListener('click', () => this._confirm(leave, 'Leave? (You can rejoin with the code)',
       () => this._do(async () => { await Account.api('POST', `/classes/${d.id}/leave`); this.open = null; }, `You left “${d.name}”`)));
@@ -264,6 +304,8 @@ export default class ClassesPanel {
     });
     box.appendChild(add);
 
+    box.appendChild(this._assignmentsSection(d));
+
     // Roster and progress
     const roster = h('div', 'classes-section');
     roster.appendChild(h('h4', null, `Students (${d.students.length})`));
@@ -288,16 +330,49 @@ export default class ClassesPanel {
     return box;
   }
 
+  /** The class's assignments, for its instructor: Preview, Withdraw; how to write one. */
+  _assignmentsSection(d) {
+    const h = this._h, sec = h('div', 'classes-section');
+    const as = d.assignments || [];
+    sec.appendChild(h('h4', null, `Assignments (${as.length})`));
+    if (as.length) {
+      const ul = h('ul', 'classes-assignments');
+      for (const a of as) {
+        const solved = (d.progress || []).filter(s => s.progress[a.exerciseId] && s.progress[a.exerciseId].status === 'solved').length;
+        const li = h('li');
+        li.append(h('b', null, `${a.number} `), document.createTextNode(a.title),
+          h('span', 'classes-dim', ` ${LEVELS[a.level] || ''} · solved by ${solved} of ${d.students.length} · set ${new Date(a.assignedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`));
+        const pv = h('button', 'wb-btn', 'Preview');
+        pv.title = 'Open it as your students see it (nothing is saved or recorded)';
+        pv.addEventListener('click', () => this._openWorkbook(() => Session.open('assignment', a.id, { preview: true })));
+        const x = h('button', 'wb-btn classes-danger', 'Withdraw');
+        x.title = 'Students no longer see it; their work and progress on it are kept';
+        x.addEventListener('click', () => this._confirm(x, `Withdraw ${a.number}?`,
+          () => this._do(() => Account.api('DELETE', `/assignments/${a.id}`), `Withdrew ${a.number}`)));
+        li.append(pv, x);
+        ul.appendChild(li);
+      }
+      sec.appendChild(ul);
+    }
+    sec.appendChild(h('p', 'classes-dim', 'To set one: write it in any workbook — in its Exercise Area, ✎ Make this workbook an exercise (or ✎ Make my own version of a textbook exercise) — then Assign it there. Its students find it here.'));
+    return sec;
+  }
+
   /** Students × exercises: ✓ solved, ◐ attempted (best score), · opened. */
   _progressTable(d) {
     const h = this._h;
     const byEmail = new Map((d.progress || []).map(s => [s.id, s.progress]));
-    const exIds = [...new Set((d.progress || []).flatMap(s => Object.keys(s.progress)))].sort();
+    // the textbook's exercises in order, then the class's assignments in theirs
+    const order = id => { const a = (d.assignments || []).findIndex(x => x.exerciseId === id); return a >= 0 ? `~${String(a).padStart(4, '0')}` : id; };
+    const exIds = [...new Set((d.progress || []).flatMap(s => Object.keys(s.progress)))].sort((x, y) => order(x).localeCompare(order(y)));
     const wrap = h('div', 'classes-table-wrap');
     const t = h('table', 'classes-table');
     const head = h('tr');
     head.append(h('th', null, 'Student'), h('th', 'num', 'Solved'));
-    for (const id of exIds) { const th = h('th', 'ex', exerciseLabel(id)); th.title = id; head.appendChild(th); }
+    for (const id of exIds) {
+      const a = (d.assignments || []).find(x => x.exerciseId === id);
+      const th = h('th', 'ex', this._label(id, d)); th.title = a ? `${a.number} ${a.title}` : id; head.appendChild(th);
+    }
     head.appendChild(h('th'));
     t.appendChild(head);
     for (const s of d.students) {
@@ -312,7 +387,7 @@ export default class ClassesPanel {
       for (const id of exIds) {
         const e = p[id];
         const td = h('td', `ex ${e ? e.status : ''}`, e ? STATUS[e.status] : '');
-        if (e) td.title = [`${exerciseLabel(id)}: ${e.status}`,
+        if (e) td.title = [`${this._label(id, d)}: ${e.status}`,
           e.submissions ? `${e.submissions} submission${e.submissions === 1 ? '' : 's'}, best ${e.bestPassed}/${e.total}` : 'not submitted',
           e.hints.length ? `hints opened: ${e.hints.join(', ')}` : 'no hints',
           e.lastActiveAt ? `last active ${new Date(e.lastActiveAt).toLocaleString()}` : ''].filter(Boolean).join('\n');
@@ -350,6 +425,7 @@ export default class ClassesPanel {
 
     const catalogue = (this.catalogue || []).slice();
     // exercises with activity that the catalogue does not list (e.g. from a newer book) still show
+    for (const a of d.assignments || []) catalogue.push({ id: a.exerciseId, name: a.title, exercise: { number: a.number } });
     for (const id of Object.keys(sd.progress)) if (!catalogue.some(c => c.id === id)) catalogue.push({ id, name: id, exercise: { number: exerciseLabel(id) } });
     const entries = catalogue.map(c => ({ c, e: sd.progress[c.id] || null, w: sd.work.find(w => w.exerciseId === c.id) || null }));
     const solved = entries.filter(x => x.e && x.e.status === 'solved').length;
@@ -359,10 +435,11 @@ export default class ClassesPanel {
       `Solved ${solved} of ${catalogue.length} · ${tried} submitted, not yet solved · ${hints} hint${hints === 1 ? '' : 's'} opened`));
 
     // chapter by chapter
-    const chapterOf = id => { const m = /^pqp(\d\d)-/.exec(id); return m ? Number(m[1]) : null; };
-    const chapters = [...new Set(entries.map(x => chapterOf(x.c.id)))].sort((a, b) => (a ?? 99) - (b ?? 99));
+    const chapterOf = id => { const m = /^pqp(\d\d)-/.exec(id); return m ? Number(m[1]) : /^a-/.test(id) ? 'A' : null; };
+    const rank = ch => (ch === 'A' ? 98 : ch ?? 99);
+    const chapters = [...new Set(entries.map(x => chapterOf(x.c.id)))].sort((a, b) => rank(a) - rank(b));
     for (const ch of chapters) {
-      box.appendChild(h('h4', null, ch ? `Chapter ${ch}` : 'Other'));
+      box.appendChild(h('h4', null, ch === 'A' ? 'This class’s assignments' : ch ? `Chapter ${ch}` : 'Other'));
       const wrap = h('div', 'classes-table-wrap');
       const t = h('table', 'classes-table classes-student-table');
       const hr = h('tr');
@@ -370,7 +447,7 @@ export default class ClassesPanel {
       t.appendChild(hr);
       for (const { c, e, w } of entries.filter(x => chapterOf(x.c.id) === ch)) {
         const tr = h('tr', e ? e.status : 'none');
-        const title = (c.name || '').replace(/^\d+\.\d+\s*/, '');
+        const title = /^a-/.test(c.id) ? c.name : (c.name || '').replace(/^\d+\.\d+\s*/, '');
         const ex = h('td', 'exname'); ex.append(h('b', null, c.exercise.number + ' '), document.createTextNode(title));
         const st = h('td', `status ${e ? e.status : ''}`);
         if (!e) st.textContent = '— not started';

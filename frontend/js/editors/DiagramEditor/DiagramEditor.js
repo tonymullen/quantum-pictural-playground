@@ -45,6 +45,7 @@ export default class DiagramEditor {
       togglePalette: () => this._togglePalette(),
       deleteSelected: () => this.canvas.deleteSelected(),
       pullTaut: () => this.canvas.previewPullTaut(),
+      insertSnake: () => this.canvas.insertSnake(),
       copy: () => this.canvas.copySelection(),
       paste: e => this.canvas.paste({ alongside: !!(e && e.shiftKey) }),
     });

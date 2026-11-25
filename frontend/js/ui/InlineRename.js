@@ -77,7 +77,7 @@ export function renameInPlace(menuEl, { value, kind, taken = () => false, onComm
 
 /** Why a document cannot be renamed here, or null: an exercise refers to it by name. */
 export function renameBlockedBy(exercise, name, namesUsedBy) {
-  if (exercise && exercise.checks && namesUsedBy(exercise.checks).has(name))
+  if (exercise && !exercise.draft && exercise.checks && namesUsedBy(exercise.checks).has(name))   // (a draft's checks follow a rename)
     return `This exercise refers to “${name}” by name, so it keeps that name`;
   return null;
 }

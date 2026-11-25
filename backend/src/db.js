@@ -11,6 +11,8 @@
  *   classes      a classroom: name, how students join (enrollment), join code
  *   memberships  user × class, with a role: 'instructor' or 'student'
  *   invites      an email an instructor added before that person had signed in
+ *   assignments  an instructor's own exercise set for a class: the starter
+ *                workbook students get (`content`), its number (A1, …)
  */
 import { MongoClient } from 'mongodb';
 
@@ -44,6 +46,9 @@ export async function ensureIndexes(db) {
   await db.collection('invites').createIndexes([
     { key: { classId: 1, email: 1 }, name: 'class_email', unique: true },
     { key: { email: 1 }, name: 'email' },
+  ]);
+  await db.collection('assignments').createIndexes([
+    { key: { classId: 1, removedAt: 1, seq: 1 }, name: 'class_live' },
   ]);
   await db.collection('workbooks').createIndexes([
     // "My Workbooks": a user's live workbooks, newest first
