@@ -26,3 +26,36 @@
 .numbers-props li { cursor: help; }
 .numbers-props li.yes { color: #b5e0a0; }
 .numbers-props li.no { color: var(--text-secondary); }
+.numbers-switch { display: inline-flex; border: 1px solid var(--border-color); border-radius: 3px; overflow: hidden; font-weight: normal; }
+.numbers-switch button { background: none; color: var(--text-secondary); border: none; padding: 1px 7px; font-size: 11px; cursor: pointer; }
+.numbers-switch button + button { border-left: 1px solid var(--border-color); }
+.numbers-switch button.on { background: rgba(79, 193, 255, 0.18); color: var(--text-primary); }
+/* A matrix written out: brackets drawn by the first and last columns' borders */
+.numbers-matrix { display: flex; align-items: center; gap: 6px; padding: 2px 0 4px; }
+.numbers-factor { font-family: var(--font-mono, monospace); font-size: 13px; white-space: nowrap; }
+.numbers-factor.below-head { padding-top: 16px; }
+.numbers-matrix table { border-collapse: collapse; font-family: var(--font-mono, monospace); font-size: 12px; }
+.numbers-matrix th { font-weight: normal; color: var(--text-secondary); font-size: 10px; padding: 0 6px; white-space: nowrap; }
+.numbers-matrix th.row { text-align: right; padding-right: 8px; }
+.numbers-matrix td { padding: 3px 9px; text-align: center; white-space: nowrap; cursor: default; }
+.numbers-matrix td.zero { color: var(--text-secondary); opacity: 0.6; }
+.numbers-matrix td.first { border-left: 1.5px solid #b0b0b0; }
+.numbers-matrix td.last { border-right: 1.5px solid #b0b0b0; }
+.numbers-matrix td.first.top { border-top-left-radius: 0; box-shadow: inset 5px 1.5px 0 -3.5px #b0b0b0; }
+.numbers-matrix td.last.top { box-shadow: inset -5px 1.5px 0 -3.5px #b0b0b0; }
+.numbers-matrix td.first.bottom { box-shadow: inset 5px -1.5px 0 -3.5px #b0b0b0; }
+.numbers-matrix td.last.bottom { box-shadow: inset -5px -1.5px 0 -3.5px #b0b0b0; }
+.numbers-matrix td.first.top.bottom { box-shadow: inset 5px 1.5px 0 -3.5px #b0b0b0, inset 5px -1.5px 0 -3.5px #b0b0b0; }
+.numbers-matrix td.last.top.bottom { box-shadow: inset -5px 1.5px 0 -3.5px #b0b0b0, inset -5px -1.5px 0 -3.5px #b0b0b0; }
+.numbers-matrix td.first.last.top { box-shadow: inset 5px 1.5px 0 -3.5px #b0b0b0, inset -5px 1.5px 0 -3.5px #b0b0b0; }
+.numbers-matrix td.first.last.bottom { box-shadow: inset 5px -1.5px 0 -3.5px #b0b0b0, inset -5px -1.5px 0 -3.5px #b0b0b0; }
+.numbers-matrix td.first.last.top.bottom { box-shadow: inset 5px 1.5px 0 -3.5px #b0b0b0, inset -5px 1.5px 0 -3.5px #b0b0b0, inset 5px -1.5px 0 -3.5px #b0b0b0, inset -5px -1.5px 0 -3.5px #b0b0b0; }
+/* Circle notation */
+.numbers-circles { display: flex; flex-wrap: wrap; gap: 4px 6px; max-width: 440px; margin: 2px 0 4px; }
+.numbers-circle { display: flex; flex-direction: column; align-items: center; width: 50px; cursor: default; }
+.numbers-circle svg { display: block; }
+.numbers-circle .rim { fill: none; stroke: #9a9a9a; stroke-width: 1.4; }
+.numbers-circle .fill { fill-opacity: 0.9; }
+.numbers-circle .phase-under { stroke: rgba(0, 0, 0, 0.7); stroke-width: 4; stroke-linecap: round; }
+.numbers-circle .phase { stroke: #f2f2f2; stroke-width: 2; stroke-linecap: round; }
+.numbers-circle-label { font-family: var(--font-mono, monospace); font-size: 10px; color: var(--text-secondary); }

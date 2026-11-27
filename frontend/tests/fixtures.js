@@ -35,8 +35,9 @@ import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
 import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
 import { gradeExercise } from '../js/core/ExerciseGrader.js';
+import { niceReal, niceComplex, niceMatrix, nicePhase, phaseDegrees } from '../js/core/NiceNumbers.js';
 import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
-import { copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
+import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
 const out = document.getElementById('out');
 let passed = 0, failed = 0;
@@ -2124,6 +2125,25 @@ log('\n=== X10: The exercise grader ===');
   }
   assert(withChecks === all.length && startUnsolved === withChecks, `All ${withChecks} exercises have checks, and none passes any on the untouched starter`);
 
+
+  // 4.3: two proofs, one each way; PQP's way must go through a snake
+  {
+    const wb = await demos.load('pqp04-ex03');
+    openWorkbookDocuments(wb);
+    const ex = wb.exercise;
+    const pqp = named('proof', 'Sliding round a cap — PQP’s way'), one = named('proof', 'Sliding round a cap — one click');
+    const midSnake = p => { const i = p.duplicateStep(0); const d = p.steps[i].diagram;
+      const f = [...d.nodes.values()].find(n => n.label === 'f'); insertSnake(d, d.wireOnPort(f.id, 'in', 0)); p.setRelation(i, '='); p.setRelation(i + 1, '='); p.setNote(i, '(4.8)'); p.setNote(i + 1, 'Def. 4.23'); };
+    const midSlide = p => { const i = p.duplicateStep(0); const d = p.steps[i].diagram;
+      const f = [...d.nodes.values()].find(n => n.label === 'f'); d.slide(f, d.slideOptions(f)[0]); p.setRelation(i, '='); p.setRelation(i + 1, '='); p.setNote(i, 'Prop. 4.30'); p.setNote(i + 1, 'same'); };
+    midSlide(pqp); midSlide(one);
+    let g = grade(ex);
+    assert(!g.results[0].ok && /not PQP’s way/.test(g.results[0].detail) && g.results[1].ok, `4.3: sliding in (a) is solved but not PQP’s way: ${g.results[0].detail}`);
+    openWorkbookDocuments(wb);
+    midSnake(named('proof', 'Sliding round a cap — PQP’s way')); midSlide(named('proof', 'Sliding round a cap — one click'));
+    g = grade(ex);
+    assert(g.passed === 2, `4.3: through a snake in (a), Slide in (b): both pass (${g.results.map(r => r.ok ? '✓' : '✗ ' + r.detail).join(' ')})`);
+  }
   // Where the student writes the formula, the starter's Dirac editor opens empty (nothing generated)
   for (const id of ['pqp03-ex06', 'pqp03-ex08']) {
     const leaves = [];
@@ -2326,6 +2346,139 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   assert(withExerciseArea(out.layout) === out.layout, '…and not twice');
   const own = draftFrom({ id: 'pqp03-ex04', number: '3.4', book: 'textbook/ch03.html', chapter: 3, title: 'T', checks: [c] });
   assert(own.draft && !own.id && !own.number && !own.book && own.checks.length === 1, 'My own version of a textbook exercise: a draft with its checks, no id');
+}
+
+// === N1: Numbers written nicely (the Numbers Editor) ===
+{
+  log('\nN1: Numbers written nicely');
+  const r = Math.SQRT1_2;
+  assert(niceReal(0.5) === '1/2' && niceReal(-r) === '−1/√2' && niceReal(Math.sqrt(3) / 2) === '√3/2' && niceReal(r / 2) === '1/(2√2)' && niceReal(Math.SQRT2) === '√2', 'Exact forms: 1/2, −1/√2, √3/2, 1/(2√2), √2');
+  assert(niceReal(0.123456) === '0.1235', '…and a decimal for anything else');
+  assert(niceComplex([0, 1]) === 'i' && niceComplex([0, -0.5]) === '−i/2' && niceComplex([0.5, -0.5]) === '1/2 − i/2' && niceComplex([0, r]) === 'i/√2', 'Complex: i, −i/2, 1/2 − i/2, i/√2');
+  const M = rows => ({ rows: rows.length, cols: rows[0].length, get: (i, j) => rows[i][j] });
+  const H = niceMatrix(M([[[r, 0], [r, 0]], [[r, 0], [-r, 0]]]));
+  assert(H.factor === '1/√2' && H.cells.flat().join(' ') === '1 1 1 −1', 'H = 1/√2 · [[1, 1], [1, −1]]');
+  assert(niceMatrix(M([[[1, 0], [0, 0]], [[0, 0], [0.5, 0]]])).factor === null, 'No factor taken out of [[1, 0], [0, 1/2]]');
+  assert(niceMatrix(M([[[0.5, 0.5]], [[0.5, -0.5]]])).cells.flat().join(' ') === '1 + i 1 − i', '1/2 · (1 + i, 1 − i)');
+  assert(nicePhase([0, 1]) === 'π/2' && nicePhase([r, -r]) === '−π/4' && phaseDegrees([0, -1]) === 270, 'Phases: π/2, −π/4; the dial angle of −i is 270°');
+}
+
+// === N2: What is on a wire (the Numbers Editor, with a wire selected) ===
+{
+  log('\nN2: What is on a wire');
+  const d = new DiagramDocument('W');
+  const z = addN(d, NT.STATE, 200, 400, { label: '0' }), id = addN(d, NT.IDENTITY, 200, 300), h = addN(d, NT.HADAMARD, 200, 200);
+  w(d, z, 0, id, 0); w(d, id, 0, h, 0);
+  const valueOf = ids => { const f = new DiagramDocument('f'); pasteFragment(f, copyFragment(d, ids), 0, 0); return evaluateDiagram(f.toIR()).tensor; };
+  const low = d.wireOnPort(z.id, 'out', 0), mid = d.wireOnPort(id.id, 'out', 0);
+  const p1 = pastOf(d, [low.id]), p2 = pastOf(d, [mid.id]);
+  assert(p1.ids.length === 1 && p2.ids.length === 2 && p2.inputs === 0 && p2.outputs === 1 && p2.selected[0] === 0, 'The past of a wire: everything that flows into it (|0⟩, then |0⟩ and the plain wire)');
+  const v = valueOf(p2.ids);
+  assert(v.rows === 2 && v.cols === 1 && Math.abs(v.get(0, 0)[0] - 1) < 1e-9 && C.abs(v.get(1, 0)) < 1e-9, 'On the wire above the plain wire: |0⟩');
+  // a cup's leg: the other leg comes too
+  const e = new DiagramDocument('E');
+  const cup = addN(e, NT.CUP, 200, 400), h2 = addN(e, NT.HADAMARD, 180, 300);
+  w(e, cup, 0, h2, 0);
+  const pc = pastOf(e, [e.wireOnPort(cup.id, 'out', 0).id]);
+  assert(pc.ids.length === 1 && pc.outputs === 2 && pc.selected.length === 1 && pc.inputs === 0, 'On a cup’s leg: the cup, with its other leg as a further output');
+  // an open input below: a map
+  const g = new DiagramDocument('G');
+  const i3 = addN(g, NT.IDENTITY, 200, 400), h3 = addN(g, NT.HADAMARD, 200, 300);
+  w(g, i3, 0, h3, 0);
+  assert(pastOf(g, [g.wireOnPort(i3.id, 'out', 0).id]).inputs === 1, 'With an open input below, it depends on that input');
+  assert(pastOf(g, ['no-such-wire']) === null, 'No wire, no past');
+}
+
+// === SL1: Sliding along plain wire pieces to the bend ===
+{
+  log('\nSL1: Sliding round a bend with Wire pieces in between');
+  const same = (a, b) => checkStep(a.toIR(), b.toIR(), '=').status === 'ok';
+  const d = new DiagramDocument('S');
+  const cup = addN(d, NT.CUP, 200, 400), i1 = addN(d, NT.IDENTITY, 185, 340), i2 = addN(d, NT.IDENTITY, 185, 290), f = addN(d, NT.MORPHISM, 185, 220, { label: 'f' });
+  const o = addN(d, NT.IDENTITY, 215, 300);
+  w(d, cup, 0, i1, 0); w(d, i1, 0, i2, 0); w(d, i2, 0, f, 0); w(d, cup, 1, o, 0);
+  const before = new DiagramDocument('b'); before._restore(d._snapshot());
+  const opts = d.slideOptions(f);
+  assert(opts.length === 1 && opts[0].via === cup && opts[0].through.length === 2, 'A box two Wire pieces up a cup leg can slide');
+  const moved = d.slide(f, opts[0]);
+  assert(same(before, d), 'The slide is equal to what it was');
+  assert(d.nodes.has(i1.id) && d.nodes.has(i2.id) && d.wireOnPort(cup.id, 'out', 1).toNodeId === moved.id && moved.flip.v && moved.flip.h, 'f is now fᵀ on the other leg; the Wire pieces stay on the first');
+  // and a cap, with a Wire piece between
+  const e = new DiagramDocument('C');
+  const a = addN(e, NT.IDENTITY, 150, 330), b = addN(e, NT.IDENTITY, 250, 330), k = addN(e, NT.CAP, 200, 120);
+  const g = addN(e, NT.MORPHISM, 150, 260, { label: 'g' }), mid = addN(e, NT.IDENTITY, 150, 190);
+  w(e, a, 0, g, 0); w(e, g, 0, mid, 0); w(e, mid, 0, k, 0); w(e, b, 0, k, 1);
+  const e0 = new DiagramDocument('e0'); e0._restore(e._snapshot());
+  const oc = e.slideOptions(g);
+  assert(oc.length === 1 && oc[0].side === 'out' && oc[0].through.length === 1, 'A box below a Wire piece under a cap can slide');
+  e.slide(g, oc[0]);
+  assert(same(e0, e) && e.wireOnPort(a.id, 'out', 0).toNodeId === mid.id, '…equal, with the input now joined to the Wire piece');
+  // a Wire piece with an open end is not a way to a bend
+  const h = new DiagramDocument('H');
+  const i3 = addN(h, NT.IDENTITY, 200, 330), f3 = addN(h, NT.MORPHISM, 200, 220, { label: 'f' }); w(h, i3, 0, f3, 0);
+  assert(h.slideOptions(f3).length === 0, 'No bend along the wire: no slide');
+}
+
+// === SL2: A slide leaves the diagram tidy ===
+{
+  log('\nSL2: A slide leaves the diagram tidy');
+  const same = (a, b) => checkStep(a.toIR(), b.toIR(), '=').status === 'ok';
+  // f two Wire pieces up a cup's left leg; the right leg's open end sits just above the cup
+  const d = new DiagramDocument('T');
+  const cup = addN(d, NT.CUP, 300, 420), i1 = addN(d, NT.IDENTITY, 280, 360), i2 = addN(d, NT.IDENTITY, 280, 300), f = addN(d, NT.MORPHISM, 280, 220, { label: 'f' });
+  const o = addN(d, NT.IDENTITY, 320, 390);
+  w(d, cup, 0, i1, 0); w(d, i1, 0, i2, 0); w(d, i2, 0, f, 0); w(d, cup, 1, o, 0);
+  d.fitBends();
+  const before = new DiagramDocument('b'); before._restore(d._snapshot());
+  const m = d.slide(f, d.slideOptions(f)[0]);
+  const leg = d.nodes.get(cup.id).getOutputPort(1), boxIn = m.getInputPort(0), boxOut = m.getOutputPort(0), oIn = d.nodes.get(o.id).getInputPort(0);
+  assert(same(before, d), 'Still equal after the tidy-up');
+  assert(leg.y - boxIn.y >= 25 && boxOut.y - oIn.y >= 25, `The box is clear of the cup and of the open end above it (${Math.round(leg.y - boxIn.y)}, ${Math.round(boxOut.y - oIn.y)} px)`);
+  const legX = d.nodes.get(cup.id).getOutputPort(0).x, b = m.bounds();
+  assert(Math.min(Math.abs(b.x0 - legX), Math.abs(b.x1 - legX)) >= 20 && !(b.x0 < legX && b.x1 > legX), 'The box is clear of the other leg (the cup widened)');
+  assert(Math.abs(m.getInputPort(0).x - leg.x) < 1 && Math.abs(oIn.x - m.getOutputPort(0).x) < 1, 'Its leg is straight: the cup’s leg, the box and the open end in a column');
+  // a slide with room to spare moves nothing else
+  const e = new DiagramDocument('R');
+  const a = addN(e, NT.IDENTITY, 150, 400), bb = addN(e, NT.IDENTITY, 270, 400), k = addN(e, NT.CAP, 210, 100), g = addN(e, NT.MORPHISM, 150, 250, { label: 'g' });
+  w(e, a, 0, g, 0); w(e, g, 0, k, 0); w(e, bb, 0, k, 1); e.fitBends();
+  const ay = e.nodes.get(a.id).y, by = e.nodes.get(bb.id).y;
+  e.slide(g, e.slideOptions(g)[0]);
+  assert(e.nodes.get(a.id).y === ay && e.nodes.get(bb.id).y === by && e.nodes.get(bb.id).x === 270, 'With room on the leg, nothing else moves');
+}
+
+// === SL3: Dropping a loose box into a wire ===
+{
+  log('\nSL3: Dropping a loose box into a wire');
+  const d = new DiagramDocument('D');
+  const a = addN(d, NT.IDENTITY, 200, 420), g = addN(d, NT.MORPHISM, 200, 160, { label: 'g' });
+  w(d, a, 0, g, 0);
+  const f = addN(d, NT.MORPHISM, 208, 290, { label: 'f' });
+  const wire = d.spliceTarget(f);
+  assert(wire && wire.fromNodeId === a.id && wire.toNodeId === g.id, 'A loose box over a wire finds it');
+  d.spliceInto(f, wire);
+  assert(d.wireOnPort(a.id, 'out', 0).toNodeId === f.id && d.wireOnPort(f.id, 'out', 0).toNodeId === g.id && d.wires.length === 2, 'Dropped in: the wire now runs through it');
+  assert(Math.abs(f.getInputPort(0).x - a.getOutputPort(0).x) < 1, '…in line with the wire');
+  const ref = new DiagramDocument('R');
+  const ra = addN(ref, NT.IDENTITY, 200, 420), rf = addN(ref, NT.MORPHISM, 200, 290, { label: 'f' }), rg = addN(ref, NT.MORPHISM, 200, 160, { label: 'g' });
+  w(ref, ra, 0, rf, 0); w(ref, rf, 0, rg, 0);
+  assert(checkStep(ref.toIR(), d.toIR(), '=').status === 'ok', 'It is g ∘ f');
+  // a short wire: room is made
+  const e = new DiagramDocument('E');
+  const a2 = addN(e, NT.IDENTITY, 200, 300), g2 = addN(e, NT.MORPHISM, 200, 240, { label: 'g' }), above = addN(e, NT.STATE, 320, 150, { label: 'ψ' });
+  w(e, a2, 0, g2, 0);
+  const f2 = addN(e, NT.MORPHISM, 200, 270, { label: 'f' });
+  const y0 = above.y;
+  e.spliceInto(f2, e.spliceTarget(f2));
+  assert(a2.getOutputPort(0).y - f2.getInputPort(0).y >= 25 && f2.getOutputPort(0).y - g2.getInputPort(0).y >= 25, 'On a short wire, room is made: the box is clear of both ends');
+  assert(above.y < y0 && a2.y === 300, '…by moving what is above up (what is below stays)');
+  // not for a box already wired, or legs of the wrong thickness
+  assert(d.spliceTarget(f) === null, 'A box already wired is not dropped in');
+  const t = new DiagramDocument('T');
+  const a3 = addN(t, NT.IDENTITY, 200, 420), g3 = addN(t, NT.MORPHISM, 200, 160, { label: 'g' }); w(t, a3, 0, g3, 0);
+  const thick = addN(t, NT.MORPHISM, 200, 290, { label: 'f' }); thick.thick = true;
+  assert(t.spliceTarget(thick) === null, 'A doubled (thick) box does not go into a thin wire');
+  const far = addN(t, NT.MORPHISM, 330, 290, { label: 'h' });
+  assert(t.spliceTarget(far) === null, 'Nor one not over the wire');
 }
 
 // === Summary ===

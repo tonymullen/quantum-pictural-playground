@@ -49,6 +49,14 @@ export function drawSigma(ctx, x, y, indices, size = 30) {
   ctx.restore();
 }
 
+/** A string path (PullTaut.stringPaths) traced from its other end. */
+function reversedPath(p) {
+  const n = p.points.length;
+  const [ends, beads] = p.key.split('#');
+  return { ...p, points: [...p.points].reverse(), beads: p.beads.map(b => ({ ...b, at: n - 1 - b.at })).reverse(),
+    ends: p.ends && [...p.ends].reverse(), key: [ends.split('|').reverse().join('|'), beads ? beads.split(',').reverse().join(',') : ''].join('#') };
+}
+
 export default class DiagramCanvas {
   /**
    * @param {HTMLElement} containerEl
@@ -258,11 +266,50 @@ export default class DiagramCanvas {
 
   /** Slide a box round the cup or cap it touches (PQP Prop. 4.30); it becomes its transpose. */
   slide(node, opt) {
+    const before = this._copyOf(this.doc);
     this.doc.pushUndo();
     const moved = this.doc.slide(node, opt);
     this._deselectAll(); moved.selected = true;
     this._commit();
+    this._animateChange(before);
     return moved;
+  }
+
+  /** A copy of a diagram with the same ids (for animating from it). */
+  _copyOf(doc) {
+    const c = new DiagramDocument('copy');
+    c._restore(doc._snapshot());
+    c.tensorOrder = doc.tensorOrder; c.sumIndices = [...(doc.sumIndices || [])];
+    return c;
+  }
+
+  /**
+   * Play the change from `before` to the diagram as it is now, the way Pull
+   * taut's preview moves: strings reshape and the boxes on them ride along,
+   * turning as they go round a bend (a box sliding round a cup or cap). The
+   * change has already been made; this is only the picture of it.
+   */
+  _animateChange(before, ms = 700) {
+    this._stopAnimation();
+    const plan = this._morphPlan(before, this.doc, null, null);
+    if (!plan.pairs.length) return;
+    const A = this._anim = { before, after: this.doc, ...plan, t: 0 };
+    const start = performance.now();
+    const step = now => {
+      if (this._anim !== A) return;
+      A.t = Math.max(0, Math.min(1, (now - start) / ms));     // (a frame's time can be a hair before start)
+      if (A.t >= 1) this._anim = null;
+      this.draw();
+      if (this._anim === A) this._animRaf = requestAnimationFrame(step);
+    };
+    this._animRaf = requestAnimationFrame(step);
+  }
+
+  _stopAnimation() {
+    if (!this._anim) return;
+    cancelAnimationFrame(this._animRaf);
+    this._anim = null;
+    this.draw();
   }
 
   /** Slide handles for the selected box: one per cup/cap it touches. */
@@ -379,8 +426,8 @@ export default class DiagramCanvas {
     return { inputs: b.in.length, outputs: b.out.length };
   }
 
-  undo() { if (!this.doc.undo()) this._showToast('Nothing to undo', 'warn'); }
-  redo() { if (!this.doc.redo()) this._showToast('Nothing to redo', 'warn'); }
+  undo() { this._stopAnimation(); if (!this.doc.undo()) this._showToast('Nothing to undo', 'warn'); }
+  redo() { this._stopAnimation(); if (!this.doc.redo()) this._showToast('Nothing to redo', 'warn'); }
 
   /** Notify other viewers that data changed. */
   _commit() { this.doc.commit(); }
@@ -389,7 +436,7 @@ export default class DiagramCanvas {
     if (this.hooks.onSelectionChange) this.hooks.onSelectionChange();
     // e.g. the Numbers Editor shows the matrix of the selection
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection',
-      { detail: { docId: this.doc.id, nodeIds: this.selectedNodes().map(n => n.id) } }));
+      { detail: { docId: this.doc.id, nodeIds: this.selectedNodes().map(n => n.id), wireIds: this.wires.filter(w => w.selected).map(w => w.id) } }));
   }
 
   /** Change the view orientation (drawing only) and refit the view. */
@@ -464,7 +511,7 @@ export default class DiagramCanvas {
     ctx.transform(o.a, o.b, o.c, o.d, 0, 0);
     ctx.__orient = o;
     this._drawGrid(ctx, w, h);
-    if (this._taut) {                          // the pull-taut preview draws the frame itself
+    if (this._taut || this._anim) {            // the pull-taut preview (or a slide playing) draws the frame itself
       this._drawTaut(ctx);
       ctx.restore();
       this._drawFlowArrow();
@@ -495,6 +542,7 @@ export default class DiagramCanvas {
     this._drawHandles(ctx);
     if (g && g.kind === 'wire') this._drawWiringPreview(ctx);
     if (g && g.kind === 'move' && g.moved && g.plugs) this._drawPlugPreview(ctx, g.plugs);
+    if (g && g.kind === 'move' && g.moved && g.splice) this._drawSplicePreview(ctx, g.splice);
     ctx.restore();
     this._drawFlowArrow();
     this._drawSum();
@@ -752,6 +800,16 @@ export default class DiagramCanvas {
   }
 
   /** While dragging: which free ports will be wired together on drop. */
+  /** The wire a dragged box will drop into, lit up. */
+  _drawSplicePreview(ctx, wire) {
+    const c = wire.curve(this.nodes);
+    if (!c) return;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(79, 193, 255, 0.85)'; ctx.lineWidth = this.px(5); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(c[0].x, c[0].y); ctx.bezierCurveTo(c[1].x, c[1].y, c[2].x, c[2].y, c[3].x, c[3].y); ctx.stroke();
+    ctx.restore();
+  }
+
   _drawPlugPreview(ctx, plugs) {
     ctx.save();
     ctx.strokeStyle = '#4fc1ff'; ctx.fillStyle = '#4fc1ff'; ctx.lineWidth = this.px(2);
@@ -929,6 +987,45 @@ export default class DiagramCanvas {
     return best;
   }
 
+  /**
+   * M: merge the selected Wire pieces (identity boxes) into the wires they
+   * join — PQP (3.4), the "Remove identity box" rewrite. A selected wire
+   * counts for a Wire piece at either of its ends. Only a piece joined at
+   * both ends can merge (with an open end it is the diagram's own wire).
+   */
+  mergeWirePieces() {
+    const pieces = new Set(this.selectedNodes().filter(n => n.type.key === 'identity'));
+    for (const w of this.wires.filter(x => x.selected))
+      for (const id of [w.fromNodeId, w.toNodeId]) { const n = this.nodes.get(id); if (n && n.type.key === 'identity') pieces.add(n); }
+    const can = [...pieces].filter(n => rulesFor(this.doc, [n.id]).some(r => r.id === 'identity-box'));
+    if (!can.length) {
+      this._showToast(pieces.size ? 'Merge: a wire piece with an open end is the diagram’s own wire, so it stays' : 'Merge (M): select a wire piece joined at both ends', 'warn');
+      return null;
+    }
+    if (can.length === 1 || this.hooks.onRewriteRequest) {
+      // one at a time (in a proof each merge is a step)
+      this._deselectAll(); can[0].selected = true;
+      return this.rewrite('identity-box');
+    }
+    const snapshot = this.doc._snapshot();
+    for (const n of can) applyRewrite(this.doc, rulesFor(this.doc, [n.id]).find(r => r.id === 'identity-box'));
+    this.doc.pushUndo(snapshot);
+    this._deselectAll();
+    this._commit(); this._selectionChanged();
+    this._showToast(`Merged ${can.length} wire pieces into their wires (PQP 3.4): equal`, 'info');
+    return { ok: true, merged: can.length };
+  }
+
+  /** A: select every piece, or, when every piece already is, select nothing. */
+  toggleSelectAll() {
+    const all = [...this.nodes.values()];
+    if (!all.length) return;
+    const every = all.every(n => n.selected);
+    this._deselectAll();
+    if (!every) for (const n of all) n.selected = true;
+    this.draw(); this._selectionChanged();
+  }
+
   _deselectAll() {
     this.selectedPort = null;
     for (const n of this.nodes.values()) n.selected = false;
@@ -992,6 +1089,7 @@ export default class DiagramCanvas {
    */
   previewPullTaut() {
     if (this._taut) return;
+    this._stopAnimation();
     const after = new DiagramDocument('taut');
     after._restore(this.doc._snapshot());
     after.tensorOrder = this.doc.tensorOrder; after.sumIndices = [...(this.doc.sumIndices || [])];
@@ -999,37 +1097,100 @@ export default class DiagramCanvas {
     const report = pullTautChecked(after, { only });
     if (!report.ok) { this._showToast(report.why, 'warn'); return; }
     report.selection = !!only;
+    const onlyAfter = only && new Set([...[...only].filter(id => after.nodes.has(id)), ...report.added]);
+    const plan = this._morphPlan(this.doc, after, only, onlyAfter);
+    this._taut = { after, report, ...plan, t: 0, playing: true };
+    this._fitBoth(this.doc, after);
+    this._showTautBar();
+    this._playTaut(1);
+  }
+
+  /**
+   * How to animate `before` turning into `after`: each string that changes,
+   * paired with itself after (by its ends and beads), as a morph; the wires
+   * and nodes the morph draws in their place; each bead's turn.
+   */
+  _morphPlan(before, after, only, onlyAfter) {
     const N = 120;
     // Pair each string before with the same string after: by its ends and beads; strings
     // with only open ends look alike, so those are paired left to right
     // (a part pulled taut: its strings after are found in what is left of it, plus the bends made for it)
-    const onlyAfter = only && new Set([...[...only].filter(id => after.nodes.has(id)), ...report.added]);
-    const beforePaths = stringPaths(this.doc, { only }), afterAll = stringPaths(after, { only: onlyAfter });
+    const beforePaths = stringPaths(before, { only });
+    // A string after may be traced from its other end (with two open ends either is first): turn it round to match
+    const beforeKeys = new Set(beforePaths.map(p => p.key));
+    const afterAll = stringPaths(after, { only: onlyAfter }).map(p => {
+      const turned = reversedPath(p);
+      return !beforeKeys.has(p.key) && beforeKeys.has(turned.key) ? turned : p;
+    });
     const group = list => { const g = new Map(); for (const p of list) { if (!g.has(p.key)) g.set(p.key, []); g.get(p.key).push(p); } for (const v of g.values()) v.sort((a, b) => a.points[0].x - b.points[0].x); return g; };
     const bG = group(beforePaths), aG = group(afterAll);
     const match = new Map();
     for (const [k, bs] of bG) bs.forEach((bp, i) => match.set(bp, (aG.get(k) || [])[i]));
-    const pairs = [], morphWires = new Set(), morphNodes = new Set();
+    // A string whose ends changed (a box at the end of a string slid round a bend onto
+    // another leg, so it now rides the string): pair it with the string through the same bends
+    const taken = new Set(match.values());
     for (const bp of beforePaths) {
-      const ap = match.get(bp);
-      if (!ap || bp.points.length < 2 || ap.points.length < 2) continue;
+      if (match.get(bp) || !bp.wiring.length) continue;
+      let ap = afterAll.find(q => !taken.has(q) && q.wiring.some(id => bp.wiring.includes(id)));
+      if (!ap) continue;
+      taken.add(ap);
+      const id = e => (e ? e.nodeId : null);
+      const same = (id(bp.ends[0]) === id(ap.ends[0])) + (id(bp.ends[1]) === id(ap.ends[1]));
+      const crossed = (id(bp.ends[0]) === id(ap.ends[1])) + (id(bp.ends[1]) === id(ap.ends[0]));
+      if (crossed > same) ap = reversedPath(ap);
+      match.set(bp, ap);
+    }
+    /** A path with each box that is one of its ends (closed, not open) as a bead there: at its centre, fraction 0 or 1. */
+    const withEndBoxes = (p, ids, doc) => {
+      let points = p.points, beads = p.beads;
+      p.ends.forEach((e, k) => {
+        if (!e || e.open || !ids.has(e.nodeId)) return;
+        const n = doc.nodes.get(e.nodeId);
+        if (!n) return;
+        if (k === 0) { points = [{ x: n.x, y: n.y }, ...points]; beads = [{ id: n.id, at: 0 }, ...beads.map(b => ({ ...b, at: b.at + 1 }))]; }
+        else { points = [...points, { x: n.x, y: n.y }]; beads = [...beads, { id: n.id, at: points.length - 1 }]; }
+      });
+      return { ...p, points, beads };
+    };
+    /**
+     * The path as a string runs, for the motion: right round each box only its centre
+     * is kept. (A box turned over has its input on top, so the drawn path doubles back
+     * through it, and that hairpin would read as the string turning right round.)
+     */
+    const clean = (p, doc) => {
+      const centres = p.beads.map(b => { const n = doc.nodes.get(b.id); return n && { at: b.at, x: n.x, y: n.y, r: Math.max(18, n.radius || 0) + 8 }; }).filter(Boolean);
+      const points = [], beads = [];
+      p.points.forEach((q, i) => {
+        const own = p.beads.find(b => b.at === i);
+        if (own) { beads.push({ ...own, at: points.length }); points.push(q); return; }
+        if (centres.some(c => Math.hypot(q.x - c.x, q.y - c.y) < c.r)) return;
+        points.push(q);
+      });
+      return points.length >= 2 ? { ...p, points, beads } : p;
+    };
+    const pairs = [], morphWires = new Set(), morphNodes = new Set();
+    for (const bp0 of beforePaths) {
+      const ap0 = match.get(bp0);
+      if (!ap0 || bp0.points.length < 2 || ap0.points.length < 2) continue;
+      // boxes that are a bead on one side and an end on the other ride the string too
+      const onB = new Set(bp0.beads.map(b => b.id)), onA = new Set(ap0.beads.map(b => b.id));
+      const bp = clean(withEndBoxes(bp0, onA, before), before), ap = clean(withEndBoxes(ap0, onB, after), after);
       const unchanged = bp.wires.every(w => after.wires.some(x => x.id === w.id)) && bp.wiring.every(id => after.nodes.has(id))
-        && bp.beads.every(b => { const n = after.nodes.get(b.id), o = this.doc.nodes.get(b.id); return n && Math.hypot(n.x - o.x, n.y - o.y) < 1; });
+        && bp.beads.every(b => { const n = after.nodes.get(b.id), o = before.nodes.get(b.id); return n && Math.hypot(n.x - o.x, n.y - o.y) < 1; });
       if (unchanged) continue;
       const A = resample(bp.points, N), B = resample(ap.points, N);
       const beads = bp.beads.map(b => {
         const ab = ap.beads.find(x => x.id === b.id);
         return { id: b.id, fb: A.frac(b.at), fa: ab ? B.frac(ab.at) : A.frac(b.at), rot: 0 };
       });
+      for (const ab of ap.beads) if (!beads.some(b => b.id === ab.id) && before.nodes.has(ab.id)) beads.push({ id: ab.id, fb: B.frac(ab.at), fa: B.frac(ab.at), rot: 0 });
       pairs.push(this._prepareMorph({ A: A.points, B: B.points, beads, thick: bp.thick }));
       for (const w of bp.wires) morphWires.add(w.id);
       for (const w of ap.wires) morphWires.add(w.id);
       for (const id of bp.wiring) morphNodes.add(id);
       for (const id of ap.wiring) morphNodes.add(id);
-      for (const b of bp.beads) morphNodes.add(b.id);
+      for (const b of beads) morphNodes.add(b.id);
     }
-    this._taut = { after, report, pairs, morphWires, morphNodes, t: 0, playing: true };
-    this._fitBoth(this.doc, after);
     // Each bead's whole turn: the turn its end state needs (0, or a half turn for
     // one that comes out transposed), taken the way the string itself turns as it
     // is pulled — follow the string's direction at the bead through the motion.
@@ -1049,8 +1210,7 @@ export default class DiagramCanvas {
         b.stringTurn = total;
       }
     }
-    this._showTautBar();
-    this._playTaut(1);
+    return { pairs, morphWires, morphNodes };
   }
 
   /**
@@ -1103,26 +1263,36 @@ export default class DiagramCanvas {
   }
 
   /**
-   * How a string moves while it is pulled taut: its ends travel to their new
-   * places, and the string keeps its shape *relative to the line between its
-   * ends* while that shape's bulges shrink away (and any bend it must keep
-   * grows in). So a snake straightens and swings upright, rather than each
-   * point sliding straight across to its new place.
+   * How a string moves while it is pulled taut: like a string, not a cloud of
+   * points. Its direction at each point along it turns from where it was to
+   * where it will be (the shortest way overall), its length shrinks to the new
+   * length, and its ends travel to their new places. So a snake unfolds: the
+   * stretch running backwards turns over, carrying its boxes round with it
+   * (which is why they come out transposed), rather than collapsing on itself.
    */
   _prepareMorph(pr) {
     const N = pr.A.length;
-    const frame = (P, Q) => {
-      const dx = Q.x - P.x, dy = Q.y - P.y, L = Math.hypot(dx, dy);
-      return L < 1e-6 ? null : { L, c: { x: dx / L, y: dy / L }, n: { x: -dy / L, y: dx / L } };
+    const angles = pts => {
+      const th = [];
+      for (let i = 0; i < N - 1; i++) {
+        const dx = pts[i + 1].x - pts[i].x, dy = pts[i + 1].y - pts[i].y;
+        let a = Math.hypot(dx, dy) < 1e-9 ? (th.length ? th[th.length - 1] : 0) : Math.atan2(dy, dx);
+        if (th.length) {
+          const p = th[th.length - 1];
+          while (a - p > Math.PI) a -= 2 * Math.PI; while (a - p < -Math.PI) a += 2 * Math.PI;
+          if (Math.abs(a - p) > 0.75 * Math.PI) a = p;      // a doubling back between points this close is drawing noise, not the string
+        }
+        th.push(a);
+      }
+      return th;
     };
-    // each point's offset from the straight line between the ends, in that line's frame
-    const offsets = (pts, f) => pts.map((p, i) => {
-      const s = i / (N - 1), bx = pts[0].x + s * (pts[N - 1].x - pts[0].x), by = pts[0].y + s * (pts[N - 1].y - pts[0].y);
-      const dx = p.x - bx, dy = p.y - by;
-      return { u: dx * f.c.x + dy * f.c.y, v: dx * f.n.x + dy * f.n.y };
-    });
-    const fA = frame(pr.A[0], pr.A[N - 1]), fB = frame(pr.B[0], pr.B[N - 1]);
-    if (fA && fB) { pr.dA = offsets(pr.A, fA); pr.dB = offsets(pr.B, fB); }
+    const length = pts => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
+    if (N < 3) return pr;
+    const thA = angles(pr.A), thB = angles(pr.B);
+    const d = thB.map((b, i) => b - thA[i]);
+    const k = Math.round(-d.reduce((s, x) => s + x, 0) / d.length / (2 * Math.PI));   // the least turning overall
+    pr.thA = thA; pr.dTh = d.map(x => x + 2 * Math.PI * k);
+    pr.segA = length(pr.A) / (N - 1); pr.segB = length(pr.B) / (N - 1);
     return pr;
   }
 
@@ -1130,17 +1300,17 @@ export default class DiagramCanvas {
   _morph(pr, t) {
     const N = pr.A.length;
     const lerp = (a, b) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    if (!pr.thA) return pr.A.map((p, i) => lerp(p, pr.B[i]));
     const E0 = lerp(pr.A[0], pr.B[0]), E1 = lerp(pr.A[N - 1], pr.B[N - 1]);
-    const dx = E1.x - E0.x, dy = E1.y - E0.y, L = Math.hypot(dx, dy);
-    if (!pr.dA || L < 1e-6) return pr.A.map((p, i) => lerp(p, pr.B[i]));
-    const c = { x: dx / L, y: dy / L }, n = { x: -dy / L, y: dx / L };
-    // the old shape's slack fades a little ahead of the new shape's bend growing in
-    const wA = 1 - Math.min(1, t * 1.15), wB = Math.max(0, (t - 0.15) / 0.85);
-    return pr.A.map((_, i) => {
-      const s = i / (N - 1);
-      const u = pr.dA[i].u * wA + pr.dB[i].u * wB, v = pr.dA[i].v * wA + pr.dB[i].v * wB;
-      return { x: E0.x + s * dx + c.x * u + n.x * v, y: E0.y + s * dy + c.y * u + n.y * v };
-    });
+    const seg = pr.segA + (pr.segB - pr.segA) * t;
+    const pts = [E0];
+    for (let i = 0; i < N - 1; i++) {
+      const a = pr.thA[i] + pr.dTh[i] * t, p = pts[i];
+      pts.push({ x: p.x + seg * Math.cos(a), y: p.y + seg * Math.sin(a) });
+    }
+    // the ends are where they must be: spread the difference along the string
+    const ex = E1.x - pts[N - 1].x, ey = E1.y - pts[N - 1].y;
+    return pts.map((p, i) => ({ x: p.x + ex * i / (N - 1), y: p.y + ey * i / (N - 1) }));
   }
 
   _tangent(pts, f) {
@@ -1158,7 +1328,7 @@ export default class DiagramCanvas {
     const step = now => {
       if (!this._taut) return;
       const k = Math.min(1, (now - start) / dur);
-      T.t = t0 + (target - t0) * k;
+      T.t = t0 + (target - t0) * Math.max(0, k);
       this._syncTautBar();
       this.draw();
       if (k < 1) this._tautRaf = requestAnimationFrame(step);
@@ -1168,7 +1338,7 @@ export default class DiagramCanvas {
 
   /** One frame: nodes at their in-between places, changed strings morphing, beads riding them. */
   _drawTaut(ctx) {
-    const T = this._taut, before = this.doc, after = T.after;
+    const T = this._anim || this._taut, before = T.before || this.doc, after = T.after;
     const ease = x => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
     const t = ease(T.t);
     const saved = new Map();
@@ -1208,7 +1378,7 @@ export default class DiagramCanvas {
       for (const p of pts.slice(1)) ctx.lineTo(p.x, p.y);
       ctx.stroke(); ctx.restore();
       for (const b of pr.beads) {
-        const f = b.fb + (b.fa - b.fb) * t;
+        const f = Math.max(0, Math.min(1, b.fb + (b.fa - b.fb) * t));
         const i = f * (pts.length - 1), i0 = Math.floor(i), i1 = Math.min(pts.length - 1, i0 + 1);
         const p = { x: pts[i0].x + (pts[i1].x - pts[i0].x) * (i - i0), y: pts[i0].y + (pts[i1].y - pts[i0].y) * (i - i0) };
         // turn smoothly through the middle of the motion
@@ -1299,6 +1469,7 @@ export default class DiagramCanvas {
   }
 
   _onMouseDown(e) {
+    this._stopAnimation();
     if (this._taut) return;                    // the preview is not editable
     // preventScroll: focusing must not scroll an ancestor (that would move the
     // content under the pointer between the press and a double-click)
@@ -1406,7 +1577,9 @@ export default class DiagramCanvas {
       g.moved = true;
       for (const [n, o] of g.origins) { n.x = o.x + (x - g.wx); n.y = o.y + (y - g.wy); }
       this.doc.fitBends();
-      g.plugs = plugCandidates(this.doc, new Set([...g.origins.keys()].map(n => n.id)), this.px(PLUG_R));
+      // one loose box over a wire: it will drop into it (hold Alt not to)
+      g.splice = g.origins.size === 1 && !e.altKey ? this.doc.spliceTarget([...g.origins.keys()][0], this.px(14)) : null;
+      g.plugs = g.splice ? [] : plugCandidates(this.doc, new Set([...g.origins.keys()].map(n => n.id)), this.px(PLUG_R));
       this.draw();
     } else if (g.kind === 'wire') {
       if (!g.moved && Math.hypot(sx - g.sx, sy - g.sy) < DRAG_THRESHOLD) return;
@@ -1424,7 +1597,13 @@ export default class DiagramCanvas {
     if (!g) return;
     this.gesture = null;
     if (g.kind === 'move') {
-      if (g.moved) {
+      if (g.moved && g.splice && this.wires.includes(g.splice) && !e.altKey) {
+        const node = [...g.origins.keys()][0];
+        this.doc.pushUndo(g.snapshot);
+        this.doc.spliceInto(node, g.splice);
+        this._commit();
+        this._showToast(`${node.label || node.type.label} dropped into the wire`, 'info');
+      } else if (g.moved) {
         this.doc.pushUndo(g.snapshot);
         const plugs = plugCandidates(this.doc, new Set([...g.origins.keys()].map(n => n.id)), this.px(PLUG_R));
         for (const p of plugs) this.wires.push(new DiagramWire(p.from.nodeId, p.from.port, p.to.nodeId, p.to.port));
@@ -1546,6 +1725,7 @@ export default class DiagramCanvas {
   }
 
   _onKeyDown(e) {
+    this._stopAnimation();
     const mod = e.ctrlKey || e.metaKey;
     if (this._taut) {
       if (e.key === 'Enter') { e.preventDefault(); this.applyPullTaut(); }
@@ -1571,6 +1751,8 @@ export default class DiagramCanvas {
       for (const n of this.nodes.values()) n.selected = true;
       this.draw(); this._selectionChanged();
     }
+    else if ((e.key === 'a' || e.key === 'A') && !mod && !e.altKey) { e.preventDefault(); this.toggleSelectAll(); }
+    else if ((e.key === 'm' || e.key === 'M') && !mod && !e.altKey) { e.preventDefault(); this.mergeWirePieces(); }
     else if (mod && !e.altKey && (e.key === 'c' || e.key === 'C') && !e.shiftKey) { e.preventDefault(); this.copySelection(); }
     else if (mod && !e.altKey && (e.key === 'x' || e.key === 'X') && !e.shiftKey) { e.preventDefault(); this.cutSelection(); }
     else if (mod && !e.altKey && (e.key === 'v' || e.key === 'V')) { e.preventDefault(); this.paste({ alongside: e.shiftKey }); }

@@ -266,7 +266,9 @@ export default class ProofDocument {
       diagram.name = `${this.name} step`;
       DocumentStore.add(diagram);
       diagram.onChange(this._onStepChange);
-      this.steps.splice(at, 0, { diagram, relation: '≈', note: '', source });
+      // a new step claims ≈ (the safe claim), except in a goal that asks for =: there it starts as =
+      const relation = this.goal && this.goal.relation === '=' ? '=' : '≈';
+      this.steps.splice(at, 0, { diagram, relation, note: '', source });
     });
     return at;
   }

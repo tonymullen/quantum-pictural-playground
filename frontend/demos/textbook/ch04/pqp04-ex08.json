@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-147",
+   "id": "doc-151",
    "data": {
     "name": "(V∘U)† ∘ (V∘U) = 1 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-42",
+    "ownerProof": "proof-44",
     "nodes": [
      {
-      "id": "node-421",
+      "id": "node-437",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-422",
+      "id": "node-438",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-423",
+      "id": "node-439",
       "typeKey": "morphism",
       "x": 200,
       "y": 200,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-424",
+      "id": "node-440",
       "typeKey": "morphism",
       "x": 200,
       "y": 120,
@@ -80,7 +80,7 @@
       }
      },
      {
-      "id": "node-425",
+      "id": "node-441",
       "typeKey": "morphism",
       "x": 200,
       "y": 40,
@@ -100,34 +100,34 @@
     ],
     "wires": [
      {
-      "id": "wire-250",
-      "fromNodeId": "node-421",
+      "id": "wire-262",
+      "fromNodeId": "node-437",
       "fromPort": 0,
-      "toNodeId": "node-422",
+      "toNodeId": "node-438",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-251",
-      "fromNodeId": "node-422",
+      "id": "wire-263",
+      "fromNodeId": "node-438",
       "fromPort": 0,
-      "toNodeId": "node-423",
+      "toNodeId": "node-439",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-252",
-      "fromNodeId": "node-423",
+      "id": "wire-264",
+      "fromNodeId": "node-439",
       "fromPort": 0,
-      "toNodeId": "node-424",
+      "toNodeId": "node-440",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-253",
-      "fromNodeId": "node-424",
+      "id": "wire-265",
+      "fromNodeId": "node-440",
       "fromPort": 0,
-      "toNodeId": "node-425",
+      "toNodeId": "node-441",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -136,16 +136,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-148",
+   "id": "doc-152",
    "data": {
     "name": "(V∘U)† ∘ (V∘U) = 1 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-42",
+    "ownerProof": "proof-44",
     "nodes": [
      {
-      "id": "node-426",
+      "id": "node-442",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -164,16 +164,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-149",
+   "id": "doc-153",
    "data": {
     "name": "(U⊗V)† ∘ (U⊗V) = 1 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-43",
+    "ownerProof": "proof-45",
     "nodes": [
      {
-      "id": "node-427",
+      "id": "node-443",
       "typeKey": "identity",
       "x": 150,
       "y": 350,
@@ -187,7 +187,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-428",
+      "id": "node-444",
       "typeKey": "identity",
       "x": 250,
       "y": 350,
@@ -201,7 +201,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-429",
+      "id": "node-445",
       "typeKey": "morphism",
       "x": 150,
       "y": 260,
@@ -215,7 +215,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-430",
+      "id": "node-446",
       "typeKey": "morphism",
       "x": 150,
       "y": 160,
@@ -233,7 +233,7 @@
       }
      },
      {
-      "id": "node-431",
+      "id": "node-447",
       "typeKey": "morphism",
       "x": 250,
       "y": 260,
@@ -247,7 +247,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-432",
+      "id": "node-448",
       "typeKey": "morphism",
       "x": 250,
       "y": 160,
@@ -267,34 +267,34 @@
     ],
     "wires": [
      {
-      "id": "wire-254",
-      "fromNodeId": "node-427",
+      "id": "wire-266",
+      "fromNodeId": "node-443",
       "fromPort": 0,
-      "toNodeId": "node-429",
+      "toNodeId": "node-445",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-255",
-      "fromNodeId": "node-429",
+      "id": "wire-267",
+      "fromNodeId": "node-445",
       "fromPort": 0,
-      "toNodeId": "node-430",
+      "toNodeId": "node-446",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-256",
-      "fromNodeId": "node-428",
+      "id": "wire-268",
+      "fromNodeId": "node-444",
       "fromPort": 0,
-      "toNodeId": "node-431",
+      "toNodeId": "node-447",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-257",
-      "fromNodeId": "node-431",
+      "id": "wire-269",
+      "fromNodeId": "node-447",
       "fromPort": 0,
-      "toNodeId": "node-432",
+      "toNodeId": "node-448",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -303,16 +303,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-150",
+   "id": "doc-154",
    "data": {
     "name": "(U⊗V)† ∘ (U⊗V) = 1 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-43",
+    "ownerProof": "proof-45",
     "nodes": [
      {
-      "id": "node-433",
+      "id": "node-449",
       "typeKey": "identity",
       "x": 150,
       "y": 250,
@@ -326,7 +326,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-434",
+      "id": "node-450",
       "typeKey": "identity",
       "x": 250,
       "y": 250,
@@ -345,7 +345,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-42",
+   "id": "proof-44",
    "data": {
     "name": "(V∘U)† ∘ (V∘U) = 1",
     "assumptions": {
@@ -354,13 +354,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-147",
+      "diagram": "doc-151",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-148",
+      "diagram": "doc-152",
       "relation": "=",
       "note": "",
       "source": null
@@ -374,7 +374,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-43",
+   "id": "proof-45",
    "data": {
     "name": "(U⊗V)† ∘ (U⊗V) = 1",
     "assumptions": {
@@ -383,13 +383,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-149",
+      "diagram": "doc-153",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-150",
+      "diagram": "doc-154",
       "relation": "=",
       "note": "",
       "source": null
@@ -416,7 +416,7 @@
     "type": "leaf",
     "editorType": "Diagram Equation Editor",
     "state": {
-     "proofId": "proof-42",
+     "proofId": "proof-44",
      "selected": 0
     }
    }
