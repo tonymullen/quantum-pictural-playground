@@ -13,6 +13,9 @@ The default layout shows a **Circuit Editor** and a **Diagram Editor** side by s
 The interface uses a **Blender-style split-panel layout** where every panel
 can be split, merged, resized, and assigned an arbitrary editor type.
 
+A live demo (front end only, no login) can be found
+[here](https://www.ccs.neu.edu/home/tmullen/qpp/)
+
 ---
 
 ## Features
