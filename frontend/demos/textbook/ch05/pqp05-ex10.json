@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-239",
+   "id": "doc-243",
    "data": {
     "name": "An example: f ∘ g = g ∘ f? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-50",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-624",
+      "id": "node-640",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-625",
+      "id": "node-641",
       "typeKey": "morphism",
       "x": 200,
       "y": 250,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-626",
+      "id": "node-642",
       "typeKey": "morphism",
       "x": 200,
       "y": 160,
@@ -64,18 +64,18 @@
     ],
     "wires": [
      {
-      "id": "wire-356",
-      "fromNodeId": "node-624",
+      "id": "wire-368",
+      "fromNodeId": "node-640",
       "fromPort": 0,
-      "toNodeId": "node-625",
+      "toNodeId": "node-641",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-357",
-      "fromNodeId": "node-625",
+      "id": "wire-369",
+      "fromNodeId": "node-641",
       "fromPort": 0,
-      "toNodeId": "node-626",
+      "toNodeId": "node-642",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -84,16 +84,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-240",
+   "id": "doc-244",
    "data": {
     "name": "An example: f ∘ g = g ∘ f? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-50",
+    "ownerProof": "proof-52",
     "nodes": [
      {
-      "id": "node-627",
+      "id": "node-643",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -107,7 +107,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-628",
+      "id": "node-644",
       "typeKey": "morphism",
       "x": 200,
       "y": 250,
@@ -121,7 +121,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-629",
+      "id": "node-645",
       "typeKey": "morphism",
       "x": 200,
       "y": 160,
@@ -137,18 +137,18 @@
     ],
     "wires": [
      {
-      "id": "wire-358",
-      "fromNodeId": "node-627",
+      "id": "wire-370",
+      "fromNodeId": "node-643",
       "fromPort": 0,
-      "toNodeId": "node-628",
+      "toNodeId": "node-644",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-359",
-      "fromNodeId": "node-628",
+      "id": "wire-371",
+      "fromNodeId": "node-644",
       "fromPort": 0,
-      "toNodeId": "node-629",
+      "toNodeId": "node-645",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -157,19 +157,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-50",
+   "id": "proof-52",
    "data": {
     "name": "An example: f ∘ g = g ∘ f?",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-239",
+      "diagram": "doc-243",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-240",
+      "diagram": "doc-244",
       "relation": "=",
       "note": "",
       "source": null
@@ -192,7 +192,7 @@
     "type": "leaf",
     "editorType": "Diagram Equation Editor",
     "state": {
-     "proofId": "proof-50",
+     "proofId": "proof-52",
      "selected": 1
     }
    }

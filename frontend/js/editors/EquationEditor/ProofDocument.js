@@ -31,6 +31,20 @@ export const ASSUMPTIONS = {
   causal: 'causal (discarding the outputs = discarding the inputs)',
 };
 
+/**
+ * Is step b the same picture as step a, only drawn differently? The same
+ * pieces (Wire pieces aside), each the same way up, and checked equal. In
+ * PQP only connectivity matters, so moving pieces about is not a rule;
+ * anything that changes the pieces or turns one over (a slide, a fusion,
+ * yanking a snake) is.
+ */
+export function samePicture(a, b, result) {
+  if (!a || !b || !result || result.status !== 'ok' || b.relation !== '=' || (result.relation && result.relation !== '=')) return false;
+  const sig = d => [...d.diagram.nodes.values()].filter(n => n.type.key !== 'identity')
+    .map(n => [n.type.key, n.label || '', n.flip ? `${!!n.flip.v}${!!n.flip.h}` : '', !!n.thick, n.inputs, n.outputs, n.phase ?? ''].join('|')).sort().join(';');
+  return sig(a) === sig(b);
+}
+
 export default class ProofDocument {
   constructor(name) {
     this.id = `proof-${_proofId++}`;
@@ -234,7 +248,8 @@ export default class ProofDocument {
       const loose = this.steps.slice(1).map((st, k) => (st.relation === '≈' ? k + 2 : null)).filter(Boolean);
       return { solved: false, check, message: `Every step checks, but the claim is D${SUB(1)} = D${SUB(n)} and ${loose.map(k => `D${SUB(k - 1)} → D${SUB(k)}`).join(', ')} only claims ≈. Can you show = there?` };
     }
-    const unlabelled = this.steps.slice(1).map((st, k) => (st.note.trim() ? null : k + 2)).filter(Boolean);
+    // a step that only redraws the diagram before it (the same pieces, the same way up, and =) needs no rule
+    const unlabelled = this.steps.slice(1).map((st, k) => (st.note.trim() || samePicture(this.steps[k], st, check.results[k + 1]) ? null : k + 2)).filter(Boolean);
     if (unlabelled.length) {
       return { solved: false, check, message: `Every step checks. Last thing: say which rule each step uses (the “rule…” box before ${unlabelled.map(k => `D${SUB(k)}`).join(', ')})` };
     }
@@ -266,7 +281,9 @@ export default class ProofDocument {
       diagram.name = `${this.name} step`;
       DocumentStore.add(diagram);
       diagram.onChange(this._onStepChange);
-      this.steps.splice(at, 0, { diagram, relation: '≈', note: '', source });
+      // a new step claims ≈ (the safe claim), except in a goal that asks for =: there it starts as =
+      const relation = this.goal && this.goal.relation === '=' ? '=' : '≈';
+      this.steps.splice(at, 0, { diagram, relation, note: '', source });
     });
     return at;
   }

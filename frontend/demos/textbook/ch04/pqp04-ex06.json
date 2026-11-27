@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-137",
+   "id": "doc-141",
    "data": {
     "name": "Time reversed step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-40",
+    "ownerProof": "proof-42",
     "nodes": [
      {
-      "id": "node-399",
+      "id": "node-415",
       "typeKey": "identity",
       "x": 110,
       "y": 380,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-400",
+      "id": "node-416",
       "typeKey": "cup",
       "x": 220,
       "y": 380,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-401",
+      "id": "node-417",
       "typeKey": "cap",
       "x": 150,
       "y": 90,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-402",
+      "id": "node-418",
       "typeKey": "identity",
       "x": 270,
       "y": 120,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-403",
+      "id": "node-419",
       "typeKey": "morphism",
       "x": 190,
       "y": 290,
@@ -94,7 +94,7 @@
       }
      },
      {
-      "id": "node-404",
+      "id": "node-420",
       "typeKey": "morphism",
       "x": 190,
       "y": 190,
@@ -114,42 +114,42 @@
     ],
     "wires": [
      {
-      "id": "wire-234",
-      "fromNodeId": "node-399",
+      "id": "wire-246",
+      "fromNodeId": "node-415",
       "fromPort": 0,
-      "toNodeId": "node-401",
+      "toNodeId": "node-417",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-235",
-      "fromNodeId": "node-400",
+      "id": "wire-247",
+      "fromNodeId": "node-416",
       "fromPort": 0,
-      "toNodeId": "node-403",
+      "toNodeId": "node-419",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-236",
-      "fromNodeId": "node-403",
+      "id": "wire-248",
+      "fromNodeId": "node-419",
       "fromPort": 0,
-      "toNodeId": "node-404",
+      "toNodeId": "node-420",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-237",
-      "fromNodeId": "node-404",
+      "id": "wire-249",
+      "fromNodeId": "node-420",
       "fromPort": 0,
-      "toNodeId": "node-401",
+      "toNodeId": "node-417",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-238",
-      "fromNodeId": "node-400",
+      "id": "wire-250",
+      "fromNodeId": "node-416",
       "fromPort": 1,
-      "toNodeId": "node-402",
+      "toNodeId": "node-418",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -158,16 +158,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-138",
+   "id": "doc-142",
    "data": {
     "name": "Time reversed step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-40",
+    "ownerProof": "proof-42",
     "nodes": [
      {
-      "id": "node-405",
+      "id": "node-421",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -181,7 +181,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-406",
+      "id": "node-422",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -195,7 +195,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-407",
+      "id": "node-423",
       "typeKey": "morphism",
       "x": 200,
       "y": 200,
@@ -211,18 +211,18 @@
     ],
     "wires": [
      {
-      "id": "wire-239",
-      "fromNodeId": "node-405",
+      "id": "wire-251",
+      "fromNodeId": "node-421",
       "fromPort": 0,
-      "toNodeId": "node-406",
+      "toNodeId": "node-422",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-240",
-      "fromNodeId": "node-406",
+      "id": "wire-252",
+      "fromNodeId": "node-422",
       "fromPort": 0,
-      "toNodeId": "node-407",
+      "toNodeId": "node-423",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -231,19 +231,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-40",
+   "id": "proof-42",
    "data": {
     "name": "Time reversed",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-137",
+      "diagram": "doc-141",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-138",
+      "diagram": "doc-142",
       "relation": "=",
       "note": "",
       "source": null
@@ -270,7 +270,7 @@
     "type": "leaf",
     "editorType": "Diagram Equation Editor",
     "state": {
-     "proofId": "proof-40",
+     "proofId": "proof-42",
      "selected": 0
     }
    }

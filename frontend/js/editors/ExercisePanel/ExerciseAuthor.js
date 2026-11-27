@@ -449,6 +449,31 @@ const FIELDS = {
     this._field(body, 'Proof', this._docSelect(c, i, 'proof', ['proof']));
     this._field(body, 'Steps of their own, at least', this._number(c, i, 'minSteps', { min: 1 }));
     body.appendChild(this._checkbox('every step must claim = (not ≈)', c.relation === '=', on => this.setCheck(i, { relation: on ? '=' : undefined })));
+    // the way it is done: one of their steps must have these pieces in it (e.g. a cup, for a snake)
+    const has = Object.entries(c.stepHas || {});
+    const way = h('div', 'exercise-author-props');
+    const PIECES = { cup: 'cup', cap: 'cap', swap: 'swap', morphism: 'box', state: 'state', effect: 'effect', 'z-spider': 'Z spider', 'x-spider': 'X spider', hadamard: 'H', scalar: 'number' };
+    const write = list => {
+      const o = {}; for (const [t, n] of list) if (t && n > 0) o[t] = n;
+      this.setCheck(i, { stepHas: Object.keys(o).length ? o : undefined, stepHint: undefined }, { rerender: true });
+    };
+    has.forEach(([type, n], k) => {
+      const num = keepKeys(h('input', 'exercise-author-num')); num.type = 'number'; num.min = '1'; num.value = n;
+      num.addEventListener('change', () => { const l = has.slice(); l[k] = [type, Math.max(1, Math.round(Number(num.value) || 1))]; write(l); });
+      const t = h('select');
+      for (const [v, name] of Object.entries(PIECES)) { const o = h('option', null, name); o.value = v; t.appendChild(o); }
+      t.value = type;
+      t.addEventListener('change', () => { const l = has.slice(); l[k] = [t.value, n]; write(l); });
+      const x = h('button', 'classes-x', '✕'); x.title = 'Drop this';
+      x.addEventListener('click', () => write(has.filter((_, j) => j !== k)));
+      const row = h('span', 'exercise-author-check-opt'); row.append(num, t, x);
+      way.appendChild(row);
+    });
+    const more = h('button', 'wb-btn', has.length ? '＋' : '＋ Require a piece in one of their steps');
+    more.title = 'So the proof must go a given way: e.g. at least 1 cup, for a proof through a snake';
+    more.addEventListener('click', () => write([...has, ['cup', 1]]));
+    way.appendChild(more);
+    this._field(body, 'One of their steps has, at least', way);
     body.appendChild(h('div', 'exercise-author-note',
       'The proof’s first and last steps are given and locked for students; they fill in the steps between and name each rule. '
       + 'Save the starter with the proof as just those two steps.'));

@@ -22,8 +22,12 @@
  *       The proof's overall check is `status` ('ok' or 'fail'); with
  *       relation '=' every step claims =; `first` is a formula the first step
  *       must still equal; `last` names a diagram the last step must be; with
- *       notes every step after the first has a rule note.
- *   { kind: 'goal', proof, label }       a goal proof is solved
+ *       notes every step after the first has a rule note (one that only redraws the step before needs none).
+ *   { kind: 'goal', proof, stepHas?, stepHint?, label }       a goal proof is solved
+ *       stepHas ({ cup: 1 }): and one of the student's own steps (between the
+ *       given first and last) has at least that many pieces of each type — so
+ *       the proof was done a given way (e.g. through a snake). stepHint says,
+ *       when none has, what the step should show.
  *   { kind: 'matrix', doc, of?, op?, kronOf?, is?, isNot?, diagNonNeg?, rank?, schmidtRank?, notEqual?, nodes?, label }
  *       (a diagram or a circuit; op also 'state': M with its input bent round by a cup)
  *       The diagram's matrix (it must have numbers, no symbols): `of` + `op`
@@ -44,6 +48,7 @@
 import diagramToIR from './DiagramToIR.js';
 import SyncController from './SyncController.js';
 import { checkStep, diagramSymbols } from './ProofCheck.js';
+import { samePicture } from '../editors/EquationEditor/ProofDocument.js';
 import { evaluateDiagram } from './ProcessDirac.js';
 import Tensor from './Tensor.js';
 import C from './Complex.js';
@@ -164,7 +169,8 @@ const GRADERS = {
     if (c.status === 'fail' && all.status !== 'fail') return { detail: 'This proof was expected not to check' };
     if (c.relation === '=' && p.steps.slice(1).some(s => s.relation !== '=')) return { detail: 'Every step should claim =, not ≈' };
     if (c.notes) {
-      const missing = p.steps.slice(1).findIndex(s => !s.note.trim());
+      // (a step that only redraws the one before needs no rule: ProofDocument.samePicture)
+      const missing = p.steps.slice(1).findIndex((s, k) => !s.note.trim() && !samePicture(p.steps[k], s, all.results[k + 1]));
       if (missing >= 0) return { detail: 'Write something in the rule… box of every step' };
     }
     return { ok: true, detail: '' };
@@ -224,7 +230,14 @@ const GRADERS = {
     const p = byName(store, 'proof', c.proof);
     if (!p) return { detail: `There is no proof called “${c.proof}” any more` };
     const st = p.goalStatus();
-    return st && st.solved ? { ok: true, detail: '' } : { detail: st ? st.message : 'This proof has no goal' };
+    if (!st || !st.solved) return { detail: st ? st.message : 'This proof has no goal' };
+    if (c.stepHas) {
+      const count = (d, type) => [...d.nodes.values()].filter(n => n.type.key === type).length;
+      const own = p.steps.slice(1, -1);
+      const ok = own.some(s => Object.entries(c.stepHas).every(([type, n]) => count(s.diagram, type) >= n));
+      if (!ok) return { detail: c.stepHint || `Solved, but not the way asked: none of your steps has ${Object.entries(c.stepHas).map(([t, n]) => `${n} ${t}${n === 1 ? '' : 's'}`).join(' and ')} in it` };
+    }
+    return { ok: true, detail: '' };
   },
 
   circuit(c, { store }) {

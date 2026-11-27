@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-155",
+   "id": "doc-159",
    "data": {
     "name": "Teleportation with a fix step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-46",
+    "ownerProof": "proof-48",
     "nodes": [
      {
-      "id": "node-449",
+      "id": "node-465",
       "typeKey": "state",
       "x": 110,
       "y": 380,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-450",
+      "id": "node-466",
       "typeKey": "cup",
       "x": 230,
       "y": 380,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-451",
+      "id": "node-467",
       "typeKey": "cap",
       "x": 150,
       "y": 110,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-452",
+      "id": "node-468",
       "typeKey": "morphism",
       "x": 190,
       "y": 250,
@@ -80,7 +80,7 @@
       }
      },
      {
-      "id": "node-453",
+      "id": "node-469",
       "typeKey": "morphism",
       "x": 270,
       "y": 230,
@@ -100,34 +100,34 @@
     ],
     "wires": [
      {
-      "id": "wire-266",
-      "fromNodeId": "node-449",
+      "id": "wire-278",
+      "fromNodeId": "node-465",
       "fromPort": 0,
-      "toNodeId": "node-451",
+      "toNodeId": "node-467",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-267",
-      "fromNodeId": "node-450",
+      "id": "wire-279",
+      "fromNodeId": "node-466",
       "fromPort": 0,
-      "toNodeId": "node-452",
+      "toNodeId": "node-468",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-268",
-      "fromNodeId": "node-452",
+      "id": "wire-280",
+      "fromNodeId": "node-468",
       "fromPort": 0,
-      "toNodeId": "node-451",
+      "toNodeId": "node-467",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-269",
-      "fromNodeId": "node-450",
+      "id": "wire-281",
+      "fromNodeId": "node-466",
       "fromPort": 1,
-      "toNodeId": "node-453",
+      "toNodeId": "node-469",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -136,16 +136,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-156",
+   "id": "doc-160",
    "data": {
     "name": "Teleportation with a fix step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-46",
+    "ownerProof": "proof-48",
     "nodes": [
      {
-      "id": "node-454",
+      "id": "node-470",
       "typeKey": "state",
       "x": 200,
       "y": 260,
@@ -164,7 +164,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-157",
+   "id": "doc-161",
    "data": {
     "name": "Teleportation",
     "tensorOrder": "big-endian",
@@ -173,7 +173,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-455",
+      "id": "node-471",
       "typeKey": "state",
       "x": 110,
       "y": 380,
@@ -187,7 +187,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-456",
+      "id": "node-472",
       "typeKey": "cup",
       "x": 230,
       "y": 380,
@@ -201,7 +201,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-457",
+      "id": "node-473",
       "typeKey": "cap",
       "x": 150,
       "y": 110,
@@ -215,7 +215,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-458",
+      "id": "node-474",
       "typeKey": "morphism",
       "x": 190,
       "y": 250,
@@ -233,7 +233,7 @@
       }
      },
      {
-      "id": "node-459",
+      "id": "node-475",
       "typeKey": "morphism",
       "x": 270,
       "y": 230,
@@ -253,34 +253,34 @@
     ],
     "wires": [
      {
-      "id": "wire-270",
-      "fromNodeId": "node-455",
+      "id": "wire-282",
+      "fromNodeId": "node-471",
       "fromPort": 0,
-      "toNodeId": "node-457",
+      "toNodeId": "node-473",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-271",
-      "fromNodeId": "node-456",
+      "id": "wire-283",
+      "fromNodeId": "node-472",
       "fromPort": 0,
-      "toNodeId": "node-458",
+      "toNodeId": "node-474",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-272",
-      "fromNodeId": "node-458",
+      "id": "wire-284",
+      "fromNodeId": "node-474",
       "fromPort": 0,
-      "toNodeId": "node-457",
+      "toNodeId": "node-473",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-273",
-      "fromNodeId": "node-456",
+      "id": "wire-285",
+      "fromNodeId": "node-472",
       "fromPort": 1,
-      "toNodeId": "node-459",
+      "toNodeId": "node-475",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -289,7 +289,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-46",
+   "id": "proof-48",
    "data": {
     "name": "Teleportation with a fix",
     "assumptions": {
@@ -297,13 +297,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-155",
+      "diagram": "doc-159",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-156",
+      "diagram": "doc-160",
       "relation": "=",
       "note": "",
       "source": null
@@ -335,7 +335,7 @@
       "type": "leaf",
       "editorType": "Diagram Equation Editor",
       "state": {
-       "proofId": "proof-46",
+       "proofId": "proof-48",
        "selected": 0
       }
      },
@@ -343,7 +343,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "doc-157",
+       "docId": "doc-161",
        "autoGenerate": false
       }
      }

@@ -234,16 +234,19 @@ exercises.push({
   summary: 'The half of Prop. 4.30 PQP leaves out: f slides round a cap and comes out transposed.',
   statement: 'PQP Proposition 4.30 proves that a box on one leg of a **cup** is its transpose on the other leg, '
     + 'and says the same goes for a **cap**. Prove the cap case.\n\n'
-    + '- Fill in the proof **Sliding round a cap**: from f on the cap’s left leg to fᵀ (f rotated) on its right leg.\n'
-    + '- Do it PQP’s way, with one step of your own. Press **＋ Step** to copy D₁. In the copy, click the wire between the input and f and press **Y** (Insert snake): the wire gets an S-bend, a cap and a cup, under f. Name the rule: (4.8), the yanking equation.\n'
+    + '- (a) **Sliding round a cap — PQP’s way**: from f on the cap’s left leg to fᵀ (f rotated) on its right leg, with one step of your own. Press **＋ Step** to copy D₁. In the copy, click the wire between the input and f and press **Y** (Insert snake): the wire gets an S-bend, a cap and a cup, under f. Name the rule: (4.8), the yanking equation.\n'
     + '- Now look at that step: the big cap, f and the snake’s **cup** together are the definition of the transpose (Def. 4.23). To see it, select the big cap and the snake’s cup (Shift-click) and press **T**: just that stretch of wire is pulled taut, f with it, and f comes out on the other leg, transposed. That is D₃. Press **Esc** to keep your step as it was, and name the rule on D₃: Def. 4.23.\n'
-    + '- Then try the one-click way: select f and press **S** (Slide) to move it round the bend. *Adapted from PQP Proposition 4.30.*',
-  done: 'The Exercise Area shows ✓ Solved.',
+    + '- (b) **Sliding round a cap — one click**: the same claim, in its own proof (choose it in the proof menu). Press **＋ Step**, select f in the copy and press **S** (Slide): it moves round the bend in one go. Name the rule: Prop. 4.30, sliding. *Adapted from PQP Proposition 4.30.*',
+  done: 'The Exercise Area shows ✓ Solved for both proofs.',
   checks: [
-    { kind: 'goal', proof: 'Sliding round a cap', label: 'The proof is solved' },
+    { kind: 'goal', proof: 'Sliding round a cap — PQP’s way', stepHas: { cup: 1, cap: 2 },
+      stepHint: 'Solved, but not PQP’s way: none of your steps has the snake (a cap and a cup) under f — insert one with Y',
+      label: '(a) Solved PQP’s way, through a snake' },
+    { kind: 'goal', proof: 'Sliding round a cap — one click', label: '(b) Solved with Slide' },
   ],
   build() {
-    const p = goalProof('Sliding round a cap', { build: capWith(true) }, { build: capWith(false, 'T') });
+    const p = goalProof('Sliding round a cap — PQP’s way', { build: capWith(true) }, { build: capWith(false, 'T') });
+    goalProof('Sliding round a cap — one click', { build: capWith(true) }, { build: capWith(false, 'T') });
     return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }));
   },
 });

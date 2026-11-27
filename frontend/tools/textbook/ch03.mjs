@@ -286,11 +286,12 @@ exercises.push({
     + '- In your new step, select both H boxes (Shift-click) and paste (Cmd/Ctrl+V): the pair is replaced by the wire, reconnected in order — the "same place" rule of PQP Remark 3.16.\n'
     + '- Write the rule you used in the step\'s **rule…** box.\n'
     + '- The wire you pasted is the identity process $1$ drawn as a box, with a dot at each end. PQP lets an identity box joined to other boxes vanish (equation (3.4), Def. 3.8(b)), and that is what the step from your D₂ to the given last step does: name that rule too.\n\n'
-    + 'Afterwards, try the one-click ways: select the two H boxes and look in the inspector for *Cancel H·H*; select an identity box (a Wire node) and look for *Remove identity box (3.4)*.',
+    + 'Afterwards, try the one-click ways: select the two H boxes and look in the inspector for *Cancel H·H*; select an identity box (a Wire node) and look for *Remove identity box (3.4)*, or press **M**.',
   done: 'The Exercise Area shows ✓ Solved.',
   checks: [
     { kind: 'goal', proof: 'Substitute H H = 1', label: 'The proof is solved' },
   ],
+  ungraded: ['the one-click ways (Cancel H·H, Remove identity box): practice, not marked — they make the same steps'],
   build() {
     const p = goalProof('Substitute H H = 1', {
       build: d => {

@@ -332,19 +332,29 @@ export default class DiagramDocument {
   }
 
   /**
-   * Ways a one-wire box can slide round an adjacent bend (Proposition 4.30):
-   * its input comes from a cup, or its output goes into a cap.
-   * @returns {{ via: DiagramNode, side: 'in'|'out', leg: number }[]}
+   * Ways a one-wire box can slide round a bend (Proposition 4.30): its input
+   * comes from a cup, or its output goes into a cap — directly or along plain
+   * Wire pieces (identities), which stay where they are on the leg.
+   * @returns {{ via: DiagramNode, side: 'in'|'out', leg: number, through: DiagramNode[] }[]}
    */
   slideOptions(node) {
     if (!node || node.type.key !== 'morphism' || node.inputs !== 1 || node.outputs !== 1) return [];
     const opts = [];
-    const win = this.wireOnPort(node.id, 'in', 0);
-    const cup = win && this.nodes.get(win.fromNodeId);
-    if (cup && cup.type.key === 'cup') opts.push({ via: cup, side: 'in', leg: win.fromPort });
-    const wout = this.wireOnPort(node.id, 'out', 0);
-    const cap = wout && this.nodes.get(wout.toNodeId);
-    if (cap && cap.type.key === 'cap') opts.push({ via: cap, side: 'out', leg: wout.toPort });
+    // follow the wire from the box, through any plain Wire pieces (identities), to what is there
+    const follow = (dir) => {
+      const through = [];
+      let w = this.wireOnPort(node.id, dir, 0), n = w && this.nodes.get(dir === 'in' ? w.fromNodeId : w.toNodeId);
+      while (n && n.type.key === 'identity' && !through.includes(n) && n !== node) {
+        through.push(n);
+        w = this.wireOnPort(n.id, dir, 0);
+        n = w && this.nodes.get(dir === 'in' ? w.fromNodeId : w.toNodeId);
+      }
+      return { w, n, through };
+    };
+    const down = follow('in');
+    if (down.n && down.n.type.key === 'cup') opts.push({ via: down.n, side: 'in', leg: down.w.fromPort, through: down.through });
+    const up = follow('out');
+    if (up.n && up.n.type.key === 'cap') opts.push({ via: up.n, side: 'out', leg: up.w.toPort, through: up.through });
     return opts;
   }
 
@@ -357,6 +367,7 @@ export default class DiagramDocument {
     const other = 1 - opt.leg, via = opt.via;
     const drop = ws => { this.wires = this.wires.filter(w => !ws.includes(w)); };
     const moved = new DiagramNode(node.type, 0, node.y);
+    moved.id = node.id;                                  // the same box, now on the other leg (so selection and animation follow it)
     moved.label = node.label;
     moved.tensor = node.tensor;
     moved.thick = node.thick; moved.process = node.process;
@@ -367,7 +378,8 @@ export default class DiagramDocument {
       const wIn = this.wireOnPort(node.id, 'in', 0), up = this.wireOnPort(node.id, 'out', 0);
       const otherW = this.wireOnPort(via.id, 'out', other);
       drop([wIn, up, otherW].filter(Boolean));
-      if (up) this.wires.push(new DiagramWire(via.id, opt.leg, up.toNodeId, up.toPort));
+      // (the box's place is closed up: whatever fed it — the cup's leg, or a plain wire piece on it — now feeds Q)
+      if (up && wIn) this.wires.push(new DiagramWire(wIn.fromNodeId, wIn.fromPort, up.toNodeId, up.toPort));
       moved.x = via.getOutputPort(other).x;
       // Land halfway up the other leg (between the cup and whatever comes next on it)
       const next = otherW && this.nodes.get(otherW.toNodeId);
@@ -380,7 +392,7 @@ export default class DiagramDocument {
       const wOut = this.wireOnPort(node.id, 'out', 0), down = this.wireOnPort(node.id, 'in', 0);
       const otherW = this.wireOnPort(via.id, 'in', other);
       drop([wOut, down, otherW].filter(Boolean));
-      if (down) this.wires.push(new DiagramWire(down.fromNodeId, down.fromPort, via.id, opt.leg));
+      if (down && wOut) this.wires.push(new DiagramWire(down.fromNodeId, down.fromPort, wOut.toNodeId, wOut.toPort));
       moved.x = via.getInputPort(other).x;
       // Land halfway down the other leg (between the cap and whatever feeds it)
       const prev = otherW && this.nodes.get(otherW.fromNodeId);
@@ -391,7 +403,130 @@ export default class DiagramDocument {
     }
     this.nodes.delete(node.id);
     this.nodes.set(moved.id, moved);
+    this._tidySlide(moved, opt);
     return moved;
+  }
+
+  /**
+   * Lay out a box that has just slid onto a bend's leg (positions only; the
+   * map is not changed):
+   *  · along the leg: clear of the bend, and clear of whatever comes next on
+   *    the leg (a box, a Wire piece, an open end). With room, it sits halfway;
+   *    without, everything beyond it on that side moves out of the way, as
+   *    Insert snake makes room (the order of things across is kept).
+   *  · across: the two legs far enough apart for the box (and any box beside
+   *    it on the other leg); if they are not, the box moves out, with the plain
+   *    Wire pieces and open end that ride its leg beyond it. Then the bend
+   *    refits its legs.
+   */
+  _tidySlide(box, opt) {
+    const CLEAR = 26, via = opt.via, other = 1 - opt.leg, up = opt.side === 'in';   // a cup is below (the box rises from it); a cap above
+    const legPort = up ? via.getOutputPort(other) : via.getInputPort(other);
+    const near = up ? box.getInputPort(0) : box.getOutputPort(0), far = up ? box.getOutputPort(0) : box.getInputPort(0);
+    const half = Math.abs(near.y - box.y), span = Math.abs(far.y - near.y);
+    // what comes next along the leg, beyond the box
+    const nextW = this.wireOnPort(box.id, up ? 'out' : 'in', 0);
+    const next = nextW && this.nodes.get(up ? nextW.toNodeId : nextW.fromNodeId);
+    const nextY = next ? (up ? next.getInputPort(nextW.toPort).y : next.getOutputPort(nextW.fromPort).y) : null;
+    const dir = up ? -1 : 1;                                     // the way along the leg, away from the bend (y grows downwards)
+    const need = 2 * CLEAR + span;                               // from the bend's port to the next thing's port
+    const gap = nextY === null ? Infinity : (nextY - legPort.y) * dir;
+    if (gap < need && next) {
+      // make room: everything from the next thing on, beyond the bend's port, moves along by the shortfall
+      const by = need - gap, edge = nextY;
+      for (const n of this.nodes.values()) {
+        if (n === box || n === via) continue;
+        const b = n.bounds ? n.bounds() : { y0: n.y, y1: n.y };
+        if (up ? b.y1 <= edge + 1 + 2 * n.radius : b.y0 >= edge - 1 - 2 * n.radius) {
+          if (up ? n.y <= next.y + 1 : n.y >= next.y - 1) n.y += dir * by;
+        }
+      }
+    }
+    // along the leg: halfway along the room there is, but never nearer the bend than CLEAR
+    const nY = next ? (up ? next.getInputPort(nextW.toPort).y : next.getOutputPort(nextW.fromPort).y) : null;
+    const nearY = nY === null ? legPort.y + dir * CLEAR
+      : legPort.y + dir * Math.max(CLEAR, ((nY - legPort.y) * dir - span) / 2);
+    box.y += nearY - near.y;
+    // across: room between the two legs
+    const legW = this.wireOnPort(via.id, up ? 'out' : 'in', opt.leg);
+    const legEnd = legW && this.nodes.get(up ? legW.toNodeId : legW.fromNodeId);
+    const legX = legEnd ? (up ? legEnd.getInputPort(legW.toPort).x : legEnd.getOutputPort(legW.fromPort).x)
+      : (up ? via.getOutputPort(opt.leg) : via.getInputPort(opt.leg)).x;
+    const bb = box.bounds(), hw = (bb.x1 - bb.x0) / 2;
+    let beside = 0;                                              // a box on the other leg, level with this one
+    for (const n of this.nodes.values()) {
+      if (n === box || n.type.key !== 'morphism') continue;
+      const nb = n.bounds();
+      if (Math.abs(n.x - legX) < 2 && nb.y0 < bb.y1 + 8 && nb.y1 > bb.y0 - 8) beside = Math.max(beside, (nb.x1 - nb.x0) / 2);
+    }
+    const want = hw + (beside ? beside + 16 : 22);
+    const sep = box.x - legX, s = sep >= 0 ? 1 : -1;
+    if (Math.abs(sep) < want) {
+      const shift = s * (want - Math.abs(sep));
+      const riders = [box];
+      // the plain Wire pieces riding the leg beyond the box move with it
+      let w = nextW, n = next;
+      while (n && n.type.key === 'identity' && !riders.includes(n)) {
+        riders.push(n);
+        w = this.wireOnPort(n.id, up ? 'out' : 'in', 0);
+        n = w && this.nodes.get(up ? w.toNodeId : w.fromNodeId);
+      }
+      for (const r of riders) r.x += shift;
+    }
+    this.fitBends();
+  }
+
+  /**
+   * A wire a loose box could be dropped into (Blender's auto-insert): the box
+   * has a first input and a first output and nothing wired to it yet, its
+   * centre is over the wire (within tol), and its legs match the wire
+   * (thick with thick, thin with thin).
+   * @returns {DiagramWire|null}
+   */
+  spliceTarget(node, tol = 12) {
+    if (!node || node.inputs < 1 || node.outputs < 1 || node.isBend()) return null;
+    if (this.wires.some(w => w.fromNodeId === node.id || w.toNodeId === node.id)) return null;
+    let best = null, bestD = Infinity;
+    for (const w of this.wires) {
+      const a = this.nodes.get(w.fromNodeId), b = this.nodes.get(w.toNodeId);
+      if (!a || !b) continue;
+      const thick = a.portIsThick('out', w.fromPort);
+      if (node.portIsThick('in', 0) !== thick || node.portIsThick('out', 0) !== thick) continue;
+      if (!w.hitTest(node.x, node.y, this.nodes, tol)) continue;
+      const p = a.getOutputPort(w.fromPort), q = b.getInputPort(w.toPort);
+      const d = Math.hypot(node.x - (p.x + q.x) / 2, node.y - (p.y + q.y) / 2);
+      if (d < bestD) { bestD = d; best = w; }
+    }
+    return best;
+  }
+
+  /**
+   * Put a loose box into a wire: P → Q becomes P → box → Q (its first input
+   * and output). Then lay it out: on a wire running up, the box goes in line
+   * with it and in the room between its ends — and if there is not room,
+   * everything from Q up moves up (as Insert snake makes room). In place;
+   * the caller records the undo step.
+   */
+  spliceInto(node, wire) {
+    const a = this.nodes.get(wire.fromNodeId), b = this.nodes.get(wire.toNodeId);
+    this.wires = this.wires.filter(w => w !== wire);
+    this.wires.push(new DiagramWire(a.id, wire.fromPort, node.id, 0), new DiagramWire(node.id, 0, b.id, wire.toPort));
+    const CLEAR = 26;
+    const p = a.getOutputPort(wire.fromPort), q0 = b.getInputPort(wire.toPort);
+    if (p.y > q0.y) {                                            // the wire runs up (y grows downwards)
+      const inP = node.getInputPort(0), outP = node.getOutputPort(0), span = inP.y - outP.y;
+      const room = p.y - q0.y, need = span + 2 * CLEAR;
+      if (room < need) {
+        const by = need - room;
+        for (const n of this.nodes.values()) if (n !== node && n !== a && n.y <= b.y + 1) n.y -= by;
+      }
+      const q = b.getInputPort(wire.toPort);
+      // in the middle of the room, in line with the wire when it is straight up (else where dropped, across)
+      node.y += (p.y + q.y) / 2 - (inP.y + outP.y) / 2;
+      if (Math.abs(p.x - q.x) < 2) node.x += p.x - node.getInputPort(0).x;
+    }
+    this.fitBends();
+    return node;
   }
 
   /** The wire on a given port, if any. */

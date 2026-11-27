@@ -58,6 +58,31 @@ export function regionBoundary(doc, ids) {
   return legs;
 }
 
+/**
+ * The past of some wires: every node whose outputs flow, through any number
+ * of steps, into one of them (a wire runs from an output to an input). As a
+ * fragment it is what is on those wires: a state when nothing below is left
+ * open, otherwise a map from the open inputs.
+ * @returns {{ ids: string[], inputs: number, outputs: number, selected: number[] }|null}
+ *   selected: the indices, among the fragment's outputs (left to right), of the given wires
+ */
+export function pastOf(doc, wireIds) {
+  const wires = doc.wires.filter(w => wireIds.includes(w.id));
+  if (!wires.length) return null;
+  const set = new Set(), stack = wires.map(w => w.fromNodeId);
+  while (stack.length) {
+    const id = stack.pop();
+    const n = doc.nodes.get(id);
+    if (!n || set.has(id)) continue;
+    set.add(id);
+    for (let i = 0; i < n.inputs; i++) { const w = doc.wireOnPort(id, 'in', i); if (w) stack.push(w.fromNodeId); }
+  }
+  if (!set.size) return null;
+  const legs = regionBoundary(doc, set);
+  const selected = legs.out.map((l, i) => (l.wire && wireIds.includes(l.wire.id) ? i : -1)).filter(i => i >= 0);
+  return { ids: [...set], inputs: legs.in.length, outputs: legs.out.length, selected };
+}
+
 /** A fragment from the given nodes of doc (null if none). */
 export function copyFragment(doc, ids) {
   const set = new Set([...ids].filter(id => doc.nodes.has(id)));

@@ -291,7 +291,7 @@
   "number": "3.7",
   "title": "Diagram substitution",
   "level": 2,
-  "statement": "Two H boxes in a row are a plain wire: $H H = 1$ (you will see why in Chapter 5). Use this equation to get from the proof's given first step to its given last step.\n\n- Select D₁ and press **＋ Step**: a copy appears as the next step.\n- In the diagram **H H = 1** (right), select the plain wire and copy it (Cmd/Ctrl+C).\n- In your new step, select both H boxes (Shift-click) and paste (Cmd/Ctrl+V): the pair is replaced by the wire, reconnected in order — the \"same place\" rule of PQP Remark 3.16.\n- Write the rule you used in the step's **rule…** box.\n- The wire you pasted is the identity process $1$ drawn as a box, with a dot at each end. PQP lets an identity box joined to other boxes vanish (equation (3.4), Def. 3.8(b)), and that is what the step from your D₂ to the given last step does: name that rule too.\n\nAfterwards, try the one-click ways: select the two H boxes and look in the inspector for *Cancel H·H*; select an identity box (a Wire node) and look for *Remove identity box (3.4)*.",
+  "statement": "Two H boxes in a row are a plain wire: $H H = 1$ (you will see why in Chapter 5). Use this equation to get from the proof's given first step to its given last step.\n\n- Select D₁ and press **＋ Step**: a copy appears as the next step.\n- In the diagram **H H = 1** (right), select the plain wire and copy it (Cmd/Ctrl+C).\n- In your new step, select both H boxes (Shift-click) and paste (Cmd/Ctrl+V): the pair is replaced by the wire, reconnected in order — the \"same place\" rule of PQP Remark 3.16.\n- Write the rule you used in the step's **rule…** box.\n- The wire you pasted is the identity process $1$ drawn as a box, with a dot at each end. PQP lets an identity box joined to other boxes vanish (equation (3.4), Def. 3.8(b)), and that is what the step from your D₂ to the given last step does: name that rule too.\n\nAfterwards, try the one-click ways: select the two H boxes and look in the inspector for *Cancel H·H*; select an identity box (a Wire node) and look for *Remove identity box (3.4)*, or press **M**.",
   "done": "The Exercise Area shows ✓ Solved.",
   "book": "textbook/ch03.html#ex-3-7",
   "checks": [
@@ -300,6 +300,9 @@
     "proof": "Substitute H H = 1",
     "label": "The proof is solved"
    }
+  ],
+  "ungraded": [
+   "the one-click ways (Cancel H·H, Remove identity box): practice, not marked — they make the same steps"
   ]
  }
 }

@@ -1,9 +1,16 @@
 /**
  * NumbersView — the numbers behind a picture.
  *
- * Linked to a circuit or diagram (or the nodes selected in a diagram), it shows:
- *   · the matrix, as a colour map: brightness = magnitude, hue = phase
- *     (red 0, yellow π/2, cyan π, blue 3π/2), rows and columns labelled by basis states
+ * Linked to a circuit or diagram (or the nodes selected in a diagram, or —
+ * with only wires selected — what is on those wires: everything that flows
+ * into them), it shows:
+ *   · the matrix, written out (exact where it can be: 1/√2 · [[1, 1], [1, −1]]),
+ *     or as a colour map: brightness = magnitude, hue = phase
+ *     (red 0, green π/2, cyan π, violet 3π/2), rows and columns labelled by basis states
+ *   · for a state: circle notation (as in Johnston, Harrigan & Gimeno-Segovia,
+ *     Programming Quantum Computers): a circle per basis state, its filled
+ *     area the probability, the line in it the phase (right for 0, anticlockwise),
+ *     the fill coloured by phase as in the colour map
  *   · for a state: Born-rule probabilities of measuring every qubit, as bars
  *   · for one qubit: the Bloch sphere (a pure state on the surface, a mixed one inside)
  *   · for a quantum process (the doubled picture): its density operator /
@@ -14,13 +21,16 @@
  */
 import DocumentStore from '../DocumentStore.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
-import { copyFragment, pasteFragment } from '../DiagramEditor/Fragment.js';
+import { copyFragment, pasteFragment, pastOf } from '../DiagramEditor/Fragment.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
+import { niceMatrix, niceComplex, nicePhase, phaseDegrees } from '../../core/NiceNumbers.js';
 import { matrixKinds, rank, singularValues, schmidtCoefficients } from '../../core/LinAlg.js';
 
 const MAX_DIM = 64;           // matrices up to 64 × 64 (6 qubits) are drawn
+const MAX_NUM_COLS = 16, MAX_NUM_ROWS = 64;   // …and written out up to 16 columns, 64 rows
+const MAX_CIRCLES = 64;       // circle notation up to 6 qubits
 
 export default class NumbersView {
   static get typeName() { return 'Numbers Editor'; }
@@ -59,18 +69,20 @@ export default class NumbersView {
     this._onDocChange = () => this._scheduleRender();
     this._onSelection = e => {
       if (!this.doc || e.detail.docId !== this.doc.id) return;
-      this.selection = e.detail.nodeIds.length ? e.detail.nodeIds : null;
+      const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [];
+      this.selection = nodeIds.length || wireIds.length ? { nodeIds, wireIds } : null;
       this._scheduleRender();
     };
     window.addEventListener('qpp:selection', this._onSelection);
 
     this.doc = null; this.selection = null;
+    this.matrixView = st.matrixView === 'colour' ? 'colour' : 'numbers';
     const start = (st.docId && DocumentStore.get(st.docId)) || DocumentStore.list('circuit')[0] || DocumentStore.list('diagram')[0];
     this._refreshSelect();
     this._link(start ? start.id : null);
   }
 
-  getState() { return { docId: this.doc ? this.doc.id : null }; }
+  getState() { return { docId: this.doc ? this.doc.id : null, matrixView: this.matrixView }; }
 
   _refreshSelect() {
     const cur = this.doc ? this.doc.id : '';
@@ -100,20 +112,39 @@ export default class NumbersView {
     this._raf = requestAnimationFrame(() => this.render());
   }
 
-  /** What to evaluate: the selection (a fragment of a diagram) or the whole document. */
+  /**
+   * What to evaluate: the selected nodes (a fragment of a diagram); with only
+   * wires selected, what is on them (their past); otherwise the whole document.
+   * @returns {{ ir, what: string, wires?: object }|{ none: string }}
+   */
   _subject() {
     const doc = this.doc;
+    const fragmentIR = ids => {
+      const d = new DiagramDocument('selection');
+      d.tensorOrder = doc.tensorOrder;
+      pasteFragment(d, copyFragment(doc, ids), 0, 0);
+      return d.toIR();
+    };
     if (this.selection && doc.kind === 'diagram') {
-      const ids = this.selection.filter(id => doc.nodes.has(id));
-      if (ids.length) {
-        const frag = copyFragment(doc, ids);
-        const d = new DiagramDocument('selection');
-        d.tensorOrder = doc.tensorOrder;
-        pasteFragment(d, frag, 0, 0);
-        return { ir: d.toIR(), what: `Selection: ${ids.length} node${ids.length === 1 ? '' : 's'}` };
-      }
+      const ids = this.selection.nodeIds.filter(id => doc.nodes.has(id));
+      if (ids.length) return { ir: fragmentIR(ids), what: `Selection: ${ids.length} node${ids.length === 1 ? '' : 's'}` };
+      const wireIds = this.selection.wireIds.filter(id => doc.wires.some(w => w.id === id));
+      const past = wireIds.length && pastOf(doc, wireIds);
+      if (!past) return { none: 'No diagram components selected' };
+      const n = wireIds.length;
+      return { ir: fragmentIR(past.ids), what: `On the selected wire${n === 1 ? '' : 's'}`, wires: { ...past, count: n } };
     }
     return { ir: doc.toIR(), what: '' };
+  }
+
+  /** A note saying what "on the selected wire" means here, when it is more than a state of that wire. */
+  _wireNote(w) {
+    const parts = [];
+    const one = w.count === 1;
+    if (w.inputs) parts.push(`what is on ${one ? 'it' : 'them'} depends on ${w.inputs} open input${w.inputs === 1 ? '' : 's'} below, so it is a map from ${w.inputs === 1 ? 'that input' : 'those inputs'}`);
+    const others = w.outputs - w.selected.length;
+    if (others > 0) parts.push(`what flows into ${one ? 'it' : 'them'} has ${others} other output wire${others === 1 ? '' : 's'}, included as ${others === 1 ? 'a' : ''} further output${others === 1 ? '' : 's'}: the selected ${one ? 'wire is output' : 'wires are outputs'} ${w.selected.map(i => i + 1).join(', ')} of ${w.outputs}, left to right`);
+    if (parts.length) this._note(parts.map(p => p[0].toUpperCase() + p.slice(1)).join('. ') + '.');
   }
 
   render() {
@@ -123,6 +154,7 @@ export default class NumbersView {
     if (!this.doc) { this._note('Link a circuit or diagram to see its numbers'); this.selNoteEl.textContent = ''; return; }
     let subj;
     try { subj = this._subject(); } catch (e) { this._note(`Could not read the diagram: ${e.message}`); return; }
+    if (subj.none) { this.selNoteEl.textContent = ''; this.wholeBtn.hidden = false; this._note(subj.none); return; }
     this.selNoteEl.textContent = subj.what;
     const ir = subj.ir;
     if (!ir.isValid) { this._note('The diagram has errors: ' + ir.diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('; ')); return; }
@@ -130,6 +162,12 @@ export default class NumbersView {
     if (!T) { this._note(symbolic ? 'It has symbols (boxes f, phases α, …), so it has no numbers — give them values to see them' : (reason || 'No numbers for this')); return; }
     const kinds = ir.doubled && ir.boundaryKinds ? ir.boundaryKinds : null;
     if (kinds) this._process(T, kinds); else this._linear(T, ir);
+    if (subj.wires) {
+      const head = this.bodyEl.querySelector('.numbers-head');
+      const before = this.bodyEl.childNodes.length;
+      this._wireNote(subj.wires);
+      if (this.bodyEl.childNodes.length > before && head) head.after(this.bodyEl.lastChild);
+    }
   }
 
   /* ---------------- An ordinary linear map ---------------- */
@@ -145,11 +183,14 @@ export default class NumbersView {
       const isUnitary = Math.abs(k[1]) < 1e-9 && k[0] > 1e-12 && Tensor.equal(UdU, Tensor.scale(k, Tensor.identity(T.cols)), 1e-8);
       if (isUnitary) this._badge(Math.abs(k[0] - 1) < 1e-9 ? 'unitary: U†U = 1' : `unitary up to the scalar √${round(k[0])}: U†U = ${round(k[0])}·1`);
     }
-    this._section('Matrix', 'brightness: size · colour: phase (hover a cell)');
-    this._heatmap(T, basisLabels(nOut), basisLabels(nIn));
+    const norm2 = T.d.reduce((s, z) => s + C.abs2(z), 0);
+    if (nIn === 0 && T.rows <= MAX_CIRCLES) {
+      this._section('Circle notation', `a circle per basis state · filled area: probability · line and colour: phase (right is 0, turning anticlockwise; red 0, green π/2, cyan π, violet 3π/2)${Math.abs(norm2 - 1) > 1e-9 ? ' · normalised' : ''}`);
+      this._circles(T, basisLabels(nOut), norm2);
+    }
+    this._matrix(nIn === 0 ? 'Amplitudes' : nOut === 0 ? 'Row' : 'Matrix', T, basisLabels(nOut), basisLabels(nIn).map(bra));
     this._properties(T, nIn, nOut);
     if (nIn === 0) {
-      const norm2 = T.d.reduce((s, z) => s + C.abs2(z), 0);
       this._section('Measuring every qubit', `Born rule: p(i) = |⟨i|ψ⟩|²${Math.abs(norm2 - 1) > 1e-9 ? ' / ⟨ψ|ψ⟩ (normalised: ⟨ψ|ψ⟩ = ' + round(norm2) + ')' : ''}`);
       this._bars(basisLabels(nOut).map((l, i) => ({ label: l, p: C.abs2(T.get(i, 0)) / norm2 })));
       if (nOut === 1) {
@@ -220,16 +261,15 @@ export default class NumbersView {
     if (!isState) {
       const causal = isCausal(T, kinds);
       this._badge(causal ? 'causal: discarding the output = discarding the input' : 'not causal (discarding its output ≠ discarding its input)');
-      this._section('As a doubled matrix', 'each quantum wire is a pair (conjugate, plain) — PQP’s f̂ = f̄ ⊗ f');
-      this._heatmap(T, pairLabels(kinds.out), pairLabels(kinds.in));
+      this._matrix('As a doubled matrix', T, pairLabels(kinds.out), pairLabels(kinds.in), 'each quantum wire is a pair (conjugate, plain) — PQP’s f̂ = f̄ ⊗ f');
       return;
     }
     // A state: its density operator (classical wires on the diagonal)
     const rho = densityOf(T, kinds.out);
     const n = kinds.out.length;
     const tr = Tensor.trace(rho)[0];
-    this._section('Density operator ρ', `ρ = Σ ${'|b⟩⟨a|'} · ρ(a,b)${nc(kinds.out) ? ' — a classical wire’s block is diagonal' : ''}${Math.abs(tr - 1) > 1e-9 ? ` (tr ρ = ${round(tr)})` : ''}`);
-    this._heatmap(rho, basisLabels(n), basisLabels(n).map(l => l.replace('|', '⟨').replace('⟩', '|')));
+    this._matrix('Density operator ρ', rho, basisLabels(n), basisLabels(n).map(bra),
+      `ρ = Σ ${'|b⟩⟨a|'} · ρ(a,b)${nc(kinds.out) ? ' — a classical wire’s block is diagonal' : ''}${Math.abs(tr - 1) > 1e-9 ? ` (tr ρ = ${round(tr)})` : ''}`);
     if (nc(kinds.out) && nq(kinds.out)) {
       const cIdx = kinds.out.map((k, i) => (k === 'c' ? i : -1)).filter(i => i >= 0);
       const probs = new Map();
@@ -264,6 +304,94 @@ export default class NumbersView {
     const t = document.createElement('span'); t.textContent = title;
     const d = document.createElement('span'); d.className = 'numbers-dim'; d.textContent = sub || '';
     s.append(t, d); this.bodyEl.appendChild(s);
+  }
+
+  /**
+   * A matrix section: its numbers written out, or its colour map (a switch in
+   * the heading picks which; the choice is kept for every matrix in the panel).
+   */
+  _matrix(title, M, rowLabels, colLabels, sub = '') {
+    const s = document.createElement('div'); s.className = 'numbers-section';
+    const t = document.createElement('span'); t.textContent = title;
+    const sw = document.createElement('span'); sw.className = 'numbers-switch';
+    for (const [key, label, tip] of [['numbers', 'Numbers', 'The entries, written out'], ['colour', 'Colour map', 'Brightness: size · colour: phase (red 0, green π/2, cyan π, violet 3π/2)']]) {
+      const b = document.createElement('button');
+      b.textContent = label; b.title = tip;
+      b.className = this.matrixView === key ? 'on' : '';
+      b.addEventListener('click', () => { if (this.matrixView !== key) { this.matrixView = key; this.render(); } });
+      sw.appendChild(b);
+    }
+    const tooBig = M.cols > MAX_NUM_COLS || M.rows > MAX_NUM_ROWS;
+    const numbers = this.matrixView === 'numbers' && !tooBig;
+    const d = document.createElement('span'); d.className = 'numbers-dim';
+    d.textContent = [sub, numbers ? 'hover an entry for its size and phase' : 'brightness: size · colour: phase (hover a cell)',
+      this.matrixView === 'numbers' && tooBig ? `too large to write out (up to ${MAX_NUM_COLS} columns), so as a colour map` : ''].filter(Boolean).join(' · ');
+    s.append(t, sw, d); this.bodyEl.appendChild(s);
+    if (numbers) this._numbers(M, rowLabels, colLabels); else this._heatmap(M, rowLabels, colLabels);
+  }
+
+  /** A matrix written out: rows labelled by kets, columns by bras, a common factor in front. */
+  _numbers(M, rowLabels, colLabels) {
+    const { factor, cells } = niceMatrix(M);
+    const wrap = document.createElement('div'); wrap.className = 'numbers-scroll numbers-matrix';
+    const colHead = M.cols > 1;
+    if (factor) { const f = document.createElement('span'); f.className = 'numbers-factor'; f.textContent = `${factor} ·`; if (colHead) f.classList.add('below-head'); wrap.appendChild(f); }
+    const table = document.createElement('table');
+    if (colHead) {
+      const tr = document.createElement('tr');
+      tr.appendChild(document.createElement('th'));
+      for (const l of colLabels) { const th = document.createElement('th'); th.className = 'col'; th.textContent = l; tr.appendChild(th); }
+      table.appendChild(tr);
+    }
+    cells.forEach((row, i) => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th'); th.className = 'row'; th.textContent = M.rows > 1 ? rowLabels[i] : ''; tr.appendChild(th);
+      row.forEach((text, j) => {
+        const td = document.createElement('td');
+        if (j === 0) td.classList.add('first');
+        if (j === row.length - 1) td.classList.add('last');
+        if (i === 0) td.classList.add('top');
+        if (i === cells.length - 1) td.classList.add('bottom');
+        td.textContent = text;
+        const z = M.get(i, j);
+        if (C.abs(z) < 1e-9) td.classList.add('zero');
+        td.title = `${M.rows > 1 ? rowLabels[i] : ''}${M.cols > 1 ? colLabels[j] : ''}: ${niceComplex(z)}${C.abs(z) > 1e-9 ? ` · size ${niceComplex([C.abs(z), 0])}, phase ${nicePhase(z)} · ≈ ${fmt(z)}` : ''}`;
+        tr.appendChild(td);
+      });
+      table.appendChild(tr);
+    });
+    wrap.appendChild(table);
+    this.bodyEl.appendChild(wrap);
+  }
+
+  /**
+   * Circle notation for a state: a circle per basis state, filled to a radius
+   * of |amplitude| (so the filled area is the probability), with a line from
+   * the centre at the amplitude's phase (to the right for 0, anticlockwise, as
+ * in the complex plane), and the fill coloured by phase as in the colour map.
+   */
+  _circles(T, labels, norm2) {
+    const box = document.createElement('div'); box.className = 'numbers-circles';
+    const S = 46, R = 19, c = S / 2, NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+    for (let i = 0; i < T.rows; i++) {
+      const z = T.get(i, 0), m = Math.sqrt(C.abs2(z) / norm2);
+      const cell = document.createElement('div'); cell.className = 'numbers-circle';
+      const svg = el('svg', { width: S, height: S, viewBox: `0 0 ${S} ${S}` });
+      if (m > 1e-9) {
+        svg.appendChild(el('circle', { cx: c, cy: c, r: (R * m).toFixed(2), class: 'fill', fill: phaseColour(z) }));
+        const a = phaseDegrees(z) * Math.PI / 180;
+        const end = { x1: c, y1: c, x2: (c + R * Math.cos(a)).toFixed(2), y2: (c - R * Math.sin(a)).toFixed(2) };
+        svg.appendChild(el('line', { ...end, class: 'phase-under' }));     // a dark edge, so the line shows on any colour
+        svg.appendChild(el('line', { ...end, class: 'phase' }));
+      }
+      svg.appendChild(el('circle', { cx: c, cy: c, r: R, class: 'rim' }));
+      const lab = document.createElement('div'); lab.className = 'numbers-circle-label'; lab.textContent = labels[i];
+      cell.append(svg, lab);
+      cell.title = `${labels[i]} (${i}): amplitude ${niceComplex(z)} · probability ${pct(m * m)}${m > 1e-9 ? ` · phase ${nicePhase(z)}` : ''}`;
+      box.appendChild(cell);
+    }
+    this.bodyEl.appendChild(box);
   }
 
   /** A colour map of a complex matrix (hue = phase, lightness = magnitude). */
@@ -365,6 +493,7 @@ export default class NumbersView {
 
 /* ---------------- Helpers ---------------- */
 
+const bra = l => l.replace('|', '⟨').replace('⟩', '|');
 const basisLabels = n => (n === 0 ? ['·'] : Array.from({ length: 1 << n }, (_, i) => `|${i.toString(2).padStart(n, '0')}⟩`));
 /** Labels for the doubled picture's index: a pair (a, b) per quantum wire, one bit per classical wire. */
 const pairLabels = kinds => {
@@ -407,6 +536,12 @@ function isCausal(T, kinds) {
     return Tensor.fromRows([v]);
   };
   return Tensor.equal(Tensor.mul(disc(kinds.out), T), disc(kinds.in), 1e-8);
+}
+
+/** The colour map's hue for a phase, at full strength (circle notation's fill). */
+function phaseColour(z) {
+  const hue = ((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360;
+  return `hsl(${hue.toFixed(0)}, 80%, 55%)`;
 }
 
 function colourOf(z, m) {

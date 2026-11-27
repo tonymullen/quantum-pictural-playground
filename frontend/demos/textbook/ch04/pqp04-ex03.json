@@ -6,14 +6,14 @@
  "summary": {
   "circuits": 0,
   "diagrams": 0,
-  "proofs": 1
+  "proofs": 2
  },
  "documents": [
   {
    "kind": "diagram",
    "id": "doc-121",
    "data": {
-    "name": "Sliding round a cap step",
+    "name": "Sliding round a cap — PQP’s way step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -108,7 +108,7 @@
    "kind": "diagram",
    "id": "doc-122",
    "data": {
-    "name": "Sliding round a cap step",
+    "name": "Sliding round a cap — PQP’s way step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -204,10 +204,204 @@
    }
   },
   {
+   "kind": "diagram",
+   "id": "doc-123",
+   "data": {
+    "name": "Sliding round a cap — one click step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-37",
+    "nodes": [
+     {
+      "id": "node-371",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-372",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-373",
+      "typeKey": "cap",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-374",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-210",
+      "fromNodeId": "node-371",
+      "fromPort": 0,
+      "toNodeId": "node-374",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-211",
+      "fromNodeId": "node-374",
+      "fromPort": 0,
+      "toNodeId": "node-373",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-212",
+      "fromNodeId": "node-372",
+      "fromPort": 0,
+      "toNodeId": "node-373",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-124",
+   "data": {
+    "name": "Sliding round a cap — one click step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-37",
+    "nodes": [
+     {
+      "id": "node-375",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-376",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-377",
+      "typeKey": "cap",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-378",
+      "typeKey": "morphism",
+      "x": 250,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": true
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-213",
+      "fromNodeId": "node-375",
+      "fromPort": 0,
+      "toNodeId": "node-377",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-214",
+      "fromNodeId": "node-376",
+      "fromPort": 0,
+      "toNodeId": "node-378",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-215",
+      "fromNodeId": "node-378",
+      "fromPort": 0,
+      "toNodeId": "node-377",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
    "kind": "proof",
    "id": "proof-36",
    "data": {
-    "name": "Sliding round a cap",
+    "name": "Sliding round a cap — PQP’s way",
     "assumptions": {},
     "steps": [
      {
@@ -218,6 +412,32 @@
      },
      {
       "diagram": "doc-122",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-37",
+   "data": {
+    "name": "Sliding round a cap — one click",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-123",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-124",
       "relation": "=",
       "note": "",
       "source": null
@@ -256,14 +476,24 @@
   "number": "4.3",
   "title": "Sliding round a cap",
   "level": 1,
-  "statement": "PQP Proposition 4.30 proves that a box on one leg of a **cup** is its transpose on the other leg, and says the same goes for a **cap**. Prove the cap case.\n\n- Fill in the proof **Sliding round a cap**: from f on the cap’s left leg to fᵀ (f rotated) on its right leg.\n- Do it PQP’s way, with one step of your own. Press **＋ Step** to copy D₁. In the copy, click the wire between the input and f and press **Y** (Insert snake): the wire gets an S-bend, a cap and a cup, under f. Name the rule: (4.8), the yanking equation.\n- Now look at that step: the big cap, f and the snake’s **cup** together are the definition of the transpose (Def. 4.23). To see it, select the big cap and the snake’s cup (Shift-click) and press **T**: just that stretch of wire is pulled taut, f with it, and f comes out on the other leg, transposed. That is D₃. Press **Esc** to keep your step as it was, and name the rule on D₃: Def. 4.23.\n- Then try the one-click way: select f and press **S** (Slide) to move it round the bend. *Adapted from PQP Proposition 4.30.*",
-  "done": "The Exercise Area shows ✓ Solved.",
+  "statement": "PQP Proposition 4.30 proves that a box on one leg of a **cup** is its transpose on the other leg, and says the same goes for a **cap**. Prove the cap case.\n\n- (a) **Sliding round a cap — PQP’s way**: from f on the cap’s left leg to fᵀ (f rotated) on its right leg, with one step of your own. Press **＋ Step** to copy D₁. In the copy, click the wire between the input and f and press **Y** (Insert snake): the wire gets an S-bend, a cap and a cup, under f. Name the rule: (4.8), the yanking equation.\n- Now look at that step: the big cap, f and the snake’s **cup** together are the definition of the transpose (Def. 4.23). To see it, select the big cap and the snake’s cup (Shift-click) and press **T**: just that stretch of wire is pulled taut, f with it, and f comes out on the other leg, transposed. That is D₃. Press **Esc** to keep your step as it was, and name the rule on D₃: Def. 4.23.\n- (b) **Sliding round a cap — one click**: the same claim, in its own proof (choose it in the proof menu). Press **＋ Step**, select f in the copy and press **S** (Slide): it moves round the bend in one go. Name the rule: Prop. 4.30, sliding. *Adapted from PQP Proposition 4.30.*",
+  "done": "The Exercise Area shows ✓ Solved for both proofs.",
   "book": "textbook/ch04.html#ex-4-3",
   "checks": [
    {
     "kind": "goal",
-    "proof": "Sliding round a cap",
-    "label": "The proof is solved"
+    "proof": "Sliding round a cap — PQP’s way",
+    "stepHas": {
+     "cup": 1,
+     "cap": 2
+    },
+    "stepHint": "Solved, but not PQP’s way: none of your steps has the snake (a cap and a cup) under f — insert one with Y",
+    "label": "(a) Solved PQP’s way, through a snake"
+   },
+   {
+    "kind": "goal",
+    "proof": "Sliding round a cap — one click",
+    "label": "(b) Solved with Slide"
    }
   ]
  }
