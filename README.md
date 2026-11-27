@@ -22,7 +22,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Chapters written**: 3 (Processes as diagrams), 4 (String diagrams) and 5 (Hilbert space from diagrams), each with demos, ten exercise starters with Submit checks, and hints. PQP citations were checked against the PDF, and every exercise was checked against what PQP actually states
 - **Figures are live**: drawn from the demo workbooks by the app's own drawing code. **Exercise statements** come from their starter workbooks, so the book and the app always agree; the book adds graded hints (no solutions)
 - **Two notations** boxes connect the pictures to Dirac notation (and later density matrices) term by term, each correspondence cited; every citation was checked against its source (`textbook/js/bib.js`, `textbook/references.html`)
-- **Exercise starters**: one workbook per exercise (Demos ▸ Textbook ▸ Chapter N ▸ Exercises), with an **Exercise Area** showing the task. A proof can be an exercise **goal**: its given first and last steps are locked, and it is solved when every step checks, the chain proves the goal's relation (= is not met by ≈), there are enough steps in between, and each step names its rule
+- **Exercise starters**: one workbook per exercise (Demos ▸ Textbook ▸ Chapter N ▸ Exercises), with an **Exercise Area** showing the task. A proof can be an exercise **goal**: its given first and last steps are locked, and it is solved when every step checks, the chain proves the goal's relation (= is not met by ≈), there are enough steps in between, and each step names its rule (a step that only redraws the one before — the same pieces, the same way up — needs none). An exercise asked two ways gets a goal proof for each, and a goal can ask for the method too: one of the student's own steps must contain given pieces (4.3 (a) has to go through the snake)
 - **Submit and auto-grading**: each exercise lists what a computer can check (`checks` in `tools/textbook/chNN.mjs`). **Submit** in the Exercise Area runs them on the work as it is (`js/core/ExerciseGrader.js`) and shows ✓ or ✗ for each, with what is still missing (never the answer). The checks:
   - a diagram is exactly a given Dirac formula, optionally built from given states and effects;
   - one of the student's own formulas is exactly a diagram, optionally with or without ⊗;
@@ -32,6 +32,9 @@ can be split, merged, resized, and assigned an arbitrary editor type.
   - a proof of the student's own, using only symbols or a concrete piece, checks.
 
   Explanations and proofs on paper are listed as not checked (`ungraded`)
+
+  ![Exercise 4.3 done both ways: the proof done PQP's way (through a snake) and the one-click slide are both solved, and Submit shows all checks passing](docs/images/exercise-submit.png)
+
 - **Your work and progress** (signed in): an exercise keeps its own work. Your first change to a starter saves a copy to My Workbooks, "3.8 … (my work)", and later changes save to it a moment after you make them. Opening the exercise again opens your copy, whether from the Demos, the book's starter link or a reload. **Start over** puts the starter back. The Exercise Area also shows what the server has recorded: "✓ Solved Nov 22", or your last submission and the checks it still lacked, and the hints you opened (`js/core/MyProgress.js`). Signed out, it suggests logging in to keep both
 - **Activity**: opening a hint or a starter, solving an exercise and each Submit (with its score) are recorded as events (`js/core/Activity.js`). With a backend, they are sent to it in batches (`js/core/ProgressSync.js`; kept and retried if a send fails) and kept as the student's **progress** on their user record: each exercise opened, hints seen, submissions and best score, and when it was solved (see `backend/README.md`)
 
@@ -49,7 +52,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
   - **Assignments**: teachers write exercises of their own and assign them to a class (below). Students open them from the class; their work saves itself and their submissions are recorded, as for the textbook's exercises. Instructors see them in the progress table (A1, A2, …) and on each student's page, and can **Preview** or **Withdraw** each one.
 - **Writing an exercise** (teachers; `js/editors/ExercisePanel/ExerciseAuthor.js`, `js/core/ExerciseAuthoring.js`): in any workbook's Exercise Area, **✎ Make this workbook an exercise**, or **✎ Make my own version** of a textbook exercise. The Exercise Area becomes a form:
   - title, level, the task (with a live preview), "you're done when", and the parts the computer doesn't check;
-  - **checks**, from a menu: a diagram is a given value (**Capture from the diagram** takes it from your own answer, optionally with the pieces it must be built from), a proof gets from its first step to its last (a goal), a proof checks, a Dirac formula is written, a matrix's properties, a circuit's gates, a new proof of the student's own. Renaming a document renames it in the checks;
+  - **checks**, from a menu: a diagram is a given value (**Capture from the diagram** takes it from your own answer, optionally with the pieces it must be built from), a proof gets from its first step to its last (a goal; optionally *the way asked*: one of their steps has at least so many of a piece), a proof checks, a Dirac formula is written, a matrix's properties, a circuit's gates, a new proof of the student's own. Renaming a document renames it in the checks;
   - **the starter**: save the workbook as it is now as what students get, then solve it yourself in the same workbook;
   - **Try them** runs every check on your answer (each should pass) and on the starter (each should fail);
   - **Assign** to one of your classes, and **Update** it there later. **Preview as a student** shows the Exercise Area as students will see it.
@@ -89,7 +92,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 ### Diagram Editor
 - **PQP shapes** — boxes with a slanted side and states/effects with a clipped corner, so f, fᵀ, f† and f̄ are drawn (and computed) distinctly: one symbol, transformed
 - **Sliding** — a box slides round a cup or cap (touching it, or along plain Wire pieces, which stay put) and comes out as its transpose, as a single undoable rewrite; afterwards the diagram is tidied: the box clear of the bend and of what comes next on its leg (making room if needed) and the legs far enough apart for it; the box is shown travelling round the bend, turning over as it goes (the same motion as Pull taut's)
-- **Pulling taut** (PQP §4: wires are string, only connectivity matters) — snakes vanish, crossings go, and the boxes riding a wire slide along it into a column; any that went round a bend come out transposed. An animated preview shows the string tightening and the boxes turning as they go round, with a scrubber, then **Apply**. Every result is checked equal to the original first
+- **Pulling taut** (PQP §4: wires are string, only connectivity matters) — snakes vanish, crossings go, and the boxes riding a wire slide along it into a column; any that went round a bend come out transposed. An animated preview shows the string tightening and the boxes turning as they go round, with a scrubber, then **Apply**. Every result is checked equal to the original first. **Pull just a stretch taut**: select two pieces and press **T**, and only the string between them is pulled (the rest stays as it is). **Insert snake** (**Y**, or ∿): a selected wire gets a cap and a cup — the yanking equation (4.8) read backwards
 - **The doubled picture** (PQP ch. 6–8) — thick quantum wires and thin classical ones; doubled generators, general processes, white dots (copy, delete, measure, encode, decoherence) and discard ⏚; strict PQP typing (thin wires in a doubled diagram are classical, so a thin phase spider there is flagged in red); fully checkable in proofs
 - **10 generator types** from ZX-calculus / categorical quantum mechanics:
   Z Spider, X Spider, Hadamard, Morphism box, Cup (η), Cap (ε), Swap (σ),
@@ -104,7 +107,18 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Palette sidebar**, **multiple diagrams**, **undo/redo** (Cmd/Ctrl+Z)
 - **Boundary markers** — numbered "in/out" labels on open ports
 
+<table><tr>
+<td><img src="docs/images/pull-taut.png" alt="Pull taut, frame by frame: a zigzag string with five boxes unfolds into a straight column, the boxes that go round a bend turning over"></td>
+</tr><tr>
+<td align="center"><em>Pull taut: the string unfolds and the boxes ride it; the ones that go round a bend come out transposed</em></td>
+</tr><tr>
+<td align="center"><img src="docs/images/slide.png" alt="Sliding a box round a cup, frame by frame: f runs down its leg, round the bend and up the other leg, turning over"></td>
+</tr><tr>
+<td align="center"><em>Slide (S): f goes round the cup and comes out as fᵀ</em></td>
+</tr></table>
+
 ### Dirac Formula Editor
+- **Formula first, compact**: one header row (what it's linked to, ⊗ order, whether the two agree, Verify, Generate, ＋ Save), then the **rendered formula**, then the LaTeX (two lines, growing as you type) with a slim strip of snippet buttons under it, then the saved formulas. The formula stays in sight even in a short panel at the bottom of the window
 - LaTeX textarea with **live KaTeX rendering** and snippet buttons
 - **Linked to diagrams** — dropdown selector for which diagram to sync with
 - **Generate** — diagram → Dirac expression (per-component, with recognition). A symbolic component is written as a short product (g f |ψ⟩) when that is right, and otherwise in layers, one ⊗ layer per box, with SWAPs where wires cross and cups and caps as Σᵢ|ii⟩ and Σᵢ⟨ii|. Each form is checked against the diagram before it is offered
@@ -115,6 +129,8 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 
 ### Numbers
 - **A Numbers Editor** (any panel's editor menu) shows what a circuit, diagram — or the nodes selected in a diagram, or with a wire selected what is on that wire (everything that flows into it) — is in numbers: its matrix written out, exactly where it can be (H = 1/√2 · [[1, 1], [1, −1]]), or switched to a colour map (brightness = size, colour = phase; hover a cell for its value); a state in **circle notation** as in *Programming Quantum Computers* (a circle per basis state, filled area = probability, the line in it = phase — to the right for 0, anticlockwise — and its colour the phase, as in the colour map), whether it is unitary or causal, the **Born-rule probabilities** of a state as bars, its **density operator** in the doubled picture (and the probabilities of its classical outcomes), and a **Bloch sphere** for one qubit (pure on the surface, mixed inside)
+
+![A three-qubit circuit (H, H, CNOT, S, Z) in the Numbers Editor: circle notation with four filled circles coloured by phase, the amplitudes written exactly as 1/2 · (1, 0, i, 0, 0, −1, 0, −i), and its entanglement; below, the compact Dirac editor with the generated formula](docs/images/numbers.png)
 
 ### Linking the views
 - **Hover a term** of a generated Dirac expression and the diagram nodes (and circuit step) it comes from light up; hover a node or a gate and its term lights up
@@ -205,6 +221,11 @@ js/
 │   ├── CircuitToIR.js                # Circuit → ZX-style IR (exact, scalars included)
 │   ├── CircuitToDirac.js             # Circuit → Dirac, column by column
 │   ├── ProofCheck.js                 # Step checks (= / ≈), random substitution for symbols
+│   ├── ProcessDirac.js               # Diagrams as numbers (pure and doubled), for the Numbers Editor
+│   ├── LinAlg.js                     # Rank, eigenvalues, singular values, Schmidt coefficients, matrix kinds
+│   ├── NiceNumbers.js                # Exact forms (1/√2, i/2) and common factors, for matrices written out
+│   ├── ExerciseGrader.js             # An exercise's checks, run on the work (Submit)
+│   ├── ExerciseAuthoring.js          # Instructors' own exercises: drafts, checks, starters, assigning
 │   ├── Verify.js                     # Tensor comparison with pedagogical hints
 │   ├── SyncController.js             # Sync state machine (stale/equivalent/etc.)
 │   └── Config.js                     # Thresholds and settings
@@ -217,7 +238,10 @@ js/
 │   │   ├── DiagramNode.js            # 10 generator types + rendering
 │   │   ├── DiagramWire.js            # Bézier wires + hit-testing
 │   │   ├── DiagramToolbar.js         # Tool & node-add buttons
-│   │   └── DiagramDocument.js        # Shared data model + undo/redo + observer
+│   │   ├── DiagramDocument.js        # Shared data model + undo/redo + observer; slide, drop into a wire
+│   │   ├── PullTaut.js               # Pull taut (a selection or all), Insert snake, string paths
+│   │   ├── Rewrites.js               # One-click rewrites (fusion, colour change, identity box, …)
+│   │   └── Fragment.js               # Copy/paste regions, plugging legs, what flows into a wire
 │   ├── WorkbookBrowser/
 │   │   └── WorkbookBrowser.js        # Demos + My Workbooks tree, details, open/save
 │   ├── EquationEditor/
@@ -228,8 +252,15 @@ js/
 │   │   ├── CircuitDocument.js        # Circuit model (Quirk-style columns) + undo/redo
 │   │   ├── IRToDiagram.js            # Lay out a circuit's IR as a PQP diagram
 │   │   └── CircuitDiagramLink.js     # Keep a generated diagram in sync with a circuit
+│   ├── NumbersView/
+│   │   └── NumbersView.js            # Matrices (written out or colour map), circle notation, probabilities, Bloch
+│   ├── ExercisePanel/
+│   │   ├── ExercisePanel.js          # The Exercise Area: the task, progress, Submit
+│   │   └── ExerciseAuthor.js         # The authoring form (teachers)
+│   ├── ClassesPanel/
+│   │   └── ClassesPanel.js           # Classes, rosters, progress, assignments
 │   └── DiracEditor/
-│       └── DiracEditor.js            # Textarea + KaTeX + sync bar + Generate/Verify
+│       └── DiracEditor.js            # Header row (link, status, Verify/Generate/Save), formula, LaTeX + snippets
 └── layout/                           # Blender-style split-panel engine
     ├── LayoutManager.js, EditorArea.js, SplitHandle.js
 ```
@@ -296,6 +327,22 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 | A sum over a basis (Σᵢ) | In the step's diagram, **Σ over:** `i` — states and effects labelled `i` range over the basis (labels `0`, `1`, `+`, `−` are the basis vectors themselves) |
 
 Symbols are matched by label and shape: the same `f` on both sides of a step is the same map, and a flipped box (fᵀ, f†, f̄ — drawn rotated or reflected) is that same random map, transformed.
+
+### Diagram Editor
+
+| Action | How |
+|---|---|
+| Wire | Drag from a port handle to another port (no tool modes) |
+| Move / select | Drag a piece; click or drag a box round pieces; **A** selects all (again: none) |
+| Drop a box into a wire | Drag a loose box over a wire until it lights up, and release (**Alt** to just move it) |
+| Slide round a cup or cap | Select the box, **S** (or its ↷ handle, or **Slide** in the inspector) |
+| Pull taut | **T** (all of it, or select two pieces for the stretch between them); scrub, then **Enter** / **Esc** |
+| Insert a snake | Select a wire, **Y** |
+| Merge a Wire piece into its wire | Select it (or a wire next to it), **M** |
+| Delete | 🗑, **Delete** or **Backspace** |
+| Copy / cut / paste / duplicate | **Cmd+C** / **Cmd+X** / **Cmd+V** (onto a selection: replace it) / **Cmd+D** |
+| Undo / redo | **Cmd+Z** / **Shift+Cmd+Z** |
+| What is on a wire | Select it with a Numbers Editor open: it shows everything that flows into that wire |
 
 ---
 
@@ -373,7 +420,10 @@ by port positioning, drawing, interpretation, and boundary ordering.
 Open `tests/test-fixtures.html` from the served frontend in a browser.
 Tests cover: component decomposition, cup/cap tensors, CNOT recognition,
 scalar folding, round-trip (generate → parse → eval → verify), shape
-mismatch rejection, and direction correctness.
+mismatch rejection, and direction correctness; proofs, rewrites, pulling
+taut, sliding, inserting snakes and dropping boxes into wires; the textbook's
+exercises and their grading; instructors' exercises; and the Numbers Editor's
+exact forms and what flows into a wire.
 
 ---
 

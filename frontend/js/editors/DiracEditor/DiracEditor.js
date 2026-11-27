@@ -3,6 +3,11 @@
  * Features a snippet toolbar, LaTeX textarea, live KaTeX preview,
  * saved formula list, and sync with diagram documents.
  *
+ * Laid out compactly, so the formula stays in sight in a short panel: one
+ * header row (what it is linked to, whether the two agree, Verify, Generate,
+ * Save), then the formula itself, then the LaTeX to edit with the snippet
+ * buttons in a slim strip under it, then the saved formulas.
+ *
  * Quantum processes (doubled diagrams, circuits that measure) have two
  * notations, and both are shown side by side: the familiar one (ρ ↦ Σ K ρ K†,
  * or a density operator) and PQP's doubled one (Σ K̂). "Write in" picks which
@@ -34,10 +39,9 @@ export default class DiracEditor {
     this.el.className = 'dirac-editor';
     this.container.appendChild(this.el);
 
-    this._buildDocSelector();
-    this._buildSyncBar();
-    this._buildToolbar();
-    this._buildBody();
+    this._buildDocSelector();      // the header row…
+    this._buildSyncBar();          // …continued: status, Verify, Generate, Save
+    this._buildBody();             // the formula, then the LaTeX and the snippets, then the saved formulas
     this._renderList();
     if (st.docId && DocumentStore.get(st.docId)) {
       // A saved expression is restored as it was; otherwise generate one
@@ -98,15 +102,11 @@ export default class DiracEditor {
 
   _buildDocSelector() {
     this.docBarEl = document.createElement('div');
-    this.docBarEl.className = 'dirac-toolbar';
-    this.docBarEl.style.height = '26px';
-    this.docBarEl.style.minHeight = '26px';
-    this.docBarEl.style.gap = '6px';
+    this.docBarEl.className = 'dirac-head';
 
     const label = document.createElement('span');
     label.textContent = 'Linked to:';
-    label.style.color = 'var(--text-secondary)';
-    label.style.fontSize = '11px';
+    label.className = 'dirac-dim';
     this.docBarEl.appendChild(label);
 
     this.docSelectEl = document.createElement('select');
@@ -124,7 +124,7 @@ export default class DiracEditor {
     this.notationWrapEl.className = 'dirac-notation';
     this.notationWrapEl.hidden = true;
     const nl = document.createElement('span'); nl.textContent = 'Write in';
-    nl.style.color = 'var(--text-secondary)'; nl.style.fontSize = '11px';
+    nl.className = 'dirac-dim';
     this.notationSelectEl = document.createElement('select');
     this.notationSelectEl.className = 'editor-type-select';
     this.notationSelectEl.title = 'A quantum process can be written the familiar way (ρ ↦ Σ K ρ K†, or a density operator) or in PQP’s doubled notation (Σ K̂, with K̂ = K̄ ⊗ K)';
@@ -328,7 +328,8 @@ export default class DiracEditor {
   /* ---- Sync status bar ---- */
 
   _buildSyncBar() {
-    this.syncBarEl = document.createElement('div');
+    // (part of the header row: it wraps onto a second line only when the panel is narrow)
+    this.syncBarEl = document.createElement('span');
     this.syncBarEl.className = 'dirac-sync-bar';
 
     this.syncIconEl = document.createElement('span');
@@ -355,7 +356,13 @@ export default class DiracEditor {
     genBtn.addEventListener('click', () => this._onGenerate());
     this.syncBarEl.appendChild(genBtn);
 
-    this.el.appendChild(this.syncBarEl);
+    const saveBtn = document.createElement('button');
+    saveBtn.textContent = '＋ Save';
+    saveBtn.title = 'Keep this formula in the list below, for this diagram';
+    saveBtn.addEventListener('click', () => this._saveFormula());
+    this.syncBarEl.appendChild(saveBtn);
+
+    this.docBarEl.appendChild(this.syncBarEl);
   }
 
   _onGenerate() {
@@ -393,7 +400,7 @@ export default class DiracEditor {
       this._infoPanelEl = document.createElement('div');
       this._infoPanelEl.style.cssText = 'padding:4px 8px;font-size:11px;color:var(--text-secondary);border-bottom:1px solid var(--border-color);';
       // Insert after sync bar
-      this.syncBarEl.after(this._infoPanelEl);
+      this.docBarEl.after(this._infoPanelEl);
     }
     this._infoPanelEl.textContent = text;
     this._infoPanelEl.style.display = text ? '' : 'none';
@@ -460,9 +467,10 @@ export default class DiracEditor {
     this.syncTextEl.textContent = display.text;
   }
 
-  _buildToolbar() {
+  /** The snippet buttons: a slim strip under the LaTeX (it scrolls sideways when narrow). */
+  _buildToolbar(parent) {
     this.toolbarEl = document.createElement('div');
-    this.toolbarEl.className = 'dirac-toolbar';
+    this.toolbarEl.className = 'dirac-toolbar dirac-snippets';
 
     const snippets = [
       { label: '|ψ⟩', latex: '|\\psi\\rangle' },
@@ -495,37 +503,14 @@ export default class DiracEditor {
       this.toolbarEl.appendChild(btn);
     }
 
-    this.el.appendChild(this.toolbarEl);
+    parent.appendChild(this.toolbarEl);
   }
 
   _buildBody() {
     this.bodyEl = document.createElement('div');
     this.bodyEl.className = 'dirac-body';
 
-    // Input area
-    this.inputArea = document.createElement('div');
-    this.inputArea.className = 'dirac-input-area';
-    this.textarea = document.createElement('textarea');
-    this.textarea.placeholder = 'Enter LaTeX (Dirac notation)…';
-    this.textarea.spellcheck = false;
-    this.textarea.value = '\\alpha|0\\rangle + \\beta|1\\rangle';
-    this.textarea.addEventListener('input', () => this._onTextChanged());
-    this.inputArea.appendChild(this.textarea);
-    this.bodyEl.appendChild(this.inputArea);
-
-    // Save button
-    const saveRow = document.createElement('div');
-    saveRow.style.padding = '4px 8px';
-    saveRow.style.display = 'flex';
-    saveRow.style.gap = '6px';
-    const saveBtn = document.createElement('button');
-    saveBtn.className = 'dirac-snippet-btn';
-    saveBtn.textContent = '＋ Save Formula';
-    saveBtn.addEventListener('click', () => this._saveFormula());
-    saveRow.appendChild(saveBtn);
-    this.bodyEl.appendChild(saveRow);
-
-    // Preview
+    // The formula, first: what the panel is for
     this.previewEl = document.createElement('div');
     this.previewEl.className = 'dirac-preview';
     this.renderEl = document.createElement('div');
@@ -533,12 +518,33 @@ export default class DiracEditor {
     this.previewEl.appendChild(this.renderEl);
     this.bodyEl.appendChild(this.previewEl);
 
+    // The LaTeX to edit (two lines to start; it grows as you type, up to a point), snippets under it
+    this.inputArea = document.createElement('div');
+    this.inputArea.className = 'dirac-input-area';
+    this.textarea = document.createElement('textarea');
+    this.textarea.placeholder = 'Enter LaTeX (Dirac notation)…';
+    this.textarea.spellcheck = false;
+    this.textarea.rows = 2;
+    this.textarea.value = '\\alpha|0\\rangle + \\beta|1\\rangle';
+    this.textarea.addEventListener('input', () => this._onTextChanged());
+    this.inputArea.appendChild(this.textarea);
+    this._buildToolbar(this.inputArea);
+    this.bodyEl.appendChild(this.inputArea);
+
     // Saved formulas list
     this.listEl = document.createElement('div');
     this.listEl.className = 'dirac-formula-list';
     this.bodyEl.appendChild(this.listEl);
 
     this.el.appendChild(this.bodyEl);
+  }
+
+  /** Fit the LaTeX box to its text (between two lines and about six). */
+  _fitTextarea() {
+    const ta = this.textarea;
+    if (!ta || !ta.isConnected) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight + 2, 120) + 'px';
   }
 
   _insertSnippet(latex) {
@@ -559,9 +565,10 @@ export default class DiracEditor {
   }
 
   _render() {
+    this._fitTextarea();
     const latex = this.textarea.value.trim();
     if (!latex) {
-      this.renderEl.innerHTML = '<span style="color:#969696;">Preview</span>';
+      this.renderEl.innerHTML = '<span class="dirac-placeholder">The formula appears here as you type it (or press Generate)</span>';
       return;
     }
     try {

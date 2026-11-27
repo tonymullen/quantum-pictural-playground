@@ -43,32 +43,61 @@
   border-color: var(--accent-dim);
 }
 
+/* One header row: Linked to · status · Verify · Generate · Save (wraps only when narrow) */
+.dirac-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  padding: 3px 6px;
+  flex: none;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  user-select: none;
+}
+.dirac-head .editor-type-select { max-width: 160px; }
+.dirac-dim { color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
+
+/* The body scrolls as a whole, so nothing is cut off in a short panel; the formula comes first */
 .dirac-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 .dirac-input-area {
   flex: 0 0 auto;
-  padding: 8px;
-  border-bottom: 1px solid var(--border-color);
+  padding: 4px 8px 0;
+  border-top: 1px solid var(--border-color);
 }
 
+/* The snippet buttons: a slim strip under the LaTeX */
+.dirac-toolbar.dirac-snippets {
+  min-height: 0;
+  padding: 3px 0 4px;
+  background: none;
+  border-bottom: none;
+  gap: 3px;
+}
+.dirac-snippets .dirac-snippet-btn { height: 20px; padding: 0 6px; font-size: 11px; }
+
 .dirac-input-area textarea {
+  display: block;
   width: 100%;
-  min-height: 60px;
-  max-height: 200px;
+  min-height: 34px;
+  max-height: 120px;
   resize: vertical;
   background: var(--bg-primary);
   color: var(--text-bright);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
-  padding: 8px;
+  padding: 4px 8px;
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.45;
   outline: none;
 }
 .dirac-input-area textarea:focus {
@@ -76,12 +105,13 @@
 }
 
 .dirac-preview {
-  flex: 1;
-  padding: 16px;
+  flex: 0 0 auto;
+  min-height: 52px;
+  padding: 4px 8px;
   overflow: auto;
   background: var(--bg-secondary);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
 }
 
@@ -95,7 +125,7 @@
   text-align: center;
   width: 100%;
   overflow-x: auto;
-  padding: 12px;
+  padding: 4px;
 }
 
 .dirac-preview .render-error {
@@ -108,8 +138,7 @@
 
 .dirac-formula-list {
   flex: 0 0 auto;
-  max-height: 200px;
-  overflow-y: auto;
+  overflow-y: visible;
   border-top: 1px solid var(--border-color);
   padding: 6px;
 }
@@ -147,17 +176,14 @@
   color: var(--danger);
 }
 
-/* Sync status bar */
+/* Sync status: the rest of the header row */
 .dirac-sync-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  min-height: 26px;
-  background: var(--bg-tertiary);
-  border-bottom: 1px solid var(--border-color);
+  gap: 6px;
+  flex: 1 1 260px;
+  min-width: 0;
   font-size: 11px;
-  user-select: none;
 }
 .dirac-sync-bar .sync-icon {
   font-size: 14px;
@@ -189,12 +215,12 @@
 .dirac-order-note {
   font-size: 11px;
   color: var(--text-secondary);
-  margin-left: 6px;
   white-space: nowrap;
 }
+.dirac-order-note:empty { display: none; }
 
 /* A quantum process in both notations, side by side */
-.dirac-notation { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
+.dirac-notation { display: inline-flex; align-items: center; gap: 4px; }
 .dirac-compare { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 8px; border-top: 1px solid var(--border-color); }
 .dirac-compare-col { flex: 1 1 260px; min-width: 0; border: 1px solid var(--border-color); border-radius: 4px; padding: 4px 8px; }
 .dirac-compare-col.chosen { border-color: #4fc1ff; }
@@ -205,3 +231,5 @@
 /* Hover-linking: terms of the generated expression and what they come from */
 .dirac-preview .linked [data-qpp], .render-output.linked [data-qpp] { cursor: default; border-radius: 3px; transition: background 0.1s; }
 [data-qpp].qpp-hl { background: rgba(255, 196, 0, 0.25); box-shadow: 0 0 0 1px rgba(255, 196, 0, 0.8); }
+
+.dirac-preview .dirac-placeholder { color: var(--text-secondary); font-size: 12px; font-style: italic; }

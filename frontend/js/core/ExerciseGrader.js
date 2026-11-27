@@ -22,7 +22,7 @@
  *       The proof's overall check is `status` ('ok' or 'fail'); with
  *       relation '=' every step claims =; `first` is a formula the first step
  *       must still equal; `last` names a diagram the last step must be; with
- *       notes every step after the first has a rule note.
+ *       notes every step after the first has a rule note (one that only redraws the step before needs none).
  *   { kind: 'goal', proof, stepHas?, stepHint?, label }       a goal proof is solved
  *       stepHas ({ cup: 1 }): and one of the student's own steps (between the
  *       given first and last) has at least that many pieces of each type — so
@@ -48,6 +48,7 @@
 import diagramToIR from './DiagramToIR.js';
 import SyncController from './SyncController.js';
 import { checkStep, diagramSymbols } from './ProofCheck.js';
+import { samePicture } from '../editors/EquationEditor/ProofDocument.js';
 import { evaluateDiagram } from './ProcessDirac.js';
 import Tensor from './Tensor.js';
 import C from './Complex.js';
@@ -168,7 +169,8 @@ const GRADERS = {
     if (c.status === 'fail' && all.status !== 'fail') return { detail: 'This proof was expected not to check' };
     if (c.relation === '=' && p.steps.slice(1).some(s => s.relation !== '=')) return { detail: 'Every step should claim =, not ≈' };
     if (c.notes) {
-      const missing = p.steps.slice(1).findIndex(s => !s.note.trim());
+      // (a step that only redraws the one before needs no rule: ProofDocument.samePicture)
+      const missing = p.steps.slice(1).findIndex((s, k) => !s.note.trim() && !samePicture(p.steps[k], s, all.results[k + 1]));
       if (missing >= 0) return { detail: 'Write something in the rule… box of every step' };
     }
     return { ok: true, detail: '' };

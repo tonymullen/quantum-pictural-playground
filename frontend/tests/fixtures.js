@@ -2481,6 +2481,32 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   assert(t.spliceTarget(far) === null, 'Nor one not over the wire');
 }
 
+// === G9: A step that only redraws the one before needs no rule ===
+{
+  log('\nG9: A step that only redraws the one before needs no rule');
+  const capF = (onLeft, flipped) => {
+    const d = new DiagramDocument('c');
+    const a = addN(d, NT.IDENTITY, 150, 330), b = addN(d, NT.IDENTITY, 250, 330), k = addN(d, NT.CAP, 200, 150);
+    const f = addN(d, NT.MORPHISM, onLeft ? 150 : 250, 240, { label: 'f' });
+    if (flipped) d.flipNode(f, 'T');
+    if (onLeft) { w(d, a, 0, f, 0); w(d, f, 0, k, 0); w(d, b, 0, k, 1); } else { w(d, a, 0, k, 0); w(d, b, 0, f, 0); w(d, f, 0, k, 1); }
+    return d;
+  };
+  const p = new ProofDocument('slide-once');
+  p.insertDiagram(capF(true, false)); p.insertDiagram(capF(false, true)); p.insertDiagram(capF(false, true));
+  p.goal = { minSteps: 1, relation: '=' };
+  for (let i = 1; i < 3; i++) p.setRelation(i, '=');
+  p.setNote(1, 'Prop. 4.30');
+  const g = p.goalStatus();
+  assert(g.solved, `D₂ is already the last step: that step needs no rule (${g.message})`);
+  const q = new ProofDocument('moved');
+  q.insertDiagram(capF(true, false)); q.insertDiagram(capF(true, false)); q.insertDiagram(capF(false, true));
+  q.goal = { minSteps: 1, relation: '=' };
+  for (let i = 1; i < 3; i++) q.setRelation(i, '=');
+  q.setNote(1, 'copy');
+  assert(!q.goalStatus().solved && /D₃/.test(q.goalStatus().message), 'A step that slides f still needs its rule');
+}
+
 // === Summary ===
 log(`\n${'='.repeat(40)}`);
 log(`${passed} passed, ${failed} failed`, failed ? 'fail' : 'pass');
