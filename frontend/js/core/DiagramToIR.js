@@ -25,6 +25,23 @@ const QUANTUM_THIN = new Set(['z-spider', 'x-spider', 'hadamard']);
  * @returns {IRGraph}
  */
 export default function diagramToIR(doc) {
+  // A folded box (Fold.js) means what is folded into it: work from the diagram with them unfolded,
+  // pointing what came from inside a box back at the box
+  if (typeof doc.unfolded === 'function') {
+    const u = doc.unfolded();
+    if (u.doc !== doc) {
+      const g = diagramToIR(u.doc);
+      for (const n of g.nodes.values ? g.nodes.values() : g.nodes) {
+        const id = n.provenance && n.provenance.elementId;
+        if (id && u.owner.has(id)) n.provenance = { ...n.provenance, elementId: u.owner.get(id) };
+      }
+      for (const e of g.edges.values ? g.edges.values() : g.edges) {
+        const id = e.provenance && e.provenance.elementId;
+        if (id && u.owner.has(id)) e.provenance = { ...e.provenance, elementId: u.owner.get(id) };
+      }
+      return g;
+    }
+  }
   const graph = new IRGraph();
   // Port positions (used for boundary order) depend on which ports are spider legs
   if (typeof doc.refreshLegs === 'function') doc.refreshLegs();

@@ -10,10 +10,13 @@ import { latexToUnicode } from '../../core/LatexSymbols.js';
 import DiagramCanvas from './DiagramCanvas.js';
 import DiagramToolbar from './DiagramToolbar.js';
 import { rulesFor } from './Rewrites.js';
+import { isFolded } from './Fold.js';
 import { NODE_TYPES } from './DiagramNode.js';
 import DocumentStore from '../DocumentStore.js';
 import { ORIENTATIONS, firstWireSide, tensorOrderLabels } from '../../core/FlowDirection.js';
 import { TENSOR_ORDERS } from '../../core/IR.js';
+import { exportButton } from '../../export/ExportHub.js';
+import { diagramSource } from '../../export/Sources.js';
 
 /** How an oriented symbol reads: f, fᵀ, f†, f̄ (for states: the adjoint is ⟨ψ|). */
 function orientedName(n) {
@@ -198,6 +201,9 @@ export default class DiagramEditor {
     structLab.append(this.structureBox, '∘⊗');
     this.docBarEl.appendChild(structLab);
 
+    this.docBarEl.appendChild(exportButton(() => diagramSource(this.canvas.doc, this.canvas.orientation, this),
+      { title: 'Export this diagram — PNG, JPEG, PDF or TikZ (opens Export Options)' }));
+
     this.derivedNoteEl = document.createElement('span');
     this.derivedNoteEl.className = 'diagram-derived-note';
     this.docBarEl.appendChild(this.derivedNoteEl);
@@ -355,6 +361,18 @@ export default class DiagramEditor {
     }
     el.appendChild(this.inspLeg);
 
+    // Fold the selection into one box (B) / unfold a folded box (U)
+    this.inspFold = document.createElement('span');
+    this.inspFold.className = 'insp-field insp-fold';
+    const fbtn = (text, title, fn) => {
+      const b = document.createElement('button'); b.textContent = text; b.title = title;
+      b.addEventListener('click', () => { fn(); this.canvas.canvas.focus({ preventScroll: true }); });
+      this.inspFold.appendChild(b); return b;
+    };
+    this.inspFoldBtn = fbtn('▭ Fold', 'Fold the selected nodes into one box (B): it means what is folded into it — unfold it again with U', () => this.canvas.foldSelection());
+    this.inspUnfoldBtn = fbtn('⊞ Unfold', 'Put back what is folded into this box (U)', () => this.canvas.unfoldSelection());
+    el.appendChild(this.inspFold);
+
     // Rewrites that apply to the selection (Rewrites.js): fusion, colour change, …
     this.inspRules = document.createElement('span');
     this.inspRules.className = 'insp-field insp-rules';
@@ -380,7 +398,20 @@ export default class DiagramEditor {
     const n = this._inspNode();
     const sp = this.canvas.selectedPort;
     this.inspType.title = '';
+    // a generated diagram is view-only: the inspector only says what is selected
+    const locked = this.canvas.readOnly;
+    this.inspector.classList.toggle('locked', locked);
+    if (locked) {
+      this.inspector.hidden = !sel.length;
+      const what = n ? `${n.type.label}${n.label ? ` ${n.label}` : ''}${n.phase && !n.phase.isZero() && !n.label ? ` (${n.phase})` : ''}` : `${sel.length} nodes selected`;
+      this.inspType.textContent = `${what} · generated from the circuit: edit the circuit to change it`;
+      return;
+    }
     this.inspLabelWrap.hidden = !n;
+    const folded = !!(n && isFolded(n) && !(sp && sel.length === 0));
+    this.inspFoldBtn.hidden = !(sel.length > 1 || (sel.length === 1 && !isFolded(sel[0])));
+    this.inspUnfoldBtn.hidden = !sel.some(isFolded);
+    this.inspFold.hidden = this.inspFoldBtn.hidden && this.inspUnfoldBtn.hidden;
     // a state has only outputs and an effect only inputs (variableArity 'out' / 'in'); boxes and spiders both
     const va = n && n.type.variableArity;
     this.inspIn.wrap.hidden = !va || va === 'out';
@@ -398,8 +429,18 @@ export default class DiagramEditor {
     }
     this.inspType.textContent = sp && sel.length === 0
       ? `${n.type.label} — ${sp.dir === 'in' ? 'input' : 'output'} leg selected (🗑 to remove)`
+      : folded ? `Folded box · ${n.definition.nodes.length} node${n.definition.nodes.length === 1 ? '' : 's'} inside · ${n.inputs} in, ${n.outputs} out`
       : n.isOrientable() ? `${n.type.label} · ${orientedName(n)}` : n.type.label;
     const legView = !!(sp && sel.length === 0);
+    if (folded) {
+      // its legs, thickness and orientation come from what is inside: only its name can change here
+      this.inspIn.wrap.hidden = this.inspOut.wrap.hidden = this.inspOrient.hidden = this.inspThick.hidden = this.inspProcess.hidden = this.inspLeg.hidden = true;
+      if (document.activeElement !== this.inspLabel || this._inspNodeId !== n.id) { this.inspLabel.value = n.label; this._showLabelPreview(); }
+      this._inspNodeId = n.id;
+      this.inspLabel.placeholder = 'name';
+      this._refreshRules([]);
+      return;
+    }
     this.inspOrient.hidden = !(n.isOrientable() && !legView);
     this.inspSlide.hidden = !this.canvas.doc.slideOptions(n).length;
     this.inspThick.hidden = !(n.isDoubleable() && !legView);
@@ -429,7 +470,7 @@ export default class DiagramEditor {
 
   /** Buttons for the rewrites that apply to the selected nodes. */
   _refreshRules(sel) {
-    const rules = sel.length ? rulesFor(this.canvas.doc, sel.map(n => n.id)) : [];
+    const rules = sel.length && !sel.some(isFolded) ? rulesFor(this.canvas.doc, sel.map(n => n.id)) : [];
     const key = rules.map(r => r.id + r.name).join('|') + '#' + sel.map(n => n.id).join(',');
     this.inspRules.hidden = !rules.length;
     if (key === this._rulesKey) return;
@@ -477,7 +518,9 @@ export default class DiagramEditor {
     if (doc) this.orderSelectEl.value = doc.tensorOrder || 'big-endian';
     if (doc && document.activeElement !== this.sumInputEl) this.sumInputEl.value = (doc.sumIndices || []).join(', ');
     this.orderSelectEl.disabled = !!src;   // a generated diagram follows its circuit
-    this.derivedNoteEl.textContent = src ? `Generated from circuit “${src.name}” — edits are replaced when it changes` : '';
+    if (this.toolbar && this.toolbar.setReadOnly) this.toolbar.setReadOnly(!!src);
+    if (src && this.paletteEl) this.paletteEl.classList.remove('open');
+    this.derivedNoteEl.textContent = src ? `Generated from circuit “${src.name}” — view only: edit the circuit to change it` : '';
     this.derivedNoteEl.hidden = !src;
   }
 

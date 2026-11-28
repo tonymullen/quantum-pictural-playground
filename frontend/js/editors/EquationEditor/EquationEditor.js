@@ -3,6 +3,7 @@
  *
  *   ┌ doc bar: proof · ＋ New · ＋ Step · Insert… · 🗑 · step inspector ┐
  *   │ strip:  [D₁] ≈✓ [D₂] =✓ [D₃] …         (click a step to edit it) │
+ *     (drag a step left or right to move it; Alt+← / → moves the selected one)
  *   │ embedded Diagram Editor for the selected step                     │
  *   └ summary: D₁ ≈ D₃ ✓                                                ┘
  *
@@ -24,6 +25,8 @@ import { drawSigma } from '../DiagramEditor/DiagramCanvas.js';
 import { derivedDiagram } from '../CircuitEditor/CircuitDiagramLink.js';
 import { orient } from '../../core/FlowDirection.js';
 import { rulesFor, applyRewrite } from '../DiagramEditor/Rewrites.js';
+import { exportButton } from '../../export/ExportHub.js';
+import { proofSource } from '../../export/Sources.js';
 
 const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
 const THUMB_W = 112, THUMB_H = 78;
@@ -47,6 +50,8 @@ export default class EquationEditor {
     this.stripEl.className = 'equation-strip';
     this.stripEl.tabIndex = 0;
     this.stripEl.addEventListener('keydown', e => this._onStripKey(e));
+    window.addEventListener('mousemove', this._stepMM = e => this._onStepDragMove(e));
+    window.addEventListener('mouseup', this._stepMU = () => this._onStepDragEnd());
     this.el.appendChild(this.stripEl);
 
     this.editorWrap = document.createElement('div');
@@ -130,7 +135,9 @@ export default class EquationEditor {
       btn('＋ Step', 'Duplicate the selected step as the next step (then edit it)', () => this._duplicate()),
       btn('⟿ Taut step', 'Add the selected step pulled taut as the next step: watch the wires straighten, then Apply', () => this._tautStep()),
       this.insertSelectEl,
-      btn('🗑', 'Delete the selected step (Del)', () => this._deleteStep()));
+      btn('🗑', 'Delete the selected step (Del)', () => this._deleteStep()),
+      exportButton(() => this.proof && proofSource(this.proof, this.stepEditor ? this.stepEditor.canvas.orientation : null, this),
+        { title: 'Export the whole proof — its steps side by side — as PNG, JPEG, PDF or TikZ (opens Export Options)' }));
 
     this.inspEl = document.createElement('div');
     this.inspEl.className = 'diagram-inspector';
@@ -267,6 +274,12 @@ export default class EquationEditor {
   _onStripKey(e) {
     const mod = e.metaKey || e.ctrlKey;
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); this._deleteStep(); }
+    else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.altKey) {
+      // move the selected step one place along
+      e.preventDefault();
+      const to = this.selected + (e.key === 'ArrowLeft' ? -1 : 1);
+      if (to >= 0 && to < this.proof.steps.length) this._moveStepTo(this.selected, to);
+    }
     else if (e.key === 'ArrowLeft') { this.selected = Math.max(0, this.selected - 1); this.render(); }
     else if (e.key === 'ArrowRight') { this.selected = Math.min(this.proof.steps.length - 1, this.selected + 1); this.render(); }
     else if (e.key === 'z' && mod && !e.shiftKey) { e.preventDefault(); if (this.proof.undo()) this._clampAndRender(); }
@@ -316,10 +329,76 @@ export default class EquationEditor {
       if (p.isLocked(i)) card.classList.add('locked');
       if (src) card.title = `Copy of “${DocumentStore.displayName(src)}” — click to edit this step`;
       card.appendChild(cap);
-      card.addEventListener('mousedown', () => { this.selected = i; this.render(); this.stripEl.focus({ preventScroll: true }); });
+      card.title += ' · drag it left or right to move it (Alt+← / →)';
+      card.addEventListener('mousedown', e => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        this._stepDrag = { from: i, sx: e.clientX, sy: e.clientY, moved: false, to: null };
+        this.selected = i; this.render(); this.stripEl.focus({ preventScroll: true });
+      });
       strip.appendChild(card);
       drawThumbnail(cv, st.diagram, orientation);
     });
+  }
+
+  /* ---- Dragging a step left or right ---- */
+
+  _onStepDragMove(e) {
+    const d = this._stepDrag;
+    if (!d) return;
+    if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 5) return;
+    if (!d.moved) {
+      d.moved = true;
+      const card = this.stripEl.querySelectorAll('.equation-card')[d.from];
+      d.ghost = document.createElement('div');
+      d.ghost.className = 'equation-drag-ghost';
+      d.ghost.textContent = `D${SUB(d.from + 1)}`;
+      if (card) card.classList.add('dragging');
+      document.body.appendChild(d.ghost);
+      d.marker = document.createElement('div');
+      d.marker.className = 'equation-drop-marker';
+      this.stripEl.appendChild(d.marker);
+    }
+    d.ghost.style.left = `${e.clientX + 10}px`; d.ghost.style.top = `${e.clientY + 10}px`;
+    // scroll the strip when near its ends
+    const sr = this.stripEl.getBoundingClientRect();
+    if (e.clientX < sr.left + 30) this.stripEl.scrollLeft -= 12;
+    else if (e.clientX > sr.right - 30) this.stripEl.scrollLeft += 12;
+    // where it would go: before the first card whose middle is right of the pointer
+    const cards = [...this.stripEl.querySelectorAll('.equation-card')];
+    let ins = cards.length;
+    for (let k = 0; k < cards.length; k++) { const r = cards[k].getBoundingClientRect(); if (e.clientX < r.left + r.width / 2) { ins = k; break; } }
+    const to = ins > d.from ? ins - 1 : ins;
+    d.to = to;
+    const ok = to !== d.from && this._canMove(d.from, to);
+    // the marker: in the gap the step would go into
+    const ref = ins < cards.length ? cards[ins].getBoundingClientRect() : cards[cards.length - 1].getBoundingClientRect();
+    const x = (ins < cards.length ? ref.left - 6 : ref.right + 4) - sr.left + this.stripEl.scrollLeft;
+    Object.assign(d.marker.style, { left: `${x}px`, display: to === d.from ? 'none' : 'block' });
+    d.marker.classList.toggle('refused', !ok);
+  }
+
+  _onStepDragEnd() {
+    const d = this._stepDrag;
+    this._stepDrag = null;
+    if (!d || !d.moved) return;
+    d.ghost.remove(); d.marker.remove();
+    if (d.to === null || d.to === d.from) { this.render(); return; }
+    this._moveStepTo(d.from, d.to);
+  }
+
+  /** May step `from` move to `to`? (An exercise's given first and last steps stay where they are.) */
+  _canMove(from, to) {
+    const p = this.proof;
+    if (p.isLocked(from)) return false;
+    return !(p.goal && (to <= 0 || to >= p.steps.length - 1));
+  }
+
+  _moveStepTo(from, to) {
+    if (!this._canMove(from, to)) { this._toast('The given first and last steps stay where they are'); this.render(); return; }
+    this.proof.moveStep(from, to);
+    this.selected = to;
+    this.render();
   }
 
   _relationEl(i, result) {
@@ -462,6 +541,9 @@ export default class EquationEditor {
   onResize() { if (this.stepEditor) this.stepEditor.onResize(); }
 
   destroy() {
+    window.removeEventListener('mousemove', this._stepMM);
+    window.removeEventListener('mouseup', this._stepMU);
+    if (this._stepDrag && this._stepDrag.ghost) this._stepDrag.ghost.remove();
     if (this.proof) this.proof.offChange(this._onProofChange);
     DocumentStore.offListChange(this._onStoreChange);
     Session.offChange(this._onSessionRename);

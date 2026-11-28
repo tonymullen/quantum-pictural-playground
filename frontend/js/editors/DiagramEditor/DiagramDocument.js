@@ -9,6 +9,7 @@ import Tensor from '../../core/Tensor.js';
 import diagramToIR from '../../core/DiagramToIR.js';
 import { irToDirac } from '../../core/DiagramToDirac.js';
 import { processToDirac, sumToDirac } from '../../core/ProcessDirac.js';
+import { unfoldAll } from './Fold.js';
 
 let _docId = 0;
 
@@ -108,6 +109,7 @@ export default class DiagramDocument {
       n.flip = nd.flip ? { v: !!nd.flip.v, h: !!nd.flip.h } : { v: false, h: false };
       n.thick = !!nd.thick; n.process = !!nd.process;
       n.legThick = nd.legThick ? { in: [...nd.legThick.in], out: [...nd.legThick.out] } : { in: [], out: [] };
+      n.definition = nd.definition ? JSON.parse(JSON.stringify(nd.definition)) : null;   // a folded box (Fold.js)
       ids.set(nd.id, n.id);
       doc.nodes.set(n.id, n);
     }
@@ -143,7 +145,20 @@ export default class DiagramDocument {
   }
 
   /* ---- Common document interface (shared with CircuitDocument) ---- */
+  /** Its IR. A folded box means what is folded into it, so that is what goes in. */
   toIR() { return diagramToIR(this); }
+
+  /** A copy with the same node and wire ids (not registered anywhere). */
+  cloneKeepingIds() {
+    const c = new DiagramDocument(this.name);
+    c.tensorOrder = this.tensorOrder;
+    c.sumIndices = [...this.sumIndices];
+    c._restore(this._snapshot());
+    return c;
+  }
+
+  /** The diagram with its folded boxes unfolded (itself if it has none), and which box each unfolded piece came from. */
+  unfolded() { return unfoldAll(this); }
 
   /** Does the diagram use the doubled picture (any thick wire)? */
   hasThickWires() { return [...this.nodes.values()].some(n => n.hasThick()); }
@@ -159,8 +174,10 @@ export default class DiagramDocument {
 
   generateDirac() {
     // A quantum process (doubled picture): both the familiar and PQP's notation
-    if (this.hasThickWires()) return processToDirac(this);
-    if (this.sumIndices.length) return sumToDirac(this);
+    // (a folded box is written out as what is folded into it)
+    const d = this.unfolded().doc;
+    if (this.hasThickWires()) return processToDirac(d);
+    if (this.sumIndices.length) return sumToDirac(d);
     return irToDirac(this.toIR());
   }
 
@@ -195,7 +212,8 @@ export default class DiagramDocument {
         portXOffsets: n.portXOffsets,
         flip: n.flip && (n.flip.v || n.flip.h) ? { v: !!n.flip.v, h: !!n.flip.h } : undefined,
         thick: n.thick || undefined, process: n.process || undefined,
-        legThick: (n.legThick && (n.legThick.in.length || n.legThick.out.length)) ? n.legThick : undefined
+        legThick: (n.legThick && (n.legThick.in.length || n.legThick.out.length)) ? n.legThick : undefined,
+        definition: n.definition || undefined
       });
     }
     const wires = this.wires.map(w => ({
@@ -225,6 +243,7 @@ export default class DiagramDocument {
       node.flip = nd.flip ? { v: !!nd.flip.v, h: !!nd.flip.h } : { v: false, h: false };
       node.thick = !!nd.thick; node.process = !!nd.process;
       node.legThick = nd.legThick ? { in: [...nd.legThick.in], out: [...nd.legThick.out] } : { in: [], out: [] };
+      node.definition = nd.definition ? JSON.parse(JSON.stringify(nd.definition)) : null;
       this.nodes.set(node.id, node);
     }
     this.wires = data.wires.map(wd => {

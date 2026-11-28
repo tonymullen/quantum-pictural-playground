@@ -1,36 +1,38 @@
 /**
  * NumbersView — the numbers behind a picture.
  *
- * Linked to a circuit or diagram (or the nodes selected in a diagram, or —
- * with only wires selected — what is on those wires: everything that flows
- * into them), it shows:
+ * Linked to a circuit or diagram (or the gates selected in a circuit, its
+ * shown bookmark π_n, the nodes selected in a diagram, or — with only wires
+ * selected — what is on those wires: everything that flows into them; see
+ * Subject.js), it shows:
  *   · the matrix, written out (exact where it can be: 1/√2 · [[1, 1], [1, −1]]),
  *     or as a colour map: brightness = magnitude, hue = phase
  *     (red 0, green π/2, cyan π, violet 3π/2), rows and columns labelled by basis states
- *   · for a state: circle notation (as in Johnston, Harrigan & Gimeno-Segovia,
- *     Programming Quantum Computers): a circle per basis state, its filled
- *     area the probability, the line in it the phase (right for 0, anticlockwise),
- *     the fill coloured by phase as in the colour map
- *   · for a state: Born-rule probabilities of measuring every qubit, as bars
+ *   · for a state: its state vector or its density matrix ρ = |ψ⟩⟨ψ| (a switch
+ *     picks which); a mixed state has only ρ, unless ρ is pure (rank 1)
  *   · for one qubit: the Bloch sphere (a pure state on the surface, a mixed one inside)
  *   · for a quantum process (the doubled picture): its density operator /
  *     channel, and the probabilities of its classical outcomes
+ *
+ * (Amplitudes and their probabilities, in circle notation or as a list:
+ * the Amplitude Viewer.)
  *
  * PQP makes the point that pictures and numbers say the same thing; this
  * panel keeps the numbers one glance away.
  */
 import DocumentStore from '../DocumentStore.js';
-import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
-import { copyFragment, pasteFragment, pastOf } from '../DiagramEditor/Fragment.js';
+import { subjectOf } from '../Subject.js';
+import { densityOf, pureVector, basisLabels } from '../../core/DensityMatrix.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
-import { niceMatrix, niceComplex, nicePhase, phaseDegrees } from '../../core/NiceNumbers.js';
+import { niceMatrix, niceComplex, nicePhase } from '../../core/NiceNumbers.js';
 import { matrixKinds, rank, singularValues, schmidtCoefficients } from '../../core/LinAlg.js';
+import { exportButton } from '../../export/ExportHub.js';
+import { matrixSource } from '../../export/Sources.js';
 
 const MAX_DIM = 64;           // matrices up to 64 × 64 (6 qubits) are drawn
 const MAX_NUM_COLS = 16, MAX_NUM_ROWS = 64;   // …and written out up to 16 columns, 64 rows
-const MAX_CIRCLES = 64;       // circle notation up to 6 qubits
 
 export default class NumbersView {
   static get typeName() { return 'Numbers Editor'; }
@@ -52,9 +54,13 @@ export default class NumbersView {
     this.selNoteEl = document.createElement('span'); this.selNoteEl.className = 'numbers-dim';
     this.wholeBtn = document.createElement('button');
     this.wholeBtn.className = 'numbers-btn'; this.wholeBtn.textContent = 'Whole diagram';
-    this.wholeBtn.title = 'Show the whole diagram rather than the selection';
+    this.wholeBtn.title = 'Show the whole circuit or diagram rather than the selection';
     this.wholeBtn.hidden = true;
-    this.wholeBtn.addEventListener('click', () => { this.selection = null; this.render(); });
+    this.wholeBtn.addEventListener('click', () => {
+      this.selection = null;
+      if (this.doc && this.doc.kind === 'circuit') this.doc.showBookmark(null);
+      this.render();
+    });
     bar.append(lab, this.selectEl, this.selNoteEl, this.wholeBtn);
     this.el.appendChild(bar);
     this.bodyEl = document.createElement('div');
@@ -69,20 +75,21 @@ export default class NumbersView {
     this._onDocChange = () => this._scheduleRender();
     this._onSelection = e => {
       if (!this.doc || e.detail.docId !== this.doc.id) return;
-      const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [];
-      this.selection = nodeIds.length || wireIds.length ? { nodeIds, wireIds } : null;
+      const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [], cells = e.detail.cells || [];
+      this.selection = nodeIds.length || wireIds.length || cells.length ? { nodeIds, wireIds, cells } : null;
       this._scheduleRender();
     };
     window.addEventListener('qpp:selection', this._onSelection);
 
     this.doc = null; this.selection = null;
     this.matrixView = st.matrixView === 'colour' ? 'colour' : 'numbers';
+    this.stateView = st.stateView === 'density' ? 'density' : 'vector';
     const start = (st.docId && DocumentStore.get(st.docId)) || DocumentStore.list('circuit')[0] || DocumentStore.list('diagram')[0];
     this._refreshSelect();
     this._link(start ? start.id : null);
   }
 
-  getState() { return { docId: this.doc ? this.doc.id : null, matrixView: this.matrixView }; }
+  getState() { return { docId: this.doc ? this.doc.id : null, matrixView: this.matrixView, stateView: this.stateView }; }
 
   _refreshSelect() {
     const cur = this.doc ? this.doc.id : '';
@@ -117,24 +124,15 @@ export default class NumbersView {
    * wires selected, what is on them (their past); otherwise the whole document.
    * @returns {{ ir, what: string, wires?: object }|{ none: string }}
    */
-  _subject() {
-    const doc = this.doc;
-    const fragmentIR = ids => {
-      const d = new DiagramDocument('selection');
-      d.tensorOrder = doc.tensorOrder;
-      pasteFragment(d, copyFragment(doc, ids), 0, 0);
-      return d.toIR();
-    };
-    if (this.selection && doc.kind === 'diagram') {
-      const ids = this.selection.nodeIds.filter(id => doc.nodes.has(id));
-      if (ids.length) return { ir: fragmentIR(ids), what: `Selection: ${ids.length} node${ids.length === 1 ? '' : 's'}` };
-      const wireIds = this.selection.wireIds.filter(id => doc.wires.some(w => w.id === id));
-      const past = wireIds.length && pastOf(doc, wireIds);
-      if (!past) return { none: 'No diagram components selected' };
-      const n = wireIds.length;
-      return { ir: fragmentIR(past.ids), what: `On the selected wire${n === 1 ? '' : 's'}`, wires: { ...past, count: n } };
-    }
-    return { ir: doc.toIR(), what: '' };
+  _subject() { return subjectOf(this.doc, this.selection); }
+
+  /** A note saying which wires the selected gates' matrix acts on. */
+  _gatesNote(g) {
+    const others = this.doc.nQubits - g.qubits.length;
+    const parts = [`On ${g.label}${others ? ` only (the other ${others === 1 ? 'qubit is' : others + ' qubits are'} left out: there it is the identity)` : ''}, in ⊗ order${g.qubits.length > 1 ? ` (${this.doc.tensorOrder === 'little-endian' ? 'the top wire is the last ket digit' : 'the top wire is the first ket digit'})` : ''}`];
+    if (g.steps.length > 1) parts.push('the steps are composed in circuit order (the first selected step acts first)');
+    if (g.grew) parts.push('a control or swap makes its whole step one gate, so the rest of its step is included');
+    this._note(parts.map(p => p[0].toUpperCase() + p.slice(1)).join('. ') + '.');
   }
 
   /** A note saying what "on the selected wire" means here, when it is more than a state of that wire. */
@@ -150,7 +148,8 @@ export default class NumbersView {
   render() {
     this.bodyEl.innerHTML = '';
     this.tipEl.hidden = true;
-    this.wholeBtn.hidden = !this.selection;
+    this.wholeBtn.hidden = !this.selection && !(this.doc && this.doc.kind === 'circuit' && this.doc.shownBookmark !== null);
+    if (this.doc) this.wholeBtn.textContent = this.doc.kind === 'circuit' ? 'Whole circuit' : 'Whole diagram';
     if (!this.doc) { this._note('Link a circuit or diagram to see its numbers'); this.selNoteEl.textContent = ''; return; }
     let subj;
     try { subj = this._subject(); } catch (e) { this._note(`Could not read the diagram: ${e.message}`); return; }
@@ -162,10 +161,13 @@ export default class NumbersView {
     if (!T) { this._note(symbolic ? 'It has symbols (boxes f, phases α, …), so it has no numbers — give them values to see them' : (reason || 'No numbers for this')); return; }
     const kinds = ir.doubled && ir.boundaryKinds ? ir.boundaryKinds : null;
     if (kinds) this._process(T, kinds); else this._linear(T, ir);
-    if (subj.wires) {
+    const openIn = kinds ? kinds.in.length : (T.cols > 1 ? 1 : 0);
+    if (subj.wires || subj.gates || (subj.bookmark !== undefined && openIn)) {
       const head = this.bodyEl.querySelector('.numbers-head');
       const before = this.bodyEl.childNodes.length;
-      this._wireNote(subj.wires);
+      if (subj.wires) this._wireNote(subj.wires);
+      else if (subj.gates) this._gatesNote(subj.gates);
+      else this._note('The circuit has open inputs, so this bookmark is a map from them, not a state: choose input states (|0⟩, |+⟩, …) to see the state there.');
       if (this.bodyEl.childNodes.length > before && head) head.after(this.bodyEl.lastChild);
     }
   }
@@ -184,15 +186,12 @@ export default class NumbersView {
       if (isUnitary) this._badge(Math.abs(k[0] - 1) < 1e-9 ? 'unitary: U†U = 1' : `unitary up to the scalar √${round(k[0])}: U†U = ${round(k[0])}·1`);
     }
     const norm2 = T.d.reduce((s, z) => s + C.abs2(z), 0);
-    if (nIn === 0 && T.rows <= MAX_CIRCLES) {
-      this._section('Circle notation', `a circle per basis state · filled area: probability · line and colour: phase (right is 0, turning anticlockwise; red 0, green π/2, cyan π, violet 3π/2)${Math.abs(norm2 - 1) > 1e-9 ? ' · normalised' : ''}`);
-      this._circles(T, basisLabels(nOut), norm2);
-    }
-    this._matrix(nIn === 0 ? 'Amplitudes' : nOut === 0 ? 'Row' : 'Matrix', T, basisLabels(nOut), basisLabels(nIn).map(bra));
+    if (nIn === 0) {
+      this._state({ n: nOut, psi: T, rho: () => Tensor.mul(T, Tensor.dagger(T)), vecSub: 'its amplitudes, one per basis state',
+        rhoSub: `a pure state: rank 1, tr ρ² = (tr ρ)²${Math.abs(norm2 - 1) > 1e-9 ? ` (tr ρ = ⟨ψ|ψ⟩ = ${round(norm2)})` : ''}` });
+    } else this._matrix(nOut === 0 ? 'Row' : 'Matrix', T, basisLabels(nOut), basisLabels(nIn).map(bra));
     this._properties(T, nIn, nOut);
     if (nIn === 0) {
-      this._section('Measuring every qubit', `Born rule: p(i) = |⟨i|ψ⟩|²${Math.abs(norm2 - 1) > 1e-9 ? ' / ⟨ψ|ψ⟩ (normalised: ⟨ψ|ψ⟩ = ' + round(norm2) + ')' : ''}`);
-      this._bars(basisLabels(nOut).map((l, i) => ({ label: l, p: C.abs2(T.get(i, 0)) / norm2 })));
       if (nOut === 1) {
         const a = T.get(0, 0), b = T.get(1, 0);
         const rho = Tensor.mul(T, Tensor.dagger(T));
@@ -268,8 +267,11 @@ export default class NumbersView {
     const rho = densityOf(T, kinds.out);
     const n = kinds.out.length;
     const tr = Tensor.trace(rho)[0];
-    this._matrix('Density operator ρ', rho, basisLabels(n), basisLabels(n).map(bra),
-      `ρ = Σ ${'|b⟩⟨a|'} · ρ(a,b)${nc(kinds.out) ? ' — a classical wire’s block is diagonal' : ''}${Math.abs(tr - 1) > 1e-9 ? ` (tr ρ = ${round(tr)})` : ''}`);
+    const r = rank(rho), purity = Tensor.trace(Tensor.mul(rho, rho))[0] / (tr * tr);
+    this._state({ n, psi: r === 1 ? pureVector(rho) : null, rho: () => rho,
+      vecSub: 'ρ is pure (rank 1), so ρ = |ψ⟩⟨ψ|: ψ is fixed up to a global phase, chosen so its largest amplitude is positive',
+      rhoSub: `ρ = Σ ${'|b⟩⟨a|'} · ρ(a,b)${nc(kinds.out) ? ' — a classical wire’s block is diagonal' : ''}${Math.abs(tr - 1) > 1e-9 ? ` (tr ρ = ${round(tr)})` : ''}`,
+      mixed: r === 1 ? '' : `ρ is mixed (rank ${r}, purity tr ρ² = ${round(purity)} < 1): a probabilistic mixture of ${r} pure states, so no single |ψ⟩ gives ρ = |ψ⟩⟨ψ|` });
     if (nc(kinds.out) && nq(kinds.out)) {
       const cIdx = kinds.out.map((k, i) => (k === 'c' ? i : -1)).filter(i => i >= 0);
       const probs = new Map();
@@ -280,11 +282,9 @@ export default class NumbersView {
       this._section('Classical outcomes', 'the probability of each value of the classical wires');
       this._bars([...probs].sort().map(([k, p]) => ({ label: k, p })));
     }
-    this._section('Measuring every wire', 'Born rule: p(i) = ⟨i|ρ|i⟩ / tr ρ');
-    this._bars(basisLabels(n).map((l, i) => ({ label: l, p: rho.get(i, i)[0] / tr })));
     if (n === 1 && kinds.out[0] === 'q') {
       this._section('Bloch sphere', 'a mixed state is inside the sphere; its length is its purity');
-      this._bloch(blochOf(rho), `purity tr ρ² = ${round(Tensor.trace(Tensor.mul(rho, rho))[0] / (tr * tr))}`);
+      this._bloch(blochOf(rho), `purity tr ρ² = ${round(purity)}`);
     }
   }
 
@@ -307,6 +307,38 @@ export default class NumbersView {
   }
 
   /**
+   * A state, as its state vector or its density matrix: a switch picks which
+   * (kept for every state the panel shows). A mixed state has no state
+   * vector, so it shows ρ, with the vector button off.
+   * @param {{ n: number, psi: Tensor|null, rho: () => Tensor, vecSub: string, rhoSub: string, mixed?: string }} o
+   */
+  _state(o) {
+    const s = document.createElement('div'); s.className = 'numbers-section numbers-state-as';
+    const t = document.createElement('span'); t.textContent = 'State as';
+    const sw = document.createElement('span'); sw.className = 'numbers-switch';
+    const view = o.psi ? this.stateView : 'density';
+    for (const [key, label, tip] of [['vector', 'State vector |ψ⟩', 'Its amplitudes: a column, one entry per basis state'],
+      ['density', 'Density matrix ρ', 'ρ = |ψ⟩⟨ψ| (for a mixed state, the mixture of its pure states)']]) {
+      const b = document.createElement('button');
+      b.textContent = label; b.dataset.view = key;
+      b.className = view === key ? 'on' : '';
+      b.disabled = key === 'vector' && !o.psi;
+      b.title = b.disabled ? `No state vector: ${o.mixed}` : tip;
+      b.addEventListener('click', () => { if (this.stateView !== key) { this.stateView = key; this.render(); } });
+      sw.appendChild(b);
+    }
+    s.append(t, sw);
+    this.bodyEl.appendChild(s);
+    const labels = basisLabels(o.n);
+    if (view === 'vector') this._matrix('State vector |ψ⟩', o.psi, labels, ['·'], o.vecSub);
+    else {
+      const rho = o.rho();
+      if (rho.rows > MAX_DIM) { this._note(`ρ is ${rho.rows} × ${rho.rows}: too large to draw`); return; }
+      this._matrix(o.psi ? 'Density matrix ρ = |ψ⟩⟨ψ|' : 'Density matrix ρ', rho, labels, labels.map(bra), [o.rhoSub, o.mixed].filter(Boolean).join(' · '));
+    }
+  }
+
+  /**
    * A matrix section: its numbers written out, or its colour map (a switch in
    * the heading picks which; the choice is kept for every matrix in the panel).
    */
@@ -326,7 +358,9 @@ export default class NumbersView {
     const d = document.createElement('span'); d.className = 'numbers-dim';
     d.textContent = [sub, numbers ? 'hover an entry for its size and phase' : 'brightness: size · colour: phase (hover a cell)',
       this.matrixView === 'numbers' && tooBig ? `too large to write out (up to ${MAX_NUM_COLS} columns), so as a colour map` : ''].filter(Boolean).join(' · ');
-    s.append(t, sw, d); this.bodyEl.appendChild(s);
+    const ex = exportButton(() => matrixSource(M, rowLabels, colLabels, { title: `${title}${this.doc ? ` · ${this.doc.name}` : ''}`, view: numbers ? 'numbers' : 'colour', owner: this }),
+      { className: 'mini', text: '⤓', title: `Export this ${M.cols === 1 ? 'vector' : 'matrix'} — PNG, JPEG, PDF, LaTeX (opens Export Options)` });
+    s.append(t, sw, ex, d); this.bodyEl.appendChild(s);
     if (numbers) this._numbers(M, rowLabels, colLabels); else this._heatmap(M, rowLabels, colLabels);
   }
 
@@ -362,36 +396,6 @@ export default class NumbersView {
     });
     wrap.appendChild(table);
     this.bodyEl.appendChild(wrap);
-  }
-
-  /**
-   * Circle notation for a state: a circle per basis state, filled to a radius
-   * of |amplitude| (so the filled area is the probability), with a line from
-   * the centre at the amplitude's phase (to the right for 0, anticlockwise, as
- * in the complex plane), and the fill coloured by phase as in the colour map.
-   */
-  _circles(T, labels, norm2) {
-    const box = document.createElement('div'); box.className = 'numbers-circles';
-    const S = 46, R = 19, c = S / 2, NS = 'http://www.w3.org/2000/svg';
-    const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-    for (let i = 0; i < T.rows; i++) {
-      const z = T.get(i, 0), m = Math.sqrt(C.abs2(z) / norm2);
-      const cell = document.createElement('div'); cell.className = 'numbers-circle';
-      const svg = el('svg', { width: S, height: S, viewBox: `0 0 ${S} ${S}` });
-      if (m > 1e-9) {
-        svg.appendChild(el('circle', { cx: c, cy: c, r: (R * m).toFixed(2), class: 'fill', fill: phaseColour(z) }));
-        const a = phaseDegrees(z) * Math.PI / 180;
-        const end = { x1: c, y1: c, x2: (c + R * Math.cos(a)).toFixed(2), y2: (c - R * Math.sin(a)).toFixed(2) };
-        svg.appendChild(el('line', { ...end, class: 'phase-under' }));     // a dark edge, so the line shows on any colour
-        svg.appendChild(el('line', { ...end, class: 'phase' }));
-      }
-      svg.appendChild(el('circle', { cx: c, cy: c, r: R, class: 'rim' }));
-      const lab = document.createElement('div'); lab.className = 'numbers-circle-label'; lab.textContent = labels[i];
-      cell.append(svg, lab);
-      cell.title = `${labels[i]} (${i}): amplitude ${niceComplex(z)} · probability ${pct(m * m)}${m > 1e-9 ? ` · phase ${nicePhase(z)}` : ''}`;
-      box.appendChild(cell);
-    }
-    this.bodyEl.appendChild(box);
   }
 
   /** A colour map of a complex matrix (hue = phase, lightness = magnitude). */
@@ -494,32 +498,12 @@ export default class NumbersView {
 /* ---------------- Helpers ---------------- */
 
 const bra = l => l.replace('|', '⟨').replace('⟩', '|');
-const basisLabels = n => (n === 0 ? ['·'] : Array.from({ length: 1 << n }, (_, i) => `|${i.toString(2).padStart(n, '0')}⟩`));
 /** Labels for the doubled picture's index: a pair (a, b) per quantum wire, one bit per classical wire. */
 const pairLabels = kinds => {
   let labels = [''];
   for (const k of kinds) labels = labels.flatMap(l => (k === 'q' ? ['00', '01', '10', '11'].map(p => l + (l ? ' ' : '') + p) : ['0', '1'].map(b => l + (l ? ' ' : '') + b)));
   return labels.map(l => l || '·');
 };
-
-/** The density operator of a doubled state (pairs (a, b) ↔ |b⟩⟨a|; a classical wire is diagonal). */
-function densityOf(T, kinds) {
-  const n = kinds.length, N = 1 << n, rho = Tensor.zeros(N, N);
-  for (let idx = 0; idx < T.rows; idx++) {
-    const v = T.get(idx, 0);
-    if (C.isZero(v)) continue;
-    let rest = idx, r = 0, c = 0;
-    const digits = [];
-    for (let w = n - 1; w >= 0; w--) { const base = kinds[w] === 'q' ? 4 : 2; digits[w] = rest % base; rest = Math.floor(rest / base); }
-    for (let w = 0; w < n; w++) {
-      const d = digits[w];
-      const [a, b] = kinds[w] === 'q' ? [d >> 1, d & 1] : [d, d];
-      r = (r << 1) | b; c = (c << 1) | a;
-    }
-    rho.set(r, c, C.add(rho.get(r, c), v));
-  }
-  return rho;
-}
 
 /** Bloch vector of a one-qubit (possibly unnormalised) density matrix. */
 function blochOf(rho) {
@@ -536,12 +520,6 @@ function isCausal(T, kinds) {
     return Tensor.fromRows([v]);
   };
   return Tensor.equal(Tensor.mul(disc(kinds.out), T), disc(kinds.in), 1e-8);
-}
-
-/** The colour map's hue for a phase, at full strength (circle notation's fill). */
-function phaseColour(z) {
-  const hue = ((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360;
-  return `hsl(${hue.toFixed(0)}, 80%, 55%)`;
 }
 
 function colourOf(z, m) {

@@ -50,12 +50,5 @@
 .numbers-matrix td.first.last.top { box-shadow: inset 5px 1.5px 0 -3.5px #b0b0b0, inset -5px 1.5px 0 -3.5px #b0b0b0; }
 .numbers-matrix td.first.last.bottom { box-shadow: inset 5px -1.5px 0 -3.5px #b0b0b0, inset -5px -1.5px 0 -3.5px #b0b0b0; }
 .numbers-matrix td.first.last.top.bottom { box-shadow: inset 5px 1.5px 0 -3.5px #b0b0b0, inset -5px 1.5px 0 -3.5px #b0b0b0, inset 5px -1.5px 0 -3.5px #b0b0b0, inset -5px -1.5px 0 -3.5px #b0b0b0; }
-/* Circle notation */
-.numbers-circles { display: flex; flex-wrap: wrap; gap: 4px 6px; max-width: 440px; margin: 2px 0 4px; }
-.numbers-circle { display: flex; flex-direction: column; align-items: center; width: 50px; cursor: default; }
-.numbers-circle svg { display: block; }
-.numbers-circle .rim { fill: none; stroke: #9a9a9a; stroke-width: 1.4; }
-.numbers-circle .fill { fill-opacity: 0.9; }
-.numbers-circle .phase-under { stroke: rgba(0, 0, 0, 0.7); stroke-width: 4; stroke-linecap: round; }
-.numbers-circle .phase { stroke: #f2f2f2; stroke-width: 2; stroke-linecap: round; }
-.numbers-circle-label { font-family: var(--font-mono, monospace); font-size: 10px; color: var(--text-secondary); }
+.numbers-state-as { margin-bottom: 0; }
+.numbers-switch button:disabled { opacity: 0.4; cursor: not-allowed; }

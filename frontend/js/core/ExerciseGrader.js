@@ -89,8 +89,9 @@ const byName = (store, kind, name) => store.list(kind).find(d => d.name === name
 /** Labels on the nodes of each type in `spec` match it exactly (as multisets). */
 function nodesMatch(doc, spec) {
   if (!spec) return true;
+  const d = typeof doc.unfolded === 'function' ? doc.unfolded().doc : doc;     // what is in folded boxes counts
   for (const [type, labels] of Object.entries(spec)) {
-    const have = [...doc.nodes.values()].filter(n => n.type.key === type).map(n => n.label).sort();
+    const have = [...d.nodes.values()].filter(n => n.type.key === type).map(n => n.label).sort();
     if (JSON.stringify(have) !== JSON.stringify([...labels].sort())) return false;
   }
   return true;

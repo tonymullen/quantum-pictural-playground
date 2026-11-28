@@ -27,7 +27,8 @@ export function derivedDiagram(circuit) {
     DocumentStore.add(diagram);
   }
   if (!circuit._diagramSync) {
-    circuit._diagramSync = () => {
+    circuit._diagramSync = (_c, what) => {
+      if (what === 'view') return;                    // only which bookmark is shown changed
       const d = DocumentStore.list('diagram').find(x => x.derivedFrom === circuit.id);
       if (!d) return;
       if (d.name !== `${circuit.name} · diagram`) {

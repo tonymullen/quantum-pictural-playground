@@ -21,7 +21,9 @@ import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
 import { rulesFor, applyRewrite } from '../js/editors/DiagramEditor/Rewrites.js';
-import CircuitDocument from '../js/editors/CircuitEditor/CircuitDocument.js';
+import CircuitDocument, { subCircuit, copyCells } from '../js/editors/CircuitEditor/CircuitDocument.js';
+import { circleGrid } from '../js/editors/AmplitudeViewer/AmplitudeViewer.js';
+import { subjectOf, bookmarkName } from '../js/editors/Subject.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
@@ -37,6 +39,11 @@ import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoeffic
 import { gradeExercise } from '../js/core/ExerciseGrader.js';
 import { niceReal, niceComplex, niceMatrix, nicePhase, phaseDegrees } from '../js/core/NiceNumbers.js';
 import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
+import { foldRegion, unfoldBox, unfoldAll, isFolded } from '../js/editors/DiagramEditor/Fold.js';
+import TikzContext, { textToLatex } from '../js/export/TikzContext.js';
+import { diagramSource, matrixSource, quantikz, niceToLatex, THEMES } from '../js/export/Sources.js';
+import { jpegToPdf } from '../js/export/Pdf.js';
+import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../js/workbooks/ShareLink.js';
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
 const out = document.getElementById('out');
@@ -2505,6 +2512,379 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   for (let i = 1; i < 3; i++) q.setRelation(i, '=');
   q.setNote(1, 'copy');
   assert(!q.goalStatus().solved && /D₃/.test(q.goalStatus().message), 'A step that slides f still needs its rule');
+}
+
+// === CS1: The matrix of some of a circuit's gates ===
+{
+  log('\nCS1: The matrix of some of a circuit\'s gates');
+  const c = new CircuitDocument('cs', 3);
+  c.setCell(0, 0, { gate: 'H' }); c.setCell(0, 2, { gate: 'X' });
+  c.setCell(1, 0, { gate: 'ctrl' }); c.setCell(1, 1, { gate: 'X' });
+  c.setCell(2, 2, { gate: 'Z' });
+  const H = Tensor.fromRows([[[1 / Math.SQRT2, 0], [1 / Math.SQRT2, 0]], [[1 / Math.SQRT2, 0], [-1 / Math.SQRT2, 0]]]);
+  const one = subCircuit(c, [{ t: 0, q: 0 }]);
+  assert(one && one.qubits.join() === '0' && one.circuit.nQubits === 1 && Tensor.equal(circuitTensor(one.circuit), H), 'One H: its 2 × 2 matrix, on qubit 0 alone');
+  const cnot = subCircuit(c, [{ t: 1, q: 1 }]);
+  assert(cnot && cnot.grew && cnot.qubits.join() === '0,1' && circuitTensor(cnot.circuit).rows === 4
+    && circuitTensor(cnot.circuit).get(3, 2)[0] === 1, 'A CNOT\'s target brings its control: the 4 × 4 CNOT');
+  const hx = subCircuit(c, [{ t: 0, q: 0 }, { t: 0, q: 2 }]);
+  assert(hx && hx.qubits.join() === '0,2' && hx.steps.join() === '0' && circuitTensor(hx.circuit).rows === 4, 'H on q0 and X on q2: a 4 × 4 map on just those two qubits');
+  const two = subCircuit(c, [{ t: 0, q: 2 }, { t: 2, q: 2 }]);
+  const ZX = Tensor.fromRows([[[0, 0], [1, 0]], [[-1, 0], [0, 0]]]);
+  assert(two && two.steps.join() === '0,2' && Tensor.equal(circuitTensor(two.circuit), ZX), 'X then Z on one wire: Z·X, composed in circuit order');
+  assert(subCircuit(c, [{ t: 0, q: 1 }]) === null, 'An empty cell selects nothing');
+  const before = CircuitDocument.prototype && new CircuitDocument('x', 1).id;
+  subCircuit(c, [{ t: 0, q: 0 }]);
+  assert(new CircuitDocument('y', 1).id === `circ-${+before.split('-')[1] + 1}`, 'A selection does not use up a circuit id');
+  c.clearCells([{ t: 0, q: 0 }, { t: 0, q: 2 }]);
+  assert(c.columns.length === 2 && c.undo() && c.cell(0, 0) && c.cell(0, 2), 'Clearing several cells is one undo step');
+}
+
+// === BM1: Bookmarks π_n — the state partway through a circuit ===
+{
+  log('\nBM1: Bookmarks π_n — the state partway through a circuit');
+  const c = new CircuitDocument('bm', 2);
+  c.setInput(0, '0'); c.setInput(1, '0');
+  c.setCell(0, 0, { gate: 'H' }); c.setCell(1, 0, { gate: 'ctrl' }); c.setCell(1, 1, { gate: 'X' });
+  assert(c.addBookmark(1) === 1 && c.shownBookmark === 1 && bookmarkName(1) === 'π₁' && bookmarkName(12) === 'π₁₂', 'Adding π₁ shows it');
+  const s1 = circuitTensor(c.stateAt(1)), r = 1 / Math.SQRT2;
+  assert(s1.cols === 1 && Math.abs(s1.get(0, 0)[0] - r) < 1e-12 && Math.abs(s1.get(2, 0)[0] - r) < 1e-12 && Math.abs(s1.get(3, 0)[0]) < 1e-12, 'π₁ after H: (|00⟩ + |10⟩)/√2, before the CNOT');
+  const subj = subjectOf(c, null);
+  assert(subj.bookmark === 1 && /π₁/.test(subj.what), 'The views show the shown bookmark: ' + subj.what);
+  c.insertCell(0, 1, { gate: 'X' });
+  assert(c.bookmarks.join() === '2' && c.shownBookmark === 2, 'A step inserted before it: π₁ becomes π₂, still after the H');
+  c.setCell(c.columns.length, 1, { gate: 'Z' });
+  assert(c.bookmarks.join() === '2', 'A step added at the end leaves it where it is');
+  c.setCell(0, 1, null);
+  assert(c.bookmarks.join() === '1' && c.shownBookmark === 1, 'Its step removed before it: back to π₁');
+  c.setCell(0, 0, null);
+  assert(c.bookmarks.join() === '0', 'The step it followed removed: it follows the step before (here, the inputs)');
+  c.moveBookmark(0, 2);
+  assert(c.bookmarks.join() === '2' && c.shownBookmark === 2, 'Moving a bookmark (the shown one stays shown)');
+  c.undo();
+  assert(c.bookmarks.join() === '0', 'Moving it is an undo step');
+  c.showBookmark(null);
+  assert(c.shownBookmark === null && subjectOf(c, null).bookmark === undefined, 'Showing the output again');
+  const json = c.toJSON(); json.shownBookmark = 0;
+  const d = CircuitDocument.fromJSON(json);
+  assert(d.bookmarks.join() === '0' && d.shownBookmark === 0, 'Bookmarks are saved with the circuit');
+  c.removeBookmark(0);
+  assert(c.bookmarks.length === 0, 'Removing a bookmark');
+  const n0 = new CircuitDocument('x', 1).id;
+  c.stateAt(1);
+  assert(new CircuitDocument('y', 1).id === `circ-${+n0.split('-')[1] + 1}`, 'A bookmark\'s state uses up no circuit id');
+}
+
+// === CV1: Circle notation fills its panel with a rectangle ===
+{
+  log('\nCV1: Circle notation fills its panel with a rectangle');
+  const shape = (N, W, H) => { const g = circleGrid(N, W, H); return `${g.cols}×${g.rows}`; };
+  assert(shape(8, 800, 120) === '8×1', '8 states in a wide, short panel: one row of 8');
+  assert(shape(8, 120, 800) === '1×8', '…in a tall, narrow one: a column of 8');
+  assert(shape(16, 500, 600) === '4×4', '16 in a squarish panel: 4 × 4');
+  assert(shape(64, 900, 300) === '16×4', '64 in a 3:1 panel: 16 × 4');
+  assert(shape(256, 600, 600) === '16×16', '256 in a square: 16 × 16');
+  const g = circleGrid(32, 640, 400);
+  assert(g.cols * g.rows === 32 && Number.isInteger(Math.log2(g.cols)), 'Always a full rectangle, a power of two wide');
+}
+
+// === CP1: Copying and pasting gates ===
+{
+  log('\nCP1: Copying and pasting gates');
+  const a = new CircuitDocument('a', 3);
+  a.setCell(0, 0, { gate: 'H' }); a.setCell(1, 1, { gate: 'ctrl' }); a.setCell(1, 2, { gate: 'X' }); a.setCell(2, 0, { gate: 'P', param: 'π/8' });
+  const frag = copyCells(a, [{ t: 1, q: 2 }, { t: 2, q: 0 }]);
+  assert(frag && frag.count === 3 && frag.steps.length === 2 && frag.top === 0 && frag.height === 3, 'Copying a CNOT target and a phase gate: the CNOT comes whole, 3 cells over 2 steps');
+  const b = new CircuitDocument('b', 2);
+  b.setCell(0, 0, { gate: 'Z' });
+  const placed = b.pasteCells(frag, 1, 0);
+  assert(b.nQubits === 3 && b.columns.length === 3 && placed.length === 3, 'Pasted into a 2-qubit circuit: it grows to 3 qubits, 2 new steps');
+  assert(b.cell(1, 1).gate === 'ctrl' && b.cell(1, 2).gate === 'X' && b.cell(2, 0).param === 'π/8', 'Each cell lands where it was relative to the others, phases kept');
+  assert(b.undo() && b.nQubits === 2 && b.columns.length === 1, 'A paste is one undo step (the added qubit too)');
+  const one = copyCells(a, [{ t: 0, q: 0 }]);
+  a.pasteCells(one, 1, 2);
+  assert(a.cell(1, 2).gate === 'H' && a.columns.length === 4, 'Pasting an H after step 1, on qubit 2: a new step 2');
+  a.pasteCells(frag, a.columns.length, 2);
+  assert(a.nQubits === 3 && a.cell(a.columns.length - 2, 2).gate === 'X' && a.cell(a.columns.length - 1, 0).gate === 'P', 'Pasted from qubit 2, it would hang off the bottom: moved up to fit');
+  frag.steps[0][1].cell.gate = 'Y';
+  assert(a.cell(a.columns.length - 2, 2).gate === 'X' && copyCells(a, [{ t: 0, q: 0 }]).steps[0][0].cell !== a.cell(0, 0), 'Pasted cells are copies');
+}
+
+// === GR1: Grouping steps into one gate ===
+{
+  log('\nGR1: Grouping steps into one gate');
+  const c = new CircuitDocument('grover', 2);
+  const fill = (t, g) => { c.setCell(t, 0, { gate: g }); c.setCell(t, 1, { gate: g }); };
+  fill(0, 'H'); fill(1, 'X'); c.setCell(2, 0, { gate: 'ctrl' }); c.setCell(2, 1, { gate: 'Z' }); fill(3, 'X'); fill(4, 'H');
+  const before = circuitTensor(c);
+  const g = c.groupSteps(1, 3);
+  assert(g && g.start === 1 && g.end === 3 && g.collapsed && g.label === 'G1', 'Steps 2–4 grouped, collapsed, labelled G1');
+  assert(Tensor.equal(circuitTensor(c), before), 'Grouping changes only the drawing: the circuit means the same');
+  assert(c.groupAt(2) === c.group(g.id) && c.groupAt(0) === null && c.groupQubits(g).join() === '0,1' && c.groupCells(g).length === 6, 'Which steps, qubits and cells it holds');
+  c.renameGroup(g.id, 'D');
+  assert(c.group(g.id).label === 'D', 'Renamed D');
+  c.insertCell(0, 0, { gate: 'Z' });
+  assert(c.group(g.id).start === 2 && c.group(g.id).end === 4, 'A step inserted before it: the group moves with its steps');
+  c.insertCell(3, 1, { gate: 'S' });
+  assert(c.group(g.id).end === 5, 'A step inserted inside it (expanded) joins it');
+  c.setCell(3, 1, null);
+  assert(c.group(g.id).start === 2 && c.group(g.id).end === 4, 'That step removed: back to 3 steps');
+  c.setCollapsed(g.id, false);
+  const undos = c._undoStack.length;
+  assert(!c.group(g.id).collapsed && c._undoStack.length === undos, 'Expanding is not an undo step');
+  c.renameGroup(g.id, 'Diffuse'); c.undo();
+  assert(c.group(g.id).label === 'D' && !c.group(g.id).collapsed, 'Undo takes back the rename, and keeps it expanded');
+  const g2 = c.groupSteps(4, 5);
+  assert(c.groups.length === 1 && g2.start === 2 && g2.end === 5 && g2.label === 'D', 'Grouping over a group takes it in (keeping its label)');
+  const d = CircuitDocument.fromJSON(c.toJSON());
+  assert(d.groups.length === 1 && d.groups[0].label === 'D' && d.groups[0].end === 5, 'Groups are saved with the circuit');
+  c.clearCells(c.groupCells(c.groups[0]));
+  assert(c.groups.length === 0, 'Deleting all its gates removes the group');
+  c.undo(); c.ungroup(c.groups[0].id);
+  assert(c.groups.length === 0 && c.columns.length === 6, 'Ungrouping leaves the gates');
+}
+
+// === GR2: Controlling a group, and gates beside it ===
+{
+  log('\nGR2: Controlling a group, and gates beside it');
+  const c = new CircuitDocument('cg', 3);
+  // a "diffusion" on qubits 1–2: H H · X X · CZ · X X · H H
+  const both = (t, g) => { c.setCell(t, 1, { gate: g }); c.setCell(t, 2, { gate: g }); };
+  both(0, 'H'); both(1, 'X'); c.setCell(2, 1, { gate: 'ctrl' }); c.setCell(2, 2, { gate: 'Z' }); both(3, 'X'); both(4, 'H');
+  const g = c.groupSteps(0, 4);
+  assert(g.q0 === 1 && g.q1 === 2, 'The group covers just qubits 1–2');
+  const D = circuitTensor(subCircuit(c, c.groupCells(g)).circuit);
+  c.placeBesideGroup(g.id, 0, { gate: 'ctrl' });
+  assert(c.groupControls(c.group(g.id)).map(x => x.q).join() === '0' && c.columns.every(col => col[0] && col[0].gate === 'ctrl'),
+    'A control dropped beside it goes on every one of its steps');
+  // the whole circuit is now |0⟩⟨0| ⊗ 1 + |1⟩⟨1| ⊗ D
+  const U = circuitTensor(c), I4 = Tensor.identity(4);
+  let ok = true;
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
+    const want = (i < 4) !== (j < 4) ? [0, 0] : i < 4 ? I4.get(i, j) : D.get(i - 4, j - 4);
+    if (C.abs(C.sub ? C.sub(U.get(i, j), want) : [U.get(i, j)[0] - want[0], U.get(i, j)[1] - want[1]]) > 1e-9) ok = false;
+  }
+  assert(ok, 'The group became a controlled operation: |0⟩⟨0| ⊗ 1 + |1⟩⟨1| ⊗ D');
+  assert(c.groupCells(c.group(g.id)).length === 15 && c.groupBeside(c.group(g.id)).length === 0, 'Its cells: its 10 gates and its control on each of its 5 steps, nothing beside it');
+  let threw = '';
+  try { c.placeBesideGroup(g.id, 0, { gate: 'H' }); } catch (e) { threw = e.message; }
+  assert(/controlled/.test(threw), 'A gate beside a controlled group is refused (it would be controlled too): ' + threw);
+  c.addQubit();
+  c.moveGroupControl(g.id, 0, 3);
+  assert(c.groupControls(c.group(g.id)).map(x => x.q).join() === '3' && !c.cell(0, 0), 'Moving the control to another qubit');
+  c.uncontrolGroup(g.id, 3);
+  assert(c.groupControls(c.group(g.id)).length === 0 && c.columns.length === 5, 'Taking the control off');
+  const pos = c.placeBesideGroup(g.id, 0, { gate: 'H' });
+  assert(pos.length === 1 && pos[0].t === 0 && c.groupBeside(c.group(g.id)).length === 1, 'An H beside it goes on its first step without a control (step 1)');
+  threw = '';
+  try { c.placeBesideGroup(g.id, 3, { gate: 'ctrl' }); } catch (e) { threw = e.message; }
+  assert(/beside the group/.test(threw), 'With a gate beside it, a control is refused (that gate would be controlled): ' + threw);
+  c.removeQubit(0);
+  assert(c.group(g.id) && c.group(g.id).q0 === 0 && c.group(g.id).q1 === 1, 'Removing a qubit above it moves the group up');
+}
+
+// === GR3: Moving groups; copying and pasting them ===
+{
+  log('\nGR3: Moving groups; copying and pasting them');
+  const c = new CircuitDocument('mv', 3);
+  c.setCell(0, 0, { gate: 'Z' });
+  c.setCell(1, 1, { gate: 'H' }); c.setCell(2, 1, { gate: 'ctrl' }); c.setCell(2, 2, { gate: 'X' }); c.setCell(3, 1, { gate: 'H' });
+  c.setCell(4, 0, { gate: 'S' });
+  const g = c.groupSteps(1, 3, 'B');
+  const T0 = circuitTensor(c);
+  assert(c.moveGroup(g.id, 5) && c.group(g.id).start === 2 && c.group(g.id).end === 4 && c.cell(1, 0).gate === 'S', 'Dragged to the end: its 3 steps move after the S');
+  c.undo();
+  assert(c.group(g.id).start === 1 && Tensor.equal(circuitTensor(c), T0), 'Undo puts it back');
+  c.moveGroup(g.id, 0);
+  assert(c.group(g.id).start === 0 && c.cell(3, 0).gate === 'Z', 'Dragged to the front');
+  c.undo();
+  c.moveGroup(g.id, null, -1);
+  assert(c.group(g.id).q0 === 0 && c.cell(2, 0).gate === 'ctrl' && c.cell(2, 1).gate === 'X', 'Moved up a qubit (q0 is free in its steps)');
+  c.undo();
+  c.placeBesideGroup(g.id, 0, { gate: 'T' });
+  let threw = '';
+  try { c.moveGroup(g.id, null, -1); } catch (e) { threw = e.message; }
+  assert(/Qubit 0 already/.test(threw), 'With a T beside it on q0, moving it up is refused: ' + threw);
+  c.undo();
+  threw = '';
+  try { c.moveGroup(g.id, null, 2); } catch (e) { threw = e.message; }
+  assert(/not enough qubits/.test(threw), 'Moving it off the bottom is refused');
+  c.addQubit();
+  c.moveGroup(g.id, null, 1);
+  assert(c.group(g.id).q0 === 2 && c.group(g.id).q1 === 3 && c.cell(2, 2).gate === 'ctrl' && c.cell(2, 3).gate === 'X' && !c.cell(1, 1), 'Moved down a qubit: its gates go with it');
+  c.undo(); c.removeQubit(3);
+  // copy the group (and the Z before it), paste at the end
+  const frag = copyCells(c, [{ t: 0, q: 0 }, ...c.groupCells(c.group(g.id))]);
+  assert(frag.groups.length === 1 && frag.groups[0].s0 === 1 && frag.groups[0].s1 === 3 && frag.groups[0].label === 'B', 'Copying its steps copies the group');
+  c.pasteCells(frag, c.columns.length, 0);
+  const pg = c.groups.find(x => x.id !== g.id);
+  assert(c.groups.length === 2 && pg && pg.start === 6 && pg.end === 8 && pg.q0 === 1 && pg.q1 === 2 && pg.label === 'B′', 'Pasted: a second group, B′, on the pasted steps');
+  c.undo();
+  assert(c.groups.length === 1 && c.columns.length === 5, 'Undo takes back the paste and its group');
+  const part = copyCells(c, [{ t: 1, q: 1 }]);
+  assert(part.groups.length === 0, 'Copying only part of a group copies just the gates');
+  threw = '';
+  const h = c.groupSteps(4, 4, 'S1');
+  try { c.moveGroup(h.id, 2); } catch (e) { threw = e.message; }
+  assert(/not inside it/.test(threw), 'A group cannot be dropped inside another one: ' + threw);
+}
+
+// === FO1: Folding nodes into a box, and unfolding it ===
+{
+  log('\nFO1: Folding nodes into a box, and unfolding it');
+  // two columns: on the left a lone X(π/2); on the right Z(π/2) · H · X(π), each open at both ends
+  const make = () => {
+    const d = new DiagramDocument('fold');
+    const left = addN(d, NT.X_SPIDER, 100, 220, { label: 'π/2' });
+    const a = addN(d, NT.Z_SPIDER, 300, 300, { label: 'π/2' }), h = addN(d, NT.HADAMARD || NT.H_BOX || Object.values(NT).find(t => t.shape === 'box'), 300, 220), b = addN(d, NT.X_SPIDER, 300, 140, { label: 'π' });
+    w(d, a, 0, h, 0); w(d, h, 0, b, 0);
+    return { d, left, a, h, b };
+  };
+  const T = d => contractIR(d.toIR()).tensor;
+  const { d, a, h, b } = make();
+  const T0 = T(d), before = DiagramDocument.fromJSON(d.toJSON());
+  const box = foldRegion(d, [a.id, h.id]);
+  assert(isFolded(box) && box.label === 'F1' && box.inputs === 1 && box.outputs === 1 && d.nodes.size === 3, 'Z(π/2) and H fold into one box F1 with 1 input and 1 output');
+  assert(d.wires.length === 1 && d.wires[0].fromNodeId === box.id && d.wires[0].toNodeId === b.id, 'Wired as they were: F1 into the X(π)');
+  assert(Tensor.equal(T(d), T0), 'It means what is folded into it: the same map');
+  assert(checkStep(before.toIR(), d.toIR(), '=').status === 'ok', 'A proof step that folds is an equality');
+  const back = unfoldBox(d, box);
+  assert(back.length === 2 && d.nodes.size === 4 && Tensor.equal(T(d), T0), 'Unfolding puts the two nodes back, wired the same');
+  // a box on the boundary, beside another column: its open legs keep their place
+  const m = make();
+  const T1 = T(m.d);
+  const col = foldRegion(m.d, [m.a.id, m.h.id, m.b.id]);
+  assert(col.inputs === 1 && col.outputs === 1 && Tensor.equal(T(m.d), T1), 'Folding a whole column with open legs: the open legs keep their order beside the other column');
+  // nested: fold F1 with the X(π) into F2
+  const n = make();
+  const f1 = foldRegion(n.d, [n.a.id, n.h.id]);
+  const f2 = foldRegion(n.d, [f1.id, n.b.id]);
+  assert(f2.label === 'F2' && f2.definition.nodes.some(x => x.definition), 'A folded box can be folded again (F2 holds F1)');
+  const u = unfoldAll(n.d);
+  assert(![...u.doc.nodes.values()].some(isFolded) && u.doc.nodes.size === 4 && Tensor.equal(T(n.d), T0.rows ? T(make().d) : T0), 'Unfolding all the way down: 4 nodes again, the same map');
+  assert(n.d.nodes.has(f2.id) && n.d.nodes.size === 2, '…without touching the diagram itself');
+  // kept in workbooks, and copied with the box
+  const j = DiagramDocument.fromJSON(n.d.toJSON());
+  const jb = [...j.nodes.values()].find(isFolded);
+  assert(jb && jb.label === 'F2' && Tensor.equal(T(j), T(n.d)), 'Saved and loaded: the box keeps what is folded into it');
+  const frag = copyFragment(n.d, [f2.id]);
+  const e = new DiagramDocument('paste');
+  pasteFragment(e, frag, 0, 0);
+  assert(isFolded([...e.nodes.values()][0]), 'Copy and paste keeps it folded');
+  // the IR points what came from inside the box at the box
+  const ir = n.d.toIR();
+  assert([...ir.nodes.values()].some(x => x.provenance && x.provenance.elementId === f2.id), 'What comes from inside points at the box (for hover-linking)');
+  // thick: a folded thick piece is a thick box
+  const t = new DiagramDocument('thick');
+  const z1 = addN(t, NT.Z_SPIDER, 200, 300, { label: 'π/2' }), z2 = addN(t, NT.Z_SPIDER, 200, 200, { label: 'π/4' });
+  z1.thick = true; z2.thick = true; w(t, z1, 0, z2, 0);
+  const Tt = T(t);
+  const tb = foldRegion(t, [z1.id, z2.id]);
+  assert(tb.thick && Tensor.equal(T(t), Tt), 'Folding thick (doubled) nodes gives a thick box, the same process');
+}
+
+// === EX1: Export — LaTeX and PDF ===
+{
+  log('\nEX1: Export — LaTeX and PDF');
+  assert(niceToLatex('1/√2') === '\\frac{1}{\\sqrt{2}}' && niceToLatex('−i/2') === '-\\frac{i}{2}' && niceToLatex('1/(2√2)') === '\\frac{1}{2\\sqrt{2}}'
+    && niceToLatex('1/2 + i/2') === '\\frac{1}{2} + \\frac{i}{2}' && niceToLatex('√3/2') === '\\frac{\\sqrt{3}}{2}' && niceToLatex('0.3 − 0.1i') === '0.3 - 0.1i',
+    'Numbers as the Numbers Editor writes them, in LaTeX (1/√2 → \\frac{1}{\\sqrt{2}}, …)');
+  assert(textToLatex('π/2') === '$\\pi /2$' && textToLatex('|01⟩') === '$|01\\rangle$', 'Labels in LaTeX: π/2, |01⟩');
+  // Quantikz
+  const bell = new CircuitDocument('bell', 2);
+  bell.setInput(0, '0'); bell.setInput(1, '0');
+  bell.setCell(0, 0, { gate: 'H' }); bell.setCell(1, 0, { gate: 'ctrl' }); bell.setCell(1, 1, { gate: 'X' }); bell.setCell(2, 1, { gate: 'measure' });
+  const qk = quantikz(bell, '\\columnwidth');
+  assert(/\\lstick\{\$\|0\\rangle\$\} & \\gate\{H\} & \\ctrl\{1\}/.test(qk) && /\\targ\{\}/.test(qk) && /\\meter\{\}/.test(qk) && /\\setwiretype\{c\}/.test(qk)
+    && /\\resizebox\{\\columnwidth\}/.test(qk), 'A Bell circuit with a measurement in Quantikz: \\gate{H}, \\ctrl{1}, \\targ{}, \\meter{}, then a classical wire');
+  const rows = qk.split('\\begin{quantikz}')[1].split('\\end{quantikz}')[0].split('\\\\');
+  assert(rows.length === 2 && rows.every(r => r.split('&').length === rows[0].split('&').length), 'Every row has the same number of cells');
+  const grp = new CircuitDocument('grp', 3);
+  grp.setCell(0, 1, { gate: 'H' }); grp.setCell(0, 2, { gate: 'H' }); grp.setCell(1, 1, { gate: 'ctrl' }); grp.setCell(1, 2, { gate: 'Z' });
+  const gg = grp.groupSteps(0, 1, 'D');
+  grp.placeBesideGroup(gg.id, 0, { gate: 'ctrl' });
+  const qg = quantikz(grp, '\\textwidth');
+  assert(/\\ctrl\{1\}/.test(qg) && /\\gate\[2\]\{D\}/.test(qg), 'A collapsed, controlled group: one \\gate[2]{D} with its control');
+  // TikZ, drawn from the diagram itself
+  const d = new DiagramDocument('tikz');
+  const z = addN(d, NT.Z_SPIDER, 100, 200, { label: 'π/2' }), hb = addN(d, NT.HADAMARD, 100, 120);
+  w(d, z, 0, hb, 0);
+  const src = diagramSource(d, null);
+  const t = new TikzContext();
+  src.draw(t, THEMES.white);
+  const tikz = t.toTikz({ width: '\\columnwidth', naturalWidth: src.size().w });
+  const opens = (tikz.match(/\{/g) || []).length, closes = (tikz.match(/\}/g) || []).length;
+  assert(/\\begin\{tikzpicture\}/.test(tikz) && /\\fill\[qpp\d+\]/.test(tikz) && /\\draw\[/.test(tikz) && /\$\\pi \/2\$/.test(tikz) && opens === closes,
+    'A diagram in TikZ: filled shapes, stroked wires, the phase π/2 as a label; braces balanced');
+  assert(/\\definecolor\{qpp\d+\}\{HTML\}\{6A9955\}/.test(tikz), 'The Z spider keeps its green');
+  assert(/\\setlength\{\\qppu\}\{[\d.e-]+\\columnwidth\}/.test(tikz), 'Sized to \\columnwidth');
+  const t2 = new TikzContext(); src.draw(t2, THEMES.white);
+  const pt = /\\setlength\{\\qppu\}\{([\d.e-]+)pt\}/.exec(t2.toTikz({ width: '241pt', naturalWidth: 482 }));
+  assert(pt && Math.abs(parseFloat(pt[1]) - 0.5) < 1e-9, 'Sized to 241pt (standalone): the unit is worked out, 241 / 482 = 0.5pt');
+  // amsmath
+  const H = Tensor.fromRows([[[1 / Math.SQRT2, 0], [1 / Math.SQRT2, 0]], [[1 / Math.SQRT2, 0], [-1 / Math.SQRT2, 0]]]);
+  const am = matrixSource(H, ['|0⟩', '|1⟩'], ['⟨0|', '⟨1|'], { title: 'H' }).latex('amsmath');
+  assert(/\\frac\{1\}\{\\sqrt\{2\}\} \\begin\{pmatrix\}/.test(am) && /1 & 1 \\\\\n  1 & -1/.test(am), 'H as amsmath: \\frac{1}{\\sqrt{2}} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}');
+  // PDF
+  const fake = new Uint8Array([0xFF, 0xD8, 1, 2, 3, 0xFF, 0xD9]);
+  const pdf = jpegToPdf(fake, 400, 200);
+  if (typeof pdf.arrayBuffer === 'function') {
+    pdf.arrayBuffer().then(buf => {
+      const b = new Uint8Array(buf), text = new TextDecoder('latin1').decode(b);
+      const xref = +/startxref\n(\d+)/.exec(text)[1];
+      const off1 = +/xref\n0 6\n0000000000 65535 f \n(\d{10})/.exec(text)[1];
+      assert(text.startsWith('%PDF-1.4') && /\/DCTDecode/.test(text) && /MediaBox \[0 0 300 150\]/.test(text)
+        && text.slice(xref, xref + 4) === 'xref' && text.slice(off1, off1 + 7) === '1 0 obj', 'A PDF around the JPEG: the right page size (0.75 pt per px), offsets that point at its objects');
+    });
+  }
+}
+
+// === EX2: Wrapped Quantikz ===
+{
+  log('\nEX2: Wrapped Quantikz');
+  const c = new CircuitDocument('wrap', 2);
+  c.setInput(0, '0'); c.setInput(1, '0');
+  for (let t = 0; t < 6; t++) c.setCell(t, t % 2, { gate: 'H' });
+  c.setCell(1, 0, { gate: 'measure' });
+  const q = quantikz(c, '\\columnwidth', [3]);
+  const envs = q.split('\\begin{quantikz}').length - 1;
+  assert(envs === 2 && /\\resizebox\{\\columnwidth\}\{!\}\{\\vbox\{/.test(q) && /\\vskip/.test(q), 'Wrapped after 3 steps: two quantikz rows, one under the other, scaled together');
+  const rows = q.split('\\begin{quantikz}').slice(1).map(r => r.split('\\end{quantikz}')[0].split('\\\\'));
+  assert(rows.every(r => r.every(l => l.split('&').length === r[0].split('&').length)), 'In each row every wire has the same number of cells');
+  assert(/\\rstick\{\$\\cdots\$\}/.test(rows[0][0]) && /\\lstick\{\$\\cdots\$\}/.test(rows[1][0]), 'The first row ends with ⋯ and the next begins with ⋯');
+  assert(/\\setwiretype\{c\}/.test(rows[1][0]), 'The wire measured in the first row is classical from the second row\'s start');
+  assert(quantikz(c, '\\columnwidth').split('\\begin{quantikz}').length - 1 === 1, 'No breaks: one row, as before');
+}
+
+// === SH1: Sharing a workbook by a link ===
+{
+  log('\nSH1: Sharing a workbook by a link');
+  DocumentStore.clear();
+  const c = DocumentStore.add(new CircuitDocument('Shared Bell', 2));
+  c.setInput(0, '0'); c.setInput(1, '0'); c.setCell(0, 0, { gate: 'H' }); c.setCell(1, 0, { gate: 'ctrl' }); c.setCell(1, 1, { gate: 'X' });
+  derivedDiagram(c);
+  const wb = captureWorkbook({ name: 'Bell ✓ ψ' }, { type: 'leaf', editorType: 'Circuit Editor', state: { docId: c.id } });
+  const T = circuitTensor(c);
+  (async () => {
+    const code = await encodeWorkbook(wb);
+    assert(/^v1\.[\w-]+$/.test(code), 'The workbook as a compressed, URL-safe code (v1.…)');
+    const back = await decodeWorkbook(code);
+    assert(back.name === 'Bell ✓ ψ' && JSON.stringify(back) === JSON.stringify(wb), 'Decoded: the same workbook (names with ✓ and ψ too)');
+    DocumentStore.clear();
+    openWorkbookDocuments(back);
+    const c2 = DocumentStore.list('circuit')[0];
+    assert(c2 && c2.name === 'Shared Bell' && Tensor.equal(circuitTensor(c2), T), 'Opened from the link: the same circuit');
+    const url = await shareURL(wb, 'https://example.org/qpp/index.html');
+    assert(url.startsWith('https://example.org/qpp/index.html#wb=v1.') && sharedFromHash(new URL(url).hash) === code, 'The link: …index.html#wb=v1.…, read back from the address');
+    assert(code.length < JSON.stringify(wb).length / 2, `Compressed: ${code.length} characters for ${JSON.stringify(wb).length} of JSON`);
+    let err = '';
+    try { await decodeWorkbook(code.slice(0, code.length / 2)); } catch (e) { err = e.message; }
+    assert(/damaged|cut short/.test(err), 'A link cut short says so: ' + err);
+    err = '';
+    try { await decodeWorkbook('nonsense'); } catch (e) { err = e.message; }
+    assert(/does not hold a workbook/.test(err), 'Not a workbook link: ' + err);
+    assert(sharedFromHash('#other') === null && sharedFromHash('') === null, 'Other fragments are not shared workbooks');
+  })();
 }
 
 // === Summary ===

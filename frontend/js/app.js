@@ -17,6 +17,10 @@ import DiracEditor from './editors/DiracEditor/DiracEditor.js';
 import CircuitEditor from './editors/CircuitEditor/CircuitEditor.js';
 import EquationEditor from './editors/EquationEditor/EquationEditor.js';
 import NumbersView from './editors/NumbersView/NumbersView.js';
+import AmplitudeViewer from './editors/AmplitudeViewer/AmplitudeViewer.js';
+import ExportEditor from './editors/ExportEditor/ExportEditor.js';
+import { shareURL, decodeWorkbook, sharedFromHash } from './workbooks/ShareLink.js';
+import { openShareDialog } from './ui/ShareDialog.js';
 import WorkbookBrowser from './editors/WorkbookBrowser/WorkbookBrowser.js';
 import ExercisePanel from './editors/ExercisePanel/ExercisePanel.js';
 import LayoutManager from './layout/LayoutManager.js';
@@ -31,6 +35,8 @@ EditorRegistry.register(DiagramEditor);
 EditorRegistry.register(DiracEditor);
 EditorRegistry.register(EquationEditor);
 EditorRegistry.register(NumbersView);
+EditorRegistry.register(AmplitudeViewer);
+EditorRegistry.register(ExportEditor);
 EditorRegistry.register(WorkbookBrowser);
 EditorRegistry.register(ExercisePanel);
 EditorRegistry.register(ClassesPanel);
@@ -42,6 +48,8 @@ const title = el('span', 'app-title', 'Quantum Pictural Playground');
 const workbookEl = el('span', 'app-workbook');
 const saveBtn = el('button', 'wb-btn', 'Save');
 const browseBtn = el('button', 'wb-btn', '▤ Workbooks');
+const shareBtn = el('button', 'wb-btn', '🔗 Share');
+shareBtn.title = 'A link to this workbook: whoever opens it gets their own copy';
 browseBtn.title = 'Open the Workbook Browser in the focused panel';
 const bookLink = el('a', 'wb-btn app-book', '📖 Textbook');
 bookLink.href = 'textbook/index.html'; bookLink.target = '_blank'; bookLink.rel = 'noopener';
@@ -49,7 +57,37 @@ bookLink.title = 'Learning quantum picturalism with the Playground: the textbook
 const classesBtn = el('button', 'wb-btn', '👥 Classes');
 classesBtn.title = 'Join a class, or teach one (opens in the focused panel)';
 const accountEl = el('span', 'app-account');
-bar.append(title, el('span', 'app-sep', '·'), workbookEl, el('span', 'app-spacer'), bookLink, saveBtn, browseBtn, classesBtn, accountEl);
+bar.append(title, el('span', 'app-sep', '·'), workbookEl, el('span', 'app-spacer'), bookLink, shareBtn, saveBtn, browseBtn, classesBtn, accountEl);
+
+/** Share the open workbook by a link (the workbook is inside the link). */
+shareBtn.addEventListener('click', async () => {
+  try {
+    const wb = Session.capture();
+    openShareDialog(await shareURL(wb), { name: wb.name });
+  } catch (e) { console.error(e); alert(`Could not make a link: ${e.message}`); }
+});
+
+/** Open the workbook in a shared link (#wb=…): as a new, unsaved workbook — Save keeps a copy. */
+async function openShared(code) {
+  try {
+    const wb = await decodeWorkbook(code);
+    Session.openJSON(wb, { origin: 'new' });
+  } catch (e) {
+    console.warn('Could not open the shared workbook:', e.message);
+    alert(`Could not open the shared workbook: ${e.message}`);
+  }
+  // the workbook is open now: take it out of the address bar, so a reload does not open it again over your changes
+  history.replaceState(null, '', location.pathname + location.search);
+}
+window.addEventListener('hashchange', () => {
+  const code = sharedFromHash(location.hash);
+  if (!code) return;
+  if (Session.dirty && !confirm('Open the shared workbook? Your unsaved changes to this one will be lost.')) {
+    history.replaceState(null, '', location.pathname + location.search);
+    return;
+  }
+  openShared(code);
+});
 
 /** Show the Workbook Browser (in its panel if one is open, otherwise in the focused panel). */
 function showBrowser() {
@@ -92,6 +130,22 @@ function renderAccount() {
 Account.onChange(renderAccount);
 window.addEventListener('qpp:close-browser', () => layout.closeTransients());
 
+/**
+ * An editor's ⤓ Export: show it in the Export Options editor — the one open,
+ * or a new one beside the panel it came from.
+ */
+window.addEventListener('qpp:export', e => {
+  const areas = [...layout.areas.values()];
+  if (areas.some(a => a.editorType === ExportEditor.typeName)) return;       // it shows the new export itself
+  const owner = e.detail && e.detail.source && e.detail.source.owner;
+  const from = areas.find(a => owner && a.editorInstance === owner) || layout.focusedArea();
+  if (!from) return;
+  const before = new Set(layout.areas.keys());
+  layout.splitArea(from.id, 'horizontal', 0.6);
+  const added = [...layout.areas.values()].find(a => !before.has(a.id));
+  if (added) added.setEditorType(ExportEditor.typeName);
+});
+
 /** Save in place, or — for a demo or a new workbook — ask for a name in the browser. */
 function save() {
   if (Session.canSave) { Session.save().catch(e => console.error(e)); return; }
@@ -126,6 +180,7 @@ const appRoot = document.getElementById('app');
 const layout = new LayoutManager(appRoot, { spec: false });
 Session.attach(layout);
 // Which workbook to start with:
+//   #wb=<code>          a shared workbook (🔗 Share): the workbook itself is in the link
 //   ?demo=<id>          a demo, e.g. ?demo=spider-rules (shareable link)
 //   ?open=<path>.json   a workbook file served with the app (e.g. a test fixture)
 //   otherwise           a new, empty workbook, under the welcome splash
@@ -142,7 +197,10 @@ if (Account.user) progress = connectProgress(Account.baseUrl);
 renderAccount();
 try {
   const file = params.get('open');
-  if (file && /^[\w./-]+\.json$/.test(file) && !file.startsWith('/') && !file.includes('..')) {
+  const shared = sharedFromHash(location.hash);
+  if (shared) {
+    await openShared(shared);
+  } else if (file && /^[\w./-]+\.json$/.test(file) && !file.startsWith('/') && !file.includes('..')) {
     const r = await fetch(file, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`Could not load ${file}`);
     Session.openJSON(await r.json(), { origin: 'new' });

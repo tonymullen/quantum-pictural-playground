@@ -1,0 +1,32 @@
+/* Export Options */
+.export-editor { display: flex; flex-direction: column; height: 100%; overflow: auto; padding: 8px 12px 12px; gap: 8px; color: var(--text-primary); font-size: 12px; box-sizing: border-box; }
+.export-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.export-title { font-weight: 600; font-size: 13px; color: var(--text-bright); }
+.export-dim { color: var(--text-secondary); font-size: 11px; }
+.export-note { color: var(--text-secondary); line-height: 1.5; padding: 12px 0; }
+.export-form { display: flex; flex-direction: column; gap: 6px; }
+.export-row { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
+.export-label { width: 72px; color: var(--text-secondary); flex: none; }
+.export-choice, .export-presets { display: inline-flex; border: 1px solid var(--border-color); border-radius: 3px; overflow: hidden; }
+.export-choice button, .export-presets button { background: none; color: var(--text-secondary); border: none; padding: 3px 9px; font-size: 12px; cursor: pointer; }
+.export-choice button + button, .export-presets button + button { border-left: 1px solid var(--border-color); }
+.export-choice button.on, .export-presets button.on { background: rgba(79, 193, 255, 0.18); color: var(--text-primary); }
+.export-choice button:disabled { opacity: 0.35; cursor: not-allowed; }
+.export-width { width: 72px; }
+.export-editor input[type=number], .export-name { background: var(--bg-primary); color: var(--text-bright); border: 1px solid var(--border-color); border-radius: 3px; padding: 3px 6px; font-size: 12px; }
+.export-name { flex: 1 1 140px; min-width: 80px; font-family: var(--font-mono, monospace); }
+.export-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.export-preview { border: 1px solid var(--border-color); border-radius: 4px; padding: 8px; display: flex; justify-content: center; align-items: center; min-height: 80px; background: rgba(255,255,255,0.02); overflow: auto; flex: 1 1 auto; }
+.export-canvas { display: block; max-width: 100%; height: auto !important; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+.export-canvas.checker { background-image: conic-gradient(#3a3a3a 25%, #2a2a2a 0 50%, #3a3a3a 0 75%, #2a2a2a 0); background-size: 16px 16px; }
+.export-code { width: 100%; min-height: 220px; height: 100%; resize: vertical; background: var(--bg-primary); color: var(--text-bright); border: none; font-family: var(--font-mono, monospace); font-size: 11.5px; line-height: 1.4; white-space: pre; }
+.export-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.export-btn { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 4px 12px; font-size: 12px; cursor: pointer; }
+.export-btn:hover { border-color: var(--accent-dim); }
+.export-btn.primary { background: rgba(79, 193, 255, 0.2); border-color: var(--accent); color: var(--text-bright); }
+.export-status { color: var(--text-secondary); font-size: 11px; line-height: 1.4; }
+.export-error { color: var(--danger); }
+/* the ⤓ Export buttons in other editors */
+.qpp-export-btn { background: none; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 7px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+.qpp-export-btn:hover { border-color: var(--accent-dim); }
+.qpp-export-btn.mini { padding: 0 5px; font-weight: normal; }

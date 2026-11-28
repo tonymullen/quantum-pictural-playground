@@ -328,3 +328,5 @@
   background: var(--bg-primary); border: 1px solid var(--accent); border-radius: var(--radius-sm); outline: none;
 }
 .rename-input.invalid { border-color: var(--danger); }
+.diagram-inspector.locked > :not(.insp-type) { display: none !important; }
+.diagram-tool-btn:disabled { opacity: 0.3; cursor: not-allowed; }
