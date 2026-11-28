@@ -114,16 +114,6 @@
 
 /* An exercise's given steps (its start and its goal): shown, not editable */
 .equation-step-editor { position: relative; }
-.equation-lock {
-  position: absolute; inset: 0; z-index: 20;
-  pointer-events: none;            /* a banner: the diagram under it can still be selected (not edited) */
-  display: flex; align-items: flex-end; justify-content: center;
-}
-.equation-lock-msg {
-  margin-bottom: 12px; padding: 6px 12px; max-width: 80%;
-  font-size: 12px; color: var(--text-bright);
-  background: rgba(37, 37, 38, 0.95); border: 1px solid var(--border-color); border-radius: var(--radius-md);
-}
 .equation-card.locked { border-style: dashed; }
 .equation-summary.goal { color: var(--text-bright); }
 /* Dragging a step left or right */

@@ -546,17 +546,8 @@ export default class EquationEditor {
 
   /** A given step (an exercise's start or goal) is shown but cannot be edited: a cover over its editor. */
   _showLock(locked) {
+    // (the step's caption says "given"; trying to edit it says why it can't be)
     this.editorWrap.classList.toggle('locked-step', locked);
-    if (locked && !this.lockEl) {
-      this.lockEl = document.createElement('div');
-      this.lockEl.className = 'equation-lock';
-      const msg = document.createElement('div');
-      msg.className = 'equation-lock-msg';
-      msg.textContent = 'Given by the exercise — it stays as it is. Select pieces and pick a rewrite to make the next step, or ＋ Step to change a copy by hand.';
-      this.lockEl.appendChild(msg);
-      this.editorWrap.appendChild(this.lockEl);       // a banner: clicks go through to the diagram (selecting, not editing)
-    }
-    if (this.lockEl) this.lockEl.hidden = !locked;
     if (this.stepEditor) {
       const cv = this.stepEditor.canvas;
       if (!!cv.givenStep !== locked) {
