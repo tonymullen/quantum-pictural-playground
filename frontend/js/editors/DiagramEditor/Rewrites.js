@@ -4,6 +4,8 @@
  *   spider fusion        two connected spiders of one colour → one; phases add   (PQP 8.1)
  *   identity             a phase-free spider with one input and one output → a wire
  *   identity box         a Wire node (the identity process 1_A drawn as a box) → a plain wire  (PQP 3.4)
+ *   identity (selection) any selection that equals plain wires on its legs (checked, under the proof's
+ *                        assumptions: V ∘ V† for a unitary V, H ∘ H, …) → those wires
  *   H–H                  two Hadamards in a row → a wire (H is self-inverse)
  *   colour change        Z(α) ↔ X(α) with H on every leg  (and back)            (PQP 9.2)
  *   π-copy               X(π) through Z(α): Z(−α) with X(π) on every other leg  (PQP 9.4)
@@ -18,6 +20,9 @@
  *
  *   rulesFor(doc, ids)              → [{ id, name, ref, ctx }]   (what applies to this selection)
  *   applyRewrite(doc, rule, ctx)    → { ok, relation, scalar?, why?, nodes }   (edits doc; caller records undo)
+ *
+ * A proof step's diagram is checked under its proof's assumptions ("V unitary",
+ * PQP's "for causal Φ"): a rule may use them, and the check after it does.
  */
 import DiagramNode, { NODE_TYPES } from './DiagramNode.js';
 import DiagramWire from './DiagramWire.js';
@@ -28,6 +33,13 @@ import C from '../../core/Complex.js';
 import { checkStep, parsePhaseExpr } from '../../core/ProofCheck.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { scalarLabel } from '../../core/CircuitToIR.js';
+import { copyFragment, pasteFragment, regionBoundary, replaceRegion } from './Fragment.js';
+
+/** What the proof a diagram is a step of assumes about its symbols (e.g. { V: 'unitary' }); none elsewhere. */
+let proofLookup = () => null;
+/** How rewrites find a step's proof (set by the proof editor; keeps this module free of the document store). */
+export function setProofLookup(fn) { proofLookup = fn; }
+const assumptionsOf = doc => { const p = doc && doc.ownerProof ? proofLookup(doc.ownerProof) : null; return (p && p.assumptions) || {}; };
 
 const SPIDERS = new Set(['z-spider', 'x-spider']);
 const isSpider = n => SPIDERS.has(n.type.key);
@@ -175,6 +187,45 @@ const RULES = [
       return wi && wo && wi.fromNodeId !== n.id && wo.toNodeId !== n.id ? { n } : null;
     },
     apply(doc, { n }) { bypass(doc, n); return { nodes: [] }; },
+  },
+  {
+    // Any selection that is the identity on its wires: V ∘ V† with V assumed unitary, an H·H, a snake…
+    id: 'identity-region', name: 'Remove identity', ref: 'the selection equals plain wires on its legs (checked, under the proof\u2019s assumptions)',
+    match(doc, sel) {
+      if (sel.length < 2 || sel.length > 40) return null;
+      const ids = sel.map(n => n.id);
+      const legs = regionBoundary(doc, ids);
+      const k = legs.in.length;
+      if (!k || legs.out.length !== k) return null;
+      if (legs.in.some((l, i) => l.thick !== legs.out[i].thick)) return null;
+      // what is selected, on its own, against k plain wires (input i to output i, left to right)
+      const frag = new DiagramDocument('selection');
+      frag.tensorOrder = doc.tensorOrder;
+      pasteFragment(frag, copyFragment(doc, ids), 0, 0);
+      const wires = new DiagramDocument('identity');
+      wires.tensorOrder = doc.tensorOrder;
+      for (let i = 0; i < k; i++) add(wires, NODE_TYPES.IDENTITY, i * 60, 0, { thick: !!legs.in[i].thick });
+      const assumptions = assumptionsOf(doc);
+      let r;
+      try { r = checkStep(frag.toIR(), wires.toIR(), '=', { assumptions }); } catch { return null; }
+      if (r.status !== 'ok') {
+        try { r = checkStep(frag.toIR(), wires.toIR(), '≈', { assumptions }); } catch { return null; }
+        if (r.status !== 'ok') return null;
+      }
+      // say which assumptions it rests on (V unitary), for the step's note
+      const labels = new Set(sel.map(n => n.label).filter(Boolean));
+      const because = Object.entries(assumptions).filter(([x]) => labels.has(x)).map(([x, a]) => `${x} ${a}`);
+      return { ids, k, thick: legs.in.map(l => !!l.thick), because };
+    },
+    apply(doc, { ids, k, thick }) {
+      const frag = { nodes: thick.map((t, i) => ({ id: `w${i}`, typeKey: 'identity', x: i * 60, y: 0, label: '', inputs: 1, outputs: 1, thick: t || undefined })),
+        wires: [], inputs: thick.map((t, i) => ({ node: i, port: 0, thick: t })), outputs: thick.map((t, i) => ({ node: i, port: 0, thick: t })) };
+      const added = replaceRegion(doc, ids, frag);
+      // a wire joined at both ends is just that wire; one with an open end stays a Wire piece (the diagram's own leg)
+      const kept = [];
+      for (const n of added) { const left = bypass(doc, n); if (left) kept.push(left); }
+      return { nodes: kept };
+    },
   },
   {
     id: 'hh', name: 'Cancel H·H', ref: 'H is self-inverse',
@@ -349,7 +400,10 @@ export function rulesFor(doc, ids) {
   const out = [];
   for (const r of RULES) {
     const ctx = r.match(doc, sel);
-    if (ctx) out.push({ id: r.id, name: r.id === 'colour' && ctx.back ? 'Colour change (remove the H’s)' : r.name, ref: r.ref, ctx });
+    if (!ctx) continue;
+    const name = r.id === 'colour' && ctx.back ? 'Colour change (remove the H’s)'
+      : r.id === 'identity-region' && ctx.because.length ? `${r.name} (${ctx.because.join(', ')})` : r.name;
+    out.push({ id: r.id, name, ref: r.ref, ctx });
   }
   return out;
 }
@@ -365,6 +419,7 @@ export function applyRewrite(doc, rule, ctx = rule.ctx) {
   if (!r) return { ok: false, why: `No rule ${rule.id}` };
   const before = DiagramDocument.copyOf(doc);
   const snapshot = doc._snapshot();
+  const assumptions = assumptionsOf(doc);
   let res;
   try { res = r.apply(doc, ctx) || {}; } catch (e) { doc._restore(snapshot); return { ok: false, why: e.message }; }
   if (res.ok === false) { doc._restore(snapshot); return res; }
@@ -381,9 +436,9 @@ export function applyRewrite(doc, rule, ctx = rule.ctx) {
     }
   } else {
     // Symbols: exact if the checker says so (fusion, colour change, …), else up to a scalar
-    relation = checkStep(before.toIR(), doc.toIR(), '=').status === 'ok' ? '=' : '≈';
+    relation = checkStep(before.toIR(), doc.toIR(), '=', { assumptions }).status === 'ok' ? '=' : '≈';
   }
-  const check = checkStep(before.toIR(), doc.toIR(), relation);
+  const check = checkStep(before.toIR(), doc.toIR(), relation, { assumptions });
   if (check.status !== 'ok') {
     doc._restore(snapshot);
     return { ok: false, why: `This rewrite would change the diagram here (${check.hint || check.status}) — left as it was` };

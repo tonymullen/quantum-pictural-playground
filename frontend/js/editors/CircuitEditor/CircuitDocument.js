@@ -9,6 +9,19 @@
  *              or 'ctrl' (•), 'actrl' (∘), 'swap' (×), 'measure' (after it the wire is classical)
  *       param: phase string for 'P' / 'XP', e.g. "π/8" or a symbol "α"
  *
+ *   bookmarks  step boundaries [0 … columns.length] marked π_n: the state after
+ *              the first n steps (0: the inputs). A bookmark keeps its place
+ *              among the steps as steps are inserted or removed.
+ *   shownBookmark  the bookmark whose state the views show (null: the whole circuit)
+ *   groups     [{ id, start, end, q0, q1, label, collapsed }]: consecutive
+ *              steps start…end, on qubits q0…q1, drawn as one labelled gate
+ *              when collapsed. Only the drawing: the circuit means the same.
+ *              Groups do not overlap; a group keeps its steps as steps come
+ *              and go. Beside a group (on its steps, off its qubits):
+ *                · a control on every one of its steps controls the group —
+ *                  each of its gates (controlGroup)
+ *                · any other cell runs alongside it (placeBesideGroup)
+ *
  * Same document interface as DiagramDocument: onChange/offChange, undo/redo,
  * toIR(), generateDirac(). All edits go through methods that record an undo
  * step and notify listeners. Empty columns are removed automatically.
@@ -36,6 +49,9 @@ export default class CircuitDocument {
     this.inputs = Array(nQubits).fill('open');
     this.outputs = Array(nQubits).fill('open');
     this.columns = [];
+    this.bookmarks = [];
+    this.shownBookmark = null;
+    this.groups = [];
     this.tensorOrder = 'big-endian';   // see IR.TENSOR_ORDERS
     this._undoStack = [];
     this._redoStack = [];
@@ -46,7 +62,8 @@ export default class CircuitDocument {
   /* ---- Observer ---- */
   onChange(fn) { this._listeners.add(fn); }
   offChange(fn) { this._listeners.delete(fn); }
-  _notify() { for (const fn of this._listeners) fn(this); }
+  /** what: 'view' when only which bookmark is shown changed (the circuit itself did not). */
+  _notify(what) { for (const fn of this._listeners) fn(this, what); }
 
   /* ---- Common document interface ---- */
   toIR() {
@@ -78,6 +95,213 @@ export default class CircuitDocument {
 
   /* ---- Reading ---- */
   cell(t, q) { return (this.columns[t] && this.columns[t][q]) || null; }
+
+  /**
+   * The circuit up to bookmark π_at: its first `at` steps, the same inputs,
+   * every output open (so with fixed inputs it is the state π_at). A
+   * throwaway document: not registered, it uses up no id.
+   */
+  stateAt(at) {
+    const n = Math.max(0, Math.min(at, this.columns.length));
+    const c = CircuitDocument.fromJSON({ ...this.toJSON(), columns: this.toJSON().columns.slice(0, n),
+      outputs: Array(this.nQubits).fill('open'), bookmarks: [], shownBookmark: null, groups: [] });
+    _circId--;
+    c.id = `${this.id}-at-${n}`;
+    return c;
+  }
+
+  /* ---- Bookmarks ---- */
+
+  /** Bookmark the boundary `at` (after step at; 0 = the inputs) and show it. */
+  addBookmark(at) {
+    at = Math.max(0, Math.min(at, this.columns.length));
+    if (!this.bookmarks.includes(at)) this._edit(() => { this.bookmarks = [...this.bookmarks, at].sort((a, b) => a - b); });
+    this.showBookmark(at);
+    return at;
+  }
+
+  /** Move a bookmark to another boundary (onto another one: they merge). */
+  moveBookmark(from, to) {
+    to = Math.max(0, Math.min(to, this.columns.length));
+    if (!this.bookmarks.includes(from) || from === to) return from;
+    const shown = this.shownBookmark === from;
+    this._edit(() => {
+      this.bookmarks = [...new Set(this.bookmarks.map(b => (b === from ? to : b)))].sort((a, b) => a - b);
+      if (shown || this.shownBookmark === to) this.shownBookmark = to;
+    });
+    return to;
+  }
+
+  removeBookmark(at) {
+    if (!this.bookmarks.includes(at)) return;
+    this._edit(() => {
+      this.bookmarks = this.bookmarks.filter(b => b !== at);
+      if (this.shownBookmark === at) this.shownBookmark = null;
+    });
+  }
+
+  /* ---- Groups ---- */
+
+  /** The group a step is in, or null. */
+  groupAt(t) { return this.groups.find(g => g.start <= t && t <= g.end) || null; }
+  group(id) { return this.groups.find(g => g.id === id) || null; }
+
+  /**
+   * Group steps start…end into one gate, collapsed (one undo step). Groups it
+   * overlaps are taken into it. @returns the group
+   */
+  groupSteps(start, end, label) {
+    start = Math.max(0, start); end = Math.min(this.columns.length - 1, end);
+    if (end < start) return null;
+    const hit = this.groups.filter(g => g.end >= start && g.start <= end);
+    for (const g of hit) { start = Math.min(start, g.start); end = Math.max(end, g.end); }
+    let n = 1;
+    while (this.groups.some(g => g.label === `G${n}`)) n++;
+    const qs = [];
+    for (let t = start; t <= end; t++) this.columns[t].forEach((c, q) => { if (c) qs.push(q); });
+    for (const h of hit) qs.push(h.q0, h.q1);
+    if (!qs.length) return null;
+    const g = { id: `g${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, start, end,
+      q0: Math.min(...qs), q1: Math.max(...qs),
+      label: label || (hit.length === 1 ? hit[0].label : `G${n}`), collapsed: true };
+    this._edit(() => { this.groups = [...this.groups.filter(x => !hit.includes(x)), g].sort((a, b) => a.start - b.start); });
+    return this.group(g.id);
+  }
+
+  ungroup(id) {
+    if (!this.group(id)) return;
+    this._edit(() => { this.groups = this.groups.filter(g => g.id !== id); });
+  }
+
+  renameGroup(id, label) {
+    const g = this.group(id);
+    if (!g || !label || label === g.label) return;
+    this._edit(() => { this.groups = this.groups.map(x => (x.id === id ? { ...x, label } : x)); });
+  }
+
+  /** Collapse or expand a group: only the drawing, so not an undo step. */
+  setCollapsed(id, collapsed) {
+    const g = this.group(id);
+    if (!g || g.collapsed === !!collapsed) return;
+    this.groups = this.groups.map(x => (x.id === id ? { ...x, collapsed: !!collapsed } : x));
+    this._notify('view');
+  }
+
+  /** The qubits a group covers: [q0, q1]. */
+  groupQubits(g) { return [g.q0, g.q1]; }
+
+  /**
+   * The controls on a group: a control (or anti-control) on a qubit off the
+   * group's, on every one of its steps. [{ q, anti }]
+   */
+  groupControls(g) {
+    const out = [];
+    for (let q = 0; q < this.nQubits; q++) {
+      if (q >= g.q0 && q <= g.q1) continue;
+      const kinds = new Set();
+      for (let t = g.start; t <= g.end; t++) { const c = this.columns[t] && this.columns[t][q]; kinds.add(c ? c.gate : null); }
+      if (kinds.size === 1 && (kinds.has(CONTROL) || kinds.has(ANTI_CONTROL))) out.push({ q, anti: kinds.has(ANTI_CONTROL) });
+    }
+    return out;
+  }
+
+  /** The cells beside a group (on its steps, off its qubits) that are not its controls. [{t, q}] */
+  groupBeside(g) {
+    const ctl = new Set(this.groupControls(g).map(c => c.q)), out = [];
+    for (let t = g.start; t <= g.end; t++) (this.columns[t] || []).forEach((c, q) => {
+      if (c && (q < g.q0 || q > g.q1) && !ctl.has(q)) out.push({ t, q });
+    });
+    return out;
+  }
+
+  /** A group's own cells and its controls, [{t, q}, …] (not the cells beside it). */
+  groupCells(g) {
+    const ctl = new Set(this.groupControls(g).map(c => c.q)), out = [];
+    for (let t = g.start; t <= g.end; t++) (this.columns[t] || []).forEach((c, q) => {
+      if (c && ((q >= g.q0 && q <= g.q1) || ctl.has(q))) out.push({ t, q });
+    });
+    return out;
+  }
+
+  /** Why a control on qubit q could not control group g, or null. */
+  _cannotControl(g, q) {
+    if (q >= g.q0 && q <= g.q1) return 'That qubit is in the group: expand it to put gates in it';
+    for (let t = g.start; t <= g.end; t++) {
+      const col = this.columns[t];
+      if (col[q]) return `Qubit ${q} already has a gate in the group's steps`;
+      if (col.some(c => c && c.gate === MEASURE)) return 'The group measures, and a measurement cannot be controlled';
+    }
+    if (this.groupBeside(g).length) return 'The gates beside the group would be controlled too: move them out of its steps first';
+    return null;
+  }
+
+  /**
+   * Put a cell beside a group, on qubit q (one undo step), moving it from
+   * `from` {t, q} if given. A control or anti-control controls the group:
+   * it goes on every one of its steps. Any other gate goes on a step of the
+   * group with no control or swap (so it is not controlled by accident).
+   * Throws, saying why, when it cannot.
+   * @returns {{t:number, q:number}[]} the cells placed
+   */
+  placeBesideGroup(id, q, cell, from = null) {
+    const g = this.group(id);
+    if (!g) throw new Error('No such group');
+    this._checkQubit(q);
+    const isCtl = cell.gate === CONTROL || cell.gate === ANTI_CONTROL;
+    if (q >= g.q0 && q <= g.q1) throw new Error('That qubit is in the group: expand it to put gates in it');
+    const fromCell = from && this.cell(from.t, from.q);
+    const placed = [];
+    if (isCtl) {
+      const why = this._cannotControl(g, q);
+      if (why && !(fromCell && from.q === q && from.t >= g.start && from.t <= g.end)) throw new Error(why);
+      this._edit(() => {
+        if (fromCell) this.columns[from.t][from.q] = null;
+        for (let t = g.start; t <= g.end; t++) { const c = { gate: cell.gate }; this.columns[t][q] = c; placed.push(c); }
+      });
+    } else {
+      const linked = col => col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
+      let at = -1;
+      for (let t = g.start; t <= g.end && at < 0; t++) {
+        const col = this.columns[t];
+        if ((!col[q] || (fromCell && from.t === t && from.q === q)) && !linked(col)) at = t;
+      }
+      if (at < 0) throw new Error(this.groupControls(g).length
+        ? 'The group is controlled, so a gate beside it would be too: put it before or after the group'
+        : `No room beside the group on qubit ${q}: every step of it is taken there, or has a control or swap`);
+      const c = { ...cell };
+      this._edit(() => {
+        if (fromCell) this.columns[from.t][from.q] = null;
+        this.columns[at][q] = c; placed.push(c);
+      });
+    }
+    return placed.map(c => this._find(c)).filter(Boolean);
+  }
+
+  /** Take a group's control off qubit q (one undo step). */
+  uncontrolGroup(id, q) {
+    const g = this.group(id);
+    if (!g || !this.groupControls(g).some(c => c.q === q)) return;
+    this._edit(() => { for (let t = g.start; t <= g.end; t++) this.columns[t][q] = null; });
+  }
+
+  /** Move a group's control from qubit `from` to qubit `to` (one undo step). */
+  moveGroupControl(id, from, to) {
+    const g = this.group(id);
+    const c = g && this.groupControls(g).find(x => x.q === from);
+    if (!c || from === to) return;
+    this._checkQubit(to);
+    if (to >= g.q0 && to <= g.q1) throw new Error('That qubit is in the group');
+    for (let t = g.start; t <= g.end; t++) if (this.columns[t][to]) throw new Error(`Qubit ${to} already has a gate in the group's steps`);
+    this._edit(() => { for (let t = g.start; t <= g.end; t++) { this.columns[t][to] = this.columns[t][from]; this.columns[t][from] = null; } });
+  }
+
+  /** Show a bookmark's state in the views (null: the whole circuit). Not an undo step. */
+  showBookmark(at) {
+    const v = at !== null && at !== undefined && this.bookmarks.includes(at) ? at : null;
+    if (v === this.shownBookmark) return;
+    this.shownBookmark = v;
+    this._notify('view');
+  }
 
   /* ---- Editing (each call is one undo step) ---- */
 
@@ -152,6 +376,96 @@ export default class CircuitDocument {
 
   removeColumn(t) { this._edit(() => { this.columns.splice(t, 1); }); }
 
+  /**
+   * Paste a fragment from copyCells as new steps before step `at`, its top
+   * row on qubit `top` (one undo step). One that would hang off the bottom
+   * is moved up to fit; qubits are added only when the circuit has fewer
+   * than it needs. @returns {{t:number, q:number}[]} where the pasted cells are
+   */
+  pasteCells(frag, at, top) {
+    if (!frag || !frag.steps.length) return [];
+    if (frag.height > MAX_QUBITS) throw new Error(`It needs ${frag.height} qubits (at most ${MAX_QUBITS})`);
+    top = Math.max(0, Math.min(top, Math.max(this.nQubits, frag.height) - frag.height));
+    const placed = [];
+    this._edit(() => {
+      while (this.nQubits < top + frag.height) {
+        this.nQubits++; this.inputs.push('open'); this.outputs.push('open');
+        for (const col of this.columns) col.push(null);
+      }
+      const cols = frag.steps.map(st => {
+        const col = Array(this.nQubits).fill(null);
+        for (const { dq, cell } of st) { const c = { ...cell }; col[top + dq] = c; placed.push(c); }
+        return col;
+      });
+      this.columns.splice(Math.max(0, Math.min(at, this.columns.length)), 0, ...cols);
+      this._pasted = cols;
+    });
+    // its groups, on the pasted steps — unless it went inside a group already there
+    const cols = this._pasted; this._pasted = null;
+    let added = 0;
+    for (const fg of frag.groups || []) {
+      const s = this.columns.indexOf(cols[fg.s0]), e = this.columns.indexOf(cols[fg.s1]);
+      if (s < 0 || e < s || this.groups.some(o => o.end >= s && o.start <= e)) continue;
+      let n = 1;
+      while (this.groups.some(g => g.label === `G${n}`)) n++;
+      const label = this.groups.some(g => g.label === fg.label) ? `${fg.label}′` : fg.label;
+      this.groups.push({ id: `g${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, start: s, end: e,
+        q0: top + fg.dq0, q1: top + fg.dq1, label: label || `G${n}`, collapsed: fg.collapsed });
+      added++;
+    }
+    if (added) { this.groups.sort((a, b) => a.start - b.start); this._notify(); }
+    return placed.map(c => this._find(c)).filter(Boolean);
+  }
+
+  /**
+   * Move a group (one undo step): its steps to before step `at` (null: they
+   * stay), and its gates and controls dq qubits down (up if negative). What
+   * is beside it stays put. Throws, saying why, when it cannot.
+   * @returns {boolean} whether anything moved
+   */
+  moveGroup(id, at = null, dq = 0) {
+    const g = this.group(id);
+    if (!g) throw new Error('No such group');
+    const len = g.end - g.start + 1;
+    if (at !== null && at >= g.start && at <= g.end + 1) at = null;            // onto itself: no move in time
+    if (at !== null) {
+      at = Math.max(0, Math.min(at, this.columns.length));
+      const other = this.groups.find(o => o !== g && o.start < at && at <= o.end);
+      if (other) throw new Error(`Put it before or after the group “${other.label}”, not inside it`);
+    }
+    const rows = new Set([...Array.from({ length: g.q1 - g.q0 + 1 }, (_, k) => g.q0 + k), ...this.groupControls(g).map(c => c.q)]);
+    if (dq) {
+      for (const q of rows) if (q + dq < 0 || q + dq >= this.nQubits) throw new Error('There are not enough qubits there');
+      for (let t = g.start; t <= g.end; t++) {
+        const col = this.columns[t];
+        for (const q of rows) if (col[q] && !rows.has(q + dq) && col[q + dq]) throw new Error(`Qubit ${q + dq} already has a gate in the group's steps`);
+      }
+    }
+    if (at === null && !dq) return false;
+    this._edit(() => {
+      if (dq) {
+        for (let t = g.start; t <= g.end; t++) {
+          const col = this.columns[t], moving = [...rows].map(q => [q, col[q]]);
+          for (const [q] of moving) col[q] = null;
+          for (const [q, c] of moving) if (c) col[q + dq] = c;
+        }
+        g.q0 += dq; g.q1 += dq;
+      }
+      if (at !== null) {
+        const cols = this.columns.splice(g.start, len);
+        this.columns.splice(at > g.start ? at - len : at, 0, ...cols);
+      }
+    });
+    return true;
+  }
+
+  /** Clear several cells [{t, q}, …] in one undo step. */
+  clearCells(cells) {
+    const live = cells.filter(({ t, q }) => this.cell(t, q));
+    if (!live.length) return;
+    this._edit(() => { for (const { t, q } of live) this.columns[t][q] = null; });
+  }
+
   /** Add a qubit (wire) at position q (default: last). */
   addQubit(q = this.nQubits) {
     if (this.nQubits >= MAX_QUBITS) throw new Error(`At most ${MAX_QUBITS} qubits`);
@@ -160,6 +474,7 @@ export default class CircuitDocument {
       this.inputs.splice(q, 0, 'open');
       this.outputs.splice(q, 0, 'open');
       for (const col of this.columns) col.splice(q, 0, null);
+      for (const g of this.groups) { if (g.q0 >= q) g.q0++; if (g.q1 >= q) g.q1++; }
     });
   }
 
@@ -170,6 +485,7 @@ export default class CircuitDocument {
       this.inputs.splice(q, 1);
       this.outputs.splice(q, 1);
       for (const col of this.columns) col.splice(q, 1);
+      for (const g of this.groups) { if (g.q0 > q) g.q0--; if (g.q1 >= q) g.q1--; }
     });
   }
 
@@ -197,13 +513,26 @@ export default class CircuitDocument {
   /* ---- Undo / Redo ---- */
   toJSON() {
     return { name: this.name, nQubits: this.nQubits, tensorOrder: this.tensorOrder, inputs: [...this.inputs],
-      outputs: [...this.outputs], columns: this.columns.map(c => c.map(x => (x ? { ...x } : null))) };
+      outputs: [...this.outputs], columns: this.columns.map(c => c.map(x => (x ? { ...x } : null))),
+      bookmarks: [...this.bookmarks], shownBookmark: this.shownBookmark, groups: this.groups.map(g => ({ ...g })) };
   }
   _restore(data) {
     this.name = data.name; this.nQubits = data.nQubits;
     this.tensorOrder = data.tensorOrder || 'big-endian';
     this.inputs = [...data.inputs]; this.outputs = [...data.outputs];
     this.columns = data.columns.map(c => c.map(x => (x ? { ...x } : null)));
+    this.bookmarks = (data.bookmarks || []).filter(b => Number.isInteger(b) && b >= 0 && b <= this.columns.length);
+    this.shownBookmark = this.bookmarks.includes(data.shownBookmark) ? data.shownBookmark : null;
+    this.groups = (data.groups || []).filter(g => g && Number.isInteger(g.start) && Number.isInteger(g.end)
+      && g.start >= 0 && g.start <= g.end && g.end < this.columns.length).map(g => {
+      const r = { ...g, collapsed: !!g.collapsed };
+      if (!Number.isInteger(r.q0) || !Number.isInteger(r.q1)) {        // from before groups had qubits
+        const qs = [];
+        for (let t = r.start; t <= r.end; t++) this.columns[t].forEach((c, q) => { if (c) qs.push(q); });
+        r.q0 = qs.length ? Math.min(...qs) : 0; r.q1 = qs.length ? Math.max(...qs) : 0;
+      }
+      return r;
+    });
   }
   pushUndo() {
     this._undoStack.push(JSON.stringify(this.toJSON()));
@@ -213,14 +542,18 @@ export default class CircuitDocument {
   undo() {
     if (!this._undoStack.length) return false;
     this._redoStack.push(JSON.stringify(this.toJSON()));
+    const folded = new Map(this.groups.map(g => [g.id, g.collapsed]));
     this._restore(JSON.parse(this._undoStack.pop()));
+    for (const g of this.groups) if (folded.has(g.id)) g.collapsed = folded.get(g.id);   // collapsing is not an edit
     this._notify();
     return true;
   }
   redo() {
     if (!this._redoStack.length) return false;
     this._undoStack.push(JSON.stringify(this.toJSON()));
+    const folded = new Map(this.groups.map(g => [g.id, g.collapsed]));
     this._restore(JSON.parse(this._redoStack.pop()));
+    for (const g of this.groups) if (folded.has(g.id)) g.collapsed = folded.get(g.id);   // collapsing is not an edit
     this._notify();
     return true;
   }
@@ -228,9 +561,44 @@ export default class CircuitDocument {
   /* ---- Internals ---- */
   _edit(fn, { keepEmpty = -1 } = {}) {
     this.pushUndo();
+    // a bookmark stays just after the step it follows (π_0 stays at the inputs)
+    const anchor = b => (b > 0 ? this.columns[b - 1] : null);
+    const before = this.bookmarks.map(b => ({ b, after: anchor(b), shown: this.shownBookmark === b }));
+    const cols0 = this.columns;
+    const groups0 = this.groups;
+    const spans = groups0.map(g => cols0.slice(g.start, g.end + 1));
     fn();
+    const kept = this.bookmarks;                       // fn may have set bookmarks itself
     // Drop empty steps (except one just inserted on purpose)
     this.columns = this.columns.filter((c, t) => t === keepEmpty || c.some(Boolean));
+    const at = (b, after) => {
+      if (b === 0) return 0;
+      const i = this.columns.indexOf(after);
+      if (i >= 0) return i + 1;
+      // its step went: it follows the nearest earlier step still there
+      for (let k = cols0.indexOf(after) - 1; k >= 0; k--) { const j = this.columns.indexOf(cols0[k]); if (j >= 0) return j + 1; }
+      return 0;
+    };
+    const untouched = kept.length === before.length && kept.every((b, i) => b === before[i].b);
+    if (untouched) {
+      const shown = before.find(x => x.shown);
+      this.bookmarks = [...new Set(before.map(x => at(x.b, x.after)))].sort((a, b) => a - b);
+      if (shown) this.shownBookmark = at(shown.b, shown.after);
+    } else {
+      // bookmarks set by fn: just keep them on the circuit
+      this.bookmarks = [...new Set(kept.map(b => Math.min(b, this.columns.length)))].sort((a, b) => a - b);
+    }
+    if (!this.bookmarks.includes(this.shownBookmark)) this.shownBookmark = null;
+    // a group keeps its steps: from the first of them still there to the last
+    if (this.groups === groups0) {
+      this.groups = groups0.map((g, i) => {
+        const idx = spans[i].map(c => this.columns.indexOf(c)).filter(k => k >= 0);
+        return idx.length ? { ...g, start: Math.min(...idx), end: Math.max(...idx) } : null;
+      }).filter(Boolean);
+    } else this.groups = this.groups.filter(g => g.end < this.columns.length);
+    // a group with nothing left on its own qubits is gone (what was beside it stays)
+    this.groups = this.groups.filter(g => g.q1 >= g.q0 && g.q0 >= 0 && g.q1 < this.nQubits
+      && this.columns.slice(g.start, g.end + 1).some(col => col.some((c, q) => c && q >= g.q0 && q <= g.q1)));
     this._notify();
   }
   _checkQubit(q) {
@@ -239,4 +607,69 @@ export default class CircuitDocument {
   _checkState(s) {
     if (!STATES.includes(s)) throw new Error(`State must be one of ${STATES.join(', ')}`);
   }
+}
+
+/**
+ * The part of a circuit made of some of its cells [{t, q}, …]: a new,
+ * unregistered circuit on just the qubits they touch (in order), its steps
+ * the steps they are in, every wire end open. A control, anti-control or
+ * swap makes its whole step one gate, so a selected cell in such a step
+ * brings the rest of the step with it (a CNOT's target brings its control).
+ * @returns {{ circuit: CircuitDocument, qubits: number[], steps: number[], gates: number, grew: boolean }|null}
+ */
+export function subCircuit(doc, cells) {
+  const { pick, grew } = pickCells(doc, cells);
+  if (!pick.size) return null;
+  const steps = [...pick.keys()].sort((a, b) => a - b);
+  const qubits = [...new Set(steps.flatMap(t => [...pick.get(t)]))].sort((a, b) => a - b);
+  const sub = new CircuitDocument(`${doc.name} · selection`, qubits.length);
+  _circId--;                               // a throwaway: it does not use up a document id
+  sub.id = `${doc.id}-selection`;
+  sub.tensorOrder = doc.tensorOrder;
+  sub.columns = steps.map(t => qubits.map(q => (pick.get(t).has(q) ? { ...doc.columns[t][q] } : null)));
+  const gates = steps.reduce((n, t) => n + pick.get(t).size, 0);
+  return { circuit: sub, qubits, steps, gates, grew };
+}
+
+/**
+ * The cells to take for a selection: t → Set of q, the selected cells plus,
+ * in a step with a control or swap (one gate), the rest of that step.
+ */
+function pickCells(doc, cells) {
+  const pick = new Map();
+  let grew = false;
+  for (const { t, q } of cells) {
+    const col = doc.columns[t];
+    if (!col || !col[q]) continue;
+    if (!pick.has(t)) pick.set(t, new Set());
+    pick.get(t).add(q);
+  }
+  for (const [t, qs] of pick) {
+    const col = doc.columns[t];
+    const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
+    if (!linked) continue;
+    col.forEach((c, q) => { if (c && c.gate !== MEASURE && !qs.has(q)) { qs.add(q); grew = true; } });
+  }
+  return { pick, grew };
+}
+
+/**
+ * Copy some cells [{t, q}, …] as a fragment to paste: its steps in order (the
+ * selected steps, closed up), each a list of { dq, cell } with dq counted
+ * from the topmost qubit used; `top` is that qubit in the source circuit.
+ * A control or swap brings the rest of its step, as in subCircuit.
+ * @returns {{ steps: {dq:number, cell:object}[][], height: number, top: number, count: number }|null}
+ */
+export function copyCells(doc, cells) {
+  const { pick } = pickCells(doc, cells);
+  if (!pick.size) return null;
+  const ts = [...pick.keys()].sort((a, b) => a - b);
+  const top = Math.min(...ts.flatMap(t => [...pick.get(t)]));
+  const bottom = Math.max(...ts.flatMap(t => [...pick.get(t)]));
+  const steps = ts.map(t => [...pick.get(t)].sort((a, b) => a - b).map(q => ({ dq: q - top, cell: { ...doc.columns[t][q] } })));
+  // a group comes too when all of its steps do (as steps of the fragment, rows from its top)
+  const groups = doc.groups.filter(g => { for (let t = g.start; t <= g.end; t++) if (!pick.has(t)) return false; return true; })
+    .map(g => ({ s0: ts.indexOf(g.start), s1: ts.indexOf(g.end), dq0: g.q0 - top, dq1: g.q1 - top, label: g.label, collapsed: g.collapsed }))
+    .filter(g => g.dq0 >= 0 && g.dq1 <= bottom - top);
+  return { steps, height: bottom - top + 1, top, count: steps.reduce((n, st) => n + st.length, 0), groups };
 }

@@ -53,3 +53,11 @@
 .splash-text li b { color: var(--text-bright); font-weight: 600; }
 .splash-hint { margin-top: 14px; font-size: 11px; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; }
 @media (max-width: 560px) { .splash-card { flex-direction: column; } }
+
+/* Share dialog (uses the login dialog's look) */
+.share-dialog { width: min(520px, calc(100vw - 32px)); }
+.share-url { width: 100%; box-sizing: border-box; resize: none; padding: 6px 8px; font: 11.5px/1.35 var(--font-mono); color: var(--text-bright);
+  background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); word-break: break-all; }
+.share-url:focus { outline: none; border-color: var(--accent); }
+.share-long { color: var(--warning); }
+.share-status:empty { display: none; }

@@ -1,0 +1,33 @@
+/* Amplitude Viewer — a state, as circles laid out to fit the panel, or as a list */
+.amp-viewer { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text-primary); font-size: 12px; }
+.amp-bar { display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+.amp-dim { color: var(--text-secondary); font-size: 11px; }
+.amp-what { font-size: 11px; color: var(--text-bright); }
+.amp-what:empty { display: none; }
+.amp-legend { flex: 1 1 200px; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.amp-body { flex: 1; min-height: 0; overflow: hidden; padding: 12px; display: flex; align-items: center; justify-content: center; }
+.amp-note { color: var(--text-secondary); max-width: 440px; text-align: center; line-height: 1.5; }
+.circle-grid { display: block; }
+.circle-grid .bg { fill: rgba(255, 255, 255, 0.03); }
+.circle-grid .rim { fill: none; stroke: #9a9a9a; }
+.circle-grid .fill { fill-opacity: 0.9; }
+.circle-grid .phase-under { stroke: rgba(0, 0, 0, 0.7); stroke-linecap: round; }
+.circle-grid .phase { stroke: #f2f2f2; stroke-linecap: round; }
+.circle-grid .label { fill: var(--text-secondary); font-family: var(--font-mono, monospace); text-anchor: middle; dominant-baseline: middle; }
+.circle-grid .circle-cell:hover .rim { stroke: var(--accent); }
+/* The list: a row per basis state, as the Numbers Editor's "Measuring every qubit" */
+.amp-body.list { display: block; overflow-y: auto; }
+.amp-list { display: flex; flex-direction: column; gap: 3px; max-width: 640px; }
+.amp-row { display: grid; grid-template-columns: minmax(44px, auto) minmax(90px, auto) 1fr 56px 56px; gap: 10px; align-items: center; font-family: var(--font-mono, monospace); }
+.amp-list.mixed .amp-row { grid-template-columns: minmax(44px, auto) 0 1fr 56px 0; }
+.amp-list-head { font-family: inherit; font-size: 10px; color: var(--text-secondary); }
+.amp-label { color: var(--text-secondary); text-align: right; }
+.amp-amp { text-align: right; white-space: nowrap; }
+.amp-track { height: 10px; background: #2a2a2a; border-radius: 2px; overflow: hidden; }
+.amp-fill { display: block; height: 100%; }
+.amp-p, .amp-phase { text-align: right; white-space: nowrap; }
+.amp-phase { color: var(--text-secondary); }
+.amp-row.zero .amp-amp, .amp-row.zero .amp-p { color: var(--text-secondary); opacity: 0.6; }
+.amp-switch { flex: none; }
+.amp-list-head span { text-align: right; }
+.amp-list-head span:nth-child(3) { text-align: left; }

@@ -242,7 +242,7 @@ export default class ProofDocument {
         : 'Not yet: add steps between the given first and last diagrams' };
     }
     if (between < need) {
-      return { solved: false, check, message: `The claim ${claim} is true — now prove it: add ${need === 1 ? 'at least one step' : `at least ${need} steps`} between D${SUB(1)} and D${SUB(n)} (＋ Step), each made by one rule` };
+      return { solved: false, check, message: `The claim ${claim} is true — now prove it: add ${need === 1 ? 'at least one step' : `at least ${need} steps`} between D${SUB(1)} and D${SUB(n)}, each made by one rule — select pieces and pick a rewrite, or ＋ Step to change a copy by hand` };
     }
     if (this.goal.relation === '=' && check.relation !== '=') {
       const loose = this.steps.slice(1).map((st, k) => (st.relation === '≈' ? k + 2 : null)).filter(Boolean);

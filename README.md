@@ -64,12 +64,17 @@ A live demo (front end only, no login) can be found
 - **A workbook** is what you save: its circuits, diagrams and proofs, the links between them, and the panel layout (with each panel's state)
 - **Workbook Browser** — **Demos** (shipped with the app, read-only; in folders: *Textbook ▸ Chapter N ▸ Demos / Exercises* and *Software tour*) and **My Workbooks** in one tree; open, save, save a copy, rename, delete
 - **Demos** open with their own layout; edit freely, then **Save a copy** to keep your changes
+- **🔗 Share** — a link to the open workbook. The whole workbook is inside the link (compressed, in the part after `#`), so it needs no account or server and never passes through one; whoever opens it gets their own unsaved copy
 - **My Workbooks** are saved on the server (MongoDB, `backend/`) when it is running, and in this browser otherwise. Saves from a stale tab are refused rather than overwriting newer work
 
 ### Circuit Editor
 - **Quirk-style circuits** — drag gates onto wires; controls, anti-controls, swaps, phase gates
-- **Live PQP diagram** — each circuit keeps a generated ZX-style diagram (CNOT = spiders joined by a horizontal leg)
+- **Wraps to the panel** — a long circuit fills the panel's width and carries on below, scrolling up and down: each band repeats the qubit labels, with a dashed "continued ↓" rule between bands and arrowheads where the wires leave one band and come back in the next (exports can draw it on one line, or wrapped at a number of steps per row — Quantikz as one row per `quantikz`, stacked and scaled together)
+- **Live PQP diagram** — each circuit keeps a generated ZX-style diagram (CNOT = spiders joined by a horizontal leg). It is view-only — select, hover, frame and move its pieces, but change it through the circuit; to work on it as a diagram, copy it (A, ⌘C) into another diagram, or **Insert diagram…** in a proof
 - **Dirac** — written step by step, e.g. `CNOT (H ⊗ I)|00⟩`, and verified like any diagram
+- **Groups** — collapse a run of steps (a Grover diffusion, an oracle) into one labelled box to save space; expand it to edit it; put a control beside it to make it a controlled operation
+- **Copy and paste** gates (⌘C / ⌘X / ⌘V), within a circuit or into another
+- **Select gates, see their matrix** — click a gate, Shift-click more, or drag a box over several: the Numbers Editor shows the matrix of just those gates, on the qubits they touch
 - **Measurement** — the meter measures a qubit; from then on its wire is classical (a double line), and only controls may sit on it, making their step classically controlled. Outputs can be discarded (⏚). A measuring circuit is a quantum process, so its PQP diagram is **doubled**: thick quantum wires, thin classical ones, white dots for measurements and classical controls — enough for teleportation, which the checker confirms is exactly a wire
 
 ![The GHZ circuit, its generated PQP diagram, and the Dirac expression, verified as equivalent](docs/images/ghz.png)
@@ -81,7 +86,7 @@ A live demo (front end only, no login) can be found
 - **Symbolic diagrams** (boxes f, states ψ, phases α, α+β, 2α−π/2 …) checked by random substitution — a pass is overwhelming evidence, a fail is a definite counterexample
 - **Assumptions** — "for causal Φ", "U unitary", "V an isometry": the checker samples values satisfying them (causality is linear, so a random causal map is a random point of exactly that set)
 - **Sums** Σᵢ over a basis, drawn as in PQP
-- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
+- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider — or **any selection that equals plain wires on its legs**, checked under the proof's assumptions: select V and V† with *V unitary* and one click cancels them, noted *remove identity (V unitary)*), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
 - **Rewrite by copy and paste** — ＋ Step, select the region to rewrite, Cmd+V the replacement (from any diagram or step): wires reconnect in order, and the step is checked
 
 <table><tr>
@@ -96,13 +101,14 @@ A live demo (front end only, no login) can be found
 - **PQP shapes** — boxes with a slanted side and states/effects with a clipped corner, so f, fᵀ, f† and f̄ are drawn (and computed) distinctly: one symbol, transformed
 - **Sliding** — a box slides round a cup or cap (touching it, or along plain Wire pieces, which stay put) and comes out as its transpose, as a single undoable rewrite; afterwards the diagram is tidied: the box clear of the bend and of what comes next on its leg (making room if needed) and the legs far enough apart for it; the box is shown travelling round the bend, turning over as it goes (the same motion as Pull taut's)
 - **Pulling taut** (PQP §4: wires are string, only connectivity matters) — snakes vanish, crossings go, and the boxes riding a wire slide along it into a column; any that went round a bend come out transposed. An animated preview shows the string tightening and the boxes turning as they go round, with a scrubber, then **Apply**. Every result is checked equal to the original first. **Pull just a stretch taut**: select two pieces and press **T**, and only the string between them is pulled (the rest stays as it is). **Insert snake** (**Y**, or ∿): a selected wire gets a cap and a cup — the yanking equation (4.8) read backwards
+- **Folding** — select some nodes and press **B**: they become one named box that means exactly what is folded into it (so folding and unfolding are steps a proof can take); **U** unfolds it
 - **The doubled picture** (PQP ch. 6–8) — thick quantum wires and thin classical ones; doubled generators, general processes, white dots (copy, delete, measure, encode, decoherence) and discard ⏚; strict PQP typing (thin wires in a doubled diagram are classical, so a thin phase spider there is flagged in red); fully checkable in proofs
 - **10 generator types** from ZX-calculus / categorical quantum mechanics:
   Z Spider, X Spider, Hadamard, Morphism box, Cup (η), Cap (ε), Swap (σ),
   State (ψ), Effect, Scalar
 - **Bottom-to-top flow** (PQP convention): inputs from below, outputs above.
   "↑ time" indicator in the canvas corner.
-- **No tool modes** — drag port handles to wire, drag nodes to move, 🗑 deletes the selection. Pan (Alt+drag), Zoom (scroll). **Drop into a wire**: drag a loose box (nothing wired to it yet) over a wire and the wire lights up; release and the box is spliced into it, in line, with room made if the wire was short (hold **Alt** to just move it). **A** selects every piece, or nothing when every piece already is. **M** merges a selected Wire piece joined at both ends into its wire (the *Remove identity box (3.4)* rewrite; selecting a wire next to it works too).
+- **No tool modes** — drag port handles to wire, drag nodes to move, 🗑 deletes the selection. Pan (Alt+drag), Zoom (scroll), **F** frames the selection (or the whole diagram). **Drop into a wire**: drag a loose box (nothing wired to it yet) over a wire and the wire lights up; release and the box is spliced into it, in line, with room made if the wire was short (hold **Alt** to just move it). **A** selects every piece, or nothing when every piece already is. **M** merges a selected Wire piece joined at both ends into its wire (the *Remove identity box (3.4)* rewrite; selecting a wire next to it works too).
 - **Names**: ✎ beside a diagram, circuit or proof menu renames it in place; Enter keeps the new name and Escape the old one. **＋ New** opens the same box, with a name suggested. Names are unique within a kind, so a duplicate is refused. A circuit's diagram is named after the circuit and follows its renames. In an exercise, the documents its checks refer to keep their names: their ✎ is disabled and its tooltip says why (`js/ui/InlineRename.js`)
 - **Inspector** — edit the selected node's label/phase and its number of input/output legs. States and effects can have several legs too: PQP draws a state of several systems as one wide triangle (Def. 4.2). A basis label then has one symbol per leg, so `01` is |01⟩. Labels may be typed in LaTeX, previewed as you type and stored as Unicode (`js/core/LatexSymbols.js`): `\psi` → ψ, `\pi/2` → π/2, `1/\sqrt{2}` or `\frac{1}{\sqrt{2}}` → 1/√2, `f_1` → f₁, `U^\dagger` → U†
 - **Spider legs** — wires between two spiders are legs (direction-free, by flexsymmetry): drawn straight between the dots, added on demand, and removed together with the wire
@@ -131,9 +137,18 @@ A live demo (front end only, no login) can be found
 - **Sums over a basis** — `\sum_{i,j} …` (kets and bras labelled i, j take 0 and 1), for diagrams with a Σ and in processes
 
 ### Numbers
-- **A Numbers Editor** (any panel's editor menu) shows what a circuit, diagram — or the nodes selected in a diagram, or with a wire selected what is on that wire (everything that flows into it) — is in numbers: its matrix written out, exactly where it can be (H = 1/√2 · [[1, 1], [1, −1]]), or switched to a colour map (brightness = size, colour = phase; hover a cell for its value); a state in **circle notation** as in *Programming Quantum Computers* (a circle per basis state, filled area = probability, the line in it = phase — to the right for 0, anticlockwise — and its colour the phase, as in the colour map), whether it is unitary or causal, the **Born-rule probabilities** of a state as bars, its **density operator** in the doubled picture (and the probabilities of its classical outcomes), and a **Bloch sphere** for one qubit (pure on the surface, mixed inside)
+- **A Numbers Editor** (any panel's editor menu) shows what a circuit, diagram — or the gates selected in a circuit, its shown bookmark π_n, the nodes selected in a diagram, or with a wire selected what is on that wire (everything that flows into it) — is in numbers: its matrix written out, exactly where it can be (H = 1/√2 · [[1, 1], [1, −1]]), or switched to a colour map (brightness = size, colour = phase; hover a cell for its value); a state as its **state vector or its density matrix** ρ = |ψ⟩⟨ψ| (a **State as** switch picks which; a mixed state has only ρ, unless ρ is pure — rank 1 — when its state vector is offered too), whether it is unitary or causal, its **density matrix** in the doubled picture (and the probabilities of its classical outcomes), and a **Bloch sphere** for one qubit (pure on the surface, mixed inside)
 
-![A three-qubit circuit (H, H, CNOT, S, Z) in the Numbers Editor: circle notation with four filled circles coloured by phase, the amplitudes written exactly as 1/2 · (1, 0, i, 0, 0, −1, 0, −i), and its entanglement; below, the compact Dirac editor with the generated formula](docs/images/numbers.png)
+- **An Amplitude Viewer** (its own editor) shows a state's amplitudes, switched between **Circles** and **List**. Circles is circle notation as in *Programming Quantum Computers*: a circle per basis state, filled area = probability, the line in it = phase (to the right for 0, anticlockwise) and its colour the phase, as in the colour map. The circles always form a full rectangle — 2ᵃ wide and 2ᵇ high — the one that best fits the panel, re-chosen as you resize it (8 in a wide panel are 8 × 1, in a tall one 2 × 4; 16 in a square one 4 × 4). List is a row per basis state — the Born-rule probabilities of measuring every qubit — the amplitude written out exactly (1/√2, i/2, …), a probability bar coloured by its phase, the probability and the phase (past 32 states the zero amplitudes are left out). A mixed state (after a measurement or a discard) has no phases, so it shows only the probabilities, in grey
+- **Bookmarks π_n** — drag the **π** from the Circuit Editor's palette between two steps to mark the state there (π_n: after n steps; π₀ is the inputs). Click its tab to show that state in the Amplitude Viewer and the Numbers Editor, click again for the output; drag the tab to move it, off the circuit to remove it. A bookmark stays after the step it follows as steps are inserted or removed, and is saved with the circuit
+
+![A GHZ circuit with a bookmark π₁ after its Hadamard: the Numbers Editor shows π₁'s state vector 1/√2 · (1, 0, 0, 0, 1, 0, 0, 0), and the Amplitude Viewer shows it as a row of eight circles, |000⟩ and |100⟩ half filled](docs/images/circle-bookmark.png)
+
+### Export
+- **⤓ Export** in the Diagram Editor, the proof editor (the whole proof, steps side by side), the Circuit Editor, the Amplitude Viewer (circles or list) and on every matrix and vector in the Numbers Editor opens an **Export Options** editor beside it
+- **Images** — PNG, JPEG or PDF at a width in pixels (the height follows), on white (dark lines — for papers), transparent (PNG) or dark (as on screen)
+- **LaTeX** — **TikZ** for any of them (the picture itself, drawn by the same code that draws the screen), **Quantikz** for circuits (collapsed groups as one gate, measurements turning wires classical), **amsmath** `pmatrix` for matrices and vectors written out; sized to the **full or half width** of an ACM two-column page (`\textwidth` / `\columnwidth`), optionally as a **standalone** document that compiles on its own; **Copy** puts it on the clipboard
+- **Save…** asks where to save the file (Chrome, Edge); other browsers save to their downloads folder
 
 ### Linking the views
 - **Hover a term** of a generated Dirac expression and the diagram nodes (and circuit step) it comes from light up; hover a node or a gate and its term lights up
@@ -205,7 +220,14 @@ js/
 ├── workbooks/
 │   ├── Workbook.js                   # Workbook format: capture / open (documents + layout)
 │   ├── WorkbookStores.js             # Demos (read-only), My Workbooks (browser storage; server stub)
-│   └── WorkbookSession.js            # The open workbook, unsaved changes, save / save a copy
+│   ├── WorkbookSession.js            # The open workbook, unsaved changes, save / save a copy
+│   └── ShareLink.js                  # A workbook in a link: compressed into the URL's #wb= fragment
+├── export/                           # Export: what each editor exports, and how
+│   ├── ExportHub.js                  # The thing being exported; the ⤓ Export buttons
+│   ├── Sources.js                    # Diagrams, proofs, circuits (+ Quantikz), circles, amplitude lists, matrices (+ pmatrix)
+│   ├── TikzContext.js                # A stand-in canvas that writes TikZ: anything that draws itself becomes TikZ
+│   ├── Pdf.js                        # A one-page PDF around a JPEG, written by hand
+│   └── Save.js                       # Save dialog (File System Access) or download
 ├── core/                             # Sync engine (pure computation, no DOM)
 │   ├── FlowDirection.js              # Single source of truth for diagram convention
 │   ├── Complex.js                    # Complex arithmetic as [re,im] pairs
@@ -226,6 +248,7 @@ js/
 │   ├── ProofCheck.js                 # Step checks (= / ≈), random substitution for symbols
 │   ├── ProcessDirac.js               # Diagrams as numbers (pure and doubled), for the Numbers Editor
 │   ├── LinAlg.js                     # Rank, eigenvalues, singular values, Schmidt coefficients, matrix kinds
+│   ├── DensityMatrix.js              # A doubled state as ρ, and its state vector when ρ is pure
 │   ├── NiceNumbers.js                # Exact forms (1/√2, i/2) and common factors, for matrices written out
 │   ├── ExerciseGrader.js             # An exercise's checks, run on the work (Submit)
 │   ├── ExerciseAuthoring.js          # Instructors' own exercises: drafts, checks, starters, assigning
@@ -244,6 +267,8 @@ js/
 │   │   ├── DiagramDocument.js        # Shared data model + undo/redo + observer; slide, drop into a wire
 │   │   ├── PullTaut.js               # Pull taut (a selection or all), Insert snake, string paths
 │   │   ├── Rewrites.js               # One-click rewrites (fusion, colour change, identity box, …)
+│   │   ├── Fold.js                   # Fold nodes into a box that means them; unfold it again
+│   │   ├── Ink.js                    # The neutral colours diagrams draw in (light on screen, dark on a white export)
 │   │   └── Fragment.js               # Copy/paste regions, plugging legs, what flows into a wire
 │   ├── WorkbookBrowser/
 │   │   └── WorkbookBrowser.js        # Demos + My Workbooks tree, details, open/save
@@ -256,7 +281,12 @@ js/
 │   │   ├── IRToDiagram.js            # Lay out a circuit's IR as a PQP diagram
 │   │   └── CircuitDiagramLink.js     # Keep a generated diagram in sync with a circuit
 │   ├── NumbersView/
-│   │   └── NumbersView.js            # Matrices (written out or colour map), circle notation, probabilities, Bloch
+│   │   └── NumbersView.js            # Matrices (written out or colour map), state vector and ρ, probabilities, Bloch
+│   ├── AmplitudeViewer/
+│   │   └── AmplitudeViewer.js        # Amplitudes as circles (the rectangle that best fits the panel) or a list
+│   ├── Subject.js                    # What the state views show: selected gates, a bookmark π_n, a wire, the whole
+│   ├── ExportEditor/
+│   │   └── ExportEditor.js           # Export Options: format, size, background, LaTeX kind and width, Save…
 │   ├── ExercisePanel/
 │   │   ├── ExercisePanel.js          # The Exercise Area: the task, progress, Submit
 │   │   └── ExerciseAuthor.js         # The authoring form (teachers)
@@ -305,7 +335,11 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 | Swap | Two × in one step |
 | Measure | Drag the meter onto a wire. After it the wire is classical (double line): a gate dropped there is refused, but • / ∘ on it classically controls the other gates of its step. A classical wire ends open (read the bit), 0 / 1 (post-select), or ⏚ (delete) |
 | Move / remove | Drag a placed gate; drag it off the circuit to remove it |
-| Select / delete | Click a gate or a qubit label (q0, q1, …), then 🗑 or **Delete** |
+| Select / delete | Click a gate or a qubit label (q0, q1, …), then 🗑 or **Delete**. **Shift/⌘-click** adds or removes a gate, **dragging a box** over empty space selects the gates in it, **⌘A** selects every gate |
+| Group steps | Select gates (e.g. drag a box over a Grover diffusion) and press **G** (or **▭ Group**): every step from the first to the last becomes one labelled gate, drawn collapsed as a single narrow box. Click it to select it (the Numbers Editor shows its matrix); double-click, **⊞** or **Enter** expands it to edit its gates (a bracket under the wires marks it; **⊟** collapses it); edit its **Label** in the inspector; **Shift+G** ungroups. A group covers only its own qubits: drop a **•** or **∘** beside it, on another qubit, to make it a **controlled operation** (the control goes on every one of its steps, so every gate in it is controlled; drawn as one dot linked to the box; drag the dot off to remove it), or drop another gate beside it to run alongside. **Drag** the box into a gap between steps to move it along the circuit, or up / down to other free qubits (drag an expanded group by its bracket); **⌘C / ⌘V** copies it as a group (the copy is labelled with a ′). Only the drawing changes: the circuit, its diagram and its Dirac formula mean the same |
+| Copy / cut / paste | **⌘C** / **⌘X** the selected gates (a control or swap brings the rest of its step), **⌘V** to paste them as new steps — after the selection, from its top qubit; with nothing selected, at the end on the qubits they came from. Works across circuits; a paste that would hang off the bottom moves up, and a circuit with too few qubits grows |
+| Bookmark a state | Drag **π** from the palette between two steps: π_n is the state after n steps. Click its tab to show it in the Amplitude Viewer and the Numbers Editor (again: the output); drag the tab to move it, off the circuit to remove it |
+| Matrix of some gates | Select them with a Numbers Editor open: it shows the matrix of just those gates, on just the qubits they touch (a control or swap brings the rest of its step) |
 | Phase of Z(θ), X(θ) | Select the gate, type in the inspector's **Phase** field (π/8, −π/2, α, …; LaTeX such as `\pi/8` works too) |
 | Inputs / outputs | Pickers at each end of a wire: open, \|0⟩, \|1⟩, \|+⟩, \|−⟩ (outputs: post-selected effects, or ⏚ discard) |
 | Qubits | **＋ Qubit**; select a qubit label + 🗑 to remove |
@@ -320,12 +354,14 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 
 | Action | How |
 |---|---|
-| Next step | **＋ Step** — copies the selected step after it; then edit the copy below the strip |
+| Next step | **＋ Step** — copies the selected step after it; then edit the copy below the strip. Or select pieces and pick a **rewrite** in the inspector: it makes the next step, with the rule noted (on a copy you have not changed yet, it uses that copy rather than adding another) |
+| Given steps (exercises) | The first and last steps stay as given: you can select pieces in them and rewrite from there (the next step is made for you), but not move or edit them |
 | Bring in a diagram | **Insert diagram…** — diagrams, circuits (their PQP diagram), steps of other proofs; **↻ Update from source** re-copies it |
 | Relation | The **= / ≈** menu between two steps |
 | Rule used | The **rule…** note under the relation (not checked) |
 | Why a step fails | Hover the ✗; the summary bar names the first failing step |
 | Select / delete a step | Click it (← → to move); 🗑 or **Delete**; **Cmd+Z** in the strip undoes |
+| Reorder steps | **Drag** a step left or right (a marker shows where it will go), or **Alt+← / →** to move the selected one; **Cmd+Z** undoes. In an exercise the given first and last steps stay put |
 | Assume something about a symbol | The **Assume:** bar above the steps — pick a symbol and **unitary**, **isometry** (normalised, for a state) or **causal**; every check then uses random values satisfying it |
 | A sum over a basis (Σᵢ) | In the step's diagram, **Σ over:** `i` — states and effects labelled `i` range over the basis (labels `0`, `1`, `+`, `−` are the basis vectors themselves) |
 
@@ -337,6 +373,8 @@ Symbols are matched by label and shape: the same `f` on both sides of a step is 
 |---|---|
 | Wire | Drag from a port handle to another port (no tool modes) |
 | Move / select | Drag a piece; click or drag a box round pieces; **A** selects all (again: none) |
+| Fold into a box | Select nodes and press **B** (or **▭ Fold**): they become one box (F1, F2, … — rename it in the inspector) wired as they were, drawn with a dashed inner outline. It **means what is folded into it** — numbers, Dirac, verification and proof checking all see through it, so a proof step that folds or unfolds checks as =. Its legs come from what is inside, so they cannot be changed; **U** (or **⊞ Unfold**) puts the nodes back. Folded boxes can be folded again, copied, and are saved with the diagram |
+| Frame the selection | **F** — scales and centres the view on the selected pieces (and the ends of selected wires); with nothing selected, on the whole diagram |
 | Drop a box into a wire | Drag a loose box over a wire until it lights up, and release (**Alt** to just move it) |
 | Slide round a cup or cap | Select the box, **S** (or its ↷ handle, or **Slide** in the inspector) |
 | Pull taut | **T** (all of it, or select two pieces for the stretch between them); scrub, then **Enter** / **Esc** |
@@ -358,6 +396,7 @@ Symbols are matched by label and shape: the same `f` on both sides of a step is 
 | Save | **Cmd+S** / **Save** — saves a workbook from My Workbooks in place |
 | Keep changes to a demo | **Save a copy…** — saves it to My Workbooks and continues there |
 | Rename / delete | **Rename…** (the open workbook); select a workbook in My Workbooks and **🗑 Delete** |
+| Share | **🔗 Share** in the app bar → **Copy link**. Opening the link opens the workbook as an unsaved copy (**Save a copy…** keeps it); the link is then taken out of the address bar. Very long links (big workbooks) may be cut short by some chat apps |
 
 The app bar shows the open workbook, where it is from, and **●** when it has unsaved changes. Closing the tab with unsaved changes asks first.
 

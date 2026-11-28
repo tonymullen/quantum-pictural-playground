@@ -16,6 +16,7 @@
  *   - Wire               — a plain wire segment (identity), 1 → 1
  */
 
+import Ink from './Ink.js';
 import { portOffsets } from '../../core/FlowDirection.js';
 
 /**
@@ -86,6 +87,7 @@ export default class DiagramNode {
     // legs (like a white dot's) can each be thin or thick: legThick.in/out[i].
     this.thick = false;
     this.process = false;
+    this.definition = null;    // a folded box: what was folded into it (Fold.js)
     this.legThick = { in: [], out: [] };
     this.portXOffsets = null;  // number[] | null: explicit x offset of port k (in & out),
                                // e.g. a circuit box whose ports sit on their qubits' wires
@@ -267,7 +269,7 @@ export default class DiagramNode {
       this._outlinePath(ctx); ctx.stroke();
       ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
     }
-    ctx.fillStyle = this.type.color; ctx.strokeStyle = '#e0e0e0';
+    ctx.fillStyle = this.type.color; ctx.strokeStyle = Ink.line;
     ctx.lineWidth = this.thick ? 4 : 2; ctx.setLineDash([]);   // PQP: doubled things are drawn thick
 
     if (s === 'circle') {
@@ -279,6 +281,13 @@ export default class DiagramNode {
     } else if (s === 'morphbox') {
       // PQP box: slanted right side, wider at the top (outputs); reflected per orientation
       this._polygon(ctx, this._shapePoints());
+      if (this.definition) {
+        // a folded box (Fold.js): a dashed outline inside, so it is not mistaken for an abstract box
+        const pts = this._shapePoints().map(([x, y]) => ({ x: this.x + x * 0.82, y: this.y + y * 0.7 }));
+        ctx.save(); ctx.setLineDash([3, 2]); ctx.strokeStyle = Ink.mark; ctx.lineWidth = 1;
+        ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath(); ctx.stroke();
+        ctx.restore();
+      }
     } else if (s==='cup') { this._drawCup(ctx,r);
     } else if (s==='cap') { this._drawCap(ctx,r);
     } else if (s==='swap') { this._drawSwap(ctx,r);
@@ -293,13 +302,13 @@ export default class DiagramNode {
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     } else if (s === 'dot') {
       ctx.beginPath(); ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = '#f4f4f4'; ctx.fill();
-      ctx.strokeStyle = '#1e1e1e'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.strokeStyle = '#e0e0e0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(this.x, this.y, r + 1.2, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = Ink.dot; ctx.fill();
+      ctx.strokeStyle = Ink.bg; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = Ink.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(this.x, this.y, r + 1.2, 0, Math.PI * 2); ctx.stroke();
     } else if (s === 'ground') {
       // PQP discard: a thick stub from the input, capped by three shrinking bars
       const a = this.getInputPort(0);
-      ctx.strokeStyle = '#e0e0e0'; ctx.lineWidth = 5; ctx.lineCap = 'butt';
+      ctx.strokeStyle = Ink.line; ctx.lineWidth = 5; ctx.lineCap = 'butt';
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(this.x, this.y + 2); ctx.stroke();
       ctx.lineWidth = 2.5;
       [[r, 2], [r * 0.62, -3.5], [r * 0.28, -9]].forEach(([hw, dy]) => {
@@ -313,7 +322,7 @@ export default class DiagramNode {
     if (label) this.drawLabel(ctx);
     // Port dots (cups/caps/swaps draw their own)
     if (s!=='cup'&&s!=='cap'&&s!=='swap') {
-      ctx.fillStyle='#e0e0e0';
+      ctx.fillStyle=Ink.line;
       for(let i=0;i<this.inputs;i++){const p=this.getInputPort(i);
         ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();}
       for(let i=0;i<this.outputs;i++){const p=this.getOutputPort(i);
@@ -405,7 +414,7 @@ export default class DiagramNode {
     ctx.beginPath(); ctx.moveTo(outP0.x, outP0.y);
     ctx.bezierCurveTo(outP0.x, curveY, outP1.x, curveY, outP1.x, outP1.y);
     ctx.stroke();
-    ctx.fillStyle='#e0e0e0';
+    ctx.fillStyle=Ink.line;
     ctx.beginPath(); ctx.arc(outP0.x,outP0.y,3,0,Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(outP1.x,outP1.y,3,0,Math.PI*2); ctx.fill();
   }
@@ -419,7 +428,7 @@ export default class DiagramNode {
     ctx.beginPath(); ctx.moveTo(inP0.x, inP0.y);
     ctx.bezierCurveTo(inP0.x, curveY, inP1.x, curveY, inP1.x, inP1.y);
     ctx.stroke();
-    ctx.fillStyle='#e0e0e0';
+    ctx.fillStyle=Ink.line;
     ctx.beginPath(); ctx.arc(inP0.x,inP0.y,3,0,Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(inP1.x,inP1.y,3,0,Math.PI*2); ctx.fill();
   }
@@ -430,11 +439,11 @@ export default class DiagramNode {
     const top = Math.min(outP0.y, inP0.y), bot = Math.max(outP0.y, inP0.y);
     ctx.strokeStyle='#b0b0b0'; ctx.lineWidth=this.thick?5:2;
     ctx.beginPath(); ctx.moveTo(lx,top); ctx.lineTo(rx,bot); ctx.stroke();
-    ctx.strokeStyle='#1e1e1e'; ctx.lineWidth=this.thick?10:6;
+    ctx.strokeStyle=Ink.bg; ctx.lineWidth=this.thick?10:6;
     ctx.beginPath(); ctx.moveTo(rx,top); ctx.lineTo(this.x,this.y); ctx.stroke();
     ctx.strokeStyle='#b0b0b0'; ctx.lineWidth=this.thick?5:2;
     ctx.beginPath(); ctx.moveTo(rx,top); ctx.lineTo(lx,bot); ctx.stroke();
-    ctx.fillStyle='#e0e0e0';
+    ctx.fillStyle=Ink.line;
     ctx.beginPath(); ctx.arc(lx,top,3,0,Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(rx,top,3,0,Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(lx,bot,3,0,Math.PI*2); ctx.fill();

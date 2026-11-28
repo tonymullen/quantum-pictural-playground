@@ -18,6 +18,7 @@ export default class DiagramToolbar {
       btn.title = `Add ${t.label}`;
       btn.innerHTML = this._swatchHTML(t);
       btn.addEventListener('click', () => callbacks.addNode(t));
+      btn.dataset.edits = '';
       nodeGroup.appendChild(btn);
     }
     this.el.appendChild(nodeGroup);
@@ -28,6 +29,7 @@ export default class DiagramToolbar {
     paletteBtn.className = 'diagram-tool-btn';
     paletteBtn.title = 'Toggle Palette';
     paletteBtn.textContent = '☰';
+    paletteBtn.dataset.edits = '';
     paletteBtn.addEventListener('click', () => callbacks.togglePalette());
     utilGroup.appendChild(paletteBtn);
 
@@ -36,18 +38,21 @@ export default class DiagramToolbar {
       b.className = 'diagram-tool-btn'; b.textContent = text; b.title = title;
       b.addEventListener('click', fn); utilGroup.appendChild(b); return b;
     };
-    if (callbacks.pullTaut) mk('⟿', 'Pull taut (T): straighten the wires — snakes and crossings go, boxes slide round bends (a preview first). Select some cups, caps or wires first to pull only those taut', () => callbacks.pullTaut());
-    if (callbacks.insertSnake) mk('∿', 'Insert snake (Y): put a cap and a cup into the selected wire — the yanking equation (4.8) backwards', () => callbacks.insertSnake());
+    const edits = b => { if (b) b.dataset.edits = ''; return b; };
+    if (callbacks.pullTaut) edits(mk('⟿', 'Pull taut (T): straighten the wires — snakes and crossings go, boxes slide round bends (a preview first). Select some cups, caps or wires first to pull only those taut', () => callbacks.pullTaut()));
+    if (callbacks.insertSnake) edits(mk('∿', 'Insert snake (Y): put a cap and a cup into the selected wire — the yanking equation (4.8) backwards', () => callbacks.insertSnake()));
     if (callbacks.copy) mk('⧉', 'Copy the selected nodes (Cmd+C) — paste into any diagram', () => callbacks.copy());
-    if (callbacks.paste) mk('📋', 'Paste (Cmd+V). With a matching selection, replaces it; Shift-click or Shift+Cmd+V pastes beside', e => callbacks.paste(e));
+    if (callbacks.paste) edits(mk('📋', 'Paste (Cmd+V). With a matching selection, replaces it; Shift-click or Shift+Cmd+V pastes beside', e => callbacks.paste(e)));
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'diagram-tool-btn';
     deleteBtn.title = 'Delete selected (Del)';
     deleteBtn.textContent = '🗑';
+    deleteBtn.dataset.edits = '';
     deleteBtn.addEventListener('click', () => callbacks.deleteSelected());
     utilGroup.appendChild(deleteBtn);
 
     this.el.appendChild(utilGroup);
+    this._editTitles = new Map([...this.el.querySelectorAll('[data-edits]')].map(b => [b, b.title]));
     containerEl.appendChild(this.el);
   }
 
@@ -85,5 +90,13 @@ export default class DiagramToolbar {
     if (s === 'scalar')
       return `<span style="${base}width:10px;height:10px;border-radius:50%;background:${c};border:2px solid #fff;"></span>`;
     return `<span style="${base}width:14px;height:14px;background:${c};"></span>`;
+  }
+
+  /** A view-only diagram (generated from a circuit): the buttons that edit are off. */
+  setReadOnly(on) {
+    for (const [b, title] of this._editTitles) {
+      b.disabled = on;
+      b.title = on ? `${title} — off: this diagram is generated from its circuit` : title;
+    }
   }
 }

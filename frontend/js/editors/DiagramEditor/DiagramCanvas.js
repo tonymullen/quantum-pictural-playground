@@ -4,6 +4,10 @@
  * One interaction mode, no tools:
  *   - Drag a port handle      → draw a wire (snaps to a compatible port)
  *   - Drag a spider's + handle → new leg; drop on another spider to join them
+ *   - B folds the selected nodes into one box (its definition kept: it means
+ *     what is folded into it); U unfolds a folded box back into its nodes
+ *   - A diagram generated from a circuit is view-only: select, hover, frame
+ *     and move its pieces, but change it through its circuit (readOnly)
  *   - Drag a connected port   → pick up that wire end; drop on empty space to remove it
  *   Wires between two spiders are legs: drawn straight, and removing the wire
  *   removes the legs.
@@ -16,7 +20,7 @@
  *   - Shift+Cmd+V / Cmd+D     → paste beside / duplicate, never replacing
  *   - Drop a node near a free port it fits → plugged in (wired)
  *   - T / the taut button       → pull the wires taut: an animated preview, then Apply (↵) or Cancel (Esc)
- *   - Alt+drag / middle-drag  → pan; wheel → zoom
+ *   - Alt+drag / middle-drag  → pan; wheel → zoom; F → frame the selection (or everything)
  */
 import DiagramNode, { uprightText } from './DiagramNode.js';
 import { ORIENTATIONS, orient, unorient } from '../../core/FlowDirection.js';
@@ -26,6 +30,8 @@ import { Clipboard, copyFragment, pasteFragment, fits, replaceRegion, regionBoun
 import DiagramDocument from './DiagramDocument.js';
 import { pullTautChecked, stringPaths, resample, insertSnake, spanBetween } from './PullTaut.js';
 import { rulesFor, applyRewrite } from './Rewrites.js';
+import { foldRegion, unfoldBox, isFolded, cannotFold } from './Fold.js';
+import Ink from './Ink.js';
 import Highlight from '../../core/Highlight.js';
 
 // Handle sizes are in SCREEN pixels (converted with px()), so ports, wires and
@@ -39,7 +45,7 @@ const PLUG_R = 18;        // screen-px: a dropped node's free port this close to
 /** Draw "Σ" with its indices as a subscript, right-aligned at (x, y) in screen space. */
 export function drawSigma(ctx, x, y, indices, size = 30) {
   ctx.save();
-  ctx.fillStyle = '#e0e0e0'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+  ctx.fillStyle = Ink.line; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
   ctx.font = `${Math.round(size * 0.42)}px serif`;
   const sub = indices.join(',');
   const subW = ctx.measureText(sub).width;
@@ -153,6 +159,7 @@ export default class DiagramCanvas {
   /* ---- Editing operations ---- */
 
   addNode(type, x, y) {
+    if (this._locked()) return null;
     if (x === undefined) {
       const r = this.canvas.getBoundingClientRect();
       ({ x, y } = this._screenToWorld(r.width / 2, r.height / 2));
@@ -167,6 +174,7 @@ export default class DiagramCanvas {
   clearAll() { this.doc.pushUndo(); this.nodes.clear(); this.wires = []; this._commit(); }
 
   deleteSelected() {
+    if (this._locked()) return null;
     if (this.selectedPort) {
       const { nodeId, dir, port } = this.selectedPort;
       const node = this.nodes.get(nodeId);
@@ -207,6 +215,7 @@ export default class DiagramCanvas {
    * goes with it (DiagramDocument.dropLeg).
    */
   setArity(node, inputs, outputs) {
+    if (this._locked() || this._foldedLegs(node)) return null;
     inputs = Math.max(0, inputs); outputs = Math.max(0, outputs);
     const va = node.type.variableArity;          // a state keeps no inputs and at least one output; an effect the reverse
     if (va === 'out') { inputs = 0; outputs = Math.max(1, outputs); }
@@ -230,6 +239,7 @@ export default class DiagramCanvas {
 
   /** Double a generator (thick: f̂ = f̄ ⊗ f) or undo that (one undo step). */
   setThick(node, on) {
+    if (this._locked() || this._foldedLegs(node)) return null;
     if (!node.isDoubleable() || !!node.thick === on) return;
     this.doc.pushUndo();
     node.thick = on;
@@ -240,6 +250,7 @@ export default class DiagramCanvas {
 
   /** A thick box/state/effect: pure (the double of a symbol) or a general process. */
   setProcess(node, on) {
+    if (this._locked() || this._foldedLegs(node)) return null;
     if (!node.thick || !node.isOrientable() || !!node.process === on) return;
     this.doc.pushUndo();
     node.process = on;
@@ -249,6 +260,7 @@ export default class DiagramCanvas {
 
   /** Choose one leg's thickness on a white dot or a general process. */
   setLegThick(node, dir, i, on) {
+    if (this._locked() || this._foldedLegs(node)) return null;
     if (!node.hasLegTypes() || node.portIsThick(dir, i) === on) return;
     this.doc.pushUndo();
     node.legThick[dir][i] = on;
@@ -258,6 +270,7 @@ export default class DiagramCanvas {
 
   /** Flip a box/state/effect: 'T' (transpose), 'adj' (†) or 'conj' (one undo step). */
   flip(node, which) {
+    if (this._locked() || this._foldedLegs(node)) return null;
     if (!node || !node.isOrientable()) return;
     this.doc.pushUndo();
     this.doc.flipNode(node, which);
@@ -266,6 +279,7 @@ export default class DiagramCanvas {
 
   /** Slide a box round the cup or cap it touches (PQP Prop. 4.30); it becomes its transpose. */
   slide(node, opt) {
+    if (this._locked() || this._foldedLegs(node)) return null;
     const before = this._copyOf(this.doc);
     this.doc.pushUndo();
     const moved = this.doc.slide(node, opt);
@@ -314,6 +328,7 @@ export default class DiagramCanvas {
 
   /** Slide handles for the selected box: one per cup/cap it touches. */
   _slideHandles() {
+    if (this.readOnly) return [];
     const sel = this.selectedNodes();
     if (sel.length !== 1) return [];
     const node = sel[0];
@@ -333,6 +348,7 @@ export default class DiagramCanvas {
   }
 
   setLabel(node, label) {
+    if (this._locked()) return null;
     if (label === node.label) return;
     this.doc.pushUndo();
     node.label = label;
@@ -356,6 +372,7 @@ export default class DiagramCanvas {
   }
 
   cutSelection() {
+    if (this._locked()) return null;
     if (!this.copySelection({ quiet: true })) return;
     this.deleteSelected();
   }
@@ -366,6 +383,7 @@ export default class DiagramCanvas {
    * alongside — add it beside, selected and ready to drag (and plug in).
    */
   paste({ alongside = false } = {}) {
+    if (this._locked()) return null;
     const frag = Clipboard.get();
     if (!frag) { this._showToast('Nothing to paste — copy some nodes first (Cmd+C)', 'warn'); return null; }
     const sel = this.selectedNodes().map(n => n.id);
@@ -407,6 +425,7 @@ export default class DiagramCanvas {
 
   /** Copy and paste beside in one go (leaves the clipboard as it was). */
   duplicateSelection() {
+    if (this._locked()) return null;
     const ids = this.selectedNodes().map(n => n.id);
     if (!ids.length) { this._showToast('Select nodes to duplicate', 'warn'); return null; }
     const saved = Clipboard.get();
@@ -462,6 +481,49 @@ export default class DiagramCanvas {
     this.panX = r.width / 2 - ((x0 + x1) / 2) * this.zoom;
     this.panY = r.height / 2 - ((y0 + y1) / 2) * this.zoom;
     this.draw();
+  }
+
+  /**
+   * F: scale and centre the view on the selected pieces (and the ends of
+   * selected wires), or on everything when nothing is selected. A short
+   * glide rather than a jump, so you can see where you went.
+   */
+  frameSelection(ms = 260) {
+    const r = this.canvas.getBoundingClientRect();
+    if (!this.nodes.size || !r.width || !r.height) return;
+    const picked = new Set(this.selectedNodes());
+    for (const w of this.wires) if (w.selected) for (const id of [w.fromNodeId, w.toNodeId]) { const n = this.nodes.get(id); if (n) picked.add(n); }
+    const all = !picked.size, nodes = all ? [...this.nodes.values()] : [...picked];
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const n of nodes) {
+      const b = n.bounds ? n.bounds() : { x0: n.x - n.radius, y0: n.y - n.radius, x1: n.x + n.radius, y1: n.y + n.radius };
+      for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]]) {
+        const p = orient(this.orientation, x, y);
+        x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+      }
+    }
+    const pad = 24, margin = Math.min(48, r.width * 0.1, r.height * 0.1);
+    x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+    // a lone small piece is not blown up past 2×; a big selection may zoom out a long way
+    const zoom = Math.max(0.15, Math.min(2, (r.width - 2 * margin) / (x1 - x0), (r.height - 2 * margin) / (y1 - y0)));
+    const target = { zoom, panX: r.width / 2 - ((x0 + x1) / 2) * zoom, panY: r.height / 2 - ((y0 + y1) / 2) * zoom };
+    const from = { zoom: this.zoom, panX: this.panX, panY: this.panY };
+    cancelAnimationFrame(this._frameRaf);
+    this._fitted = false;
+    const start = performance.now();
+    const step = now => {
+      const k = ms ? Math.max(0, Math.min(1, (now - start) / ms)) : 1, e = 1 - (1 - k) ** 3;
+      // zoom geometrically, and move the centre in screen terms, so the glide looks even
+      this.zoom = from.zoom * (target.zoom / from.zoom) ** e;
+      const cx = r.width / 2, cy = r.height / 2;
+      const wFrom = { x: (cx - from.panX) / from.zoom, y: (cy - from.panY) / from.zoom }, wTo = { x: (cx - target.panX) / target.zoom, y: (cy - target.panY) / target.zoom };
+      const wx = wFrom.x + (wTo.x - wFrom.x) * e, wy = wFrom.y + (wTo.y - wFrom.y) * e;
+      this.panX = cx - wx * this.zoom; this.panY = cy - wy * this.zoom;
+      this.draw();
+      if (k < 1) this._frameRaf = requestAnimationFrame(step);
+      else this._fitted = all;                // framing everything stays fitted on resize, like the start view
+    };
+    if (ms) this._frameRaf = requestAnimationFrame(step); else step(start + 1);
   }
 
   /* ---- Rendering ---- */
@@ -689,7 +751,7 @@ export default class DiagramCanvas {
         ctx.stroke();
       }
       // Hovering a node shows all its port handles, so it is clear where a wire can start
-      const hn = this.hover && this.hover.nodeId && this.hover.kind !== 'leg' ? this.nodes.get(this.hover.nodeId) : null;
+      const hn = !this.readOnly && this.hover && this.hover.nodeId && this.hover.kind !== 'leg' ? this.nodes.get(this.hover.nodeId) : null;
       if (hn) {
         ctx.fillStyle = 'rgba(79,193,255,0.55)';
         for (const dir of ['in', 'out']) {
@@ -897,6 +959,7 @@ export default class DiagramCanvas {
   /** Spiders that currently show a "+ new leg" handle: hovered or selected. */
   _legHandleNodes() {
     const out = [];
+    if (this.readOnly) return out;
     for (const n of this.nodes.values()) {
       if (!n.isSpider()) continue;
       if (n.selected || (this.hover && this.hover.nodeId === n.id)) out.push(n);
@@ -994,6 +1057,7 @@ export default class DiagramCanvas {
    * both ends can merge (with an open end it is the diagram's own wire).
    */
   mergeWirePieces() {
+    if (this._locked()) return null;
     const pieces = new Set(this.selectedNodes().filter(n => n.type.key === 'identity'));
     for (const w of this.wires.filter(x => x.selected))
       for (const id of [w.fromNodeId, w.toNodeId]) { const n = this.nodes.get(id); if (n && n.type.key === 'identity') pieces.add(n); }
@@ -1061,8 +1125,11 @@ export default class DiagramCanvas {
    * make the result the next step.
    */
   rewrite(ruleId) {
+    if (this.selectedNodes().some(isFolded)) { this._showToast('Unfold the folded box (U) to rewrite what is inside it', 'warn'); return null; }
     const ids = this.selectedNodes().map(n => n.id);
+    // in a proof, a rewrite makes the next step (so a given step can be rewritten from too)
     if (this.hooks.onRewriteRequest && this.hooks.onRewriteRequest(ruleId, ids)) return null;
+    if (this._locked()) return null;
     const rule = rulesFor(this.doc, ids).find(r => r.id === ruleId);
     if (!rule) { this._showToast('That rewrite does not apply to the selection', 'warn'); return null; }
     const snapshot = this.doc._snapshot();
@@ -1088,6 +1155,7 @@ export default class DiagramCanvas {
    * is outside stays as it is. Otherwise the whole diagram is pulled taut.
    */
   previewPullTaut() {
+    if (this._locked()) return null;
     if (this._taut) return;
     this._stopAnimation();
     const after = new DiagramDocument('taut');
@@ -1218,6 +1286,7 @@ export default class DiagramCanvas {
    * backwards. A selected plain-wire node stands for its wire. One undo step.
    */
   insertSnake() {
+    if (this._locked()) return null;
     let w = this.wires.filter(x => x.selected);
     if (w.length !== 1) {
       const sel = this.selectedNodes();
@@ -1479,7 +1548,7 @@ export default class DiagramCanvas {
     if (e.button !== 0) return;
 
     // 1. Port handle → start (or pick up) a wire
-    const port = this._portAt(x, y);
+    const port = this.readOnly ? null : this._portAt(x, y);
     if (port) {
       const existing = this._wireOnPort(port);
       let anchor = port;
@@ -1520,8 +1589,8 @@ export default class DiagramCanvas {
       else if (!node.selected) { this._deselectAll(); node.selected = true; }
       const origins = new Map();
       for (const n of this.nodes.values()) if (n.selected) origins.set(n, { x: n.x, y: n.y });
-      this.gesture = { kind: 'move', sx, sy, wx: x, wy: y, origins, moved: false,
-        snapshot: this.doc._snapshot() };
+      // a given step: select only (its pieces stay where the exercise put them)
+      if (!this.givenStep) this.gesture = { kind: 'move', sx, sy, wx: x, wy: y, origins, moved: false, snapshot: this.doc._snapshot() };
       this.draw(); this._selectionChanged();
       return;
     }
@@ -1578,7 +1647,7 @@ export default class DiagramCanvas {
       for (const [n, o] of g.origins) { n.x = o.x + (x - g.wx); n.y = o.y + (y - g.wy); }
       this.doc.fitBends();
       // one loose box over a wire: it will drop into it (hold Alt not to)
-      g.splice = g.origins.size === 1 && !e.altKey ? this.doc.spliceTarget([...g.origins.keys()][0], this.px(14)) : null;
+      g.splice = g.origins.size === 1 && !e.altKey && !this.readOnly ? this.doc.spliceTarget([...g.origins.keys()][0], this.px(14)) : null;
       g.plugs = g.splice ? [] : plugCandidates(this.doc, new Set([...g.origins.keys()].map(n => n.id)), this.px(PLUG_R));
       this.draw();
     } else if (g.kind === 'wire') {
@@ -1605,7 +1674,7 @@ export default class DiagramCanvas {
         this._showToast(`${node.label || node.type.label} dropped into the wire`, 'info');
       } else if (g.moved) {
         this.doc.pushUndo(g.snapshot);
-        const plugs = plugCandidates(this.doc, new Set([...g.origins.keys()].map(n => n.id)), this.px(PLUG_R));
+        const plugs = this.readOnly ? [] : plugCandidates(this.doc, new Set([...g.origins.keys()].map(n => n.id)), this.px(PLUG_R));
         for (const p of plugs) this.wires.push(new DiagramWire(p.from.nodeId, p.from.port, p.to.nodeId, p.to.port));
         if (plugs.length) this._showToast(`Plugged in ${plugs.length} leg${plugs.length === 1 ? '' : 's'}`, 'info');
         this._commit();
@@ -1639,6 +1708,10 @@ export default class DiagramCanvas {
   _finishWire(g) {
     const t = g.target;
     const old = g.detached;
+    if (!t && g.anchor.dir === 'leg' && !old) {
+      this._showToast('Drag + onto another spider to join them with a new leg', 'info');
+      return;
+    }
     if (!t) {
       const over = g.moved !== false && this._portAt(g.mx, g.my);
       if (over && over.nodeId !== g.anchor.nodeId && this._anchorThick(g.anchor) !== null
@@ -1721,6 +1794,7 @@ export default class DiagramCanvas {
     if (!node) return;
     this._deselectAll(); node.selected = true;
     this.draw(); this._selectionChanged();
+    if (this.readOnly) return;               // a generated diagram's labels come from its circuit
     if (this.hooks.onEditLabel) this.hooks.onEditLabel(node);
   }
 
@@ -1753,6 +1827,9 @@ export default class DiagramCanvas {
     }
     else if ((e.key === 'a' || e.key === 'A') && !mod && !e.altKey) { e.preventDefault(); this.toggleSelectAll(); }
     else if ((e.key === 'm' || e.key === 'M') && !mod && !e.altKey) { e.preventDefault(); this.mergeWirePieces(); }
+    else if ((e.key === 'f' || e.key === 'F') && !mod && !e.altKey) { e.preventDefault(); this.frameSelection(); }
+    else if ((e.key === 'b' || e.key === 'B') && !mod && !e.altKey) { e.preventDefault(); this.foldSelection(); }
+    else if ((e.key === 'u' || e.key === 'U') && !mod && !e.altKey) { e.preventDefault(); this.unfoldSelection(); }
     else if (mod && !e.altKey && (e.key === 'c' || e.key === 'C') && !e.shiftKey) { e.preventDefault(); this.copySelection(); }
     else if (mod && !e.altKey && (e.key === 'x' || e.key === 'X') && !e.shiftKey) { e.preventDefault(); this.cutSelection(); }
     else if (mod && !e.altKey && (e.key === 'v' || e.key === 'V')) { e.preventDefault(); this.paste({ alongside: e.shiftKey }); }
@@ -1774,6 +1851,57 @@ export default class DiagramCanvas {
   }
 
   /** Show a brief toast message overlaid on the canvas */
+  /** A folded box's legs and orientation come from what is in it: refuse to change them, saying why. */
+  _foldedLegs(node) {
+    if (!isFolded(node)) return false;
+    this._showToast(`${node.label || 'This box'} is folded: its legs come from what is inside. Unfold it (U) to change them`, 'warn');
+    return true;
+  }
+
+  /** Fold the selected nodes into one box (B). @returns the box, or null */
+  foldSelection() {
+    if (this._locked()) return null;
+    const ids = this.selectedNodes().map(n => n.id);
+    const why = cannotFold(this.doc, ids);
+    if (why) { this._showToast(why, 'warn'); return null; }
+    this.doc.pushUndo();
+    let box;
+    try { box = foldRegion(this.doc, ids); } catch (e) { this._showToast(e.message); return null; }
+    this._deselectAll(); box.selected = true;
+    this._commit(); this.draw(); this._selectionChanged();
+    this._showToast(`Folded ${ids.length} node${ids.length === 1 ? '' : 's'} into ${box.label} · rename it in the inspector; U unfolds it`, 'info');
+    return box;
+  }
+
+  /** Unfold the selected folded boxes back into their nodes (U). @returns the nodes put back */
+  unfoldSelection() {
+    if (this._locked()) return null;
+    const boxes = this.selectedNodes().filter(isFolded);
+    if (!boxes.length) { this._showToast('Select a folded box to unfold', 'warn'); return null; }
+    this.doc.pushUndo();
+    const added = [];
+    for (const b of boxes) added.push(...unfoldBox(this.doc, b));
+    this._deselectAll(); for (const n of added) n.selected = true;
+    this._commit(); this.draw(); this._selectionChanged();
+    return added;
+  }
+
+  /**
+   * View-only: a diagram generated from a circuit (its circuit owns it), or a
+   * proof step given by an exercise (givenStep, set by the proof editor) —
+   * there you can still select, and a rewrite makes the next step.
+   */
+  get readOnly() { return !!(this.doc && (this.doc.derivedFrom || this.givenStep)); }
+
+  /** Refuse an edit to a view-only diagram, saying why. */
+  _locked() {
+    if (!this.readOnly) return false;
+    this._showToast(this.givenStep
+      ? 'This step is given by the exercise: select pieces and pick a rewrite to make the next step, or ＋ Step to change a copy by hand'
+      : 'This diagram is generated from its circuit: edit the circuit to change it', 'warn');
+    return true;
+  }
+
   _showToast(msg, type = 'error') {
     if (this._toastEl) this._toastEl.remove();      // one at a time: the newest replaces the last
     const el = this._toastEl = document.createElement('div');

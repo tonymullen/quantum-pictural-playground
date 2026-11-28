@@ -1,0 +1,502 @@
+/**
+ * Sources — what can be exported, each as
+ *
+ *   { kind, title, filename,
+ *     size(): { w, h }                       its natural size, in canvas pixels
+ *     draw(ctx, theme)                       draw it at that size (on a canvas, or a TikzContext)
+ *     latexKinds: ['tikz'] | ['quantikz', 'tikz'] | ['amsmath', 'tikz']
+ *     latex?(kind, { width }) → string       for the kinds that are not drawn (Quantikz, amsmath) }
+ *
+ * A theme is how the page looks: THEMES.white (dark lines on white — for
+ * papers), THEMES.transparent, THEMES.dark (as on screen).
+ */
+import { withInk, LIGHT_INK, DARK_INK } from '../editors/DiagramEditor/Ink.js';
+import { drawSigma } from '../editors/DiagramEditor/DiagramCanvas.js';
+import { orient } from '../core/FlowDirection.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, wireKinds } from '../core/CircuitGates.js';
+import { niceMatrix, niceComplex, nicePhase, phaseDegrees } from '../core/NiceNumbers.js';
+import { basisLabels } from '../core/DensityMatrix.js';
+import C from '../core/Complex.js';
+import { textToLatex } from './TikzContext.js';
+
+export const THEMES = {
+  white: { key: 'white', bg: '#ffffff', ink: LIGHT_INK, text: '#1a1a1a', faint: '#777777', track: '#e6e6e6', rim: '#555555' },
+  transparent: { key: 'transparent', bg: null, ink: LIGHT_INK, text: '#1a1a1a', faint: '#777777', track: '#e6e6e6', rim: '#555555' },
+  dark: { key: 'dark', bg: '#1e1e1e', ink: DARK_INK, text: '#e8e8e8', faint: '#9a9a9a', track: '#2a2a2a', rim: '#9a9a9a' },
+};
+
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const sub = n => String(n).split('').map(d => SUB[+d]).join('');
+const slug = s => (String(s || 'export').normalize('NFKD').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'export').toLowerCase();
+const phaseColour = z => `hsl(${(((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360).toFixed(0)}, 80%, 50%)`;
+const pct = p => (p < 1e-12 ? '0' : p > 1 - 1e-12 ? '100%' : `${(100 * p).toFixed(p < 0.01 ? 2 : 1)}%`);
+
+/* ------------------------------------------------------------------ */
+/* Diagrams                                                            */
+/* ------------------------------------------------------------------ */
+
+/** A diagram's extent in the given orientation: { x0, y0, x1, y1 } (world units). */
+function diagramBounds(doc, o) {
+  doc.refreshLegs();
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const n of doc.nodes.values()) {
+    const b = n.bounds ? n.bounds() : { x0: n.x - 20, y0: n.y - 20, x1: n.x + 20, y1: n.y + 20 };
+    for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]]) {
+      const p = orient(o, x, y);
+      x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+    }
+  }
+  if (!isFinite(x0)) return { x0: 0, y0: 0, x1: 100, y1: 60 };
+  return { x0, y0, x1, y1 };
+}
+
+const PAD = 18;
+
+/** Draw a diagram with its top-left corner (of its padded extent) at (x, y), at scale 1. */
+function drawDiagramAt(ctx, doc, o, x, y) {
+  const b = diagramBounds(doc, o);
+  const sums = doc.sumIndices || [];
+  const sx = sums.length ? 34 : 0;
+  ctx.save();
+  ctx.translate(x + PAD + sx - b.x0, y + PAD - b.y0);
+  ctx.transform(o.a, o.b, o.c, o.d, 0, 0);
+  ctx.__orient = o;
+  for (const w of doc.wires) { const s = w.selected; w.selected = false; w.draw(ctx, doc.nodes); w.selected = s; }
+  for (const n of doc.nodes.values()) { const s = n.selected; n.selected = false; n.draw(ctx); n.selected = s; }
+  ctx.restore();
+  if (sums.length) drawSigma(ctx, x + PAD + sx - 4, y + PAD + (b.y1 - b.y0) / 2, sums, Math.min(40, Math.max(22, (b.y1 - b.y0) * 0.5)));
+  return diagramSize(doc, o);
+}
+function diagramSize(doc, o) {
+  const b = diagramBounds(doc, o);
+  return { w: b.x1 - b.x0 + 2 * PAD + ((doc.sumIndices || []).length ? 34 : 0), h: b.y1 - b.y0 + 2 * PAD };
+}
+
+const ORIENT_ID = { a: 1, b: 0, c: 0, d: 1 };
+
+/** A diagram, as on its canvas (in its view orientation). */
+export function diagramSource(doc, orientation, owner) {
+  const o = orientation || ORIENT_ID;
+  return {
+    kind: 'diagram', owner, title: `Diagram “${doc.name}”`, filename: slug(doc.name),
+    size: () => diagramSize(doc, o),
+    draw: (ctx, theme) => withInk(theme.ink, () => drawDiagramAt(ctx, doc, o, 0, 0)),
+    latexKinds: ['tikz'],
+  };
+}
+
+/** A proof: its steps side by side, with = / ≈ between them and the rule above each. */
+export function proofSource(proof, orientation, owner) {
+  const o = orientation || ORIENT_ID;
+  const GAP = 64, NOTE = 16, LABEL = 18;
+  const layout = () => {
+    const sizes = proof.steps.map(s => diagramSize(s.diagram, o));
+    const h = Math.max(60, ...sizes.map(s => s.h));
+    let x = 0;
+    const at = sizes.map((s, i) => { const p = x + (i ? GAP : 0); x = p + s.w; return p; });
+    return { sizes, at, w: Math.max(80, x), h: h + NOTE + LABEL };
+  };
+  return {
+    kind: 'proof', owner, title: `Proof “${proof.name}”`, filename: slug(proof.name),
+    size: () => { const l = layout(); return { w: l.w, h: l.h }; },
+    draw: (ctx, theme) => withInk(theme.ink, () => {
+      const l = layout(), top = NOTE, mid = NOTE + (l.h - NOTE - LABEL) / 2;
+      proof.steps.forEach((s, i) => {
+        const sz = l.sizes[i];
+        drawDiagramAt(ctx, s.diagram, o, l.at[i], top + (l.h - NOTE - LABEL - sz.h) / 2);
+        ctx.fillStyle = theme.faint; ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillText(`D${sub(i + 1)}`, l.at[i] + sz.w / 2, l.h - 3);
+        if (i > 0) {
+          const cx = l.at[i] - GAP / 2;
+          ctx.fillStyle = theme.text; ctx.font = '26px serif'; ctx.textBaseline = 'middle';
+          ctx.fillText(s.relation || '=', cx, mid);
+          if (s.note) { ctx.fillStyle = theme.faint; ctx.font = '11px sans-serif'; ctx.fillText(s.note.length > 18 ? s.note.slice(0, 17) + '…' : s.note, cx, mid - 24); }
+        }
+      });
+    }),
+    latexKinds: ['tikz'],
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Circuits                                                            */
+/* ------------------------------------------------------------------ */
+
+const FAMILY = { h: '#cca700', x: '#ce4a4a', z: '#6a9955', y: '#7a6aa8' };
+const gateFamily = cell => {
+  const g = GATES[cell.gate];
+  return cell.gate === 'H' ? 'h' : g && g.zx && g.zx.spider === 'x' ? 'x' : g && g.zx && g.zx.spider === 'z' ? 'z' : 'y';
+};
+const gateText = cell => { const g = GATES[cell.gate]; return g ? (g.param ? g.label.replace('θ', cell.param || 'θ') : g.label) : cell.gate; };
+const STATE_TEXT = { 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩' };
+const EFFECT_TEXT = { 0: '⟨0|', 1: '⟨1|', '+': '⟨+|', '-': '⟨−|', discard: '⏚' };
+
+/**
+ * A circuit, as the Circuit Editor draws it (its view, its collapsed groups),
+ * without the editing furniture (pickers become text, no bookmarks). Options:
+ * on one line, or wrapped after a number of steps per row (as the editor
+ * wraps it on screen: the qubit labels again on each row, a dashed rule and
+ * arrowheads where the wires carry on).
+ */
+export function circuitSource(editor) {
+  const doc = editor.doc;
+  const screen = editor._geom();
+  const firstRow = screen.slots.filter(sl => sl.band === 0 && !sl.empty).length;
+  const geomFor = o => (o && o.layout === 'wrap' ? editor._geom({ steps: Math.max(1, Math.round(o.steps) || 1) }) : editor._geom({ wrap: false }));
+  return {
+    kind: 'circuit', owner: editor, title: `Circuit “${doc.name}”`, filename: slug(doc.name),
+    options: [
+      { key: 'layout', label: 'Layout', choices: [['line', 'One line', 'The whole circuit on one line'], ['wrap', 'Wrapped', 'Rows of so many steps, one under the other']],
+        value: screen.bands > 1 ? 'wrap' : 'line' },
+      { key: 'steps', label: 'Steps per row', type: 'number', min: 1, value: Math.max(1, firstRow || 8), showIf: o => o.layout === 'wrap',
+        note: 'a collapsed group counts as one step' },
+    ],
+    size: o => { const G = geomFor(o); return { w: G.W, h: G.H }; },
+    draw: (ctx, theme, o) => drawCircuit(ctx, editor, theme, geomFor(o)),
+    latexKinds: ['quantikz', 'tikz'],
+    latex: (kind, o = {}) => {
+      if (kind !== 'quantikz') return null;
+      const G = geomFor(o);
+      const real = G.slots.filter(sl => !sl.empty);
+      const breaks = real.map((sl, k) => (k > 0 && sl.band !== real[k - 1].band ? k : -1)).filter(k => k > 0);
+      return quantikz(doc, o.width, breaks);
+    },
+  };
+}
+
+function drawCircuit(ctx, editor, theme, G) {
+  const doc = editor.doc;
+  const GATE = 38, LEFT = 112;
+  const X = (cx, w = 0) => G.X(cx, w);
+  const line = (x1, y1, x2, y2, w = 2, colour = theme.ink.wire, dash = null) => {
+    ctx.save(); if (dash) ctx.setLineDash(dash);
+    ctx.strokeStyle = colour; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(X(x1), y1); ctx.lineTo(X(x2), y2); ctx.stroke();
+    ctx.restore();
+  };
+  const { measuredAt, classicalBefore } = wireKinds(doc);
+  const wireStart = LEFT - 4, wireEnd = G.end + 4;
+  const text = (s, cx, cy, colour, font = 'bold 13px sans-serif') => {
+    ctx.fillStyle = colour; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, X(cx), cy);
+  };
+  // rows after the first carry the circuit on: a dashed rule between them
+  for (let b = 1; b < G.bands; b++) {
+    const y = G.bandY(b) - G.GAP / 2;
+    line(8, y, G.W - 8, y, 1, theme.faint, [6, 4]);
+  }
+  const chevron = (x, y) => {
+    const d = G.alg ? -1 : 1;
+    ctx.strokeStyle = theme.ink.wire; ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(X(x - 5 * d), y - 5); ctx.lineTo(X(x), y); ctx.lineTo(X(x - 5 * d), y + 5); ctx.stroke();
+    ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+  };
+  for (let b = 0; b < G.bands; b++) {
+    const last = b === G.bands - 1;
+    const x0 = b === 0 ? wireStart : LEFT - 14, x1 = last ? wireEnd : G.bandEnd(b) + 6;
+    for (let q = 0; q < G.n; q++) {
+      const y = G.wireY(q, undefined, b), m = measuredAt[q];
+      const mb = m >= 0 ? G.bandOf(m) : Infinity;
+      if (mb > b) line(x0, y, x1, y);
+      else if (mb < b) { line(x0, y - 2.5, x1, y - 2.5, 1.5); line(x0, y + 2.5, x1, y + 2.5, 1.5); }
+      else { line(x0, y, G.colX(m), y); line(G.colX(m), y - 2.5, x1, y - 2.5, 1.5); line(G.colX(m), y + 2.5, x1, y + 2.5, 1.5); }
+      if (!last) chevron(x1 + 6, y);
+      if (b > 0) chevron(x0 + 6, y);
+      text(`q${q}`, b === 0 ? 88 : 72, y, theme.faint, b === 0 ? '12px sans-serif' : 'italic 12px sans-serif');
+    }
+  }
+  // links between a step's controls / swaps and its gates
+  doc.columns.forEach((col, t) => {
+    const qs = col.map((c, q) => (c && c.gate !== MEASURE ? q : -1)).filter(q => q >= 0);
+    const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
+    if (!linked || qs.length < 2 || G.hidden(t)) return;
+    const x = G.colX(t), y0 = G.wireY(Math.min(...qs), t), y1 = G.wireY(Math.max(...qs), t);
+    if (qs.some(q => classicalBefore[t].has(q))) { line(x - 2.5, y0, x - 2.5, y1, 1.5, theme.ink.line); line(x + 2.5, y0, x + 2.5, y1, 1.5, theme.ink.line); }
+    else line(x, y0, x, y1, 2, theme.ink.line);
+  });
+  // collapsed groups' control links
+  for (const sl of G.slots) {
+    if (!sl.group) continue;
+    for (const q of sl.ctl) {
+      const edge = q < sl.group.q0 ? G.wireY(sl.group.q0, sl.t0) - GATE / 2 : G.wireY(sl.group.q1, sl.t0) + GATE / 2;
+      line(sl.cx, G.wireY(q, sl.t0), sl.cx, edge, 2, theme.ink.line);
+    }
+  }
+  const box = (cx, cy, w, h, fill, stroke) => {
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.rect(X(cx - w / 2, w), cy - h / 2, w, h); ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+  };
+  const dot = (cx, cy, anti) => {
+    ctx.beginPath(); ctx.arc(X(cx), cy, anti ? 5 : 6, 0, Math.PI * 2);
+    if (anti) { ctx.fillStyle = theme.bg || '#ffffff'; ctx.fill(); ctx.strokeStyle = theme.ink.line; ctx.lineWidth = 2; ctx.stroke(); }
+    else { ctx.fillStyle = theme.ink.line; ctx.fill(); }
+  };
+  // cells
+  doc.columns.forEach((col, t) => col.forEach((cell, q) => {
+    if (!cell || G.hidden(t, q)) return;
+    const cx = G.cellX(t, q), cy = G.wireY(q, t);
+    if (cell.gate === CONTROL || cell.gate === ANTI_CONTROL) { dot(cx, cy, cell.gate === ANTI_CONTROL); return; }
+    if (cell.gate === SWAP) { text('×', cx, cy, theme.ink.line, '22px sans-serif'); return; }
+    if (cell.gate === MEASURE) {
+      box(cx, cy, GATE, GATE, '#e8e8e8', theme.key === 'dark' ? null : '#999999');
+      ctx.strokeStyle = '#1e1e1e'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(X(cx), cy + 7, 11, Math.PI, 2 * Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(cx), cy + 7); ctx.lineTo(X(cx + (G.alg ? -1 : 1) * 7), cy - 7); ctx.stroke();
+      return;
+    }
+    const label = gateText(cell);
+    const w = Math.max(GATE, 12 + 7.5 * label.length);
+    box(cx, cy, w, GATE, FAMILY[gateFamily(cell)]);
+    text(label, cx, cy, '#ffffff');
+  }));
+  // collapsed groups and their controls
+  for (const sl of G.slots) {
+    if (!sl.group) continue;
+    const g = sl.group;
+    const top = G.wireY(g.q0, sl.t0) - GATE / 2, h = G.wireY(g.q1, sl.t0) - G.wireY(g.q0, sl.t0) + GATE;
+    box(sl.cx, top + h / 2, sl.w - 12, h, '#2f3b4a', '#8fb4d9');
+    text(g.label, sl.cx, top + h / 2, '#e8f1fa');
+    for (const { q, anti } of doc.groupControls(g)) dot(sl.cx, G.wireY(q, sl.t0), anti);
+  }
+  // wire ends: input states (first row), output effects (last row)
+  for (let q = 0; q < G.n; q++) {
+    const inp = STATE_TEXT[doc.inputs[q]];
+    if (inp) text(inp, 52, G.wireY(q, undefined, 0), theme.text, '15px serif');
+    const out = measuredAt[q] >= 0 ? ({ 0: '0', 1: '1', discard: '⏚' })[doc.outputs[q]] : EFFECT_TEXT[doc.outputs[q]];
+    if (out) text(out, wireEnd + 22, G.wireY(q, undefined, G.bands - 1), theme.text, '15px serif');
+  }
+}
+
+/**
+ * The circuit in Quantikz (time to the right), its collapsed groups as one
+ * gate each. `breaks`: where new rows start (indices of steps, a collapsed
+ * group counting as one) — each row its own quantikz, all scaled together,
+ * the wires ending and starting again with ⋯.
+ */
+export function quantikz(doc, width, breaks = []) {
+  const n = doc.nQubits;
+  const { measuredAt, classicalBefore } = wireKinds(doc);
+  const L = t => textToLatex(t).replace(/^\$|\$$/g, '');
+  const cols = [];                          // one per step (a collapsed group is one): cells[q]
+  const measuredIn = Array(n).fill(-1);     // the column each qubit is measured in
+  const pendingClassical = new Set();
+  const vert = cls => (cls ? '[vertical wire=c]' : '');
+  const pushCol = cells => {
+    const c = Array.from({ length: n }, (_, q) => cells[q] || '');
+    for (const q of pendingClassical) c[q] = `${c[q]} \\setwiretype{c}`.trim();
+    pendingClassical.clear();
+    cols.push(c);
+  };
+  const len = doc.columns.length;
+  for (let t = 0; t < len;) {
+    const g = doc.groupAt(t);
+    if (g && g.collapsed && g.start === t) {
+      const cells = [];
+      cells[g.q0] = `\\gate[${g.q1 - g.q0 + 1}]{${L(g.label)}}`;
+      for (const { q, anti } of doc.groupControls(g)) {
+        const d = q < g.q0 ? g.q0 - q : g.q1 - q;
+        cells[q] = `\\${anti ? 'octrl' : 'ctrl'}${vert(classicalBefore[g.start].has(q))}{${d}}`;
+      }
+      for (const { t: bt, q } of doc.groupBeside(g)) if (!cells[q]) cells[q] = cellLatex(doc.columns[bt][q], false, null, L);
+      pushCol(cells);
+      t = g.end + 1; continue;
+    }
+    const col = doc.columns[t];
+    const parts = col.map((c, q) => (c && c.gate !== MEASURE ? q : -1)).filter(q => q >= 0);
+    const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
+    const cells = [], measured = [];
+    col.forEach((c, q) => {
+      if (!c) return;
+      if (c.gate === MEASURE) { cells[q] = '\\meter{}'; measured.push(q); return; }
+      const k = parts.indexOf(q), next = linked && k >= 0 && k < parts.length - 1 ? parts[k + 1] - q : null;
+      cells[q] = cellLatex(c, linked, next, L, classicalBefore[t].has(q));
+    });
+    pushCol(cells);
+    for (const q of measured) { pendingClassical.add(q); measuredIn[q] = cols.length - 1; }   // classical from the next cell on
+    t++;
+  }
+  const outs = [];
+  for (let q = 0; q < n; q++) {
+    const o = doc.outputs[q];
+    outs[q] = o === 'discard' ? '\\ground{}' : o === 'open' ? '' : measuredAt[q] >= 0 ? `\\rstick{$${o}$}` : `\\rstick{$${L(EFFECT_TEXT[o])}$}`;
+  }
+  pushCol(outs);                            // (a meter in the last step switches its wire to classical here)
+  const outCol = cols.pop();
+  // the rows
+  const starts = [0, ...breaks.filter(k => k > 0 && k < cols.length).sort((a, b) => a - b)];
+  const rows = starts.map((a, r) => {
+    const b = r + 1 < starts.length ? starts[r + 1] : cols.length;
+    const last = r === starts.length - 1;
+    const lines = [];
+    for (let q = 0; q < n; q++) {
+      const cells = cols.slice(a, b).map(c => c[q]);
+      // a wire measured in an earlier row is classical from this row's start
+      if (r > 0 && measuredIn[q] >= 0 && measuredIn[q] < a && cells.length && !/setwiretype/.test(cells[0])) cells[0] = `\\setwiretype{c} ${cells[0]}`.trim();
+      const left = r === 0 ? (doc.inputs[q] === 'open' ? `\\lstick{$q_{${q}}$}` : `\\lstick{$${L(STATE_TEXT[doc.inputs[q]])}$}`) : '\\lstick{$\\cdots$}';
+      const right = last ? outCol[q] : '\\rstick{$\\cdots$}';
+      lines.push('  ' + [left, ...cells, right].join(' & '));
+    }
+    return ['\\begin{quantikz}', lines.join(' \\\\\n'), '\\end{quantikz}'].join('\n');
+  });
+  const head = '% Exported from the Quantum Pictural Playground. Needs \\usepackage{quantikz} (version 1.0 or later, for \\setwiretype).';
+  if (rows.length === 1) return [head, `\\resizebox{${width}}{!}{%`, rows[0] + '%', '}'].join('\n');
+  // rows one under the other, all scaled together (so a short last row keeps the same size)
+  return [head, `\\resizebox{${width}}{!}{\\vbox{%`, rows.map(r => `\\hbox{${r}}`).join('\n\\vskip 2.5ex\n') + '%', '}}'].join('\n');
+}
+
+/** One cell in Quantikz: `next` is how many rows down this step's link goes on (null: it ends here). */
+function cellLatex(c, linked, next, L, classical = false) {
+  const v = next !== null && next !== undefined;
+  const cw = classical ? '[vertical wire=c]' : '';
+  if (c.gate === CONTROL) return v ? `\\ctrl${cw}{${next}}` : '\\control{}';
+  if (c.gate === ANTI_CONTROL) return v ? `\\octrl${cw}{${next}}` : '\\ocontrol{}';
+  if (c.gate === SWAP) return v ? `\\swap{${next}}` : '\\targX{}';
+  if (c.gate === 'X' && linked) return v ? `\\targ{}\\vqw{${next}}` : '\\targ{}';
+  const g = `\\gate{${L(gateText(c))}}`;
+  return v ? `${g}\\vqw{${next}}` : g;
+}
+
+/* ------------------------------------------------------------------ */
+/* States: circle notation and the amplitude list                      */
+/* ------------------------------------------------------------------ */
+
+/** A state in circle notation, laid out cols × rows (as the Amplitude Viewer shows it). */
+export function circlesSource(state, cols, title, owner) {
+  const N = state.amps.length, CELL = 80, LAB = 0.3;
+  const c = Math.max(1, Math.min(N, cols || Math.min(N, 8))), r = Math.ceil(N / c);
+  const names = basisLabels(state.n);
+  return {
+    kind: 'circles', owner, title: `Circle notation · ${title}`, filename: slug(`circles ${title}`),
+    size: () => ({ w: c * CELL, h: r * CELL * (1 + LAB) }),
+    draw: (ctx, theme) => {
+      const R = CELL * 0.41;
+      state.amps.forEach((z, i) => {
+        const cx = (i % c) * CELL + CELL / 2, cy = Math.floor(i / c) * CELL * (1 + LAB) + CELL / 2;
+        const m = Math.sqrt(C.abs2(z));
+        if (m > 1e-9) {
+          ctx.fillStyle = state.mixed ? '#8a8a8a' : phaseColour(z);
+          ctx.beginPath(); ctx.arc(cx, cy, R * m, 0, Math.PI * 2); ctx.fill();
+          if (!state.mixed) {
+            const a = phaseDegrees(z) * Math.PI / 180;
+            ctx.strokeStyle = theme.key === 'dark' ? '#f2f2f2' : '#111111'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * Math.cos(a), cy - R * Math.sin(a)); ctx.stroke();
+          }
+        }
+        ctx.strokeStyle = theme.rim; ctx.lineWidth = 1.5; ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = theme.faint; ctx.font = '13px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(names[i], cx, cy + R + CELL * LAB * 0.55);
+      });
+    },
+    latexKinds: ['tikz'],
+  };
+}
+
+/** A state as a list: a row per basis state — amplitude, probability bar (coloured by phase), probability, phase. */
+export function ampListSource(state, title, owner) {
+  const names = basisLabels(state.n);
+  const rows = state.amps.map((z, i) => ({ z, i, p: C.abs2(z) })).filter(r => state.amps.length <= 32 || r.p > 1e-12);
+  const ROW = 24, HEAD = 22, COLS = { label: 70, amp: 170, bar: 190, barW: 220, p: 480, ph: 560 };
+  return {
+    kind: 'amplist', owner, title: `Amplitudes · ${title}`, filename: slug(`amplitudes ${title}`),
+    size: () => ({ w: 580, h: HEAD + rows.length * ROW + 6 }),
+    draw: (ctx, theme) => {
+      ctx.font = '11px sans-serif'; ctx.fillStyle = theme.faint; ctx.textBaseline = 'middle';
+      ctx.textAlign = 'right'; if (!state.mixed) ctx.fillText('amplitude', COLS.amp, HEAD / 2);
+      ctx.textAlign = 'left'; ctx.fillText('probability', COLS.bar, HEAD / 2);
+      ctx.textAlign = 'right'; if (!state.mixed) ctx.fillText('phase', COLS.ph, HEAD / 2);
+      rows.forEach((r, k) => {
+        const y = HEAD + k * ROW + ROW / 2, zero = r.p < 1e-12;
+        ctx.font = '14px monospace'; ctx.textAlign = 'right';
+        ctx.fillStyle = theme.faint; ctx.fillText(names[r.i], COLS.label, y);
+        ctx.fillStyle = zero ? theme.faint : theme.text;
+        if (!state.mixed) ctx.fillText(zero ? '0' : niceComplex(r.z), COLS.amp, y);
+        ctx.fillStyle = theme.track; ctx.fillRect(COLS.bar, y - 6, COLS.barW, 12);
+        if (!zero) { ctx.fillStyle = state.mixed ? '#8a8a8a' : phaseColour(r.z); ctx.fillRect(COLS.bar, y - 6, COLS.barW * Math.min(1, r.p), 12); }
+        ctx.fillStyle = zero ? theme.faint : theme.text; ctx.fillText(pct(r.p), COLS.p, y);
+        if (!state.mixed && !zero) { ctx.fillStyle = theme.faint; ctx.fillText(nicePhase(r.z), COLS.ph, y); }
+      });
+    },
+    latexKinds: ['tikz'],
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Matrices and vectors                                                */
+/* ------------------------------------------------------------------ */
+
+/** A number as the Numbers Editor writes it (1/√2, −i/2, 1/2 + i/2) in LaTeX. */
+export function niceToLatex(t) {
+  const term = s => {
+    const neg = s.startsWith('−') || s.startsWith('-');
+    let b = neg ? s.slice(1) : s;
+    const conv = x => x.replace(/√(\d+)/g, '\\sqrt{$1}').replace(/^\((.*)\)$/, '$1');
+    const k = b.indexOf('/');
+    if (k >= 0) { const nume = b.slice(0, k) || '1', den = b.slice(k + 1); b = `\\frac{${conv(nume)}}{${conv(den)}}`; }
+    else b = conv(b);
+    return (neg ? '-' : '') + b;
+  };
+  const m = /^(.*?) ([+−]) (.*)$/.exec(t);
+  if (m) return `${term(m[1])} ${m[2] === '−' ? '-' : '+'} ${term(m[3])}`;
+  return term(t);
+}
+
+/**
+ * A matrix or vector from the Numbers Editor: written out (a common factor
+ * in front, rows and columns labelled by basis states) or as its colour map.
+ */
+export function matrixSource(M, rowLabels, colLabels, { title = 'Matrix', view = 'numbers', owner } = {}) {
+  const nice = niceMatrix(M);
+  const colour = view === 'colour';
+  const measure = (() => {
+    const el = typeof document !== 'undefined' && document.createElement ? document.createElement('canvas') : null;
+    const cv = el && typeof el.getContext === 'function' ? el.getContext('2d') : null;
+    return (s, font) => { if (!cv) return s.length * 8; cv.font = font; return cv.measureText(s).width; };
+  })();
+  const FONT = '15px serif', LFONT = '11px monospace';
+  const cellW = colour ? 26 : Math.max(36, ...nice.cells.flat().map(s => measure(s, FONT) + 18));
+  const cellH = colour ? 26 : 28;
+  const showCols = M.cols > 1, showRows = M.rows > 1;
+  const labW = showRows ? Math.max(...rowLabels.map(l => measure(l, LFONT))) + 10 : 0;
+  const factorW = !colour && nice.factor ? measure(`${nice.factor} ·`, FONT) + 10 : 0;
+  const headH = showCols ? 18 : 0;
+  const w = factorW + labW + M.cols * cellW + 16, h = headH + M.rows * cellH + 8;
+  const max = Math.max(1e-12, ...M.d.map(z => C.abs(z)));
+  return {
+    kind: 'matrix', owner, title, filename: slug(title.replace(/[|⟩⟨ψρ=]/g, ' ')),
+    size: () => ({ w, h }),
+    draw: (ctx, theme) => {
+      const x0 = factorW + labW + 6, y0 = headH + 4;
+      ctx.textBaseline = 'middle';
+      if (factorW) { ctx.fillStyle = theme.text; ctx.font = FONT; ctx.textAlign = 'left'; ctx.fillText(`${nice.factor} ·`, 0, y0 + M.rows * cellH / 2); }
+      ctx.font = LFONT; ctx.fillStyle = theme.faint;
+      if (showCols) { ctx.textAlign = 'center'; colLabels.forEach((l, j) => ctx.fillText(l, x0 + j * cellW + cellW / 2, headH / 2)); }
+      if (showRows) { ctx.textAlign = 'right'; rowLabels.forEach((l, i) => ctx.fillText(l, factorW + labW, y0 + i * cellH + cellH / 2)); }
+      for (let i = 0; i < M.rows; i++) for (let j = 0; j < M.cols; j++) {
+        const z = M.get(i, j), cx = x0 + j * cellW + cellW / 2, cy = y0 + i * cellH + cellH / 2;
+        if (colour) {
+          const m = C.abs(z) / max;
+          const hue = (((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360).toFixed(0);
+          ctx.fillStyle = m < 1e-9 ? theme.track : `hsl(${hue}, 80%, ${(theme.key === 'dark' ? 12 + 48 * Math.sqrt(m) : 92 - 47 * Math.sqrt(m)).toFixed(0)}%)`;
+          ctx.fillRect(x0 + j * cellW + 1, y0 + i * cellH + 1, cellW - 2, cellH - 2);
+        } else {
+          ctx.font = FONT; ctx.textAlign = 'center';
+          ctx.fillStyle = C.abs(z) < 1e-9 ? theme.faint : theme.text;
+          ctx.fillText(nice.cells[i][j], cx, cy);
+        }
+      }
+      if (!colour) {
+        // brackets
+        const bx0 = x0 - 2, bx1 = x0 + M.cols * cellW + 2, by0 = y0, by1 = y0 + M.rows * cellH, tick = 5;
+        ctx.strokeStyle = theme.text; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(bx0 + tick, by0); ctx.lineTo(bx0, by0); ctx.lineTo(bx0, by1); ctx.lineTo(bx0 + tick, by1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx1 - tick, by0); ctx.lineTo(bx1, by0); ctx.lineTo(bx1, by1); ctx.lineTo(bx1 - tick, by1); ctx.stroke();
+      }
+    },
+    latexKinds: colour ? ['tikz'] : ['amsmath', 'tikz'],
+    latex: kind => {
+      if (kind !== 'amsmath') return null;
+      const body = nice.cells.map(r => r.map(niceToLatex).join(' & ')).join(' \\\\\n  ');
+      const f = nice.factor ? `${niceToLatex(nice.factor)} ` : '';
+      return ['% Exported from the Quantum Pictural Playground. Needs \\usepackage{amsmath}.', '\\[', `${f}\\begin{pmatrix}`, `  ${body}`, '\\end{pmatrix}', '\\]'].join('\n');
+    },
+  };
+}

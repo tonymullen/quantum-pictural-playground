@@ -116,9 +116,8 @@
 .equation-step-editor { position: relative; }
 .equation-lock {
   position: absolute; inset: 0; z-index: 20;
-  background: rgba(30, 30, 30, 0.28);
+  pointer-events: none;            /* a banner: the diagram under it can still be selected (not edited) */
   display: flex; align-items: flex-end; justify-content: center;
-  cursor: not-allowed;
 }
 .equation-lock-msg {
   margin-bottom: 12px; padding: 6px 12px; max-width: 80%;
@@ -127,3 +126,9 @@
 }
 .equation-card.locked { border-style: dashed; }
 .equation-summary.goal { color: var(--text-bright); }
+/* Dragging a step left or right */
+.equation-strip { position: relative; }
+.equation-card.dragging { opacity: 0.4; }
+.equation-drop-marker { position: absolute; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; display: none; }
+.equation-drop-marker.refused { background: var(--danger, #f44747); }
+.equation-drag-ghost { position: fixed; z-index: 1000; pointer-events: none; padding: 4px 10px; border-radius: 4px; background: rgba(79, 193, 255, 0.9); color: #1e1e1e; font-weight: 600; font-size: 12px; }

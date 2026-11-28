@@ -2,6 +2,7 @@
  * DiagramWire — A wire connecting an output port of one node to
  * an input port of another node.
  */
+import Ink from './Ink.js';
 import { portOffsets } from '../../core/FlowDirection.js';
 
 let _wireId = 0;
@@ -73,7 +74,7 @@ export default class DiagramWire {
     // PQP: quantum wires in the doubled picture are thick
     const thick = nodesMap.get(this.fromNodeId).portIsThick('out', this.fromPort);
     ctx.save();
-    ctx.strokeStyle = this.selected ? '#4fc1ff' : '#b0b0b0';
+    ctx.strokeStyle = this.selected ? '#4fc1ff' : Ink.wire;
     ctx.lineWidth = (thick ? 5 : 2) + (this.selected ? 1 : 0);
     strokeCurve(ctx, pts);
     ctx.restore();
