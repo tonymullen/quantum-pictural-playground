@@ -330,3 +330,4 @@
 .rename-input.invalid { border-color: var(--danger); }
 .diagram-inspector.locked > :not(.insp-type) { display: none !important; }
 .diagram-tool-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.diagram-inspector.given > :not(.insp-type):not(.insp-rules) { display: none !important; }

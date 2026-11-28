@@ -24,12 +24,15 @@ import DiagramWire from '../DiagramEditor/DiagramWire.js';
 import { drawSigma } from '../DiagramEditor/DiagramCanvas.js';
 import { derivedDiagram } from '../CircuitEditor/CircuitDiagramLink.js';
 import { orient } from '../../core/FlowDirection.js';
-import { rulesFor, applyRewrite } from '../DiagramEditor/Rewrites.js';
+import { rulesFor, applyRewrite, setProofLookup } from '../DiagramEditor/Rewrites.js';
 import { exportButton } from '../../export/ExportHub.js';
 import { proofSource } from '../../export/Sources.js';
 
 const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
 const THUMB_W = 112, THUMB_H = 78;
+
+// a step's rewrites are checked under its proof's assumptions ("V unitary")
+setProofLookup(id => DocumentStore.get(id));
 
 export default class EquationEditor {
   static get typeName() { return 'Diagram Equation Editor'; }
@@ -228,10 +231,39 @@ export default class EquationEditor {
     });
   }
 
-  /** The next step is this one with a rewrite applied to the selected nodes. */
+  /**
+   * Is step i still an unchanged copy of the step before it (made by ＋ Step,
+   * not edited, no rule named)? Then a rewrite can use it rather than add another.
+   */
+  _untouchedCopy(i) {
+    const p = this.proof, st = p.steps[i], prev = p.steps[i - 1];
+    if (!st || !prev || p.isLocked(i) || (st.note || '').trim()) return false;
+    const sig = d => [[...d.nodes.values()].map(n => [n.type.key, n.label || '', n.flip ? `${!!n.flip.v}${!!n.flip.h}` : '', !!n.thick, n.inputs, n.outputs].join('|')).sort().join(';'),
+      d.wires.length, (d.sumIndices || []).join(',')].join('#');
+    return sig(st.diagram) === sig(prev.diagram);
+  }
+
+  /**
+   * A rewrite on the selected nodes: the next step is this one with it applied
+   * (noted with the rule) — or, if this step is an untouched copy of the one
+   * before, the rewrite is applied to it, so no step is left over.
+   */
   _rewriteStep(ruleId, ids) {
     const from = this.proof.steps[this.selected];
     if (!from) return false;
+    if (this._untouchedCopy(this.selected)) {
+      const d = from.diagram, at = this.selected;
+      const rule = rulesFor(d, ids).find(r => r.id === ruleId);
+      d.pushUndo();
+      const res = rule ? applyRewrite(d, rule) : { ok: false, why: 'That rewrite does not apply' };
+      if (!res.ok) { d.undo(); this.stepEditor.canvas._showToast(res.why, 'warn'); return true; }
+      for (const n of d.nodes.values()) n.selected = res.nodes.some(m => m.id === n.id);
+      this.proof.setRelation(at, res.relation);
+      this.proof.setNote(at, rule.name[0].toLowerCase() + rule.name.slice(1) + (res.scalar ? ` (× ${res.scalar})` : ''));
+      d.commit();
+      this.render();
+      return true;
+    }
     // the copy keeps the node order, so the selection maps across by position
     const order = [...from.diagram.nodes.keys()];
     const base = this.selected;
@@ -248,7 +280,8 @@ export default class EquationEditor {
     d._undoStack = [];
     for (const n of d.nodes.values()) n.selected = res.nodes.some(m => m.id === n.id);
     this.proof.setRelation(at, res.relation);
-    this.proof.setNote(at, rule.name.toLowerCase() + (res.scalar ? ` (× ${res.scalar})` : ''));
+    // (only the first letter lower-cased: "remove identity (V unitary)" keeps its V)
+    this.proof.setNote(at, rule.name[0].toLowerCase() + rule.name.slice(1) + (res.scalar ? ` (× ${res.scalar})` : ''));
     d.commit();
     this.render();
     return true;
@@ -519,14 +552,20 @@ export default class EquationEditor {
       this.lockEl.className = 'equation-lock';
       const msg = document.createElement('div');
       msg.className = 'equation-lock-msg';
-      msg.textContent = 'Given by the exercise — read-only. Select a step in between to edit it, or ＋ Step to work from this one.';
+      msg.textContent = 'Given by the exercise — it stays as it is. Select pieces and pick a rewrite to make the next step, or ＋ Step to change a copy by hand.';
       this.lockEl.appendChild(msg);
-      // Clicks on the cover keep focus on the strip, so keys (Del, arrows) act on the steps
-      this.lockEl.addEventListener('mousedown', e => { e.preventDefault(); this.stripEl.focus({ preventScroll: true }); });
-      this.lockEl.addEventListener('wheel', e => e.preventDefault(), { passive: false });
-      this.editorWrap.appendChild(this.lockEl);
+      this.editorWrap.appendChild(this.lockEl);       // a banner: clicks go through to the diagram (selecting, not editing)
     }
     if (this.lockEl) this.lockEl.hidden = !locked;
+    if (this.stepEditor) {
+      const cv = this.stepEditor.canvas;
+      if (!!cv.givenStep !== locked) {
+        cv.givenStep = locked;
+        if (!locked) cv.draw();
+        this.stepEditor._refreshDerivedNote();
+        this.stepEditor._refreshInspector();
+      }
+    }
     if (locked && this.stepEditor) requestAnimationFrame(() => this.stepEditor && this.stepEditor.canvas.fitToContent());
   }
 

@@ -1125,10 +1125,11 @@ export default class DiagramCanvas {
    * make the result the next step.
    */
   rewrite(ruleId) {
-    if (this._locked()) return null;
     if (this.selectedNodes().some(isFolded)) { this._showToast('Unfold the folded box (U) to rewrite what is inside it', 'warn'); return null; }
     const ids = this.selectedNodes().map(n => n.id);
+    // in a proof, a rewrite makes the next step (so a given step can be rewritten from too)
     if (this.hooks.onRewriteRequest && this.hooks.onRewriteRequest(ruleId, ids)) return null;
+    if (this._locked()) return null;
     const rule = rulesFor(this.doc, ids).find(r => r.id === ruleId);
     if (!rule) { this._showToast('That rewrite does not apply to the selection', 'warn'); return null; }
     const snapshot = this.doc._snapshot();
@@ -1588,8 +1589,8 @@ export default class DiagramCanvas {
       else if (!node.selected) { this._deselectAll(); node.selected = true; }
       const origins = new Map();
       for (const n of this.nodes.values()) if (n.selected) origins.set(n, { x: n.x, y: n.y });
-      this.gesture = { kind: 'move', sx, sy, wx: x, wy: y, origins, moved: false,
-        snapshot: this.doc._snapshot() };
+      // a given step: select only (its pieces stay where the exercise put them)
+      if (!this.givenStep) this.gesture = { kind: 'move', sx, sy, wx: x, wy: y, origins, moved: false, snapshot: this.doc._snapshot() };
       this.draw(); this._selectionChanged();
       return;
     }
@@ -1885,13 +1886,19 @@ export default class DiagramCanvas {
     return added;
   }
 
-  /** A diagram generated from a circuit: its circuit owns it, so it is view-only here. */
-  get readOnly() { return !!(this.doc && this.doc.derivedFrom); }
+  /**
+   * View-only: a diagram generated from a circuit (its circuit owns it), or a
+   * proof step given by an exercise (givenStep, set by the proof editor) —
+   * there you can still select, and a rewrite makes the next step.
+   */
+  get readOnly() { return !!(this.doc && (this.doc.derivedFrom || this.givenStep)); }
 
   /** Refuse an edit to a view-only diagram, saying why. */
   _locked() {
     if (!this.readOnly) return false;
-    this._showToast('This diagram is generated from its circuit: edit the circuit to change it', 'warn');
+    this._showToast(this.givenStep
+      ? 'This step is given by the exercise: select pieces and pick a rewrite to make the next step, or ＋ Step to change a copy by hand'
+      : 'This diagram is generated from its circuit: edit the circuit to change it', 'warn');
     return true;
   }
 

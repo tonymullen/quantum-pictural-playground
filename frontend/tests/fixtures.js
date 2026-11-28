@@ -20,7 +20,7 @@ import { circuitTensor, circuitChannel } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
-import { rulesFor, applyRewrite } from '../js/editors/DiagramEditor/Rewrites.js';
+import { rulesFor, applyRewrite, setProofLookup } from '../js/editors/DiagramEditor/Rewrites.js';
 import CircuitDocument, { subCircuit, copyCells } from '../js/editors/CircuitEditor/CircuitDocument.js';
 import { circleGrid } from '../js/editors/AmplitudeViewer/AmplitudeViewer.js';
 import { subjectOf, bookmarkName } from '../js/editors/Subject.js';
@@ -2885,6 +2885,48 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
     assert(/does not hold a workbook/.test(err), 'Not a workbook link: ' + err);
     assert(sharedFromHash('#other') === null && sharedFromHash('') === null, 'Other fragments are not shared workbooks');
   })();
+}
+
+// === RI1: Remove identity on a selection (V ∘ V† for a unitary V) ===
+{
+  log('\nRI1: Remove identity on a selection (V ∘ V† for a unitary V)');
+  setProofLookup(id => DocumentStore.get(id));
+  const fs = await import('node:fs');
+  const wb = JSON.parse(fs.readFileSync(new URL('../demos/textbook/ch04/pqp04-ex08.json', import.meta.url), 'utf8'));
+  DocumentStore.clear();
+  openWorkbookDocuments(wb);
+  const proof = DocumentStore.list('proof').find(p => p.name.startsWith('(V∘U)'));
+  const d0 = proof.steps[0].diagram;
+  const nodes = [...d0.nodes.values()];
+  const box = (l, adj) => nodes.find(n => n.label === l && !!(n.flip && n.flip.v) === adj);
+  const V = box('V', false), Vd = box('V', true), U = box('U', false), Ud = box('U', true);
+  const rules = rulesFor(d0, [V.id, Vd.id]);
+  const r = rules.find(x => x.id === 'identity-region');
+  assert(r && r.name === 'Remove identity (V unitary)', 'Selecting V and V† (V assumed unitary): "Remove identity (V unitary)" is offered — ' + rules.map(x => x.name).join(', '));
+  assert(!rulesFor(d0, [U.id, V.id]).some(x => x.id === 'identity-region') && !rulesFor(d0, [V.id]).some(x => x.id === 'identity-region'),
+    'Not for U and V together, nor V alone (they are not the identity)');
+  // apply it in a copy of the step, as the proof editor does
+  const step2 = DiagramDocument.copyOf(d0); step2.ownerProof = proof.id;
+  const ids2 = [...step2.nodes.values()].filter(n => n.label === 'V').map(n => n.id);
+  const res = applyRewrite(step2, rulesFor(step2, ids2).find(x => x.id === 'identity-region'));
+  assert(res.ok && res.relation === '=' && ![...step2.nodes.values()].some(n => n.label === 'V') && [...step2.nodes.values()].filter(n => n.label === 'U').length === 2,
+    'Applied: V and V† are gone, U† joined straight to U, the step is = (' + (res.why || res.relation) + ')');
+  const assumptions = proof.assumptions;
+  assert(checkStep(d0.toIR(), step2.toIR(), '=', { assumptions }).status === 'ok', 'The checker agrees (assuming U and V unitary)');
+  const step3 = DiagramDocument.copyOf(step2); step3.ownerProof = proof.id;
+  const ids3 = [...step3.nodes.values()].filter(n => n.label === 'U').map(n => n.id);
+  const res3 = applyRewrite(step3, rulesFor(step3, ids3).find(x => x.id === 'identity-region'));
+  assert(res3.ok && [...step3.nodes.values()].every(n => n.type.key === 'identity'), 'Then U and U†: only the wire is left');
+  // without the assumption it is not the identity, so it is not offered
+  const loose = DiagramDocument.copyOf(d0);
+  assert(!rulesFor(loose, [...loose.nodes.values()].filter(n => n.label === 'V').map(n => n.id)).some(x => x.id === 'identity-region'),
+    'Outside the proof (nothing assumed about V) it is not offered');
+  // a numeric one: H then H
+  const hh = new DiagramDocument('hh');
+  const h1 = addN(hh, NT.HADAMARD, 100, 200), h2 = addN(hh, NT.HADAMARD, 100, 130), zt = addN(hh, NT.Z_SPIDER, 100, 60, { label: 'π/2' });
+  w(hh, h1, 0, h2, 0); w(hh, h2, 0, zt, 0);
+  const rh = rulesFor(hh, [h1.id, h2.id]).find(x => x.id === 'identity-region');
+  assert(rh && rh.name === 'Remove identity', 'Numbers too: H then H is offered as Remove identity');
 }
 
 // === Summary ===

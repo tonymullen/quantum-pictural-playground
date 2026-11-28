@@ -83,7 +83,7 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Symbolic diagrams** (boxes f, states ψ, phases α, α+β, 2α−π/2 …) checked by random substitution — a pass is overwhelming evidence, a fail is a definite counterexample
 - **Assumptions** — "for causal Φ", "U unitary", "V an isometry": the checker samples values satisfying them (causality is linear, so a random causal map is a random point of exactly that set)
 - **Sums** Σᵢ over a basis, drawn as in PQP
-- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
+- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider — or **any selection that equals plain wires on its legs**, checked under the proof's assumptions: select V and V† with *V unitary* and one click cancels them, noted *remove identity (V unitary)*), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
 - **Rewrite by copy and paste** — ＋ Step, select the region to rewrite, Cmd+V the replacement (from any diagram or step): wires reconnect in order, and the step is checked
 
 <table><tr>
@@ -351,7 +351,8 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 
 | Action | How |
 |---|---|
-| Next step | **＋ Step** — copies the selected step after it; then edit the copy below the strip |
+| Next step | **＋ Step** — copies the selected step after it; then edit the copy below the strip. Or select pieces and pick a **rewrite** in the inspector: it makes the next step, with the rule noted (on a copy you have not changed yet, it uses that copy rather than adding another) |
+| Given steps (exercises) | The first and last steps stay as given: you can select pieces in them and rewrite from there (the next step is made for you), but not move or edit them |
 | Bring in a diagram | **Insert diagram…** — diagrams, circuits (their PQP diagram), steps of other proofs; **↻ Update from source** re-copies it |
 | Relation | The **= / ≈** menu between two steps |
 | Rule used | The **rule…** note under the relation (not checked) |

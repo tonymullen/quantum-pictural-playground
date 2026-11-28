@@ -116,9 +116,8 @@
 .equation-step-editor { position: relative; }
 .equation-lock {
   position: absolute; inset: 0; z-index: 20;
-  background: rgba(30, 30, 30, 0.28);
+  pointer-events: none;            /* a banner: the diagram under it can still be selected (not edited) */
   display: flex; align-items: flex-end; justify-content: center;
-  cursor: not-allowed;
 }
 .equation-lock-msg {
   margin-bottom: 12px; padding: 6px 12px; max-width: 80%;

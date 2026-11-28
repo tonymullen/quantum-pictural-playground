@@ -398,9 +398,19 @@ export default class DiagramEditor {
     const n = this._inspNode();
     const sp = this.canvas.selectedPort;
     this.inspType.title = '';
-    // a generated diagram is view-only: the inspector only says what is selected
-    const locked = this.canvas.readOnly;
+    // a generated diagram is view-only: the inspector only says what is selected;
+    // a proof step given by an exercise also offers the rewrites (each makes the next step)
+    const given = !!this.canvas.givenStep;
+    const locked = this.canvas.readOnly && !given;
     this.inspector.classList.toggle('locked', locked);
+    this.inspector.classList.toggle('given', given);
+    if (given) {
+      this.inspector.hidden = !sel.length;
+      const what = n ? `${n.type.label}${n.label ? ` ${n.label}` : ''}` : `${sel.length} nodes selected`;
+      this.inspType.textContent = `${what} · given step: a rewrite makes the next step`;
+      this._refreshRules(sel);
+      return;
+    }
     if (locked) {
       this.inspector.hidden = !sel.length;
       const what = n ? `${n.type.label}${n.label ? ` ${n.label}` : ''}${n.phase && !n.phase.isZero() && !n.label ? ` (${n.phase})` : ''}` : `${sel.length} nodes selected`;
@@ -518,7 +528,7 @@ export default class DiagramEditor {
     if (doc) this.orderSelectEl.value = doc.tensorOrder || 'big-endian';
     if (doc && document.activeElement !== this.sumInputEl) this.sumInputEl.value = (doc.sumIndices || []).join(', ');
     this.orderSelectEl.disabled = !!src;   // a generated diagram follows its circuit
-    if (this.toolbar && this.toolbar.setReadOnly) this.toolbar.setReadOnly(!!src);
+    if (this.toolbar && this.toolbar.setReadOnly) this.toolbar.setReadOnly(!!src || !!this.canvas.givenStep);
     if (src && this.paletteEl) this.paletteEl.classList.remove('open');
     this.derivedNoteEl.textContent = src ? `Generated from circuit “${src.name}” — view only: edit the circuit to change it` : '';
     this.derivedNoteEl.hidden = !src;
