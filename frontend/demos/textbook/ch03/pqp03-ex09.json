@@ -2,25 +2,25 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "3.9 Zero eats everything",
- "description": "A goal proof about the zero number (PQP §3.4.2), plus a question on paper.",
+ "description": "A goal proof about the zero number (PQP §3.4.2), and a strict proof that f ≈ 0 means f = 0.",
  "summary": {
   "circuits": 0,
   "diagrams": 0,
-  "proofs": 1
+  "proofs": 2
  },
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-67",
+   "id": "doc-73",
    "data": {
     "name": "Zero eats f step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-18",
+    "ownerProof": "proof-20",
     "nodes": [
      {
-      "id": "node-209",
+      "id": "node-227",
       "typeKey": "identity",
       "x": 140,
       "y": 330,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-210",
+      "id": "node-228",
       "typeKey": "morphism",
       "x": 140,
       "y": 220,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-211",
+      "id": "node-229",
       "typeKey": "state",
       "x": 280,
       "y": 270,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-212",
+      "id": "node-230",
       "typeKey": "effect",
       "x": 280,
       "y": 180,
@@ -78,18 +78,18 @@
     ],
     "wires": [
      {
-      "id": "wire-116",
-      "fromNodeId": "node-209",
+      "id": "wire-122",
+      "fromNodeId": "node-227",
       "fromPort": 0,
-      "toNodeId": "node-210",
+      "toNodeId": "node-228",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-117",
-      "fromNodeId": "node-211",
+      "id": "wire-123",
+      "fromNodeId": "node-229",
       "fromPort": 0,
-      "toNodeId": "node-212",
+      "toNodeId": "node-230",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -98,16 +98,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-68",
+   "id": "doc-74",
    "data": {
     "name": "Zero eats f step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-18",
+    "ownerProof": "proof-20",
     "nodes": [
      {
-      "id": "node-213",
+      "id": "node-231",
       "typeKey": "identity",
       "x": 140,
       "y": 260,
@@ -121,7 +121,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-214",
+      "id": "node-232",
       "typeKey": "scalar",
       "x": 280,
       "y": 230,
@@ -139,20 +139,188 @@
    }
   },
   {
+   "kind": "diagram",
+   "id": "doc-77",
+   "data": {
+    "name": "If f ≈ 0 then f = 0 H1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-21",
+    "nodes": [
+     {
+      "id": "node-238",
+      "typeKey": "scalar",
+      "x": 100,
+      "y": 220,
+      "label": "λ",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-239",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-78",
+   "data": {
+    "name": "If f ≈ 0 then f = 0 H1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-21",
+    "nodes": [
+     {
+      "id": "node-240",
+      "typeKey": "scalar",
+      "x": 80,
+      "y": 220,
+      "label": "μ",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-241",
+      "typeKey": "scalar",
+      "x": 130,
+      "y": 220,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-242",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-80",
+   "data": {
+    "name": "If f ≈ 0 then f = 0 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-21",
+    "nodes": [
+     {
+      "id": "node-244",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-82",
+   "data": {
+    "name": "If f ≈ 0 then f = 0 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-21",
+    "nodes": [
+     {
+      "id": "node-247",
+      "typeKey": "scalar",
+      "x": 130,
+      "y": 220,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-248",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
    "kind": "proof",
-   "id": "proof-18",
+   "id": "proof-20",
    "data": {
     "name": "Zero eats f",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-67",
+      "diagram": "doc-73",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-68",
+      "diagram": "doc-74",
       "relation": "=",
       "note": "",
       "source": null
@@ -162,6 +330,66 @@
      "minSteps": 1,
      "relation": "="
     }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-21",
+   "data": {
+    "name": "If f ≈ 0 then f = 0",
+    "assumptions": {
+     "λ": "nonzero",
+     "μ": "nonzero"
+    },
+    "steps": [
+     {
+      "diagram": "doc-80",
+      "relation": "=",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-82",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "equation",
+    "strict": true,
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-80",
+        "relation": "=",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-82",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "hypotheses": [
+     {
+      "id": "H1",
+      "lhs": "doc-77",
+      "rhs": "doc-78",
+      "relation": "=",
+      "given": true
+     }
+    ]
    }
   }
  ],
@@ -177,9 +405,9 @@
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-18",
+     "proofId": "proof-20",
      "selected": 0
     }
    }
@@ -191,18 +419,41 @@
   "number": "3.9",
   "title": "Zero eats everything",
   "level": 3,
-  "statement": "PQP §3.4.2: if part of a process is impossible, the whole process is — a zero process absorbs everything it is composed with (equations (3.27)). In the Playground the two sides of an equation must have the same wires, so \"zero\" here is the number 0 beside a plain wire.\n\n- (a) Prove the given equation with **two rules**, one after the other (so one diagram of your own in between), naming the rule on each step. (Number nodes: a label that reads as a number is that number.)\n- (b) On paper: PQP Exercise 3.40 asks you to show that if $f \\approx 0$ then $f = 0$, in a theory with no zero-divisors. Prove it, and say where you use that λ and μ in Def. 3.39 are non-zero.",
-  "done": "The Exercise Area shows ✓ Solved, and you have a proof of (b).",
+  "statement": "PQP §3.4.2: if part of a process is impossible, the whole process is — a zero process absorbs everything it is composed with (equations (3.27)). In the Playground the two sides of an equation must have the same wires, so \"zero\" here is the number 0 beside a plain wire.\n\n- (a) Prove the given equation with **two rules**, one after the other (so one diagram of your own in between), naming the rule on each step. (Number nodes: a label that reads as a number is that number.)\n- (b) PQP Exercise 3.40: in a theory with no zero-divisors, if $f \\approx 0$ then $f = 0$. Prove it in the proof **If f ≈ 0 then f = 0** (choose it in the Proof menu). It is *strict*: it must hold in every such theory, so each step is a rule applied with the Playground, checked picture for picture, never with numbers. H₁ says what f ≈ 0 means: λ·f = μ·0, with λ and μ not zero. Start a line from H₁ (＋ Line from it), and look in the Rule Reference (📖) for what a 0 does to a number beside it, and for a rule that makes a new line from one already proved. Then answer the question below.",
+  "done": "The Exercise Area shows ✓ Solved for both proofs, and you have answered the question.",
   "book": "textbook/ch03.html#ex-3-9",
   "checks": [
    {
     "kind": "goal",
     "proof": "Zero eats f",
     "label": "(a) The proof is solved, naming both rules"
+   },
+   {
+    "kind": "goal",
+    "proof": "If f ≈ 0 then f = 0",
+    "label": "(b) f = 0: the strict proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) Where the numbers must be non-zero",
+    "question": "Where did your proof use that λ and μ are not zero?",
+    "options": [
+     "Both: λ ≠ 0 to cancel λ, and μ ≠ 0 to cancel μ.",
+     "Only λ ≠ 0, to cancel λ by no zero-divisors. μ·0 = 0 whatever μ is, so μ ≠ 0 was not needed.",
+     "Only μ ≠ 0: without it μ·0 would not be 0.",
+     "Neither: f ≈ 0 means f = 0 by definition."
+    ],
+    "answer": 1,
+    "explain": "μ disappears into the 0 (zero eats everything), whatever it is. λ must be non-zero: with λ = 0, λ·f = 0 holds for every f, and nothing follows about f.",
+    "why": [
+     "μ is eaten by the 0 before anything needs cancelling.",
+     null,
+     "Zero eats every number, 0 included.",
+     "f ≈ 0 means λ f = μ 0 for some non-zero λ, μ; getting from there to f = 0 is the proof."
+    ]
    }
   ],
-  "ungraded": [
-   "(b) your proof on paper"
-  ]
+  "ungraded": []
  }
 }

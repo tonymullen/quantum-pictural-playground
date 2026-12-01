@@ -29,9 +29,10 @@ can be split, merged, resized, and assigned an arbitrary editor type.
   - a proof checks (or fails), claims =, still starts from the given diagram, ends with a given one, or names its rules;
   - a goal proof is solved;
   - a circuit has a new column;
-  - a proof of the student's own, using only symbols or a concrete piece, checks.
+  - a proof of the student's own, using only symbols or a concrete piece, checks;
+  - a **multiple-choice question** is answered right. The questions are asked in the Exercise Area, one radio group each, or tick boxes for "tick all that apply". The answers are kept with the work, are graded by Submit, and show ✓ with an explanation, or ✗ with a hint (change the answer and Submit again). The textbook's explanation parts ("why…?", "which…?") are asked this way: 37 questions across 24 exercises, kept in `tools/textbook/questions.mjs`. Teachers can add questions to their own exercises in the authoring form.
 
-  Explanations and proofs on paper are listed as not checked (`ungraded`)
+  What is still not checked is listed as such (`ungraded`)
 
   ![Exercise 4.3 done both ways: the proof done PQP's way (through a snake) and the one-click slide are both solved, and Submit shows all checks passing](docs/images/exercise-submit.png)
 
@@ -77,7 +78,10 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 
 ![The GHZ circuit, its generated PQP diagram, and the Dirac expression, verified as equivalent](docs/images/ghz.png)
 
-### Diagram Equation Editor
+![A QFT gate on three qubits applied to |101⟩: the Amplitude Viewer shows eight equal circles whose phases turn by 5/8 of a turn from one to the next, and the Numbers Editor writes the amplitudes exactly](docs/images/qft.png)
+<p align="center"><em>QFT of |101⟩: one resizable gate, and in circle notation every amplitude the same size, the phase turning 5/8 of a turn each time</em></p>
+
+### Proof Editor
 - **Diagrammatic proofs** — D₁ ≈ D₂ = D₃ …, each step a copy of a diagram (never a live link)
 - **＋ Step** duplicates the selected step (the usual way to make the next one); **Insert diagram…** copies in any diagram or a circuit's diagram
 - **Every step checked** against the previous one, live: `=` exactly, `≈` up to a nonzero scalar
@@ -86,6 +90,19 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **Sums** Σᵢ over a basis, drawn as in PQP
 - **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider — or **any selection that equals plain wires on its legs**, checked under the proof's assumptions: select V and V† with *V unitary* and one click cancels them, noted *remove identity (V unitary)*), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
 - **Rewrite by copy and paste** — ＋ Step, select the region to rewrite, Cmd+V the replacement (from any diagram or step): wires reconnect in order, and the step is checked
+- **Forms of proof** — besides a chain of equations, a proof can be:
+  - **by contradiction**: suppose an equation (H₁), and reach one that cannot hold, a *premise* such as "the plain wire is not an effect followed by a state" (its symbols stand for any boxes), or two different numbers;
+  - **by cases**: one line for each value of a basis variable (**＋ Line… → Split into cases**), each proving the claim with the variable put to that value; or **for all i, j, …**, every step checked for every value at once;
+  - **a witness**: concrete diagrams that show a claim, such as a counterexample `D₁ ≠ D₂` worked out exactly, or an orthonormal set that is not a basis
+- **Hypotheses and lines** — a proof's hypotheses H₁, H₂ … (given, or supposed with **＋ Suppose…**) are rules: select one side in a step and **Use →** (or **←**) replaces it by the other, checked by the rewrite itself, not with numbers (so a false supposition does no harm). A proof can have several **lines** L₁, L₂ …: a chain each, or one that **follows** from another line (by **no zero-divisors**, or **the adjoint of both sides**) or from **another proof, renamed** (U → V†); a proved line is a rule for later lines, and the claim is proved when any line ends in its two diagrams
+- **Strict proofs** — a claim about every process theory, not just linear maps: each step must be a rule that holds in every theory, applied with the Playground, and is checked **picture for picture** (only connectivity matters: snakes, crossings and redrawing are the same picture; a slide, a bend, an unfold, a rewrite or a hypothesis is replayed on the step before and compared). Rules that hold only for linear maps (H·H = 1, spider rules, working out numbers) are refused, and so is a step drawn by hand that is not the same picture
+- **What each step did** — the tools record what they did to a step (a rewrite, a slide, a bend, pull taut, folding, unfolding, using a hypothesis), saved with the proof, so a strict proof can be replayed after it is opened again
+- **Kinds of proof** (Demos ▸ Software tour) — one finished proof of each kind: strict, by contradiction, with lines and a hypothesis, another proof renamed, by cases, for every value, and a witness
+- **Rule Reference** — every named rule (31: wiring, bends and turning over, boxes and assumptions, numbers, hypotheses and lines, spiders, linear maps), with what it says, where PQP states it, how to apply it, and whether it holds in every theory; searchable, with *only rules for strict proofs*. The 📖 beside each step opens it, and **Use for Dₖ** names the rule on that step; the rule box also completes rule names as you type
+- **The adjoint of a diagram** — a folded box can be turned over with **†**: it then stands for the adjoint of what is folded into it, and unfolding it puts back its contents reflected top to bottom, each piece turned over (PQP (4.28)) — so "g† ∘ g is self-adjoint" is a one-step proof from the picture
+
+![Kinds of proof: a strict proof by contradiction that the cup is not separable — suppose H₁: cup = ψ₁ ⊗ ψ₂, put a snake in a wire, use H₁, bend ψ₁ round the cap, and reach the premise P₁ that cannot hold — beside the Rule Reference](docs/images/proofs.png)
+<p align="center"><em>A proof by contradiction, strict: every step a rule of every process theory, checked picture for picture; the Rule Reference beside it</em></p>
 
 <table><tr>
 <td><img src="docs/images/necklace.png" alt="The necklace proof: three boxes slid round the bends of a snake and yanked straight, every step checked"></td>
@@ -123,6 +140,10 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 <td align="center"><img src="docs/images/slide.png" alt="Sliding a box round a cup, frame by frame: f runs down its leg, round the bend and up the other leg, turning over"></td>
 </tr><tr>
 <td align="center"><em>Slide (S): f goes round the cup and comes out as fᵀ</em></td>
+</tr><tr>
+<td align="center"><img src="docs/images/bend.png" alt="Bending a state round a cap, frame by frame: ψ runs up its wire, round the cap, turning as it goes, and comes out as the effect ψᵀ"></td>
+</tr><tr>
+<td align="center"><em>Bend round a cap (S): the state ψ turns with the wire and comes out as the effect ψᵀ (Def. 4.23)</em></td>
 </tr></table>
 
 ### Dirac Formula Editor
@@ -139,9 +160,13 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 - **A Numbers Editor** (any panel's editor menu) shows what a circuit, diagram — or the gates selected in a circuit, its shown bookmark π_n, the nodes selected in a diagram, or with a wire selected what is on that wire (everything that flows into it) — is in numbers: its matrix written out, exactly where it can be (H = 1/√2 · [[1, 1], [1, −1]]), or switched to a colour map (brightness = size, colour = phase; hover a cell for its value); a state as its **state vector or its density matrix** ρ = |ψ⟩⟨ψ| (a **State as** switch picks which; a mixed state has only ρ, unless ρ is pure — rank 1 — when its state vector is offered too), whether it is unitary or causal, its **density matrix** in the doubled picture (and the probabilities of its classical outcomes), and a **Bloch sphere** for one qubit (pure on the surface, mixed inside)
 
 - **An Amplitude Viewer** (its own editor) shows a state's amplitudes, switched between **Circles** and **List**. Circles is circle notation as in *Programming Quantum Computers*: a circle per basis state, filled area = probability, the line in it = phase (to the right for 0, anticlockwise) and its colour the phase, as in the colour map. The circles always form a full rectangle — 2ᵃ wide and 2ᵇ high — the one that best fits the panel, re-chosen as you resize it (8 in a wide panel are 8 × 1, in a tall one 2 × 4; 16 in a square one 4 × 4). List is a row per basis state — the Born-rule probabilities of measuring every qubit — the amplitude written out exactly (1/√2, i/2, …), a probability bar coloured by its phase, the probability and the phase (past 32 states the zero amplitudes are left out). A mixed state (after a measurement or a discard) has no phases, so it shows only the probabilities, in grey
+- **Part of a state, and measured branches** — in the Amplitude Viewer, the **Wires** chips pick which wires to show (shift-click: just that one). A part that is a state of its own is shown with its amplitudes (phases relative: a part has no global phase). A part entangled with the wires left out has no amplitudes of its own: it is drawn in grey, the probabilities of measuring just it, under an **Entangled with q1: …** note naming the fewest wires it is entangled with. With measured wires, **Split by outcome** (on by default) shows one panel per outcome, headed with its probability: each outcome leaves the other wires in a state of their own, with amplitudes again. Unsplit, the panel says it is mixed because of the measurement. Export stacks the panels under their headings
 - **Bookmarks π_n** — drag the **π** from the Circuit Editor's palette between two steps to mark the state there (π_n: after n steps; π₀ is the inputs). Click its tab to show that state in the Amplitude Viewer and the Numbers Editor, click again for the output; drag the tab to move it, off the circuit to remove it. A bookmark stays after the step it follows as steps are inserted or removed, and is saved with the circuit
 
 ![A GHZ circuit with a bookmark π₁ after its Hadamard: the Numbers Editor shows π₁'s state vector 1/√2 · (1, 0, 0, 0, 1, 0, 0, 0), and the Amplitude Viewer shows it as a row of eight circles, |000⟩ and |100⟩ half filled](docs/images/circle-bookmark.png)
+
+![The Amplitude Viewer on a measured circuit: split by the outcome of the measured q0, each outcome (probability 50%) leaves q1, q2 in a state of their own, with phases; below, q0 alone is greyed out under a note that it is entangled with q1](docs/images/amplitudes.png)
+<p align="center"><em>Split by outcome: each result of measuring q0 leaves q1, q2 a state with amplitudes again. Below, q0 alone: entangled with q1, so only probabilities, and the viewer says so</em></p>
 
 ### Export
 - **⤓ Export** in the Diagram Editor, the proof editor (the whole proof, steps side by side), the Circuit Editor, the Amplitude Viewer (circles or list) and on every matrix and vector in the Numbers Editor opens an **Export Options** editor beside it
@@ -151,6 +176,9 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 
 ### Linking the views
 - **Hover a term** of a generated Dirac expression and the diagram nodes (and circuit step) it comes from light up; hover a node or a gate and its term lights up
+
+![Exercise 4.9's teleportation diagram and its Dirac formula: hovering U† in (Σᵢ⟨ii| ⊗ I)(I ⊗ U† ⊗ Uᵀ)(|ψ⟩ ⊗ Σᵢ|ii⟩) lights up that box in the diagram](docs/images/dirac-hover.png)
+<p align="center"><em>A formula written in layers read off the picture — no SWAPs where no wires cross — and each piece its own hover target</em></p>
 - **∘⊗** in the Diagram Editor's bar shows how the diagram reads as a formula: layers composed in sequence (∘, bottom to top) and pieces side by side (⊗)
 
 ### Diagram → Dirac Translation
@@ -350,7 +378,7 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 
 ---
 
-### Diagram Equation Editor
+### Proof Editor
 
 | Action | How |
 |---|---|
@@ -358,7 +386,13 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 | Given steps (exercises) | The first and last steps stay as given: you can select pieces in them and rewrite from there (the next step is made for you), but not move or edit them |
 | Bring in a diagram | **Insert diagram…** — diagrams, circuits (their PQP diagram), steps of other proofs; **↻ Update from source** re-copies it |
 | Relation | The **= / ≈** menu between two steps |
-| Rule used | The **rule…** note under the relation (not checked) |
+| Rule used | The **rule…** note under the relation (typing completes rule names); **📖** opens the Rule Reference, where **Use for Dₖ** names it. In a strict proof the step is checked by what the tools did, whatever the note says |
+| Form of proof, strict | The menu at the left of the **Assume:** bar (Equation, Contradiction, Cases, Witness) and **Strict**; in an exercise they are set for you |
+| Use a hypothesis | Select the pieces that are one side of H₁ in a step, then **Use →** (or **←**) on H₁ in the **Given:** / **Suppose:** bar: the next step is made, checked by the rewrite. **＋ Line from it** starts a new line from H₁'s left side |
+| Suppose something, or say what cannot hold | **＋ Suppose…** (hypotheses) and **＋ Cannot hold…** (premises, for a contradiction to end in): **Blank** gives an equation with two empty sides, opened for drawing; or pick its left side, then its right side, from your diagrams. **Click either side's thumbnail** to edit it in the editor below (click a step to go back); name a premise and say why it cannot hold in place; **✕** removes one. A premise's symbols stand for any box, state or effect. Those an exercise gives are read-only. A step that used a hypothesis notices if it is edited afterwards ("H₁ has changed since this step used it") |
+| Lines | **＋ Line…**: a new line, a line that follows from another (no zero-divisors; the adjoint of both sides), another proof renamed (`U → V†, V → U†`), or **Split into cases**. Click a line's tab to open it |
+| For every value | **for all** `i, j`: states and effects labelled with them are checked for every basis value (0, 1) |
+| A counterexample | In a **Witness** proof, the relation **≠** between two concrete diagrams |
 | Why a step fails | Hover the ✗; the summary bar names the first failing step |
 | Select / delete a step | Click it (← → to move); 🗑 or **Delete**; **Cmd+Z** in the strip undoes |
 | Reorder steps | **Drag** a step left or right (a marker shows where it will go), or **Alt+← / →** to move the selected one; **Cmd+Z** undoes. In an exercise the given first and last steps stay put |
@@ -373,7 +407,7 @@ Symbols are matched by label and shape: the same `f` on both sides of a step is 
 |---|---|
 | Wire | Drag from a port handle to another port (no tool modes) |
 | Move / select | Drag a piece; click or drag a box round pieces; **A** selects all (again: none) |
-| Fold into a box | Select nodes and press **B** (or **▭ Fold**): they become one box (F1, F2, … — rename it in the inspector) wired as they were, drawn with a dashed inner outline. It **means what is folded into it** — numbers, Dirac, verification and proof checking all see through it, so a proof step that folds or unfolds checks as =. Its legs come from what is inside, so they cannot be changed; **U** (or **⊞ Unfold**) puts the nodes back. Folded boxes can be folded again, copied, and are saved with the diagram |
+| Fold into a box | Select nodes and press **B** (or **▭ Fold**): they become one box (F1, F2, … — rename it in the inspector) wired as they were, drawn with a dashed inner outline. It **means what is folded into it** — numbers, Dirac, verification and proof checking all see through it, so a proof step that folds or unfolds checks as =. Its legs come from what is inside, so they cannot be changed; **U** (or **⊞ Unfold**) puts the nodes back. Turned over with **†**, it stands for the adjoint of what is inside, and unfolding it puts back its contents reflected top to bottom (PQP (4.28)). Folded boxes can be folded again, copied, and are saved with the diagram |
 | Frame the selection | **F** — scales and centres the view on the selected pieces (and the ends of selected wires); with nothing selected, on the whole diagram |
 | Drop a box into a wire | Drag a loose box over a wire until it lights up, and release (**Alt** to just move it) |
 | Slide round a cup or cap | Select the box, **S** (or its ↷ handle, or **Slide** in the inspector) |

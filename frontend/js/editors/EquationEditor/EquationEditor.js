@@ -12,15 +12,27 @@
  * copies in a diagram (or a circuit's generated diagram) from elsewhere.
  * Each step is checked against the previous one as soon as either changes
  * (ProofCheck: exact, or by random substitution for symbolic f, ψ, α).
+ *
+ * Beyond a chain of equations (ProofDocument): the form of proof (equation,
+ * contradiction, cases, witness) and a strict switch (every step a rule of
+ * every process theory, checked picture for picture); hypotheses H₁ … used
+ * as rules on a selection (Use →, ←); premises a contradiction ends in;
+ * lines L₁, L₂ … (a chain each, or one that follows from another line or
+ * proof); and the rule box names a rule from the Rule Reference (📖).
+ * What the tools do to a step is recorded on it (its ops), so a strict
+ * proof can replay it.
  */
 import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRename.js';
 import { namesUsedBy } from '../../core/ExerciseGrader.js';
 import Session from '../../workbooks/WorkbookSession.js';
-import ProofDocument, { ASSUMPTIONS } from './ProofDocument.js';
+import ProofDocument, { ASSUMPTIONS, FORMS } from './ProofDocument.js';
+import { RULES, ruleById, strictAllows } from '../../core/RuleBook.js';
+import { applyEquation, equationsOf, equationKey } from './ProofLogic.js';
 import DocumentStore from '../DocumentStore.js';
 import DiagramEditor from '../DiagramEditor/DiagramEditor.js';
 import DiagramNode, { NODE_TYPES, uprightText } from '../DiagramEditor/DiagramNode.js';
 import DiagramWire from '../DiagramEditor/DiagramWire.js';
+import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import { drawSigma } from '../DiagramEditor/DiagramCanvas.js';
 import { derivedDiagram } from '../CircuitEditor/CircuitDiagramLink.js';
 import { orient } from '../../core/FlowDirection.js';
@@ -35,7 +47,7 @@ const THUMB_W = 112, THUMB_H = 78;
 setProofLookup(id => DocumentStore.get(id));
 
 export default class EquationEditor {
-  static get typeName() { return 'Diagram Equation Editor'; }
+  static get typeName() { return 'Proof Editor'; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};
@@ -49,6 +61,21 @@ export default class EquationEditor {
     this.assumeEl = document.createElement('div');
     this.assumeEl.className = 'equation-assumptions';
     this.el.appendChild(this.assumeEl);
+    this.givenEl = document.createElement('div');
+    this.givenEl.className = 'equation-given';
+    this.el.appendChild(this.givenEl);
+    this.partsEl = document.createElement('div');
+    this.partsEl.className = 'equation-parts';
+    this.el.appendChild(this.partsEl);
+    // a rule picked in the Rule Reference names the open step's rule
+    this._onRulePick = e => {
+      const i = this.selected, st = this.proof && this.proof.steps[i];
+      if (!st || i < 1 || this.proof.isLocked(i)) return;
+      this.proof.setNote(i, e.detail.name);
+    };
+    window.addEventListener('qpp:rule-pick', this._onRulePick);
+    this._onStepAsk = () => this._announceStep();
+    window.addEventListener('qpp:proof-step-ask', this._onStepAsk);
     this.stripEl = document.createElement('div');
     this.stripEl.className = 'equation-strip';
     this.stripEl.tabIndex = 0;
@@ -78,6 +105,13 @@ export default class EquationEditor {
     Session.onChange(this._onSessionRename);
   }
 
+  /** The open step, for the Rule Reference's "Use for Dₖ". */
+  _announceStep() {
+    const p = this.proof, i = this.selected;
+    window.dispatchEvent(new CustomEvent('qpp:proof-step', { detail: p ? {
+      proofName: p.name, step: `D${SUB(i + 1)}`, editable: i >= 1 && !!p.steps[i] && !p.isLocked(i) } : null }));
+  }
+
   /* ---------------- Documents ---------------- */
 
   /** Panel state for workbooks. */
@@ -93,6 +127,7 @@ export default class EquationEditor {
   _setProof(proof) {
     if (this.proof) this.proof.offChange(this._onProofChange);
     this.proof = proof;
+    this.editing = null;
     this.proof.onChange(this._onProofChange);
     this.selected = proof.steps.length - 1;   // continue from the end of the proof
     this._refreshProofSelect();
@@ -128,7 +163,7 @@ export default class EquationEditor {
       const p = DocumentStore.get(this.proofSelectEl.value); if (p) this._setProof(p);
     });
     this.insertSelectEl = document.createElement('select');
-    this.insertSelectEl.className = 'editor-type-select';
+    this.insertSelectEl.className = 'editor-type-select equation-insert';
     this.insertSelectEl.title = 'Copy a diagram (or a circuit\'s diagram) in as the next step';
     this.insertSelectEl.addEventListener('change', () => this._insertChosen());
 
@@ -145,14 +180,14 @@ export default class EquationEditor {
     this.inspEl = document.createElement('div');
     this.inspEl.className = 'diagram-inspector';
     this.inspTextEl = span('', 'insp-type');
-    this.updateBtn = btn('↻ Update from source', 'Replace this step with a fresh copy of the diagram it was inserted from', () => {
+    this.updateBtn = btn('↻ Update', 'Replace this step with a fresh copy of the diagram it was inserted from', () => {
       if (this.proof.updateFromSource(this.selected)) this.render();
     });
-    this.applyBtn = btn('⇡ Apply to source', 'Overwrite the diagram this step came from with this step (undoable there)', () => {
+    this.applyBtn = btn('⇡ Apply', 'Overwrite the diagram this step came from with this step (undoable there)', () => {
       const src = this.proof.sourceOf(this.selected);
       if (this.proof.applyToSource(this.selected)) this._toast(`Copied D${this.selected + 1} into “${src.name}”`);
     });
-    this.saveBtn = btn('⇣ Save as new diagram', 'Make a standalone copy of this step for the Diagram Editor', () => {
+    this.saveBtn = btn('⇣ Save as diagram', 'Save a standalone copy of the selected step, for the Diagram Editor', () => {
       const d = this.proof.saveAsNewDiagram(this.selected);
       this._toast(`Saved as diagram “${d.name}”`);
     });
@@ -183,7 +218,7 @@ export default class EquationEditor {
     const s = this.insertSelectEl;
     s.innerHTML = '';
     const head = document.createElement('option');
-    head.value = ''; head.textContent = 'Insert diagram…';
+    head.value = ''; head.textContent = 'Insert…';
     s.appendChild(head);
     const groups = [
       ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
@@ -249,10 +284,12 @@ export default class EquationEditor {
    * before, the rewrite is applied to it, so no step is left over.
    */
   _rewriteStep(ruleId, ids) {
+    if (this.editing) return false;          // editing a hypothesis's side: the rewrite changes it in place
     const from = this.proof.steps[this.selected];
     if (!from) return false;
     if (this._untouchedCopy(this.selected)) {
       const d = from.diagram, at = this.selected;
+      const order0 = [...d.nodes.keys()];
       const rule = rulesFor(d, ids).find(r => r.id === ruleId);
       d.pushUndo();
       const res = rule ? applyRewrite(d, rule) : { ok: false, why: 'That rewrite does not apply' };
@@ -260,6 +297,7 @@ export default class EquationEditor {
       for (const n of d.nodes.values()) n.selected = res.nodes.some(m => m.id === n.id);
       this.proof.setRelation(at, res.relation);
       this.proof.setNote(at, rule.name[0].toLowerCase() + rule.name.slice(1) + (res.scalar ? ` (× ${res.scalar})` : ''));
+      this.proof.addOp(at, { op: 'rewrite', rule: ruleId, sel: ids.map(id => order0.indexOf(id)) });
       d.commit();
       this.render();
       return true;
@@ -280,11 +318,67 @@ export default class EquationEditor {
     d._undoStack = [];
     for (const n of d.nodes.values()) n.selected = res.nodes.some(m => m.id === n.id);
     this.proof.setRelation(at, res.relation);
+    this.proof.setOps(at, [{ op: 'rewrite', rule: ruleId, sel: mapped.map(id => keys.indexOf(id)) }]);
     // (only the first letter lower-cased: "remove identity (V unitary)" keeps its V)
     this.proof.setNote(at, rule.name[0].toLowerCase() + rule.name.slice(1) + (res.scalar ? ` (× ${res.scalar})` : ''));
     d.commit();
     this.render();
     return true;
+  }
+
+  /**
+   * Use a hypothesis (or an earlier line) on the selection in the open step:
+   * the next step is this one with that side replaced by the other (or, if
+   * this step is an untouched copy, it is changed in place).
+   */
+  _useEquation(eqId, dir) {
+    const p = this.proof, i = this.selected, st = p.steps[i];
+    const eq = equationsOf(p).find(e => e.id === eqId);
+    if (this.editing) { this._toast('Use a hypothesis in a step: click a step first'); return; }
+    if (!st || !eq) return;
+    const sel = [...st.diagram.nodes.values()].filter(n => n.selected).map(n => n.id);
+    if (!sel.length) { this._toast(`Select the pieces that are ${dir === '←' ? 'the right' : 'the left'} side of ${eqId}, then Use`); return; }
+    const inPlace = this._untouchedCopy(i);
+    const base = i;
+    const order = [...st.diagram.nodes.keys()];
+    let at = i, d = st.diagram, ids = sel;
+    if (!inPlace) {
+      this._duplicate();
+      at = this.selected; d = p.steps[at].diagram;
+      const keys = [...d.nodes.keys()];
+      ids = sel.map(id => keys[order.indexOf(id)]).filter(Boolean);
+    }
+    const posOf = [...d.nodes.keys()];
+    d.pushUndo();
+    const why = applyEquation(d, ids, eq, dir);
+    if (why) {
+      d.undo();
+      if (!inPlace) { p.removeStep(at); this.selected = base; }
+      this.render();
+      this._toast(why);
+      return;
+    }
+    if (!inPlace) d._undoStack = [];
+    const op = { op: 'hyp', eq: eqId, dir, sel: ids.map(id => posOf.indexOf(id)), key: equationKey(eq) };
+    if (inPlace) p.addOp(at, op); else p.setOps(at, [op]);
+    p.setRelation(at, eq.relation === '≈' ? '≈' : '=');
+    p.setNote(at, `by ${eq.kind === 'line' ? 'line' : 'hypothesis'} ${eqId}${dir === '←' ? ' (right to left)' : ''}`);
+    d.commit();
+    this.render();
+  }
+
+  /** A tool changed the open step (a slide, an unfold, pull taut …): record it, so a strict proof can replay it. */
+  _onCanvasOp(op) {
+    const p = this.proof, i = this.selected;
+    if (this.editing || !p || i < 1 || !p.steps[i] || p.isLocked(i)) return;
+    p.addOp(i, op);
+    const rule = { slide: 'slide', unfold: null, fold: 'fold', taut: 'taut' }[op.op];
+    const st = p.steps[i];
+    if (op.op === 'unfold') {
+      const flipped = (st.ops || []).some(o => o.op === 'flip');
+      if (!st.note.trim()) p.setNote(i, ruleById(flipped ? 'adjoint' : 'fold').name);
+    } else if (rule && !st.note.trim()) p.setNote(i, ruleById(rule).name);
+    if (op.op !== 'flip') p.setRelation(i, '=');
   }
 
   _insertChosen() {
@@ -337,10 +431,13 @@ export default class EquationEditor {
     this.selected = Math.max(0, Math.min(this.selected, p.steps.length - 1));
     const check = p.checkAll();
     this._renderAssumptions();
+    this._renderGiven();
+    this._renderParts();
     this._renderStrip(check);
     this._renderSummary(check);
     this._renderInspector();
     this._showSelectedStep();
+    this._announceStep();
   }
 
   _renderStrip(check) {
@@ -351,7 +448,7 @@ export default class EquationEditor {
     p.steps.forEach((st, i) => {
       if (i > 0) strip.appendChild(this._relationEl(i, check.results[i]));
       const card = document.createElement('div');
-      card.className = 'equation-card' + (i === this.selected ? ' selected' : '');
+      card.className = 'equation-card' + (i === this.selected && !this.editing ? ' selected' : '');
       card.title = 'Click to edit this step';
       const cv = document.createElement('canvas');
       card.appendChild(cv);
@@ -367,7 +464,7 @@ export default class EquationEditor {
         if (e.button !== 0) return;
         e.preventDefault();
         this._stepDrag = { from: i, sx: e.clientX, sy: e.clientY, moved: false, to: null };
-        this.selected = i; this.render(); this.stripEl.focus({ preventScroll: true });
+        this.selected = i; this.editing = null; this.render(); this.stripEl.focus({ preventScroll: true });
       });
       strip.appendChild(card);
       drawThumbnail(cv, st.diagram, orientation);
@@ -424,7 +521,7 @@ export default class EquationEditor {
   _canMove(from, to) {
     const p = this.proof;
     if (p.isLocked(from)) return false;
-    return !(p.goal && (to <= 0 || to >= p.steps.length - 1));
+    return !(p._endsLocked() && (to <= 0 || to >= p.steps.length - 1));
   }
 
   _moveStepTo(from, to) {
@@ -441,7 +538,7 @@ export default class EquationEditor {
     const rel = document.createElement('select');
     rel.className = 'equation-rel-select';
     rel.title = '= exactly equal · ≈ equal up to a nonzero scalar';
-    for (const r of ['≈', '=']) { const o = document.createElement('option'); o.value = r; o.textContent = r; rel.appendChild(o); }
+    for (const r of this.proof.form === 'witness' ? ['≈', '=', '≠'] : ['≈', '=']) { const o = document.createElement('option'); o.value = r; o.textContent = r; rel.appendChild(o); }
     rel.value = st.relation;
     rel.addEventListener('mousedown', e => e.stopPropagation());
     rel.addEventListener('change', () => this.proof.setRelation(i, rel.value));
@@ -456,12 +553,21 @@ export default class EquationEditor {
     note.rows = 1;
     note.placeholder = 'rule…';
     note.value = st.note;
-    note.title = 'The rule used in this step (a note; not checked)';
+    note.title = this.proof.strict ? 'The rule this step uses (a strict proof checks the step by what the tools did, not by this name)'
+      : 'The rule used in this step — type, or pick one from the Rule Reference (📖)';
+    note.setAttribute('list', 'qpp-rule-names');
+    ensureRuleList();
     const fit = () => { note.style.height = 'auto'; if (note.scrollHeight) note.style.height = `${note.scrollHeight}px`; };
     note.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); note.blur(); } });
     note.addEventListener('input', fit);
     note.addEventListener('change', () => this.proof.setNote(i, note.value.replace(/\s+/g, ' ').trim()));
-    box.append(rel, badge, note);
+    const book = document.createElement('button');
+    book.className = 'equation-book'; book.textContent = '📖'; book.type = 'button';
+    book.title = 'Rule Reference: look up a rule and name it here';
+    book.addEventListener('mousedown', e => e.stopPropagation());
+    book.addEventListener('click', () => { this.selected = i; this.render(); window.dispatchEvent(new CustomEvent('qpp:open-rules', { detail: { owner: this } })); });
+    if (st.ops && st.ops.length) badge.title += ` · made with: ${st.ops.map(o => o.op === 'rewrite' ? o.rule : o.op === 'hyp' ? `${o.eq} ${o.dir}` : o.op).join(', ')}`;
+    box.append(rel, badge, note, book);
     requestAnimationFrame(fit);   // scrollHeight is 0 until the box is in the document
     return box;
   }
@@ -470,6 +576,26 @@ export default class EquationEditor {
   _renderAssumptions() {
     const el = this.assumeEl, p = this.proof;
     el.innerHTML = '';
+    // the form of proof and the strict switch (an exercise sets these)
+    const given = !!p.goal;
+    const form = document.createElement('select'); form.className = 'editor-type-select equation-form';
+    for (const [k, v] of Object.entries(FORMS)) { const o = document.createElement('option'); o.value = k; o.textContent = k[0].toUpperCase() + k.slice(1); o.title = v; form.appendChild(o); }
+    form.value = p.form; form.disabled = given;
+    form.title = (given ? 'Set by the exercise · ' : '') + FORMS[p.form];
+    form.addEventListener('change', () => p.setForm(form.value));
+    const strict = document.createElement('label'); strict.className = 'equation-strict' + (p.strict ? ' on' : '');
+    const sb = document.createElement('input'); sb.type = 'checkbox'; sb.checked = p.strict; sb.disabled = given;
+    sb.addEventListener('change', () => p.setStrict(sb.checked));
+    strict.append(sb, document.createTextNode(' Strict'));
+    strict.title = (given ? 'Set by the exercise · ' : '') + 'Strict: every step is a rule that holds in every process theory, applied with the Playground and checked picture for picture — no numbers';
+    const fa = document.createElement('input'); fa.className = 'equation-forall'; fa.placeholder = '—';
+    fa.value = p.forAll.join(', '); fa.disabled = given && p.forAll.length > 0;
+    fa.title = 'For every basis value of these variables: a state or effect labelled with them is checked for each value (0, 1) — a proof by cases done all at once';
+    fa.addEventListener('keydown', e => e.stopPropagation());
+    fa.addEventListener('change', () => p.setForAll(fa.value.split(/[\s,]+/)));
+    const faLab = document.createElement('span'); faLab.className = 'circuit-dim'; faLab.textContent = 'for all';
+    el.append(form, strict, faLab, fa);
+    const sep = document.createElement('span'); sep.className = 'equation-sep'; el.appendChild(sep);
     const lab = document.createElement('span'); lab.className = 'circuit-dim'; lab.textContent = 'Assume:'; el.appendChild(lab);
     const entries = Object.entries(p.assumptions);
     if (!entries.length) { const n = document.createElement('span'); n.className = 'equation-dim'; n.textContent = 'nothing'; el.appendChild(n); }
@@ -495,11 +621,237 @@ export default class EquationEditor {
     el.append(sel, prop, add);
   }
 
+  /** Hypotheses H₁ … (Use → / ←), proved lines as equations, and a contradiction's premises. */
+  _renderGiven() {
+    const el = this.givenEl, p = this.proof;
+    el.innerHTML = '';
+    const eqs = equationsOf(p);
+    const show = eqs.length || p.premises.length || p.form === 'contradiction';
+    el.hidden = !show;
+    if (!show) return;
+    const lab = document.createElement('span'); lab.className = 'circuit-dim';
+    lab.textContent = p.form === 'contradiction' ? 'Suppose:' : 'Given:';
+    el.appendChild(lab);
+    if (!eqs.length) { const n = document.createElement('span'); n.className = 'equation-dim'; n.textContent = 'nothing yet'; el.appendChild(n); }
+    for (const eq of eqs) el.appendChild(this._equationChip(eq, true));
+    if (!p.goal || p.form === 'contradiction') el.appendChild(this._addEquationMenu('hyp'));
+    if (p.premises.length || p.form === 'contradiction') {
+      const cl = document.createElement('span'); cl.className = 'circuit-dim'; cl.textContent = 'Cannot hold:';
+      el.appendChild(cl);
+      for (const q of p.premises) el.appendChild(this._equationChip({ id: q.id, lhs: q.lhs, rhs: q.rhs, relation: '=', name: q.name, text: q.text, given: q.given }, false));
+      el.appendChild(this._addEquationMenu('premise'));
+    }
+  }
+
+  /**
+   * ＋ Suppose… / ＋ Cannot hold…: a new equation with two blank sides to draw
+   * (click a side to edit it), or its sides copied from two of your diagrams.
+   */
+  _addEquationMenu(kind) {
+    const p = this.proof;
+    const add = document.createElement('select'); add.className = 'editor-type-select equation-add-eq';
+    const docs = DocumentStore.list('diagram').filter(d => !d.ownerProof);
+    const pending = this._pendingLhs && this._pendingLhs.kind === kind ? this._pendingLhs.doc : null;
+    const head = document.createElement('option'); head.value = '';
+    head.textContent = pending ? `Right side for “${pending.name}”…` : kind === 'hyp' ? '＋ Suppose…' : '＋ Cannot hold…';
+    add.appendChild(head);
+    const blank = document.createElement('option'); blank.value = '*blank';
+    blank.textContent = 'Blank: draw both sides here'; add.appendChild(blank);
+    if (docs.length) {
+      const g = document.createElement('optgroup'); g.label = pending ? 'Right side from a diagram' : 'Left side from a diagram (then the right)';
+      for (const d of docs) { const o = document.createElement('option'); o.value = d.id; o.textContent = d.name; g.appendChild(o); }
+      add.appendChild(g);
+    }
+    add.title = kind === 'hyp'
+      ? 'Suppose an equation: blank (draw its sides here: click a side to edit it), or copied from two of your diagrams'
+      : 'An equation that cannot hold, for a contradiction to end in: its symbols stand for any box, state or effect';
+    add.addEventListener('change', () => {
+      const v = add.value; add.value = '';
+      const blankDoc = () => new DiagramDocument('side');
+      let id = null;
+      if (v === '*blank') {
+        this._pendingLhs = null;
+        id = kind === 'hyp' ? p.addHypothesis(blankDoc(), blankDoc()) : p.addPremise('Cannot hold', blankDoc(), blankDoc(), '');
+      } else {
+        const d = DocumentStore.get(v);
+        if (!d) return;
+        if (!pending) { this._pendingLhs = { kind, doc: d }; this._toast(`Left side: “${d.name}” — now pick the right side`); this.render(); return; }
+        this._pendingLhs = null;
+        id = kind === 'hyp' ? p.addHypothesis(pending, d) : p.addPremise('Cannot hold', pending, d, '');
+      }
+      // open its left side for drawing
+      this.editing = { kind, id, side: 'lhs' };
+      this.render();
+    });
+    return add;
+  }
+
+  /** An equation as two thumbnails: H₁: [lhs] = [rhs], with Use → and ← when it can be used. Click a side to edit it. */
+  _equationChip(eq, usable) {
+    const p = this.proof;
+    const kind = usable ? (p.hypotheses.some(h => h.id === eq.id) ? 'hyp' : 'line') : 'premise';
+    const own = kind === 'hyp' ? p.hypotheses.find(h => h.id === eq.id) : kind === 'premise' ? p.premises.find(q => q.id === eq.id) : null;
+    const editable = !!own && !own.given;
+    const chip = document.createElement('span');
+    chip.className = 'equation-hyp' + (usable ? '' : ' premise') + (this.editing && this.editing.id === eq.id ? ' editing' : '');
+    const t = document.createElement('b'); t.textContent = eq.id.replace(/\d+/, d => SUB(d)); chip.appendChild(t);
+    const orientation = this.stepEditor ? this.stepEditor.canvas.orientation : null;
+    for (const [k, d, side] of [[0, eq.lhs, 'lhs'], [1, eq.rhs, 'rhs']]) {
+      if (k === 1) { const r = document.createElement('span'); r.textContent = usable ? eq.relation : '≠'; r.className = 'equation-hyp-rel'; chip.appendChild(r); }
+      const cv = document.createElement('canvas');
+      if (own) {
+        cv.className = 'equation-side' + (this.editing && this.editing.id === eq.id && this.editing.side === side ? ' on' : '');
+        cv.title = `${editable ? 'Edit' : 'Show'} ${eq.id}'s ${side === 'lhs' ? 'left' : 'right'} side below${own.given ? ' (given: read-only)' : ''} · click a step to go back`;
+        cv.addEventListener('click', () => { this.editing = { kind, id: eq.id, side }; this.render(); });
+      }
+      chip.appendChild(cv);
+      drawThumbnail(cv, d, orientation, { width: 64, height: 46 });
+    }
+    chip.title = usable
+      ? `${eq.id}: select the pieces that are one side of it in a step, then Use → (left side → right side) or ← (right → left)`
+      : `${eq.name}${eq.text ? ` — ${eq.text}` : ''}: an equation that cannot hold. Its symbols stand for any box, state or effect (the same symbol for the same one). A contradiction ends in it.`;
+    if (usable) {
+      for (const dir of ['→', '←']) {
+        const b = document.createElement('button'); b.className = 'numbers-btn'; b.textContent = `Use ${dir}`;
+        b.title = dir === '→' ? `Replace the selected ${eq.id} left side by its right side` : `Replace the selected ${eq.id} right side by its left side`;
+        b.addEventListener('click', () => this._useEquation(eq.id, dir));
+        chip.appendChild(b);
+      }
+      const line = document.createElement('button'); line.className = 'numbers-btn'; line.textContent = '＋ Line from it';
+      line.title = `A new line that starts from ${eq.id}'s left side (then Use ${eq.id} → on it)`;
+      line.addEventListener('click', () => {
+        const k = p.addPart({ steps: [DiagramDocument.copyOf(eq.lhs)] });
+        p.openPart(k); this.selected = 0; this.editing = null; this.render();
+      });
+      chip.appendChild(line);
+    } else if (editable) {
+      const input = (value, ph, title, set) => {
+        const i = document.createElement('input'); i.className = 'equation-premise-input'; i.value = value; i.placeholder = ph; i.title = title;
+        i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') i.blur(); });
+        i.addEventListener('change', () => set(i.value.trim()));
+        return i;
+      };
+      chip.append(input(eq.name, 'name', 'What this premise is called (the summary says it when a line reaches it)', v => p.setPremise(eq.id, { name: v || 'Cannot hold' })),
+        input(eq.text || '', 'why it cannot hold', 'Why it cannot hold (shown when you hover it)', v => p.setPremise(eq.id, { text: v })));
+    } else {
+      const n = document.createElement('span'); n.className = 'equation-dim'; n.textContent = eq.name; chip.appendChild(n);
+    }
+    if (editable) {
+      const x = document.createElement('button'); x.className = 'numbers-btn'; x.textContent = '✕';
+      x.title = kind === 'hyp' ? 'Drop this supposition' : 'Remove this premise';
+      x.addEventListener('click', () => {
+        if (this.editing && this.editing.id === eq.id) this.editing = null;
+        if (kind === 'hyp') p.removeHypothesis(eq.id); else p.removePremise(eq.id);
+        this.render();
+      });
+      chip.appendChild(x);
+    }
+    return chip;
+  }
+
+  /** The hypothesis or premise side being edited, if any: { doc, readOnly, label }. */
+  _editedSide() {
+    const e = this.editing, p = this.proof;
+    if (!e) return null;
+    const own = e.kind === 'premise' ? p.premises.find(q => q.id === e.id) : p.hypotheses.find(h => h.id === e.id);
+    if (!own) { this.editing = null; return null; }
+    return { doc: own[e.side], readOnly: !!own.given, label: `${e.id.replace(/\d+/, d => SUB(d))} · ${e.side === 'lhs' ? 'left' : 'right'} side${own.given ? ' (given: read-only)' : ''}` };
+  }
+
+  /** The proof's lines as tabs (shown once there is more than one), and ＋ Line. */
+  _renderParts() {
+    const el = this.partsEl, p = this.proof;
+    el.innerHTML = '';
+    const many = p.parts.length > 1 || p.form === 'cases' || p.hypotheses.length || p.form === 'contradiction';
+    el.hidden = !many && !p.parts[0].from;
+    const tab = (k) => {
+      const part = p.parts[k];
+      const b = document.createElement('button');
+      b.className = 'equation-part' + (k === p.active ? ' on' : '');
+      const c = part.from ? { status: part.why ? 'fail' : p.checkAll(k).status } : p.checkAll(k);
+      // the claim proved by another line is ✓ too, and says by which
+      const via = k === 0 && p.goal && p.form === 'equation' ? p._lineProvingClaim(p.goal.relation) : -1;
+      const mark = via > 0 ? ` ✓ by L${SUB(via + 1)}` : c.status === 'ok' ? ' ✓' : c.status === 'fail' ? ' ✗' : '';
+      const name = part.case !== undefined ? part.label : `L${SUB(k + 1)}`;
+      const from = part.from ? (part.from.rule === 'cite' ? ` · ${part.from.proof}, renamed` : ` · from L${SUB(part.from.line + 1)}: ${(ruleById(part.from.rule) || {}).name || part.from.rule}`) : '';
+      b.textContent = `${name}${k === 0 && p.goal && p.form !== 'contradiction' ? ' · the claim' : ''}${from}${mark}`;
+      b.title = part.why ? part.why : (part.from ? 'Worked out from what it follows from' : 'A chain of steps');
+      b.addEventListener('click', () => { p.openPart(k); this.selected = p.steps.length - 1; this.editing = null; this.render(); });
+      if (k > 0 && part.case === undefined) {
+        const x = document.createElement('span'); x.className = 'equation-part-x'; x.textContent = '✕'; x.title = 'Remove this line';
+        x.addEventListener('click', e => { e.stopPropagation(); p.removePart(k); this.render(); });
+        b.appendChild(x);
+      }
+      return b;
+    };
+    p.parts.forEach((_, k) => el.appendChild(tab(k)));
+    const add = document.createElement('select'); add.className = 'editor-type-select';
+    add.innerHTML = '';
+    const opt = (v, t, title) => { const o = document.createElement('option'); o.value = v; o.textContent = t; if (title) o.title = title; add.appendChild(o); };
+    opt('', '＋ Line…');
+    opt('new', 'A new line (a chain of steps)');
+    opt('nozero', 'From a line: no zero-divisors (λ f = 0 ⇒ f = 0)');
+    opt('dagger-eq', 'From a line: the adjoint of both sides');
+    opt('cite', 'From another proof, renamed…');
+    if (!p.goal || p.form === 'cases') opt('cases', 'Split into cases on a variable…');
+    add.addEventListener('change', () => { const v = add.value; add.value = ''; this._addLine(v); });
+    el.appendChild(add);
+  }
+
+  _addLine(kind) {
+    const p = this.proof;
+    const ask = (q, dflt = '') => { const r = window.prompt ? window.prompt(q, dflt) : null; return r === null ? null : String(r).trim(); };
+    const lines = p.parts.map((x, k) => k).filter(k => p.parts[k].case === undefined);
+    const pickLine = () => {
+      const valid = lines.filter(k => { const e = p.partEnds(k); return e && e.valid; });
+      if (!valid.length) { this._toast('First prove a line it can follow from'); return null; }
+      if (valid.length === 1) return valid[0];
+      const r = ask(`From which line? (${valid.map(k => k + 1).join(', ')})`, String(valid[valid.length - 1] + 1));
+      const k = r === null ? null : Number(r) - 1;
+      return valid.includes(k) ? k : null;
+    };
+    try {
+      if (kind === 'new') { p.addPart({}); }
+      else if (kind === 'nozero') {
+        const k = pickLine(); if (k === null) return;
+        const nums = [...new Set(p.parts[k].steps.flatMap(s => [...s.diagram.nodes.values()].filter(n => n.type.key === 'scalar' && n.label && n.label !== '0').map(n => n.label)))];
+        const lam = nums.length === 1 ? nums[0] : ask(`Which number λ to cancel? (${nums.join(', ')})`, nums[0] || '');
+        if (!lam) return;
+        p.addPart({ from: { rule: 'nozero', line: k, scalar: lam } });
+      } else if (kind === 'dagger-eq') {
+        const k = pickLine(); if (k === null) return;
+        p.addPart({ from: { rule: 'dagger-eq', line: k } });
+      } else if (kind === 'cite') {
+        const others = DocumentStore.list('proof').filter(q => q !== p);
+        if (!others.length) { this._toast('There is no other proof to cite'); return; }
+        const name = others.length === 1 ? others[0].name : ask(`Which proof? (${others.map(q => q.name).join(' · ')})`, others[0].name);
+        if (!name) return;
+        const r = ask('Rename its symbols — for example  U → V†, V → U†  (empty: as they are)', '');
+        if (r === null) return;
+        const rename = {};
+        for (const pair of r.split(',').map(x => x.trim()).filter(Boolean)) {
+          const m = /^(\S+)\s*(?:→|->|=)\s*(\S+)$/.exec(pair);
+          if (!m) { this._toast(`Could not read “${pair}” (write U → V†)`); return; }
+          rename[m[1]] = m[2];
+        }
+        p.addPart({ from: { rule: 'cite', proof: name, rename } });
+      } else if (kind === 'cases') {
+        const v = ask('Split into cases on which variable? (one letter: i, j, …)', 'i');
+        if (!v) return;
+        p.splitCases(v);
+      } else return;
+    } catch (e) { this._toast(e.message); return; }
+    this.selected = Math.max(0, p.steps.length - 1);
+    this.render();
+  }
+
   _renderSummary(check) {
     const n = this.proof.steps.length;
     const el = this.summaryEl;
     el.className = 'equation-summary';
-    const goal = this.proof.goalStatus(check);
+    const part = this.proof.part;
+    if (part.from && part.why) { el.classList.add('fail'); el.textContent = `✗ This line does not follow: ${part.why}`; return; }
+    const goal = this.proof.goalStatus();
     if (goal) {
       el.classList.add(goal.solved ? 'ok' : check.status === 'fail' ? 'fail' : 'goal');
       el.textContent = goal.message;
@@ -518,23 +870,34 @@ export default class EquationEditor {
   }
 
   _renderInspector() {
+    const side = this._editedSide();
+    if (side) {
+      this.inspTextEl.textContent = `Editing ${side.label} · click a step to go back`;
+      this.updateBtn.hidden = this.applyBtn.hidden = this.saveBtn.hidden = true;
+      return;
+    }
+    this.saveBtn.hidden = false;
     const st = this.proof.steps[this.selected];
     if (!st) { this.inspTextEl.textContent = ''; this.updateBtn.hidden = this.applyBtn.hidden = true; return; }
     const src = this.proof.sourceOf(this.selected);
-    this.inspTextEl.textContent = `Editing D${SUB(this.selected + 1)}` + (src ? ` · copy of “${DocumentStore.displayName(src)}”` : '');
+    // (the selected card already says which step is open: only say where it came from)
+    this.inspTextEl.textContent = src ? `D${SUB(this.selected + 1)}: copy of “${DocumentStore.displayName(src)}”` : '';
+    this.inspTextEl.title = this.inspTextEl.textContent;
     this.updateBtn.hidden = !src || this.proof.isLocked(this.selected);
-    if (this.proof.isLocked(this.selected)) this.inspTextEl.textContent = `D${SUB(this.selected + 1)} is given by the exercise (read-only)`;
+    if (this.proof.isLocked(this.selected)) this.inspTextEl.textContent = `D${SUB(this.selected + 1)} is given (read-only)`;
     this.applyBtn.hidden = !this.proof.canApplyToSource(this.selected);
   }
 
   _showSelectedStep() {
-    const st = this.proof.steps[this.selected];
+    const side = this._editedSide();
+    const st = side ? { diagram: side.doc } : this.proof.steps[this.selected];
     if (!st) return;
-    this._showLock(this.proof.isLocked(this.selected));
+    this._showLock(side ? side.readOnly : this.proof.isLocked(this.selected));
     if (!this.stepEditor) {
       this.stepEditor = new DiagramEditor(this.editorWrap, { doc: st.diagram, embedded: true });
       // A rewrite in a proof makes the next step (the selected one stays as it was)
       this.stepEditor.canvas.hooks.onRewriteRequest = (ruleId, ids) => this._rewriteStep(ruleId, ids);
+      this.stepEditor.canvas.hooks.onOp = op => this._onCanvasOp(op);
       requestAnimationFrame(() => this.stepEditor.canvas.fitToContent());
       // Thumbnails follow the step editor's view orientation
       this.stepEditor.viewSelectEl.addEventListener('change', () => this.render());
@@ -571,6 +934,8 @@ export default class EquationEditor {
   onResize() { if (this.stepEditor) this.stepEditor.onResize(); }
 
   destroy() {
+    window.removeEventListener('qpp:rule-pick', this._onRulePick);
+    window.removeEventListener('qpp:proof-step-ask', this._onStepAsk);
     window.removeEventListener('mousemove', this._stepMM);
     window.removeEventListener('mouseup', this._stepMU);
     if (this._stepDrag && this._stepDrag.ghost) this._stepDrag.ghost.remove();
@@ -581,6 +946,15 @@ export default class EquationEditor {
     if (this.stepEditor) this.stepEditor.destroy();
     this.el.remove();
   }
+}
+
+/** One <datalist> of rule names for every rule box (typing one picks it). */
+function ensureRuleList() {
+  if (typeof document === 'undefined' || document.getElementById('qpp-rule-names')) return;
+  const dl = document.createElement('datalist');
+  dl.id = 'qpp-rule-names';
+  for (const r of RULES) { if (r.kind === 'inference') continue; const o = document.createElement('option'); o.value = r.name; o.label = r.ref; dl.appendChild(o); }
+  document.body.appendChild(dl);
 }
 
 /**

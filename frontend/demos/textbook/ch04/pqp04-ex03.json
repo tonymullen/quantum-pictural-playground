@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-121",
+   "id": "doc-139",
    "data": {
     "name": "Sliding round a cap — PQP’s way step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-36",
+    "ownerProof": "proof-40",
     "nodes": [
      {
-      "id": "node-363",
+      "id": "node-405",
       "typeKey": "identity",
       "x": 150,
       "y": 330,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-364",
+      "id": "node-406",
       "typeKey": "identity",
       "x": 250,
       "y": 330,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-365",
+      "id": "node-407",
       "typeKey": "cap",
       "x": 200,
       "y": 150,
@@ -62,201 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-366",
-      "typeKey": "morphism",
-      "x": 150,
-      "y": 240,
-      "label": "f",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-204",
-      "fromNodeId": "node-363",
-      "fromPort": 0,
-      "toNodeId": "node-366",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-205",
-      "fromNodeId": "node-366",
-      "fromPort": 0,
-      "toNodeId": "node-365",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-206",
-      "fromNodeId": "node-364",
-      "fromPort": 0,
-      "toNodeId": "node-365",
-      "toPort": 1,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-122",
-   "data": {
-    "name": "Sliding round a cap — PQP’s way step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-36",
-    "nodes": [
-     {
-      "id": "node-367",
-      "typeKey": "identity",
-      "x": 150,
-      "y": 330,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-368",
-      "typeKey": "identity",
-      "x": 250,
-      "y": 330,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-369",
-      "typeKey": "cap",
-      "x": 200,
-      "y": 150,
-      "label": "",
-      "inputs": 2,
-      "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-370",
-      "typeKey": "morphism",
-      "x": 250,
-      "y": 240,
-      "label": "f",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null,
-      "flip": {
-       "v": true,
-       "h": true
-      }
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-207",
-      "fromNodeId": "node-367",
-      "fromPort": 0,
-      "toNodeId": "node-369",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-208",
-      "fromNodeId": "node-368",
-      "fromPort": 0,
-      "toNodeId": "node-370",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-209",
-      "fromNodeId": "node-370",
-      "fromPort": 0,
-      "toNodeId": "node-369",
-      "toPort": 1,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-123",
-   "data": {
-    "name": "Sliding round a cap — one click step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-37",
-    "nodes": [
-     {
-      "id": "node-371",
-      "typeKey": "identity",
-      "x": 150,
-      "y": 330,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-372",
-      "typeKey": "identity",
-      "x": 250,
-      "y": 330,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-373",
-      "typeKey": "cap",
-      "x": 200,
-      "y": 150,
-      "label": "",
-      "inputs": 2,
-      "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-374",
+      "id": "node-408",
       "typeKey": "morphism",
       "x": 150,
       "y": 240,
@@ -273,25 +79,25 @@
     "wires": [
      {
       "id": "wire-210",
-      "fromNodeId": "node-371",
+      "fromNodeId": "node-405",
       "fromPort": 0,
-      "toNodeId": "node-374",
+      "toNodeId": "node-408",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-211",
-      "fromNodeId": "node-374",
+      "fromNodeId": "node-408",
       "fromPort": 0,
-      "toNodeId": "node-373",
+      "toNodeId": "node-407",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-212",
-      "fromNodeId": "node-372",
+      "fromNodeId": "node-406",
       "fromPort": 0,
-      "toNodeId": "node-373",
+      "toNodeId": "node-407",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -300,16 +106,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-124",
+   "id": "doc-140",
    "data": {
-    "name": "Sliding round a cap — one click step",
+    "name": "Sliding round a cap — PQP’s way step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-37",
+    "ownerProof": "proof-40",
     "nodes": [
      {
-      "id": "node-375",
+      "id": "node-409",
       "typeKey": "identity",
       "x": 150,
       "y": 330,
@@ -323,7 +129,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-376",
+      "id": "node-410",
       "typeKey": "identity",
       "x": 250,
       "y": 330,
@@ -337,7 +143,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-377",
+      "id": "node-411",
       "typeKey": "cap",
       "x": 200,
       "y": 150,
@@ -351,7 +157,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-378",
+      "id": "node-412",
       "typeKey": "morphism",
       "x": 250,
       "y": 240,
@@ -372,25 +178,219 @@
     "wires": [
      {
       "id": "wire-213",
-      "fromNodeId": "node-375",
+      "fromNodeId": "node-409",
       "fromPort": 0,
-      "toNodeId": "node-377",
+      "toNodeId": "node-411",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-214",
-      "fromNodeId": "node-376",
+      "fromNodeId": "node-410",
       "fromPort": 0,
-      "toNodeId": "node-378",
+      "toNodeId": "node-412",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-215",
-      "fromNodeId": "node-378",
+      "fromNodeId": "node-412",
       "fromPort": 0,
-      "toNodeId": "node-377",
+      "toNodeId": "node-411",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-141",
+   "data": {
+    "name": "Sliding round a cap — one click step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-41",
+    "nodes": [
+     {
+      "id": "node-413",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-414",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-415",
+      "typeKey": "cap",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-416",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-216",
+      "fromNodeId": "node-413",
+      "fromPort": 0,
+      "toNodeId": "node-416",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-217",
+      "fromNodeId": "node-416",
+      "fromPort": 0,
+      "toNodeId": "node-415",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-218",
+      "fromNodeId": "node-414",
+      "fromPort": 0,
+      "toNodeId": "node-415",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-142",
+   "data": {
+    "name": "Sliding round a cap — one click step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-41",
+    "nodes": [
+     {
+      "id": "node-417",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-418",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-419",
+      "typeKey": "cap",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-420",
+      "typeKey": "morphism",
+      "x": 250,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": true
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-219",
+      "fromNodeId": "node-417",
+      "fromPort": 0,
+      "toNodeId": "node-419",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-220",
+      "fromNodeId": "node-418",
+      "fromPort": 0,
+      "toNodeId": "node-420",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-221",
+      "fromNodeId": "node-420",
+      "fromPort": 0,
+      "toNodeId": "node-419",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -399,19 +399,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-36",
+   "id": "proof-40",
    "data": {
     "name": "Sliding round a cap — PQP’s way",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-121",
+      "diagram": "doc-139",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-122",
+      "diagram": "doc-140",
       "relation": "=",
       "note": "",
       "source": null
@@ -425,19 +425,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-37",
+   "id": "proof-41",
    "data": {
     "name": "Sliding round a cap — one click",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-123",
+      "diagram": "doc-141",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-124",
+      "diagram": "doc-142",
       "relation": "=",
       "note": "",
       "source": null
@@ -462,9 +462,9 @@
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-36",
+     "proofId": "proof-40",
      "selected": 0
     }
    }

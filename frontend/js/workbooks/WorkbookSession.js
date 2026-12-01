@@ -74,6 +74,23 @@ const Session = {
   },
 
   /**
+   * The student's answer to one of the exercise's multiple-choice questions
+   * (an option's index, an array of them, or null to clear it). Answers are
+   * kept with the exercise, so they are saved with the work (and Start over
+   * clears them: the starter has none).
+   */
+  setAnswer(id, value) {
+    const ex = this.current.exercise;
+    if (!ex || this.current.origin === 'view') return;
+    const answers = { ...(ex.answers || {}) };
+    if (value === null || value === undefined || (Array.isArray(value) && !value.length)) delete answers[id];
+    else answers[id] = Array.isArray(value) ? [...value].sort((a, b) => a - b) : value;
+    this.current = { ...this.current, exercise: { ...ex, answers } };
+    this.markDirty();
+    this._notify();
+  },
+
+  /**
    * My Workbooks follows the account (call once at startup): on the server
    * while someone is signed in, otherwise in this browser. A workbook opened
    * from the other place can no longer be saved in place, so it becomes

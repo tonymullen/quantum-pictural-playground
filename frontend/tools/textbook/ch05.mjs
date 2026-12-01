@@ -7,8 +7,13 @@
  * the Bell basis B₀ = Φ⁺, B₁ = Ψ⁺, B₂ = Φ⁻, B₃ = Ψ⁻ (5.50).
  */
 import {
-  add, wire, proof, diagram, circuit, leaf, split, withExercise, NT, Tensor,
+  add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT, Tensor,
 } from '../demo-kit.mjs';
+import * as KG from '../../js/core/KnownGates.js';
+import { daggerOfGdg, gdg } from './ch04.mjs';
+
+/** The Bell circuit as one box: H on the first wire, then CNOT (PQP Exercise 5.97). */
+const BELL = Tensor.mul(KG.CNOT, Tensor.kron(KG.H, Tensor.fromRows([[[1, 0], [0, 0]], [[0, 0], [1, 0]]])));
 
 /* ---------------- Little diagrams ---------------- */
 
@@ -55,7 +60,7 @@ demos.push({
     return split('horizontal', 0.5,
       split('vertical', 0.5, leaf('Diagram Editor', { docId: m.id, orientation: 'pqp', view: { fitted: true } }),
         leaf('Numbers Editor', { docId: m.id })),
-      split('vertical', 0.55, leaf('Diagram Equation Editor', { proofId: r.id, selected: 1 }),
+      split('vertical', 0.55, leaf('Proof Editor', { proofId: r.id, selected: 1 }),
         leaf('Dirac Formula Editor', { docId: m.id })));
   },
 });
@@ -133,18 +138,26 @@ exercises.push({
     + 'equals the sum over i of the basis effect i followed by the basis state i.\n\n'
     + '- (a) In the diagram **Σᵢ |i⟩⟨i|**, put an effect labelled i below a state labelled i (not connected), and type i in **Σ over** in the Diagram Editor’s bar. Generate its Dirac form, and check in the Numbers Editor that it is the identity.\n'
     + '- (b) In **The circle**, close a cup with a cap. PQP Corollary 5.33: the circle is the dimension of the wire. What number is it here?\n'
-    + '- (c) The theorem needs a *basis*. What do you get from just |0⟩⟨0|, a sum over an orthonormal set that is not a basis?',
-  done: 'Σᵢ |i⟩⟨i| is the identity, and the circle is a number.',
+    + '- (c) The theorem needs a *basis*. In the proof **Not a basis**, show that the sum over an orthonormal set that is not a basis — just |0⟩⟨0| — is not the plain wire: draw |0⟩⟨0| as D₁ and the plain wire as D₂, and set the relation between them to ≠ (a counterexample, worked out exactly). Then answer the question below.',
+  done: 'Σᵢ |i⟩⟨i| is the identity, the circle is a number, and the counterexample in (c) is solved.',
   checks: [
     { kind: 'diagram', doc: 'Σᵢ |i⟩⟨i|', equals: 'I', nodes: { state: ['i'], effect: ['i'] }, label: '(a) “Σᵢ |i⟩⟨i|” is a sum of |i⟩⟨i|, and the identity' },
     { kind: 'diagram', doc: 'The circle', equals: '2', nodes: { cup: [''], cap: [''] }, label: '(b) “The circle” is a cup closed by a cap' },
+    { kind: 'goal', proof: 'Not a basis', label: '(c) |0⟩⟨0| ≠ the plain wire: a counterexample' },
+    { kind: 'choice', id: 'p1', label: '(c) What |0⟩⟨0| is',
+      question: 'Summed over the orthonormal set {|0⟩}, which is not a basis, Σᵢ |i⟩⟨i| is just |0⟩⟨0|. What is it?',
+      options: ['The identity, as for a basis', 'Zero', 'The projector onto |0⟩: it keeps the |0⟩ part of a state and removes the rest', 'The cup'],
+      answer: 2,
+      explain: '|0⟩⟨0| is a projector (P ∘ P = P) of rank 1. Only a sum over a whole basis gives the identity.',
+      why: ['That needs a whole basis: |1⟩ is sent to 0, not to |1⟩.', 'It sends |0⟩ to |0⟩, so it is not zero.', null, 'The cup is a state of two wires; |0⟩⟨0| is a process from one wire to one wire.'] },
   ],
-  ungraded: ['(c) an orthonormal set that is not a basis'],
+  ungraded: [],
   build() {
     const r = diagram('Σᵢ |i⟩⟨i|', () => {});
     diagram('The circle', () => {});
+    const nb = richProof('Not a basis', { form: 'witness' });
     return withExercise(split('vertical', 0.5,
-      leaf('Diagram Editor', { docId: r.id, orientation: 'pqp' }),
+      split('horizontal', 0.55, leaf('Diagram Editor', { docId: r.id, orientation: 'pqp' }), leaf('Proof Editor', { proofId: nb.id, selected: 0 })),
       split('horizontal', 0.5, leaf('Numbers Editor', { docId: r.id }), leaf('Dirac Formula Editor', { docId: r.id }))));
   },
 });
@@ -181,19 +194,26 @@ exercises.push({
   statement: 'Chapter 4 defined the trace as a loop (PQP Def. 4.34). PQP §5.1.7 shows that, in matrices, it is the '
     + 'sum of the diagonal entries, equation (5.26), whichever orthonormal basis you use.\n\n'
     + '- (a) In **tr(M)**, loop M’s output back round to its input with a cap and a cup. Read the number in the Numbers Editor, and compare it with M’s diagonal.\n'
-    + '- (b) Why does the loop add up the diagonal? Put Σᵢ |i⟩⟨i| (Exercise 5.2) into the loop and sandwich.\n'
+    + '- (b) Why does the loop add up the diagonal? Prove it in the proof **tr(M) = Σᵢ ⟨i|M|i⟩**: put Σᵢ |i⟩⟨i| (Exercise 5.2) into the loop, and sandwich. The rules you need are in the Rule Reference (📖 beside each step).\n'
     + '- (c) PQP §5.1.7: the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$?',
-  done: '“tr(M)” is M looped round, and is the right number.',
+  done: '“tr(M)” is M looped round, and is the right number, and the proof of (b) is solved.',
   checks: [
     { kind: 'diagram', doc: 'tr(M)', equals: '5', nodes: { cup: [''], cap: [''], morphism: ['M'] }, label: '(a) “tr(M)” is M looped round, and equals its trace' },
+    { kind: 'goal', proof: 'tr(M) = Σᵢ ⟨i|M|i⟩', label: '(b) The loop is the sum of the diagonal: the proof is solved' },
   ],
-  ungraded: ['(b) why the loop adds the diagonal', '(c) the partial trace'],
+  ungraded: ['(c) the partial trace'],
   build() {
     const m = diagram('M', boxOnWire('M', M));
     diagram('tr(M)', () => {});
+    const p = richProof('tr(M) = Σᵢ ⟨i|M|i⟩', {
+      given: d => { const c = add(d, NT.CUP, 230, 330), b = add(d, NT.MORPHISM, 200, 220, { label: 'M', tensor: M }), k = add(d, NT.CAP, 230, 110); wire(d, c, 0, b, 0); wire(d, b, 0, k, 0); wire(d, c, 1, k, 1); },
+      goal: d => { const s = add(d, NT.STATE, 200, 320, { label: 'i' }), b = add(d, NT.MORPHISM, 200, 220, { label: 'M', tensor: M }), e = add(d, NT.EFFECT, 200, 120, { label: 'i' }); wire(d, s, 0, b, 0); wire(d, b, 0, e, 0); d.sumIndices = ['i']; },
+    });
     return withExercise(split('vertical', 0.5,
-      leaf('Diagram Editor', { docId: m.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Numbers Editor', { docId: m.id })));
+      leaf('Proof Editor', { proofId: p.id, selected: 0 }),
+      split('horizontal', 0.5,
+        leaf('Diagram Editor', { docId: m.id, orientation: 'pqp', view: { fitted: true } }),
+        leaf('Numbers Editor', { docId: m.id }))));
   },
 });
 
@@ -229,20 +249,36 @@ exercises.push({
     + '$|-\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle - |1\\rangle)$ (Remark 5.87). Here take the Hadamard H by its matrix '
     + '$\\tfrac{1}{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ (PQP p. 239; the yellow H box).\n\n'
     + '- (a) In **H|0⟩** and **H|1⟩**, apply H to the basis states. Verify in the Dirac editor that you get |+⟩ and |−⟩.\n'
-    + '- (b) In **⟨+|−⟩**, build the inner product of your two states, H|1⟩ followed by H|0⟩ turned over: the effect 0, then H turned over (it is its own adjoint), on top of H|1⟩. What number is it, and why does that make |+⟩, |−⟩ orthonormal (Def. 5.5)?\n'
+    + '- (b) In **⟨+|−⟩**, build the inner product of your two states, H|1⟩ followed by H|0⟩ turned over: the effect 0, then H turned over (it is its own adjoint), on top of H|1⟩. What number is it? Prove it in the proof **⟨+|−⟩ = 0**, one rule a step, and answer the question below.\n'
     + '- (c) PQP *defines* H as the map taking the X basis to the Z basis (Def. 5.91). Why would proving (b) from “H is unitary” then go round in a circle?',
   done: 'H|0⟩ and H|1⟩ are |+⟩ and |−⟩, and their inner product is built and is 0.',
   checks: [
     { kind: 'diagram', doc: 'H|0⟩', equals: '|+\\rangle', nodes: { state: ['0'], hadamard: [''] }, label: '(a) “H|0⟩” is H applied to |0⟩, and is |+⟩' },
     { kind: 'diagram', doc: 'H|1⟩', equals: '|-\\rangle', nodes: { state: ['1'], hadamard: [''] }, label: '(a) “H|1⟩” is H applied to |1⟩, and is |−⟩' },
     { kind: 'diagram', doc: '⟨+|−⟩', equals: '0', nodes: { state: ['1'], effect: ['0'], hadamard: ['', ''] }, label: '(b) “⟨+|−⟩” is built from H twice, and is 0' },
+    { kind: 'goal', proof: '⟨+|−⟩ = 0', label: '(b) ⟨+|−⟩ = 0: the proof is solved' },
+    { kind: 'choice', id: 'p1', label: '(b) Why that means orthonormal',
+      question: 'Why does ⟨+|−⟩ = 0 make |+⟩, |−⟩ an orthonormal basis (Def. 5.5)?',
+      options: [
+        'It doesn’t need anything else: orthogonal states are always a basis.',
+        'With ⟨+|+⟩ = ⟨−|−⟩ = 1 too (each is normalised), they are orthonormal; and two orthonormal states on one wire, whose dimension is 2, are a basis.',
+        'Because ⟨+|−⟩ = ⟨−|+⟩.',
+        'Because H is its own adjoint.',
+      ],
+      answer: 1,
+      explain: 'Orthonormal means ⟨i|j⟩ = 1 for i = j and 0 otherwise: the proof gives the 0; normalising gives the 1s. As many orthonormal states as the dimension make a basis.',
+      why: ['Orthogonal is not enough: they must be normalised, and there must be as many as the dimension.', null, 'That is true (both are 0), but it says nothing about ⟨+|+⟩ or ⟨−|−⟩.', 'True, but it is how the proof goes, not what orthonormal means.'] },
   ],
-  ungraded: ['(b) why that means orthonormal', '(c) the circularity'],
+  ungraded: ['(c) the circularity'],
   build() {
     const h = diagram('H|0⟩', () => {});
+    const pm = richProof('⟨+|−⟩ = 0', {
+      given: d => { const s = add(d, NT.STATE, 200, 340, { label: '1' }), a = add(d, NT.HADAMARD, 200, 260), b = add(d, NT.HADAMARD, 200, 180), e = add(d, NT.EFFECT, 200, 100, { label: '0' }); wire(d, s, 0, a, 0); wire(d, a, 0, b, 0); wire(d, b, 0, e, 0); },
+      goal: d => num(d, '0', 200, 220),
+    });
     diagram('H|1⟩', () => {}); diagram('⟨+|−⟩', () => {});
     return withExercise(split('vertical', 0.5,
-      leaf('Diagram Editor', { docId: h.id, orientation: 'pqp' }),
+      split('horizontal', 0.5, leaf('Diagram Editor', { docId: h.id, orientation: 'pqp' }), leaf('Proof Editor', { proofId: pm.id, selected: 0 })),
       leaf('Dirac Formula Editor', { docId: h.id, autoGenerate: false })));
   },
 });
@@ -255,22 +291,38 @@ exercises.push({
     + '$B_1 = \\tfrac{1}{\\sqrt2}(|01\\rangle + |10\\rangle)$, $B_2 = \\tfrac{1}{\\sqrt2}(|00\\rangle - |11\\rangle)$, '
     + '$B_3 = \\tfrac{1}{\\sqrt2}(|01\\rangle - |10\\rangle)$. (Many books order them Φ⁺, Φ⁻, Ψ⁺, Ψ⁻; PQP’s B₁ is Ψ⁺ and B₂ is Φ⁻.)\n\n'
     + '- (a) The four circuits **B₀** … **B₃** each apply H to the top wire, then CNOT. Choose each one’s starting state (the pickers on the left) so that it makes the Bell state with its number. *Adapted from PQP Exercise 5.97.*\n'
-    + '- (b) Why are the four orthonormal? Use that the circuit is unitary, and PQP Proposition 5.38.\n'
+    + '- (b) Why are the four orthonormal? Prove it in the proof **The Bell basis is orthonormal**: U is the circuit (H on the top wire, then CNOT) as one box, and the claim is ⟨kl| U† U |ij⟩ = ⟨kl|ij⟩ for every i, j, k, l — the proof checks each step for all sixteen values (for all i, j, k, l). Use that the circuit is unitary, and PQP Proposition 5.38.\n'
     + '- (c) B₀ is the cup times a number. Which number?',
-  done: 'Each circuit makes its Bell state.',
+  done: 'Each circuit makes its Bell state, and the proof of (b) is solved.',
   checks: [
     { kind: 'diagram', doc: 'B₀', equals: '\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)', label: '(a) B₀' },
     { kind: 'diagram', doc: 'B₁', equals: '\\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)', label: '(a) B₁' },
     { kind: 'diagram', doc: 'B₂', equals: '\\frac{1}{\\sqrt{2}}(|00\\rangle - |11\\rangle)', label: '(a) B₂' },
     { kind: 'diagram', doc: 'B₃', equals: '\\frac{1}{\\sqrt{2}}(|01\\rangle - |10\\rangle)', label: '(a) B₃' },
+    { kind: 'goal', proof: 'The Bell basis is orthonormal', label: '(b) ⟨B_kl|B_ij⟩ = ⟨kl|ij⟩ for all i, j, k, l: the proof is solved' },
   ],
-  ungraded: ['(b) why they are orthonormal', '(c) B₀ and the cup'],
+  ungraded: ['(c) B₀ and the cup'],
   build() {
     const b0 = bellCircuit('B₀', []);   // inputs open: the student chooses them
     bellCircuit('B₁', []); bellCircuit('B₂', []); bellCircuit('B₃', []);
+    const bo = richProof('The Bell basis is orthonormal', {
+      forAll: ['i', 'j', 'k', 'l'],
+      given: d => {
+        const i = add(d, NT.STATE, 160, 360, { label: 'i' }), j = add(d, NT.STATE, 240, 360, { label: 'j' });
+        const u = add(d, NT.MORPHISM, 200, 270, { label: 'U', i: 2, o: 2, tensor: BELL }), ud = add(d, NT.MORPHISM, 200, 170, { label: 'U', i: 2, o: 2, tensor: BELL });
+        d.flipNode(ud, 'adj');
+        const k = add(d, NT.EFFECT, 160, 80, { label: 'k' }), l = add(d, NT.EFFECT, 240, 80, { label: 'l' });
+        wire(d, i, 0, u, 0); wire(d, j, 0, u, 1); wire(d, u, 0, ud, 0); wire(d, u, 1, ud, 1); wire(d, ud, 0, k, 0); wire(d, ud, 1, l, 0);
+      },
+      goal: d => {
+        const i = add(d, NT.STATE, 160, 300, { label: 'i' }), j = add(d, NT.STATE, 240, 300, { label: 'j' });
+        const k = add(d, NT.EFFECT, 160, 160, { label: 'k' }), l = add(d, NT.EFFECT, 240, 160, { label: 'l' });
+        wire(d, i, 0, k, 0); wire(d, j, 0, l, 0);
+      },
+    });
     return withExercise(split('vertical', 0.45,
       leaf('Circuit Editor', { docId: b0.id }),
-      leaf('Numbers Editor', { docId: b0.id })));
+      split('horizontal', 0.5, leaf('Numbers Editor', { docId: b0.id }), leaf('Proof Editor', { proofId: bo.id, selected: 0 }))));
   },
 });
 
@@ -306,22 +358,26 @@ exercises.push({
   statement: 'PQP Definition 4.60: f is positive if it is g† ∘ g. In matrices, a positive process is self-adjoint '
     + 'with non-negative diagonal entries; but PQP warns (p. 201) that positivity cannot be read off the entries. '
     + 'For a self-adjoint map it is decided by the eigenvalues (the spectral theorem, Thm 5.71, with Prop. 5.44).\n\n'
-    + '- (a) On paper: prove that f† ∘ f is self-adjoint, using what † does to a diagram.\n'
+    + '- (a) Prove that f† ∘ f is self-adjoint, using what † does to a diagram, in the proof **f†∘f is self-adjoint**: it starts from (f† ∘ f)†, folded into a box and turned over. It is *strict*: it holds in every process theory, for any f.\n'
     + '- (b) The diagrams **P**, **Q** and **R** hold three self-adjoint boxes, each with non-negative diagonal entries. Look at each in the Numbers Editor. Copy the one that is **not** positive into **Self-adjoint, not positive**.\n'
     + '- (c) Which eigenvalue gives it away? For the other two, write them as g† ∘ g for some g (you may describe g by its matrix).\n'
     + '- (d) PQP Proposition 5.74: f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm?',
-  done: '“Self-adjoint, not positive” is self-adjoint with a non-negative diagonal, and not positive.',
+  done: 'The proof of (a) is solved, and “Self-adjoint, not positive” is self-adjoint with a non-negative diagonal, and not positive.',
   checks: [
     { kind: 'matrix', doc: 'Self-adjoint, not positive', is: ['selfAdjoint'], isNot: ['positive'], diagNonNeg: true, label: '(b) “Self-adjoint, not positive” is self-adjoint, has a non-negative diagonal, and is not positive' },
+    { kind: 'goal', proof: 'f†∘f is self-adjoint', label: '(a) f†∘f is self-adjoint: the proof is solved' },
   ],
-  ungraded: ['(a) the proof', '(c) the eigenvalue, and g', '(d) Prop. 5.74'],
+  ungraded: ['(c) the eigenvalue, and g', '(d) Prop. 5.74'],
   build() {
+    const sa = richProof('f†∘f is self-adjoint', { strict: true, given: daggerOfGdg('f'), goal: gdg('f') });
     const p = diagram('P', boxOnWire('P', P));
     diagram('Q', boxOnWire('Q', Q)); diagram('R', boxOnWire('R', R));
     diagram('Self-adjoint, not positive', () => {});
-    return withExercise(split('vertical', 0.5,
-      leaf('Diagram Editor', { docId: p.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Numbers Editor', { docId: p.id })));
+    return withExercise(split('vertical', 0.45,
+      leaf('Proof Editor', { proofId: sa.id, selected: 0 }),
+      split('horizontal', 0.5,
+        leaf('Diagram Editor', { docId: p.id, orientation: 'pqp', view: { fitted: true } }),
+        leaf('Numbers Editor', { docId: p.id }))));
   },
 });
 
@@ -348,7 +404,7 @@ exercises.push({
       { build: d => { const i = inWire(d, 200, 340), g = add(d, NT.MORPHISM, 200, 250, { label: 'g' }), f = add(d, NT.MORPHISM, 200, 160, { label: 'f' }); wire(d, i, 0, g, 0); wire(d, g, 0, f, 0); } },
       { relation: '=', note: '', build: d => { const i = inWire(d, 200, 340), f = add(d, NT.MORPHISM, 200, 250, { label: 'f' }), g = add(d, NT.MORPHISM, 200, 160, { label: 'g' }); wire(d, i, 0, f, 0); wire(d, f, 0, g, 0); } },
     ], {}, { mayFail: true });
-    return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 1 }));
+    return withExercise(leaf('Proof Editor', { proofId: p.id, selected: 1 }));
   },
 });
 

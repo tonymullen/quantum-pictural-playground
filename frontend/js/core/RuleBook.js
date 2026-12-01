@@ -1,0 +1,147 @@
+/**
+ * RuleBook — every named rule a proof step can use: what it says, where PQP
+ * states it, how to apply it in the Playground, whether it holds in every
+ * process theory or only in linear maps, and how a strict proof checks it.
+ *
+ *   check:
+ *     'picture'   the two diagrams are the same picture (Picture.js): only
+ *                 connectivity matters, so yanking, crossings and redrawing
+ *     'op'        the step is the previous one with the rule applied by the
+ *                 Playground (a rewrite, a slide, an unfold, a hypothesis …),
+ *                 replayed and compared picture for picture
+ *     'numeric'   checked with numbers (random values for symbols): it holds
+ *                 for linear maps, so a strict proof cannot use it
+ *   theory: 'any' (every process theory) | 'linear' (linear maps, PQP ch. 5)
+ *
+ * Inference rules (kind: 'inference') turn whole equations into equations —
+ * a line of a proof that follows from another line, or from another proof.
+ */
+
+export const FAMILIES = [
+  ['wiring', 'Wiring: only connectivity matters'],
+  ['bends', 'Bends: cups, caps and turning over'],
+  ['boxes', 'Boxes and assumptions'],
+  ['numbers', 'Numbers'],
+  ['given', 'Hypotheses, lines and other proofs'],
+  ['spiders', 'Spiders (ZX)'],
+  ['linear', 'Linear maps'],
+];
+
+export const RULES = [
+  // ---- wiring ----
+  { id: 'deform', family: 'wiring', name: 'Only connectivity matters', ref: 'PQP §3.1.2', chapter: 3, theory: 'any', check: 'picture',
+    statement: 'Two diagrams with the same pieces, each the same way up, joined in the same way, are equal: moving pieces about, and bending or crossing wires, changes nothing.',
+    how: 'Drag pieces to redraw. A step that only redraws needs no rule named.' },
+  { id: 'yank', family: 'wiring', name: 'Yanking (4.8)', ref: 'PQP (4.8), (4.11)', chapter: 4, theory: 'any', check: 'picture',
+    statement: 'A cap and a cup joined in a snake are a plain wire.',
+    how: 'T (Pull taut), or ⟿ Taut step.' },
+  { id: 'crossing', family: 'wiring', name: 'A cup or cap absorbs a crossing (4.9)', ref: 'PQP (4.9)', chapter: 4, theory: 'any', check: 'picture',
+    statement: 'A cup (or cap) followed by a swap of its two legs is the same cup (cap): cups and caps are symmetric.',
+    how: 'T (Pull taut) removes the crossing.' },
+  { id: 'swap', family: 'wiring', name: 'Two swaps undo each other', ref: 'PQP §3.1', chapter: 3, theory: 'any', check: 'picture',
+    statement: 'Crossing two wires twice is no crossing: σ ∘ σ = 1.',
+    how: 'T (Pull taut).' },
+  { id: 'taut', family: 'wiring', name: 'Pull taut', ref: 'PQP §4.1–4.3', chapter: 4, theory: 'any', check: 'op',
+    statement: 'Pull the wires straight: snakes vanish, crossings go, and a box that goes round a bend comes out as its transpose.',
+    how: 'T, or ⟿ Taut step (select two pieces first to pull just the string between them).' },
+  // ---- bends ----
+  { id: 'slide', family: 'bends', name: 'Slide round a cup or cap (Prop. 4.30)', ref: 'PQP Prop. 4.30', chapter: 4, theory: 'any', check: 'op',
+    statement: 'A box on one leg of a cup is its transpose on the other leg; the same for a cap.',
+    how: 'Select the box, S (or its ↷ handle).' },
+  { id: 'bend', family: 'bends', name: 'Bend round a cap (transpose)', ref: 'PQP Def. 4.23', chapter: 4, theory: 'any', check: 'op',
+    statement: 'A state bent round a cap is its transpose, an effect; an effect bent round a cup is a state.',
+    how: 'Select the state (or effect), S, or the rewrite in the inspector.' },
+  { id: 'adjoint', family: 'bends', name: 'The adjoint reflects the picture (4.28)', ref: 'PQP (4.28)', chapter: 4, theory: 'any', check: 'op',
+    statement: 'The adjoint of a diagram is its mirror image top to bottom, each piece turned over: (g ∘ f)† = f† ∘ g†, (f ⊗ g)† = f† ⊗ g†.',
+    how: 'Fold the diagram into a box (B), turn the box over with †, then unfold it (U).' },
+  { id: 'fold', family: 'bends', name: 'Fold or unfold a box', ref: 'PQP §3.1 (boxes are diagrams)', chapter: 3, theory: 'any', check: 'op',
+    statement: 'A box made by folding part of a diagram means exactly what is folded into it.',
+    how: 'Select the pieces, B to fold; U to unfold.' },
+  // ---- boxes ----
+  { id: 'identity-box', family: 'boxes', name: 'Remove identity box (3.4)', ref: 'PQP (3.4), Def. 3.8(b)', chapter: 3, theory: 'any', check: 'op',
+    statement: 'An identity box joined to other boxes vanishes: 1 ∘ f = f = f ∘ 1.',
+    how: 'Select the identity box, then the rewrite in the inspector.' },
+  { id: 'identity-region', family: 'boxes', name: 'Remove identity (assumption)', ref: 'PQP Def. 4.56 (unitary), 4.53 (isometry)', chapter: 4, theory: 'any', check: 'op',
+    statement: 'A part that is the identity by an assumption — V† ∘ V for V unitary or an isometry, V ∘ V† for V unitary — is a plain wire.',
+    how: 'Assume the property (Assume: at the top), select the part, then the rewrite.' },
+  { id: 'hh', family: 'boxes', name: 'Cancel H·H', ref: 'PQP (3.7 exercise), Def. 5.91', chapter: 3, theory: 'linear', check: 'op',
+    statement: 'Two Hadamards in a row are a plain wire: H ∘ H = 1.',
+    how: 'Select the two H boxes, then the rewrite.' },
+  // ---- numbers ----
+  { id: 'numbers', family: 'numbers', name: 'Multiply numbers', ref: 'PQP §3.4.1', chapter: 3, theory: 'any', check: 'op',
+    statement: 'Numbers (diagrams with no wires) side by side multiply; a number 1 is the empty diagram; λ and 1/λ cancel when λ is not zero.',
+    how: 'Edit the step by hand (＋ Step), naming this rule.' },
+  { id: 'zero', family: 'numbers', name: 'Zero eats everything (3.27)', ref: 'PQP (3.27)', chapter: 3, theory: 'any', check: 'op',
+    statement: 'A diagram with the number 0 in it is the zero process of its type: any two with 0 in them and the same wires are equal.',
+    how: 'Edit the step by hand (＋ Step), naming this rule.' },
+  { id: 'approx', family: 'numbers', name: 'Up to a non-zero number (Def. 3.39)', ref: 'PQP Def. 3.39', chapter: 3, theory: 'any', check: 'op',
+    statement: 'f ≈ g when λ f = μ g for non-zero numbers λ, μ: adding or removing a non-zero number gives ≈.',
+    how: 'Set the step’s relation to ≈.' },
+  { id: 'nozero', family: 'numbers', name: 'No zero-divisors', ref: 'PQP Exercise 3.40', chapter: 3, theory: 'any', check: 'inference', kind: 'inference',
+    statement: 'In a theory with no zero-divisors, if λ f = 0 and λ is not zero, then f = 0.',
+    how: '＋ Line ▾ → From a line, by no zero-divisors (choose λ; λ must be assumed non-zero).' },
+  // ---- given ----
+  { id: 'hyp', family: 'given', name: 'By hypothesis', ref: '—', chapter: 3, theory: 'any', check: 'op',
+    statement: 'Replace one side of a hypothesis (an equation the proof is given, or supposes) by the other.',
+    how: 'Select the pieces that are one side of it, then Use H₁ → (or ←) in the Hypotheses bar.' },
+  { id: 'line', family: 'given', name: 'By an earlier line', ref: '—', chapter: 3, theory: 'any', check: 'op',
+    statement: 'A line already proved is an equation like any other: replace one side by the other.',
+    how: 'Select the pieces, then Use L₁ → (or ←) in the Hypotheses bar.' },
+  { id: 'cite', family: 'given', name: 'Another proof, renamed', ref: '—', chapter: 3, theory: 'any', check: 'inference', kind: 'inference',
+    statement: 'A proved equation holds for any boxes put in place of its symbols (with the same assumptions): the same proof, with the names changed.',
+    how: '＋ Line ▾ → From another proof, renamed.' },
+  { id: 'dagger-eq', family: 'given', name: 'Take the adjoint of both sides', ref: 'PQP (4.28)', chapter: 4, theory: 'any', check: 'inference', kind: 'inference',
+    statement: 'If f = g then f† = g†: reflect both sides top to bottom.',
+    how: '＋ Line ▾ → From a line, by taking the adjoint.' },
+  // ---- spiders ----
+  { id: 'fuse', family: 'spiders', name: 'Fuse spiders', ref: 'PQP (8.1)', chapter: 8, theory: 'linear', check: 'op',
+    statement: 'Two spiders of the same colour joined by a wire are one spider; their phases add.', how: 'Select the spiders, then the rewrite.' },
+  { id: 'identity', family: 'spiders', name: 'Remove identity (spider)', ref: 'PQP (8.2)', chapter: 8, theory: 'linear', check: 'op',
+    statement: 'A phase-free spider with one leg in and one out is a plain wire.', how: 'Select it, then the rewrite.' },
+  { id: 'colour', family: 'spiders', name: 'Colour change', ref: 'PQP (9.2)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Z(α) = H X(α) H on every leg.', how: 'Select the spider, then the rewrite.' },
+  { id: 'picopy', family: 'spiders', name: 'π-copy', ref: 'PQP (9.4)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'X(π) passes through Z(α), which becomes Z(−α).', how: 'Select the X(π) and the spider, then the rewrite.' },
+  { id: 'copy', family: 'spiders', name: 'Copy state', ref: 'PQP (8.4)', chapter: 8, theory: 'linear', check: 'op',
+    statement: 'A basis state copies through a phase-free spider.', how: 'Select the state, then the rewrite.' },
+  { id: 'hopf', family: 'spiders', name: 'Disconnect (complementarity)', ref: 'PQP (9.3)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Two wires between a Z and an X spider disconnect.', how: 'Select the two spiders, then the rewrite.' },
+  // ---- linear maps ----
+  { id: 'resolve', family: 'linear', name: 'Resolution of the identity (5.17)', ref: 'PQP Thm 5.31, (5.17)', chapter: 5, theory: 'linear', check: 'numeric',
+    statement: 'For an orthonormal basis, the plain wire is Σᵢ |i⟩⟨i|: the effect i followed by the state i, summed over i.',
+    how: 'Edit the step by hand: an effect i below a state i on the wire, and i in Σ over.' },
+  { id: 'orthonormal', family: 'linear', name: 'Orthonormal basis (Def. 5.5)', ref: 'PQP Def. 5.5', chapter: 5, theory: 'linear', check: 'numeric',
+    statement: '⟨i|j⟩ = 1 if i = j and 0 otherwise.', how: 'Edit the step by hand, naming this rule.' },
+  { id: 'evaluate', family: 'linear', name: 'Work out the numbers', ref: 'PQP §5.1', chapter: 5, theory: 'linear', check: 'numeric',
+    statement: 'A part with no symbols in it is the matrix it works out to: replace it by an equal one (for example ⟨0|1⟩ by 0, H|0⟩ by |+⟩).',
+    how: 'Edit the step by hand, naming this rule.' },
+  { id: 'sum', family: 'linear', name: 'Sums are linear', ref: 'PQP §5.1.6', chapter: 5, theory: 'linear', check: 'numeric',
+    statement: 'Composing with a sum is the sum of the composites, and Σ moves past anything that does not depend on its index.',
+    how: 'Edit the step by hand, naming this rule.' },
+  { id: 'matrix', family: 'linear', name: 'Matrix algebra', ref: 'PQP Ch. 5', chapter: 5, theory: 'linear', check: 'numeric',
+    statement: 'Any equation of linear maps, checked with numbers (random values for symbols).',
+    how: 'Edit the step by hand, naming the fact you use.' },
+];
+
+const BY_ID = new Map(RULES.map(r => [r.id, r]));
+export const ruleById = id => BY_ID.get(id) || null;
+
+/** The rule a step's note names (by id, or by its name, case and spacing aside), or null. */
+export function ruleNamed(note) {
+  const t = String(note || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!t) return null;
+  return RULES.find(r => r.id === t || r.name.toLowerCase() === t || t.startsWith(r.name.toLowerCase())) || null;
+}
+
+/** Rules matching a search: every word must appear in the name, statement, reference or family. */
+export function searchRules(q) {
+  const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+  const fam = new Map(FAMILIES);
+  return RULES.filter(r => {
+    const text = `${r.name} ${r.statement} ${r.ref} ${fam.get(r.family)} ${r.theory === 'any' ? 'any theory strict' : 'linear maps'}`.toLowerCase();
+    return words.every(w => text.includes(w));
+  });
+}
+
+/** May a strict proof use this rule? (It must hold in every process theory, and be checked without numbers.) */
+export const strictAllows = r => !!r && r.theory === 'any' && r.check !== 'numeric';

@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-107",
+   "id": "doc-125",
    "data": {
     "name": "A snake",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-327",
+      "id": "node-369",
       "typeKey": "identity",
       "x": 120,
       "y": 330,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-328",
+      "id": "node-370",
       "typeKey": "cup",
       "x": 220,
       "y": 300,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-329",
+      "id": "node-371",
       "typeKey": "cap",
       "x": 150,
       "y": 160,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-330",
+      "id": "node-372",
       "typeKey": "identity",
       "x": 260,
       "y": 120,
@@ -78,26 +78,26 @@
     ],
     "wires": [
      {
-      "id": "wire-180",
-      "fromNodeId": "node-327",
+      "id": "wire-186",
+      "fromNodeId": "node-369",
       "fromPort": 0,
-      "toNodeId": "node-329",
+      "toNodeId": "node-371",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-181",
-      "fromNodeId": "node-328",
+      "id": "wire-187",
+      "fromNodeId": "node-370",
       "fromPort": 0,
-      "toNodeId": "node-329",
+      "toNodeId": "node-371",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-182",
-      "fromNodeId": "node-328",
+      "id": "wire-188",
+      "fromNodeId": "node-370",
       "fromPort": 1,
-      "toNodeId": "node-330",
+      "toNodeId": "node-372",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -106,16 +106,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-108",
+   "id": "doc-126",
    "data": {
     "name": "A curl is a wire step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-32",
+    "ownerProof": "proof-36",
     "nodes": [
      {
-      "id": "node-331",
+      "id": "node-373",
       "typeKey": "identity",
       "x": 120,
       "y": 360,
@@ -129,7 +129,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-332",
+      "id": "node-374",
       "typeKey": "cup",
       "x": 230,
       "y": 360,
@@ -143,7 +143,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-333",
+      "id": "node-375",
       "typeKey": "swap",
       "x": 160,
       "y": 260,
@@ -157,7 +157,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-334",
+      "id": "node-376",
       "typeKey": "cap",
       "x": 160,
       "y": 160,
@@ -171,7 +171,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-335",
+      "id": "node-377",
       "typeKey": "identity",
       "x": 270,
       "y": 140,
@@ -187,42 +187,42 @@
     ],
     "wires": [
      {
-      "id": "wire-183",
-      "fromNodeId": "node-331",
+      "id": "wire-189",
+      "fromNodeId": "node-373",
       "fromPort": 0,
-      "toNodeId": "node-333",
+      "toNodeId": "node-375",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-184",
-      "fromNodeId": "node-332",
+      "id": "wire-190",
+      "fromNodeId": "node-374",
       "fromPort": 0,
-      "toNodeId": "node-333",
+      "toNodeId": "node-375",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-185",
-      "fromNodeId": "node-333",
+      "id": "wire-191",
+      "fromNodeId": "node-375",
       "fromPort": 0,
-      "toNodeId": "node-334",
+      "toNodeId": "node-376",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-186",
-      "fromNodeId": "node-333",
+      "id": "wire-192",
+      "fromNodeId": "node-375",
       "fromPort": 1,
-      "toNodeId": "node-334",
+      "toNodeId": "node-376",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-187",
-      "fromNodeId": "node-332",
+      "id": "wire-193",
+      "fromNodeId": "node-374",
       "fromPort": 1,
-      "toNodeId": "node-335",
+      "toNodeId": "node-377",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -231,16 +231,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-109",
+   "id": "doc-127",
    "data": {
     "name": "A curl is a wire step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-32",
+    "ownerProof": "proof-36",
     "nodes": [
      {
-      "id": "node-336",
+      "id": "node-378",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -259,19 +259,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-32",
+   "id": "proof-36",
    "data": {
     "name": "A curl is a wire",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-108",
+      "diagram": "doc-126",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-109",
+      "diagram": "doc-127",
       "relation": "=",
       "note": "",
       "source": null
@@ -303,7 +303,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-107",
+       "docId": "doc-125",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -312,9 +312,9 @@
      },
      {
       "type": "leaf",
-      "editorType": "Diagram Equation Editor",
+      "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-32",
+       "proofId": "proof-36",
        "selected": 0
       }
      }
@@ -328,7 +328,7 @@
   "number": "4.1",
   "title": "The yanking equations",
   "level": 1,
-  "statement": "In PQP the yanking equations are not proved: they are what a cup and a cap must satisfy (§4.1.3, equations (4.8) and (4.11); Theorem 4.8 says why). Pulling a wire taut is their picture.\n\n- (a) In the diagram **A snake**, click the canvas and press **T** (Pull taut). Watch the preview straighten it (the scrubber runs it back and forth); **Enter** keeps the result, **Esc** cancels. The snake is a plain wire.\n- (b) The proof **A curl is a wire** starts from a wire with a crossing in it and ends with the plain wire. Prove it with two rules, one after the other: (4.9) (a cup or cap absorbs a crossing), then (4.8) (the snake). That takes one diagram of your own in between; name the rule on each of the two steps in its **rule…** box. *Adapted from PQP Exercise 4.12.*",
+  "statement": "In PQP the yanking equations are not proved: they are what a cup and a cap must satisfy (§4.1.3, equations (4.8) and (4.11); Theorem 4.8 says why). Pulling a wire taut is their picture.\n\n- (a) In the diagram **A snake**, click the canvas and press **T** (Pull taut). Watch the preview straighten it (the scrubber runs it back and forth); **Enter** keeps the result, **Esc** cancels. The snake is a plain wire. What does that show? Answer below.\n- (b) The proof **A curl is a wire** starts from a wire with a crossing in it and ends with the plain wire. Prove it with two rules, one after the other: (4.9) (a cup or cap absorbs a crossing), then (4.8) (the snake). That takes one diagram of your own in between; name the rule on each of the two steps in its **rule…** box. *Adapted from PQP Exercise 4.12.*",
   "done": "The Exercise Area shows ✓ Solved.",
   "book": "textbook/ch04.html#ex-4-1",
   "checks": [
@@ -336,10 +336,28 @@
     "kind": "goal",
     "proof": "A curl is a wire",
     "label": "(b) The proof is solved, naming both rules"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(a) What pulling taut shows",
+    "question": "What does pulling the snake taut show?",
+    "options": [
+     "A proof of (4.8) from simpler rules.",
+     "The yanking equation (4.8): a cap and a cup composed into an S-bend equal a plain wire — only how the wire connects matters.",
+     "That the snake is a different process from the wire, with the same number of wires.",
+     "That the snake equals a cup."
+    ],
+    "answer": 1,
+    "explain": "In PQP the yanking equations are what a cup and a cap must satisfy, not something proved from smaller rules. Pulling taut is their picture: a wire is string.",
+    "why": [
+     "(4.8) is not proved: it is one of the equations that define cups and caps (Theorem 4.8 says why).",
+     null,
+     "Pulling taut keeps the process: the result is equal to the snake.",
+     "A cup has two outputs and no input; the snake has one of each."
+    ]
    }
   ],
-  "ungraded": [
-   "(a) what pulling taut shows"
-  ]
+  "ungraded": []
  }
 }

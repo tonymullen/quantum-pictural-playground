@@ -515,6 +515,40 @@ const FIELDS = {
     this._field(body, 'Columns of gates, at least', this._number(c, i, 'minColumns', { min: 1 }));
   },
 
+  choice(body, c, i) {
+    const q = keepKeys(h('textarea', 'exercise-author-text'));
+    q.rows = 2; q.value = c.question || '';
+    q.placeholder = 'The question (MiniMarkup: **bold**, $math$)';
+    q.addEventListener('change', () => this.setCheck(i, { question: q.value.trim() }));
+    this._field(body, 'Question', q);
+    const opts = keepKeys(h('textarea', 'exercise-author-text'));
+    opts.rows = Math.max(3, (c.options || []).length);
+    opts.value = (c.options || []).join('\n');
+    opts.placeholder = 'One option per line';
+    opts.addEventListener('change', () => {
+      const options = opts.value.split('\n').map(x => x.trim()).filter(Boolean);
+      const keep = (Array.isArray(c.answer) ? c.answer : [c.answer]).filter(k => k < options.length);
+      this.setCheck(i, { options, answer: Array.isArray(c.answer) ? keep : (keep[0] ?? 0) }, { rerender: true });
+    });
+    this._field(body, 'Options', opts);
+    // which are right: one ticked is a single-answer question; more is "tick all that apply"
+    const right = h('div', 'exercise-author-props');
+    const marked = new Set(Array.isArray(c.answer) ? c.answer : [c.answer]);
+    (c.options || []).forEach((o, k) => right.appendChild(this._checkbox(o || `option ${k + 1}`, marked.has(k), on => {
+      const m = new Set(marked); on ? m.add(k) : m.delete(k);
+      const list = [...m].sort((a, b) => a - b);
+      if (!list.length) return;
+      this.setCheck(i, { answer: list.length === 1 ? list[0] : list }, { rerender: true });
+    })));
+    this._field(body, 'Right answer(s)', right);
+    const ex = keepKeys(h('textarea', 'exercise-author-text'));
+    ex.rows = 2; ex.value = c.explain || '';
+    ex.placeholder = 'Shown once it is answered right: why it is right';
+    ex.addEventListener('change', () => this.setCheck(i, { explain: ex.value.trim() || undefined }));
+    this._field(body, 'Explanation', ex);
+    body.appendChild(h('div', 'exercise-author-note', 'Students answer in the Exercise Area; Submit marks it. More than one right answer makes it “tick all that apply”.'));
+  },
+
   newProof(body, c, i) {
     const s = h('select');
     for (const [v, text] of [['false', 'with at least one concrete piece (a basis state, H, a spider, a number)'], ['true', 'with symbols only (f, ψ, …) and wires']]) { const o = h('option', null, text); o.value = v; s.appendChild(o); }

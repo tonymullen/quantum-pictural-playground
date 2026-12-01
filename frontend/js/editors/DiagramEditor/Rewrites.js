@@ -33,6 +33,7 @@ import C from '../../core/Complex.js';
 import { checkStep, parsePhaseExpr } from '../../core/ProofCheck.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { scalarLabel } from '../../core/CircuitToIR.js';
+import { parseScalarLabel } from '../../core/ScalarLabel.js';
 import { copyFragment, pasteFragment, regionBoundary, replaceRegion } from './Fragment.js';
 
 /** What the proof a diagram is a step of assumes about its symbols (e.g. { V: 'unitary' }); none elsewhere. */
@@ -133,7 +134,77 @@ function bypass(doc, n) {
 
 /* ---------------- The rules ---------------- */
 
+/** A number node's label as a symbol λ, its inverse 1/λ (or λ⁻¹), or null for a numeral. */
+const symbolOf = n => { const t = (n.label || '').trim(); return parseScalarLabel(t) ? null : t; };
+const inverseOf = t => { const m = /^(?:1\/(.+)|(.+)⁻¹)$/.exec(t); return m ? (m[1] || m[2]).replace(/^\((.*)\)$/, '$1') : null; };
+const isScalar = n => n && n.type.key === 'scalar' && !n.thick;
+
 const RULES = [
+  {
+    // PQP (3.27): a zero process absorbs everything — here, the number 0 eats the other numbers beside it
+    id: 'zero', name: 'Zero eats everything (3.27)', ref: 'the number 0 absorbs the numbers beside it: 0 · λ = 0 (PQP 3.27)',
+    match(doc, sel) {
+      const zero = sel.find(n => isScalar(n) && (n.label || '').trim() === '0');
+      if (sel.length < 2 || !zero) return null;
+      const rest = sel.filter(n => n !== zero);
+      const numbers = rest.filter(isScalar), pieces = rest.filter(n => !isScalar(n));
+      if (!pieces.length) return { zero, numbers, pieces, legs: null };
+      // the rest becomes plain wires: it needs as many inputs as outputs, thick to thick
+      const legs = regionBoundary(doc, pieces.map(n => n.id));
+      if (legs.in.length !== legs.out.length || legs.in.some((l, i) => l.thick !== legs.out[i].thick)) return null;
+      return { zero, numbers, pieces, legs };
+    },
+    apply(doc, { zero, numbers, pieces, legs }) {
+      for (const n of numbers) doc.nodes.delete(n.id);
+      if (pieces.length) {
+        const k = legs.in.length;
+        const frag = { nodes: Array.from({ length: k }, (_, i) => ({ id: `w${i}`, typeKey: 'identity', x: (i - (k - 1) / 2) * 40, y: 0, label: '', inputs: 1, outputs: 1, thick: legs.in[i].thick || undefined })),
+          wires: [], inputs: Array.from({ length: k }, (_, i) => ({ node: i, port: 0, thick: legs.in[i].thick })), outputs: Array.from({ length: k }, (_, i) => ({ node: i, port: 0, thick: legs.in[i].thick })) };
+        if (k) replaceRegion(doc, pieces.map(n => n.id), frag);
+        else for (const n of pieces) doc.nodes.delete(n.id);
+        doc.wires = doc.wires.filter(w => doc.nodes.has(w.fromNodeId) && doc.nodes.has(w.toNodeId));
+      }
+      return { nodes: [zero] };
+    },
+  },
+  {
+    // PQP §3.4.1: numbers side by side multiply; 1 is the empty diagram; λ · 1/λ = 1 for λ not zero
+    id: 'numbers', name: 'Multiply numbers', ref: 'numbers side by side multiply; λ and 1/λ cancel for λ not zero (PQP §3.4.1)',
+    match(doc, sel) {
+      if (!sel.length || !sel.every(isScalar)) return null;
+      const syms = sel.map(symbolOf);
+      if (syms.every(x => x === null)) return sel.length >= 2 || (sel.length === 1 && (sel[0].label || '').trim() === '1') ? { sel, kind: 'concrete' } : null;
+      // λ beside 1/λ (λ assumed non-zero)
+      if (sel.length === 2) {
+        const [a, b] = syms;
+        if (a && b && (inverseOf(a) === b || inverseOf(b) === a)) {
+          const lam = inverseOf(a) || inverseOf(b);
+          if (assumptionsOf(doc)[lam] === 'nonzero') return { sel, kind: 'inverse', lam };
+        }
+      }
+      return null;
+    },
+    apply(doc, { sel, kind }) {
+      const x = sel.reduce((s, n) => s + n.x, 0) / sel.length, y = sel.reduce((s, n) => s + n.y, 0) / sel.length;
+      let z = C.ONE;
+      if (kind === 'concrete') for (const n of sel) z = C.mul(z, parseScalarLabel(n.label.trim()));
+      for (const n of sel) doc.nodes.delete(n.id);
+      if (C.eq(z, C.ONE, 1e-12)) return { nodes: [] };
+      return { nodes: [add(doc, NODE_TYPES.SCALAR, x, y, { label: niceScalar(z), tensor: new Tensor(1, 1, [z]) })] };
+    },
+  },
+  {
+    // PQP Def. 3.39: f ≈ λ f for λ not zero — removing a non-zero number is ≈
+    id: 'approx', name: 'Drop a non-zero number (≈)', ref: 'f ≈ λ f for λ not zero (PQP Def. 3.39)', approx: true,
+    match(doc, sel) {
+      const n = sel.length === 1 && sel[0];
+      if (!isScalar(n)) return null;
+      const t = (n.label || '').trim(), z = parseScalarLabel(t);
+      if (z ? C.isZero(z) : assumptionsOf(doc)[t] !== 'nonzero') return null;
+      return { n };
+    },
+    apply(doc, { n }) { doc.nodes.delete(n.id); return { nodes: [] }; },
+  },
   {
     // PQP Def. 4.23 / §4.2.3: a state bent round a cap is its transpose, an effect (and the other way round)
     id: 'bend', name: 'Bend round a cap (transpose)', ref: 'a state bent round a cap is its transpose, an effect; an effect bent round a cup is a state (PQP Def. 4.23)',
@@ -437,7 +508,9 @@ export function applyRewrite(doc, rule, ctx = rule.ctx) {
   // The scalar it introduces, when both sides are numeric
   let relation = '=', scalar = null;
   const tb = safeEval(before), ta = safeEval(doc);
-  if (tb && ta && tb.rows === ta.rows && tb.cols === ta.cols) {
+  if (r.approx) {
+    relation = '≈';
+  } else if (tb && ta && tb.rows === ta.rows && tb.cols === ta.cols) {
     const lam = ratio(tb, ta);
     if (lam && !C.eq(lam, C.ONE, 1e-9)) {
       const xs = res.nodes && res.nodes.length ? res.nodes : [...doc.nodes.values()];

@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-137",
+   "id": "doc-155",
    "data": {
     "name": "tr(g∘f) = tr(f∘g) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-40",
+    "ownerProof": "proof-44",
     "nodes": [
      {
-      "id": "node-399",
+      "id": "node-441",
       "typeKey": "cup",
       "x": 180,
       "y": 380,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-400",
+      "id": "node-442",
       "typeKey": "cap",
       "x": 180,
       "y": 100,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-401",
+      "id": "node-443",
       "typeKey": "morphism",
       "x": 210,
       "y": 300,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-402",
+      "id": "node-444",
       "typeKey": "morphism",
       "x": 210,
       "y": 210,
@@ -78,34 +78,34 @@
     ],
     "wires": [
      {
-      "id": "wire-230",
-      "fromNodeId": "node-399",
+      "id": "wire-236",
+      "fromNodeId": "node-441",
       "fromPort": 1,
-      "toNodeId": "node-401",
+      "toNodeId": "node-443",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-231",
-      "fromNodeId": "node-401",
+      "id": "wire-237",
+      "fromNodeId": "node-443",
       "fromPort": 0,
-      "toNodeId": "node-402",
+      "toNodeId": "node-444",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-232",
-      "fromNodeId": "node-402",
+      "id": "wire-238",
+      "fromNodeId": "node-444",
       "fromPort": 0,
-      "toNodeId": "node-400",
+      "toNodeId": "node-442",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-233",
-      "fromNodeId": "node-399",
+      "id": "wire-239",
+      "fromNodeId": "node-441",
       "fromPort": 0,
-      "toNodeId": "node-400",
+      "toNodeId": "node-442",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -114,16 +114,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-138",
+   "id": "doc-156",
    "data": {
     "name": "tr(g∘f) = tr(f∘g) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-40",
+    "ownerProof": "proof-44",
     "nodes": [
      {
-      "id": "node-403",
+      "id": "node-445",
       "typeKey": "cup",
       "x": 180,
       "y": 380,
@@ -137,7 +137,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-404",
+      "id": "node-446",
       "typeKey": "cap",
       "x": 180,
       "y": 100,
@@ -151,7 +151,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-405",
+      "id": "node-447",
       "typeKey": "morphism",
       "x": 210,
       "y": 300,
@@ -165,7 +165,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-406",
+      "id": "node-448",
       "typeKey": "morphism",
       "x": 210,
       "y": 210,
@@ -181,34 +181,34 @@
     ],
     "wires": [
      {
-      "id": "wire-234",
-      "fromNodeId": "node-403",
+      "id": "wire-240",
+      "fromNodeId": "node-445",
       "fromPort": 1,
-      "toNodeId": "node-405",
+      "toNodeId": "node-447",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-235",
-      "fromNodeId": "node-405",
+      "id": "wire-241",
+      "fromNodeId": "node-447",
       "fromPort": 0,
-      "toNodeId": "node-406",
+      "toNodeId": "node-448",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-236",
-      "fromNodeId": "node-406",
+      "id": "wire-242",
+      "fromNodeId": "node-448",
       "fromPort": 0,
-      "toNodeId": "node-404",
+      "toNodeId": "node-446",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-237",
-      "fromNodeId": "node-403",
+      "id": "wire-243",
+      "fromNodeId": "node-445",
       "fromPort": 0,
-      "toNodeId": "node-404",
+      "toNodeId": "node-446",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -217,19 +217,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-40",
+   "id": "proof-44",
    "data": {
     "name": "tr(g∘f) = tr(f∘g)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-137",
+      "diagram": "doc-155",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-138",
+      "diagram": "doc-156",
       "relation": "=",
       "note": "",
       "source": null
@@ -254,9 +254,9 @@
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-40",
+     "proofId": "proof-44",
      "selected": 0
     }
    }
@@ -268,7 +268,7 @@
   "number": "4.5",
   "title": "The trace goes round",
   "level": 2,
-  "statement": "The trace of a process loops its output back round to its input with a cup and a cap (PQP Def. 4.34). PQP Proposition 4.35 proves tr(g∘f) = tr(f∘g) two ways: the two diagrams are deformations of each other, and boxes slide round the loop like beads on a necklace.\n\n- Fill in the proof **tr(g∘f) = tr(f∘g)** the second way: slide g round the cap and the cup (**S**, or your own steps), naming each rule.\n- Why can’t the trace tell g∘f and f∘g apart, even though g∘f ≠ f∘g in general?",
+  "statement": "The trace of a process loops its output back round to its input with a cup and a cap (PQP Def. 4.34). PQP Proposition 4.35 proves tr(g∘f) = tr(f∘g) two ways: the two diagrams are deformations of each other, and boxes slide round the loop like beads on a necklace.\n\n- Fill in the proof **tr(g∘f) = tr(f∘g)** the second way: slide g round the cap and the cup (**S**, or your own steps), naming each rule.\n- Why can’t the trace tell g∘f and f∘g apart, even though g∘f ≠ f∘g in general? Answer below.",
   "done": "The Exercise Area shows ✓ Solved.",
   "book": "textbook/ch04.html#ex-4-5",
   "checks": [
@@ -276,10 +276,28 @@
     "kind": "goal",
     "proof": "tr(g∘f) = tr(f∘g)",
     "label": "The proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "Why the trace cannot tell them apart",
+    "question": "Why can't the trace tell g∘f and f∘g apart?",
+    "options": [
+     "In the loop, g can slide round the cap and the cup to the other side of f, like a bead on a necklace: the two loops are deformations of one diagram.",
+     "Because the trace only looks at diagonal entries, and f and g are diagonal.",
+     "Because the trace forgets the order of every box in any diagram.",
+     "Because g ∘ f = f ∘ g for all linear maps."
+    ],
+    "answer": 0,
+    "explain": "Closing the wire into a loop leaves no first and last: going round, f is followed by g and g by f. Open the loop, and the order is back.",
+    "why": [
+     null,
+     "f and g are any maps, not diagonal ones.",
+     "It forgets only the cyclic order round the loop; tr(f∘g∘h) and tr(g∘f∘h) can still differ.",
+     "Composition is not commutative: g∘f ≠ f∘g in general."
+    ]
    }
   ],
-  "ungraded": [
-   "why the trace cannot tell them apart"
-  ]
+  "ungraded": []
  }
 }

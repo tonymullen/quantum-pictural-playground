@@ -6,7 +6,7 @@
  "summary": {
   "circuits": 0,
   "diagrams": 0,
-  "proofs": 1
+  "proofs": 2
  },
  "documents": [
   {
@@ -126,6 +126,136 @@
    }
   },
   {
+   "kind": "diagram",
+   "id": "doc-52",
+   "data": {
+    "name": "0·f and 0·g step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-15",
+    "nodes": [
+     {
+      "id": "node-147",
+      "typeKey": "scalar",
+      "x": 120,
+      "y": 220,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-148",
+      "typeKey": "identity",
+      "x": 220,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-149",
+      "typeKey": "morphism",
+      "x": 220,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-81",
+      "fromNodeId": "node-148",
+      "fromPort": 0,
+      "toNodeId": "node-149",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-54",
+   "data": {
+    "name": "0·f and 0·g step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-15",
+    "nodes": [
+     {
+      "id": "node-153",
+      "typeKey": "scalar",
+      "x": 120,
+      "y": 220,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-154",
+      "typeKey": "identity",
+      "x": 220,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-155",
+      "typeKey": "morphism",
+      "x": 220,
+      "y": 220,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-83",
+      "fromNodeId": "node-154",
+      "fromPort": 0,
+      "toNodeId": "node-155",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
    "kind": "proof",
    "id": "proof-14",
    "data": {
@@ -146,6 +276,32 @@
      }
     ]
    }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-15",
+   "data": {
+    "name": "0·f and 0·g",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-52",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-54",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
   }
  ],
  "layout": {
@@ -160,7 +316,7 @@
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
      "proofId": "proof-14",
      "selected": 1
@@ -174,8 +330,8 @@
   "number": "3.5",
   "title": "Equal up to a number",
   "level": 2,
-  "statement": "The proof claims $2\\cdot f = f$, and the checker says ✗.\n\n- (a) Read the checker's message (hover the ✗). Change the step's relation from = to ≈. What does ≈ claim (PQP Def. 3.39)?\n- (b) Change it back to =, and make the claim true by adding a **number** node (the Scalar in the toolbar) to D₂. A label that reads as a number — 2, 1/2, 0.5, 1/√2, −i — is that number; any other label is a symbol.\n- (c) Now change the 2 in D₁ to 0. Why does neither = nor ≈ hold any more, and why does Def. 3.39 insist that the numbers be non-zero?",
-  "done": "After (b) the proof shows ✓ with =, and you can answer (c).",
+  "statement": "The proof claims $2\\cdot f = f$, and the checker says ✗.\n\n- (a) Read the checker's message (hover the ✗). Change the step's relation from = to ≈. What does ≈ claim (PQP Def. 3.39)? Answer the question below.\n- (b) Change it back to =, and make the claim true by adding a **number** node (the Scalar in the toolbar) to D₂. A label that reads as a number — 2, 1/2, 0.5, 1/√2, −i — is that number; any other label is a symbol.\n- (c) Now change the 2 in D₁ to 0: neither = nor ≈ holds any more. To see why zero is special, prove **0·f and 0·g** (choose it in the Proof menu): 0·f = 0·g, whatever f and g are. A 0 swallows the box beside it (the rule *Zero eats everything*, in the Rule Reference). Then answer the question about Def. 3.39 below.",
+  "done": "After (b) the proof shows ✓ with =, **0·f and 0·g** is solved, and you have answered the questions.",
   "book": "textbook/ch03.html#ex-3-5",
   "checks": [
    {
@@ -185,11 +341,53 @@
     "relation": "=",
     "first": "2 f",
     "label": "(b) The proof still starts from 2·f, claims =, and checks"
+   },
+   {
+    "kind": "goal",
+    "proof": "0·f and 0·g",
+    "label": "(c) 0·f = 0·g: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) Why the numbers must be non-zero",
+    "question": "Def. 3.39 says f ≈ g when λ f = μ g for some numbers λ, μ that are not zero. Why must they be non-zero?",
+    "options": [
+     "Because 0 is not a number in PQP.",
+     "Otherwise ≈ would be the same as =.",
+     "Because a diagram with a 0 in it has no wires.",
+     "Otherwise every two processes with the same wires would be ≈: take λ = μ = 0, and 0·f = 0·g, as your proof shows."
+    ],
+    "answer": 3,
+    "explain": "Zero eats everything: 0·f = 0·g for any f and g of the same type. With λ = μ = 0 allowed, ≈ would hold between any two processes, so it would say nothing.",
+    "why": [
+     "0 is a number (a scalar), the zero process of no wires.",
+     "They are different with or without the condition: 2·f ≈ f but 2·f ≠ f.",
+     "The 0 is a number beside the diagram; the wires are still there.",
+     null
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(a) What ≈ claims",
+    "question": "What does f ≈ g claim (PQP Def. 3.39)?",
+    "options": [
+     "There are non-zero numbers λ and μ with λ·f = μ·g: f and g are equal up to a non-zero number.",
+     "f = g plus some number.",
+     "f and g are equal for most values of their symbols.",
+     "f and g have the same wires in and out."
+    ],
+    "answer": 0,
+    "explain": "≈ forgets numbers: 2·f ≈ f, since 1·(2·f) = 2·f. The numbers must be non-zero (part (c) is why).",
+    "why": [
+     null,
+     "Numbers multiply processes in PQP; they are never added to them here.",
+     "≈ is not about probability: it is an exact equation up to a number.",
+     "Having the same shape is needed for = or ≈, but it is not what ≈ says."
+    ]
    }
   ],
-  "ungraded": [
-   "(a) what ≈ claims",
-   "(c) why zero breaks both = and ≈"
-  ]
+  "ungraded": []
  }
 }

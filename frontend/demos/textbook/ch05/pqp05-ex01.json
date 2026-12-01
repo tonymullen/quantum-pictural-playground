@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-189",
+   "id": "doc-237",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-549",
+      "id": "node-651",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-550",
+      "id": "node-652",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -71,10 +71,10 @@
     ],
     "wires": [
      {
-      "id": "wire-328",
-      "fromNodeId": "node-549",
+      "id": "wire-360",
+      "fromNodeId": "node-651",
       "fromPort": 0,
-      "toNodeId": "node-550",
+      "toNodeId": "node-652",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -83,7 +83,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-190",
+   "id": "doc-238",
    "data": {
     "name": "Row 1, column 0",
     "tensorOrder": "big-endian",
@@ -96,7 +96,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-191",
+   "id": "doc-239",
    "data": {
     "name": "Row 0, column 1",
     "tensorOrder": "big-endian",
@@ -127,7 +127,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-189",
+       "docId": "doc-237",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -138,7 +138,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-189"
+       "docId": "doc-237"
       }
      }
     ]
@@ -151,7 +151,7 @@
   "number": "5.1",
   "title": "Reading a matrix entry",
   "level": 1,
-  "statement": "PQP Definition 5.16: the matrix entry $f^j_i$ of a process f is the number you get by putting the basis state i below f and the basis effect j above it, equation (5.6). The **row** j comes from the output, the **column** i from the input; PQP counts from 0.\n\n- (a) In the diagram **Row 1, column 0**, build the number $M^1_0$ from M (copy it from the diagram M), a state and an effect.\n- (b) In **Row 0, column 1**, build $M^0_1$.\n- (c) Find both in M’s matrix in the Numbers Editor. Which way round would you have got them if you had put the state on top?",
+  "statement": "PQP Definition 5.16: the matrix entry $f^j_i$ of a process f is the number you get by putting the basis state i below f and the basis effect j above it, equation (5.6). The **row** j comes from the output, the **column** i from the input; PQP counts from 0.\n\n- (a) In the diagram **Row 1, column 0**, build the number $M^1_0$ from M (copy it from the diagram M), a state and an effect.\n- (b) In **Row 0, column 1**, build $M^0_1$.\n- (c) Find both in M’s matrix in the Numbers Editor. Which way round are they? Answer below.",
   "done": "Both diagrams are the right entries of M.",
   "book": "textbook/ch05.html#ex-5-1",
   "checks": [
@@ -188,10 +188,48 @@
      ]
     },
     "label": "(b) “Row 0, column 1” is M’s entry in row 0, column 1"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) Where the entry is",
+    "question": "$M^1_0$ is the number with the state 0 below M and the effect 1 above. Where is it in M's matrix?",
+    "options": [
+     "Row 0, column 1.",
+     "Row 1, column 0 (the second row, first column): the effect, at the output, picks the row; the state, at the input, picks the column.",
+     "On the diagonal.",
+     "Row 1, column 1."
+    ],
+    "answer": 1,
+    "explain": "PQP Def. 5.16: $f^j_i$ is row j (from the output, the effect) and column i (from the input, the state), counting from 0.",
+    "why": [
+     "That is the other way round: the effect above picks the row.",
+     null,
+     "Row and column differ (1 and 0), so it is off the diagonal.",
+     "The state below is 0, so the column is 0."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) Which way round",
+    "question": "Swap the labels: the state 1 below M and the effect 0 above. Which entry do you get?",
+    "options": [
+     "$M^1_0$ again: the labels do not matter, only the box.",
+     "The transpose of M.",
+     "$M^1_1$.",
+     "$M^0_1$: row 0, column 1."
+    ],
+    "answer": 3,
+    "explain": "Exchanging which basis vector is in and which is out exchanges the row and the column.",
+    "why": [
+     "The labels pick the entry; different labels, different entry (unless M is symmetric).",
+     "You get one number, an entry, not a matrix.",
+     "The effect is 0, so the row is 0.",
+     null
+    ]
    }
   ],
-  "ungraded": [
-   "(c) which way round"
-  ]
+  "ungraded": []
  }
 }

@@ -31,3 +31,22 @@
 .amp-switch { flex: none; }
 .amp-list-head span { text-align: right; }
 .amp-list-head span:nth-child(3) { text-align: left; }
+/* Part of a state: which wires, split by outcome, and why a part has no amplitudes */
+.amp-wires { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.amp-wires[hidden], .amp-split[hidden] { display: none; }
+.amp-wire { background: none; color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 3px; padding: 0 6px; font-size: 11px; font-family: var(--font-mono, monospace); cursor: pointer; }
+.amp-wire.on { background: rgba(79, 193, 255, 0.18); color: var(--text-primary); border-color: rgba(79, 193, 255, 0.5); }
+.amp-wire.measured { border-style: dashed; }
+.amp-wire.all { font-family: inherit; }
+.amp-split { font-size: 11px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 3px; cursor: pointer; white-space: nowrap; }
+.amp-panels { display: grid; gap: 14px; justify-content: center; align-content: center; }
+.amp-panel { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.amp-body.list .amp-panel { align-items: stretch; margin-bottom: 16px; max-width: 640px; }
+.amp-panel-head { display: flex; flex-direction: column; gap: 4px; align-items: stretch; width: 100%; max-width: 520px; }
+.amp-caption { font-size: 12px; color: var(--text-bright); text-align: center; font-family: var(--font-mono, monospace); }
+.amp-body.list .amp-caption { text-align: left; }
+.amp-why { font-size: 11px; line-height: 1.45; padding: 4px 8px; border-radius: 3px; border-left: 3px solid #8a8a8a; background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+.amp-why b { margin-right: 2px; }
+.amp-why.entangled { border-left-color: #c586c0; background: rgba(197, 134, 192, 0.12); }
+.amp-why.entangled b { color: #c586c0; }
+.amp-why.mixed b { color: #b0b0b0; }

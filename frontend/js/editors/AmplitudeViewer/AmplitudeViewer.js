@@ -20,15 +20,24 @@
  *
  * Linked to a circuit (its shown bookmark π_n, or its output) or a diagram
  * (the wires selected in it, or the whole), as worked out by Subject.js.
+ *
+ * Part of a state (StateParts.js): the Wires chips pick which wires to show,
+ * and with measured wires "Split by outcome" shows one panel per outcome —
+ * each outcome leaves the other wires in a state of their own, with
+ * amplitudes again. A part that is entangled with the wires left out has no
+ * amplitudes of its own: it is drawn in grey (the probabilities of measuring
+ * just it), and the panel says so, naming the wires it is entangled with.
  */
 import DocumentStore from '../DocumentStore.js';
 import { subjectOf, bookmarkName } from '../Subject.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { stateFromDoubled, basisLabels } from '../../core/DensityMatrix.js';
+import { stateParts, outer } from '../../core/StateParts.js';
+import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
 import { niceComplex, nicePhase, phaseDegrees } from '../../core/NiceNumbers.js';
 import { exportButton } from '../../export/ExportHub.js';
-import { circlesSource, ampListSource } from '../../export/Sources.js';
+import { circlesSource, ampListSource, stackedSource } from '../../export/Sources.js';
 
 const MAX_QUBITS = 10;          // up to 1024 circles
 const LABEL = 0.3;              // a label's height, as a fraction of a circle's cell
@@ -91,8 +100,19 @@ export default class AmplitudeViewer {
       b.addEventListener('click', () => { if (this.view !== key) { this.view = key; this.render(); } });
       this.switchEl.appendChild(b);
     }
+    // Which wires to show, and whether to split on the measured ones
+    this.show = Array.isArray(st.show) ? st.show : null;
+    this.split = st.split !== false;
+    this.wiresEl = document.createElement('span');
+    this.wiresEl.className = 'amp-wires';
+    this.splitEl = document.createElement('label');
+    this.splitEl.className = 'amp-split';
+    this.splitBox = document.createElement('input'); this.splitBox.type = 'checkbox';
+    this.splitBox.addEventListener('change', () => { this.split = this.splitBox.checked; this.render(); });
+    this.splitEl.append(this.splitBox, document.createTextNode(' Split by outcome'));
+    this.splitEl.title = 'One panel per outcome of the measured wires: each outcome leaves the other wires in a state of their own, with amplitudes';
     this.exportBtn = exportButton(() => this._exportSource(), { title: 'Export what is shown — circles or list — as PNG, JPEG, PDF or TikZ (opens Export Options)' });
-    bar.append(lab, this.selectEl, this.switchEl, this.whatEl, this.outBtn, this.exportBtn, this.legendEl);
+    bar.append(lab, this.selectEl, this.switchEl, this.whatEl, this.outBtn, this.wiresEl, this.splitEl, this.exportBtn, this.legendEl);
     this.el.appendChild(bar);
 
     this.bodyEl = document.createElement('div');
@@ -120,16 +140,18 @@ export default class AmplitudeViewer {
     this._link(start ? start.id : null);
   }
 
-  getState() { return { docId: this.doc ? this.doc.id : null, view: this.view }; }
+  getState() { return { docId: this.doc ? this.doc.id : null, view: this.view, show: this.show, split: this.split }; }
 
-  /** What ⤓ Export exports: the circles (in the rectangle shown) or the list. */
+  /** What ⤓ Export exports: the circles (in the rectangle shown) or the list — one per panel. */
   _exportSource() {
     const s = this.state;
-    if (!s || s.none) return null;
+    if (!s || s.none || !s.panels.length) return null;
     const what = `${this.doc ? this.doc.name : ''}${s.what ? ` · ${s.what}` : ''}`;
-    if (this.view === 'list') return ampListSource(s, what, this);
     const svg = this.bodyEl.querySelector('.circle-grid');
-    return circlesSource(s, svg ? +svg.dataset.cols : null, what, this);
+    const one = (P, title) => (this.view === 'list' ? ampListSource(P, title, this) : circlesSource(P, svg ? +svg.dataset.cols : null, title, this));
+    if (s.panels.length === 1 && !s.panels[0].caption && !s.panels[0].kind) return one(s.panels[0], what);
+    return stackedSource(s.panels.map(P => ({ source: one(P, what), caption: [P.caption, P.short].filter(Boolean).join(' · ') })),
+      `${this.view === 'list' ? 'Amplitudes' : 'Circle notation'} · ${what}`, this.view === 'list' ? 'amplist' : 'circles', this);
   }
 
   _refreshSelect() {
@@ -148,8 +170,10 @@ export default class AmplitudeViewer {
 
   _link(id) {
     if (this.doc) this.doc.offChange(this._onDocChange);
+    const was = this.doc;
     this.doc = id ? DocumentStore.get(id) : null;
     this.selection = null;
+    if (was && was !== this.doc) this.show = null;
     if (this.doc) this.doc.onChange(this._onDocChange);
     this.selectEl.value = this.doc ? this.doc.id : '';
     this.render();
@@ -186,19 +210,51 @@ export default class AmplitudeViewer {
     }
     if (nOut === 0) return { what: where, none: 'It is a scalar (no output wires), not a state' };
     if (nOut > MAX_QUBITS) return { what: where, none: `${nOut} qubits: too many circles to draw (up to ${MAX_QUBITS} qubits)` };
-    let amps, mixed = false, purity = 1;
+    // Each wire's name: a circuit's qubit (q0 …, in ⊗ order), a diagram's output (out0 …)
+    const names = Array.from({ length: nOut }, (_, k) => (circuit ? `q${doc.tensorOrder === 'little-endian' ? nOut - 1 - k : k}` : `out${k}`));
+    const wireKinds = kinds ? kinds.out : names.map(() => 'q');
+    const show = this.show && this.show.every(w => w < nOut) && this.show.length < nOut ? this.show : null;
+    const measured = wireKinds.some(k => k === 'c');
+    const base = { what: where, n: nOut, names, kinds: wireKinds, measured };
+    let rho;
     if (kinds) {
-      const s = stateFromDoubled(T, kinds.out);
-      if (s.psi) amps = s.psi.d.map(z => [...z]);
-      else {
-        mixed = true; purity = s.purity;
-        // a mixed state: no phases, only the probabilities (as magnitudes)
-        amps = Array.from({ length: s.rho.rows }, (_, i) => [Math.sqrt(Math.max(0, s.rho.get(i, i)[0])), 0]);
+      const st = stateFromDoubled(T, kinds.out);
+      if (!measured && !show && st.psi) return { ...base, panels: [this._panel(st.psi.d.map(z => [...z]), nOut, names, {})] };
+      rho = st.rho;
+    } else {
+      const norm = Math.sqrt(T.d.reduce((a, z) => a + C.abs2(z), 0));
+      if (!(norm > 1e-12)) return { ...base, none: 'It is the zero vector: no state (post-selecting something impossible?)' };
+      // the whole state as it is (its global phase kept)
+      if (!show) return { ...base, panels: [this._panel(T.d.map(([a, b]) => [a / norm, b / norm]), nOut, names, { normalised: Math.abs(norm - 1) > 1e-9 })] };
+      rho = outer(new Tensor(T.rows, 1, T.d.map(([a, b]) => [a / norm, b / norm])));
+    }
+    if (!(Tensor.trace(rho)[0] > 1e-12)) return { ...base, none: 'It is the zero vector: no state (post-selecting something impossible?)' };
+    const parts = stateParts(rho, wireKinds, { show: show || undefined, split: this.split });
+    const list = ws => ws.map(w => names[w]).join(', ');
+    const panels = parts.panels.map(P => {
+      const caption = P.outcome.length ? `${P.outcome.map(o => `${names[o.wire]} = ${o.bit}`).join(', ')} · probability ${pct(P.p)}` : '';
+      let note = '', kind = '';
+      if (P.entangledWith) {
+        kind = 'entangled';
+        note = `with ${list(P.entangledWith)}: ${P.wires.length === 1 ? `${list(P.wires)} has` : `${list(P.wires)} have`} no amplitudes of ${P.wires.length === 1 ? 'its' : 'their'} own, `
+          + `so no phases. In grey: the probabilities of measuring just ${list(P.wires)}. Show ${list(P.entangledWith)} too to see amplitudes.`;
+      } else if (P.mixedBy === 'measured') {
+        kind = 'mixed';
+        note = `because ${list(parts.measured)} ${parts.measured.length === 1 ? 'was' : 'were'} measured: no amplitudes, so no phases. Tick “Split by outcome” to see each outcome’s amplitudes.`;
+      } else if (P.mixedBy) {
+        kind = 'mixed';
+        note = `state (purity ${P.purity.toFixed(3)}): no state vector, so no phases. In grey: the probabilities.`;
       }
-    } else amps = T.d.map(z => [...z]);
-    const norm = Math.sqrt(amps.reduce((a, z) => a + C.abs2(z), 0));
-    if (!(norm > 1e-12)) return { what: where, none: 'It is the zero vector: no state (post-selecting something impossible?)' };
-    return { what: where, n: nOut, mixed, purity, normalised: Math.abs(norm - 1) > 1e-9, amps: amps.map(([a, b]) => [a / norm, b / norm]) };
+      const amps = P.amps || P.probs.map(p => [Math.sqrt(p), 0]);
+      const short = P.entangledWith ? `entangled with ${list(P.entangledWith)}: probabilities only` : kind ? 'mixed: probabilities only' : '';
+      return { ...this._panel(amps, P.wires.length, P.wires.map(w => names[w]), { mixed: !P.amps && P.wires.length > 0, purity: P.purity }), caption, note, short, kind, p: P.p, part: !!show };
+    });
+    return { ...base, panels, split: this.split };
+  }
+
+  /** One panel's drawing data: amplitudes (or, mixed, √probabilities), basis labels, the wires it is of. */
+  _panel(amps, n, wireNames, { mixed = false, purity = 1, normalised = false }) {
+    return { amps, n, mixed, purity, normalised, wireNames, labels: basisLabels(n) };
   }
 
   render() {
@@ -213,6 +269,7 @@ export default class AmplitudeViewer {
     this.outBtn.hidden = !(bookmarked || this.selection);
     this.outBtn.textContent = circuit ? 'Show the output' : 'Whole diagram';
     this.outBtn.title = circuit ? `Show the circuit's output rather than ${bookmarked ? bookmarkName(this.doc.shownBookmark) : 'the selection'}` : 'Show the whole diagram rather than the selection';
+    this._renderWires(s);
     if (s.none) {
       this.legendEl.textContent = circuit && !bookmarked ? 'Tip: drag a π bookmark between two steps of the circuit to see the state there' : '';
       this.bodyEl.innerHTML = '';
@@ -221,20 +278,84 @@ export default class AmplitudeViewer {
       return;
     }
     const list = this.view === 'list';
-    this.legendEl.textContent = (s.mixed
-      ? `mixed (purity ${s.purity.toFixed(3)}): no state vector, so no phases · ${list ? 'bar' : 'filled area'}: probability`
+    const P = s.panels;
+    const anyPure = P.some(x => !x.mixed && x.n), ent = P.some(x => x.kind === 'entangled');
+    this.legendEl.textContent = (!anyPure
+      ? `${ent ? 'entangled with wires not shown' : `mixed${P.length === 1 ? ` (purity ${P[0].purity.toFixed(3)})` : ''}`}: no amplitudes, so no phases · ${list ? 'bar' : 'filled area'}: probability`
       : list ? 'bar: probability, coloured by phase (red 0, green π/2, cyan π, violet 3π/2)'
-        : 'filled area: probability · line and colour: phase (right is 0, anticlockwise)') + (s.normalised ? ' · normalised' : '');
+        : 'filled area: probability · line and colour: phase (right is 0, anticlockwise)')
+      + (P.some(x => x.normalised) ? ' · normalised' : '') + (P.some(x => x.part && !x.mixed && x.n) ? ' · phases relative (a part has no global phase)' : '');
     if (list) this._list(); else this._layout();
   }
 
-  /** The amplitudes as a list: a row per basis state. */
+  /** The Wires chips (which wires to show) and the Split switch (with measured wires). */
+  _renderWires(s) {
+    this.wiresEl.innerHTML = '';
+    const n = s && !s.none ? s.n : (s && s.n) || 0;
+    this.wiresEl.hidden = !(s && s.names && n >= 2);
+    this.splitEl.hidden = !(s && s.measured);
+    this.splitBox.checked = this.split;
+    if (this.wiresEl.hidden) return;
+    const lab = document.createElement('span'); lab.className = 'amp-dim'; lab.textContent = 'Wires:';
+    this.wiresEl.appendChild(lab);
+    const shown = this.show && this.show.every(w => w < n) && this.show.length < n ? this.show : [...Array(n).keys()];
+    s.names.forEach((name, w) => {
+      const b = document.createElement('button');
+      const on = shown.includes(w);
+      b.className = 'amp-wire' + (on ? ' on' : '') + (s.kinds[w] === 'c' ? ' measured' : '');
+      b.textContent = name;
+      b.title = `${on ? 'Hide' : 'Show'} ${name}${s.kinds[w] === 'c' ? ' (measured)' : ''} · shift-click: show just ${name}`;
+      b.addEventListener('click', e => {
+        let next = e.shiftKey ? [w] : on ? shown.filter(x => x !== w) : [...shown, w].sort((a, b2) => a - b2);
+        if (!next.length) next = [w];
+        this.show = next.length === n ? null : next;
+        this.render();
+      });
+      this.wiresEl.appendChild(b);
+    });
+    if (this.show) {
+      const all = document.createElement('button'); all.className = 'amp-wire all'; all.textContent = 'All';
+      all.title = 'Show every wire';
+      all.addEventListener('click', () => { this.show = null; this.render(); });
+      this.wiresEl.appendChild(all);
+    }
+  }
+
+  /** A panel's heading (an outcome) and note (why it has no amplitudes), above its circles or list. */
+  _panelHead(P) {
+    const head = document.createElement('div');
+    head.className = 'amp-panel-head';
+    const of = P.n && P.wireNames.length < this.state.n ? `${P.caption ? '' : 'State of '}${P.wireNames.join(', ')}` : '';
+    const text = [P.caption, of && P.caption ? `state of ${of}` : of].filter(Boolean).join(' · ');
+    if (text) { const c = document.createElement('div'); c.className = 'amp-caption'; c.textContent = text; head.appendChild(c); }
+    if (P.note) {
+      const m = document.createElement('div'); m.className = `amp-why ${P.kind}`;
+      const tag = document.createElement('b'); tag.textContent = P.kind === 'entangled' ? 'Entangled' : 'Mixed';
+      m.append(tag, document.createTextNode(' ' + P.note));
+      head.appendChild(m);
+    }
+    if (!P.n) { const z = document.createElement('div'); z.className = 'amp-note'; z.textContent = 'Every wire shown was measured: this outcome’s probability is all there is.'; head.appendChild(z); }
+    return head;
+  }
+
+  /** The amplitudes as a list: a row per basis state (a list per panel). */
   _list() {
-    const s = this.state, names = basisLabels(s.n);
+    this.bodyEl.innerHTML = '';
+    for (const P of this.state.panels) {
+      const wrap = document.createElement('div'); wrap.className = 'amp-panel';
+      wrap.appendChild(this._panelHead(P));
+      if (P.n) wrap.appendChild(this._listOf(P));
+      this.bodyEl.appendChild(wrap);
+    }
+  }
+
+  _listOf(s) {
+    const names = s.labels;
+    const frag = document.createElement('div');
     const box = document.createElement('div');
     box.className = 'amp-list' + (s.mixed ? ' mixed' : '');
     const head = document.createElement('div'); head.className = 'amp-row amp-list-head';
-    for (const t of ['', s.mixed ? '' : 'amplitude', 'probability', '', s.mixed ? '' : 'phase']) { const c = document.createElement('span'); c.textContent = t; head.appendChild(c); }
+    for (const t of [s.wireNames.length < this.state.n ? s.wireNames.join(' ') : '', s.mixed ? '' : 'amplitude', 'probability', '', s.mixed ? '' : 'phase']) { const c = document.createElement('span'); c.textContent = t; head.appendChild(c); }
     box.appendChild(head);
     const skip = s.amps.length > LIST_ALL_UP_TO;
     let hidden = 0;
@@ -255,37 +376,64 @@ export default class AmplitudeViewer {
       row.title = `${names[i]} (${i}): ${s.mixed ? '' : `amplitude ${niceComplex(z)} · `}probability ${pct(p)}${!s.mixed && !zero ? ` · phase ${nicePhase(z)}` : ''}`;
       box.appendChild(row);
     });
-    this.bodyEl.innerHTML = '';
-    this.bodyEl.appendChild(box);
-    if (hidden) { const n = document.createElement('div'); n.className = 'amp-note'; n.textContent = `${hidden} basis states with amplitude 0 not listed`; this.bodyEl.appendChild(n); }
+    frag.appendChild(box);
+    if (hidden) { const n = document.createElement('div'); n.className = 'amp-note'; n.textContent = `${hidden} basis states with amplitude 0 not listed`; frag.appendChild(n); }
+    return frag;
   }
 
-  /** Lay the circles out in the rectangle that best fits the panel now. */
+  /** Lay the circles out: the panels (one, or one per outcome) in the arrangement that gives the largest circles. */
   _layout() {
     const s = this.state;
     if (!s || s.none || this.view !== 'circles') return;
-    const N = s.amps.length;
-    const pad = 12;
+    const P = s.panels, k = P.length;
+    const pad = 12, HEAD = P.some(x => x.caption || x.note || x.part) ? (P.some(x => x.note) ? 80 : 22) : 0, GAP = 14;
     const W = Math.max(40, this.bodyEl.clientWidth - 2 * pad), H = Math.max(40, this.bodyEl.clientHeight - 2 * pad);
-    const g = circleGrid(N, W, H);
-    const cell = Math.min(g.cell, MAX_CELL);
+    const N = Math.max(1, ...P.map(x => x.amps.length));
+    // the panels' columns × rows: the one with the largest circles
+    let best = null;
+    for (let pc = 1; pc <= k; pc++) {
+      const pr = Math.ceil(k / pc);
+      const pw = (W - GAP * (pc - 1)) / pc, ph = (H - GAP * (pr - 1)) / pr - HEAD;
+      if (pw < 20 || ph < 20) continue;
+      const g = circleGrid(N, pw, ph);
+      if (!best || g.cell > best.g.cell * 1.001) best = { pc, pw, ph, g };
+    }
+    if (!best) best = { pc: 1, pw: W, ph: H, g: circleGrid(N, W, H) };
+    const cell = Math.min(best.g.cell, MAX_CELL);
     const labels = cell >= 30;
-    const lh = labels ? cell * LABEL : 0;
-    const key = `${N}:${g.cols}:${cell.toFixed(1)}:${labels}`;
+    const key = `${k}:${N}:${best.pc}:${best.g.cols}:${cell.toFixed(1)}:${labels}`;
     if (key === this._key && this.bodyEl.firstChild && this._drawn === s) return;
     this._key = key; this._drawn = s;
+    const box = document.createElement('div');
+    box.className = 'amp-panels';
+    box.style.gridTemplateColumns = `repeat(${best.pc}, auto)`;
+    for (const x of P) {
+      const wrap = document.createElement('div'); wrap.className = 'amp-panel' + (x.kind ? ` ${x.kind}` : '');
+      wrap.style.maxWidth = `${Math.max(best.pw, best.g.cols * cell)}px`;
+      if (HEAD) wrap.appendChild(this._panelHead(x));
+      if (x.n) wrap.appendChild(this._grid(x, best.g.cols, cell, labels));
+      box.appendChild(wrap);
+    }
+    this.bodyEl.innerHTML = '';
+    this.bodyEl.appendChild(box);
+  }
+
+  /** One panel's circles, cols wide. */
+  _grid(s, cols, cell, labels) {
+    const N = s.amps.length, rows = Math.ceil(N / cols);
+    const lh = labels ? cell * LABEL : 0;
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-    const svg = el('svg', { width: (g.cols * cell).toFixed(1), height: (g.rows * (cell + lh)).toFixed(1), class: 'circle-grid' });
-    svg.dataset.cols = g.cols; svg.dataset.rows = g.rows;
-    const R = cell * 0.41, names = basisLabels(s.n);
+    const svg = el('svg', { width: (cols * cell).toFixed(1), height: (rows * (cell + lh)).toFixed(1), class: 'circle-grid' });
+    svg.dataset.cols = cols; svg.dataset.rows = rows;
+    const R = cell * 0.41, names = s.labels;
     const font = Math.max(9, Math.min(15, cell * 0.17));
     s.amps.forEach((z, i) => {
-      const cx = (i % g.cols) * cell + cell / 2, cy = Math.floor(i / g.cols) * (cell + lh) + cell / 2;
+      const cx = (i % cols) * cell + cell / 2, cy = Math.floor(i / cols) * (cell + lh) + cell / 2;
       const m = Math.sqrt(C.abs2(z));
       const grp = el('g', { class: 'circle-cell' });
       const tip = el('title', {});
-      tip.textContent = `${names[i]} (${i}): ${s.mixed ? '' : `amplitude ${niceComplex(z)} · `}probability ${pct(m * m)}${!s.mixed && m > 1e-9 ? ` · phase ${nicePhase(z)}` : ''}`;
+      tip.textContent = `${names[i]}${s.wireNames.length < this.state.n ? ` of ${s.wireNames.join(' ')}` : ''} (${i}): ${s.mixed ? '' : `amplitude ${niceComplex(z)} · `}probability ${pct(m * m)}${!s.mixed && m > 1e-9 ? ` · phase ${nicePhase(z)}` : ''}`;
       grp.appendChild(tip);
       grp.appendChild(el('circle', { cx, cy, r: R, class: 'bg' }));
       if (m > 1e-9) {
@@ -305,8 +453,7 @@ export default class AmplitudeViewer {
       }
       svg.appendChild(grp);
     });
-    this.bodyEl.innerHTML = '';
-    this.bodyEl.appendChild(svg);
+    return svg;
   }
 
   onResize() { this._layout(); }

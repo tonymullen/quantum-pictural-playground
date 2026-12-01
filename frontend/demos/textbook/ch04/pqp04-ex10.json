@@ -6,12 +6,12 @@
  "summary": {
   "circuits": 0,
   "diagrams": 3,
-  "proofs": 0
+  "proofs": 1
  },
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-165",
+   "id": "doc-198",
    "data": {
     "name": "The cup",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-487",
+      "id": "node-568",
       "typeKey": "cup",
       "x": 200,
       "y": 240,
@@ -39,7 +39,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-166",
+   "id": "doc-199",
    "data": {
     "name": "A product state",
     "tensorOrder": "big-endian",
@@ -52,7 +52,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-167",
+   "id": "doc-200",
    "data": {
     "name": "The state of a unitary",
     "tensorOrder": "big-endian",
@@ -61,6 +61,229 @@
     "ownerProof": null,
     "nodes": [],
     "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-203",
+   "data": {
+    "name": "The cup is not separable H1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-58",
+    "nodes": [
+     {
+      "id": "node-572",
+      "typeKey": "cup",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-204",
+   "data": {
+    "name": "The cup is not separable H1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-58",
+    "nodes": [
+     {
+      "id": "node-573",
+      "typeKey": "state",
+      "x": 170,
+      "y": 240,
+      "label": "ψ₁",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-574",
+      "typeKey": "state",
+      "x": 230,
+      "y": 240,
+      "label": "ψ₂",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-207",
+   "data": {
+    "name": "The cup is not separable P1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-58",
+    "nodes": [
+     {
+      "id": "node-578",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-208",
+   "data": {
+    "name": "The cup is not separable P1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-58",
+    "nodes": [
+     {
+      "id": "node-579",
+      "typeKey": "effect",
+      "x": 170,
+      "y": 280,
+      "label": "e",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-580",
+      "typeKey": "state",
+      "x": 230,
+      "y": 160,
+      "label": "s",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-210",
+   "data": {
+    "name": "The cup is not separable step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-58",
+    "nodes": [
+     {
+      "id": "node-582",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-58",
+   "data": {
+    "name": "The cup is not separable",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-210",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "contradiction",
+    "strict": true,
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-210",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "hypotheses": [
+     {
+      "id": "H1",
+      "lhs": "doc-203",
+      "rhs": "doc-204",
+      "relation": "=",
+      "given": true
+     }
+    ],
+    "premises": [
+     {
+      "id": "P1",
+      "name": "Something happens (Remark 4.7)",
+      "text": "the plain wire is not an effect followed by a state: if it were, every process would be ∘-separable, and nothing could ever happen",
+      "lhs": "doc-207",
+      "rhs": "doc-208",
+      "given": true
+     }
+    ]
    }
   }
  ],
@@ -81,21 +304,36 @@
     "children": [
      {
       "type": "leaf",
-      "editorType": "Diagram Editor",
+      "editorType": "Proof Editor",
       "state": {
-       "docId": "doc-165",
-       "orientation": "pqp",
-       "view": {
-        "fitted": true
-       }
+       "proofId": "proof-58",
+       "selected": 0
       }
      },
      {
-      "type": "leaf",
-      "editorType": "Numbers Editor",
-      "state": {
-       "docId": "doc-165"
-      }
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-198",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-198"
+        }
+       }
+      ]
      }
     ]
    }
@@ -107,8 +345,8 @@
   "number": "4.10",
   "title": "The cup is not separable",
   "level": 3,
-  "statement": "A state of two wires is **⊗-separable** if it is two states side by side (PQP Def. 4.2). PQP Proposition 4.74: if the cup were separable, every process would be ∘-separable, a state after an effect, so “nothing ever happens” (Remark 4.7).\n\n- (a) Prove Proposition 4.74 on paper: suppose the cup is ψ₁ ⊗ ψ₂, and use the snake (4.8) on a box f.\n- (b) In the diagram **A product state**, put two states side by side (any labels with numbers: 0, 1, +, −). In the Numbers Editor, under **Entanglement**, it has one Schmidt coefficient. The cup has two.\n- (c) In the diagram **The state of a unitary**, bend a unitary’s input with a cup: a cup with an H box (or X) on one leg. PQP calls such states maximally non-separable (Def. 4.80). Check that it has two Schmidt coefficients too.\n- (d) “The cup’s matrix has rank 2”: which matrix? (Its four amplitudes as a column have rank 1.)",
-  "done": "You have the proof of (a), and the Numbers Editor shows the Schmidt ranks in (b) and (c).",
+  "statement": "A state of two wires is **⊗-separable** if it is two states side by side (PQP Def. 4.2). PQP Proposition 4.74: if the cup were separable, every process would be ∘-separable, a state after an effect, so “nothing ever happens” (Remark 4.7).\n\n- (a) Prove Proposition 4.74 in the proof **The cup is not separable**, by contradiction: suppose the cup is ψ₁ ⊗ ψ₂ (H₁, at the top of the Proof Editor), and reach an equation that cannot hold (the premise beside it says which). The proof is *strict*: every step is a rule of every process theory, applied with the Playground. Start from the plain wire and put a snake in it (Y).\n- (b) In the diagram **A product state**, put two states side by side (any labels with numbers: 0, 1, +, −). In the Numbers Editor, under **Entanglement**, it has one Schmidt coefficient. The cup has two.\n- (c) In the diagram **The state of a unitary**, bend a unitary’s input with a cup: a cup with a unitary on one leg — the Hadamard (the yellow square), or an X (a red spider with phase π). A spider with no phase won’t do: on a wire it is a plain wire, so you would have the cup again. PQP calls such states maximally non-separable (Def. 4.80). Check that it has two Schmidt coefficients too.\n- (d) “The cup’s matrix has rank 2”: which matrix? (Its four amplitudes as a column have rank 1.) Answer below.",
+  "done": "The proof of (a) is solved, and the Numbers Editor shows the Schmidt ranks in (b) and (c).",
   "book": "textbook/ch04.html#ex-4-10",
   "checks": [
    {
@@ -128,11 +366,33 @@
      ]
     },
     "label": "(c) “The state of a unitary” is a cup with a box on one leg, and not separable"
+   },
+   {
+    "kind": "goal",
+    "proof": "The cup is not separable",
+    "label": "(a) The contradiction is reached"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(d) Which matrix has rank 2",
+    "question": "“The cup's matrix has rank 2”: which matrix?",
+    "options": [
+     "Its density matrix, the 4 × 4 matrix |cup⟩⟨cup|.",
+     "Its four amplitudes as a 2 × 2 matrix, the first wire's value for the row and the second's for the column: the matrix of the process you get by bending one leg down — the identity.",
+     "The cap's 1 × 4 row.",
+     "Its four amplitudes as a 4 × 1 column."
+    ],
+    "answer": 1,
+    "explain": "A two-wire state is separable exactly when that 2 × 2 matrix has rank 1 (the Schmidt rank, in the Numbers Editor's Entanglement). For the cup it is the identity, rank 2.",
+    "why": [
+     "|cup⟩⟨cup| is rank 1: one vector times its adjoint.",
+     null,
+     "A non-zero row has rank 1, like the column.",
+     "Any non-zero column has rank 1."
+    ]
    }
   ],
-  "ungraded": [
-   "(a) the proof",
-   "(d) which matrix has rank 2"
-  ]
+  "ungraded": []
  }
 }

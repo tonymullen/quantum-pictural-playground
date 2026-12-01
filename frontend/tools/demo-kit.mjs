@@ -75,6 +75,36 @@ export function goalProof(name, given, goal, { relation = '=', minSteps = 1, ass
   return p;
 }
 
+/**
+ * An exercise's proof beyond a chain of equations (ProofDocument): its form,
+ * strictness, hypotheses, premises and claim. given / goal: builders of the
+ * claim's two diagrams (goal omitted for a contradiction or a witness, whose
+ * first line the student draws). hypotheses: [[lhs, rhs], …] builders;
+ * premises: [{ name, text, lhs, rhs }]. An equation's claim must hold for
+ * linear maps when it has no hypotheses (so every goal set can be proved).
+ */
+export function richProof(name, { form = 'equation', strict = false, given = null, goal = null, relation = '=', minSteps = 1,
+  assumptions = {}, hypotheses = [], premises = [], forAll = [], claim = null } = {}) {
+  const p = DocumentStore.add(new ProofDocument(name));
+  p.assumptions = { ...assumptions };
+  p.form = form; p.strict = strict; p.forAll = [...forAll]; p.claim = claim ? { ...claim } : null;
+  const mk = b => { const d = new DiagramDocument('part'); b(d); return d; };
+  for (const [l, r] of hypotheses) p.addHypothesis(mk(l), mk(r), { given: true });
+  for (const q of premises) p.addPremise(q.name, mk(q.lhs), mk(q.rhs), q.text || '', { given: true });
+  if (given) p.insertDiagram(mk(given));
+  if (goal) { p.insertDiagram(mk(goal)); p.steps[1].relation = relation; p.steps[1].note = ''; }
+  if (!given && !goal) p.addEmptyStep();
+  for (const st of p.steps) st.source = null;
+  p.goal = { minSteps, relation };
+  if (form === 'equation' && !hypotheses.length && given && goal) {
+    const r = p.checkAll();
+    const ok = p.strict ? (() => { p.strict = false; const x = p.checkAll(); p.strict = true; return x; })() : r;
+    if (ok.status !== 'ok') throw new Error(`Exercise proof "${name}": its claim does not hold — ${ok.results[1] && ok.results[1].hint}`);
+  }
+  p._undoStack = [];
+  return p;
+}
+
 /** A copy of a diagram's contents into a step being built (d.nodes/wires replaced). */
 export const copyInto = src => d => { const c = DiagramDocument.copyOf(src); d.nodes = c.nodes; d.wires = c.wires; };
 

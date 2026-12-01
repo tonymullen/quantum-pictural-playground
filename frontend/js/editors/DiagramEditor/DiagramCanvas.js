@@ -270,12 +270,21 @@ export default class DiagramCanvas {
 
   /** Flip a box/state/effect: 'T' (transpose), 'adj' (†) or 'conj' (one undo step). */
   flip(node, which) {
-    if (this._locked() || this._foldedLegs(node)) return null;
+    if (this._locked()) return null;
+    // a folded box turns over top to bottom (its adjoint); ᵀ and the conjugate need it unfolded
+    if (isFolded(node) && which !== 'adj') { this._showToast(`${node.label || 'This box'} is folded: it can be turned over with † (its adjoint); for ᵀ or the conjugate, unfold it (U) first`, 'warn'); return null; }
     if (!node || !node.isOrientable()) return;
+    const pos = this._posOf(node.id);
     this.doc.pushUndo();
     this.doc.flipNode(node, which);
     this._commit();
+    // (in a proof, turning a folded box over is part of taking an adjoint: recorded, so the step replays)
+    if (isFolded(node)) this._reportOp({ op: 'flip', node: pos, which });
   }
+
+  /** Tell the owner (a proof's step editor) what was done, by node positions (they survive saving): hooks.onOp. */
+  _reportOp(op) { if (this.hooks.onOp) this.hooks.onOp(op); }
+  _posOf(id) { return [...this.doc.nodes.keys()].indexOf(id); }
 
   /** Slide a box round the cup or cap it touches (PQP Prop. 4.30); it becomes its transpose. */
   slide(node, opt) {
@@ -289,8 +298,10 @@ export default class DiagramCanvas {
     }
     if (this._locked() || this._foldedLegs(node)) return null;
     const before = this._copyOf(this.doc);
+    const op = { op: 'slide', node: this._posOf(node.id), opt: this.doc.slideOptions(node).findIndex(o => o.via === opt.via && o.side === opt.side) };
     this.doc.pushUndo();
     const moved = this.doc.slide(node, opt);
+    this._reportOp(op);
     this._deselectAll(); moved.selected = true;
     this._commit();
     this._animateRide(before, moved.id, opt);
@@ -371,6 +382,13 @@ export default class DiagramCanvas {
     const touches = w => w.fromNodeId === R.id || w.toNodeId === R.id;
     // wires: what goes stays; what only was fades out; the piece's new wires fade in
     for (const w of before.wires) if (!afterW.has(w.id) && !touches(w)) alpha(1 - smooth(0.2, 0.7, t), () => w.draw(ctx, before.nodes));
+    // the piece's old wires go with it (shrinking as it runs along them), and fade as it goes round
+    const old0 = before.nodes.get(R.id);
+    if (old0) {
+      const o = { x: old0.x, y: old0.y }; old0.x = p.x; old0.y = p.y;
+      for (const w of before.wires) if (touches(w)) alpha(1 - smooth(0.45, 0.8, t), () => w.draw(ctx, before.nodes));
+      old0.x = o.x; old0.y = o.y;
+    }
     for (const w of after.wires) alpha(touches(w) ? smooth(0.6, 1, t) : 1, () => w.draw(ctx, after.nodes));
     // a bend that goes (a state bent round a cap) stays until the piece is round it
     for (const [id, n] of before.nodes) if (!after.nodes.has(id)) alpha(1 - smooth(0.65, 1, t), () => n.draw(ctx));
@@ -1246,7 +1264,7 @@ export default class DiagramCanvas {
     report.selection = !!only;
     const onlyAfter = only && new Set([...[...only].filter(id => after.nodes.has(id)), ...report.added]);
     const plan = this._morphPlan(this.doc, after, only, onlyAfter);
-    this._taut = { after, report, ...plan, t: 0, playing: true };
+    this._taut = { after, report, ...plan, t: 0, playing: true, only: only ? [...only].map(id => this._posOf(id)) : null };
     this._fitBoth(this.doc, after);
     this._showTautBar();
     this._playTaut(1);
@@ -1601,6 +1619,7 @@ export default class DiagramCanvas {
     this.doc.tensorOrder = keep.order; this.doc.sumIndices = keep.sums;
     this._commit();
     this._selectionChanged();
+    this._reportOp(T.only ? { op: 'taut', only: T.only } : { op: 'taut' });
     if (this.hooks.onPullTaut) this.hooks.onPullTaut(T.report);
   }
 
@@ -1943,9 +1962,11 @@ export default class DiagramCanvas {
     const ids = this.selectedNodes().map(n => n.id);
     const why = cannotFold(this.doc, ids);
     if (why) { this._showToast(why, 'warn'); return null; }
+    const sel = ids.map(id => this._posOf(id));
     this.doc.pushUndo();
     let box;
     try { box = foldRegion(this.doc, ids); } catch (e) { this._showToast(e.message); return null; }
+    this._reportOp({ op: 'fold', sel, label: box.label });
     this._deselectAll(); box.selected = true;
     this._commit(); this.draw(); this._selectionChanged();
     this._showToast(`Folded ${ids.length} node${ids.length === 1 ? '' : 's'} into ${box.label} · rename it in the inspector; U unfolds it`, 'info');
@@ -1959,7 +1980,11 @@ export default class DiagramCanvas {
     if (!boxes.length) { this._showToast('Select a folded box to unfold', 'warn'); return null; }
     this.doc.pushUndo();
     const added = [];
-    for (const b of boxes) added.push(...unfoldBox(this.doc, b));
+    for (const b of boxes) {
+      const pos = this._posOf(b.id);
+      try { added.push(...unfoldBox(this.doc, b)); } catch (e) { this.doc.undo(); this._showToast(e.message, 'warn'); return null; }
+      this._reportOp({ op: 'unfold', node: pos });
+    }
     this._deselectAll(); for (const n of added) n.selected = true;
     this._commit(); this.draw(); this._selectionChanged();
     return added;

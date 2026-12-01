@@ -6,7 +6,7 @@
  * workbook's Exercise Area and, with hints, in the book.
  */
 import {
-  add, wire, proof, goalProof, diagram, circuit, leaf, split, withExercise,
+  add, wire, proof, goalProof, richProof, diagram, circuit, leaf, split, withExercise,
   DiagramDocument, NT, derivedDiagram,
 } from '../demo-kit.mjs';
 import * as K from '../../js/core/KnownGates.js';
@@ -54,7 +54,7 @@ demos.push({
     return split('horizontal', 0.5,
       split('vertical', 0.6, leaf('Diagram Editor', { docId: d.id, orientation: 'pqp', structure: true, view: { fitted: true } }),
         leaf('Dirac Formula Editor', { docId: d.id })),
-      leaf('Diagram Equation Editor', { proofId: p.id, selected: 1 }));
+      leaf('Proof Editor', { proofId: p.id, selected: 1 }));
   },
 });
 
@@ -85,7 +85,7 @@ demos.push({
     ]);
     const bell = circuit('H, then CNOT', 2, [[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X']], ['0', '0']);
     return split('horizontal', 0.5,
-      leaf('Diagram Equation Editor', { proofId: inter.id, selected: 0 }),
+      leaf('Proof Editor', { proofId: inter.id, selected: 0 }),
       split('vertical', 0.45, leaf('Circuit Editor', { docId: bell.id }),
         leaf('Diagram Editor', { docId: derivedDiagram(bell).id, orientation: 'pqp', structure: true, view: { fitted: true } })));
   },
@@ -109,7 +109,7 @@ demos.push({
       { relation: '≈', note: 'equal up to a number (PQP Def. 3.39)', build: d => { const w = add(d, NT.IDENTITY, 220, 320), f = add(d, NT.MORPHISM, 220, 220, { label: 'f' }); wire(d, w, 0, f, 0); } },
     ]);
     return split('horizontal', 0.5,
-      leaf('Diagram Equation Editor', { proofId: upTo.id, selected: 1 }),
+      leaf('Proof Editor', { proofId: upTo.id, selected: 1 }),
       split('vertical', 0.5, leaf('Diagram Editor', { docId: plus0.id, orientation: 'pqp', view: { fitted: true } }),
         split('horizontal', 0.5, leaf('Dirac Formula Editor', { docId: plus0.id }), leaf('Numbers Editor', { docId: plus0.id }))));
   },
@@ -220,7 +220,7 @@ exercises.push({
     proof('B = ?', [{ from: B }]);
     return withExercise(split('vertical', 0.4,
       leaf('Diagram Editor', { docId: A.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Diagram Equation Editor', { proofId: pA.id, selected: 0 })));
+      leaf('Proof Editor', { proofId: pA.id, selected: 0 })));
   },
 });
 
@@ -231,19 +231,33 @@ exercises.push({
   statement: 'The proof claims $2\\cdot f = f$, and the checker says ✗.\n\n'
     + '- (a) Read the checker\'s message (hover the ✗). Change the step\'s relation from = to ≈. What does ≈ claim (PQP Def. 3.39)?\n'
     + '- (b) Change it back to =, and make the claim true by adding a **number** node (the Scalar in the toolbar) to D₂. A label that reads as a number — 2, 1/2, 0.5, 1/√2, −i — is that number; any other label is a symbol.\n'
-    + '- (c) Now change the 2 in D₁ to 0. Why does neither = nor ≈ hold any more, and why does Def. 3.39 insist that the numbers be non-zero?',
-  done: 'After (b) the proof shows ✓ with =, and you can answer (c).',
+    + '- (c) Now change the 2 in D₁ to 0: neither = nor ≈ holds any more. To see why zero is special, prove **0·f and 0·g** (choose it in the Proof menu): 0·f = 0·g, whatever f and g are. A 0 swallows the box beside it (the rule *Zero eats everything*, in the Rule Reference). Then answer the question about Def. 3.39 below.',
+  done: 'After (b) the proof shows ✓ with =, **0·f and 0·g** is solved, and you have answered the questions.',
   mayFail: ['2·f and f'],
   checks: [
     { kind: 'proof', proof: '2·f and f', status: 'ok', relation: '=', first: '2 f', label: '(b) The proof still starts from 2·f, claims =, and checks' },
+    { kind: 'goal', proof: '0·f and 0·g', label: '(c) 0·f = 0·g: the proof is solved' },
+    { kind: 'choice', id: 'p1', label: '(c) Why the numbers must be non-zero',
+      question: 'Def. 3.39 says f ≈ g when λ f = μ g for some numbers λ, μ that are not zero. Why must they be non-zero?',
+      options: [
+        'Because 0 is not a number in PQP.',
+        'Otherwise ≈ would be the same as =.',
+        'Because a diagram with a 0 in it has no wires.',
+        'Otherwise every two processes with the same wires would be ≈: take λ = μ = 0, and 0·f = 0·g, as your proof shows.',
+      ],
+      answer: 3,
+      explain: 'Zero eats everything: 0·f = 0·g for any f and g of the same type. With λ = μ = 0 allowed, ≈ would hold between any two processes, so it would say nothing.',
+      why: ['0 is a number (a scalar), the zero process of no wires.', 'They are different with or without the condition: 2·f ≈ f but 2·f ≠ f.', 'The 0 is a number beside the diagram; the wires are still there.', null] },
   ],
-  ungraded: ['(a) what ≈ claims', '(c) why zero breaks both = and ≈'],
+  ungraded: ['(a) what ≈ claims'],
   build() {
     const p = proof('2·f and f', [
       { build: d => { num(d, '2', 120, 220); const w = add(d, NT.IDENTITY, 220, 320), f = add(d, NT.MORPHISM, 220, 220, { label: 'f' }); wire(d, w, 0, f, 0); } },
       { relation: '=', note: '', build: d => { const w = add(d, NT.IDENTITY, 220, 320), f = add(d, NT.MORPHISM, 220, 220, { label: 'f' }); wire(d, w, 0, f, 0); } },
     ], {}, { mayFail: true });
-    return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 1 }));
+    const fw = (label) => d => { num(d, '0', 120, 220); const w = add(d, NT.IDENTITY, 220, 320), f = add(d, NT.MORPHISM, 220, 220, { label }); wire(d, w, 0, f, 0); };
+    richProof('0·f and 0·g', { given: fw('f'), goal: fw('g') });
+    return withExercise(leaf('Proof Editor', { proofId: p.id, selected: 1 }));
   },
 });
 
@@ -305,7 +319,7 @@ exercises.push({
       add(d, NT.IDENTITY, 260, 225);
     });
     return withExercise(split('horizontal', 0.68,
-      leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }),
+      leaf('Proof Editor', { proofId: p.id, selected: 0 }),
       leaf('Diagram Editor', { docId: rule.id, orientation: 'pqp', view: { fitted: true } })));
   },
 });
@@ -339,17 +353,29 @@ exercises.push({
 exercises.push({
   title: 'Zero eats everything',
   level: 3,
-  summary: 'A goal proof about the zero number (PQP §3.4.2), plus a question on paper.',
+  summary: 'A goal proof about the zero number (PQP §3.4.2), and a strict proof that f ≈ 0 means f = 0.',
   statement: 'PQP §3.4.2: if part of a process is impossible, the whole process is — a zero process absorbs everything '
     + 'it is composed with (equations (3.27)). In the Playground the two sides of an equation must have the same wires, '
     + 'so "zero" here is the number 0 beside a plain wire.\n\n'
     + '- (a) Prove the given equation with **two rules**, one after the other (so one diagram of your own in between), naming the rule on each step. (Number nodes: a label that reads as a number is that number.)\n'
-    + '- (b) On paper: PQP Exercise 3.40 asks you to show that if $f \\approx 0$ then $f = 0$, in a theory with no zero-divisors. Prove it, and say where you use that λ and μ in Def. 3.39 are non-zero.',
-  done: 'The Exercise Area shows ✓ Solved, and you have a proof of (b).',
+    + '- (b) PQP Exercise 3.40: in a theory with no zero-divisors, if $f \\approx 0$ then $f = 0$. Prove it in the proof **If f ≈ 0 then f = 0** (choose it in the Proof menu). It is *strict*: it must hold in every such theory, so each step is a rule applied with the Playground, checked picture for picture, never with numbers. H₁ says what f ≈ 0 means: λ·f = μ·0, with λ and μ not zero. Start a line from H₁ (＋ Line from it), and look in the Rule Reference (📖) for what a 0 does to a number beside it, and for a rule that makes a new line from one already proved. Then answer the question below.',
+  done: 'The Exercise Area shows ✓ Solved for both proofs, and you have answered the question.',
   checks: [
     { kind: 'goal', proof: 'Zero eats f', label: '(a) The proof is solved, naming both rules' },
+    { kind: 'goal', proof: 'If f ≈ 0 then f = 0', label: '(b) f = 0: the strict proof is solved' },
+    { kind: 'choice', id: 'p1', label: '(b) Where the numbers must be non-zero',
+      question: 'Where did your proof use that λ and μ are not zero?',
+      options: [
+        'Both: λ ≠ 0 to cancel λ, and μ ≠ 0 to cancel μ.',
+        'Only λ ≠ 0, to cancel λ by no zero-divisors. μ·0 = 0 whatever μ is, so μ ≠ 0 was not needed.',
+        'Only μ ≠ 0: without it μ·0 would not be 0.',
+        'Neither: f ≈ 0 means f = 0 by definition.',
+      ],
+      answer: 1,
+      explain: 'μ disappears into the 0 (zero eats everything), whatever it is. λ must be non-zero: with λ = 0, λ·f = 0 holds for every f, and nothing follows about f.',
+      why: ['μ is eaten by the 0 before anything needs cancelling.', null, 'Zero eats every number, 0 included.', 'f ≈ 0 means λ f = μ 0 for some non-zero λ, μ; getting from there to f = 0 is the proof.'] },
   ],
-  ungraded: ['(b) your proof on paper'],
+  ungraded: [],
   build() {
     const p = goalProof('Zero eats f', {
       build: d => {
@@ -357,7 +383,13 @@ exercises.push({
         const s = add(d, NT.STATE, 280, 270, { label: '0' }), e = add(d, NT.EFFECT, 280, 180, { label: '1' }); wire(d, s, 0, e, 0);
       } }, {
       build: d => { add(d, NT.IDENTITY, 140, 260); num(d, '0', 280, 230); } });
-    return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }));
+    richProof('If f ≈ 0 then f = 0', {
+      strict: true, assumptions: { λ: 'nonzero', μ: 'nonzero' },
+      hypotheses: [[d => { num(d, 'λ', 100, 220); add(d, NT.MORPHISM, 200, 220, { label: 'f' }); }, d => { num(d, 'μ', 80, 220); num(d, '0', 130, 220); add(d, NT.IDENTITY, 200, 220); }]],
+      given: d => add(d, NT.MORPHISM, 200, 220, { label: 'f' }),
+      goal: d => { num(d, '0', 130, 220); add(d, NT.IDENTITY, 200, 220); },
+    });
+    return withExercise(leaf('Proof Editor', { proofId: p.id, selected: 0 }));
   },
 });
 
@@ -385,7 +417,7 @@ exercises.push({
       { build: d => { const a = add(d, NT.MORPHISM, 200, 260, { label: 'f' }), b = add(d, NT.MORPHISM, 200, 170, { label: 'f' }); wire(d, a, 0, b, 0); } },
       { relation: '=', note: '', build: d => add(d, NT.IDENTITY, 200, 215) },
     ], {}, { mayFail: true });
-    return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 1 }));
+    return withExercise(leaf('Proof Editor', { proofId: p.id, selected: 1 }));
   },
 });
 

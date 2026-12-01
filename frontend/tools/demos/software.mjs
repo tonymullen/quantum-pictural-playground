@@ -42,7 +42,7 @@ DEMOS.push({
     // 2×2: circuit | its diagram over the proof | Dirac — all about the same state
     return split('horizontal', 0.5,
       split('vertical', 0.42, leaf('Circuit Editor', { docId: bell.id }),
-        leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 })),
+        leaf('Proof Editor', { proofId: p.id, selected: 0 })),
       split('vertical', 0.5, leaf('Diagram Editor', { docId: gen.id, orientation: 'pqp', view: { fitted: true } }),
         leaf('Dirac Formula Editor', { docId: bell.id, formulas: [
           '\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)',
@@ -79,7 +79,7 @@ DEMOS.push({
       { build: d => add(d, NT.IDENTITY, 200, 200), relation: '=', note: 'identity removal' },
     ]);
     return split('vertical', 0.7,
-      leaf('Diagram Equation Editor', { proofId: fusion.id, selected: 1 }),
+      leaf('Proof Editor', { proofId: fusion.id, selected: 1 }),
       leaf('Dirac Formula Editor', { docId: fusion.steps[0].diagram.id }));
   },
 });
@@ -100,7 +100,7 @@ DEMOS.push({
       { build: d => add(d, NT.MORPHISM, 130, 190, { label: 'f' }), relation: '=', note: 'yank the wire straight' },
     ]);
     return split('vertical', 0.7,
-      leaf('Diagram Equation Editor', { proofId: snake.id, selected: 0 }),
+      leaf('Proof Editor', { proofId: snake.id, selected: 0 }),
       leaf('Dirac Formula Editor', { docId: snake.steps[0].diagram.id }));
   },
 });
@@ -161,7 +161,7 @@ DEMOS.push({
         wire(d, a, 0, b, 0); wire(d, b, 0, c, 0); } },
     ]);
     return split('vertical', 0.72,
-      leaf('Diagram Equation Editor', { proofId: pCup.id, selected: 1 }),
+      leaf('Proof Editor', { proofId: pCup.id, selected: 1 }),
       leaf('Dirac Formula Editor', { docId: pCup.steps[0].diagram.id }));
   },
 });
@@ -237,7 +237,7 @@ DEMOS.push({
       if (!r.ok || r.beadsTransposed !== 2) throw new Error(`the tangle should pull taut with b and d transposed: ${JSON.stringify(r)}`); }
     tangle._undoStack = [];
     return split('horizontal', 0.55,
-      leaf('Diagram Equation Editor', { proofId: first.id, selected: 0 }),
+      leaf('Proof Editor', { proofId: first.id, selected: 0 }),
       leaf('Diagram Editor', { docId: tangle.id, orientation: 'pqp', view: { fitted: true } }));
   },
 });
@@ -287,7 +287,7 @@ DEMOS.push({
       wire(play, rho, 0, m, 0); wire(play, m, 0, cp, 0);
     }
     return split('horizontal', 0.6,
-      leaf('Diagram Equation Editor', { proofId: p1.id, selected: 0 }),
+      leaf('Proof Editor', { proofId: p1.id, selected: 0 }),
       leaf('Diagram Editor', { docId: play.id, orientation: 'pqp', view: { fitted: true } }));
   },
 });
@@ -342,7 +342,7 @@ DEMOS.push({
       { build: d => { d.sumIndices = ['i']; add(d, NT.EFFECT, 200, 240, { label: 'i' }); add(d, NT.STATE, 200, 140, { label: 'i' }); } },
       { relation: '=', note: 'Σᵢ |i⟩⟨i| = 1', build: d => add(d, NT.IDENTITY, 200, 190) },
     ]);
-    return leaf('Diagram Equation Editor', { proofId: p1.id, selected: 0 });
+    return leaf('Proof Editor', { proofId: p1.id, selected: 0 });
   },
 });
 
@@ -386,6 +386,139 @@ DEMOS.push({
     return split('vertical', 0.55,
       split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }),
         leaf('Diagram Editor', { docId: diagram.id, orientation: 'pqp', view: { fitted: true } })),
-      leaf('Diagram Equation Editor', { proofId: p.id, selected: 1 }));
+      leaf('Proof Editor', { proofId: p.id, selected: 1 }));
+  },
+});
+
+/* ---------------- Kinds of proof ---------------- */
+
+import ProofDocument from '../../js/editors/EquationEditor/ProofDocument.js';
+import { rulesFor, applyRewrite, setProofLookup } from '../../js/editors/DiagramEditor/Rewrites.js';
+import { applyEquation, equationsOf } from '../../js/editors/EquationEditor/ProofLogic.js';
+import { foldRegion, unfoldBox, isFolded } from '../../js/editors/DiagramEditor/Fold.js';
+import { insertSnake } from '../../js/editors/DiagramEditor/PullTaut.js';
+import DiagramWire from '../../js/editors/DiagramEditor/DiagramWire.js';
+
+DEMOS.push({
+  id: 'kinds-of-proof',
+  name: 'Kinds of proof',
+  description: 'Finished proofs, one of each kind the Proof Editor checks: the contradiction is open, and the rest are in its Proof menu. '
+    + '“g†∘g is self-adjoint” is a strict proof: it holds in every process theory, and each step is the step before '
+    + 'with a rule applied, checked picture for picture rather than with numbers. “The cup is not separable” is a proof '
+    + 'by contradiction: it supposes cup = ψ₁ ⊗ ψ₂ (H₁) and reaches an equation that cannot hold (P₁). “If f ≈ 0 then '
+    + 'f = 0” has lines: L₂ uses its hypothesis, and L₃ follows from L₂ by no zero-divisors. “(V∘U)∘(V∘U)† = 1” draws '
+    + 'no step at all: it is “(V∘U)†∘(V∘U) = 1” with its boxes renamed. “H H |i⟩ = |i⟩” is split into cases, i = 0 and '
+    + 'i = 1; “⟨i|i⟩ = 1” is checked for every value of i at once; and “X and Z do not commute” is a witness, a '
+    + 'counterexample worked out exactly. Hover a step’s ✓ to see how it was checked, and open the Rule Reference (📖) '
+    + 'to look up the rules they use.',
+  build() {
+    setProofLookup(id => DocumentStore.get(id));
+    const mk = build => { const d = new DiagramDocument('part'); build(d); return d; };
+    const pos = (d, n) => [...d.nodes.keys()].indexOf(n.id);
+    const nodes = (d, pred) => [...d.nodes.values()].filter(pred);
+    const byLabel = l => n => n.label === l, byType = t => n => n.type.key === t;
+    const newProof = (name, props = {}) => { const p = DocumentStore.add(new ProofDocument(name)); Object.assign(p, props); return p; };
+    // the next step: a copy of step i with a rewrite applied (as the Proof Editor does it, ops recorded)
+    const rewrite = (p, i, pick, ruleId) => {
+      p.duplicateStep(i);
+      const d = p.steps[i + 1].diagram, sel = pick(d);
+      const rule = rulesFor(d, sel.map(n => n.id)).find(r => r.id === ruleId);
+      if (!rule) throw new Error(`Kinds of proof: no rule ${ruleId} at step ${i + 2} of ${p.name}`);
+      const at = sel.map(n => pos(d, n));
+      const res = applyRewrite(d, rule);
+      if (!res.ok) throw new Error(res.why);
+      p.setOps(i + 1, [{ op: 'rewrite', rule: ruleId, sel: at }]); p.setRelation(i + 1, res.relation); p.setNote(i + 1, rule.name);
+    };
+    const useHyp = (p, i, pick, eq) => {
+      p.duplicateStep(i);
+      const d = p.steps[i + 1].diagram, sel = pick(d), at = sel.map(n => pos(d, n));
+      const why = applyEquation(d, sel.map(n => n.id), equationsOf(p).find(e => e.id === eq), '→');
+      if (why) throw new Error(why);
+      p.setOps(i + 1, [{ op: 'hyp', eq, dir: '→', sel: at }]); p.setRelation(i + 1, '='); p.setNote(i + 1, `by hypothesis ${eq}`);
+    };
+    const plain = d => add(d, NT.IDENTITY, 200, 220);
+    const finish = p => { p._undoStack = []; p.goal = { minSteps: 1, relation: '=' }; return p; };
+
+    // 1. Strict: g†∘g is self-adjoint — (g†∘g)† is the box turned over; unfolding it reflects the picture (4.28)
+    const gdg = d => { const i = add(d, NT.IDENTITY, 200, 340), a = add(d, NT.MORPHISM, 200, 260, { label: 'g' }), b = add(d, NT.MORPHISM, 200, 160, { label: 'g' }); d.flipNode(b, 'adj'); wire(d, i, 0, a, 0); wire(d, a, 0, b, 0); return [a, b]; };
+    const sa = newProof('g†∘g is self-adjoint', { strict: true });
+    sa.insertDiagram(mk(d => { const [a, b] = gdg(d); const f = foldRegion(d, [a.id, b.id], 'g†g'); d.flipNode(f, 'adj'); }));
+    sa.duplicateStep(0);
+    { const d = sa.steps[1].diagram, box = nodes(d, isFolded)[0]; sa.setOps(1, [{ op: 'unfold', node: pos(d, box) }]); unfoldBox(d, box); sa.setRelation(1, '='); sa.setNote(1, 'The adjoint reflects the picture (4.28)'); }
+    sa.insertDiagram(mk(d => gdg(d))); sa.setRelation(2, '=');
+    for (const st of sa.steps) st.source = null;
+    finish(sa);
+
+    // 2. Contradiction (strict): suppose cup = ψ₁ ⊗ ψ₂; then the plain wire is an effect followed by a state
+    const ct = newProof('The cup is not separable', { form: 'contradiction', strict: true });
+    ct.addHypothesis(mk(d => add(d, NT.CUP, 200, 240)), mk(d => { add(d, NT.STATE, 170, 240, { label: 'ψ₁' }); add(d, NT.STATE, 230, 240, { label: 'ψ₂' }); }), { given: true });
+    ct.addPremise('Something happens (Remark 4.7)', mk(plain), mk(d => { add(d, NT.EFFECT, 170, 280, { label: 'e' }); add(d, NT.STATE, 230, 160, { label: 's' }); }),
+      'the plain wire is not an effect followed by a state: if it were, every process would be ∘-separable, and nothing could ever happen', { given: true });
+    ct.insertDiagram(mk(d => { const a = add(d, NT.IDENTITY, 200, 300), b = add(d, NT.IDENTITY, 200, 140); wire(d, a, 0, b, 0); }));
+    ct.duplicateStep(0);
+    { const d = ct.steps[1].diagram; insertSnake(d, d.wires[0]); ct.setRelation(1, '='); ct.setNote(1, 'Yanking (4.8)'); }
+    useHyp(ct, 1, d => nodes(d, byType('cup')), 'H1');
+    rewrite(ct, 2, d => { const cap = nodes(d, byType('cap'))[0]; return nodes(d, n => n.type.key === 'state' && d.wires.some(w => w.fromNodeId === n.id && w.toNodeId === cap.id)); }, 'bend');
+    for (const st of ct.steps) st.source = null;
+    finish(ct);
+
+    // 3. Lines: f ≈ 0 ⇒ f = 0 (strict), using H₁, then a line by no zero-divisors
+    const nz = newProof('If f ≈ 0 then f = 0', { strict: true, assumptions: { λ: 'nonzero', μ: 'nonzero' } });
+    const zeroWire = mu => d => { if (mu) add(d, NT.SCALAR, 80, 220, { label: 'μ' }); add(d, NT.SCALAR, 130, 220, { label: '0' }); plain(d); };
+    nz.addHypothesis(mk(d => { add(d, NT.SCALAR, 100, 220, { label: 'λ' }); add(d, NT.MORPHISM, 200, 220, { label: 'f' }); }), mk(zeroWire(true)), { given: true });
+    nz.insertDiagram(mk(d => add(d, NT.MORPHISM, 200, 220, { label: 'f' }))); nz.insertDiagram(mk(zeroWire(false))); nz.setRelation(1, '=');
+    const L2 = nz.addPart({ steps: [DiagramDocument.copyOf(nz.hypotheses[0].lhs)] });
+    useHyp(nz, 0, d => [...d.nodes.values()], 'H1');
+    rewrite(nz, 1, d => nodes(d, byType('scalar')), 'zero');
+    nz.addPart({ from: { rule: 'nozero', line: L2, scalar: 'λ' } });
+    for (const part of nz.parts) for (const st of part.steps) st.source = null;
+    finish(nz);
+
+    // 4. Another proof, renamed: (V∘U)∘(V∘U)† = 1 is (V∘U)†∘(V∘U) = 1 with U → V†, V → U†
+    const column = labels => d => { let prev = add(d, NT.IDENTITY, 200, 380); labels.forEach(([l, adj], k) => { const b = add(d, NT.MORPHISM, 200, 300 - 80 * k, { label: l }); if (adj) d.flipNode(b, 'adj'); wire(d, prev, 0, b, 0); prev = b; }); };
+    const uni = { U: 'unitary', V: 'unitary' };
+    const a = newProof('(V∘U)†∘(V∘U) = 1', { assumptions: { ...uni } });
+    a.insertDiagram(mk(column([['U'], ['V'], ['V', 1], ['U', 1]])));
+    rewrite(a, 0, d => nodes(d, byLabel('V')), 'identity-region');
+    rewrite(a, 1, d => nodes(d, byLabel('U')), 'identity-region');
+    for (const st of a.steps) st.source = null;
+    finish(a);
+    const c = newProof('(V∘U)∘(V∘U)† = 1', { assumptions: { ...uni } });
+    c.insertDiagram(mk(column([['V', 1], ['U', 1], ['U'], ['V']]))); c.insertDiagram(mk(plain)); c.setRelation(1, '=');
+    c.addPart({ from: { rule: 'cite', proof: a.name, rename: { U: 'V†', V: 'U†' } } });
+    for (const part of c.parts) for (const st of part.steps) st.source = null;
+    finish(c); c.active = 1;
+
+    // 5. Cases: H H |i⟩ = |i⟩, one line for i = 0 and one for i = 1
+    const hh = l => d => { const s = add(d, NT.STATE, 200, 320, { label: l }), x = add(d, NT.HADAMARD, 200, 230), y = add(d, NT.HADAMARD, 200, 150); wire(d, s, 0, x, 0); wire(d, x, 0, y, 0); };
+    const cs = newProof('H H |i⟩ = |i⟩');
+    cs.insertDiagram(mk(hh('i'))); cs.insertDiagram(mk(d => add(d, NT.STATE, 200, 320, { label: 'i' }))); cs.setRelation(1, '=');
+    finish(cs);
+    cs.splitCases('i');
+    for (const k of [1, 2]) { cs.openPart(k); rewrite(cs, 0, d => nodes(d, byType('hadamard')), 'hh'); cs.setNote(2, 'Only connectivity matters'); }
+    for (const part of cs.parts) for (const st of part.steps) st.source = null;
+    cs.active = 0;
+
+    // 6. For all i: ⟨i|i⟩ = 1, checked for i = 0 and i = 1 at once
+    const fa = newProof('⟨i|i⟩ = 1', { forAll: ['i'] });
+    fa.insertDiagram(mk(d => { const s = add(d, NT.STATE, 200, 300, { label: 'i' }), e = add(d, NT.EFFECT, 200, 180, { label: 'i' }); wire(d, s, 0, e, 0); }));
+    fa.insertDiagram(mk(d => add(d, NT.SCALAR, 200, 240, { label: '1' }))); fa.setRelation(1, '='); fa.setNote(1, 'Orthonormal basis (Def. 5.5)');
+    for (const st of fa.steps) st.source = null;
+    fa._undoStack = [];
+
+    // 7. A witness: Z X |0⟩ ≠ X Z |0⟩
+    const xz = (first, second) => d => { const s = add(d, NT.STATE, 200, 320, { label: '0' }), p1 = add(d, first, 200, 230, { label: 'π' }), p2 = add(d, second, 200, 150, { label: 'π' }); wire(d, s, 0, p1, 0); wire(d, p1, 0, p2, 0); };
+    const w = newProof('X and Z do not commute', { form: 'witness' });
+    w.insertDiagram(mk(xz(NT.X_SPIDER, NT.Z_SPIDER))); w.insertDiagram(mk(xz(NT.Z_SPIDER, NT.X_SPIDER))); w.setRelation(1, '≠');
+    for (const st of w.steps) st.source = null;
+    w._undoStack = []; w.goal = { minSteps: 0 };
+
+    for (const p of [sa, ct, nz, a, c, cs, fa, w]) {
+      const g = p.goalStatus();
+      if (g && !g.solved) throw new Error(`Kinds of proof: “${p.name}” is not solved — ${g.message}`);
+    }
+    return split('horizontal', 0.64,
+      leaf('Proof Editor', { proofId: ct.id, selected: 3 }),
+      leaf('Rule Reference', {}));
   },
 });

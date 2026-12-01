@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-87",
+   "id": "doc-105",
    "data": {
     "name": "The transpose is f bent round (Def. 4.23) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-26",
+    "ownerProof": "proof-30",
     "nodes": [
      {
-      "id": "node-269",
+      "id": "node-311",
       "typeKey": "identity",
       "x": 280,
       "y": 380,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-270",
+      "id": "node-312",
       "typeKey": "cup",
       "x": 150,
       "y": 380,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-271",
+      "id": "node-313",
       "typeKey": "morphism",
       "x": 200,
       "y": 240,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-272",
+      "id": "node-314",
       "typeKey": "cap",
       "x": 240,
       "y": 110,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-273",
+      "id": "node-315",
       "typeKey": "identity",
       "x": 110,
       "y": 150,
@@ -92,34 +92,34 @@
     ],
     "wires": [
      {
-      "id": "wire-146",
-      "fromNodeId": "node-270",
+      "id": "wire-152",
+      "fromNodeId": "node-312",
       "fromPort": 1,
-      "toNodeId": "node-271",
+      "toNodeId": "node-313",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-147",
-      "fromNodeId": "node-271",
+      "id": "wire-153",
+      "fromNodeId": "node-313",
       "fromPort": 0,
-      "toNodeId": "node-272",
+      "toNodeId": "node-314",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-148",
-      "fromNodeId": "node-269",
+      "id": "wire-154",
+      "fromNodeId": "node-311",
       "fromPort": 0,
-      "toNodeId": "node-272",
+      "toNodeId": "node-314",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-149",
-      "fromNodeId": "node-270",
+      "id": "wire-155",
+      "fromNodeId": "node-312",
       "fromPort": 0,
-      "toNodeId": "node-273",
+      "toNodeId": "node-315",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -128,16 +128,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-88",
+   "id": "doc-106",
    "data": {
     "name": "The transpose is f bent round (Def. 4.23) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-26",
+    "ownerProof": "proof-30",
     "nodes": [
      {
-      "id": "node-274",
+      "id": "node-316",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -151,7 +151,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-275",
+      "id": "node-317",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -171,10 +171,10 @@
     ],
     "wires": [
      {
-      "id": "wire-150",
-      "fromNodeId": "node-274",
+      "id": "wire-156",
+      "fromNodeId": "node-316",
       "fromPort": 0,
-      "toNodeId": "node-275",
+      "toNodeId": "node-317",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -183,7 +183,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-89",
+   "id": "doc-107",
    "data": {
     "name": "tr(f)",
     "tensorOrder": "big-endian",
@@ -192,7 +192,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-276",
+      "id": "node-318",
       "typeKey": "cup",
       "x": 180,
       "y": 380,
@@ -206,7 +206,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-277",
+      "id": "node-319",
       "typeKey": "cap",
       "x": 180,
       "y": 100,
@@ -220,7 +220,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-278",
+      "id": "node-320",
       "typeKey": "morphism",
       "x": 210,
       "y": 300,
@@ -236,26 +236,26 @@
     ],
     "wires": [
      {
-      "id": "wire-151",
-      "fromNodeId": "node-276",
+      "id": "wire-157",
+      "fromNodeId": "node-318",
       "fromPort": 1,
-      "toNodeId": "node-278",
+      "toNodeId": "node-320",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-152",
-      "fromNodeId": "node-278",
+      "id": "wire-158",
+      "fromNodeId": "node-320",
       "fromPort": 0,
-      "toNodeId": "node-277",
+      "toNodeId": "node-319",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-153",
-      "fromNodeId": "node-276",
+      "id": "wire-159",
+      "fromNodeId": "node-318",
       "fromPort": 0,
-      "toNodeId": "node-277",
+      "toNodeId": "node-319",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -264,19 +264,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-26",
+   "id": "proof-30",
    "data": {
     "name": "The transpose is f bent round (Def. 4.23)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-87",
+      "diagram": "doc-105",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-88",
+      "diagram": "doc-106",
       "relation": "=",
       "note": "the transpose, drawn as f rotated (PQP (4.14), (4.15))",
       "source": null
@@ -292,9 +292,9 @@
   "children": [
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-26",
+     "proofId": "proof-30",
      "selected": 0
     }
    },
@@ -302,7 +302,7 @@
     "type": "leaf",
     "editorType": "Diagram Editor",
     "state": {
-     "docId": "doc-89",
+     "docId": "doc-107",
      "orientation": "pqp",
      "view": {
       "fitted": true

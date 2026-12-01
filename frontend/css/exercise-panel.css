@@ -96,3 +96,22 @@
 .exercise-author-stop { margin-top: 6px; }
 .exercise-author-stop.armed, .exercise-author-section .wb-btn.armed { border-color: var(--danger); color: var(--danger); }
 .exercise-author-section > .exercise-submit { align-self: flex-start; }
+/* Multiple-choice questions (ExercisePanel._renderQuestions) */
+.exercise-questions { margin: 10px 0 4px; }
+.exercise-panel .exercise-questions-head { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--text-bright); }
+.exercise-question { border: 1px solid var(--border-color); border-radius: 4px; margin: 0 0 8px; padding: 6px 10px 8px; min-width: 0; }
+.exercise-question.ok { border-color: rgba(78, 201, 120, 0.6); }
+.exercise-question.fail { border-color: rgba(241, 76, 76, 0.6); }
+.exercise-question-text { padding: 0 4px; font-size: 12.5px; line-height: 1.45; color: var(--text-primary); }
+.exercise-question-text p { display: inline; margin: 0; }
+.exercise-question.ok .exercise-question-mark { color: #4ec978; font-weight: 600; }
+.exercise-question.fail .exercise-question-mark { color: #f14c4c; font-weight: 600; }
+.exercise-option { display: flex; align-items: flex-start; gap: 7px; padding: 3px 4px; border-radius: 3px; font-size: 12px; line-height: 1.4; cursor: pointer; }
+.exercise-option:hover { background: rgba(255, 255, 255, 0.04); }
+.exercise-option.picked { background: rgba(79, 193, 255, 0.10); }
+.exercise-option input { margin: 2px 0 0; flex: none; }
+.exercise-option input:focus-visible { outline: 2px solid var(--accent, #4fc1ff); outline-offset: 2px; }
+.exercise-option-text p { margin: 0; }
+.exercise-panel .exercise-question-explain { margin: 6px 0 0; padding: 5px 8px; border-left: 3px solid #4ec978; background: rgba(78, 201, 120, 0.08); font-size: 12px; line-height: 1.45; }
+.exercise-panel .exercise-question-hint { margin: 6px 0 0; font-size: 12px; color: #f1a04c; }
+.exercise-author-text { flex: 1; min-width: 20ch; resize: vertical; font-size: 12px; }

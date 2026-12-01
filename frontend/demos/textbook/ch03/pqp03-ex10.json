@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-71",
+   "id": "doc-89",
    "data": {
     "name": "H twice is nothing step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-20",
+    "ownerProof": "proof-24",
     "nodes": [
      {
-      "id": "node-221",
+      "id": "node-263",
       "typeKey": "hadamard",
       "x": 200,
       "y": 260,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-222",
+      "id": "node-264",
       "typeKey": "hadamard",
       "x": 200,
       "y": 170,
@@ -50,10 +50,10 @@
     ],
     "wires": [
      {
-      "id": "wire-120",
-      "fromNodeId": "node-221",
+      "id": "wire-126",
+      "fromNodeId": "node-263",
       "fromPort": 0,
-      "toNodeId": "node-222",
+      "toNodeId": "node-264",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -62,16 +62,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-72",
+   "id": "doc-90",
    "data": {
     "name": "H twice is nothing step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-20",
+    "ownerProof": "proof-24",
     "nodes": [
      {
-      "id": "node-223",
+      "id": "node-265",
       "typeKey": "identity",
       "x": 200,
       "y": 215,
@@ -90,16 +90,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-73",
+   "id": "doc-91",
    "data": {
     "name": "f twice is nothing? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-21",
+    "ownerProof": "proof-25",
     "nodes": [
      {
-      "id": "node-224",
+      "id": "node-266",
       "typeKey": "morphism",
       "x": 200,
       "y": 260,
@@ -113,7 +113,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-225",
+      "id": "node-267",
       "typeKey": "morphism",
       "x": 200,
       "y": 170,
@@ -129,10 +129,10 @@
     ],
     "wires": [
      {
-      "id": "wire-121",
-      "fromNodeId": "node-224",
+      "id": "wire-127",
+      "fromNodeId": "node-266",
       "fromPort": 0,
-      "toNodeId": "node-225",
+      "toNodeId": "node-267",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -141,16 +141,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-74",
+   "id": "doc-92",
    "data": {
     "name": "f twice is nothing? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-21",
+    "ownerProof": "proof-25",
     "nodes": [
      {
-      "id": "node-226",
+      "id": "node-268",
       "typeKey": "identity",
       "x": 200,
       "y": 215,
@@ -169,19 +169,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-20",
+   "id": "proof-24",
    "data": {
     "name": "H twice is nothing",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-71",
+      "diagram": "doc-89",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-72",
+      "diagram": "doc-90",
       "relation": "=",
       "note": "",
       "source": null
@@ -191,19 +191,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-21",
+   "id": "proof-25",
    "data": {
     "name": "f twice is nothing?",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-73",
+      "diagram": "doc-91",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-74",
+      "diagram": "doc-92",
       "relation": "=",
       "note": "",
       "source": null
@@ -224,9 +224,9 @@
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-20",
+     "proofId": "proof-24",
      "selected": 1
     }
    }
@@ -238,8 +238,8 @@
   "number": "3.10",
   "title": "What the checker checks",
   "level": 3,
-  "statement": "The two proofs look alike: **H twice is nothing** checks, **f twice is nothing?** does not.\n\n- (a) The Playground interprets every diagram in one process theory: linear maps on qubits (PQP Chapter 5). A box with a symbol for a label, like f, stands for *any* such map, and the checker tries random ones. Explain both results.\n- (b) PQP §3.1.4 distinguishes *diagram equations*, true in every process theory just by deforming the picture, from *process equations*, true in a particular theory. Which kind is each claim? Is either a diagram equation?\n- (c) Build one proof of each kind yourself: a diagram equation with symbolic boxes, and a process equation with concrete ones (a state labelled 0 or +, an H box, a number).",
-  "done": "You have answered (a) and (b) in the proofs' rule notes or on paper, and your two proofs from (c) show ✓.",
+  "statement": "The two proofs look alike: **H twice is nothing** checks, **f twice is nothing?** does not.\n\n- (a) The Playground interprets every diagram in one process theory: linear maps on qubits (PQP Chapter 5). A box with a symbol for a label, like f, stands for *any* such map, and the checker tries random ones. Why does each give its result? Answer below.\n- (b) PQP §3.1.4 distinguishes *diagram equations*, true in every process theory just by deforming the picture, from *process equations*, true in a particular theory. Which kind is each claim? Is either a diagram equation? Answer below.\n- (c) Build one proof of each kind yourself: a diagram equation with symbolic boxes, and a process equation with concrete ones (a state labelled 0 or +, an H box, a number).",
+  "done": "You have answered (a) and (b), and your two proofs from (c) show ✓.",
   "book": "textbook/ch03.html#ex-3-10",
   "checks": [
    {
@@ -259,11 +259,48 @@
     ],
     "symbolic": false,
     "label": "(c) A proof of your own with a concrete piece that checks"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(a) Why one checks and the other does not",
+    "question": "Why does **H twice is nothing** check, while **f twice is nothing?** does not?",
+    "options": [
+     "f ∘ f = 1 is true, but the random numbers are not precise enough to show it.",
+     "Two boxes in a row can never be a plain wire.",
+     "f is only a symbol, so the checker cannot evaluate it at all.",
+     "H is one particular map, and H ∘ H = 1 holds for it; f stands for any map, and the checker found one with f ∘ f ≠ 1."
+    ],
+    "answer": 3,
+    "explain": "A symbolic box is a claim about every map; one counterexample refutes it. A concrete box is one map, and H happens to be its own inverse.",
+    "why": [
+     "A fail comes with an actual counterexample: it is not a rounding problem.",
+     "H H is a plain wire: two boxes can be, for particular maps.",
+     "The checker evaluates f by trying random maps for it — that is how it found the counterexample.",
+     null
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(b) Which kind each claim is",
+    "question": "Which kind of equation (PQP §3.1.4) is each claim?",
+    "options": [
+     "Neither is an equation, because neither side has a state.",
+     "Both are diagram equations, since both are drawn as diagrams.",
+     "H ∘ H = 1 is a diagram equation, because it checks; f ∘ f = 1 is a process equation.",
+     "H ∘ H = 1 is a process equation, true for the particular map H; f ∘ f = 1 is not a diagram equation, since no deformation removes two boxes — and it is false for most f."
+    ],
+    "answer": 3,
+    "explain": "Diagram equations hold in every theory, just by deforming the picture; neither claim is one. H H = 1 holds in linear maps for this H: a process equation.",
+    "why": [
+     "Equations between processes need no states.",
+     "Every equation here is drawn with diagrams; the kind depends on why it is true.",
+     "Checking in linear maps shows a process equation; a diagram equation needs only a deformation.",
+     null
+    ]
    }
   ],
-  "ungraded": [
-   "(a) your explanation of both results",
-   "(b) which kind each claim is"
-  ]
+  "ungraded": []
  }
 }

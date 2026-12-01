@@ -6,12 +6,204 @@
  "summary": {
   "circuits": 0,
   "diagrams": 4,
-  "proofs": 0
+  "proofs": 1
  },
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-235",
+   "id": "doc-401",
+   "data": {
+    "name": "f†∘f is self-adjoint step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-70",
+    "nodes": [
+     {
+      "id": "node-1277",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1278",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 210,
+      "label": "f†f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      },
+      "definition": {
+       "nodes": [
+        {
+         "id": "node-1274",
+         "typeKey": "morphism",
+         "x": 0,
+         "y": 50,
+         "label": "f",
+         "inputs": 1,
+         "outputs": 1,
+         "phase": null,
+         "symbolicForm": null,
+         "provenance": null,
+         "tensor": null,
+         "portXOffsets": null
+        },
+        {
+         "id": "node-1275",
+         "typeKey": "morphism",
+         "x": 0,
+         "y": -50,
+         "label": "f",
+         "inputs": 1,
+         "outputs": 1,
+         "phase": null,
+         "symbolicForm": null,
+         "provenance": null,
+         "tensor": null,
+         "portXOffsets": null,
+         "flip": {
+          "v": true,
+          "h": false
+         }
+        }
+       ],
+       "wires": [
+        {
+         "id": "wire-827",
+         "fromNodeId": "node-1274",
+         "fromPort": 0,
+         "toNodeId": "node-1275",
+         "toPort": 0,
+         "wireType": "qubit"
+        }
+       ],
+       "inputs": [
+        {
+         "node": 0,
+         "port": 0,
+         "thick": false
+        }
+       ],
+       "outputs": [
+        {
+         "node": 1,
+         "port": 0,
+         "thick": false
+        }
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-829",
+      "fromNodeId": "node-1277",
+      "fromPort": 0,
+      "toNodeId": "node-1278",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-403",
+   "data": {
+    "name": "f†∘f is self-adjoint step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-70",
+    "nodes": [
+     {
+      "id": "node-1282",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1283",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 260,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1284",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 160,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-832",
+      "fromNodeId": "node-1282",
+      "fromPort": 0,
+      "toNodeId": "node-1283",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-833",
+      "fromNodeId": "node-1283",
+      "fromPort": 0,
+      "toNodeId": "node-1284",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-406",
    "data": {
     "name": "P",
     "tensorOrder": "big-endian",
@@ -20,7 +212,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-628",
+      "id": "node-1289",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -34,7 +226,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-629",
+      "id": "node-1290",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -71,10 +263,10 @@
     ],
     "wires": [
      {
-      "id": "wire-362",
-      "fromNodeId": "node-628",
+      "id": "wire-837",
+      "fromNodeId": "node-1289",
       "fromPort": 0,
-      "toNodeId": "node-629",
+      "toNodeId": "node-1290",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -83,7 +275,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-236",
+   "id": "doc-407",
    "data": {
     "name": "Q",
     "tensorOrder": "big-endian",
@@ -92,7 +284,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-630",
+      "id": "node-1291",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -106,7 +298,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-631",
+      "id": "node-1292",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -143,10 +335,10 @@
     ],
     "wires": [
      {
-      "id": "wire-363",
-      "fromNodeId": "node-630",
+      "id": "wire-838",
+      "fromNodeId": "node-1291",
       "fromPort": 0,
-      "toNodeId": "node-631",
+      "toNodeId": "node-1292",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -155,7 +347,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-237",
+   "id": "doc-408",
    "data": {
     "name": "R",
     "tensorOrder": "big-endian",
@@ -164,7 +356,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-632",
+      "id": "node-1293",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -178,7 +370,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-633",
+      "id": "node-1294",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -215,10 +407,10 @@
     ],
     "wires": [
      {
-      "id": "wire-364",
-      "fromNodeId": "node-632",
+      "id": "wire-839",
+      "fromNodeId": "node-1293",
       "fromPort": 0,
-      "toNodeId": "node-633",
+      "toNodeId": "node-1294",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -227,7 +419,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-238",
+   "id": "doc-409",
    "data": {
     "name": "Self-adjoint, not positive",
     "tensorOrder": "big-endian",
@@ -236,6 +428,54 @@
     "ownerProof": null,
     "nodes": [],
     "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-70",
+   "data": {
+    "name": "f†∘f is self-adjoint",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-401",
+      "relation": "=",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-403",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "equation",
+    "strict": true,
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-401",
+        "relation": "=",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-403",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ]
    }
   }
  ],
@@ -252,25 +492,40 @@
    {
     "type": "split",
     "direction": "vertical",
-    "ratio": 0.5,
+    "ratio": 0.45,
     "children": [
      {
       "type": "leaf",
-      "editorType": "Diagram Editor",
+      "editorType": "Proof Editor",
       "state": {
-       "docId": "doc-235",
-       "orientation": "pqp",
-       "view": {
-        "fitted": true
-       }
+       "proofId": "proof-70",
+       "selected": 0
       }
      },
      {
-      "type": "leaf",
-      "editorType": "Numbers Editor",
-      "state": {
-       "docId": "doc-235"
-      }
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-406",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-406"
+        }
+       }
+      ]
      }
     ]
    }
@@ -282,8 +537,8 @@
   "number": "5.9",
   "title": "Self-adjoint is not positive",
   "level": 3,
-  "statement": "PQP Definition 4.60: f is positive if it is g† ∘ g. In matrices, a positive process is self-adjoint with non-negative diagonal entries; but PQP warns (p. 201) that positivity cannot be read off the entries. For a self-adjoint map it is decided by the eigenvalues (the spectral theorem, Thm 5.71, with Prop. 5.44).\n\n- (a) On paper: prove that f† ∘ f is self-adjoint, using what † does to a diagram.\n- (b) The diagrams **P**, **Q** and **R** hold three self-adjoint boxes, each with non-negative diagonal entries. Look at each in the Numbers Editor. Copy the one that is **not** positive into **Self-adjoint, not positive**.\n- (c) Which eigenvalue gives it away? For the other two, write them as g† ∘ g for some g (you may describe g by its matrix).\n- (d) PQP Proposition 5.74: f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm?",
-  "done": "“Self-adjoint, not positive” is self-adjoint with a non-negative diagonal, and not positive.",
+  "statement": "PQP Definition 4.60: f is positive if it is g† ∘ g. In matrices, a positive process is self-adjoint with non-negative diagonal entries; but PQP warns (p. 201) that positivity cannot be read off the entries. For a self-adjoint map it is decided by the eigenvalues (the spectral theorem, Thm 5.71, with Prop. 5.44).\n\n- (a) Prove that f† ∘ f is self-adjoint, using what † does to a diagram, in the proof **f†∘f is self-adjoint**: it starts from (f† ∘ f)†, folded into a box and turned over. It is *strict*: it holds in every process theory, for any f.\n- (b) The diagrams **P**, **Q** and **R** hold three self-adjoint boxes, each with non-negative diagonal entries. Look at each in the Numbers Editor. Copy the one that is **not** positive into **Self-adjoint, not positive**.\n- (c) Which eigenvalue gives it away, and how do you find g for the other two? Answer below.\n- (d) PQP Proposition 5.74: f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm? Answer below.",
+  "done": "The proof of (a) is solved, and “Self-adjoint, not positive” is self-adjoint with a non-negative diagonal, and not positive.",
   "book": "textbook/ch05.html#ex-5-9",
   "checks": [
    {
@@ -297,12 +552,73 @@
     ],
     "diagNonNeg": true,
     "label": "(b) “Self-adjoint, not positive” is self-adjoint, has a non-negative diagonal, and is not positive"
+   },
+   {
+    "kind": "goal",
+    "proof": "f†∘f is self-adjoint",
+    "label": "(a) f†∘f is self-adjoint: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) What gives it away",
+    "question": "What gives away the self-adjoint box that is not positive?",
+    "options": [
+     "It has a negative entry on its diagonal.",
+     "It is not self-adjoint after all.",
+     "It has a negative eigenvalue.",
+     "Its off-diagonal entries are complex."
+    ],
+    "answer": 2,
+    "explain": "For a self-adjoint map, positive means every eigenvalue is ≥ 0 (spectral theorem, Thm 5.71, with Prop. 5.44). The diagonal can be non-negative and an eigenvalue still negative.",
+    "why": [
+     "All three have non-negative diagonals: that is why the entries cannot decide.",
+     "All three are self-adjoint.",
+     null,
+     "Complex off-diagonal entries are fine in a self-adjoint matrix, as long as they mirror as conjugates."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) Finding g",
+    "question": "For a positive P, which g has g† ∘ g = P?",
+    "options": [
+     "g = P/2.",
+     "g = P.",
+     "$g = \\sqrt{P} = \\sum_i \\sqrt{\\lambda_i}\\,|e_i\\rangle\\langle e_i|$, from P's eigenvalues $\\lambda_i \\ge 0$ and eigenvectors $e_i$.",
+     "g = P†."
+    ],
+    "answer": 2,
+    "explain": "√P is self-adjoint, so g†g = √P √P = P. It exists exactly because every λᵢ ≥ 0: that is what positive means.",
+    "why": [
+     "(P/2)†(P/2) = P²/4.",
+     "P† ∘ P = P² — equal to P only for a projector.",
+     null,
+     "P is self-adjoint, so P† = P, and P†P = P² again."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q3",
+    "label": "(d) † like a norm",
+    "question": "Prop. 5.74: f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm?",
+    "options": [
+     "Because † makes every process separable.",
+     "Because f† ∘ f is always the identity.",
+     "Like $\\bar z z = |z|^2$, which is 0 only when z is: f† ∘ f keeps enough of f to tell whether it is separable, so pairing f with its adjoint loses nothing important.",
+     "Because f† ∘ f is always a number."
+    ],
+    "answer": 2,
+    "explain": "A norm detects what it measures: |z|² = 0 only for z = 0. Here f† ∘ f detects separability, as |z|² detects z = 0.",
+    "why": [
+     "† keeps separability as it is: a separable f has a separable f†, and only those.",
+     "Only for an isometry.",
+     null,
+     "f† ∘ f is a process from f's input to itself, a number only when f is a state."
+    ]
    }
   ],
-  "ungraded": [
-   "(a) the proof",
-   "(c) the eigenvalue, and g",
-   "(d) Prop. 5.74"
-  ]
+  "ungraded": []
  }
 }

@@ -63,8 +63,8 @@
   "number": "3.1",
   "title": "A state, a box and an effect",
   "level": 1,
-  "statement": "In the Diagram Editor, add a **state**, a **box** and an **effect** with the toolbar buttons, and wire them into a column: drag from the state's output handle to the box's input, and from the box's output to the effect. Double-click a node to rename it: call them ψ, f and π (type `\\psi` and `\\pi` in the Label field; LaTeX is turned into the symbol).\n\nNow press **Generate** in the Dirac Formula Editor. Compare the order of the symbols in the formula with the order of the boxes in the picture.",
-  "done": "Generate shows $\\langle \\pi | f | \\psi \\rangle$, and you can say why the formula reads right to left while the diagram reads bottom to top.",
+  "statement": "In the Diagram Editor, add a **state**, a **box** and an **effect** with the toolbar buttons, and wire them into a column: drag from the state's output handle to the box's input, and from the box's output to the effect. Double-click a node to rename it: call them ψ, f and π (type `\\psi` and `\\pi` in the Label field; LaTeX is turned into the symbol).\n\nNow press **Generate** in the Dirac Formula Editor. Compare the order of the symbols in the formula with the order of the boxes in the picture, and answer the question below.",
+  "done": "Generate shows $\\langle \\pi | f | \\psi \\rangle$, and you have answered the question.",
   "book": "textbook/ch03.html#ex-3-1",
   "checks": [
    {
@@ -72,10 +72,28 @@
     "doc": "My diagram",
     "equals": "\\langle \\pi | f | \\psi \\rangle",
     "label": "My diagram is the state ψ, then the box f, then the effect π"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "Why the formula reads right to left",
+    "question": "The diagram reads bottom to top, ψ then f then π, but the formula is $\\langle \\pi | f | \\psi \\rangle$. Why is it written right to left?",
+    "options": [
+     "PQP's diagrams are read top to bottom, so π really does come first.",
+     "Bras like $\\langle \\pi |$ must always come first in a formula, whatever the diagram says.",
+     "Formulas are written like function composition: what happens first goes on the right, so $f|\\psi\\rangle$ is f applied to ψ, and π comes last, on the left.",
+     "It is only a convention of the Playground: $\\langle \\psi | f | \\pi \\rangle$ would mean the same thing."
+    ],
+    "answer": 2,
+    "explain": "In $g \\circ f$ (and in $g f |\\psi\\rangle$) the rightmost thing is applied first. The diagram puts first things lowest, the formula puts them rightmost: the same order, written two ways.",
+    "why": [
+     "In PQP time flows upwards: the state at the bottom happens first.",
+     "A bra comes first here because the effect happens last, not because of a rule about bras.",
+     null,
+     "The order matters: in general $\\langle \\psi | f | \\pi \\rangle$ is a different number (and f would be used the wrong way round)."
+    ]
    }
   ],
-  "ungraded": [
-   "why the formula reads right to left"
-  ]
+  "ungraded": []
  }
 }

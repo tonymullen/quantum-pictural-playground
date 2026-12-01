@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-141",
+   "id": "doc-159",
    "data": {
     "name": "Time reversed step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-42",
+    "ownerProof": "proof-46",
     "nodes": [
      {
-      "id": "node-415",
+      "id": "node-457",
       "typeKey": "identity",
       "x": 110,
       "y": 380,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-416",
+      "id": "node-458",
       "typeKey": "cup",
       "x": 220,
       "y": 380,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-417",
+      "id": "node-459",
       "typeKey": "cap",
       "x": 150,
       "y": 90,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-418",
+      "id": "node-460",
       "typeKey": "identity",
       "x": 270,
       "y": 120,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-419",
+      "id": "node-461",
       "typeKey": "morphism",
       "x": 190,
       "y": 290,
@@ -94,7 +94,7 @@
       }
      },
      {
-      "id": "node-420",
+      "id": "node-462",
       "typeKey": "morphism",
       "x": 190,
       "y": 190,
@@ -114,42 +114,42 @@
     ],
     "wires": [
      {
-      "id": "wire-246",
-      "fromNodeId": "node-415",
+      "id": "wire-252",
+      "fromNodeId": "node-457",
       "fromPort": 0,
-      "toNodeId": "node-417",
+      "toNodeId": "node-459",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-247",
-      "fromNodeId": "node-416",
+      "id": "wire-253",
+      "fromNodeId": "node-458",
       "fromPort": 0,
-      "toNodeId": "node-419",
+      "toNodeId": "node-461",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-248",
-      "fromNodeId": "node-419",
+      "id": "wire-254",
+      "fromNodeId": "node-461",
       "fromPort": 0,
-      "toNodeId": "node-420",
+      "toNodeId": "node-462",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-249",
-      "fromNodeId": "node-420",
+      "id": "wire-255",
+      "fromNodeId": "node-462",
       "fromPort": 0,
-      "toNodeId": "node-417",
+      "toNodeId": "node-459",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-250",
-      "fromNodeId": "node-416",
+      "id": "wire-256",
+      "fromNodeId": "node-458",
       "fromPort": 1,
-      "toNodeId": "node-418",
+      "toNodeId": "node-460",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -158,16 +158,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-142",
+   "id": "doc-160",
    "data": {
     "name": "Time reversed step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-42",
+    "ownerProof": "proof-46",
     "nodes": [
      {
-      "id": "node-421",
+      "id": "node-463",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -181,7 +181,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-422",
+      "id": "node-464",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -195,7 +195,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-423",
+      "id": "node-465",
       "typeKey": "morphism",
       "x": 200,
       "y": 200,
@@ -211,18 +211,18 @@
     ],
     "wires": [
      {
-      "id": "wire-251",
-      "fromNodeId": "node-421",
+      "id": "wire-257",
+      "fromNodeId": "node-463",
       "fromPort": 0,
-      "toNodeId": "node-422",
+      "toNodeId": "node-464",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-252",
-      "fromNodeId": "node-422",
+      "id": "wire-258",
+      "fromNodeId": "node-464",
       "fromPort": 0,
-      "toNodeId": "node-423",
+      "toNodeId": "node-465",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -231,19 +231,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-42",
+   "id": "proof-46",
    "data": {
     "name": "Time reversed",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-141",
+      "diagram": "doc-159",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-142",
+      "diagram": "doc-160",
       "relation": "=",
       "note": "",
       "source": null
@@ -268,9 +268,9 @@
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-42",
+     "proofId": "proof-46",
      "selected": 0
     }
    }
@@ -282,18 +282,50 @@
   "number": "4.6",
   "title": "As if time flows backwards",
   "level": 2,
-  "statement": "PQP §4.4.3: in the diagram below, read upwards, fᵀ comes after gᵀ; but following the wire, f is applied first, then g. Equation (4.65) says the whole thing is g ∘ f.\n\n- (a) Fill in the proof **Time reversed** from the snake with fᵀ and gᵀ to g ∘ f, sliding each box off the backwards part of the wire and naming the rules.\n- (b) PQP reads the left-hand side two ways: operationally (a cup creates two systems, a cap ends them) and logically (follow the wire). Which reading makes the result look like time travel, and what does PQP say stops a cap being used to send information back in time?",
-  "done": "The Exercise Area shows ✓ Solved, and you can answer (b).",
+  "statement": "PQP §4.4.3: in the diagram below, read upwards, fᵀ comes after gᵀ; but following the wire, f is applied first, then g. Equation (4.65) says the whole thing is g ∘ f.\n\n- (a) Fill in the proof **Time reversed** from the snake with fᵀ and gᵀ to g ∘ f, sliding each box off the backwards part of the wire and naming the rules.\n- (b) PQP reads the left-hand side two ways: operationally (a cup creates two systems, a cap ends them) and logically (follow the wire). Which reading makes the result look like time travel, and what does PQP say stops a cap being used to send information back in time? Answer below.",
+  "done": "The Exercise Area shows ✓ Solved, and you have answered (b).",
   "book": "textbook/ch04.html#ex-4-6",
   "checks": [
    {
     "kind": "goal",
     "proof": "Time reversed",
     "label": "(a) The proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(b) Which reading looks like time travel",
+    "question": "Which reading of the left-hand side makes the result look like time travel?",
+    "options": [
+     "Both: the diagram is a time machine either way.",
+     "The operational one: a cup makes two systems and a cap ends them, which is time travel.",
+     "The logical one: following the wire, it runs down through the backwards part, so f and g seem to happen going back in time.",
+     "Neither: both readings agree that nothing goes backwards."
+    ],
+    "answer": 2,
+    "explain": "Read operationally (bottom to top) nothing unusual happens: systems are made and ended. Following the wire, part of it runs backwards in time."
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(b) What stops time travel",
+    "question": "What stops a cap being used to send information back in time?",
+    "options": [
+     "A cap cannot be made to happen with certainty: in quantum theory it happens only with some probability, so it cannot be relied on to carry anything.",
+     "Cups and caps exist only in diagrams, not as real processes.",
+     "The snake is a plain wire, so nothing is carried at all.",
+     "The transposes fᵀ and gᵀ undo the time reversal."
+    ],
+    "answer": 0,
+    "explain": "PQP §4.4.3: a cap is something we can only hope for (like post-selection), so no message can be guaranteed to arrive in the past. Teleportation (§4.4.4) needs a phone call for the same reason.",
+    "why": [
+     null,
+     "Cups are real: the Bell state is one, up to a number.",
+     "The snake carries the state along the wire: that is exactly the worry.",
+     "The transposes are what the wire's direction makes of f and g; they do not stop anything."
+    ]
    }
   ],
-  "ungraded": [
-   "(b) the two readings, and what stops time travel"
-  ]
+  "ungraded": []
  }
 }

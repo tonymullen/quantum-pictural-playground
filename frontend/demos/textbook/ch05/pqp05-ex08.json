@@ -26,12 +26,15 @@
      "open",
      "open"
     ],
-    "columns": []
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
    }
   },
   {
    "kind": "diagram",
-   "id": "doc-231",
+   "id": "doc-395",
    "data": {
     "name": "COPY then XOR",
     "tensorOrder": "big-endian",
@@ -44,7 +47,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-232",
+   "id": "doc-396",
    "data": {
     "name": "Toffoli · diagram",
     "tensorOrder": "big-endian",
@@ -53,7 +56,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-619",
+      "id": "node-1264",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -67,7 +70,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-620",
+      "id": "node-1265",
       "typeKey": "identity",
       "x": 230,
       "y": 520,
@@ -81,7 +84,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-621",
+      "id": "node-1266",
       "typeKey": "identity",
       "x": 340,
       "y": 520,
@@ -118,7 +121,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-231",
+       "docId": "doc-395",
        "orientation": "pqp"
       }
      },
@@ -126,7 +129,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "doc-231",
+       "docId": "doc-395",
        "autoGenerate": false
       }
      }
@@ -140,7 +143,7 @@
   "number": "5.8",
   "title": "Logic gates as linear maps",
   "level": 2,
-  "statement": "PQP §5.3.4 turns a logic gate into a linear map by summing |output⟩⟨input| over its truth table. COPY is the Z spider with one input and two outputs; XOR is the X spider with two inputs and one output, times √2 (PQP Prop. 5.88).\n\n- (a) In **COPY then XOR**, build CNOT as equation (5.48) says: copy the first wire, then XOR one copy into the second. Add a number √2. Verify it in the Dirac editor against `\\operatorname{CNOT}`. *Adapted from PQP Exercise 5.86.*\n- (b) AND is not unitary and has no inverse (PQP p. 233; Exercise 5.83: a gate is unitary exactly when it is invertible). Going beyond PQP: in the circuit **Toffoli**, put controls on the first two wires and an X on the third. With the third wire starting at |0⟩, what does it end up holding? Check in the Numbers Editor that the gate is unitary.\n- (c) Why can’t a gate with fewer outputs than inputs be unitary?",
+  "statement": "PQP §5.3.4 turns a logic gate into a linear map by summing |output⟩⟨input| over its truth table. COPY is the Z spider with one input and two outputs; XOR is the X spider with two inputs and one output, times √2 (PQP Prop. 5.88).\n\n- (a) In **COPY then XOR**, build CNOT as equation (5.48) says: copy the first wire, then XOR one copy into the second. Add a number √2. Verify it in the Dirac editor against `\\operatorname{CNOT}`. *Adapted from PQP Exercise 5.86.*\n- (b) AND is not unitary and has no inverse (PQP p. 233; Exercise 5.83: a gate is unitary exactly when it is invertible). Going beyond PQP: in the circuit **Toffoli**, put controls on the first two wires and an X on the third. With the third wire starting at |0⟩, what does it end up holding? Answer below, and check in the Numbers Editor that the gate is unitary.\n- (c) Why can’t a gate with fewer outputs than inputs be unitary? Answer below.",
   "done": "Your COPY-then-XOR diagram is CNOT, and your Toffoli circuit is the Toffoli gate.",
   "book": "textbook/ch05.html#ex-5-8",
   "checks": [
@@ -163,11 +166,48 @@
     "doc": "Toffoli",
     "equals": "|0\\rangle\\langle 0| \\otimes I \\otimes I + |1\\rangle\\langle 1| \\otimes \\operatorname{CNOT}",
     "label": "(b) “Toffoli” is the Toffoli gate"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(b) What the third wire holds",
+    "question": "With inputs |x⟩, |y⟩ and |0⟩, what does the Toffoli gate's third wire end up holding?",
+    "options": [
+     "|x AND y⟩: it flips the 0 exactly when both controls are 1.",
+     "|x XOR y⟩.",
+     "|x OR y⟩.",
+     "|0⟩: the third wire is unchanged."
+    ],
+    "answer": 0,
+    "explain": "So Toffoli computes AND without throwing its inputs away: keeping x and y makes it reversible, and so unitary.",
+    "why": [
+     null,
+     "XOR is what CNOT gives; Toffoli needs both controls.",
+     "OR would flip it when either control is 1.",
+     "It is unchanged only when not both controls are 1."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) Fewer outputs than inputs",
+    "question": "Why can't a gate with fewer outputs than inputs be unitary?",
+    "options": [
+     "A unitary must have the same labels on its inputs and outputs.",
+     "A unitary has an inverse, so it cannot send two different inputs to the same output; but a map into fewer dimensions must send some non-zero state to 0, so it cannot be undone.",
+     "Its adjoint would have more outputs than inputs, which is not allowed.",
+     "It can be unitary, if it is normalised."
+    ],
+    "answer": 1,
+    "explain": "Counting dimensions: n inputs span 2ⁿ, fewer outputs span less, so some non-zero vector maps to 0 (rank–nullity). U†U = 1 forbids that: a unitary keeps every state's length.",
+    "why": [
+     "Labels do not matter; dimensions do.",
+     null,
+     "Adjoints with more outputs than inputs are fine: an isometry's adjoint is one.",
+     "Normalising rescales; it cannot add the dimensions that are missing."
+    ]
    }
   ],
-  "ungraded": [
-   "(b) what the third wire holds",
-   "(c) fewer outputs than inputs"
-  ]
+  "ungraded": []
  }
 }

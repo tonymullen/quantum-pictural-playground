@@ -24,6 +24,7 @@ import { DEMOS as SOFTWARE } from './demos/software.mjs';
 import CH03 from './textbook/ch03.mjs';
 import CH04 from './textbook/ch04.mjs';
 import CH05 from './textbook/ch05.mjs';
+import { withQuestions } from './textbook/questions.mjs';
 
 const CHAPTERS = [CH03, CH04, CH05];
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'demos');
@@ -36,6 +37,8 @@ function build(item, { file, folder, exercise = null, book = null, mayFail = [] 
   const check = where => {
     for (const p of DocumentStore.list('proof')) {
       if (mayFail.includes(p.name)) continue;
+      // a strict claim, a contradiction or a witness is the student's to prove (richProof checked what can be)
+      if (exercise && p.goal && (p.strict || p.form !== 'equation' || p.hypotheses.length)) continue;
       const r = p.checkAll();
       if (r.status === 'ok' || (r.status === 'empty' && exercise)) continue;
       throw new Error(`${where} "${item.name}": proof "${p.name}" does not check`
@@ -80,8 +83,8 @@ for (const ch of CHAPTERS) {
   ch.exercises.forEach((ex, k) => {
     const number = `${n}.${k + 1}`, id = `pqp${pad(n)}-ex${pad(k + 1)}`;
     const book = `textbook/${ch.page}#ex-${n}-${k + 1}`;
-    const exercise = { id, chapter: n, number, title: ex.title, level: ex.level, statement: ex.statement, done: ex.done, book,
-      ...(ex.checks ? { checks: ex.checks } : {}), ...(ex.ungraded ? { ungraded: ex.ungraded } : {}) };
+    const exercise = withQuestions({ id, chapter: n, number, title: ex.title, level: ex.level, statement: ex.statement, done: ex.done, book,
+      ...(ex.checks ? { checks: ex.checks } : {}), ...(ex.ungraded ? { ungraded: ex.ungraded } : {}) });
     add(build({ ...ex, id, name: `${number} ${ex.title}`, description: ex.summary }, {
       file: `${dir}/${id}.json`, folder: ['Textbook', chapterFolder, 'Exercises'], exercise, book, mayFail: ex.mayFail || [] }));
   });

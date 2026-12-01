@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-129",
+   "id": "doc-147",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-395",
+      "id": "node-437",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-396",
+      "id": "node-438",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -71,10 +71,10 @@
     ],
     "wires": [
      {
-      "id": "wire-228",
-      "fromNodeId": "node-395",
+      "id": "wire-234",
+      "fromNodeId": "node-437",
       "fromPort": 0,
-      "toNodeId": "node-396",
+      "toNodeId": "node-438",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -83,7 +83,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-130",
+   "id": "doc-148",
    "data": {
     "name": "Mᵀ",
     "tensorOrder": "big-endian",
@@ -96,7 +96,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-131",
+   "id": "doc-149",
    "data": {
     "name": "M†",
     "tensorOrder": "big-endian",
@@ -109,7 +109,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-132",
+   "id": "doc-150",
    "data": {
     "name": "M̄",
     "tensorOrder": "big-endian",
@@ -140,7 +140,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-129",
+       "docId": "doc-147",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -151,7 +151,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-129"
+       "docId": "doc-147"
       }
      }
     ]
@@ -164,7 +164,7 @@
   "number": "4.4",
   "title": "The quartet",
   "level": 1,
-  "statement": "A box M has the matrix shown in the **Numbers Editor**. PQP draws its transpose, adjoint and conjugate by turning the box over (p. 122): Mᵀ is M rotated (Def. 4.23), M† is M reflected top to bottom (§4.3.1), and M̄ is M reflected left to right (Def. 4.42).\n\n- (a) Copy M into each of the diagrams **Mᵀ**, **M†** and **M̄** (Cmd/Ctrl+C, Cmd/Ctrl+V), and turn it over with the inspector’s **ᵀ**, **†** and **‾** buttons.\n- (b) Look at each one in the Numbers Editor (choose it in its menu). Which matrix operation is each?\n- (c) PQP defines M̄ as (M†)ᵀ (Def. 4.42). What do you get if you press **†** and then **ᵀ** on the same box?",
+  "statement": "A box M has the matrix shown in the **Numbers Editor**. PQP draws its transpose, adjoint and conjugate by turning the box over (p. 122): Mᵀ is M rotated (Def. 4.23), M† is M reflected top to bottom (§4.3.1), and M̄ is M reflected left to right (Def. 4.42).\n\n- (a) Copy M into each of the diagrams **Mᵀ**, **M†** and **M̄** (Cmd/Ctrl+C, Cmd/Ctrl+V), and turn it over with the inspector’s **ᵀ**, **†** and **‾** buttons.\n- (b) Look at each one in the Numbers Editor (choose it in its menu). Which matrix operation is each? Answer below.\n- (c) PQP defines M̄ as (M†)ᵀ (Def. 4.42). What do you get if you press **†** and then **ᵀ** on the same box? Answer below.",
   "done": "Mᵀ, M† and M̄ are the transpose, adjoint and conjugate of M.",
   "book": "textbook/ch04.html#ex-4-4",
   "checks": [
@@ -188,11 +188,42 @@
     "of": "M",
     "op": "conjugate",
     "label": "(a) “M̄” is the conjugate of M"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(b) Which matrix operation each is",
+    "question": "Which matrix operation is each way of turning M over?",
+    "options": [
+     "ᵀ: the transpose; †: the complex conjugate; ‾: the conjugate transpose.",
+     "ᵀ: the transpose; †: the inverse; ‾: the complex conjugate.",
+     "ᵀ: the conjugate transpose; †: the transpose; ‾: the complex conjugate.",
+     "ᵀ (rotated): the transpose; † (top to bottom): the conjugate transpose; ‾ (left to right): the complex conjugate of every entry."
+    ],
+    "answer": 3,
+    "explain": "Rows and columns swap when inputs and outputs swap (ᵀ and †); † also conjugates, and ‾ conjugates without swapping."
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) † then ᵀ",
+    "question": "What do you get by pressing **†** and then **ᵀ** on the same box?",
+    "options": [
+     "M̄, the conjugate: reflecting top to bottom and then rotating is the same as reflecting left to right, and (M†)ᵀ = M̄.",
+     "M itself: the two undo each other.",
+     "M†: ᵀ does nothing after †.",
+     "Mᵀ: † does nothing before ᵀ."
+    ],
+    "answer": 0,
+    "explain": "Def. 4.42 defines M̄ = (M†)ᵀ, and the pictures agree: the two turns compose to the third.",
+    "why": [
+     null,
+     "† and ᵀ are different turns; only doing the same one twice undoes it.",
+     "ᵀ swaps rows and columns back, so the result differs from M† (unless M is symmetric).",
+     "† conjugates the entries, and ᵀ does not undo that."
+    ]
    }
   ],
-  "ungraded": [
-   "(b) which matrix operation each is",
-   "(c) † then ᵀ"
-  ]
+  "ungraded": []
  }
 }

@@ -7,7 +7,13 @@
  * It means exactly its definition: everything that works out numbers sees
  * through it (unfoldAll, used by diagramToIR), so a proof step that folds or
  * unfolds is an equality. Its legs come from its definition, so they cannot
- * be changed (nor the box flipped); unfold it to change what is inside.
+ * be changed; unfold it to change what is inside.
+ *
+ * A folded box can be turned over top to bottom (†): then it stands for the
+ * adjoint of what is folded into it, and unfolding it puts back its
+ * definition reflected top to bottom — PQP (4.28): the adjoint of a diagram
+ * is its mirror image, each piece turned over. (ᵀ and the conjugate also
+ * reverse the order of legs; for those, unfold the box first.)
  *
  *   foldRegion(doc, ids, label?) → the new box (the caller records the undo step)
  *   unfoldBox(doc, box)          → the nodes put back
@@ -15,6 +21,7 @@
  *                                  (at any depth) replaced by its definition
  */
 import { copyFragment, regionBoundary, replaceRegion } from './Fragment.js';
+import Phase from '../../core/Phase.js';
 
 const MAX_DEPTH = 32;
 
@@ -72,7 +79,8 @@ export function foldRegion(doc, ids, label) {
  */
 export function unfoldBox(doc, box, { squash = false } = {}) {
   if (!isFolded(box)) throw new Error('That is not a folded box');
-  let def = box.definition;
+  if (box.flip && box.flip.h) throw new Error('A folded box turned left to right cannot be unfolded: turn it back first');
+  let def = box.flip && box.flip.v ? adjointFragment(box.definition) : box.definition;
   if (squash) {
     const xs = def.nodes.map(n => n.x);
     const span = Math.max(...xs) - Math.min(...xs) + 60;          // + a node's width
@@ -105,4 +113,39 @@ export function unfoldAll(doc) {
     }
   }
   return { doc: copy, owner };
+}
+
+/** A spider's phase negated (the adjoint and the conjugate negate phases): "π/2" → "-π/2", "α+β" → "-(α+β)". */
+export function negatePhase(label) {
+  const t = String(label || '').trim();
+  if (!t || t === '0' || t === 'π') return t;
+  const p = Phase.parse(t);
+  if (p) return p.neg().toString();
+  if (/^-[^+\-]*$/.test(t)) return t.slice(1);
+  return /^[^+\-]*$/.test(t) ? `-${t}` : `-(${t})`;
+}
+
+/**
+ * A fragment reflected top to bottom: its adjoint (PQP 4.28). Each piece is
+ * turned over — a box gets †, a state becomes an effect and back, a cup a
+ * cap, a spider's phase is negated — the wires run the other way, and the
+ * fragment's inputs become its outputs. Throws for a piece with no adjoint
+ * drawn in the Playground (a discard).
+ */
+export function adjointFragment(frag) {
+  const SWAP_TYPE = { state: 'effect', effect: 'state', cup: 'cap', cap: 'cup' };
+  const nodes = frag.nodes.map(n => {
+    if (n.typeKey === 'discard') throw new Error('A discard has no adjoint drawn here: unfold the box first');
+    const m = { ...n, y: -n.y, inputs: n.outputs, outputs: n.inputs, portXOffsets: n.portXOffsets || null };
+    if (SWAP_TYPE[n.typeKey]) m.typeKey = SWAP_TYPE[n.typeKey];
+    if (['morphism', 'state', 'effect'].includes(n.typeKey)) {
+      const f = n.flip || {};
+      m.flip = { v: !f.v, h: !!f.h };
+    }
+    if (n.typeKey === 'z-spider' || n.typeKey === 'x-spider') m.label = negatePhase(n.label);
+    if (n.legThick) m.legThick = { in: [...(n.legThick.out || [])], out: [...(n.legThick.in || [])] };
+    return m;
+  });
+  const wires = frag.wires.map(w => ({ ...w, fromNodeId: w.toNodeId, fromPort: w.toPort, toNodeId: w.fromNodeId, toPort: w.fromPort }));
+  return { nodes, wires, inputs: frag.outputs.map(l => ({ ...l })), outputs: frag.inputs.map(l => ({ ...l })) };
 }

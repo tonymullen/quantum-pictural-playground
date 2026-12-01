@@ -6,7 +6,7 @@
  "summary": {
   "circuits": 4,
   "diagrams": 0,
-  "proofs": 0
+  "proofs": 1
  },
  "documents": [
   {
@@ -39,7 +39,10 @@
        "gate": "X"
       }
      ]
-    ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
    }
   },
   {
@@ -72,7 +75,10 @@
        "gate": "X"
       }
      ]
-    ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
    }
   },
   {
@@ -105,7 +111,10 @@
        "gate": "X"
       }
      ]
-    ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
    }
   },
   {
@@ -138,12 +147,15 @@
        "gate": "X"
       }
      ]
-    ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
    }
   },
   {
    "kind": "diagram",
-   "id": "doc-223",
+   "id": "doc-285",
    "data": {
     "name": "B₀ · diagram",
     "tensorOrder": "big-endian",
@@ -152,7 +164,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-571",
+      "id": "node-706",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -166,7 +178,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-572",
+      "id": "node-707",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -180,7 +192,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-573",
+      "id": "node-708",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -194,7 +206,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-574",
+      "id": "node-709",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -219,18 +231,18 @@
     ],
     "wires": [
      {
-      "id": "wire-338",
-      "fromNodeId": "node-571",
+      "id": "wire-394",
+      "fromNodeId": "node-706",
       "fromPort": 0,
-      "toNodeId": "node-572",
+      "toNodeId": "node-707",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-339",
-      "fromNodeId": "node-572",
+      "id": "wire-395",
+      "fromNodeId": "node-707",
       "fromPort": 1,
-      "toNodeId": "node-573",
+      "toNodeId": "node-708",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -239,7 +251,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-224",
+   "id": "doc-286",
    "data": {
     "name": "B₁ · diagram",
     "tensorOrder": "big-endian",
@@ -248,7 +260,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-575",
+      "id": "node-710",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -262,7 +274,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-576",
+      "id": "node-711",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -276,7 +288,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-577",
+      "id": "node-712",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -290,7 +302,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-578",
+      "id": "node-713",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -315,18 +327,18 @@
     ],
     "wires": [
      {
-      "id": "wire-340",
-      "fromNodeId": "node-575",
+      "id": "wire-396",
+      "fromNodeId": "node-710",
       "fromPort": 0,
-      "toNodeId": "node-576",
+      "toNodeId": "node-711",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-341",
-      "fromNodeId": "node-576",
+      "id": "wire-397",
+      "fromNodeId": "node-711",
       "fromPort": 1,
-      "toNodeId": "node-577",
+      "toNodeId": "node-712",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -335,7 +347,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-225",
+   "id": "doc-287",
    "data": {
     "name": "B₂ · diagram",
     "tensorOrder": "big-endian",
@@ -344,7 +356,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-579",
+      "id": "node-714",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -358,7 +370,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-580",
+      "id": "node-715",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -372,7 +384,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-581",
+      "id": "node-716",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -386,7 +398,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-582",
+      "id": "node-717",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -411,18 +423,18 @@
     ],
     "wires": [
      {
-      "id": "wire-342",
-      "fromNodeId": "node-579",
+      "id": "wire-398",
+      "fromNodeId": "node-714",
       "fromPort": 0,
-      "toNodeId": "node-580",
+      "toNodeId": "node-715",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-343",
-      "fromNodeId": "node-580",
+      "id": "wire-399",
+      "fromNodeId": "node-715",
       "fromPort": 1,
-      "toNodeId": "node-581",
+      "toNodeId": "node-716",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -431,7 +443,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-226",
+   "id": "doc-288",
    "data": {
     "name": "B₃ · diagram",
     "tensorOrder": "big-endian",
@@ -440,7 +452,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-583",
+      "id": "node-718",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -454,7 +466,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-584",
+      "id": "node-719",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -468,7 +480,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-585",
+      "id": "node-720",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -482,7 +494,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-586",
+      "id": "node-721",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -507,21 +519,450 @@
     ],
     "wires": [
      {
-      "id": "wire-344",
-      "fromNodeId": "node-583",
+      "id": "wire-400",
+      "fromNodeId": "node-718",
       "fromPort": 0,
-      "toNodeId": "node-584",
+      "toNodeId": "node-719",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-345",
-      "fromNodeId": "node-584",
+      "id": "wire-401",
+      "fromNodeId": "node-719",
       "fromPort": 1,
-      "toNodeId": "node-585",
+      "toNodeId": "node-720",
       "toPort": 1,
       "wireType": "qubit"
      }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-290",
+   "data": {
+    "name": "The Bell basis is orthonormal step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-68",
+    "nodes": [
+     {
+      "id": "node-728",
+      "typeKey": "state",
+      "x": 160,
+      "y": 360,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-729",
+      "typeKey": "state",
+      "x": 240,
+      "y": 360,
+      "label": "j",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-730",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 270,
+      "label": "U",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -0.7071067811865475,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-731",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 170,
+      "label": "U",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -0.7071067811865475,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     },
+     {
+      "id": "node-732",
+      "typeKey": "effect",
+      "x": 160,
+      "y": 80,
+      "label": "k",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-733",
+      "typeKey": "effect",
+      "x": 240,
+      "y": 80,
+      "label": "l",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-408",
+      "fromNodeId": "node-728",
+      "fromPort": 0,
+      "toNodeId": "node-730",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-409",
+      "fromNodeId": "node-729",
+      "fromPort": 0,
+      "toNodeId": "node-730",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-410",
+      "fromNodeId": "node-730",
+      "fromPort": 0,
+      "toNodeId": "node-731",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-411",
+      "fromNodeId": "node-730",
+      "fromPort": 1,
+      "toNodeId": "node-731",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-412",
+      "fromNodeId": "node-731",
+      "fromPort": 0,
+      "toNodeId": "node-732",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-413",
+      "fromNodeId": "node-731",
+      "fromPort": 1,
+      "toNodeId": "node-733",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-292",
+   "data": {
+    "name": "The Bell basis is orthonormal step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-68",
+    "nodes": [
+     {
+      "id": "node-738",
+      "typeKey": "state",
+      "x": 160,
+      "y": 300,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-739",
+      "typeKey": "state",
+      "x": 240,
+      "y": 300,
+      "label": "j",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-740",
+      "typeKey": "effect",
+      "x": 160,
+      "y": 160,
+      "label": "k",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-741",
+      "typeKey": "effect",
+      "x": 240,
+      "y": 160,
+      "label": "l",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-416",
+      "fromNodeId": "node-738",
+      "fromPort": 0,
+      "toNodeId": "node-740",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-417",
+      "fromNodeId": "node-739",
+      "fromPort": 0,
+      "toNodeId": "node-741",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-68",
+   "data": {
+    "name": "The Bell basis is orthonormal",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-290",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-292",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "equation",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-290",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-292",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "forAll": [
+     "i",
+     "j",
+     "k",
+     "l"
     ]
    }
   }
@@ -549,11 +990,26 @@
       }
      },
      {
-      "type": "leaf",
-      "editorType": "Numbers Editor",
-      "state": {
-       "docId": "circ-6"
-      }
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-6"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Proof Editor",
+        "state": {
+         "proofId": "proof-68",
+         "selected": 0
+        }
+       }
+      ]
      }
     ]
    }
@@ -565,8 +1021,8 @@
   "number": "5.7",
   "title": "The Bell basis from a circuit",
   "level": 2,
-  "statement": "PQP (5.50) numbers the **Bell basis** $B_0 = \\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$, $B_1 = \\tfrac{1}{\\sqrt2}(|01\\rangle + |10\\rangle)$, $B_2 = \\tfrac{1}{\\sqrt2}(|00\\rangle - |11\\rangle)$, $B_3 = \\tfrac{1}{\\sqrt2}(|01\\rangle - |10\\rangle)$. (Many books order them Φ⁺, Φ⁻, Ψ⁺, Ψ⁻; PQP’s B₁ is Ψ⁺ and B₂ is Φ⁻.)\n\n- (a) The four circuits **B₀** … **B₃** each apply H to the top wire, then CNOT. Choose each one’s starting state (the pickers on the left) so that it makes the Bell state with its number. *Adapted from PQP Exercise 5.97.*\n- (b) Why are the four orthonormal? Use that the circuit is unitary, and PQP Proposition 5.38.\n- (c) B₀ is the cup times a number. Which number?",
-  "done": "Each circuit makes its Bell state.",
+  "statement": "PQP (5.50) numbers the **Bell basis** $B_0 = \\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$, $B_1 = \\tfrac{1}{\\sqrt2}(|01\\rangle + |10\\rangle)$, $B_2 = \\tfrac{1}{\\sqrt2}(|00\\rangle - |11\\rangle)$, $B_3 = \\tfrac{1}{\\sqrt2}(|01\\rangle - |10\\rangle)$. (Many books order them Φ⁺, Φ⁻, Ψ⁺, Ψ⁻; PQP’s B₁ is Ψ⁺ and B₂ is Φ⁻.)\n\n- (a) The four circuits **B₀** … **B₃** each apply H to the top wire, then CNOT. Choose each one’s starting state (the pickers on the left) so that it makes the Bell state with its number. *Adapted from PQP Exercise 5.97.*\n- (b) Why are the four orthonormal? Prove it in the proof **The Bell basis is orthonormal**: U is the circuit (H on the top wire, then CNOT) as one box, and the claim is ⟨kl| U† U |ij⟩ = ⟨kl|ij⟩ for every i, j, k, l — the proof checks each step for all sixteen values (for all i, j, k, l). Use that the circuit is unitary, and PQP Proposition 5.38.\n- (c) B₀ is the cup times a number. Which number? Answer below.",
+  "done": "Each circuit makes its Bell state, and the proof of (b) is solved.",
   "book": "textbook/ch05.html#ex-5-7",
   "checks": [
    {
@@ -592,11 +1048,33 @@
     "doc": "B₃",
     "equals": "\\frac{1}{\\sqrt{2}}(|01\\rangle - |10\\rangle)",
     "label": "(a) B₃"
+   },
+   {
+    "kind": "goal",
+    "proof": "The Bell basis is orthonormal",
+    "label": "(b) ⟨B_kl|B_ij⟩ = ⟨kl|ij⟩ for all i, j, k, l: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) B₀ and the cup",
+    "question": "B₀ is the cup times a number. Which number?",
+    "options": [
+     "$\\sqrt2$",
+     "1",
+     "$1/\\sqrt2$",
+     "$1/2$"
+    ],
+    "answer": 2,
+    "explain": "The cup is |00⟩ + |11⟩, unnormalised (length √2); B₀ = (|00⟩ + |11⟩)/√2 is the cup normalised.",
+    "why": [
+     "That makes the cup longer, not normalised: B₀ has length 1.",
+     "PQP's cup is unnormalised, so it is not B₀ itself.",
+     null,
+     "The cup has length √2, so it takes 1/√2, not 1/2."
+    ]
    }
   ],
-  "ungraded": [
-   "(b) why they are orthonormal",
-   "(c) B₀ and the cup"
-  ]
+  "ungraded": []
  }
 }

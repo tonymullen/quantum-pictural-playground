@@ -7,8 +7,22 @@
  * cup is |00⟩ + |11⟩, so they hold exactly here too.
  */
 import {
-  add, wire, proof, goalProof, diagram, leaf, split, withExercise, NT, Tensor,
+  add, wire, proof, goalProof, richProof, diagram, leaf, split, withExercise, NT, Tensor,
 } from '../demo-kit.mjs';
+import { foldRegion } from '../../js/editors/DiagramEditor/Fold.js';
+
+/** (g† ∘ g)†: g, then g turned over, folded into one box and the box turned over (PQP 4.28) — and g† ∘ g itself. */
+const daggerOfGdg = (label, tensor) => d => {
+  const i = inWire(d, 200, 340), a = add(d, NT.MORPHISM, 200, 260, { label, tensor }), b = add(d, NT.MORPHISM, 200, 160, { label, tensor });
+  d.flipNode(b, 'adj'); wire(d, i, 0, a, 0); wire(d, a, 0, b, 0);
+  const f = foldRegion(d, [a.id, b.id], `${label}†${label}`);
+  d.flipNode(f, 'adj');
+};
+const gdg = (label, tensor) => d => {
+  const i = inWire(d, 200, 340), a = add(d, NT.MORPHISM, 200, 260, { label, tensor }), b = add(d, NT.MORPHISM, 200, 160, { label, tensor });
+  d.flipNode(b, 'adj'); wire(d, i, 0, a, 0); wire(d, a, 0, b, 0);
+};
+export { daggerOfGdg, gdg };
 
 /* ---------------- Little diagrams ---------------- */
 
@@ -113,7 +127,7 @@ demos.push({
     diagram('The quartet', quartet('f'));
     return split('horizontal', 0.5,
       leaf('Diagram Editor', { docId: sn.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Diagram Equation Editor', { proofId: sl.id, selected: 1 }));
+      leaf('Proof Editor', { proofId: sl.id, selected: 1 }));
   },
 });
 
@@ -132,7 +146,7 @@ demos.push({
     ]);
     const tr = diagram('tr(f)', traceOf(['f']));
     return split('horizontal', 0.5,
-      leaf('Diagram Equation Editor', { proofId: tp.id, selected: 0 }),
+      leaf('Proof Editor', { proofId: tp.id, selected: 0 }),
       leaf('Diagram Editor', { docId: tr.id, orientation: 'pqp', view: { fitted: true } }));
   },
 });
@@ -154,7 +168,7 @@ demos.push({
     return split('horizontal', 0.5,
       split('vertical', 0.5, leaf('Diagram Editor', { docId: q.id, orientation: 'pqp', view: { fitted: true } }),
         leaf('Numbers Editor', { docId: q.id })),
-      leaf('Diagram Equation Editor', { proofId: uu.id, selected: 0 }));
+      leaf('Proof Editor', { proofId: uu.id, selected: 0 }));
   },
 });
 
@@ -173,7 +187,7 @@ demos.push({
     return split('horizontal', 0.5,
       split('vertical', 0.45, leaf('Diagram Editor', { docId: cup.id, orientation: 'pqp', view: { fitted: true } }),
         leaf('Numbers Editor', { docId: cup.id })),
-      leaf('Diagram Equation Editor', { proofId: tl.id, selected: 0 }));
+      leaf('Proof Editor', { proofId: tl.id, selected: 0 }));
   },
 });
 
@@ -199,7 +213,7 @@ exercises.push({
     const p = goalProof('A curl is a wire', { build: curl }, { build: plainWire });
     return withExercise(split('vertical', 0.45,
       leaf('Diagram Editor', { docId: sn.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 })));
+      leaf('Proof Editor', { proofId: p.id, selected: 0 })));
   },
 });
 
@@ -224,7 +238,7 @@ exercises.push({
     const p = goalProof('Bend and unbend', { build: fOnWire('f') }, { build: fOnWire('f') });
     return withExercise(split('vertical', 0.45,
       leaf('Diagram Editor', { docId: st.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 })));
+      leaf('Proof Editor', { proofId: p.id, selected: 0 })));
   },
 });
 
@@ -247,7 +261,7 @@ exercises.push({
   build() {
     const p = goalProof('Sliding round a cap — PQP’s way', { build: capWith(true) }, { build: capWith(false, 'T') });
     goalProof('Sliding round a cap — one click', { build: capWith(true) }, { build: capWith(false, 'T') });
-    return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }));
+    return withExercise(leaf('Proof Editor', { proofId: p.id, selected: 0 }));
   },
 });
 
@@ -293,7 +307,7 @@ exercises.push({
   ungraded: ['why the trace cannot tell them apart'],
   build() {
     const p = goalProof('tr(g∘f) = tr(f∘g)', { build: traceOf(['f', 'g']) }, { build: traceOf(['g', 'f']) });
-    return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }));
+    return withExercise(leaf('Proof Editor', { proofId: p.id, selected: 0 }));
   },
 });
 
@@ -312,7 +326,7 @@ exercises.push({
   ungraded: ['(b) the two readings, and what stops time travel'],
   build() {
     const p = goalProof('Time reversed', { build: timeReversed }, { build: column(['f', 'g']) });
-    return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }));
+    return withExercise(leaf('Proof Editor', { proofId: p.id, selected: 0 }));
   },
 });
 
@@ -323,21 +337,25 @@ exercises.push({
   statement: 'PQP Definition 4.60: a process is **positive** if it is g† ∘ g for some g. Proposition 4.61: every '
     + 'positive process is self-adjoint. The box g here has numbers in it.\n\n'
     + '- (a) In the diagram **g†∘g**, build g† ∘ g: g first, then g turned over top to bottom (**†**). In the Numbers Editor, check that it is self-adjoint and positive, and look at its eigenvalues.\n'
-    + '- (b) Why is g† ∘ g self-adjoint, from the picture alone? (What does † do to a diagram, PQP (4.28)?)\n'
+    + '- (b) Why is g† ∘ g self-adjoint, from the picture alone? Prove it in the proof **g†∘g is self-adjoint**. Its first diagram is (g† ∘ g)†: g† ∘ g folded into a box, and the box turned over (†). What does † do to a diagram, PQP (4.28)? (Unfold the box.) The proof is *strict*: it holds in every process theory, so each step is checked picture for picture, with no numbers.\n'
     + '- (c) In the diagram **A projector**, build |+⟩⟨+|: the effect + (a state labelled + turned over with **†**) below the state +. PQP (4.52): for a normalised state ψ, ψ ∘ ψ† is a projector. Check it in the Numbers Editor.\n'
     + '- (d) Is g itself positive? Can you tell from its matrix entries?',
-  done: 'The Numbers Editor shows g†∘g as positive, and the projector as a projector.',
+  done: 'The Numbers Editor shows g†∘g as positive and the projector as a projector, and the proof of (b) is solved.',
   checks: [
     { kind: 'matrix', doc: 'g†∘g', is: ['selfAdjoint', 'positive'], nodes: { morphism: ['g', 'g'] }, label: '(a) “g†∘g” is built from g twice, and is positive' },
     { kind: 'matrix', doc: 'A projector', is: ['projector'], rank: 1, label: '(c) “A projector” is a projector onto one state (rank 1)' },
+    { kind: 'goal', proof: 'g†∘g is self-adjoint', label: '(b) g†∘g is self-adjoint: the proof is solved' },
   ],
-  ungraded: ['(b) why the picture is self-adjoint', '(d) whether g is positive'],
+  ungraded: ['(d) whether g is positive'],
   build() {
     const g = diagram('g', d => { const i = inWire(d, 200, 320), b = box(d, 'g', 200, 220, null, G); wire(d, i, 0, b, 0); });
     diagram('g†∘g', () => {}); diagram('A projector', () => {});
-    return withExercise(split('vertical', 0.5,
-      leaf('Diagram Editor', { docId: g.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Numbers Editor', { docId: g.id })));
+    const p = richProof('g†∘g is self-adjoint', { strict: true, given: daggerOfGdg('g', G), goal: gdg('g', G) });
+    return withExercise(split('vertical', 0.45,
+      leaf('Proof Editor', { proofId: p.id, selected: 0 }),
+      split('horizontal', 0.5,
+        leaf('Diagram Editor', { docId: g.id, orientation: 'pqp', view: { fitted: true } }),
+        leaf('Numbers Editor', { docId: g.id }))));
   },
 });
 
@@ -350,13 +368,14 @@ exercises.push({
     + 'U and V are unitary (see **Assume** at the top of the editor).\n\n'
     + '- (a) **(V∘U)† ∘ (V∘U) = 1**: prove it, cancelling one pair of boxes at a time (one diagram of your own in between, a rule named on each step). What does † do to V ∘ U?\n'
     + '- (b) **(U⊗V)† ∘ (U⊗V) = 1**: prove it.\n'
-    + '- (c) Unitarity needs the other equation too, U ∘ U† = 1. Why is it the same proof turned upside down? *Adapted from PQP Proposition 4.57.*',
-  done: 'The Exercise Area shows ✓ Solved for both proofs.',
+    + '- (c) Unitarity needs the other equation too: **(V∘U) ∘ (V∘U)† = 1**. It is proof (a) turned upside down, with its boxes renamed, so prove it without drawing a step: ＋ Line… → *From another proof, renamed*. Which renaming turns (a) into this? *Adapted from PQP Proposition 4.57.*',
+  done: 'The Exercise Area shows ✓ Solved for all three proofs.',
   checks: [
     { kind: 'goal', proof: '(V∘U)† ∘ (V∘U) = 1', label: '(a) is solved' },
     { kind: 'goal', proof: '(U⊗V)† ∘ (U⊗V) = 1', label: '(b) is solved' },
+    { kind: 'goal', proof: '(V∘U) ∘ (V∘U)† = 1', label: '(c) is solved, from (a) renamed' },
   ],
-  ungraded: ['(c) the other equation'],
+  ungraded: [],
   build() {
     const a = { U: 'unitary', V: 'unitary' };
     const p = goalProof('(V∘U)† ∘ (V∘U) = 1', { build: column(['U', 'V', ['V', 'adj'], ['U', 'adj']]) }, { build: plainWire }, { assumptions: a });
@@ -365,7 +384,8 @@ exercises.push({
       const u = box(d, 'U', 150, 260), u2 = box(d, 'U', 150, 160, 'adj'), v = box(d, 'V', 250, 260), v2 = box(d, 'V', 250, 160, 'adj');
       wire(d, l, 0, u, 0); wire(d, u, 0, u2, 0); wire(d, r, 0, v, 0); wire(d, v, 0, v2, 0); } },
     { build: d => { inWire(d, 150, 250); inWire(d, 250, 250); } }, { assumptions: a });
-    return withExercise(leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }));
+    richProof('(V∘U) ∘ (V∘U)† = 1', { given: column([['V', 'adj'], ['U', 'adj'], 'U', 'V']), goal: plainWire, assumptions: a });
+    return withExercise(leaf('Proof Editor', { proofId: p.id, selected: 0 }));
   },
 });
 
@@ -380,17 +400,30 @@ exercises.push({
     + '- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Three rules, so two diagrams of your own in between: slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming the rule on each step.\n'
     + '- (b) PQP calls one way of avoiding the fix *post-selection*. What is it, and why does PQP call it wasteful?\n'
     + '- (c) Write the diagram as a formula with ⊗ and ∘ (*adapted from PQP Exercise 4.90*), and check it in the Dirac editor.\n'
-    + '- (d) Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light?',
+    + '- (d) Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light? Answer the question below.',
   done: 'The Exercise Area shows ✓ Solved, and you have answered (b)–(d).',
   checks: [
     { kind: 'goal', proof: 'Teleportation with a fix', label: '(a) The proof is solved, in at least two steps' },
+    { kind: 'choice', id: 'p1', label: '(d) Why the phone call matters',
+      question: 'Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light?',
+      options: [
+        'The call carries ψ itself, so ψ travels at the speed of the call.',
+        'Without the call Bob cannot tell which error U to undo. Averaged over the errors Aleks might have got, Bob’s qubit is in the same state whatever ψ is, so nothing about ψ reaches him before the call does — and the call is no faster than light.',
+        'Bob needs the call only to know when the cup was made; ψ itself reaches him at once.',
+        'Without the call Bob still gets ψ, but only one time in four, so a little information does travel faster than light.',
+      ],
+      answer: 1,
+      explain: 'Teleportation uses the shared cup and a classical message. Until the message (which error) arrives, what Bob holds does not depend on ψ at all, so no signal goes faster than the message.',
+      why: ['The call carries two bits (which error), not ψ: a qubit state takes infinitely many numbers to describe.', null,
+        'The cup was shared beforehand; the call is about which error happened.',
+        'Without the fix Bob does not get ψ even sometimes, in a way he can recognise: averaged over the errors his qubit does not depend on ψ.'] },
   ],
-  ungraded: ['(b) post-selection', '(c) the formula', '(d) why the phone call matters'],
+  ungraded: ['(b) post-selection', '(c) the formula'],
   build() {
     const p = goalProof('Teleportation with a fix', { build: teleport() }, { build: stateOnWire }, { minSteps: 2, assumptions: { U: 'unitary' } });
     const t = diagram('Teleportation', teleport());
     return withExercise(split('vertical', 0.55,
-      leaf('Diagram Equation Editor', { proofId: p.id, selected: 0 }),
+      leaf('Proof Editor', { proofId: p.id, selected: 0 }),
       leaf('Dirac Formula Editor', { docId: t.id, autoGenerate: false })));
   },
 });
@@ -402,22 +435,31 @@ exercises.push({
   statement: 'A state of two wires is **⊗-separable** if it is two states side by side (PQP Def. 4.2). PQP '
     + 'Proposition 4.74: if the cup were separable, every process would be ∘-separable, a state after an effect, '
     + 'so “nothing ever happens” (Remark 4.7).\n\n'
-    + '- (a) Prove Proposition 4.74 on paper: suppose the cup is ψ₁ ⊗ ψ₂, and use the snake (4.8) on a box f.\n'
+    + '- (a) Prove Proposition 4.74 in the proof **The cup is not separable**, by contradiction: suppose the cup is ψ₁ ⊗ ψ₂ (H₁, at the top of the Proof Editor), and reach an equation that cannot hold (the premise beside it says which). The proof is *strict*: every step is a rule of every process theory, applied with the Playground. Start from the plain wire and put a snake in it (Y).\n'
     + '- (b) In the diagram **A product state**, put two states side by side (any labels with numbers: 0, 1, +, −). In the Numbers Editor, under **Entanglement**, it has one Schmidt coefficient. The cup has two.\n'
-    + '- (c) In the diagram **The state of a unitary**, bend a unitary’s input with a cup: a cup with an H box (or X) on one leg. PQP calls such states maximally non-separable (Def. 4.80). Check that it has two Schmidt coefficients too.\n'
+    + '- (c) In the diagram **The state of a unitary**, bend a unitary’s input with a cup: a cup with a unitary on one leg — the Hadamard (the yellow square), or an X (a red spider with phase π). A spider with no phase won’t do: on a wire it is a plain wire, so you would have the cup again. PQP calls such states maximally non-separable (Def. 4.80). Check that it has two Schmidt coefficients too.\n'
     + '- (d) “The cup’s matrix has rank 2”: which matrix? (Its four amplitudes as a column have rank 1.)',
-  done: 'You have the proof of (a), and the Numbers Editor shows the Schmidt ranks in (b) and (c).',
+  done: 'The proof of (a) is solved, and the Numbers Editor shows the Schmidt ranks in (b) and (c).',
   checks: [
     { kind: 'matrix', doc: 'A product state', schmidtRank: 1, label: '(b) “A product state” is a separable state of two wires' },
     { kind: 'matrix', doc: 'The state of a unitary', schmidtRank: 2, notEqual: 'The cup', nodes: { cup: [''] }, label: '(c) “The state of a unitary” is a cup with a box on one leg, and not separable' },
+    { kind: 'goal', proof: 'The cup is not separable', label: '(a) The contradiction is reached' },
   ],
-  ungraded: ['(a) the proof', '(d) which matrix has rank 2'],
+  ungraded: ['(d) which matrix has rank 2'],
   build() {
     const cup = diagram('The cup', d => add(d, NT.CUP, 200, 240));
     diagram('A product state', () => {}); diagram('The state of a unitary', () => {});
+    const p = richProof('The cup is not separable', {
+      form: 'contradiction', strict: true, given: plainWire,
+      hypotheses: [[d => add(d, NT.CUP, 200, 240), d => { add(d, NT.STATE, 170, 240, { label: 'ψ₁' }); add(d, NT.STATE, 230, 240, { label: 'ψ₂' }); }]],
+      premises: [{ name: 'Something happens (Remark 4.7)', text: 'the plain wire is not an effect followed by a state: if it were, every process would be ∘-separable, and nothing could ever happen',
+        lhs: plainWire, rhs: d => { add(d, NT.EFFECT, 170, 280, { label: 'e' }); add(d, NT.STATE, 230, 160, { label: 's' }); } }],
+    });
     return withExercise(split('vertical', 0.5,
-      leaf('Diagram Editor', { docId: cup.id, orientation: 'pqp', view: { fitted: true } }),
-      leaf('Numbers Editor', { docId: cup.id })));
+      leaf('Proof Editor', { proofId: p.id, selected: 0 }),
+      split('horizontal', 0.5,
+        leaf('Diagram Editor', { docId: cup.id, orientation: 'pqp', view: { fitted: true } }),
+        leaf('Numbers Editor', { docId: cup.id }))));
   },
 });
 

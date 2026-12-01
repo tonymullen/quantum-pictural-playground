@@ -19,6 +19,7 @@ import EquationEditor from './editors/EquationEditor/EquationEditor.js';
 import NumbersView from './editors/NumbersView/NumbersView.js';
 import AmplitudeViewer from './editors/AmplitudeViewer/AmplitudeViewer.js';
 import ExportEditor from './editors/ExportEditor/ExportEditor.js';
+import RuleReference from './editors/RuleReference/RuleReference.js';
 import { shareURL, decodeWorkbook, sharedFromHash } from './workbooks/ShareLink.js';
 import { openShareDialog } from './ui/ShareDialog.js';
 import WorkbookBrowser from './editors/WorkbookBrowser/WorkbookBrowser.js';
@@ -37,6 +38,7 @@ EditorRegistry.register(EquationEditor);
 EditorRegistry.register(NumbersView);
 EditorRegistry.register(AmplitudeViewer);
 EditorRegistry.register(ExportEditor);
+EditorRegistry.register(RuleReference);
 EditorRegistry.register(WorkbookBrowser);
 EditorRegistry.register(ExercisePanel);
 EditorRegistry.register(ClassesPanel);
@@ -144,6 +146,19 @@ window.addEventListener('qpp:export', e => {
   layout.splitArea(from.id, 'horizontal', 0.6);
   const added = [...layout.areas.values()].find(a => !before.has(a.id));
   if (added) added.setEditorType(ExportEditor.typeName);
+});
+
+/** A proof step's 📖: show the Rule Reference — the one open, or a new one beside the Proof Editor. */
+window.addEventListener('qpp:open-rules', e => {
+  const areas = [...layout.areas.values()];
+  if (areas.some(a => a.editorType === RuleReference.typeName)) return;
+  const owner = e.detail && e.detail.owner;
+  const from = areas.find(a => owner && a.editorInstance === owner) || layout.focusedArea();
+  if (!from) return;
+  const before = new Set(layout.areas.keys());
+  layout.splitArea(from.id, 'horizontal', 0.62);
+  const added = [...layout.areas.values()].find(a => !before.has(a.id));
+  if (added) added.setEditorType(RuleReference.typeName);
 });
 
 /** Save in place, or — for a demo or a new workbook — ask for a name in the browser. */

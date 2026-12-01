@@ -40,6 +40,7 @@ export const CHECK_KINDS = {
   matrix: { menu: 'A diagram’s matrix has properties', label: c => `“${c.doc || '…'}” has the properties asked for` },
   circuit: { menu: 'A circuit has gates in it', label: c => `The circuit “${c.doc || '…'}” has gates in it` },
   newProof: { menu: 'A new proof of the student’s own', label: () => 'A proof of your own that checks' },
+  choice: { menu: 'A multiple-choice question', label: c => `Question: ${(c.question || '…').replace(/\s+/g, ' ').slice(0, 48)}${(c.question || '').length > 48 ? '…' : ''}` },
 };
 
 /** Matrix properties the 'matrix' check can ask for (ExerciseGrader / LinAlg names). */
@@ -56,7 +57,7 @@ export function newDraft(title = '') {
  * becomes its starter.
  */
 export function draftFrom(ex, starter = null) {
-  const { id, number, book, chapter, className, ...rest } = JSON.parse(JSON.stringify(ex));   // eslint-disable-line no-unused-vars
+  const { id, number, book, chapter, className, answers, ...rest } = JSON.parse(JSON.stringify(ex));   // eslint-disable-line no-unused-vars
   return { ...newDraft(), ...rest, title: rest.title || '', draft: true, starter, assigned: [] };
 }
 
@@ -73,6 +74,7 @@ export function newCheck(kind, docs) {
     case 'matrix': c = { kind, doc: anyDiagram, is: [] }; break;
     case 'circuit': c = { kind, doc: first('circuit'), minColumns: 1 }; break;
     case 'newProof': c = { kind, exclude: docs.filter(d => d.kind === 'proof').map(d => d.name), symbolic: false }; break;
+    case 'choice': c = { kind, id: `q${Math.random().toString(36).slice(2, 8)}`, question: '', options: ['', ''], answer: 0, explain: '' }; break;
     default: throw new Error(`Unknown check ${kind}`);
   }
   return { ...c, label: CHECK_KINDS[kind].label(c) };
