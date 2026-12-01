@@ -208,6 +208,19 @@ server; every path in the app is relative. For local work, serve `frontend/`
 with your own server, e.g. `cd frontend && python3 -m http.server 8000`, and
 open **http://localhost:8000**. It must be served over HTTP (not `file://`).
 
+**Before deploying, run `node frontend/tools/stamp-assets.mjs`** (and commit the result). It stamps each
+stylesheet and the entry script in `index.html` with a hash of its contents (`css/main.css?v=3f9c2a1b`), so a
+server, proxy or CDN that caches by URL can't keep serving an old stylesheet after a deploy — clearing the
+browser's cache doesn't clear theirs. The JavaScript modules that `app.js` imports are not stamped, so serve
+`.html`, `.js` and `.css` with `Cache-Control: no-cache` (the browser checks back, and gets `304 Not Modified`
+when nothing changed), or keep cache lifetimes short. On Apache (`public_html`), for example, in `.htaccess`:
+
+```apache
+<FilesMatch "\.(html|js|css|json)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+```
+
 Set where the backend is in **`frontend/config.js`** (`apiBase`). With no
 backend, My Workbooks is kept in the visitor's browser; on `localhost` the app
 tries `http://localhost:8080/api` by default.
