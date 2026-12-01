@@ -135,6 +135,16 @@ function bypass(doc, n) {
 
 const RULES = [
   {
+    // PQP Def. 4.23 / §4.2.3: a state bent round a cap is its transpose, an effect (and the other way round)
+    id: 'bend', name: 'Bend round a cap (transpose)', ref: 'a state bent round a cap is its transpose, an effect; an effect bent round a cup is a state (PQP Def. 4.23)',
+    match(doc, sel) {
+      const n = sel.length === 1 && sel[0];
+      const opt = n && typeof doc.slideOptions === 'function' && doc.slideOptions(n).find(o => o.bend);
+      return opt ? { n, opt } : null;
+    },
+    apply(doc, { n, opt }) { return { nodes: [doc.slide(n, opt)] }; },
+  },
+  {
     id: 'fuse', name: 'Fuse spiders', ref: 'spider fusion (PQP 8.1)',
     match(doc, sel) {
       const pair = (a, b) => a && b && a !== b && isSpider(a) && a.type === b.type && !!a.thick === !!b.thick && wireBetween(doc, a, b).length > 0;
@@ -402,6 +412,7 @@ export function rulesFor(doc, ids) {
     const ctx = r.match(doc, sel);
     if (!ctx) continue;
     const name = r.id === 'colour' && ctx.back ? 'Colour change (remove the H’s)'
+      : r.id === 'bend' && ctx.opt.via.type.key === 'cup' ? 'Bend round a cup (transpose)'
       : r.id === 'identity-region' && ctx.because.length ? `${r.name} (${ctx.because.join(', ')})` : r.name;
     out.push({ id: r.id, name, ref: r.ref, ctx });
   }

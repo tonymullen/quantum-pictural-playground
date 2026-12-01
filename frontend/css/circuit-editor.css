@@ -150,3 +150,12 @@
 .circuit-stage svg .cw-cont { fill: none; stroke: #8fb4d9; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .circuit-qubit-label.cont { opacity: 0.7; font-style: italic; }
 .circuit-group-bracket.cont { border-style: dashed; border-top: none; }
+/* QFT / QFT†: a group that can be resized */
+.cg-macro { background: #4a6f8f; padding: 0 4px; font-size: 11px; }
+.cg-group-grip { position: absolute; left: 50%; bottom: -5px; width: 22px; height: 8px; margin-left: -11px; border-radius: 4px;
+  background: #8fb4d9; border: 1px solid #1e1e1e; cursor: ns-resize; }
+.cg-group-grip:hover { background: #cfe3f5; }
+.circuit-resize-preview { position: absolute; z-index: 4; pointer-events: none; border: 2px dashed var(--accent); border-radius: 5px; box-sizing: border-box;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; font-size: 11px; color: var(--text-bright); background: rgba(79, 193, 255, 0.08); }
+.circuit-macro-size { display: inline-flex; align-items: center; gap: 4px; }
+.circuit-macro-n { min-width: 14px; text-align: center; font-weight: 600; }

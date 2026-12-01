@@ -93,14 +93,24 @@ export function irToDirac(ir) {
   const wrap = p => (p.isSum && (parts.length > 1 || !prefactorIsOne || symbolicPre.length)) ? `(${p.latex})` : p.latex;
   // A ket beside a bra is written |ψ⟩⟨π| (the outer product, PQP §3.4.4 D4), not |ψ⟩ ⊗ ⟨π|
   const join = strs => strs.reduce((acc, t, k) => (k === 0 ? t
-    : acc + (/\\rangle\}*$/.test(acc) && /^(\\htmlData\{qpp=\d+\}\{)?\\langle/.test(t) ? ' ' : ' \\otimes ') + t), '');
+    : acc + (/\\rangle\}*$/.test(acc) && /^(\\htmlData\{qpp=\d+\}\{)*\\langle/.test(t) ? ' ' : ' \\otimes ') + t), '');
   const symPre = symbolicPre.map(p => (p.isSum ? `(${p.latex})` : p.latex)).join(' ');
   const combined = (symPre && parts.length ? symPre + ' ' : symPre) + join(parts.map(wrap));
   // The same expression with each ⊗ factor tagged (KaTeX \htmlData), and what each tag points at
   const all = [...symbolicPre, ...parts];
   const links = all.map(p => ({ nodeIds: p.nodeIds || [] }));
-  const annotatedParts = (symbolicPre.length ? symbolicPre.map((p, k) => `\\htmlData{qpp=${k}}{${p.isSum ? `(${p.latex})` : p.latex}}`).join(' ') + (parts.length ? ' ' : '') : '')
-    + join(parts.map((p, k) => `\\htmlData{qpp=${k + symbolicPre.length}}{${wrap(p)}}`));
+  // A factor written from several nodes tags each node's part instead (so hovering
+  // a box shows that box, not the whole factor); its links follow the factors'
+  const tagged = (p, k, latex) => {
+    const sub = p.annotate && p.latex ? p.annotate(links.length) : null;
+    if (sub && sub.links.length) {
+      links.push(...sub.links);
+      return latex === p.latex ? sub.latex : `(${sub.latex})`;
+    }
+    return `\\htmlData{qpp=${k}}{${latex}}`;
+  };
+  const annotatedParts = (symbolicPre.length ? symbolicPre.map((p, k) => tagged(p, k, p.isSum ? `(${p.latex})` : p.latex)).join(' ') + (parts.length ? ' ' : '') : '')
+    + join(parts.map((p, k) => tagged(p, k + symbolicPre.length, wrap(p))));
 
   let latex;
   if (parts.length === 0 && !symbolicPre.length) {
@@ -220,7 +230,7 @@ function _translateComponent(tensor, cl, comp) {
     // Symbolic: generate latex from node labels + structure
     const sp = symbolicPrint(comp);
     const info = symbolNote(sp.symbols);
-    return { latex: sp.latex, isSum: !!sp.isSum, info, symbols: sp.symbols, category: 'F',
+    return { latex: sp.latex, isSum: !!sp.isSum, info, symbols: sp.symbols, category: 'F', annotate: sp.annotate,
       reason: info || 'Symbolic expression' };
   }
   switch (cl.category) {

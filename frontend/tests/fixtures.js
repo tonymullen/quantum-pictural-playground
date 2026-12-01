@@ -21,7 +21,7 @@ import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
 import { rulesFor, applyRewrite, setProofLookup } from '../js/editors/DiagramEditor/Rewrites.js';
-import CircuitDocument, { subCircuit, copyCells } from '../js/editors/CircuitEditor/CircuitDocument.js';
+import CircuitDocument, { subCircuit, copyCells, macroSteps } from '../js/editors/CircuitEditor/CircuitDocument.js';
 import { circleGrid } from '../js/editors/AmplitudeViewer/AmplitudeViewer.js';
 import { subjectOf, bookmarkName } from '../js/editors/Subject.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
@@ -1256,6 +1256,42 @@ log('\n=== O3: Sliding is a rewrite that keeps the map ===');
   assert(step(c0, c, '=').status === 'ok', 'Same map after sliding through the cap');
 }
 
+log('\n=== O3b: A state bent round a cap is an effect (Def. 4.23) ===');
+{
+  // Exercise 4.10's picture: in0 → cap ← ψ, beside ψ → out0
+  const d = new DiagramDocument('bend');
+  const cap = addN(d, NT.CAP, 150, 60), psi = addN(d, NT.STATE, 162, 200, { label: 'ψ' }), psi2 = addN(d, NT.STATE, 260, 200, { label: 'ψ' });
+  w(d, psi, 0, cap, 1);
+  const before = DiagramDocument.copyOf(d);
+  const o = d.slideOptions(psi);
+  assert(o.length === 1 && o[0].bend && o[0].side === 'out', 'A state whose wire goes into a cap can bend round it');
+  assert(!d.slideOptions(psi2).length, '… a state with an open wire cannot');
+  const rule = rulesFor(d, [psi.id]).find(r => r.id === 'bend');
+  assert(rule && rule.name === 'Bend round a cap (transpose)', `It is a rewrite: ${rule && rule.name}`);
+  const res = applyRewrite(d, rule);
+  const eff = d.nodes.get(psi.id);
+  assert(res.ok && res.relation === '=' && eff.type === NT.EFFECT && eff.flip.v && eff.flip.h && ![...d.nodes.values()].some(n => n.type.key === 'cap'),
+    'The cap goes and ψ becomes the effect ψᵀ (rotated 180°), exactly');
+  assert(Math.abs(eff.getInputPort(0).x - cap.getInputPort(0).x) < 1e-9 && step(before, d, '=').status === 'ok', '… on the cap’s other leg, the same map (random ψ)');
+  // and back: the effect bent round a cup is the state again
+  const e = new DiagramDocument('bend2');
+  const cup = addN(e, NT.CUP, 150, 260), ef = addN(e, NT.EFFECT, 138, 120, { label: 'φ' }), top = addN(e, NT.MORPHISM, 162, 150, { label: 'f' });
+  w(e, cup, 0, ef, 0); w(e, cup, 1, top, 0);
+  const e0 = DiagramDocument.copyOf(e);
+  const r2 = rulesFor(e, [ef.id]).find(r => r.id === 'bend');
+  assert(r2 && r2.name === 'Bend round a cup (transpose)' && applyRewrite(e, r2).ok, 'An effect fed by a cup bends round it');
+  const st = e.nodes.get(ef.id);
+  assert(st.type === NT.STATE && e.wireOnPort(st.id, 'out', 0)?.toNodeId === top.id && step(e0, e, '=').status === 'ok',
+    '… into a state feeding what the cup’s other leg fed, the same map');
+  // numbers: |+⟩ bent round a cap is ⟨+| (real, so transposing changes nothing)
+  const n = new DiagramDocument('bend3');
+  const c3 = addN(n, NT.CAP, 150, 60), plus = addN(n, NT.STATE, 162, 200, { label: '1' });
+  w(n, plus, 0, c3, 1);
+  const n0 = DiagramDocument.copyOf(n);
+  assert(applyRewrite(n, rulesFor(n, [plus.id]).find(r => r.id === 'bend')).ok && Tensor.equal(contractIR(diagramToIR(n0)).tensor, contractIR(diagramToIR(n)).tensor, 1e-12),
+    '|1⟩ round a cap: ⟨1|, the same numbers');
+}
+
 log('\n=== O4: The necklace (PQP: beads on a snake) ===');
 {
   // f1 → cap → f2 … : a box chain bent by caps and cups; sliding every bead onto one strand keeps the map
@@ -2095,6 +2131,16 @@ log('\n=== X8: Every generated formula in the demos is the diagram (symbols incl
   const [B, Bx] = ['B', 'B crossed'].map(name => DocumentStore.list('diagram').find(d => d.name === name));
   const gB = new SyncController(B).generateDirac().latex, gBx = new SyncController(Bx).generateDirac().latex;
   assert(gB !== gBx, `Exercise 3.4: B is ${gB}, B crossed is ${gBx}`);
+  // Exercise 4.9: layers read off the picture — ψ where it sits, no SWAPs where no wires cross,
+  // side-by-side boxes in one layer, and each box tagged on its own for hovering
+  openWorkbookDocuments(await demos.load('pqp04-ex09'));
+  const tele = DocumentStore.list('diagram').find(d => d.name === 'Teleportation');
+  const gT = new SyncController(tele).generateDirac();
+  assert(gT.latex === '((\\sum_{i} \\langle ii|) \\otimes I) (I \\otimes U^\\dagger \\otimes U^T) (|\\psi\\rangle \\otimes (\\sum_{i} |ii\\rangle))',
+    `Exercise 4.9 in three layers, no SWAPs: ${gT.latex}`);
+  const tags = [...gT.annotated.matchAll(/\\htmlData\{qpp=(\d+)\}/g)].map(m => gT.links[Number(m[1])].nodeIds);
+  assert(tags.length === 5 && tags.every(ids => ids.length === 1) && new Set(tags.flat()).size === 5,
+    `each of its 5 nodes is its own hover target: ${JSON.stringify(tags)}`);
 }
 
 log('\n=== X9: LaTeX in labels ===');
@@ -2927,6 +2973,67 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   w(hh, h1, 0, h2, 0); w(hh, h2, 0, zt, 0);
   const rh = rulesFor(hh, [h1.id, h2.id]).find(x => x.id === 'identity-region');
   assert(rh && rh.name === 'Remove identity', 'Numbers too: H then H is offered as Remove identity');
+}
+
+// === QF1: QFT and QFT† gates, any size ===
+{
+  log('\nQF1: QFT and QFT† gates, any size');
+  const T = c => contractIR(c.toIR()).tensor;
+  const qftMatrix = k => {
+    const N = 1 << k, M = Tensor.zeros(N, N), s = 1 / Math.sqrt(N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = 2 * Math.PI * x * y / N; M.set(y, x, [s * Math.cos(a), s * Math.sin(a)]); }
+    return M;
+  };
+  let ok = true;
+  for (const order of ['big-endian', 'little-endian']) for (let k = 1; k <= 4; k++) {
+    const c = new CircuitDocument('q', k); c.setTensorOrder(order);
+    c.insertMacro('qft', 0, 0, k);
+    const d = new CircuitDocument('qi', k); d.setTensorOrder(order);
+    d.insertMacro('iqft', 0, 0, k);
+    if (!Tensor.equal(T(c), qftMatrix(k), 1e-9)) { ok = false; log(`  QFT ${k} ${order} differs`); }
+    if (!Tensor.equal(T(d), Tensor.dagger(qftMatrix(k)), 1e-9)) { ok = false; log(`  QFT† ${k} ${order} differs`); }
+  }
+  assert(ok, 'QFT on 1–4 qubits is (1/√N) e^{2πi xy/N}, and QFT† its adjoint — in both ⊗ orders');
+  const c = new CircuitDocument('c', 4);
+  c.setCell(0, 0, { gate: 'X' });
+  const g = c.insertMacro('qft', 1, 1, 3);
+  assert(g.label === 'QFT' && g.collapsed && g.q0 === 1 && g.q1 === 3 && g.macro.n === 3 && g.end - g.start + 1 === macroSteps('qft', 3).length, 'Inserted after the X on qubits 1–3: a collapsed group, QFT, of its 7 steps');
+  c.resizeMacro(g.id, 2);
+  const g2 = c.group(g.id);
+  assert(g2.q1 === 2 && g2.macro.n === 2 && g2.end - g2.start + 1 === 4 && c.cell(0, 0).gate === 'X', 'Resized to 2 qubits: rebuilt (4 steps), the rest of the circuit as it was');
+  c.undo();
+  assert(c.group(g.id).macro.n === 3, 'Resizing is one undo step');
+  c.placeBesideGroup(g.id, 0, { gate: 'ctrl' });
+  c.resizeMacro(g.id, 2);
+  const cq = new CircuitDocument('ref', 2); cq.insertMacro('qft', 0, 0, 2);
+  const sub = subCircuit(c, c.groupCells(c.group(g.id)));
+  const U = T(sub.circuit), Q = T(cq);
+  let ctlOk = U.rows === 8;
+  for (let i = 0; i < 8 && ctlOk; i++) for (let j = 0; j < 8; j++) {
+    const want = (i >> 2) !== (j >> 2) ? [0, 0] : (i >> 2) === 0 ? (i === j ? [1, 0] : [0, 0]) : Q.get(i & 3, j & 3);
+    if (C.abs([U.get(i, j)[0] - want[0], U.get(i, j)[1] - want[1]]) > 1e-9) { ctlOk = false; break; }
+  }
+  assert(ctlOk, 'A control beside it makes it a controlled QFT, and keeps controlling it when it is resized');
+  let threw = '';
+  try { c.resizeMacro(g.id, 8); } catch (e) { threw = e.message; }
+  assert(/At most 8/.test(threw), 'It cannot grow past 8 qubits: ' + threw);
+  c.resizeMacro(g.id, 4);
+  assert(c.nQubits === 5 && c.group(g.id).q1 === 4, 'Growing past the last wire adds a qubit (now 5)');
+  threw = '';
+  const h = new CircuitDocument('h', 3); const gh = h.insertMacro('qft', 0, 1, 2); h.placeBesideGroup(gh.id, 0, { gate: 'ctrl' });
+  const h2 = new CircuitDocument('h2', 3); const gq = h2.insertMacro('qft', 0, 0, 2); h2.placeBesideGroup(gq.id, 2, { gate: 'ctrl' });
+  try { h2.resizeMacro(gq.id, 3); } catch (e) { threw = e.message; }
+  assert(/controls it/.test(threw), 'It cannot grow over its own control: ' + threw);
+  // the ⊗ order changes: it is rebuilt, still the QFT
+  const o = new CircuitDocument('o', 3); o.insertMacro('qft', 0, 0, 3);
+  o.setTensorOrder('little-endian');
+  assert(Tensor.equal(T(o), qftMatrix(3), 1e-9), 'Changing the ⊗ order rebuilds it: still the QFT in the new order');
+  // copied and pasted, it is still a QFT that can be resized
+  const frag = copyCells(o, o.groupCells(o.groups[0]));
+  o.pasteCells(frag, o.columns.length, 0);
+  assert(o.groups.length === 2 && o.groups[1].label === 'QFT' && o.groups[1].macro && o.groups[1].macro.n === 3, 'Copied and pasted: a second QFT (not "QFT′"), still resizable');
+  const qk = quantikz(o, '\\columnwidth');
+  assert((qk.match(/\\gate\[3\]\{\\mathrm\{QFT\}\}/g) || []).length === 2, 'In Quantikz: \\gate[3]{QFT}, once for each');
 }
 
 // === Summary ===

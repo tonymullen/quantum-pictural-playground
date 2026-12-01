@@ -279,14 +279,115 @@ export default class DiagramCanvas {
 
   /** Slide a box round the cup or cap it touches (PQP Prop. 4.30); it becomes its transpose. */
   slide(node, opt) {
+    // a state or effect bent round its cup or cap is a rewrite (checked, and named in a proof)
+    if (opt.bend) {
+      this._deselectAll(); node.selected = true;
+      const before = this._copyOf(this.doc);
+      const res = this.rewrite('bend');
+      if (res && res.ok) this._animateRide(before, node.id, opt);
+      return res && res.ok ? node : null;
+    }
     if (this._locked() || this._foldedLegs(node)) return null;
     const before = this._copyOf(this.doc);
     this.doc.pushUndo();
     const moved = this.doc.slide(node, opt);
     this._deselectAll(); moved.selected = true;
     this._commit();
-    this._animateChange(before);
+    this._animateRide(before, moved.id, opt);
     return moved;
+  }
+
+  /**
+   * Play a box (or a state or effect) going round a bend: it runs along its
+   * leg to the cup or cap, round the curve and out along the other leg,
+   * turning with the wire as it goes. It comes out turned half round, which
+   * is how its transpose is drawn. The change has already been made; this is
+   * only the picture of it.
+   */
+  _animateRide(before, id, opt, ms = 900) {
+    this._stopAnimation();
+    const from = before.nodes.get(id), to = this.doc.nodes.get(id);
+    const vB = before.nodes.get(opt.via.id), vA = this.doc.nodes.get(opt.via.id) || vB;
+    if (!from || !to || !vB) return;
+    const port = (v, i) => (v.type.shape === 'cup' ? v.getOutputPort(i) : v.getInputPort(i));
+    const q0 = port(vB, opt.leg), q1 = port(vA, 1 - opt.leg), cy = vB.bendControlY();
+    // along the leg, round the bend (the curve the bend is drawn with), out along the other leg
+    const pts = [];
+    const line = (a, b, n) => { for (let k = 0; k < n; k++) pts.push({ x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n }); };
+    line(from, q0, 12);
+    const bez = (u, a, b, c, d) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d;
+    for (let k = 0; k < 40; k++) { const u = k / 40; pts.push({ x: bez(u, q0.x, q0.x, q1.x, q1.x), y: bez(u, q0.y, cy, cy, q1.y) }); }
+    const turnAt = pts.length;                 // the turning is done once it is round the bend
+    line(q1, to, 12);
+    pts.push({ x: to.x, y: to.y });
+    // arc length along the path, and the wire's direction (unwrapped) up to the end of the bend
+    const len = [0];
+    for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    const dir = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      let a = Math.atan2(pts[i + 1].y - pts[i].y, pts[i + 1].x - pts[i].x);
+      if (Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y) < 1e-6) a = dir.length ? dir[dir.length - 1] : a;
+      if (dir.length) { const p = dir[dir.length - 1]; while (a - p > Math.PI) a -= 2 * Math.PI; while (a - p < -Math.PI) a += 2 * Math.PI; }
+      dir.push(a);
+    }
+    const rot = pts.map((_, i) => (Math.min(i, turnAt - 1, dir.length - 1) > 0 ? dir[Math.min(i, turnAt - 1, dir.length - 1)] - dir[0] : 0));
+    // it comes out exactly half round, whichever way the bend turned it
+    const total = rot[turnAt - 1] || Math.PI, fix = (Math.sign(total) || 1) * Math.PI / (total || Math.PI);
+    const A = this._anim = { ride: true, before, after: this.doc, id, vid: opt.via.id, pts, len, rot: rot.map(r => r * fix), t: 0 };
+    const start = performance.now();
+    const step = now => {
+      if (this._anim !== A) return;
+      A.t = Math.max(0, Math.min(1, (now - start) / ms));
+      if (A.t >= 1) this._anim = null;
+      this.draw();
+      if (this._anim === A) this._animRaf = requestAnimationFrame(step);
+    };
+    this._animRaf = requestAnimationFrame(step);
+  }
+
+  /** One frame of _animateRide: the diagram as it will be, the riding piece on its way round. */
+  _drawRide(ctx) {
+    const R = this._anim, before = R.before, after = R.after;
+    const ease = x => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+    const smooth = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    const t = ease(R.t);
+    // where along the path, and how far turned
+    const L = R.len[R.len.length - 1] * t;
+    let i = 1; while (i < R.len.length - 1 && R.len[i] < L) i++;
+    const f = R.len[i] === R.len[i - 1] ? 1 : (L - R.len[i - 1]) / (R.len[i] - R.len[i - 1]);
+    const p = { x: R.pts[i - 1].x + (R.pts[i].x - R.pts[i - 1].x) * f, y: R.pts[i - 1].y + (R.pts[i].y - R.pts[i - 1].y) * f };
+    const rot = R.rot[i - 1] + (R.rot[i] - R.rot[i - 1]) * f;
+    const saved = new Map();
+    const place = (n, x, y) => { if (!saved.has(n)) saved.set(n, { x: n.x, y: n.y }); n.x = x; n.y = y; };
+    // the rest of the diagram eases from where it was to where it will be (the bend making room)
+    for (const [id, m] of after.nodes) {
+      const n = before.nodes.get(id);
+      if (n && id !== R.id) place(m, n.x + (m.x - n.x) * t, n.y + (m.y - n.y) * t);
+    }
+    const mover = after.nodes.get(R.id);
+    if (mover) place(mover, p.x, p.y);
+    const alpha = (a, fn) => { if (a <= 0.01) return; ctx.save(); ctx.globalAlpha = a; fn(); ctx.restore(); };
+    const afterW = new Set(after.wires.map(w => w.id));
+    const touches = w => w.fromNodeId === R.id || w.toNodeId === R.id;
+    // wires: what goes stays; what only was fades out; the piece's new wires fade in
+    for (const w of before.wires) if (!afterW.has(w.id) && !touches(w)) alpha(1 - smooth(0.2, 0.7, t), () => w.draw(ctx, before.nodes));
+    for (const w of after.wires) alpha(touches(w) ? smooth(0.6, 1, t) : 1, () => w.draw(ctx, after.nodes));
+    // a bend that goes (a state bent round a cap) stays until the piece is round it
+    for (const [id, n] of before.nodes) if (!after.nodes.has(id)) alpha(1 - smooth(0.65, 1, t), () => n.draw(ctx));
+    for (const [id, m] of after.nodes) if (id !== R.id) m.draw(ctx);
+    // the piece: its old self turning with the wire; at the very end, its new self
+    const old = before.nodes.get(R.id), cross = smooth(0.88, 1, t);
+    if (old) {
+      const o = { x: old.x, y: old.y }; old.x = p.x; old.y = p.y;
+      alpha(1 - cross, () => {
+        ctx.translate(p.x, p.y); ctx.rotate(rot); ctx.translate(-p.x, -p.y);
+        old.draw(ctx, { label: false });
+      });
+      alpha(1 - cross, () => old.drawLabel(ctx));
+      old.x = o.x; old.y = o.y;
+    }
+    if (mover) alpha(cross, () => mover.draw(ctx));
+    for (const [n, q] of saved) { n.x = q.x; n.y = q.y; }
   }
 
   /** A copy of a diagram with the same ids (for animating from it). */
@@ -295,28 +396,6 @@ export default class DiagramCanvas {
     c._restore(doc._snapshot());
     c.tensorOrder = doc.tensorOrder; c.sumIndices = [...(doc.sumIndices || [])];
     return c;
-  }
-
-  /**
-   * Play the change from `before` to the diagram as it is now, the way Pull
-   * taut's preview moves: strings reshape and the boxes on them ride along,
-   * turning as they go round a bend (a box sliding round a cup or cap). The
-   * change has already been made; this is only the picture of it.
-   */
-  _animateChange(before, ms = 700) {
-    this._stopAnimation();
-    const plan = this._morphPlan(before, this.doc, null, null);
-    if (!plan.pairs.length) return;
-    const A = this._anim = { before, after: this.doc, ...plan, t: 0 };
-    const start = performance.now();
-    const step = now => {
-      if (this._anim !== A) return;
-      A.t = Math.max(0, Math.min(1, (now - start) / ms));     // (a frame's time can be a hair before start)
-      if (A.t >= 1) this._anim = null;
-      this.draw();
-      if (this._anim === A) this._animRaf = requestAnimationFrame(step);
-    };
-    this._animRaf = requestAnimationFrame(step);
   }
 
   _stopAnimation() {
@@ -574,7 +653,7 @@ export default class DiagramCanvas {
     ctx.__orient = o;
     this._drawGrid(ctx, w, h);
     if (this._taut || this._anim) {            // the pull-taut preview (or a slide playing) draws the frame itself
-      this._drawTaut(ctx);
+      if (this._anim && this._anim.ride) this._drawRide(ctx); else this._drawTaut(ctx);
       ctx.restore();
       this._drawFlowArrow();
       return;
@@ -1811,7 +1890,7 @@ export default class DiagramCanvas {
     if ((e.key === 's' || e.key === 'S') && !mod && !e.altKey) {
       const hs = this._slideHandles();
       if (hs.length) { e.preventDefault(); this.slide(hs[0].node, hs[0].opt); this._selectionChanged(); }
-      else if (this.selectedNodes().length === 1) this._showToast('Slide: select a box that sits on a cup or cap leg', 'warn');
+      else if (this.selectedNodes().length === 1) this._showToast('Slide: select a box (or a state or effect) that sits on a cup or cap leg', 'warn');
       return;
     }
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); this.deleteSelected(); }
