@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-113",
+   "id": "doc-131",
    "data": {
     "name": "f",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-347",
+      "id": "node-389",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-348",
+      "id": "node-390",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -50,10 +50,10 @@
     ],
     "wires": [
      {
-      "id": "wire-196",
-      "fromNodeId": "node-347",
+      "id": "wire-202",
+      "fromNodeId": "node-389",
       "fromPort": 0,
-      "toNodeId": "node-348",
+      "toNodeId": "node-390",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -62,7 +62,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-114",
+   "id": "doc-132",
    "data": {
     "name": "f as a state",
     "tensorOrder": "big-endian",
@@ -71,7 +71,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-349",
+      "id": "node-391",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -85,7 +85,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-350",
+      "id": "node-392",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -101,10 +101,10 @@
     ],
     "wires": [
      {
-      "id": "wire-197",
-      "fromNodeId": "node-349",
+      "id": "wire-203",
+      "fromNodeId": "node-391",
       "fromPort": 0,
-      "toNodeId": "node-350",
+      "toNodeId": "node-392",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -113,16 +113,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-115",
+   "id": "doc-133",
    "data": {
     "name": "Bend and unbend step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-34",
+    "ownerProof": "proof-38",
     "nodes": [
      {
-      "id": "node-351",
+      "id": "node-393",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -136,7 +136,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-352",
+      "id": "node-394",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -152,10 +152,10 @@
     ],
     "wires": [
      {
-      "id": "wire-198",
-      "fromNodeId": "node-351",
+      "id": "wire-204",
+      "fromNodeId": "node-393",
       "fromPort": 0,
-      "toNodeId": "node-352",
+      "toNodeId": "node-394",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -164,16 +164,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-116",
+   "id": "doc-134",
    "data": {
     "name": "Bend and unbend step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-34",
+    "ownerProof": "proof-38",
     "nodes": [
      {
-      "id": "node-353",
+      "id": "node-395",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -187,7 +187,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-354",
+      "id": "node-396",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -203,10 +203,10 @@
     ],
     "wires": [
      {
-      "id": "wire-199",
-      "fromNodeId": "node-353",
+      "id": "wire-205",
+      "fromNodeId": "node-395",
       "fromPort": 0,
-      "toNodeId": "node-354",
+      "toNodeId": "node-396",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -215,19 +215,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-34",
+   "id": "proof-38",
    "data": {
     "name": "Bend and unbend",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-115",
+      "diagram": "doc-133",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-116",
+      "diagram": "doc-134",
       "relation": "=",
       "note": "",
       "source": null
@@ -259,7 +259,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-114",
+       "docId": "doc-132",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -268,9 +268,9 @@
      },
      {
       "type": "leaf",
-      "editorType": "Diagram Equation Editor",
+      "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-34",
+       "proofId": "proof-38",
        "selected": 0
       }
      }
@@ -284,7 +284,7 @@
   "number": "4.2",
   "title": "A process is a state, bent",
   "level": 1,
-  "statement": "PQP Theorem 4.8: a process f from A to B and a state of A ⊗ B are the same thing, through bending wires with a cup and a cap (process–state duality, equation (4.5)).\n\n- (a) The diagram **f as a state** starts as f on its input wire. Bend f’s input down and round to the **left** with a cup: delete the input wire, add a cup to the left of f, and wire the cup’s right output into f’s input. You get a state with two outputs.\n- (b) In the proof **Bend and unbend**, add a step between f and f: your state from (a), with its left output bent back up and over with a cap. Name the rule.\n- (c) Which equation of §4.1.3 makes (b) true? *Compare PQP Exercise 4.9, the other direction.*",
+  "statement": "PQP Theorem 4.8: a process f from A to B and a state of A ⊗ B are the same thing, through bending wires with a cup and a cap (process–state duality, equation (4.5)).\n\n- (a) The diagram **f as a state** starts as f on its input wire. Bend f’s input down and round to the **left** with a cup: delete the input wire, add a cup to the left of f, and wire the cup’s right output into f’s input. You get a state with two outputs.\n- (b) In the proof **Bend and unbend**, add a step between f and f: your state from (a), with its left output bent back up and over with a cap. Name the rule.\n- (c) Which equation of §4.1.3 makes (b) true? Answer below. *Compare PQP Exercise 4.9, the other direction.*",
   "done": "The Exercise Area shows ✓ Solved, and “f as a state” is f with its input bent by a cup.",
   "book": "textbook/ch04.html#ex-4-2",
   "checks": [
@@ -306,10 +306,28 @@
     "kind": "goal",
     "proof": "Bend and unbend",
     "label": "(b) The proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) Which equation makes it true",
+    "question": "Which equation makes *bend and unbend* (b) true?",
+    "options": [
+     "The definition of the transpose (Def. 4.23).",
+     "A cup absorbs a crossing (4.9).",
+     "A yanking equation (4.8): the cup and the cap make a snake on f's input wire, which is a plain wire.",
+     "Sliding a box round a bend (Prop. 4.30)."
+    ],
+    "answer": 2,
+    "explain": "Bending f's input down with a cup and back up with a cap puts a snake on the wire; yanking it straight gives f back. That is process–state duality (Theorem 4.8).",
+    "why": [
+     "Nothing gets transposed here: f stays the way up it was.",
+     "There is no crossing in (b).",
+     null,
+     "f does not move round a bend: only its input wire is bent and unbent."
+    ]
    }
   ],
-  "ungraded": [
-   "(c) which equation makes it true"
-  ]
+  "ungraded": []
  }
 }

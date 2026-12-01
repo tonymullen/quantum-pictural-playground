@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-211",
+   "id": "doc-267",
    "data": {
     "name": "The cup",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-565",
+      "id": "node-685",
       "typeKey": "cup",
       "x": 200,
       "y": 240,
@@ -39,7 +39,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-212",
+   "id": "doc-268",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -48,7 +48,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-566",
+      "id": "node-686",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-567",
+      "id": "node-687",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -99,10 +99,10 @@
     ],
     "wires": [
      {
-      "id": "wire-336",
-      "fromNodeId": "node-566",
+      "id": "wire-383",
+      "fromNodeId": "node-686",
       "fromPort": 0,
-      "toNodeId": "node-567",
+      "toNodeId": "node-687",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -111,7 +111,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-213",
+   "id": "doc-269",
    "data": {
     "name": "M as a state",
     "tensorOrder": "big-endian",
@@ -142,7 +142,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-211",
+       "docId": "doc-267",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -153,7 +153,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-211"
+       "docId": "doc-267"
       }
      }
     ]
@@ -166,7 +166,7 @@
   "number": "5.5",
   "title": "Cups and caps as matrices",
   "level": 2,
-  "statement": "PQP Remark 5.57: in the basis |0⟩, |1⟩ the cup is $|00\\rangle + |11\\rangle$, the column (1, 0, 0, 1), unnormalised; the cap is the row (1 0 0 1).\n\n- (a) Look at **The cup** in the Numbers Editor. Bend one of its legs back up with a cap: which process do you get, and what is its matrix?\n- (b) In **M as a state**, bend M’s input down and round to the left with a cup (process–state duality, Chapter 4). Compare its column of four amplitudes with M’s matrix: which entry goes where?\n- (c) PQP Exercise 5.58 asks how the cup’s and the cap’s matrices relate to the identity matrix. Answer it from (a) and (b). *Adapted from PQP Exercise 5.58.*",
+  "statement": "PQP Remark 5.57: in the basis |0⟩, |1⟩ the cup is $|00\\rangle + |11\\rangle$, the column (1, 0, 0, 1), unnormalised; the cap is the row (1 0 0 1).\n\n- (a) Look at **The cup** in the Numbers Editor. Bend one of its legs back up with a cap: which process do you get, and what is its matrix? Answer below.\n- (b) In **M as a state**, bend M’s input down and round to the left with a cup (process–state duality, Chapter 4). Compare its column of four amplitudes with M’s matrix: which entry goes where?\n- (c) PQP Exercise 5.58 asks how the cup’s and the cap’s matrices relate to the identity matrix. Answer it below, from (a) and (b). *Adapted from PQP Exercise 5.58.*",
   "done": "“M as a state” is M with its input bent round by a cup.",
   "book": "textbook/ch05.html#ex-5-5",
   "checks": [
@@ -184,11 +184,48 @@
      ]
     },
     "label": "(b) “M as a state” is M with its input bent left by a cup"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(a) The cup bent back",
+    "question": "Bend one of the cup's legs back up with a cap. Which process do you get?",
+    "options": [
+     "The cap, the row (1 0 0 1).",
+     "The plain wire, the identity: $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$.",
+     "The swap.",
+     "The number 2."
+    ],
+    "answer": 1,
+    "explain": "That is a snake: yanking (4.8) makes it a plain wire.",
+    "why": [
+     "One of the cup's legs is still open at the top: you have one input and one output.",
+     null,
+     "There are only one input and one output: a swap needs two of each.",
+     "2 is the circle, a cup closed by a cap with no open wire."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) Cups, caps and the identity",
+    "question": "How are the cup's and the cap's matrices related to the identity matrix?",
+    "options": [
+     "They are its entries laid out in a line: the cup is the column (1, 0, 0, 1) and the cap the row (1 0 0 1), the identity's four entries read row by row.",
+     "The cap times the cup is the identity.",
+     "The cup is √2 times the identity.",
+     "The cap is the inverse of the cup."
+    ],
+    "answer": 0,
+    "explain": "Process–state duality: bending the identity's input down with a cup turns its 2 × 2 matrix into a column of four amplitudes — the cup — just as M became “M as a state” in (b).",
+    "why": [
+     null,
+     "The cap after the cup is the circle, the number 2.",
+     "The cup has four amplitudes and no input: it is not a 2 × 2 matrix at all.",
+     "A cup has no input, so it has no inverse to speak of."
+    ]
    }
   ],
-  "ungraded": [
-   "(a) the cup bent back",
-   "(c) the relation to the identity"
-  ]
+  "ungraded": []
  }
 }

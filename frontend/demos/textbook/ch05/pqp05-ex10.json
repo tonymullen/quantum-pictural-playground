@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-243",
+   "id": "doc-416",
    "data": {
     "name": "An example: f ∘ g = g ∘ f? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-52",
+    "ownerProof": "proof-72",
     "nodes": [
      {
-      "id": "node-640",
+      "id": "node-1306",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-641",
+      "id": "node-1307",
       "typeKey": "morphism",
       "x": 200,
       "y": 250,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-642",
+      "id": "node-1308",
       "typeKey": "morphism",
       "x": 200,
       "y": 160,
@@ -64,18 +64,18 @@
     ],
     "wires": [
      {
-      "id": "wire-368",
-      "fromNodeId": "node-640",
+      "id": "wire-846",
+      "fromNodeId": "node-1306",
       "fromPort": 0,
-      "toNodeId": "node-641",
+      "toNodeId": "node-1307",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-369",
-      "fromNodeId": "node-641",
+      "id": "wire-847",
+      "fromNodeId": "node-1307",
       "fromPort": 0,
-      "toNodeId": "node-642",
+      "toNodeId": "node-1308",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -84,16 +84,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-244",
+   "id": "doc-417",
    "data": {
     "name": "An example: f ∘ g = g ∘ f? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-52",
+    "ownerProof": "proof-72",
     "nodes": [
      {
-      "id": "node-643",
+      "id": "node-1309",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -107,7 +107,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-644",
+      "id": "node-1310",
       "typeKey": "morphism",
       "x": 200,
       "y": 250,
@@ -121,7 +121,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-645",
+      "id": "node-1311",
       "typeKey": "morphism",
       "x": 200,
       "y": 160,
@@ -137,18 +137,18 @@
     ],
     "wires": [
      {
-      "id": "wire-370",
-      "fromNodeId": "node-643",
+      "id": "wire-848",
+      "fromNodeId": "node-1309",
       "fromPort": 0,
-      "toNodeId": "node-644",
+      "toNodeId": "node-1310",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-371",
-      "fromNodeId": "node-644",
+      "id": "wire-849",
+      "fromNodeId": "node-1310",
       "fromPort": 0,
-      "toNodeId": "node-645",
+      "toNodeId": "node-1311",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -157,19 +157,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-52",
+   "id": "proof-72",
    "data": {
     "name": "An example: f ∘ g = g ∘ f?",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-243",
+      "diagram": "doc-416",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-244",
+      "diagram": "doc-417",
       "relation": "=",
       "note": "",
       "source": null
@@ -190,9 +190,9 @@
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-52",
+     "proofId": "proof-72",
      "selected": 1
     }
    }
@@ -204,8 +204,8 @@
   "number": "5.10",
   "title": "What a check is worth",
   "level": 3,
-  "statement": "The checker tests an equation between diagrams with symbolic boxes by giving each box a random complex matrix, the same on both sides, and its adjoint the conjugate transpose of that matrix. Each choice is what PQP calls an *interpretation* in linear maps (Def. 5.102; Example 5.103 works one out). PQP Theorem 5.104 (due to Selinger): two string diagrams are equal as diagrams exactly when they agree in **every** interpretation.\n\n- (a) Make a proof of your own, with ＋ New, between two diagrams with symbolic boxes (f, g, …) that are **not** the same diagram, so that its check **fails**. Read the counterexample in the step’s message.\n- (b) Make another proof that checks only because of the particular maps in it (H, a basis state, a spider, a number): true for those, but not a law about all boxes.\n- (c) A failed check is a proof that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex (PQP Thm 5.105 is about relations)?",
-  "done": "You have a failing symbolic proof and a passing concrete one, and you can answer (c).",
+  "statement": "The checker tests an equation between diagrams with symbolic boxes by giving each box a random complex matrix, the same on both sides, and its adjoint the conjugate transpose of that matrix. Each choice is what PQP calls an *interpretation* in linear maps (Def. 5.102; Example 5.103 works one out). PQP Theorem 5.104 (due to Selinger): two string diagrams are equal as diagrams exactly when they agree in **every** interpretation.\n\n- (a) Make a proof of your own, with ＋ New, between two diagrams with symbolic boxes (f, g, …) that are **not** the same diagram, so that its check **fails**. Read the counterexample in the step’s message.\n- (b) Make another proof that checks only because of the particular maps in it (H, a basis state, a spider, a number): true for those, but not a law about all boxes.\n- (c) A failed check is a proof that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex? Answer below.",
+  "done": "You have a failing symbolic proof and a passing concrete one, and you have answered (c).",
   "book": "textbook/ch05.html#ex-5-10",
   "checks": [
    {
@@ -224,10 +224,68 @@
     ],
     "symbolic": false,
     "label": "(b) A proof of yours with concrete pieces, which checks"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) Why a pass is only evidence",
+    "question": "Why is a passed check only evidence, while a failed one is a proof?",
+    "options": [
+     "A fail shows one interpretation where the two sides differ — a counterexample. A pass tried only a few random interpretations; the sides could still differ in one not tried (although for random complex numbers that is very unlikely).",
+     "Because the checker rounds numbers, so a pass might be a rounding error.",
+     "It isn't: a pass is a proof too.",
+     "Because a pass might come from a bug in the checker."
+    ],
+    "answer": 0,
+    "explain": "Random testing can refute a law with one example but cannot try every map. What makes a few random tries so convincing is completeness (the next question).",
+    "why": [
+     null,
+     "Rounding is not the issue: the tolerance is far below any real difference.",
+     "A pass checks a few maps; a law must hold for all of them.",
+     "Bugs aside, a pass is still only evidence, by its logic."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) What Theorem 5.104 adds",
+    "question": "What does Theorem 5.104 add?",
+    "options": [
+     "Two string diagrams are equal as diagrams exactly when they agree in every interpretation in linear maps: so testing interpretations is testing the diagram equation itself, not just one theory.",
+     "That three random interpretations are always enough.",
+     "That every process equation is a diagram equation.",
+     "That linear maps are the only process theory."
+    ],
+    "answer": 0,
+    "explain": "Completeness (Selinger): if a diagram equation fails, some interpretation in linear maps shows it — and a random one almost surely does.",
+    "why": [
+     null,
+     "The theorem is about all interpretations; how many random ones suffice is a matter of probability.",
+     "H H = 1 is a process equation that is not a diagram equation.",
+     "PQP studies many process theories: relations, for one."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q3",
+    "label": "(c) Why complex numbers",
+    "question": "Why does it matter that the random numbers are complex?",
+    "options": [
+     "With real numbers, conjugating does nothing, so f̄ = f and fᵀ = f† for every f: the checker could not tell apart diagrams that differ only in which way a box is turned over.",
+     "Real matrices cannot be unitary.",
+     "It doesn't matter: real numbers would do just as well.",
+     "Complex numbers are more random than real ones."
+    ],
+    "answer": 0,
+    "explain": "Completeness needs interpretations that tell ᵀ, † and ‾ apart; real linear maps cannot.",
+    "why": [
+     null,
+     "Real orthogonal matrices are unitary.",
+     "With real numbers, f† and fᵀ are the same matrix, so some false equations would pass.",
+     "Randomness is about how the numbers are picked, not what kind they are."
+    ]
    }
   ],
-  "ungraded": [
-   "(c) evidence, completeness and complex numbers"
-  ]
+  "ungraded": []
  }
 }

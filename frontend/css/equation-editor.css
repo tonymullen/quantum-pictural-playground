@@ -1,4 +1,4 @@
-/* ===== Diagram Equation Editor ===== */
+/* ===== Proof Editor ===== */
 
 .equation-editor {
   display: flex;
@@ -114,16 +114,6 @@
 
 /* An exercise's given steps (its start and its goal): shown, not editable */
 .equation-step-editor { position: relative; }
-.equation-lock {
-  position: absolute; inset: 0; z-index: 20;
-  pointer-events: none;            /* a banner: the diagram under it can still be selected (not edited) */
-  display: flex; align-items: flex-end; justify-content: center;
-}
-.equation-lock-msg {
-  margin-bottom: 12px; padding: 6px 12px; max-width: 80%;
-  font-size: 12px; color: var(--text-bright);
-  background: rgba(37, 37, 38, 0.95); border: 1px solid var(--border-color); border-radius: var(--radius-md);
-}
 .equation-card.locked { border-style: dashed; }
 .equation-summary.goal { color: var(--text-bright); }
 /* Dragging a step left or right */
@@ -132,3 +122,38 @@
 .equation-drop-marker { position: absolute; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; display: none; }
 .equation-drop-marker.refused { background: var(--danger, #f44747); }
 .equation-drag-ghost { position: fixed; z-index: 1000; pointer-events: none; padding: 4px 10px; border-radius: 4px; background: rgba(79, 193, 255, 0.9); color: #1e1e1e; font-weight: 600; font-size: 12px; }
+/* Forms of proof: form, strict, for all; hypotheses and premises; lines */
+.equation-form { max-width: 130px; }
+.equation-strict { font-size: 11px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 3px; cursor: pointer; white-space: nowrap; }
+.equation-strict.on { color: #6a9955; }
+.equation-forall { width: 52px; background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 5px; font-size: 11px; font-family: var(--font-mono, monospace); }
+.equation-sep { width: 1px; align-self: stretch; background: var(--border-color); margin: 0 4px; }
+.equation-given, .equation-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 3px 8px; border-bottom: 1px solid var(--border-color); font-size: 12px; }
+.equation-given[hidden], .equation-parts[hidden] { display: none; }
+.equation-hyp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 6px; border: 1px solid rgba(79, 193, 255, 0.45); border-radius: 4px; background: rgba(79, 193, 255, 0.06); }
+.equation-hyp.premise { border-color: rgba(244, 71, 71, 0.5); background: rgba(244, 71, 71, 0.06); }
+.equation-hyp canvas { border-radius: 2px; display: block; }
+.equation-hyp b { font-weight: 600; color: var(--text-bright); }
+.equation-hyp-rel { font-size: 14px; }
+.equation-part { background: none; color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1px 9px; font-size: 11px; cursor: pointer; }
+.equation-part.on { color: var(--text-primary); border-color: var(--accent); background: rgba(79, 193, 255, 0.12); }
+.equation-part-x { margin-left: 6px; opacity: 0.6; }
+.equation-part-x:hover { opacity: 1; }
+.equation-book { background: none; border: none; cursor: pointer; font-size: 12px; padding: 0 2px; opacity: 0.65; }
+.equation-book:hover { opacity: 1; }
+/* The document bar: one line — the inspector takes what room is left instead of reserving its own */
+.equation-editor .diagram-toolbar.doc-bar { gap: 4px; }
+.equation-editor .diagram-toolbar.doc-bar .diagram-inspector { min-width: 0; flex: 1 0 auto; gap: 6px; padding-right: 0; overflow: visible; }
+.equation-editor .diagram-toolbar.doc-bar .diagram-inspector .insp-type { max-width: 240px; }
+.equation-editor .diagram-toolbar.doc-bar .diagram-inspector button { flex-shrink: 0; }
+.equation-editor .doc-bar .editor-type-select { max-width: 170px; }
+.equation-editor .doc-bar .equation-insert { max-width: 92px; }
+.equation-editor .doc-bar .circuit-text-btn { padding: 1px 5px; white-space: nowrap; }
+/* Editing a hypothesis's or premise's side */
+.equation-side { cursor: pointer; outline: 1px solid transparent; }
+.equation-side:hover { outline-color: var(--border-color); }
+.equation-side.on { outline: 2px solid var(--accent); }
+.equation-hyp.editing { box-shadow: 0 0 0 1px var(--accent); }
+.equation-premise-input { width: 120px; background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 5px; font-size: 11px; }
+.equation-premise-input + .equation-premise-input { width: 150px; }
+.equation-add-eq { max-width: 130px; }

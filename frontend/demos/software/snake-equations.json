@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-281",
+   "id": "doc-454",
    "data": {
     "name": "Snake step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-64",
+    "ownerProof": "proof-84",
     "nodes": [
      {
-      "id": "node-754",
+      "id": "node-1420",
       "typeKey": "cap",
       "x": 100,
       "y": 110,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-755",
+      "id": "node-1421",
       "typeKey": "cup",
       "x": 160,
       "y": 210,
@@ -50,10 +50,10 @@
     ],
     "wires": [
      {
-      "id": "wire-426",
-      "fromNodeId": "node-755",
+      "id": "wire-904",
+      "fromNodeId": "node-1421",
       "fromPort": 0,
-      "toNodeId": "node-754",
+      "toNodeId": "node-1420",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -62,16 +62,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-282",
+   "id": "doc-455",
    "data": {
     "name": "Snake step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-64",
+    "ownerProof": "proof-84",
     "nodes": [
      {
-      "id": "node-756",
+      "id": "node-1422",
       "typeKey": "identity",
       "x": 130,
       "y": 160,
@@ -90,16 +90,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-283",
+   "id": "doc-456",
    "data": {
     "name": "A box through a snake step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-65",
+    "ownerProof": "proof-85",
     "nodes": [
      {
-      "id": "node-757",
+      "id": "node-1423",
       "typeKey": "morphism",
       "x": 88,
       "y": 210,
@@ -113,7 +113,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-758",
+      "id": "node-1424",
       "typeKey": "cap",
       "x": 100,
       "y": 110,
@@ -127,7 +127,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-759",
+      "id": "node-1425",
       "typeKey": "cup",
       "x": 160,
       "y": 280,
@@ -143,18 +143,18 @@
     ],
     "wires": [
      {
-      "id": "wire-427",
-      "fromNodeId": "node-757",
+      "id": "wire-905",
+      "fromNodeId": "node-1423",
       "fromPort": 0,
-      "toNodeId": "node-758",
+      "toNodeId": "node-1424",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-428",
-      "fromNodeId": "node-759",
+      "id": "wire-906",
+      "fromNodeId": "node-1425",
       "fromPort": 0,
-      "toNodeId": "node-758",
+      "toNodeId": "node-1424",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -163,16 +163,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-284",
+   "id": "doc-457",
    "data": {
     "name": "A box through a snake step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-65",
+    "ownerProof": "proof-85",
     "nodes": [
      {
-      "id": "node-760",
+      "id": "node-1426",
       "typeKey": "morphism",
       "x": 130,
       "y": 190,
@@ -191,19 +191,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-64",
+   "id": "proof-84",
    "data": {
     "name": "Snake",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-281",
+      "diagram": "doc-454",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-282",
+      "diagram": "doc-455",
       "relation": "=",
       "note": "snake equation",
       "source": null
@@ -213,19 +213,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-65",
+   "id": "proof-85",
    "data": {
     "name": "A box through a snake",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-283",
+      "diagram": "doc-456",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-284",
+      "diagram": "doc-457",
       "relation": "=",
       "note": "yank the wire straight",
       "source": null
@@ -241,9 +241,9 @@
   "children": [
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-64",
+     "proofId": "proof-84",
      "selected": 0
     }
    },
@@ -251,7 +251,7 @@
     "type": "leaf",
     "editorType": "Dirac Formula Editor",
     "state": {
-     "docId": "doc-281"
+     "docId": "doc-454"
     }
    }
   ]

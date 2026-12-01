@@ -6,12 +6,12 @@
  "summary": {
   "circuits": 0,
   "diagrams": 2,
-  "proofs": 0
+  "proofs": 1
  },
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-207",
+   "id": "doc-257",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-561",
+      "id": "node-663",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-562",
+      "id": "node-664",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -71,10 +71,10 @@
     ],
     "wires": [
      {
-      "id": "wire-334",
-      "fromNodeId": "node-561",
+      "id": "wire-366",
+      "fromNodeId": "node-663",
       "fromPort": 0,
-      "toNodeId": "node-562",
+      "toNodeId": "node-664",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -83,7 +83,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-208",
+   "id": "doc-258",
    "data": {
     "name": "tr(M)",
     "tensorOrder": "big-endian",
@@ -92,6 +92,236 @@
     "ownerProof": null,
     "nodes": [],
     "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-260",
+   "data": {
+    "name": "tr(M) = Σᵢ ⟨i|M|i⟩ step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-64",
+    "nodes": [
+     {
+      "id": "node-668",
+      "typeKey": "cup",
+      "x": 225,
+      "y": 330,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": [
+       -25,
+       25
+      ]
+     },
+     {
+      "id": "node-669",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "M",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         4,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-670",
+      "typeKey": "cap",
+      "x": 225,
+      "y": 110,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": [
+       -25,
+       25
+      ]
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-370",
+      "fromNodeId": "node-668",
+      "fromPort": 0,
+      "toNodeId": "node-669",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-371",
+      "fromNodeId": "node-669",
+      "fromPort": 0,
+      "toNodeId": "node-670",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-372",
+      "fromNodeId": "node-668",
+      "fromPort": 1,
+      "toNodeId": "node-670",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-262",
+   "data": {
+    "name": "tr(M) = Σᵢ ⟨i|M|i⟩ step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [
+     "i"
+    ],
+    "derivedFrom": null,
+    "ownerProof": "proof-64",
+    "nodes": [
+     {
+      "id": "node-674",
+      "typeKey": "state",
+      "x": 200,
+      "y": 320,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-675",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "M",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         4,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-676",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 120,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-375",
+      "fromNodeId": "node-674",
+      "fromPort": 0,
+      "toNodeId": "node-675",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-376",
+      "fromNodeId": "node-675",
+      "fromPort": 0,
+      "toNodeId": "node-676",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-64",
+   "data": {
+    "name": "tr(M) = Σᵢ ⟨i|M|i⟩",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-260",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-262",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
    }
   }
  ],
@@ -112,21 +342,36 @@
     "children": [
      {
       "type": "leaf",
-      "editorType": "Diagram Editor",
+      "editorType": "Proof Editor",
       "state": {
-       "docId": "doc-207",
-       "orientation": "pqp",
-       "view": {
-        "fitted": true
-       }
+       "proofId": "proof-64",
+       "selected": 0
       }
      },
      {
-      "type": "leaf",
-      "editorType": "Numbers Editor",
-      "state": {
-       "docId": "doc-207"
-      }
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-257",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-257"
+        }
+       }
+      ]
      }
     ]
    }
@@ -138,8 +383,8 @@
   "number": "5.4",
   "title": "The trace adds up the diagonal",
   "level": 1,
-  "statement": "Chapter 4 defined the trace as a loop (PQP Def. 4.34). PQP §5.1.7 shows that, in matrices, it is the sum of the diagonal entries, equation (5.26), whichever orthonormal basis you use.\n\n- (a) In **tr(M)**, loop M’s output back round to its input with a cap and a cup. Read the number in the Numbers Editor, and compare it with M’s diagonal.\n- (b) Why does the loop add up the diagonal? Put Σᵢ |i⟩⟨i| (Exercise 5.2) into the loop and sandwich.\n- (c) PQP §5.1.7: the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$?",
-  "done": "“tr(M)” is M looped round, and is the right number.",
+  "statement": "Chapter 4 defined the trace as a loop (PQP Def. 4.34). PQP §5.1.7 shows that, in matrices, it is the sum of the diagonal entries, equation (5.26), whichever orthonormal basis you use.\n\n- (a) In **tr(M)**, loop M’s output back round to its input with a cap and a cup. Read the number in the Numbers Editor, and compare it with M’s diagonal.\n- (b) Why does the loop add up the diagonal? Prove it in the proof **tr(M) = Σᵢ ⟨i|M|i⟩**: put Σᵢ |i⟩⟨i| (Exercise 5.2) into the loop, and sandwich. The rules you need are in the Rule Reference (📖 beside each step).\n- (c) PQP §5.1.7: the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$? Answer below.",
+  "done": "“tr(M)” is M looped round, and is the right number, and the proof of (b) is solved.",
   "book": "textbook/ch05.html#ex-5-4",
   "checks": [
    {
@@ -158,11 +403,33 @@
      ]
     },
     "label": "(a) “tr(M)” is M looped round, and equals its trace"
+   },
+   {
+    "kind": "goal",
+    "proof": "tr(M) = Σᵢ ⟨i|M|i⟩",
+    "label": "(b) The loop is the sum of the diagonal: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) The partial trace",
+    "question": "For f from A ⊗ B to A ⊗ B (A the first wire), what is $\\mathrm{tr}_A(f)$ in terms of f's 4 × 4 matrix?",
+    "options": [
+     "The sum of its whole diagonal, a number.",
+     "The sum of its two diagonal 2 × 2 blocks, top-left plus bottom-right: a 2 × 2 matrix, the process left on B.",
+     "The sum of its two off-diagonal blocks.",
+     "The trace of each 2 × 2 block, giving a 2 × 2 matrix of traces."
+    ],
+    "answer": 1,
+    "explain": "$\\mathrm{tr}_A f = \\sum_i (\\langle i| \\otimes 1) f (|i\\rangle \\otimes 1)$, and $(\\langle i| \\otimes 1) f (|i\\rangle \\otimes 1)$ is the i-th diagonal block, since A's index picks the block.",
+    "why": [
+     "That is the full trace, of both wires.",
+     null,
+     "The off-diagonal blocks pair different values of A; the loop matches A's input to its output.",
+     "That is $\\mathrm{tr}_B$: tracing the second wire takes the trace inside each block."
+    ]
    }
   ],
-  "ungraded": [
-   "(b) why the loop adds the diagonal",
-   "(c) the partial trace"
-  ]
+  "ungraded": []
  }
 }

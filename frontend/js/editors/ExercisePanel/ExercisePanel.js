@@ -70,12 +70,24 @@ export default class ExercisePanel {
 
   _schedule() {
     const a = document.activeElement;
-    if (a && this.el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { this._deferred = true; return; }
+    // (a radio or tick box keeps its focus across a re-render — see render — so it need not wait)
+    if (a && this.el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !(a.dataset && a.dataset.choice)) { this._deferred = true; return; }
     if (this._raf) return;
     this._raf = requestAnimationFrame(() => { this._raf = null; this.render(); });
   }
 
   render() {
+    // a question's option that had the keyboard focus gets it back after the re-render
+    const a = document.activeElement;
+    const refocus = a && this.el.contains(a) && a.dataset && a.dataset.choice ? { q: a.dataset.choice, k: a.dataset.opt } : null;
+    this._render();
+    if (refocus) {
+      const b = [...this.el.querySelectorAll('input[data-choice]')].find(x => x.dataset.choice === refocus.q && x.dataset.opt === refocus.k);
+      if (b) b.focus({ preventScroll: true });
+    }
+  }
+
+  _render() {
     const ex = Session.current.exercise;
     const el = this.el;
     el.innerHTML = '';
@@ -139,6 +151,7 @@ export default class ExercisePanel {
     }
     if (Session.current.origin === 'view') this._renderViewing();
     else if (this._records()) this._renderRecord(ex);
+    if ((ex.checks || []).some(c => c.kind === 'choice')) this._renderQuestions(ex);
     if (ex.checks && ex.checks.length) this._renderSubmit(ex);
     if (this._records()) this._renderWork(ex);
     if (ex.book && /^textbook\/[\w./#-]+$/.test(ex.book)) {
@@ -303,12 +316,82 @@ export default class ExercisePanel {
     this.el.appendChild(box);
   }
 
+  /**
+   * The exercise's multiple-choice questions: a radio group per question (tick
+   * boxes for "tick all that apply"), answered here and kept with the work.
+   * After Submit each shows ✓ or ✗ — until its answer is changed — with the
+   * explanation once right, and a hint when wrong (try again: Submit again).
+   */
+  _renderQuestions(ex) {
+    const qs = ex.checks.filter(c => c.kind === 'choice');
+    const box = document.createElement('div');
+    box.className = 'exercise-questions';
+    const head = document.createElement('h4');
+    head.className = 'exercise-questions-head';
+    head.textContent = qs.length === 1 ? 'Question' : `Questions (${qs.length})`;
+    box.appendChild(head);
+    const answers = ex.answers || {};
+    const readOnly = Session.current.origin === 'view';
+    const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+    qs.forEach(c => {
+      const multi = Array.isArray(c.answer);
+      const given = answers[c.id];
+      const picked = new Set((Array.isArray(given) ? given : given === undefined ? [] : [given]).map(Number));
+      const g = this._grade && this._grade.results.find(r => r.id === c.id);
+      // the mark from the last Submit holds only while the answer is the one that was submitted
+      const graded = g && same(this._grade.answers[c.id], given) && picked.size ? g : null;
+      const fs = document.createElement('fieldset');
+      fs.className = 'exercise-question' + (graded ? (graded.ok ? ' ok' : ' fail') : '');
+      const legend = document.createElement('legend');
+      legend.className = 'exercise-question-text';
+      if (graded) legend.appendChild(this._span(graded.ok ? '✓ ' : '✗ ', 'exercise-question-mark'));
+      const qt = document.createElement('span');
+      qt.innerHTML = renderMiniMarkup(c.question || c.label || '').replace(/^<p>|<\/p>$/g, '');
+      legend.appendChild(qt);
+      if (multi) legend.appendChild(this._span(' (tick all that apply)', 'exercise-dim'));
+      fs.appendChild(legend);
+      const name = `q-${ex.id || 'draft'}-${c.id}`;
+      (c.options || []).forEach((opt, k) => {
+        const lab = document.createElement('label');
+        lab.className = 'exercise-option' + (picked.has(k) ? ' picked' : '');
+        const inp = document.createElement('input');
+        inp.type = multi ? 'checkbox' : 'radio';
+        inp.name = name;
+        inp.checked = picked.has(k);
+        inp.disabled = readOnly;
+        inp.dataset.choice = c.id; inp.dataset.opt = String(k);
+        inp.addEventListener('change', () => {
+          if (multi) {
+            const next = new Set(picked); inp.checked ? next.add(k) : next.delete(k);
+            Session.setAnswer(c.id, [...next]);
+          } else if (inp.checked) Session.setAnswer(c.id, k);
+        });
+        const text = document.createElement('span');
+        text.className = 'exercise-option-text';
+        text.innerHTML = renderMiniMarkup(String(opt)).replace(/^<p>|<\/p>$/g, '');
+        lab.append(inp, text);
+        fs.appendChild(lab);
+      });
+      if (graded && graded.ok && c.explain) {
+        const why = document.createElement('div');
+        why.className = 'exercise-question-explain';
+        why.innerHTML = renderMiniMarkup(c.explain).replace(/^<p>|<\/p>$/g, '');
+        fs.appendChild(why);
+      } else if (graded && !graded.ok && graded.detail) {
+        fs.appendChild(this._p(graded.detail + ' — change your answer and Submit again.', 'exercise-question-hint'));
+      }
+      box.appendChild(fs);
+    });
+    this.el.appendChild(box);
+  }
+
   /** Grade the work as it is now (also used by tests and drives). */
   submit() {
     const ex = Session.current.exercise;
     if (!ex || !ex.checks) return null;
-    const g = gradeExercise(ex.checks, { store: DocumentStore, formulas: ExercisePanel.writtenFormulas() });
-    this._grade = { ...g, stale: false };
+    const answers = { ...(ex.answers || {}) };
+    const g = gradeExercise(ex.checks, { store: DocumentStore, formulas: ExercisePanel.writtenFormulas(), answers });
+    this._grade = { ...g, stale: false, answers };
     this._gradeFor = ex.id;
     if (!this._records()) { this.render(); return g; }   // a student's work, a preview, a draft: not your own submission
     Activity.log('exercise-submitted', { exercise: ex.id, passed: g.passed, total: g.total,

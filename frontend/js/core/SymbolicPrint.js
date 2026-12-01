@@ -46,8 +46,11 @@ export function symbolNote(names) {
 
 /**
  * @param {import('./IR.js').IRGraph} comp — a connected component
- * @returns {{ latex: string, symbols: string[], isSum: boolean }}
+ * @returns {{ latex: string, symbols: string[], isSum: boolean, annotate?: Function }}
  *   symbols — the component's symbol names, sorted, without repeats
+ *   annotate(k) — { latex, links }: the same formula with each node's factor
+ *     tagged \htmlData{qpp=k}, \htmlData{qpp=k+1}, …, and the diagram nodes
+ *     each tag stands for (for hover-linking)
  */
 export default function symbolicPrint(comp) {
   const nodes = Array.from(comp.nodes.values());
@@ -59,22 +62,39 @@ export default function symbolicPrint(comp) {
     return { latex, symbols, isSum };
   }
 
-  const short = _shortForm(comp, nodes);
-  if (!_checkable(comp) || _agrees(comp, short)) return { latex: short, symbols, isSum: false };
-  const layered = _layeredForm(comp);
-  if (layered && _agrees(comp, layered)) return { latex: layered, symbols, isSum: false, layered: true };
+  const plain = (_, s) => s;
+  const short = _shortForm(comp, nodes, plain);
+  if (!_checkable(comp) || _agrees(comp, short))
+    return { latex: short, symbols, isSum: false, annotate: _annotator(tag => _shortForm(comp, nodes, tag)) };
+  const layered = _layeredForm(comp, plain);
+  if (layered && _agrees(comp, layered))
+    return { latex: layered, symbols, isSum: false, layered: true, annotate: _annotator(tag => _layeredForm(comp, tag)) };
   return { latex: '', symbols, isSum: false };
 }
 
+/** Build a formula again with each node's factor tagged with what it comes from. */
+function _annotator(build) {
+  return start => {
+    const links = [];
+    const latex = build((ns, s) => {
+      const ids = [...new Set(ns.map(n => n.provenance && n.provenance.elementId).filter(Boolean))];
+      if (!ids.length) return s;
+      links.push({ nodeIds: ids });
+      return `\\htmlData{qpp=${start + links.length - 1}}{${s}}`;
+    });
+    return { latex, links };
+  };
+}
+
 /** The short form: a trace for a closed loop, else juxtaposition in topological order. */
-function _shortForm(comp, nodes) {
+function _shortForm(comp, nodes, tag) {
   // Closed loop with no states/effects → Tr(...)
   const open = comp.openPorts();
   const closed = open.inputs.length === 0 && open.outputs.length === 0;
   const hasStateOrEffect = nodes.some(n =>
     n.kind === GenKind.STATE || n.kind === GenKind.EFFECT);
   if (closed && !hasStateOrEffect) {
-    const labels = nodes.filter(n => !generatorTensor(n)).map(n => _opName(n));
+    const labels = nodes.filter(n => !generatorTensor(n)).map(n => tag([n], _opName(n)));
     if (labels.length > 0) return `\\operatorname{Tr}(${labels.join(' ')})`;
   }
 
@@ -82,9 +102,16 @@ function _shortForm(comp, nodes) {
   const sorted = _topoSort(comp) || nodes;
   const factors = sorted
     .filter(n => !(generatorTensor(n) && (n.kind === GenKind.CUP || n.kind === GenKind.CAP)))
-    .map(n => { const r = _nodeToLatex(n); return r.isSum ? `(${r.latex})` : r.latex; });
+    .map(n => { const r = _nodeToLatex(n); return { ns: [n], s: r.isSum ? `(${r.latex})` : r.latex }; });
   // Merge adjacent ⟨a| |b⟩ into ⟨a|b⟩
-  return factors.join(' ').replace(/\\langle ([^|]*)\| \|([^|]*)\\rangle/g, '\\langle $1|$2\\rangle');
+  const merged = [];
+  for (const f of factors) {
+    const prev = merged[merged.length - 1];
+    const m = prev && /^\\langle ([^|]*)\|$/.exec(prev.s), k = /^\|([^|]*)\\rangle$/.exec(f.s);
+    if (m && k && prev.ns.length === 1) merged[merged.length - 1] = { ns: [...prev.ns, ...f.ns], s: `\\langle ${m[1]}|${k[1]}\\rangle` };
+    else merged.push(f);
+  }
+  return merged.map(f => tag(f.ns, f.s)).join(' ');
 }
 
 /* ---- Checking a formula against the component ---- */
@@ -121,59 +148,105 @@ function _agrees(comp, latex, trials = 2) {
 /* ---- The layered form ---- */
 
 /**
- * Write a component as a product of layers, first layer rightmost. The wires
- * crossing the current height are kept as an ordered list; each node in turn
- * (topological order) has its input wires brought together, in port order, by
- * adjacent SWAPs, and is applied there with identities on the other wires.
- * Finally the wires are put into the component's output order.
+ * Write a component as a product of layers, first layer rightmost, read off
+ * the picture from the bottom up. The wires crossing the current height are
+ * kept as an ordered list, left to right. Each layer applies every node that
+ * is ready (all its inputs below it) and whose inputs already lie side by
+ * side in port order, with identities on the other wires; a state or a cup
+ * goes in where it sits left to right. Only when no ready node fits are its
+ * inputs brought together by adjacent SWAPs (wires that cross). Finally the
+ * wires are put into the component's output order.
+ * @param {(nodes: object[], latex: string) => string} tag — wraps a node's factor
  * @returns {string|null}
  */
-function _layeredForm(comp) {
-  const sorted = _topoSort(comp);
-  if (!sorted) return null;
-  const used = new Set([...comp.nodes.values()].map(n => n.label));
+function _layeredForm(comp, tag) {
+  if (!_topoSort(comp)) return null;
+  const nodes = [...comp.nodes.values()];
+  const used = new Set(nodes.map(n => n.label));
   const idx = ['i', 'j', 'k', 'm', 'n', 'p', 'q'].find(x => !used.has(x)) || 'i';
   const inKey = (nodeId, port) => `in:${nodeId}:${port}`;     // a wire, named by the input port it feeds
   const outKey = (nodeId, port) => `out:${nodeId}:${port}`;   // … or by the open output it ends at
   const feeds = new Map();                                      // "srcNode:port" → wire key
-  for (const e of comp.edges) feeds.set(`${e.srcNodeId}:${e.srcPort}`, inKey(e.tgtNodeId, e.tgtPort));
+  const srcOf = new Map();                                      // wire key → the node it comes from
+  for (const e of comp.edges) {
+    const w = inKey(e.tgtNodeId, e.tgtPort);
+    feeds.set(`${e.srcNodeId}:${e.srcPort}`, w);
+    srcOf.set(w, e.srcNodeId);
+  }
+  // Where a wire runs left to right: between the nodes at its two ends
+  const X = id => (comp.layoutKey && comp.layoutKey.has(id) ? comp.layoutKey.get(id) : 0);
+  const wireX = w => {
+    const id = w.slice(w.indexOf(':') + 1, w.lastIndexOf(':'));
+    const s = srcOf.get(w);
+    return s === undefined ? X(id) : (X(s) + X(id)) / 2;
+  };
+  const insOf = n => n.inPorts.map((_, p) => inKey(n.id, p));
+  const outsOf = n => n.outPorts.map((_, p) => feeds.get(`${n.id}:${p}`) || outKey(n.id, p));
 
   let wires = comp.inputBoundary.map(b => inKey(b.nodeId, b.portIndex));
   const layers = [];
-  const ids = k => Array(k).fill('I');
-  const layer = (before, middle, after) => {
-    const fs = [...ids(before), middle, ...ids(after)];
-    layers.push(fs.length > 1 ? `(${fs.join(' \\otimes ')})` : fs[0]);
-  };
+  const ids = k => (k === 0 ? [] : k === 1 ? ['I'] : [`I^{\\otimes ${k}}`]);
+  const row = fs => (fs.length > 1 ? `(${fs.join(' \\otimes ')})` : fs[0]);
   // Bring the wire at position `from` to position `to` (to ≤ from) with adjacent swaps
   const moveLeft = (from, to) => {
     for (let k = from; k > to; k--) {
-      layer(k - 1, '\\operatorname{SWAP}', wires.length - k - 1);
+      layers.push(row([...ids(k - 1), '\\operatorname{SWAP}', ...ids(wires.length - k - 1)]));
       [wires[k - 1], wires[k]] = [wires[k], wires[k - 1]];
     }
   };
-  // Put the wires in the order `want` (a permutation of `wires`)
-  const arrange = want => {
-    for (let t = 0; t < want.length; t++) {
-      const at = wires.indexOf(want[t]);
-      if (at < 0) return false;
-      moveLeft(at, t);
-    }
-    return true;
-  };
 
-  for (const n of [...sorted].reverse()) {           // _topoSort returns latest first
-    const ins = n.inPorts.map((_, p) => inKey(n.id, p));
-    if (ins.some(w => !wires.includes(w))) return null;
-    // Gather the inputs, in port order, from the leftmost of them: each later one
-    // still lies to the right of the ones already placed, so it only moves left
-    const at = ins.length ? Math.min(...ins.map(w => wires.indexOf(w))) : wires.length;
-    ins.forEach((w, p) => moveLeft(wires.indexOf(w), at + p));
-    const outs = n.outPorts.map((_, p) => feeds.get(`${n.id}:${p}`) || outKey(n.id, p));
-    layer(at, _layerLatex(n, idx), wires.length - at - ins.length);
-    wires.splice(at, ins.length, ...outs);
+  const done = new Set();
+  while (done.size < nodes.length) {
+    const ready = nodes.filter(n => !done.has(n.id) && insOf(n).every(w => wires.includes(w)))
+      .sort((a, b) => X(a.id) - X(b.id));
+    if (!ready.length) return null;
+    const placed = [], taken = [];
+    for (const n of ready) {
+      const ins = insOf(n);
+      let at;
+      if (ins.length) {
+        at = wires.indexOf(ins[0]);
+        if (!ins.every((w, p) => wires[at + p] === w)) continue;
+        if (taken.some(([a, b]) => at < b && a < at + ins.length)) continue;
+        taken.push([at, at + ins.length]);
+      } else {
+        // a state or a cup: in among the wires where it sits
+        at = wires.findIndex(w => wireX(w) > X(n.id));
+        if (at < 0) at = wires.length;
+        if (taken.some(([a, b]) => at > a && at < b)) continue;
+      }
+      placed.push({ n, at, len: ins.length });
+    }
+    if (!placed.length) {
+      // Nothing fits as it is: gather the leftmost ready node's inputs, in port
+      // order, from the leftmost of them (each later one lies to the right of
+      // the ones already placed, so it only moves left)
+      const ins = insOf(ready[0]);
+      const at = Math.min(...ins.map(w => wires.indexOf(w)));
+      ins.forEach((w, p) => moveLeft(wires.indexOf(w), at + p));
+      continue;
+    }
+    placed.sort((a, b) => a.at - b.at || a.len - b.len || X(a.n.id) - X(b.n.id));
+    const fs = [], next = [];
+    let pos = 0;
+    for (const { n, at, len } of placed) {
+      fs.push(...ids(at - pos)); next.push(...wires.slice(pos, at));
+      fs.push(tag([n], _layerLatex(n, idx))); next.push(...outsOf(n));
+      pos = at + len;
+      done.add(n.id);
+    }
+    fs.push(...ids(wires.length - pos)); next.push(...wires.slice(pos));
+    // a layer of nothing but plain wires (identity nodes) changes nothing: leave it out
+    if (!placed.every(({ n }) => n.kind === GenKind.IDENTITY)) layers.push(row(fs));
+    wires = next;
   }
-  if (!arrange(comp.outputBoundary.map(b => outKey(b.nodeId, b.portIndex)))) return null;
+  // Put the wires in the component's output order
+  const want = comp.outputBoundary.map(b => outKey(b.nodeId, b.portIndex));
+  for (let t = 0; t < want.length; t++) {
+    const at = wires.indexOf(want[t]);
+    if (at < 0) return null;
+    moveLeft(at, t);
+  }
   return layers.length ? layers.slice().reverse().join(' ') : null;
 }
 

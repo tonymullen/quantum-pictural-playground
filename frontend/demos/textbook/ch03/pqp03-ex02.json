@@ -77,7 +77,7 @@
   "number": "3.2",
   "title": "Side by side, one after the other",
   "level": 1,
-  "statement": "In the diagram **f ⊗ g**, put two boxes f and g side by side, each on its own wire. In the diagram **g ∘ f** (choose it in the top panel's diagram menu), wire f's output into g's input, with g above f.\n\nTick **∘⊗** in the Diagram Editor's bar to see each diagram as layers composed in sequence, with pieces side by side in a layer. Then Generate each one in the Dirac Formula Editor (it follows the diagram chosen in its menu).",
+  "statement": "In the diagram **f ⊗ g**, put two boxes f and g side by side, each on its own wire. In the diagram **g ∘ f** (choose it in the top panel's diagram menu), wire f's output into g's input, with g above f.\n\nTick **∘⊗** in the Diagram Editor's bar to see each diagram as layers composed in sequence, with pieces side by side in a layer. Then Generate each one in the Dirac Formula Editor (it follows the diagram chosen in its menu), and answer the question below.",
   "done": "Generate gives $f \\otimes g$ for the first and $g\\,f$ for the second, and the ∘⊗ view shows one layer with a ⊗ in it, and two layers joined by ∘.",
   "book": "textbook/ch03.html#ex-3-2",
   "checks": [
@@ -92,10 +92,22 @@
     "doc": "g ∘ f",
     "equals": "g f",
     "label": "“g ∘ f” is f, then g"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "What the ∘⊗ view shows",
+    "question": "What does the **∘⊗** view show for the two diagrams?",
+    "options": [
+     "f ⊗ g is one layer with f and g side by side; g ∘ f is two layers, f below and g above, joined by ∘.",
+     "Both are two layers: ⊗ and ∘ only differ in how the formula is written.",
+     "f ⊗ g is two layers (f, then g); g ∘ f is one layer.",
+     "Both are one layer: a layer holds everything in a diagram."
+    ],
+    "answer": 0,
+    "explain": "⊗ is “at the same time, on separate wires”: one layer. ∘ is “one after the other”: a new layer on top (PQP §3.1.2)."
    }
   ],
-  "ungraded": [
-   "what the ∘⊗ view shows"
-  ]
+  "ungraded": []
  }
 }

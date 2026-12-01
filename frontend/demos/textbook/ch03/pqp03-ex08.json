@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-61",
+   "id": "doc-67",
    "data": {
     "name": "A",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-191",
+      "id": "node-209",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-192",
+      "id": "node-210",
       "typeKey": "morphism",
       "x": 200,
       "y": 210,
@@ -69,7 +69,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-193",
+      "id": "node-211",
       "typeKey": "effect",
       "x": 200,
       "y": 120,
@@ -85,18 +85,18 @@
     ],
     "wires": [
      {
-      "id": "wire-108",
-      "fromNodeId": "node-191",
+      "id": "wire-114",
+      "fromNodeId": "node-209",
       "fromPort": 0,
-      "toNodeId": "node-192",
+      "toNodeId": "node-210",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-109",
-      "fromNodeId": "node-192",
+      "id": "wire-115",
+      "fromNodeId": "node-210",
       "fromPort": 0,
-      "toNodeId": "node-193",
+      "toNodeId": "node-211",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -105,7 +105,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-62",
+   "id": "doc-68",
    "data": {
     "name": "B",
     "tensorOrder": "big-endian",
@@ -114,7 +114,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-194",
+      "id": "node-212",
       "typeKey": "state",
       "x": 150,
       "y": 300,
@@ -128,7 +128,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-195",
+      "id": "node-213",
       "typeKey": "hadamard",
       "x": 150,
       "y": 200,
@@ -142,7 +142,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-196",
+      "id": "node-214",
       "typeKey": "state",
       "x": 260,
       "y": 250,
@@ -158,10 +158,10 @@
     ],
     "wires": [
      {
-      "id": "wire-110",
-      "fromNodeId": "node-194",
+      "id": "wire-116",
+      "fromNodeId": "node-212",
       "fromPort": 0,
-      "toNodeId": "node-195",
+      "toNodeId": "node-213",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -170,7 +170,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-63",
+   "id": "doc-69",
    "data": {
     "name": "C",
     "tensorOrder": "big-endian",
@@ -179,7 +179,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-197",
+      "id": "node-215",
       "typeKey": "state",
       "x": 150,
       "y": 280,
@@ -193,7 +193,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-198",
+      "id": "node-216",
       "typeKey": "effect",
       "x": 150,
       "y": 170,
@@ -207,7 +207,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-199",
+      "id": "node-217",
       "typeKey": "state",
       "x": 260,
       "y": 230,
@@ -223,10 +223,10 @@
     ],
     "wires": [
      {
-      "id": "wire-111",
-      "fromNodeId": "node-197",
+      "id": "wire-117",
+      "fromNodeId": "node-215",
       "fromPort": 0,
-      "toNodeId": "node-198",
+      "toNodeId": "node-216",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -253,7 +253,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-61",
+       "docId": "doc-67",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -264,7 +264,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "doc-61",
+       "docId": "doc-67",
        "autoGenerate": false
       }
      }

@@ -452,7 +452,8 @@ export default class DiagramEditor {
       return;
     }
     this.inspOrient.hidden = !(n.isOrientable() && !legView);
-    this.inspSlide.hidden = !this.canvas.doc.slideOptions(n).length;
+    // (a state or effect bends round its cup or cap: that is in the rewrites list)
+    this.inspSlide.hidden = !this.canvas.doc.slideOptions(n).some(o => !o.bend);
     this.inspThick.hidden = !(n.isDoubleable() && !legView);
     this.inspThickBox.checked = !!n.thick;
     this.inspProcess.hidden = !(n.thick && n.isOrientable() && !legView);

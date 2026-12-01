@@ -42,13 +42,19 @@
  *       ≥ 2 steps: symbolic → every box, state, effect and number is a symbol;
  *       otherwise → at least one concrete piece (a basis state, H, a spider, a
  *       number).
+ *   { kind: 'choice', id, question, options: string[], answer: number|number[], explain?, why?: (string|null)[], label }
+ *       A multiple-choice question, answered in the Exercise Area (answers are
+ *       kept in the workbook: exercise.answers[id]). answer: the index of the
+ *       right option, or an array of them for "tick all that apply". explain
+ *       is shown once it is answered right; why[k] is a hint shown when option
+ *       k is picked and is wrong. Unanswered never passes.
  *
  * Feedback says what is missing, never what the answer is.
  */
 import diagramToIR from './DiagramToIR.js';
 import SyncController from './SyncController.js';
 import { checkStep, diagramSymbols } from './ProofCheck.js';
-import { samePicture } from '../editors/EquationEditor/ProofDocument.js';
+import { samePictureStep as samePicture } from '../editors/EquationEditor/ProofDocument.js';
 import { evaluateDiagram } from './ProcessDirac.js';
 import Tensor from './Tensor.js';
 import C from './Complex.js';
@@ -60,8 +66,9 @@ const hasTensor = latex => /\\otimes|⊗/.test(latex);
 
 /**
  * @param {object[]} checks — the exercise's checks
- * @param {{ store: object, formulas: {docId: string|null, text: string}[] }} ctx
- *   store: the DocumentStore; formulas: what the student has written in Dirac editors
+ * @param {{ store: object, formulas: {docId: string|null, text: string}[], answers?: object }} ctx
+ *   store: the DocumentStore; formulas: what the student has written in Dirac editors;
+ *   answers: the multiple-choice answers, by question id
  * @returns {{ results: {label: string, ok: boolean, detail: string}[], passed: number, total: number }}
  */
 export function gradeExercise(checks, ctx) {
@@ -69,7 +76,7 @@ export function gradeExercise(checks, ctx) {
     let r;
     try { r = GRADERS[c.kind] ? GRADERS[c.kind](c, ctx) : { ok: false, detail: `Unknown check ${c.kind}` }; }
     catch (e) { r = { ok: false, detail: `Could not check this: ${e.message}` }; }
-    return { label: c.label, ok: !!r.ok, detail: r.detail || '' };
+    return { label: c.label, ok: !!r.ok, detail: r.detail || '', ...(c.id ? { id: c.id } : {}), kind: c.kind };
   });
   return { results, passed: results.filter(r => r.ok).length, total: results.length };
 }
@@ -222,7 +229,13 @@ const GRADERS = {
     }
     if (c.notEqual) {
       const o = byName(store, 'diagram', c.notEqual), O = o && numbersOf(o);
-      if (O && O.rows === T.rows && O.cols === T.cols && Tensor.equal(O, T, 1e-8)) return { detail: `“${c.doc}” is just “${c.notEqual}” again` };
+      if (O && O.rows === T.rows && O.cols === T.cols && Tensor.equal(O, T, 1e-8)) {
+        // the usual slip: a spider with no phase on a wire, meant as a gate (X is the red spider with phase π)
+        const plain = d.nodes && [...d.nodes.values()].some(n => ['z-spider', 'x-spider'].includes(n.type.key)
+          && n.inputs === 1 && n.outputs === 1 && /^\s*0?\s*$/.test(n.label || ''));
+        return { detail: `“${c.doc}” is just “${c.notEqual}” again${plain
+          ? ': a spider with no phase on a wire is a plain wire, so it changes nothing (an X gate is the red spider with phase π)' : ''}` };
+      }
     }
     return { ok: true, detail: '' };
   },
@@ -251,10 +264,24 @@ const GRADERS = {
     return { ok: true, detail: '' };
   },
 
+  choice(c, { answers = {} } = {}) {
+    const given = answers ? answers[c.id] : undefined;
+    const got = (Array.isArray(given) ? given : given === undefined || given === null ? [] : [given]).map(Number).sort((a, b) => a - b);
+    if (!got.length) return { detail: 'Not answered yet' };
+    const multi = Array.isArray(c.answer);
+    const want = (multi ? c.answer : [c.answer]).map(Number).sort((a, b) => a - b);
+    if (got.length === want.length && got.every((x, k) => x === want[k])) return { ok: true, detail: '' };
+    const wrong = got.find(x => !want.includes(x));
+    const why = wrong !== undefined && Array.isArray(c.why) ? c.why[wrong] : null;
+    if (why) return { detail: why };
+    if (multi && wrong === undefined) return { detail: 'Right so far, but there is more to tick' };
+    return { detail: multi ? 'Not quite: one you ticked is wrong' : 'Not that one: think again and try another' };
+  },
+
   newProof(c, { store }) {
     const exclude = new Set(c.exclude || []);
     const mine = store.list('proof').filter(p => !exclude.has(p.name));
-    if (!mine.length) return { detail: 'Make a proof of your own with ＋ New in the Diagram Equation Editor' };
+    if (!mine.length) return { detail: 'Make a proof of your own with ＋ New in the Proof Editor' };
     const kindOk = p => p.steps.every(st => {
       const ir = toIR(st.diagram);
       const syms = new Set(diagramSymbols(ir));

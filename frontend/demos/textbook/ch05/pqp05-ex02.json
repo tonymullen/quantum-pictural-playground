@@ -6,12 +6,12 @@
  "summary": {
   "circuits": 0,
   "diagrams": 2,
-  "proofs": 0
+  "proofs": 1
  },
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-195",
+   "id": "doc-243",
    "data": {
     "name": "Σᵢ |i⟩⟨i|",
     "tensorOrder": "big-endian",
@@ -24,7 +24,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-196",
+   "id": "doc-244",
    "data": {
     "name": "The circle",
     "tensorOrder": "big-endian",
@@ -33,6 +33,54 @@
     "ownerProof": null,
     "nodes": [],
     "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-245",
+   "data": {
+    "name": "Not a basis step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-62",
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-62",
+   "data": {
+    "name": "Not a basis",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-245",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "witness",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-245",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ]
    }
   }
  ],
@@ -52,12 +100,27 @@
     "ratio": 0.5,
     "children": [
      {
-      "type": "leaf",
-      "editorType": "Diagram Editor",
-      "state": {
-       "docId": "doc-195",
-       "orientation": "pqp"
-      }
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.55,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-243",
+         "orientation": "pqp"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Proof Editor",
+        "state": {
+         "proofId": "proof-62",
+         "selected": 0
+        }
+       }
+      ]
      },
      {
       "type": "split",
@@ -68,14 +131,14 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-195"
+         "docId": "doc-243"
         }
        },
        {
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-195"
+         "docId": "doc-243"
         }
        }
       ]
@@ -90,8 +153,8 @@
   "number": "5.2",
   "title": "Resolving the identity",
   "level": 1,
-  "statement": "PQP Theorem 5.31, the **resolution of the identity** (5.17): for an orthonormal basis, the plain wire equals the sum over i of the basis effect i followed by the basis state i.\n\n- (a) In the diagram **Σᵢ |i⟩⟨i|**, put an effect labelled i below a state labelled i (not connected), and type i in **Σ over** in the Diagram Editor’s bar. Generate its Dirac form, and check in the Numbers Editor that it is the identity.\n- (b) In **The circle**, close a cup with a cap. PQP Corollary 5.33: the circle is the dimension of the wire. What number is it here?\n- (c) The theorem needs a *basis*. What do you get from just |0⟩⟨0|, a sum over an orthonormal set that is not a basis?",
-  "done": "Σᵢ |i⟩⟨i| is the identity, and the circle is a number.",
+  "statement": "PQP Theorem 5.31, the **resolution of the identity** (5.17): for an orthonormal basis, the plain wire equals the sum over i of the basis effect i followed by the basis state i.\n\n- (a) In the diagram **Σᵢ |i⟩⟨i|**, put an effect labelled i below a state labelled i (not connected), and type i in **Σ over** in the Diagram Editor’s bar. Generate its Dirac form, and check in the Numbers Editor that it is the identity.\n- (b) In **The circle**, close a cup with a cap. PQP Corollary 5.33: the circle is the dimension of the wire. What number is it here?\n- (c) The theorem needs a *basis*. In the proof **Not a basis**, show that the sum over an orthonormal set that is not a basis — just |0⟩⟨0| — is not the plain wire: draw |0⟩⟨0| as D₁ and the plain wire as D₂, and set the relation between them to ≠ (a counterexample, worked out exactly). Then answer the question below.",
+  "done": "Σᵢ |i⟩⟨i| is the identity, the circle is a number, and the counterexample in (c) is solved.",
   "book": "textbook/ch05.html#ex-5-2",
   "checks": [
    {
@@ -121,10 +184,33 @@
      ]
     },
     "label": "(b) “The circle” is a cup closed by a cap"
+   },
+   {
+    "kind": "goal",
+    "proof": "Not a basis",
+    "label": "(c) |0⟩⟨0| ≠ the plain wire: a counterexample"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) What |0⟩⟨0| is",
+    "question": "Summed over the orthonormal set {|0⟩}, which is not a basis, Σᵢ |i⟩⟨i| is just |0⟩⟨0|. What is it?",
+    "options": [
+     "The identity, as for a basis",
+     "Zero",
+     "The projector onto |0⟩: it keeps the |0⟩ part of a state and removes the rest",
+     "The cup"
+    ],
+    "answer": 2,
+    "explain": "|0⟩⟨0| is a projector (P ∘ P = P) of rank 1. Only a sum over a whole basis gives the identity.",
+    "why": [
+     "That needs a whole basis: |1⟩ is sent to 0, not to |1⟩.",
+     "It sends |0⟩ to |0⟩, so it is not zero.",
+     null,
+     "The cup is a state of two wires; |0⟩⟨0| is a process from one wire to one wire."
+    ]
    }
   ],
-  "ungraded": [
-   "(c) an orthonormal set that is not a basis"
-  ]
+  "ungraded": []
  }
 }

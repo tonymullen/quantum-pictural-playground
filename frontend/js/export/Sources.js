@@ -419,6 +419,30 @@ export function ampListSource(state, title, owner) {
   };
 }
 
+/**
+ * Several state panels one under another, each under its caption (an outcome
+ * of the measured wires, or why a part has no amplitudes).
+ */
+export function stackedSource(items, title, kind, owner) {
+  const CAP = 30;
+  const sizes = items.map(it => it.source.size());
+  const w = Math.max(320, ...sizes.map(z => z.w));
+  return {
+    kind, owner, title, filename: slug(title),
+    size: () => ({ w, h: sizes.reduce((a, z) => a + z.h + CAP, 0) }),
+    draw: (ctx, theme, opts) => {
+      let y = 0;
+      items.forEach((it, k) => {
+        ctx.fillStyle = theme.text; ctx.font = '14px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(it.caption || '', 4, y + CAP / 2);
+        ctx.save(); ctx.translate(0, y + CAP); it.source.draw(ctx, theme, opts); ctx.restore();
+        y += CAP + sizes[k].h;
+      });
+    },
+    latexKinds: ['tikz'],
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* Matrices and vectors                                                */
 /* ------------------------------------------------------------------ */

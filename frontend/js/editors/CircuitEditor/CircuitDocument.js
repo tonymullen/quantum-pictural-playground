@@ -40,6 +40,37 @@ const OUTPUTS = [...STATES, 'discard'];
 const CELL_IDS = new Set([...Object.keys(GATES), CONTROL, ANTI_CONTROL, SWAP, MEASURE]);
 export const MAX_QUBITS = 8;
 
+/**
+ * Gates made of gates: a group that knows what it is (group.macro = { kind, n })
+ * can be rebuilt at another size. Its steps are ordinary gates, so everything
+ * that reads a circuit already understands it.
+ *   qft   the quantum Fourier transform: H, controlled phases P(π/2^d), then swaps
+ *         to reverse the qubits — |x⟩ ↦ (1/√N) Σ_y e^{2πi xy/N} |y⟩, the first
+ *         qubit (in the circuit's ⊗ order) the most significant
+ *   iqft  its inverse, QFT†: the same steps backwards, the phases negated
+ */
+export const MACROS = {
+  qft: { label: 'QFT', title: 'Quantum Fourier transform' },
+  iqft: { label: 'QFT†', title: 'Inverse quantum Fourier transform (QFT†)' },
+};
+
+/**
+ * The steps of a QFT (or QFT†) on k qubits, as columns of k cells. Position i
+ * is the i-th most significant qubit.
+ */
+export function macroSteps(kind, k) {
+  const cols = [];
+  const col = () => Array(k).fill(null);
+  for (let j = 0; j < k; j++) {
+    const h = col(); h[j] = { gate: 'H' }; cols.push(h);
+    for (let m = j + 1; m < k; m++) { const c = col(); c[m] = { gate: CONTROL }; c[j] = { gate: 'P', param: `π/${2 ** (m - j)}` }; cols.push(c); }
+  }
+  for (let j = 0; j < Math.floor(k / 2); j++) { const c = col(); c[j] = { gate: SWAP }; c[k - 1 - j] = { gate: SWAP }; cols.push(c); }
+  if (kind === 'qft') return cols;
+  // the inverse: backwards, each phase negated (H and swaps are their own inverses)
+  return cols.reverse().map(c => c.map(x => (x && x.gate === 'P' ? { ...x, param: `-${x.param}` } : x)));
+}
+
 export default class CircuitDocument {
   constructor(name, nQubits = 2) {
     this.id = `circ-${_circId++}`;
@@ -408,9 +439,9 @@ export default class CircuitDocument {
       if (s < 0 || e < s || this.groups.some(o => o.end >= s && o.start <= e)) continue;
       let n = 1;
       while (this.groups.some(g => g.label === `G${n}`)) n++;
-      const label = this.groups.some(g => g.label === fg.label) ? `${fg.label}′` : fg.label;
+      const label = !fg.macro && this.groups.some(g => g.label === fg.label) ? `${fg.label}′` : fg.label;   // (two QFTs are both QFT)
       this.groups.push({ id: `g${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, start: s, end: e,
-        q0: top + fg.dq0, q1: top + fg.dq1, label: label || `G${n}`, collapsed: fg.collapsed });
+        q0: top + fg.dq0, q1: top + fg.dq1, label: label || `G${n}`, collapsed: fg.collapsed, ...(fg.macro ? { macro: { ...fg.macro } } : {}) });
       added++;
     }
     if (added) { this.groups.sort((a, b) => a.start - b.start); this._notify(); }
@@ -500,7 +531,88 @@ export default class CircuitDocument {
   /** 'big-endian' (N&C: qubit 0 first factor) or 'little-endian' (Qiskit/Quirk). */
   setTensorOrder(order) {
     if (order !== 'big-endian' && order !== 'little-endian') throw new Error(`Unknown tensor order ${order}`);
-    this._edit(() => { this.tensorOrder = order; });
+    this._edit(() => {
+      this.tensorOrder = order;
+      // a QFT's most significant qubit is the first in ⊗ order: rebuild them for the new order
+      const macros = this.groups.filter(g => g.macro);
+      if (macros.length) { this.groups = this.groups.map(g => ({ ...g })); for (const g of this.groups.filter(x => x.macro)) this._rebuildMacro(g, g.macro.n); }
+    });
+  }
+
+  /* ---- Gates made of gates (QFT, QFT†) ---- */
+
+  /** Full-width columns for a macro on qubits q0 … q0+k−1, in this circuit's ⊗ order. */
+  _macroColumns(kind, q0, k) {
+    const little = this.tensorOrder === 'little-endian';
+    return macroSteps(kind, k).map(c => {
+      const full = Array(this.nQubits).fill(null);
+      c.forEach((x, i) => { if (x) full[q0 + (little ? k - 1 - i : i)] = { ...x }; });
+      return full;
+    });
+  }
+
+  /**
+   * Insert a QFT or QFT† on k qubits from q0, as new steps before step t: a
+   * collapsed group labelled QFT / QFT† that can be resized (one undo step).
+   * Adds qubits if it needs more. @returns the group
+   */
+  insertMacro(kind, t, q0, k) {
+    if (!MACROS[kind]) throw new Error(`Unknown gate ${kind}`);
+    k = Math.max(1, Math.round(k));
+    if (q0 < 0 || q0 + k > MAX_QUBITS) throw new Error(`At most ${MAX_QUBITS} qubits`);
+    t = Math.max(0, Math.min(t, this.columns.length));
+    const inside = this.groups.find(g => g.start < t && t <= g.end);
+    if (inside) throw new Error(`Put it before or after the group “${inside.label}”, not inside it`);
+    let cols;
+    this._edit(() => {
+      while (this.nQubits < q0 + k) { this.nQubits++; this.inputs.push('open'); this.outputs.push('open'); for (const c of this.columns) c.push(null); }
+      cols = this._macroColumns(kind, q0, k);
+      this.columns.splice(t, 0, ...cols);
+    });
+    const s = this.columns.indexOf(cols[0]), e = this.columns.indexOf(cols[cols.length - 1]);
+    const g = { id: `g${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, start: s, end: e, q0, q1: q0 + k - 1,
+      label: MACROS[kind].label, collapsed: true, macro: { kind, n: k } };
+    this.groups.push(g);
+    this.groups.sort((a, b) => a.start - b.start);
+    this._notify();
+    return this.group(g.id);
+  }
+
+  /** Why the QFT group g cannot be k qubits, or null. */
+  _cannotResize(g, k) {
+    if (!g || !g.macro) return 'That group is not a QFT';
+    if (k < 1) return 'It needs at least one qubit';
+    if (g.q0 + k > MAX_QUBITS) return `At most ${MAX_QUBITS} qubits`;
+    if (this.groupBeside(g).length) return 'Move the gates beside it out of its steps first';
+    const ctl = this.groupControls(g).find(c => c.q >= g.q0 && c.q < g.q0 + k);
+    if (ctl) return `Qubit ${ctl.q} controls it: it cannot grow over that qubit`;
+    return null;
+  }
+
+  /** Rebuild a macro group's steps at size k (inside an _edit; this.groups already copied). @returns the change in steps */
+  _rebuildMacro(g, k) {
+    const ctl = this.groupControls(g);
+    while (this.nQubits < g.q0 + k) { this.nQubits++; this.inputs.push('open'); this.outputs.push('open'); for (const c of this.columns) c.push(null); }
+    const cols = this._macroColumns(g.macro.kind, g.q0, k);
+    for (const c of cols) for (const { q, anti } of ctl) c[q] = { gate: anti ? ANTI_CONTROL : CONTROL };   // its controls stay on every step
+    const old = g.end - g.start + 1, delta = cols.length - old;
+    this.columns.splice(g.start, old, ...cols);
+    for (const o of this.groups) if (o !== g && o.start > g.end) { o.start += delta; o.end += delta; }
+    g.end = g.start + cols.length - 1; g.q1 = g.q0 + k - 1; g.macro = { ...g.macro, n: k };
+    return delta;
+  }
+
+  /** Make the QFT (or QFT†) group `id` k qubits wide (one undo step); throws, saying why, if it cannot. */
+  resizeMacro(id, k) {
+    k = Math.round(k);
+    const g = this.group(id), why = this._cannotResize(g, k);
+    if (why) throw new Error(why);
+    if (k === g.macro.n) return this.group(id);
+    this._edit(() => {
+      this.groups = this.groups.map(x => ({ ...x }));
+      this._rebuildMacro(this.groups.find(x => x.id === id), k);
+    });
+    return this.group(id);
   }
 
   /** A new circuit from toJSON() data. */
@@ -669,7 +781,7 @@ export function copyCells(doc, cells) {
   const steps = ts.map(t => [...pick.get(t)].sort((a, b) => a - b).map(q => ({ dq: q - top, cell: { ...doc.columns[t][q] } })));
   // a group comes too when all of its steps do (as steps of the fragment, rows from its top)
   const groups = doc.groups.filter(g => { for (let t = g.start; t <= g.end; t++) if (!pick.has(t)) return false; return true; })
-    .map(g => ({ s0: ts.indexOf(g.start), s1: ts.indexOf(g.end), dq0: g.q0 - top, dq1: g.q1 - top, label: g.label, collapsed: g.collapsed }))
+    .map(g => ({ s0: ts.indexOf(g.start), s1: ts.indexOf(g.end), dq0: g.q0 - top, dq1: g.q1 - top, label: g.label, collapsed: g.collapsed, macro: g.macro ? { ...g.macro } : undefined }))
     .filter(g => g.dq0 >= 0 && g.dq1 <= bottom - top);
   return { steps, height: bottom - top + 1, top, count: steps.reduce((n, st) => n + st.length, 0), groups };
 }

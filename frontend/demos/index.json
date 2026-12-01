@@ -142,7 +142,7 @@
    "summary": {
     "circuits": 0,
     "diagrams": 0,
-    "proofs": 1
+    "proofs": 2
    },
    "folder": [
     "Textbook",
@@ -222,11 +222,11 @@
   {
    "id": "pqp03-ex09",
    "name": "3.9 Zero eats everything",
-   "description": "A goal proof about the zero number (PQP §3.4.2), plus a question on paper.",
+   "description": "A goal proof about the zero number (PQP §3.4.2), and a strict proof that f ≈ 0 means f = 0.",
    "summary": {
     "circuits": 0,
     "diagrams": 0,
-    "proofs": 1
+    "proofs": 2
    },
    "folder": [
     "Textbook",
@@ -462,7 +462,7 @@
    "summary": {
     "circuits": 0,
     "diagrams": 3,
-    "proofs": 0
+    "proofs": 1
    },
    "folder": [
     "Textbook",
@@ -483,7 +483,7 @@
    "summary": {
     "circuits": 0,
     "diagrams": 0,
-    "proofs": 2
+    "proofs": 3
    },
    "folder": [
     "Textbook",
@@ -525,7 +525,7 @@
    "summary": {
     "circuits": 0,
     "diagrams": 3,
-    "proofs": 0
+    "proofs": 1
    },
    "folder": [
     "Textbook",
@@ -618,7 +618,7 @@
    "summary": {
     "circuits": 0,
     "diagrams": 2,
-    "proofs": 0
+    "proofs": 1
    },
    "folder": [
     "Textbook",
@@ -660,7 +660,7 @@
    "summary": {
     "circuits": 0,
     "diagrams": 2,
-    "proofs": 0
+    "proofs": 1
    },
    "folder": [
     "Textbook",
@@ -702,7 +702,7 @@
    "summary": {
     "circuits": 0,
     "diagrams": 3,
-    "proofs": 0
+    "proofs": 1
    },
    "folder": [
     "Textbook",
@@ -723,7 +723,7 @@
    "summary": {
     "circuits": 4,
     "diagrams": 0,
-    "proofs": 0
+    "proofs": 1
    },
    "folder": [
     "Textbook",
@@ -765,7 +765,7 @@
    "summary": {
     "circuits": 0,
     "diagrams": 4,
-    "proofs": 0
+    "proofs": 1
    },
    "folder": [
     "Textbook",
@@ -925,6 +925,20 @@
     "Software tour"
    ],
    "file": "software/teleportation.json"
+  },
+  {
+   "id": "kinds-of-proof",
+   "name": "Kinds of proof",
+   "description": "Finished proofs, one of each kind the Proof Editor checks: the contradiction is open, and the rest are in its Proof menu. “g†∘g is self-adjoint” is a strict proof: it holds in every process theory, and each step is the step before with a rule applied, checked picture for picture rather than with numbers. “The cup is not separable” is a proof by contradiction: it supposes cup = ψ₁ ⊗ ψ₂ (H₁) and reaches an equation that cannot hold (P₁). “If f ≈ 0 then f = 0” has lines: L₂ uses its hypothesis, and L₃ follows from L₂ by no zero-divisors. “(V∘U)∘(V∘U)† = 1” draws no step at all: it is “(V∘U)†∘(V∘U) = 1” with its boxes renamed. “H H |i⟩ = |i⟩” is split into cases, i = 0 and i = 1; “⟨i|i⟩ = 1” is checked for every value of i at once; and “X and Z do not commute” is a witness, a counterexample worked out exactly. Hover a step’s ✓ to see how it was checked, and open the Rule Reference (📖) to look up the rules they use.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 8
+   },
+   "folder": [
+    "Software tour"
+   ],
+   "file": "software/kinds-of-proof.json"
   }
  ]
 }

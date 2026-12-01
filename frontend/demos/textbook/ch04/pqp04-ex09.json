@@ -11,16 +11,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-159",
+   "id": "doc-192",
    "data": {
     "name": "Teleportation with a fix step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-48",
+    "ownerProof": "proof-56",
     "nodes": [
      {
-      "id": "node-465",
+      "id": "node-546",
       "typeKey": "state",
       "x": 110,
       "y": 380,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-466",
+      "id": "node-547",
       "typeKey": "cup",
       "x": 230,
       "y": 380,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-467",
+      "id": "node-548",
       "typeKey": "cap",
       "x": 150,
       "y": 110,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-468",
+      "id": "node-549",
       "typeKey": "morphism",
       "x": 190,
       "y": 250,
@@ -80,7 +80,7 @@
       }
      },
      {
-      "id": "node-469",
+      "id": "node-550",
       "typeKey": "morphism",
       "x": 270,
       "y": 230,
@@ -100,34 +100,34 @@
     ],
     "wires": [
      {
-      "id": "wire-278",
-      "fromNodeId": "node-465",
+      "id": "wire-310",
+      "fromNodeId": "node-546",
       "fromPort": 0,
-      "toNodeId": "node-467",
+      "toNodeId": "node-548",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-279",
-      "fromNodeId": "node-466",
+      "id": "wire-311",
+      "fromNodeId": "node-547",
       "fromPort": 0,
-      "toNodeId": "node-468",
+      "toNodeId": "node-549",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-280",
-      "fromNodeId": "node-468",
+      "id": "wire-312",
+      "fromNodeId": "node-549",
       "fromPort": 0,
-      "toNodeId": "node-467",
+      "toNodeId": "node-548",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-281",
-      "fromNodeId": "node-466",
+      "id": "wire-313",
+      "fromNodeId": "node-547",
       "fromPort": 1,
-      "toNodeId": "node-469",
+      "toNodeId": "node-550",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -136,16 +136,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-160",
+   "id": "doc-193",
    "data": {
     "name": "Teleportation with a fix step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-48",
+    "ownerProof": "proof-56",
     "nodes": [
      {
-      "id": "node-470",
+      "id": "node-551",
       "typeKey": "state",
       "x": 200,
       "y": 260,
@@ -164,7 +164,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-161",
+   "id": "doc-194",
    "data": {
     "name": "Teleportation",
     "tensorOrder": "big-endian",
@@ -173,7 +173,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-471",
+      "id": "node-552",
       "typeKey": "state",
       "x": 110,
       "y": 380,
@@ -187,7 +187,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-472",
+      "id": "node-553",
       "typeKey": "cup",
       "x": 230,
       "y": 380,
@@ -201,7 +201,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-473",
+      "id": "node-554",
       "typeKey": "cap",
       "x": 150,
       "y": 110,
@@ -215,7 +215,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-474",
+      "id": "node-555",
       "typeKey": "morphism",
       "x": 190,
       "y": 250,
@@ -233,7 +233,7 @@
       }
      },
      {
-      "id": "node-475",
+      "id": "node-556",
       "typeKey": "morphism",
       "x": 270,
       "y": 230,
@@ -253,34 +253,34 @@
     ],
     "wires": [
      {
-      "id": "wire-282",
-      "fromNodeId": "node-471",
+      "id": "wire-314",
+      "fromNodeId": "node-552",
       "fromPort": 0,
-      "toNodeId": "node-473",
+      "toNodeId": "node-554",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-283",
-      "fromNodeId": "node-472",
+      "id": "wire-315",
+      "fromNodeId": "node-553",
       "fromPort": 0,
-      "toNodeId": "node-474",
+      "toNodeId": "node-555",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-284",
-      "fromNodeId": "node-474",
+      "id": "wire-316",
+      "fromNodeId": "node-555",
       "fromPort": 0,
-      "toNodeId": "node-473",
+      "toNodeId": "node-554",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-285",
-      "fromNodeId": "node-472",
+      "id": "wire-317",
+      "fromNodeId": "node-553",
       "fromPort": 1,
-      "toNodeId": "node-475",
+      "toNodeId": "node-556",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -289,7 +289,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-48",
+   "id": "proof-56",
    "data": {
     "name": "Teleportation with a fix",
     "assumptions": {
@@ -297,13 +297,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-159",
+      "diagram": "doc-192",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-160",
+      "diagram": "doc-193",
       "relation": "=",
       "note": "",
       "source": null
@@ -333,9 +333,9 @@
     "children": [
      {
       "type": "leaf",
-      "editorType": "Diagram Equation Editor",
+      "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-48",
+       "proofId": "proof-56",
        "selected": 0
       }
      },
@@ -343,7 +343,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "doc-161",
+       "docId": "doc-194",
        "autoGenerate": false
       }
      }
@@ -357,7 +357,7 @@
   "number": "4.9",
   "title": "Teleportation",
   "level": 3,
-  "statement": "PQP §4.4.4. Aleks has a state ψ and shares a cup with Bob. If Aleks could apply a plain **cap** to ψ and his half of the cup, the snake would deliver ψ to Bob exactly: no number, because PQP’s cups and caps are unnormalised (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn turned over), which he can’t choose; he phones Bob which one, and Bob applies a fix, Uᵀ.\n\n- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Three rules, so two diagrams of your own in between: slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming the rule on each step.\n- (b) PQP calls one way of avoiding the fix *post-selection*. What is it, and why does PQP call it wasteful?\n- (c) Write the diagram as a formula with ⊗ and ∘ (*adapted from PQP Exercise 4.90*), and check it in the Dirac editor.\n- (d) Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light?",
+  "statement": "PQP §4.4.4. Aleks has a state ψ and shares a cup with Bob. If Aleks could apply a plain **cap** to ψ and his half of the cup, the snake would deliver ψ to Bob exactly: no number, because PQP’s cups and caps are unnormalised (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn turned over), which he can’t choose; he phones Bob which one, and Bob applies a fix, Uᵀ.\n\n- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Three rules, so two diagrams of your own in between: slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming the rule on each step.\n- (b) PQP calls one way of avoiding the fix *post-selection*. What is it, and why does PQP call it wasteful? Answer below.\n- (c) Write the diagram as a formula with ⊗ and ∘ (*adapted from PQP Exercise 4.90*), and check it in the Dirac editor.\n- (d) Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light? Answer the question below.",
   "done": "The Exercise Area shows ✓ Solved, and you have answered (b)–(d).",
   "book": "textbook/ch04.html#ex-4-9",
   "checks": [
@@ -365,12 +365,50 @@
     "kind": "goal",
     "proof": "Teleportation with a fix",
     "label": "(a) The proof is solved, in at least two steps"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(d) Why the phone call matters",
+    "question": "Why does Bob need Aleks’s phone call, and why does that rule out sending ψ faster than light?",
+    "options": [
+     "The call carries ψ itself, so ψ travels at the speed of the call.",
+     "Without the call Bob cannot tell which error U to undo. Averaged over the errors Aleks might have got, Bob’s qubit is in the same state whatever ψ is, so nothing about ψ reaches him before the call does — and the call is no faster than light.",
+     "Bob needs the call only to know when the cup was made; ψ itself reaches him at once.",
+     "Without the call Bob still gets ψ, but only one time in four, so a little information does travel faster than light."
+    ],
+    "answer": 1,
+    "explain": "Teleportation uses the shared cup and a classical message. Until the message (which error) arrives, what Bob holds does not depend on ψ at all, so no signal goes faster than the message.",
+    "why": [
+     "The call carries two bits (which error), not ψ: a qubit state takes infinitely many numbers to describe.",
+     null,
+     "The cup was shared beforehand; the call is about which error happened.",
+     "Without the fix Bob does not get ψ even sometimes, in a way he can recognise: averaged over the errors his qubit does not depend on ψ."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(b) Post-selection",
+    "question": "What is post-selection here, and why does PQP call it wasteful?",
+    "options": [
+     "Bob measures ψ and phones the result back to Aleks: wasteful because it needs two phone calls.",
+     "Aleks makes a copy of ψ first, in case it goes wrong: wasteful because copying needs another system.",
+     "Keeping only the runs where Aleks gets the plain cap (no error) and throwing the rest away: that happens only some of the time, and ψ is lost in every other run.",
+     "Bob applies every possible fix one after another: wasteful because it takes several steps."
+    ],
+    "answer": 2,
+    "explain": "With a qubit, Aleks's measurement has four outcomes and only one is the plain cap: post-selecting on it succeeds a quarter of the time. The phone call and Bob's fix make every run succeed.",
+    "why": [
+     "Bob does not measure ψ: then it would no longer be ψ.",
+     "No process copies an unknown quantum state (no-cloning).",
+     null,
+     "Applying the wrong fixes would change ψ."
+    ]
    }
   ],
   "ungraded": [
-   "(b) post-selection",
-   "(c) the formula",
-   "(d) why the phone call matters"
+   "(c) the formula"
   ]
  }
 }

@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-79",
+   "id": "doc-97",
    "data": {
     "name": "A snake",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-233",
+      "id": "node-275",
       "typeKey": "identity",
       "x": 120,
       "y": 330,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-234",
+      "id": "node-276",
       "typeKey": "cup",
       "x": 220,
       "y": 300,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-235",
+      "id": "node-277",
       "typeKey": "cap",
       "x": 150,
       "y": 160,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-236",
+      "id": "node-278",
       "typeKey": "identity",
       "x": 260,
       "y": 120,
@@ -78,26 +78,26 @@
     ],
     "wires": [
      {
-      "id": "wire-124",
-      "fromNodeId": "node-233",
+      "id": "wire-130",
+      "fromNodeId": "node-275",
       "fromPort": 0,
-      "toNodeId": "node-235",
+      "toNodeId": "node-277",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-125",
-      "fromNodeId": "node-234",
+      "id": "wire-131",
+      "fromNodeId": "node-276",
       "fromPort": 0,
-      "toNodeId": "node-235",
+      "toNodeId": "node-277",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-126",
-      "fromNodeId": "node-234",
+      "id": "wire-132",
+      "fromNodeId": "node-276",
       "fromPort": 1,
-      "toNodeId": "node-236",
+      "toNodeId": "node-278",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -106,16 +106,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-80",
+   "id": "doc-98",
    "data": {
     "name": "Sliding round a cup (Prop. 4.30) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-28",
     "nodes": [
      {
-      "id": "node-237",
+      "id": "node-279",
       "typeKey": "cup",
       "x": 200,
       "y": 330,
@@ -129,7 +129,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-238",
+      "id": "node-280",
       "typeKey": "morphism",
       "x": 170,
       "y": 220,
@@ -143,7 +143,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-239",
+      "id": "node-281",
       "typeKey": "identity",
       "x": 230,
       "y": 220,
@@ -159,18 +159,18 @@
     ],
     "wires": [
      {
-      "id": "wire-127",
-      "fromNodeId": "node-237",
+      "id": "wire-133",
+      "fromNodeId": "node-279",
       "fromPort": 0,
-      "toNodeId": "node-238",
+      "toNodeId": "node-280",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-128",
-      "fromNodeId": "node-237",
+      "id": "wire-134",
+      "fromNodeId": "node-279",
       "fromPort": 1,
-      "toNodeId": "node-239",
+      "toNodeId": "node-281",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -179,16 +179,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-81",
+   "id": "doc-99",
    "data": {
     "name": "Sliding round a cup (Prop. 4.30) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-28",
     "nodes": [
      {
-      "id": "node-240",
+      "id": "node-282",
       "typeKey": "cup",
       "x": 200,
       "y": 330,
@@ -202,7 +202,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-241",
+      "id": "node-283",
       "typeKey": "morphism",
       "x": 230,
       "y": 220,
@@ -220,7 +220,7 @@
       }
      },
      {
-      "id": "node-242",
+      "id": "node-284",
       "typeKey": "identity",
       "x": 170,
       "y": 220,
@@ -236,18 +236,18 @@
     ],
     "wires": [
      {
-      "id": "wire-129",
-      "fromNodeId": "node-240",
+      "id": "wire-135",
+      "fromNodeId": "node-282",
       "fromPort": 1,
-      "toNodeId": "node-241",
+      "toNodeId": "node-283",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-130",
-      "fromNodeId": "node-240",
+      "id": "wire-136",
+      "fromNodeId": "node-282",
       "fromPort": 0,
-      "toNodeId": "node-242",
+      "toNodeId": "node-284",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -256,7 +256,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-82",
+   "id": "doc-100",
    "data": {
     "name": "The quartet",
     "tensorOrder": "big-endian",
@@ -265,7 +265,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-243",
+      "id": "node-285",
       "typeKey": "identity",
       "x": 90,
       "y": 320,
@@ -279,7 +279,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-244",
+      "id": "node-286",
       "typeKey": "morphism",
       "x": 90,
       "y": 220,
@@ -293,7 +293,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-245",
+      "id": "node-287",
       "typeKey": "identity",
       "x": 190,
       "y": 320,
@@ -307,7 +307,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-246",
+      "id": "node-288",
       "typeKey": "morphism",
       "x": 190,
       "y": 220,
@@ -325,7 +325,7 @@
       }
      },
      {
-      "id": "node-247",
+      "id": "node-289",
       "typeKey": "identity",
       "x": 290,
       "y": 320,
@@ -339,7 +339,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-248",
+      "id": "node-290",
       "typeKey": "morphism",
       "x": 290,
       "y": 220,
@@ -357,7 +357,7 @@
       }
      },
      {
-      "id": "node-249",
+      "id": "node-291",
       "typeKey": "identity",
       "x": 390,
       "y": 320,
@@ -371,7 +371,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-250",
+      "id": "node-292",
       "typeKey": "morphism",
       "x": 390,
       "y": 220,
@@ -391,34 +391,34 @@
     ],
     "wires": [
      {
-      "id": "wire-131",
-      "fromNodeId": "node-243",
+      "id": "wire-137",
+      "fromNodeId": "node-285",
       "fromPort": 0,
-      "toNodeId": "node-244",
+      "toNodeId": "node-286",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-132",
-      "fromNodeId": "node-245",
+      "id": "wire-138",
+      "fromNodeId": "node-287",
       "fromPort": 0,
-      "toNodeId": "node-246",
+      "toNodeId": "node-288",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-133",
-      "fromNodeId": "node-247",
+      "id": "wire-139",
+      "fromNodeId": "node-289",
       "fromPort": 0,
-      "toNodeId": "node-248",
+      "toNodeId": "node-290",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-134",
-      "fromNodeId": "node-249",
+      "id": "wire-140",
+      "fromNodeId": "node-291",
       "fromPort": 0,
-      "toNodeId": "node-250",
+      "toNodeId": "node-292",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -427,19 +427,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-24",
+   "id": "proof-28",
    "data": {
     "name": "Sliding round a cup (Prop. 4.30)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-80",
+      "diagram": "doc-98",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-81",
+      "diagram": "doc-99",
       "relation": "=",
       "note": "sliding: f on one leg of a cup is fᵀ on the other (PQP Prop. 4.30)",
       "source": null
@@ -457,7 +457,7 @@
     "type": "leaf",
     "editorType": "Diagram Editor",
     "state": {
-     "docId": "doc-79",
+     "docId": "doc-97",
      "orientation": "pqp",
      "view": {
       "fitted": true
@@ -466,9 +466,9 @@
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-24",
+     "proofId": "proof-28",
      "selected": 1
     }
    }

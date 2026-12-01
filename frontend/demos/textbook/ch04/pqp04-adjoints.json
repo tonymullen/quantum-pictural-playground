@@ -11,7 +11,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-93",
+   "id": "doc-111",
    "data": {
     "name": "M, Mᵀ, M†, M̄",
     "tensorOrder": "big-endian",
@@ -20,7 +20,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-289",
+      "id": "node-331",
       "typeKey": "identity",
       "x": 90,
       "y": 320,
@@ -34,7 +34,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-290",
+      "id": "node-332",
       "typeKey": "morphism",
       "x": 90,
       "y": 220,
@@ -69,7 +69,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-291",
+      "id": "node-333",
       "typeKey": "identity",
       "x": 190,
       "y": 320,
@@ -83,7 +83,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-292",
+      "id": "node-334",
       "typeKey": "morphism",
       "x": 190,
       "y": 220,
@@ -122,7 +122,7 @@
       }
      },
      {
-      "id": "node-293",
+      "id": "node-335",
       "typeKey": "identity",
       "x": 290,
       "y": 320,
@@ -136,7 +136,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-294",
+      "id": "node-336",
       "typeKey": "morphism",
       "x": 290,
       "y": 220,
@@ -175,7 +175,7 @@
       }
      },
      {
-      "id": "node-295",
+      "id": "node-337",
       "typeKey": "identity",
       "x": 390,
       "y": 320,
@@ -189,7 +189,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-296",
+      "id": "node-338",
       "typeKey": "morphism",
       "x": 390,
       "y": 220,
@@ -230,34 +230,34 @@
     ],
     "wires": [
      {
-      "id": "wire-162",
-      "fromNodeId": "node-289",
+      "id": "wire-168",
+      "fromNodeId": "node-331",
       "fromPort": 0,
-      "toNodeId": "node-290",
+      "toNodeId": "node-332",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-163",
-      "fromNodeId": "node-291",
+      "id": "wire-169",
+      "fromNodeId": "node-333",
       "fromPort": 0,
-      "toNodeId": "node-292",
+      "toNodeId": "node-334",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-164",
-      "fromNodeId": "node-293",
+      "id": "wire-170",
+      "fromNodeId": "node-335",
       "fromPort": 0,
-      "toNodeId": "node-294",
+      "toNodeId": "node-336",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-165",
-      "fromNodeId": "node-295",
+      "id": "wire-171",
+      "fromNodeId": "node-337",
       "fromPort": 0,
-      "toNodeId": "node-296",
+      "toNodeId": "node-338",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -266,7 +266,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-94",
+   "id": "doc-112",
    "data": {
     "name": "⟨φ|ψ⟩",
     "tensorOrder": "big-endian",
@@ -275,7 +275,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-297",
+      "id": "node-339",
       "typeKey": "state",
       "x": 200,
       "y": 280,
@@ -289,7 +289,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-298",
+      "id": "node-340",
       "typeKey": "effect",
       "x": 200,
       "y": 160,
@@ -309,10 +309,10 @@
     ],
     "wires": [
      {
-      "id": "wire-166",
-      "fromNodeId": "node-297",
+      "id": "wire-172",
+      "fromNodeId": "node-339",
       "fromPort": 0,
-      "toNodeId": "node-298",
+      "toNodeId": "node-340",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -321,16 +321,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-95",
+   "id": "doc-113",
    "data": {
     "name": "U† ∘ U = 1 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-28",
+    "ownerProof": "proof-32",
     "nodes": [
      {
-      "id": "node-299",
+      "id": "node-341",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -344,7 +344,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-300",
+      "id": "node-342",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -358,7 +358,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-301",
+      "id": "node-343",
       "typeKey": "morphism",
       "x": 200,
       "y": 200,
@@ -378,18 +378,18 @@
     ],
     "wires": [
      {
-      "id": "wire-167",
-      "fromNodeId": "node-299",
+      "id": "wire-173",
+      "fromNodeId": "node-341",
       "fromPort": 0,
-      "toNodeId": "node-300",
+      "toNodeId": "node-342",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-168",
-      "fromNodeId": "node-300",
+      "id": "wire-174",
+      "fromNodeId": "node-342",
       "fromPort": 0,
-      "toNodeId": "node-301",
+      "toNodeId": "node-343",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -398,16 +398,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-96",
+   "id": "doc-114",
    "data": {
     "name": "U† ∘ U = 1 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-28",
+    "ownerProof": "proof-32",
     "nodes": [
      {
-      "id": "node-302",
+      "id": "node-344",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -426,7 +426,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-28",
+   "id": "proof-32",
    "data": {
     "name": "U† ∘ U = 1",
     "assumptions": {
@@ -434,13 +434,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-95",
+      "diagram": "doc-113",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-96",
+      "diagram": "doc-114",
       "relation": "=",
       "note": "U is unitary (PQP Def. 4.56)",
       "source": null
@@ -463,7 +463,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-93",
+       "docId": "doc-111",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -474,16 +474,16 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-93"
+       "docId": "doc-111"
       }
      }
     ]
    },
    {
     "type": "leaf",
-    "editorType": "Diagram Equation Editor",
+    "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-28",
+     "proofId": "proof-32",
      "selected": 0
     }
    }

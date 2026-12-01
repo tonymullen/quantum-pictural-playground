@@ -35,6 +35,10 @@
  *     band below the first carries on the circuit (a dashed rule, "continued
  *     ↓", the qubit labels again, and arrowheads where the wires leave a band
  *     and come back in the next)
+ *   - QFT and QFT† (palette): drop one on a wire and it covers that qubit and
+ *     the ones below it — a collapsed group of H, controlled-phase and swap
+ *     gates (expand it to see them). Drag the grip on its bottom edge, or
+ *     use − / + in the inspector, to make it any number of qubits.
  *   - View: Circuit (time →) or Algebraic (time ←, reads like the formula).
  *   - ⊗ order: the document's tensor order (see IR.TENSOR_ORDERS).
  *
@@ -45,7 +49,7 @@ import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRen
 import { namesUsedBy } from '../../core/ExerciseGrader.js';
 import Session from '../../workbooks/WorkbookSession.js';
 import { latexToUnicode } from '../../core/LatexSymbols.js';
-import CircuitDocument, { MAX_QUBITS, copyCells } from './CircuitDocument.js';
+import CircuitDocument, { MAX_QUBITS, copyCells, MACROS } from './CircuitDocument.js';
 import DocumentStore from '../DocumentStore.js';
 import { derivedDiagram } from './CircuitDiagramLink.js';
 import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, wireKinds } from '../../core/CircuitGates.js';
@@ -193,6 +197,16 @@ export default class CircuitEditor {
     bm.appendChild(this._bookmarkFace('π'));
     bm.addEventListener('mousedown', e => this._startDrag(e, { kind: 'new-bookmark' }));
     group.appendChild(bm);
+    // gates made of gates: QFT, QFT†
+    for (const [kind, m] of Object.entries(MACROS)) {
+      const b = document.createElement('button');
+      b.className = 'diagram-tool-btn circuit-palette-btn';
+      b.dataset.gate = kind;
+      b.title = `${m.title} — drag onto a wire: it covers that qubit and the ones below (resize it afterwards)`;
+      b.appendChild(this._macroFace(m.label));
+      b.addEventListener('mousedown', e => this._startDrag(e, { kind: 'new-macro', macro: kind }));
+      group.appendChild(b);
+    }
     bar.appendChild(group);
 
     const util = document.createElement('div');
@@ -279,7 +293,18 @@ export default class CircuitEditor {
     gl.appendChild(this.inspGroupLabel);
     const small = (text, title, fn) => { const b = document.createElement('button'); b.className = 'diagram-tool-btn circuit-text-btn'; b.textContent = text; b.title = title; b.addEventListener('click', fn); return b; };
     this.inspGroupFold = small('⊞ Expand', 'Expand or collapse the group', () => { const g = this._selectedGroup(); if (g) this.doc.setCollapsed(g.id, !g.collapsed); });
-    this.inspGroupWrap.append(gl, this.inspGroupFold, small('Ungroup', 'Ungroup (Shift+G)', () => this.ungroupSelected()));
+    // a QFT's size: − n +
+    this.inspMacroWrap = document.createElement('span');
+    this.inspMacroWrap.className = 'insp-field circuit-macro-size';
+    this.inspMacroWrap.append('Qubits');
+    const step = (text, title, dk) => small(text, title, () => {
+      const g = this._selectedGroup();
+      if (!g || !g.macro) return;
+      try { this._typed(() => this.doc.resizeMacro(g.id, g.macro.n + dk)); } catch (err) { this._toast(err.message); }
+    });
+    this.inspMacroN = document.createElement('span'); this.inspMacroN.className = 'circuit-macro-n';
+    this.inspMacroWrap.append(step('−', 'One qubit fewer', -1), this.inspMacroN, step('+', 'One qubit more (adds a wire if needed)', +1));
+    this.inspGroupWrap.append(gl, this.inspMacroWrap, this.inspGroupFold, small('Ungroup', 'Ungroup (Shift+G)', () => this.ungroupSelected()));
     this.inspGroupBtn = small('▭ Group', 'Group the steps of the selected gates into one gate (G)', () => this.groupSelected());
     this.inspectorEl.append(this.inspTextEl, this.inspParamWrap, this.inspGroupWrap, this.inspGroupBtn);
     bar.appendChild(this.inspectorEl);
@@ -315,6 +340,14 @@ export default class CircuitEditor {
     const family = cell.gate === 'H' ? 'h' : g.zx.spider === 'x' ? 'x' : g.zx.spider === 'z' ? 'z' : 'y';
     f.className = `cg-gate cg-${family}`;
     f.textContent = g.param ? g.label.replace('θ', cell.param || 'θ') : g.label;
+    return f;
+  }
+
+  /** A QFT / QFT† face (palette, dragging). */
+  _macroFace(text) {
+    const f = document.createElement('div');
+    f.className = 'cg-gate cg-macro';
+    f.textContent = text;
     return f;
   }
 
@@ -599,6 +632,14 @@ export default class CircuitEditor {
         exp.addEventListener('mousedown', e => e.stopPropagation());
         exp.addEventListener('click', e => { e.stopPropagation(); doc.setCollapsed(g.id, false); });
         box.append(lab, exp);
+        if (g.macro) {
+          const grip = document.createElement('div');
+          grip.className = 'cg-group-grip';
+          grip.title = `Drag to make it more or fewer qubits (now ${g.macro.n})`;
+          grip.addEventListener('mousedown', e => { e.stopPropagation(); this._startDrag(e, { kind: 'resize-macro', group: g.id, label: g.label }); });
+          box.appendChild(grip);
+          box.title = `${MACROS[g.macro.kind].title} on ${g.macro.n} qubit${g.macro.n === 1 ? '' : 's'} (${g.q0}–${g.q1}) · click to select it, double-click to see its gates, drag its bottom edge to resize it`;
+        }
         box.title = `Group “${g.label}”: ${steps} · click to select it (its matrix is in the Numbers Editor), double-click to expand and edit it`;
         box.addEventListener('mousedown', e => {
           if (e.button !== 0) return;
@@ -759,6 +800,11 @@ export default class CircuitEditor {
       this.inspTextEl.textContent = `Group · ${grp.start === grp.end ? `step ${grp.start + 1}` : `steps ${grp.start + 1}–${grp.end + 1}`}${qs ? `, qubits ${qs[0]}–${qs[1]}` : ''} · its matrix is in the Numbers Editor`;
       if (document.activeElement !== this.inspGroupLabel) this.inspGroupLabel.value = grp.label;
       this.inspGroupFold.textContent = grp.collapsed ? '⊞ Expand' : '⊟ Collapse';
+      this.inspMacroWrap.hidden = !grp.macro;
+      if (grp.macro) {
+        this.inspMacroN.textContent = String(grp.macro.n);
+        this.inspTextEl.textContent = `${MACROS[grp.macro.kind].title} · qubits ${grp.q0}–${grp.q1} · ${grp.end - grp.start + 1} steps · its matrix is in the Numbers Editor`;
+      }
       return;
     }
     const cell = cells.length === 1 ? this.doc.cell(cells[0].t, cells[0].q) : null;
@@ -868,7 +914,8 @@ export default class CircuitEditor {
     this.stageWrap.focus({ preventScroll: true });
     const ghost = document.createElement('div');
     ghost.className = 'circuit-ghost';
-    if (info.kind === 'group') {
+    if (info.kind === 'new-macro') ghost.appendChild(this._macroFace(MACROS[info.macro].label));
+    else if (info.kind === 'group') {
       const f = document.createElement('div'); f.className = 'cg-group-ghost'; f.textContent = info.label; ghost.appendChild(f);
     } else ghost.appendChild(info.cell ? this._cellFace(info.cell) : this._bookmarkFace(info.kind === 'bookmark' ? bookmarkName(info.from) : 'π'));
     ghost.hidden = true;
@@ -933,6 +980,21 @@ export default class CircuitEditor {
     d.ghost.hidden = false;
     d.ghost.style.left = e.clientX + 'px';
     d.ghost.style.top = e.clientY + 'px';
+    if (d.kind === 'resize-macro') {
+      d.ghost.hidden = true;
+      const g = this.doc.group(d.group);
+      // how many qubits: down to the wire under the pointer (one more past the last wire, to add qubits)
+      const r = this.stage.getBoundingClientRect(), G = this._geom();
+      const { ly } = G.bandAt(e.clientY - r.top);
+      const row = Math.floor((ly - TOP) / DQ);
+      d.k = Math.max(1, Math.min(MAX_QUBITS - g.q0, row - g.q0 + 1));
+      if (!d.preview) { d.preview = document.createElement('div'); d.preview.className = 'circuit-resize-preview'; this.stage.appendChild(d.preview); }
+      const sl = G.slots.find(v => v.group && v.group.id === g.id);
+      const top = G.wireY(g.q0, sl.t0) - GATE / 2, bottom = top + (d.k - 1) * DQ + GATE;
+      Object.assign(d.preview.style, { left: G.X(sl.cx - (sl.w - 12) / 2, sl.w - 12) + 'px', top: top + 'px', width: (sl.w - 12) + 'px', height: (bottom - top) + 'px' });
+      d.preview.textContent = `${d.k} qubit${d.k === 1 ? '' : 's'}`;
+      return;
+    }
     const bookmark = d.kind === 'bookmark' || d.kind === 'new-bookmark';
     // a group dragged by its bracket (under the wires) moves only in time: aim on the top wire
     let cy = e.clientY;
@@ -956,6 +1018,8 @@ export default class CircuitEditor {
     if (d.kind === 'bookmark' || d.kind === 'new-bookmark') { this._dropBookmark(d); return; }
     if (d.kind === 'groupctrl') { this._dropGroupControl(d); return; }
     if (d.kind === 'group') { if (d.moved) this._dropGroup(d); return; }
+    if (d.kind === 'resize-macro') { this._dropResize(d); return; }
+    if (d.kind === 'new-macro') { if (d.moved) this._dropMacro(d); return; }
     if (d.moved && d.target && d.target.beside) {
       const t = d.target;
       try {
@@ -1003,6 +1067,31 @@ export default class CircuitEditor {
     if (!t || t.off) return null;
     if (t.insert) return t;
     return t.t === this.doc.columns.length && !t.beside && !t.blocked ? { ...t, insert: true } : null;
+  }
+
+  /**
+   * A QFT / QFT† from the palette let go: new steps there (before the step it
+   * is on, or in the gap), on that qubit and the ones below it (two at least).
+   */
+  _dropMacro(d) {
+    const t = d.target, n = this.doc.nQubits;
+    if (!t || t.off) return;
+    if (t.blocked || t.beside) { this._toast('Put it before or after the group'); return; }
+    let q0 = t.q, k = n - q0;
+    if (k < 2 && n >= 2) { q0 = n - 2; k = 2; }
+    try {
+      const g = this._typed(() => this.doc.insertMacro(d.macro, t.t, q0, Math.max(1, k)));
+      if (g) { this._select({ kind: 'group', id: g.id }); this._toast(`${g.label} on qubits ${g.q0}–${g.q1} · drag its bottom edge (or − / + in the inspector) to resize it`); }
+    } catch (err) { this._toast(err.message); }
+  }
+
+  /** The grip on a QFT's bottom edge let go: that many qubits. */
+  _dropResize(d) {
+    const g = this.doc.group(d.group);
+    if (d.preview) d.preview.remove();
+    if (!g || !d.moved || !d.k || d.k === g.macro.n) return;
+    try { this._typed(() => this.doc.resizeMacro(g.id, d.k)); this._select({ kind: 'group', id: g.id }); }
+    catch (err) { this._toast(err.message); }
   }
 
   /** A group let go: into a gap between steps (it moves there), and / or onto other qubits. */

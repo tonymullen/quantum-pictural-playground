@@ -77,8 +77,8 @@
   "number": "3.3",
   "title": "Numbers from states and effects",
   "level": 1,
-  "statement": "A state or effect labelled **0**, **1**, **+** or **−** is that basis vector, $|0\\rangle$, $|1\\rangle$, $|+\\rangle$ or $|-\\rangle$ (any other label is a symbol). Build three small diagrams, each a state wired into an effect: $\\langle 0|0\\rangle$, $\\langle 1|0\\rangle$ and $\\langle +|0\\rangle$ (use ＋ New in the Diagram Editor's bar for each).\n\nRead each number in the Dirac Formula Editor (Generate) and in the Numbers Editor.",
-  "done": "You have the three numbers, and you can say which one PQP would call *impossible* (§3.4.2) and why.",
+  "statement": "A state or effect labelled **0**, **1**, **+** or **−** is that basis vector, $|0\\rangle$, $|1\\rangle$, $|+\\rangle$ or $|-\\rangle$ (any other label is a symbol). Build three small diagrams, each a state wired into an effect: $\\langle 0|0\\rangle$, $\\langle 1|0\\rangle$ and $\\langle +|0\\rangle$ (use ＋ New in the Diagram Editor's bar for each).\n\nRead each number in the Dirac Formula Editor (Generate) and in the Numbers Editor, then answer the question below.",
+  "done": "You have the three numbers, and you have answered the question.",
   "book": "textbook/ch03.html#ex-3-3",
   "checks": [
    {
@@ -119,10 +119,28 @@
      ]
     },
     "label": "A diagram for ⟨+|0⟩"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "Which number is impossible, and why",
+    "question": "Which of the three numbers does PQP call *impossible* (§3.4.2), and why?",
+    "options": [
+     "$\\langle 0|0\\rangle$: a state tested against itself tells you nothing.",
+     "$\\langle 1|0\\rangle$: 1 and 0 are different labels, so the state and effect cannot be wired together.",
+     "$\\langle 1|0\\rangle$: it is 0, so the state 0 never passes the test “is it 1?” — that outcome cannot happen.",
+     "$\\langle +|0\\rangle$: it is $1/\\sqrt2$, which is neither 0 nor 1, so it is not a possible answer."
+    ],
+    "answer": 2,
+    "explain": "A number is a process from nothing to nothing; 0 is the impossible one (PQP §3.4.2): an effect that never happens on that state. ⟨+|0⟩ = 1/√2 is perfectly possible.",
+    "why": [
+     "⟨0|0⟩ = 1: the test always passes, which is certainly possible.",
+     "Any effect can be wired to any state of the same type; the question is what number you get.",
+     null,
+     "1/√2 is a possible (non-zero) number; PQP's impossible process is the zero one."
+    ]
    }
   ],
-  "ungraded": [
-   "which number is impossible, and why"
-  ]
+  "ungraded": []
  }
 }

@@ -21,8 +21,11 @@ import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
 import { rulesFor, applyRewrite, setProofLookup } from '../js/editors/DiagramEditor/Rewrites.js';
-import CircuitDocument, { subCircuit, copyCells } from '../js/editors/CircuitEditor/CircuitDocument.js';
+import CircuitDocument, { subCircuit, copyCells, macroSteps } from '../js/editors/CircuitEditor/CircuitDocument.js';
 import { circleGrid } from '../js/editors/AmplitudeViewer/AmplitudeViewer.js';
+import { stateParts, outer } from '../js/core/StateParts.js';
+import { samePicture } from '../js/core/Picture.js';
+import { applyEquation, equationsOf, equationKey } from '../js/editors/EquationEditor/ProofLogic.js';
 import { subjectOf, bookmarkName } from '../js/editors/Subject.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import SyncController from '../js/core/SyncController.js';
@@ -1104,7 +1107,7 @@ log('\n=== W1: Workbook round trip keeps every document and link ===');
   p.duplicateStep(0); p.setNote(1, 'same'); p.setRelation(1, '=');
   const layout = { type: 'split', direction: 'vertical', ratio: 0.5, children: [
     { type: 'leaf', editorType: 'Diagram Editor', state: { docId: ex.id, orientation: 'algebraic' } },
-    { type: 'leaf', editorType: 'Diagram Equation Editor', state: { proofId: p.id, selected: 1 } }] };
+    { type: 'leaf', editorType: 'Proof Editor', state: { proofId: p.id, selected: 1 } }] };
   const before = { ex: diagTensor(ex), c: circuitTensor(c), check: p.checkAll().status };
   const wb = JSON.parse(JSON.stringify(captureWorkbook({ name: 'RT', description: 'd' }, layout)));
   assert(summaryText(wb.summary) === '1 circuit · 1 diagram · 1 proof', `Summary: ${summaryText(wb.summary)}`);
@@ -1254,6 +1257,42 @@ log('\n=== O3: Sliding is a rewrite that keeps the map ===');
   assert(o.length === 1 && o[0].side === 'out', 'A box under a cap can slide');
   c.slide(h, o[0]);
   assert(step(c0, c, '=').status === 'ok', 'Same map after sliding through the cap');
+}
+
+log('\n=== O3b: A state bent round a cap is an effect (Def. 4.23) ===');
+{
+  // Exercise 4.10's picture: in0 → cap ← ψ, beside ψ → out0
+  const d = new DiagramDocument('bend');
+  const cap = addN(d, NT.CAP, 150, 60), psi = addN(d, NT.STATE, 162, 200, { label: 'ψ' }), psi2 = addN(d, NT.STATE, 260, 200, { label: 'ψ' });
+  w(d, psi, 0, cap, 1);
+  const before = DiagramDocument.copyOf(d);
+  const o = d.slideOptions(psi);
+  assert(o.length === 1 && o[0].bend && o[0].side === 'out', 'A state whose wire goes into a cap can bend round it');
+  assert(!d.slideOptions(psi2).length, '… a state with an open wire cannot');
+  const rule = rulesFor(d, [psi.id]).find(r => r.id === 'bend');
+  assert(rule && rule.name === 'Bend round a cap (transpose)', `It is a rewrite: ${rule && rule.name}`);
+  const res = applyRewrite(d, rule);
+  const eff = d.nodes.get(psi.id);
+  assert(res.ok && res.relation === '=' && eff.type === NT.EFFECT && eff.flip.v && eff.flip.h && ![...d.nodes.values()].some(n => n.type.key === 'cap'),
+    'The cap goes and ψ becomes the effect ψᵀ (rotated 180°), exactly');
+  assert(Math.abs(eff.getInputPort(0).x - cap.getInputPort(0).x) < 1e-9 && step(before, d, '=').status === 'ok', '… on the cap’s other leg, the same map (random ψ)');
+  // and back: the effect bent round a cup is the state again
+  const e = new DiagramDocument('bend2');
+  const cup = addN(e, NT.CUP, 150, 260), ef = addN(e, NT.EFFECT, 138, 120, { label: 'φ' }), top = addN(e, NT.MORPHISM, 162, 150, { label: 'f' });
+  w(e, cup, 0, ef, 0); w(e, cup, 1, top, 0);
+  const e0 = DiagramDocument.copyOf(e);
+  const r2 = rulesFor(e, [ef.id]).find(r => r.id === 'bend');
+  assert(r2 && r2.name === 'Bend round a cup (transpose)' && applyRewrite(e, r2).ok, 'An effect fed by a cup bends round it');
+  const st = e.nodes.get(ef.id);
+  assert(st.type === NT.STATE && e.wireOnPort(st.id, 'out', 0)?.toNodeId === top.id && step(e0, e, '=').status === 'ok',
+    '… into a state feeding what the cup’s other leg fed, the same map');
+  // numbers: |+⟩ bent round a cap is ⟨+| (real, so transposing changes nothing)
+  const n = new DiagramDocument('bend3');
+  const c3 = addN(n, NT.CAP, 150, 60), plus = addN(n, NT.STATE, 162, 200, { label: '1' });
+  w(n, plus, 0, c3, 1);
+  const n0 = DiagramDocument.copyOf(n);
+  assert(applyRewrite(n, rulesFor(n, [plus.id]).find(r => r.id === 'bend')).ok && Tensor.equal(contractIR(diagramToIR(n0)).tensor, contractIR(diagramToIR(n)).tensor, 1e-12),
+    '|1⟩ round a cap: ⟨1|, the same numbers');
 }
 
 log('\n=== O4: The necklace (PQP: beads on a snake) ===');
@@ -2030,7 +2069,12 @@ log('\n=== X6: Every textbook exercise starter opens, and its goals are true ===
     const wb = await demos.load(item.id);
     openWorkbookDocuments(wb);
     if (!wb.exercise || wb.exercise.number !== item.exercise.number || !wb.exercise.statement) bad.push(item.id + ' (no exercise)');
-    for (const p of DocumentStore.list('proof')) if (p.goal) { goals++; if (p.checkAll().status !== 'ok' || p.goalStatus().solved) bad.push(`${item.id}: ${p.name}`); }
+    for (const p of DocumentStore.list('proof')) if (p.goal) {
+      goals++;
+      // a strict claim, a contradiction or a witness is not true by numbers — only unsolved at the start
+      const byNumbers = !p.strict && p.form === 'equation' && !p.hypotheses.length;
+      if ((byNumbers && p.checkAll().status !== 'ok') || p.goalStatus().solved) bad.push(`${item.id}: ${p.name}`);
+    }
   }
   assert(list.length >= 10 && goals >= 2 && !bad.length, `${list.length} exercise starters; ${goals} goals, each true and not yet solved${bad.length ? '; bad: ' + bad.join(', ') : ''}`);
 }
@@ -2095,6 +2139,119 @@ log('\n=== X8: Every generated formula in the demos is the diagram (symbols incl
   const [B, Bx] = ['B', 'B crossed'].map(name => DocumentStore.list('diagram').find(d => d.name === name));
   const gB = new SyncController(B).generateDirac().latex, gBx = new SyncController(Bx).generateDirac().latex;
   assert(gB !== gBx, `Exercise 3.4: B is ${gB}, B crossed is ${gBx}`);
+  // Exercise 4.9: layers read off the picture — ψ where it sits, no SWAPs where no wires cross,
+  // side-by-side boxes in one layer, and each box tagged on its own for hovering
+  openWorkbookDocuments(await demos.load('pqp04-ex09'));
+  const tele = DocumentStore.list('diagram').find(d => d.name === 'Teleportation');
+  const gT = new SyncController(tele).generateDirac();
+  assert(gT.latex === '((\\sum_{i} \\langle ii|) \\otimes I) (I \\otimes U^\\dagger \\otimes U^T) (|\\psi\\rangle \\otimes (\\sum_{i} |ii\\rangle))',
+    `Exercise 4.9 in three layers, no SWAPs: ${gT.latex}`);
+  const tags = [...gT.annotated.matchAll(/\\htmlData\{qpp=(\d+)\}/g)].map(m => gT.links[Number(m[1])].nodeIds);
+  assert(tags.length === 5 && tags.every(ids => ids.length === 1) && new Set(tags.flat()).size === 5,
+    `each of its 5 nodes is its own hover target: ${JSON.stringify(tags)}`);
+}
+
+log('\n=== X11: Every new kind of exercise proof can be solved with the Playground’s tools ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const demos = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  setProofLookup(id => DocumentStore.get(id));
+  const open = async (id, name) => { openWorkbookDocuments(await demos.load(id)); return DocumentStore.list('proof').find(p => p.name === name); };
+  const pos = (d, n) => [...d.nodes.keys()].indexOf(n.id);
+  // a rewrite on the open step's copy, as the Proof Editor does it (ops recorded)
+  const rewriteNext = (p, i, pick, ruleId) => {
+    p.duplicateStep(i);
+    const d = p.steps[i + 1].diagram, nodes = pick(d), sel = nodes.map(n => pos(d, n));
+    const rule = rulesFor(d, nodes.map(n => n.id)).find(r => r.id === ruleId);
+    if (!rule) return `no rule ${ruleId}`;
+    const res = applyRewrite(d, rule);
+    if (!res.ok) return res.why;
+    p.setOps(i + 1, [{ op: 'rewrite', rule: ruleId, sel }]); p.setRelation(i + 1, res.relation); p.setNote(i + 1, rule.name);
+    return null;
+  };
+  const useNext = (p, i, pick, eq, dir = '→') => {
+    p.duplicateStep(i);
+    const d = p.steps[i + 1].diagram, nodes = pick(d), sel = nodes.map(n => pos(d, n));
+    const why = applyEquation(d, nodes.map(n => n.id), equationsOf(p).find(e => e.id === eq), dir);
+    if (why) return why;
+    p.setOps(i + 1, [{ op: 'hyp', eq, dir, sel }]); p.setRelation(i + 1, '='); p.setNote(i + 1, `by hypothesis ${eq}`);
+    return null;
+  };
+  const byLabel = l => d => [...d.nodes.values()].filter(n => n.label === l);
+  const byType = t => d => [...d.nodes.values()].filter(n => n.type.key === t);
+  // 3.9 (b): strict, f ≈ 0 ⇒ f = 0
+  let p = await open('pqp03-ex09', 'If f ≈ 0 then f = 0');
+  let k = p.addPart({ steps: [DiagramDocument.copyOf(p.hypotheses[0].lhs)] });
+  let why = useNext(p, 0, d => [...d.nodes.values()], 'H1') || rewriteNext(p, 1, d => byType('scalar')(d), 'zero');
+  p.addPart({ from: { rule: 'nozero', line: k, scalar: 'λ' } });
+  assert(!why && p.goalStatus().solved, `3.9 (b) is solvable: ${why || p.goalStatus().message}`);
+  // 3.5 (c): 0·f = 0·g
+  p = await open('pqp03-ex05', '0·f and 0·g');
+  why = rewriteNext(p, 0, d => [...byLabel('0')(d), ...byLabel('f')(d)], 'zero');
+  p.setNote(2, 'zero eats everything');
+  assert(!why && p.goalStatus().solved, `3.5 (c) is solvable: ${why || p.goalStatus().message}`);
+  // 4.7 (b) and 5.9 (a): strict, unfold the turned-over box
+  for (const [id, name] of [['pqp04-ex07', 'g†∘g is self-adjoint'], ['pqp05-ex09', 'f†∘f is self-adjoint']]) {
+    p = await open(id, name);
+    p.duplicateStep(0);
+    const d = p.steps[1].diagram, box = [...d.nodes.values()].find(isFolded);
+    p.addOp(1, { op: 'unfold', node: pos(d, box) }); unfoldBox(d, box); p.setRelation(1, '='); p.setNote(1, 'The adjoint reflects the picture (4.28)');
+    assert(p.goalStatus().solved, `${id} self-adjoint is solvable: ${p.goalStatus().message}`);
+  }
+  // 4.8 (c): cite (a), renamed
+  openWorkbookDocuments(await demos.load('pqp04-ex08'));
+  const a = DocumentStore.list('proof').find(q => q.name === '(V∘U)† ∘ (V∘U) = 1');
+  a.duplicateStep(0);
+  { const d = a.steps[1].diagram, vs = [...d.nodes.values()].filter(n => n.label === 'V'); const r = rulesFor(d, vs.map(n => n.id)).find(x => x.id === 'identity-region'); applyRewrite(d, r); a.setNote(1, 'V unitary'); a.setNote(2, 'U unitary'); }
+  assert(a.goalStatus().solved, `(a) solved first: ${a.goalStatus().message}`);
+  p = DocumentStore.list('proof').find(q => q.name === '(V∘U) ∘ (V∘U)† = 1');
+  p.addPart({ from: { rule: 'cite', proof: a.name, rename: { U: 'V†', V: 'U†' } } });
+  assert(p.goalStatus().solved, `4.8 (c) is solvable, by renaming (a): ${p.goalStatus().message}`);
+  // 4.10 (a): contradiction, strict
+  p = await open('pqp04-ex10', 'The cup is not separable');
+  p.duplicateStep(0);
+  { const d = p.steps[1].diagram; const w = d.wires.length ? d.wires[0] : null;
+    // the plain wire is one Wire piece: a snake through it, as Y does (insertSnake on its wire, or on a new one)
+    const { insertSnake } = await import('../js/editors/DiagramEditor/PullTaut.js');
+    const piece = [...d.nodes.values()][0];
+    const inW = new DiagramWire(addN(d, NT.IDENTITY, piece.x, piece.y + 80).id, 0, piece.id, 0); d.wires.push(inW);
+    const made = insertSnake(d, inW); p.setRelation(1, '='); p.setNote(1, 'yanking (4.8)');
+    assert(made.ok && p.checkStep(1).status === 'ok', `4.10: a snake in the wire is the same picture: ${p.checkStep(1).hint}`); }
+  why = useNext(p, 1, byType('cup'), 'H1') || rewriteNext(p, 2, d => {
+    const cap = byType('cap')(d)[0];
+    return [...d.nodes.values()].filter(n => n.type.key === 'state' && d.wires.some(x => x.fromNodeId === n.id && x.toNodeId === cap.id));
+  }, 'bend');
+  assert(!why && p.goalStatus().solved, `4.10 (a) is solvable: ${why || p.goalStatus().message}`);
+  // 5.2 (c): a counterexample
+  p = await open('pqp05-ex02', 'Not a basis');
+  { const d = p.steps[0].diagram; addN(d, NT.EFFECT, 100, 260, { label: '0' }); addN(d, NT.STATE, 100, 140, { label: '0' }); }
+  p.insertDiagram(DiagramDocument.copyOf((() => { const d = new DiagramDocument('w'); addN(d, NT.IDENTITY, 100, 200); return d; })()));
+  p.setRelation(1, '≠');
+  assert(p.goalStatus().solved, `5.2 (c) is solvable: ${p.goalStatus().message}`);
+  // 5.6 (b): ⟨+|−⟩ = 0
+  p = await open('pqp05-ex06', '⟨+|−⟩ = 0');
+  why = rewriteNext(p, 0, byType('hadamard'), 'hh');
+  p.setNote(2, 'Work out the numbers');
+  assert(!why && p.goalStatus().solved, `5.6 (b) is solvable: ${why || p.goalStatus().message}`);
+  // 5.7 (b): for all i, j, k, l
+  p = await open('pqp05-ex07', 'The Bell basis is orthonormal');
+  why = rewriteNext(p, 0, byLabel('U'), 'identity-region');
+  p.setNote(2, 'the same picture');
+  assert(!why && p.goalStatus().solved, `5.7 (b) is solvable (U unitary, for all 16 values): ${why || p.goalStatus().message}`);
+  // 5.4 (b): insert the resolution of the identity, sandwich
+  p = await open('pqp05-ex04', 'tr(M) = Σᵢ ⟨i|M|i⟩');
+  p.duplicateStep(0);
+  { const d = p.steps[1].diagram; const cup = byType('cup')(d)[0], m = byLabel('M')(d)[0];
+    const w = d.wires.find(x => x.fromNodeId === cup.id && x.toNodeId === m.id);
+    d.wires = d.wires.filter(x => x !== w);
+    const e = addN(d, NT.EFFECT, m.x, m.y + 90, { label: 'i' }), s = addN(d, NT.STATE, m.x, m.y + 60, { label: 'i' });
+    d.wires.push(new DiagramWire(cup.id, w.fromPort, e.id, 0), new DiagramWire(s.id, 0, m.id, 0));
+    d.sumIndices = ['i']; p.setRelation(1, '='); p.setNote(1, 'Resolution of the identity (5.17)'); }
+  p.setNote(2, 'Bend round a cap (transpose)');
+  assert(p.checkStep(1).status === 'ok' && p.goalStatus().solved, `5.4 (b) is solvable: ${p.checkStep(1).hint} · ${p.goalStatus().message}`);
 }
 
 log('\n=== X9: LaTeX in labels ===');
@@ -2131,6 +2288,58 @@ log('\n=== X10: The exercise grader ===');
     if (grade(wb.exercise).passed === 0) startUnsolved++;
   }
   assert(withChecks === all.length && startUnsolved === withChecks, `All ${withChecks} exercises have checks, and none passes any on the untouched starter`);
+  // Multiple-choice questions: right, wrong (with its hint), tick-all-that-apply, unanswered; kept with the work
+  {
+    const one = { kind: 'choice', id: 'q1', label: 'Q', question: '?', options: ['a', 'b', 'c'], answer: 1, why: ['a is wrong because…', null, null] };
+    const many = { kind: 'choice', id: 'q2', label: 'Q2', question: '?', options: ['a', 'b', 'c', 'd'], answer: [0, 2] };
+    const g = answers => gradeExercise([one, many], { store: DocumentStore, formulas: [], answers }).results;
+    let r = g({});
+    assert(!r[0].ok && !r[1].ok && /Not answered/.test(r[0].detail), 'Choice: unanswered never passes');
+    r = g({ q1: 1, q2: [2, 0] });
+    assert(r[0].ok && r[1].ok && r[0].id === 'q1', 'Choice: the right option passes; tick-all-that-apply in any order');
+    r = g({ q1: 0, q2: [0] });
+    assert(!r[0].ok && r[0].detail === 'a is wrong because…' && !r[1].ok && /more to tick/.test(r[1].detail), 'Choice: a wrong pick shows its hint; ticking only some of the right ones says there is more');
+    r = g({ q1: 2, q2: [0, 1, 2] });
+    assert(!r[0].ok && /try another/.test(r[0].detail) && !r[1].ok && /wrong/.test(r[1].detail), 'Choice: a wrong pick with no hint, and one wrong tick among right ones, fail');
+    // every textbook question is well formed, passes with its answer and fails with any other
+    let nq = 0; const bad = [];
+    for (const item of all) {
+      const wb = await demos.load(item.id);
+      const ids = new Set();
+      for (const c of (wb.exercise.checks || []).filter(c => c.kind === 'choice')) {
+        nq++;
+        if (!c.id || ids.has(c.id) || !c.question || !c.label || !Array.isArray(c.options) || c.options.length < 2) { bad.push(`${item.id}/${c.id}: malformed`); continue; }
+        ids.add(c.id);
+        const want = Array.isArray(c.answer) ? c.answer : [c.answer];
+        if (!want.every(k => Number.isInteger(k) && k >= 0 && k < c.options.length)) { bad.push(`${item.id}/${c.id}: answer out of range`); continue; }
+        const pass = a => gradeExercise([c], { store: DocumentStore, formulas: [], answers: { [c.id]: a } }).passed === 1;
+        if (!pass(c.answer)) bad.push(`${item.id}/${c.id}: its own answer fails`);
+        if (!Array.isArray(c.answer)) c.options.forEach((_, k) => { if (k !== c.answer && pass(k)) bad.push(`${item.id}/${c.id}: option ${k} passes too`); });
+      }
+    }
+    assert(nq >= 30 && !bad.length, `${nq} textbook questions, each passing only with its answer${bad.length ? ': ' + bad.join('; ') : ''}`);
+    // the answers are kept with the exercise: saved with the work, restored on opening it; a draft made from it starts without them
+    const ex = { id: 'pqp03-ex01', number: '3.1', checks: [one], answers: { q1: 1 } };
+    const saved = JSON.parse(JSON.stringify(captureWorkbook({ name: 'w', exercise: ex }, null)));
+    assert(saved.exercise.answers.q1 === 1 && gradeExercise(saved.exercise.checks, { store: DocumentStore, formulas: [], answers: saved.exercise.answers }).passed === 1,
+      'Choice: the answers are saved with the workbook and grade the same when it is opened again');
+    assert(!('answers' in draftFrom(ex)), 'Making one’s own version of an exercise leaves the student answers behind');
+  }
+  // 4.10 (c): a cup with a phase-free X spider on a leg is the cup again — and the message says why
+  {
+    const wb = await demos.load('pqp04-ex10');
+    openWorkbookDocuments(wb);
+    const d = named('diagram', 'The state of a unitary');
+    const cup = new DiagramNode(NT.CUP, 200, 300), x = new DiagramNode(NT.X_SPIDER, 188, 200);
+    x.inputs = 1; x.outputs = 1; x.label = '';
+    d.nodes.set(cup.id, cup); d.nodes.set(x.id, x); d.wires.push(new DiagramWire(cup.id, 0, x.id, 0));
+    const c = wb.exercise.checks.find(k => k.doc === 'The state of a unitary');
+    let r = gradeExercise([c], { store: DocumentStore, formulas: [] }).results[0];
+    assert(!r.ok && /plain wire/.test(r.detail) && /phase π/.test(r.detail), `4.10 (c) with X(0) on the leg: ${r.detail}`);
+    x.label = 'π';
+    r = gradeExercise([c], { store: DocumentStore, formulas: [] }).results[0];
+    assert(r.ok, `… with X(π), the X gate, it passes${r.detail ? ': ' + r.detail : ''}`);
+  }
 
 
   // 4.3: two proofs, one each way; PQP's way must go through a snake
@@ -2193,8 +2402,10 @@ log('\n=== X10: The exercise grader ===');
   assert(g.results[2].ok && !g.results[3].ok && /both ⊗ orders/.test(g.results[3].detail), `3.6 (d): the Bell formula is not enough: ${g.results[3].detail}`);
   circ.setCell(2, 0, { gate: 'H' }); circ.setCell(3, 0, { gate: 'X' });
   const qiskitF = new SyncController(circ).generateDirac().latex;
-  g = grade(wb.exercise, [{ docId: circ.id, text: qiskitF }]);
-  assert(g.passed === g.total, `3.6: with H then X on the top wire, a Qiskit-order formula passes everything (${g.passed}/${g.total})`);
+  // (with its questions answered right)
+  const right36 = Object.fromEntries(wb.exercise.checks.filter(c => c.kind === 'choice').map(c => [c.id, c.answer]));
+  g = gradeExercise(wb.exercise.checks, { store: DocumentStore, formulas: [{ docId: circ.id, text: qiskitF }], answers: right36 });
+  assert(g.passed === g.total, `3.6: with H then X on the top wire, a Qiskit-order formula (and the questions answered) passes everything (${g.passed}/${g.total})`);
   assert(circ.tensorOrder === 'little-endian', 'and grading did not touch the student’s circuit');
 
   // 3.8: formulas count from the linked editor or the saved list; ⊗ and side-by-side forms are told apart
@@ -2588,6 +2799,243 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   assert(g.cols * g.rows === 32 && Number.isInteger(Math.log2(g.cols)), 'Always a full rectangle, a power of two wide');
 }
 
+// === CV2: Part of a state — split on measured wires, show some wires, say when entanglement stops it ===
+{
+  log('\nCV2: Part of a state: outcomes, chosen wires, entanglement');
+  const h = Math.SQRT1_2;
+  const vec = a => new Tensor(a.length, 1, a.map(x => (Array.isArray(x) ? x : [x, 0])));
+  const near = (a, b) => a.length === b.length && a.every((z, i) => Math.hypot(z[0] - b[i][0], z[1] - b[i][1]) < 1e-9);
+  // Bell pair: each qubit alone is entangled with the other
+  const bell = outer(vec([h, 0, 0, h]));
+  let r = stateParts(bell, ['q', 'q'], { show: [0] });
+  let P = r.panels[0];
+  assert(r.panels.length === 1 && !P.amps && JSON.stringify(P.entangledWith) === '[1]' && P.probs.every(p => Math.abs(p - 0.5) < 1e-9),
+    'Bell pair, wire 0 alone: entangled with wire 1, no amplitudes, probabilities ½ ½');
+  // |+⟩ ⊗ Bell(1,2): wire 0 alone is a state of its own; wires 0–1 are entangled with wire 2 (and only it)
+  const plusBell = outer(vec([h * h, 0, 0, h * h, h * h, 0, 0, h * h]));
+  P = stateParts(plusBell, ['q', 'q', 'q'], { show: [0] }).panels[0];
+  assert(P.amps && near(P.amps, [[h, 0], [h, 0]]) && !P.entangledWith, '|+⟩ beside a Bell pair: wire 0 alone has amplitudes |+⟩');
+  P = stateParts(plusBell, ['q', 'q', 'q'], { show: [0, 1] }).panels[0];
+  assert(!P.amps && JSON.stringify(P.entangledWith) === '[2]', 'Wires 0–1: entangled with wire 2 (named, not wire 0 too)');
+  // H then CNOT then measure wire 0: ½(|00⟩⟨00| + |11⟩⟨11|), wire 0 classical
+  const meas = Tensor.zeros(4, 4); meas.set(0, 0, [0.5, 0]); meas.set(3, 3, [0.5, 0]);
+  r = stateParts(meas, ['c', 'q'], { split: true });
+  assert(r.panels.length === 2 && r.panels.every(x => x.pure && Math.abs(x.p - 0.5) < 1e-9)
+    && near(r.panels[0].amps, [[1, 0], [0, 0]]) && near(r.panels[1].amps, [[0, 0], [1, 0]]) && r.panels[1].outcome[0].bit === 1,
+    'Measured wire 0, split: outcome 0 leaves |0⟩, outcome 1 leaves |1⟩, each with probability ½');
+  r = stateParts(meas, ['c', 'q'], { split: false });
+  assert(r.panels.length === 1 && !r.panels[0].amps && r.panels[0].mixedBy === 'measured' && !r.panels[0].entangledWith,
+    'Not split: one mixed panel, mixed because of the measurement (not entanglement)');
+  // H on both, measure wire 0: each outcome leaves |+⟩ on wire 1 — phases come back
+  const hh = Tensor.zeros(4, 4);
+  for (const [a, b] of [[0, 0], [0, 1], [1, 0], [1, 1], [2, 2], [2, 3], [3, 2], [3, 3]]) hh.set(a, b, [0.25, 0]);
+  r = stateParts(hh, ['c', 'q'], {});
+  assert(r.panels.length === 2 && r.panels.every(x => x.amps && near(x.amps, [[h, 0], [h, 0]])), 'H on both, wire 0 measured: each outcome leaves |+⟩, with its amplitudes');
+  // a phase is relative within a part: (|0⟩ + i|1⟩)/√2 beside |0⟩
+  const ip = outer(vec([h, 0, [0, h], 0]));
+  P = stateParts(ip, ['q', 'q'], { show: [0] }).panels[0];
+  assert(P.amps && Math.abs(P.amps[1][1] - h) < 1e-9 && Math.abs(P.amps[0][0] - h) < 1e-9, 'A part keeps its relative phase: (|0⟩ + i|1⟩)/√2');
+}
+
+// === PF1: Proofs beyond equations: pictures, rules replayed, hypotheses, contradiction, cases, witnesses ===
+{
+  log('\nPF1: Proofs beyond equations');
+  setProofLookup(id => DocumentStore.get(id));
+  const D = (build, name = 'd') => { const d = new DiagramDocument(name); build(d); return d; };
+  const wire = d => addN(d, NT.IDENTITY, 100, 200);
+  // ---- the same picture: only connectivity matters ----
+  const snake = d => { const cap = addN(d, NT.CAP, 100, 100), cup = addN(d, NT.CUP, 124, 260); w(d, cup, 0, cap, 1); return { cap, cup }; };
+  assert(samePicture(D(wire), D(snake)), 'A snake is the same picture as a plain wire (yanking)');
+  const fOnCup = left => D(d => { const cup = addN(d, NT.CUP, 100, 300), f = addN(d, NT.MORPHISM, left ? 88 : 112, 200, { label: 'f' }); w(d, cup, left ? 0 : 1, f, 0); });
+  assert(!samePicture(fOnCup(true), fOnCup(false)), 'f on the left leg of a cup is not the same picture as f on the right (sliding is a rule)');
+  const sp = order => D(d => { const z = addN(d, NT.Z_SPIDER, 100, 200, { inputs: 0, outputs: 2 }), a = addN(d, NT.MORPHISM, 80, 100, { label: 'a' }), b = addN(d, NT.MORPHISM, 120, 100, { label: 'b' }); w(d, z, order ? 0 : 1, a, 0); w(d, z, order ? 1 : 0, b, 0); });
+  assert(samePicture(sp(true), sp(false)), 'A spider’s legs are interchangeable');
+  // ---- the adjoint of a folded box reflects what is in it (4.28) ----
+  const gg = D(d => { const g = addN(d, NT.MORPHISM, 100, 260, { label: 'g' }), gd = addN(d, NT.MORPHISM, 100, 140, { label: 'g' }); d.flipNode(gd, 'adj'); w(d, g, 0, gd, 0); });
+  const folded = gg.cloneKeepingIds();
+  const box = foldRegion(folded, [...folded.nodes.keys()]);
+  folded.flipNode(box, 'adj');
+  assert(checkStep(folded.toIR(), gg.toIR(), '=').status === 'ok', '(g†∘g)†, a folded box turned over, is g†∘g (random g): it stands for the adjoint');
+  const opened = folded.cloneKeepingIds();
+  unfoldBox(opened, [...opened.nodes.values()].find(isFolded));
+  assert(samePicture(opened, gg), '… and unfolding it gives back the same picture: g†∘g is self-adjoint from the picture alone');
+  // ---- a strict proof of it: one step, unfold, replayed ----
+  let p = DocumentStore.add(new ProofDocument('self-adjoint'));
+  p.strict = true;
+  p.insertDiagram(folded); p.insertDiagram(folded);
+  p.addOp(1, { op: 'unfold', node: 0 });
+  unfoldBox(p.steps[1].diagram, [...p.steps[1].diagram.nodes.values()].find(isFolded));
+  let r = p.checkStep(1);
+  assert(r.status === 'ok' && /adjoint reflects/.test(r.hint), `Strict: unfolding (g†∘g)† is checked by replaying it: ${r.hint}`);
+  p.steps[1].diagram.nodes.values().next().value.label = 'h';
+  assert(p.checkStep(1).status === 'fail', '… and a step changed by hand afterwards does not check');
+  // ---- strict refuses numbers-only rules and hand edits ----
+  p = DocumentStore.add(new ProofDocument('strict hh'));
+  p.strict = true;
+  const hh = D(d => { const h1 = addN(d, NT.HADAMARD, 100, 260), h2 = addN(d, NT.HADAMARD, 100, 160); w(d, h1, 0, h2, 0); });
+  p.insertDiagram(hh); p.duplicateStep(0);
+  const d1 = p.steps[1].diagram, ids = [...d1.nodes.keys()];
+  const rr = applyRewrite(d1, rulesFor(d1, ids).find(x => x.id === 'hh'));
+  p.setOps(1, [{ op: 'rewrite', rule: 'hh', sel: [0, 1] }]);
+  r = p.checkStep(1);
+  assert(rr.ok && r.status === 'fail' && /linear maps/.test(r.hint), `Strict: H·H = 1 holds for linear maps only, so it is refused: ${r.hint}`);
+  p.setOps(1, []);
+  assert(/strict proof each step/.test(p.checkStep(1).hint), '… and a step drawn by hand (not the same picture) is refused');
+  // ---- 4.10 (a): the cup is not separable, by contradiction, strict ----
+  p = DocumentStore.add(new ProofDocument('cup not separable'));
+  p.form = 'contradiction'; p.strict = true; p.goal = { minSteps: 1, relation: '=' };
+  p.addHypothesis(D(d => addN(d, NT.CUP, 100, 200)), D(d => { addN(d, NT.STATE, 80, 200, { label: 'ψ1' }); addN(d, NT.STATE, 120, 200, { label: 'ψ2' }); }), { given: true });
+  p.addPremise('Something happens (Remark 4.7): the plain wire is not an effect followed by a state',
+    D(wire), D(d => { addN(d, NT.EFFECT, 80, 260, { label: 'e' }); addN(d, NT.STATE, 120, 140, { label: 's' }); }));
+  p.insertDiagram(D(wire)); p.insertDiagram(D(snake));
+  p.setRelation(1, '=');
+  assert(p.checkStep(1).status === 'ok', 'Strict: wire → snake is the same picture (yanking)');
+  p.duplicateStep(1);
+  let st = p.steps[2].diagram;
+  const cupId = [...st.nodes.values()].find(n => n.type.key === 'cup').id;
+  const pos = [...st.nodes.keys()].indexOf(cupId);
+  assert(applyEquation(st, [cupId], equationsOf(p)[0], '→') === null, 'Use H₁ → on the cup: it becomes ψ₁ ⊗ ψ₂');
+  p.setOps(2, [{ op: 'hyp', eq: 'H1', dir: '→', sel: [pos] }]); p.setRelation(2, '=');
+  r = p.checkStep(2);
+  assert(r.status === 'ok' && /hypothesis/.test(r.hint), `… checked by replaying it, not with numbers: ${r.hint}`);
+  p.duplicateStep(2);
+  st = p.steps[3].diagram;
+  const psi1 = [...st.nodes.values()].find(n => n.label === 'ψ1');
+  const bend = rulesFor(st, [psi1.id]).find(x => x.id === 'bend');
+  const bpos = [...st.nodes.keys()].indexOf(psi1.id);
+  assert(bend && applyRewrite(st, bend).ok, 'Bend ψ₁ round the cap: it becomes the effect ψ₁ᵀ');
+  p.setOps(3, [{ op: 'rewrite', rule: 'bend', sel: [bpos] }]); p.setRelation(3, '=');
+  p.setNote(1, 'yanking'); p.setNote(2, 'by hypothesis H1'); p.setNote(3, 'bend round a cap');
+  let g = p.goalStatus();
+  assert(g.solved && /cannot hold/.test(g.message), `The line proves wire = ψ₂ ψ₁ᵀ, an instance of the premise: ${g.message}`);
+  // the same chain checked with numbers would say the hypothesis step is wrong
+  assert(checkStep(p.steps[1].diagram.toIR(), p.steps[2].diagram.toIR(), '=').status === 'fail', '(with numbers, the step that uses the false supposition fails — so it is checked by its rule)');
+  // ---- 3.9 (b): f ≈ 0 ⇒ f = 0, by no zero-divisors ----
+  const zw = (d, mu) => { if (mu) addN(d, NT.SCALAR, 40, 200, { label: 'μ' }); addN(d, NT.SCALAR, 60, 200, { label: '0' }); wire(d); };
+  p = DocumentStore.add(new ProofDocument('f ≈ 0 ⇒ f = 0'));
+  p.strict = true; p.goal = { minSteps: 1, relation: '=' };
+  p.assumptions = { λ: 'nonzero', μ: 'nonzero' };
+  p.addHypothesis(D(d => { addN(d, NT.SCALAR, 40, 200, { label: 'λ' }); addN(d, NT.MORPHISM, 100, 200, { label: 'f' }); }), D(d => zw(d, true)), { given: true });
+  p.insertDiagram(D(d => addN(d, NT.MORPHISM, 100, 200, { label: 'f' }))); p.insertDiagram(D(d => zw(d, false)));
+  const L = p.addPart({});
+  p.steps[0].diagram.replaceWithCopyOf(p.hypotheses[0].lhs);
+  p.duplicateStep(0);
+  st = p.steps[1].diagram;
+  assert(applyEquation(st, [...st.nodes.keys()], equationsOf(p)[0], '→') === null, 'L₂: λ·f = μ·0 (by H₁)');
+  p.setOps(1, [{ op: 'hyp', eq: 'H1', dir: '→', sel: [0, 1] }]); p.setRelation(1, '=');
+  p.duplicateStep(1);
+  st = p.steps[2].diagram;
+  const nums = [...st.nodes.values()].filter(n => n.type.key === 'scalar').map(n => n.id);
+  const zr = rulesFor(st, nums).find(x => x.id === 'zero');
+  assert(zr && applyRewrite(st, zr).ok, '= 0 (zero eats the μ)');
+  p.setOps(2, [{ op: 'rewrite', rule: 'zero', sel: nums.map(id => [...p.steps[1].diagram.nodes.keys()].length && [...st.nodes.keys()].indexOf(id) >= 0 ? 0 : 0).map((_, k) => [...p.steps[1].diagram.nodes.values()].map((n, j) => (n.type.key === 'scalar' ? j : -1)).filter(j => j >= 0)[k]) }]);
+  p.setRelation(2, '=');
+  assert(p.checkAll(L).status === 'ok', `L₂ checks, strictly: ${p.checkAll(L).results.slice(1).map(x => x.hint).join(' · ')}`);
+  const L3 = p.addPart({ from: { rule: 'nozero', line: L, scalar: 'λ' } });
+  assert(!p.parts[L3].why && p.checkAll(L3).status === 'ok', 'L₃ follows from L₂ by no zero-divisors (λ not zero): f = 0');
+  g = p.goalStatus();
+  assert(g.solved && /line 3/.test(g.message), `… and it is the claim: ${g.message}`);
+  p.assumptions = { μ: 'nonzero' }; p.refreshDerived(L3);
+  assert(/must be assumed non-zero/.test(p.parts[L3].why), `Without λ ≠ 0 it does not follow: ${p.parts[L3].why}`);
+  p.assumptions = { λ: 'nonzero', μ: 'nonzero' }; p.refreshDerived(L3);
+  // ---- 4.8 (c): the other equation, as another proof renamed ----
+  const chain = (labels) => D(d => { let prev = null; labels.forEach(([l, adj], k) => { const n = addN(d, NT.MORPHISM, 100, 400 - 80 * k, { label: l }); if (adj) d.flipNode(n, 'adj'); if (prev) w(d, prev, 0, n, 0); prev = n; }); });
+  const A = DocumentStore.add(new ProofDocument('(V∘U)†∘(V∘U) = 1'));
+  A.assumptions = { U: 'unitary', V: 'unitary' };
+  A.insertDiagram(chain([['U'], ['V'], ['V', 1], ['U', 1]])); A.insertDiagram(chain([['U'], ['U', 1]])); A.insertDiagram(D(wire));
+  A.setRelation(1, '='); A.setRelation(2, '=');
+  assert(A.checkAll().status === 'ok', 'Proof (a): U†V†VU = U†U = 1 (V, U unitary)');
+  const Cp = DocumentStore.add(new ProofDocument('(V∘U)∘(V∘U)† = 1'));
+  Cp.assumptions = { U: 'unitary', V: 'unitary' }; Cp.goal = { minSteps: 1, relation: '=' };
+  Cp.insertDiagram(chain([['V', 1], ['U', 1], ['U'], ['V']])); Cp.insertDiagram(D(wire));
+  const Lc = Cp.addPart({ from: { rule: 'cite', proof: A.name, rename: { U: 'V†', V: 'U†' } } });
+  assert(!Cp.parts[Lc].why, `(c) cites (a) with U → V†, V → U†${Cp.parts[Lc].why ? ': ' + Cp.parts[Lc].why : ''}`);
+  g = Cp.goalStatus();
+  assert(g.solved, `… which is exactly the other equation: ${g.message}`);
+  // ---- cases, and for-all ----
+  const hhi = lab => D(d => { const s = addN(d, NT.STATE, 100, 300, { label: lab }), a = addN(d, NT.HADAMARD, 100, 200), b = addN(d, NT.HADAMARD, 100, 120); w(d, s, 0, a, 0); w(d, a, 0, b, 0); });
+  const just = lab => D(d => addN(d, NT.STATE, 100, 300, { label: lab }));
+  p = DocumentStore.add(new ProofDocument('HH|i⟩ = |i⟩'));
+  p.insertDiagram(hhi('i')); p.insertDiagram(just('i')); p.setRelation(1, '=');
+  p.forAll = ['i'];
+  r = p.checkStep(1);
+  assert(r.status === 'ok' && /2 cases/.test(r.hint), `For all i: H H |i⟩ = |i⟩, checked for i = 0 and 1: ${r.hint}`);
+  p.steps[0].diagram.nodes.values().next().value.label = 'i';
+  const xi = D(d => { const s = addN(d, NT.STATE, 100, 300, { label: 'i' }), x = addN(d, NT.X_SPIDER, 100, 200, { label: 'π' }); w(d, s, 0, x, 0); });
+  p.insertDiagram(xi); p.setRelation(2, '=');
+  assert(/For i = 0/.test(p.checkStep(2).hint), `… and X|i⟩ = |i⟩ fails at a named case: ${p.checkStep(2).hint}`);
+  p = DocumentStore.add(new ProofDocument('cases'));
+  p.goal = { minSteps: 1, relation: '=' };
+  p.insertDiagram(hhi('i')); p.insertDiagram(just('i')); p.setRelation(1, '=');
+  p.splitCases('i');
+  assert(p.parts.length === 3 && p.parts[1].label === 'i = 0' && p.parts[2].steps[0].diagram.nodes.values().next().value.label === '1', 'Split into cases on i: a line for i = 0 and one for i = 1, the claim put to each value');
+  assert(!p.goalStatus().solved, '… not solved until each case is proved');
+  for (const k of [1, 2]) { p.openPart(k); p.duplicateStep(0); p.setRelation(1, '='); p.setNote(1, 'cancel H·H'); p.setNote(2, 'cancel H·H'); p.steps[1].diagram.replaceWithCopyOf(just(String(k - 1))); }
+  g = p.goalStatus();
+  assert(g.solved && /every case/.test(g.message), `… then it is: ${g.message}`);
+  // ---- witnesses ----
+  p = DocumentStore.add(new ProofDocument('not commuting'));
+  p.form = 'witness'; p.goal = { minSteps: 0 };
+  const xz = (first) => D(d => { const s = addN(d, NT.STATE, 100, 300, { label: '0' }), a = addN(d, first, 100, 200, { label: 'π' }), b = addN(d, first === NT.X_SPIDER ? NT.Z_SPIDER : NT.X_SPIDER, 100, 120, { label: 'π' }); w(d, s, 0, a, 0); w(d, a, 0, b, 0); });
+  p.insertDiagram(xz(NT.X_SPIDER)); p.insertDiagram(xz(NT.Z_SPIDER)); p.setRelation(1, '≠');
+  assert(p.goalStatus().solved, 'Witness: Z X |0⟩ ≠ X Z |0⟩, worked out exactly (they differ by −1)');
+  p.steps[1].diagram.replaceWithCopyOf(xz(NT.X_SPIDER));
+  assert(/equal/.test(p.checkStep(1).hint) && !p.goalStatus().solved, '… two equal diagrams are no counterexample');
+  p = DocumentStore.add(new ProofDocument('orthonormal, not a basis'));
+  p.form = 'witness'; p.goal = { minSteps: 0 }; p.claim = { property: 'orthonormalNotBasis' };
+  p.insertDiagram(just('0'));
+  assert(p.goalStatus().solved, `An orthonormal set that is not a basis: {|0⟩} — ${p.goalStatus().message}`);
+  p.insertDiagram(just('1'));
+  assert(/are a basis/.test(p.goalStatus().message), `… {|0⟩, |1⟩} is a basis: ${p.goalStatus().message}`);
+  // ---- saved and opened again ----
+  const wb = captureWorkbook({ name: 'pf' }, null);
+  openWorkbookDocuments(wb);
+  const back = DocumentStore.list('proof').find(q => q.name === 'cup not separable');
+  assert(back && back.form === 'contradiction' && back.strict && back.hypotheses.length === 1 && back.premises.length === 1 && back.goalStatus().solved,
+    'Saved and opened again: the contradiction keeps its form, hypothesis, premise and ops — and is still solved');
+  const back2 = DocumentStore.list('proof').find(q => q.name === 'f ≈ 0 ⇒ f = 0');
+  assert(back2 && back2.parts.length === 3 && back2.parts[2].from && back2.goalStatus().solved, `… and the derived line too${back2 ? ': ' + back2.goalStatus().message + ' | ' + [0, 1, 2].map(k => back2.checkAll(k).status + ':' + (back2.checkAll(k).results.slice(1).map(x => x && x.hint).join(';'))).join(' / ') : ''}`);
+  DocumentStore.clear();
+}
+
+// === PF2: Editing a proof's suppositions and premises ===
+{
+  log('\nPF2: Editing suppositions and premises');
+  setProofLookup(id => DocumentStore.get(id));
+  const p = DocumentStore.add(new ProofDocument('edit H'));
+  p.form = 'contradiction'; p.strict = true; p.goal = { minSteps: 1, relation: '=' };
+  const H = p.addHypothesis(new DiagramDocument('a'), new DiagramDocument('b'));
+  const P = p.addPremise('Cannot hold', new DiagramDocument('c'), new DiagramDocument('d'));
+  assert(H === 'H1' && P === 'P1' && !p.hypotheses[0].lhs.nodes.size && !p.premises[0].given, 'Blank: H₁ and P₁ with two empty sides each, to draw');
+  // draw H₁: cup = ψ₁ ⊗ ψ₂, in its own sides (as the step editor does, in place)
+  addN(p.hypotheses[0].lhs, NT.CUP, 100, 200);
+  addN(p.hypotheses[0].rhs, NT.STATE, 80, 200, { label: 'ψ1' }); addN(p.hypotheses[0].rhs, NT.STATE, 120, 200, { label: 'ψ2' });
+  p.setPremise('P1', { name: 'Something happens', text: 'the wire is not an effect then a state' });
+  assert(p.premises[0].name === 'Something happens' && /effect then a state/.test(p.premises[0].text), 'A premise is renamed, and says why it cannot hold');
+  // a step that uses H₁ records what H₁ said
+  p.insertDiagram((() => { const d = new DiagramDocument('s'); addN(d, NT.CUP, 100, 300); return d; })());
+  p.duplicateStep(0);
+  const d = p.steps[1].diagram, cup = [...d.nodes.values()][0];
+  const eq = equationsOf(p)[0];
+  assert(applyEquation(d, [cup.id], eq, '→') === null, 'Use H₁ → on a cup');
+  p.setOps(1, [{ op: 'hyp', eq: 'H1', dir: '→', sel: [0], key: equationKey(eq) }]); p.setRelation(1, '=');
+  assert(p.checkStep(1).status === 'ok', 'The step checks');
+  // edit H₁ afterwards: the step says so
+  [...p.hypotheses[0].rhs.nodes.values()][1].label = 'φ';
+  const r = p.checkStep(1);
+  assert(r.status === 'fail' && /H1 has changed since this step used it/.test(r.hint), `Edit H₁ afterwards, and the step that used it says so: ${r.hint}`);
+  // saved and opened again: the premise keeps its name and why; given ones stay given
+  const wb = captureWorkbook({ name: 'pf2' }, null);
+  openWorkbookDocuments(wb);
+  const back = DocumentStore.list('proof').find(q => q.name === 'edit H');
+  assert(back && back.premises[0].name === 'Something happens' && !back.premises[0].given && back.premises[0].text, 'Saved and opened again: the premise as written');
+  assert(back.removePremise('P1') && !back.premises.length && back.removeHypothesis('H1') && !back.hypotheses.length, 'One you added can be removed');
+  const g = DocumentStore.add(new ProofDocument('given P'));
+  g.addPremise('Given', new DiagramDocument('x'), new DiagramDocument('y'), '', { given: true });
+  assert(!g.setPremise('P1', { name: 'changed' }) && !g.removePremise('P1') && g.premises[0].name === 'Given', 'A premise the exercise gives cannot be renamed or removed');
+  DocumentStore.clear();
+}
+
 // === CP1: Copying and pasting gates ===
 {
   log('\nCP1: Copying and pasting gates');
@@ -2927,6 +3375,67 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   w(hh, h1, 0, h2, 0); w(hh, h2, 0, zt, 0);
   const rh = rulesFor(hh, [h1.id, h2.id]).find(x => x.id === 'identity-region');
   assert(rh && rh.name === 'Remove identity', 'Numbers too: H then H is offered as Remove identity');
+}
+
+// === QF1: QFT and QFT† gates, any size ===
+{
+  log('\nQF1: QFT and QFT† gates, any size');
+  const T = c => contractIR(c.toIR()).tensor;
+  const qftMatrix = k => {
+    const N = 1 << k, M = Tensor.zeros(N, N), s = 1 / Math.sqrt(N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = 2 * Math.PI * x * y / N; M.set(y, x, [s * Math.cos(a), s * Math.sin(a)]); }
+    return M;
+  };
+  let ok = true;
+  for (const order of ['big-endian', 'little-endian']) for (let k = 1; k <= 4; k++) {
+    const c = new CircuitDocument('q', k); c.setTensorOrder(order);
+    c.insertMacro('qft', 0, 0, k);
+    const d = new CircuitDocument('qi', k); d.setTensorOrder(order);
+    d.insertMacro('iqft', 0, 0, k);
+    if (!Tensor.equal(T(c), qftMatrix(k), 1e-9)) { ok = false; log(`  QFT ${k} ${order} differs`); }
+    if (!Tensor.equal(T(d), Tensor.dagger(qftMatrix(k)), 1e-9)) { ok = false; log(`  QFT† ${k} ${order} differs`); }
+  }
+  assert(ok, 'QFT on 1–4 qubits is (1/√N) e^{2πi xy/N}, and QFT† its adjoint — in both ⊗ orders');
+  const c = new CircuitDocument('c', 4);
+  c.setCell(0, 0, { gate: 'X' });
+  const g = c.insertMacro('qft', 1, 1, 3);
+  assert(g.label === 'QFT' && g.collapsed && g.q0 === 1 && g.q1 === 3 && g.macro.n === 3 && g.end - g.start + 1 === macroSteps('qft', 3).length, 'Inserted after the X on qubits 1–3: a collapsed group, QFT, of its 7 steps');
+  c.resizeMacro(g.id, 2);
+  const g2 = c.group(g.id);
+  assert(g2.q1 === 2 && g2.macro.n === 2 && g2.end - g2.start + 1 === 4 && c.cell(0, 0).gate === 'X', 'Resized to 2 qubits: rebuilt (4 steps), the rest of the circuit as it was');
+  c.undo();
+  assert(c.group(g.id).macro.n === 3, 'Resizing is one undo step');
+  c.placeBesideGroup(g.id, 0, { gate: 'ctrl' });
+  c.resizeMacro(g.id, 2);
+  const cq = new CircuitDocument('ref', 2); cq.insertMacro('qft', 0, 0, 2);
+  const sub = subCircuit(c, c.groupCells(c.group(g.id)));
+  const U = T(sub.circuit), Q = T(cq);
+  let ctlOk = U.rows === 8;
+  for (let i = 0; i < 8 && ctlOk; i++) for (let j = 0; j < 8; j++) {
+    const want = (i >> 2) !== (j >> 2) ? [0, 0] : (i >> 2) === 0 ? (i === j ? [1, 0] : [0, 0]) : Q.get(i & 3, j & 3);
+    if (C.abs([U.get(i, j)[0] - want[0], U.get(i, j)[1] - want[1]]) > 1e-9) { ctlOk = false; break; }
+  }
+  assert(ctlOk, 'A control beside it makes it a controlled QFT, and keeps controlling it when it is resized');
+  let threw = '';
+  try { c.resizeMacro(g.id, 8); } catch (e) { threw = e.message; }
+  assert(/At most 8/.test(threw), 'It cannot grow past 8 qubits: ' + threw);
+  c.resizeMacro(g.id, 4);
+  assert(c.nQubits === 5 && c.group(g.id).q1 === 4, 'Growing past the last wire adds a qubit (now 5)');
+  threw = '';
+  const h = new CircuitDocument('h', 3); const gh = h.insertMacro('qft', 0, 1, 2); h.placeBesideGroup(gh.id, 0, { gate: 'ctrl' });
+  const h2 = new CircuitDocument('h2', 3); const gq = h2.insertMacro('qft', 0, 0, 2); h2.placeBesideGroup(gq.id, 2, { gate: 'ctrl' });
+  try { h2.resizeMacro(gq.id, 3); } catch (e) { threw = e.message; }
+  assert(/controls it/.test(threw), 'It cannot grow over its own control: ' + threw);
+  // the ⊗ order changes: it is rebuilt, still the QFT
+  const o = new CircuitDocument('o', 3); o.insertMacro('qft', 0, 0, 3);
+  o.setTensorOrder('little-endian');
+  assert(Tensor.equal(T(o), qftMatrix(3), 1e-9), 'Changing the ⊗ order rebuilds it: still the QFT in the new order');
+  // copied and pasted, it is still a QFT that can be resized
+  const frag = copyCells(o, o.groupCells(o.groups[0]));
+  o.pasteCells(frag, o.columns.length, 0);
+  assert(o.groups.length === 2 && o.groups[1].label === 'QFT' && o.groups[1].macro && o.groups[1].macro.n === 3, 'Copied and pasted: a second QFT (not "QFT′"), still resizable');
+  const qk = quantikz(o, '\\columnwidth');
+  assert((qk.match(/\\gate\[3\]\{\\mathrm\{QFT\}\}/g) || []).length === 2, 'In Quantikz: \\gate[3]{QFT}, once for each');
 }
 
 // === Summary ===

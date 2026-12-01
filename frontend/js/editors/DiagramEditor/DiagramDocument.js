@@ -357,7 +357,10 @@ export default class DiagramDocument {
    * @returns {{ via: DiagramNode, side: 'in'|'out', leg: number, through: DiagramNode[] }[]}
    */
   slideOptions(node) {
-    if (!node || node.type.key !== 'morphism' || node.inputs !== 1 || node.outputs !== 1) return [];
+    if (!node) return [];
+    const k = node.type.key;
+    const bendable = !node.process && ((k === 'state' && node.inputs === 0 && node.outputs === 1) || (k === 'effect' && node.inputs === 1 && node.outputs === 0));
+    if (!bendable && (k !== 'morphism' || node.inputs !== 1 || node.outputs !== 1)) return [];
     const opts = [];
     // follow the wire from the box, through any plain Wire pieces (identities), to what is there
     const follow = (dir) => {
@@ -370,11 +373,37 @@ export default class DiagramDocument {
       }
       return { w, n, through };
     };
-    const down = follow('in');
-    if (down.n && down.n.type.key === 'cup') opts.push({ via: down.n, side: 'in', leg: down.w.fromPort, through: down.through });
-    const up = follow('out');
-    if (up.n && up.n.type.key === 'cap') opts.push({ via: up.n, side: 'out', leg: up.w.toPort, through: up.through });
+    // a state bent round a cap is an effect, an effect bent round a cup a state: bend: true
+    const down = node.inputs ? follow('in') : {};
+    if (down.n && down.n.type.key === 'cup') opts.push({ via: down.n, side: 'in', leg: down.w.fromPort, through: down.through, bend: bendable });
+    const up = node.outputs ? follow('out') : {};
+    if (up.n && up.n.type.key === 'cap') opts.push({ via: up.n, side: 'out', leg: up.w.toPort, through: up.through, bend: bendable });
     return opts;
+  }
+
+  /**
+   * Bend a state round the cap its wire goes into: the state and the cap go,
+   * and the state's transpose — an effect, ψ rotated 180° — takes the cap's
+   * other leg (PQP Def. 4.23: (1 ⊗ cap)(ψ ⊗ 1) = ψᵀ). Likewise an effect
+   * whose wire comes from a cup becomes a state on the cup's other leg.
+   * Plain Wire pieces on the bent leg go with it. Returns the node (same id).
+   */
+  _bend(node, opt) {
+    const via = opt.via, other = 1 - opt.leg, fromCap = opt.side === 'out';
+    const otherW = fromCap ? this.wireOnPort(via.id, 'in', other) : this.wireOnPort(via.id, 'out', other);
+    const legPort = fromCap ? via.getInputPort(other) : via.getOutputPort(other);
+    const gone = new Set([via.id, ...opt.through.map(t => t.id)]);
+    this.wires = this.wires.filter(w => !gone.has(w.fromNodeId) && !gone.has(w.toNodeId) && w.fromNodeId !== node.id && w.toNodeId !== node.id);
+    for (const id of gone) this.nodes.delete(id);
+    this.flipNode(node, 'T');                          // state ↔ effect, rotated 180°
+    // its leg's end where the bend's other leg was
+    const end = fromCap ? node.getInputPort(0) : node.getOutputPort(0);
+    node.x += legPort.x - end.x; node.y += legPort.y - end.y;
+    if (otherW) {
+      if (fromCap) this.wires.push(new DiagramWire(otherW.fromNodeId, otherW.fromPort, node.id, 0));
+      else this.wires.push(new DiagramWire(node.id, 0, otherW.toNodeId, otherW.toPort));
+    }
+    return node;
   }
 
   /**
@@ -383,6 +412,7 @@ export default class DiagramDocument {
    * (f ⊗ 1)∘cup = (1 ⊗ fᵀ)∘cup, and likewise for caps. Returns the new box.
    */
   slide(node, opt) {
+    if (opt.bend) return this._bend(node, opt);
     const other = 1 - opt.leg, via = opt.via;
     const drop = ws => { this.wires = this.wires.filter(w => !ws.includes(w)); };
     const moved = new DiagramNode(node.type, 0, node.y);

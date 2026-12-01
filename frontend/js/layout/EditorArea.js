@@ -20,7 +20,7 @@ export default class EditorArea {
     this.id = `area-${_areaIdCounter++}`;
     this._initialState = state;
     this.layoutManager = layoutManager;
-    this.editorType = editorType;
+    this.editorType = EditorRegistry.canonical(editorType);
     this.editorInstance = null;
 
     // Build DOM

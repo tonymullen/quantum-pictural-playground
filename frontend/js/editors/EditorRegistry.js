@@ -10,6 +10,8 @@
  */
 
 const _editors = new Map();
+/** Names editor types used to have (saved layouts still say them). */
+const RENAMED = { 'Diagram Equation Editor': 'Proof Editor' };
 
 const EditorRegistry = {
   /**
@@ -27,8 +29,11 @@ const EditorRegistry = {
    * @param {string} name
    * @returns {Function|undefined}
    */
+  /** The type's current name (a saved layout may use an old one). */
+  canonical(name) { return RENAMED[name] || name; },
+
   get(name) {
-    return _editors.get(name);
+    return _editors.get(RENAMED[name] || name);
   },
 
   /**
@@ -46,7 +51,7 @@ const EditorRegistry = {
    * @returns {object} editor instance
    */
   create(typeName, container, options = {}) {
-    const EditorClass = _editors.get(typeName);
+    const EditorClass = _editors.get(RENAMED[typeName] || typeName);
     if (!EditorClass) throw new Error(`Unknown editor type: ${typeName}`);
     return new EditorClass(container, options);
   }
