@@ -47,6 +47,8 @@ import TikzContext, { textToLatex } from '../js/export/TikzContext.js';
 import { diagramSource, matrixSource, quantikz, niceToLatex, THEMES } from '../js/export/Sources.js';
 import { jpegToPdf } from '../js/export/Pdf.js';
 import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../js/workbooks/ShareLink.js';
+import SumDocument, { liftPure, reverseWires, weightValue, weightSymbols, weightLatex } from '../js/editors/SumEditor/SumDocument.js';
+import { densityOf } from '../js/core/DensityMatrix.js';
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
 const out = document.getElementById('out');
@@ -3436,6 +3438,130 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   assert(o.groups.length === 2 && o.groups[1].label === 'QFT' && o.groups[1].macro && o.groups[1].macro.n === 3, 'Copied and pasted: a second QFT (not "QFT′"), still resizable');
   const qk = quantikz(o, '\\columnwidth');
   assert((qk.match(/\\gate\[3\]\{\\mathrm\{QFT\}\}/g) || []).length === 2, 'In Quantikz: \\gate[3]{QFT}, once for each');
+}
+
+log('\n=== SUM: Weighted sums of circuits and diagrams (mix / superpose) ===');
+{
+  DocumentStore.clear();
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  const st = (name, input, f) => { const c = new CircuitDocument(name, 1); c.setInput(0, input); if (f) f(c); return DocumentStore.add(c); };
+  const sum = (mode, terms, extra = {}) => {
+    const s = new SumDocument('s'); s.mode = mode;
+    s.terms = terms.map(([d, w]) => ({ ref: d.id, weight: String(w) }));
+    Object.assign(s, extra); s._watch();
+    return DocumentStore.add(s);
+  };
+  const rho = s => { const e = s.evaluate(); return e.tensor && e.kinds ? densityOf(e.tensor, e.kinds.out) : null; };
+  const isMat = (M, rows) => M && M.rows === rows.length && rows.every((r, i) => r.every((v, j) => C.abs(C.sub(M.get(i, j), typeof v === 'number' ? [v, 0] : v)) < 1e-9));
+  const z0 = st('zero', '0'), z1 = st('one', '1'), xp = st('plus', '+'), xm = st('minus', '-');
+
+  // weights
+  assert(weightSymbols('1-p').join() === 'p' && weightSymbols('e^(iπ/4)').length === 0 && weightSymbols('2p q').join() === 'p,q', 'Weight symbols: 1-p → p; e^(iπ/4) has none; 2p q → p, q');
+  assert(near(weightValue('1-p', { p: 0.3 }).value[0], 0.7) && weightValue('p').missing[0] === 'p' && weightValue('1/').bad && weightValue('foo').missing.length === 2, 'Weights read with params: 1−p at p = 0.3 is 0.7; p alone wants a value; “1/” is not a number; “foo” is f·o·o');
+  assert(weightLatex('1/2') === '\\tfrac{1}{2}' && weightLatex('1/√2') === '\\tfrac{1}{\\sqrt{2}}', 'Weights in LaTeX: \\tfrac{1}{2}, \\tfrac{1}{\\sqrt{2}}');
+
+  // the doubling convention matches the views' density matrices
+  const H = Tensor.fromRows([[1, 1], [1, -1]].map(r => r.map(v => [v / Math.SQRT2, 0])));
+  const psi = Tensor.fromRows([[[0.6, 0]], [[0, 0.8]]]);
+  assert(isMat(densityOf(liftPure(psi, 1, 0), ['q']), [[0.36, [0, -0.48]], [[0, 0.48], 0.64]]), 'A pure state lifted to the doubled picture reads as ρ = |ψ⟩⟨ψ|');
+  { const dd = new DiagramDocument('Ĥ'); const hn = thickN(dd, NT.HADAMARD, 0, 0); void hn;
+    const T = evaluateDiagram(dd.toIR()).tensor;
+    assert(T && Tensor.equal(T, liftPure(H, 1, 1), 1e-9), 'A map lifted (Ĥ = H̄ ⊗ H) is the same tensor as a thick H box'); }
+
+  // the two mixes of PQP's ambiguity
+  const mZ = sum('mix', [[z0, '1/2'], [z1, '1/2']]), mX = sum('mix', [[xp, '1/2'], [xm, '1/2']]);
+  assert(mZ.check().ok && isMat(rho(mZ), [[0.5, 0], [0, 0.5]]), 'Mix ½|0⟩, ½|1⟩: ρ = I/2');
+  assert(Tensor.equal(mZ.evaluate().tensor, mX.evaluate().tensor, 1e-9), 'Mix ½|+⟩, ½|−⟩ gives the same ρ: different ensembles, one mixed state');
+  assert(mZ.evaluate().kinds.out.join() === 'q', 'A mix is in the doubled picture: one quantum wire');
+
+  // superposing the same states is a different thing
+  const sZ = sum('superpose', [[z0, '1/√2'], [z1, '1/√2']]);
+  const v = sZ.evaluate();
+  assert(sZ.check().pure && v.kinds === null && Tensor.equal(v.tensor, Tensor.fromRows([[[1 / Math.SQRT2, 0]], [[1 / Math.SQRT2, 0]]]), 1e-9), 'Superpose (|0⟩ + |1⟩)/√2: the vector |+⟩, not a density matrix');
+  const sHalf = sum('superpose', [[z0, '1/2'], [z1, '1/2']]);
+  assert(sHalf.check().ok && sHalf.check().hints.some(h => h.kind === 'mix'), 'Superpose with ½, ½ is fine (unnormalised), with a hint that a mix would differ');
+  const mFromS = sum('mix', [[z0, '1/2'], [z1, '1/2']]);
+  sHalf.mode = 'mix';
+  assert(!Tensor.equal(liftPure(sZ.evaluate().tensor, 1, 0), mFromS.evaluate().tensor, 1e-9), 'Superposed then doubled ≠ mixed: the cross terms (coherences)');
+
+  // what the weights suggest — never a change of mode
+  const amp = sum('mix', [[z0, '1/√2'], [z1, '1/√2']]);
+  const ac = amp.check();
+  assert(!ac.ok && /more than 1/.test(ac.problems.join()) && ac.hints.some(h => h.kind === 'superpose') && amp.mode === 'mix', 'Mix with 1/√2, 1/√2: probabilities over 1, a hint to superpose (the mode stays mix)');
+  const neg = sum('mix', [[z0, '1/2'], [z1, '-1/2']]);
+  assert(!neg.check().ok && neg.check().hints.some(h => h.kind === 'superpose'), 'A negative probability is a problem, with the hint that it is an amplitude');
+  const sub = sum('mix', [[z0, '1/4'], [z1, '1/4']]);
+  assert(sub.check().ok && sub.check().hints.some(h => h.kind === 'subnormalised'), 'Probabilities adding up to ½: allowed, flagged as sub-normalised');
+
+  // symbolic weights
+  const sym = sum('mix', [[z0, 'p'], [z1, '1-p']]);
+  assert(!sym.check().ok && /Give p a value/.test(sym.check().problems.join()) && sym.symbols().join() === 'p', 'Weights p, 1−p: give p a value');
+  sym.setParam('p', 0.25);
+  assert(isMat(rho(sym), [[0.25, 0], [0, 0.75]]), 'p = 0.25: ρ = diag(¼, ¾)');
+  sym.undo();
+  assert(!sym.check().ok, 'Setting p is one undo step');
+
+  // types
+  const two = DocumentStore.add(new CircuitDocument('two', 2)); two.setInput(0, '0'); two.setInput(1, '0');
+  const bad = sum('mix', [[z0, '1/2'], [two, '1/2']]);
+  assert(!bad.check().ok && /same type/.test(bad.check().problems.join()), 'One qubit and two qubits cannot be added: ' + bad.check().problems[0]);
+  const meas = st('measured +', '+', c => c.setCell(0, 0, { gate: 'measure' }));
+  const qm = sum('superpose', [[z0, '1/2'], [meas, '1/2']]);
+  assert(!qm.check().ok, 'A pure state and a measured (classical) one: not the same type');
+  const meas0 = st('measured 0', '0', c => c.setCell(0, 0, { gate: 'measure' }));
+  const cc = sum('mix', [[meas, '1/2'], [meas0, '1/2']]);
+  assert(cc.check().ok && !cc.check().modeMatters && isMat(cc.evaluate().tensor, [[0.75], [0.25]]), 'Mixing two measured outcomes: the classical distribution (¾, ¼); the mode does not matter for doubled terms');
+  const sm = sum('superpose', [[meas, '1/2'], [meas0, '1/2']]);
+  assert(sm.check().ok && sm.check().hints.some(h => h.kind === 'same'), 'Superposing doubled terms adds the same things, and says so');
+
+  // a channel: the dephasing channel ½ I + ½ Z
+  const idC = DocumentStore.add(new CircuitDocument('I', 1));
+  const zC = DocumentStore.add(new CircuitDocument('Z', 1)); zC.setCell(0, 0, { gate: 'Z' });
+  const deph = sum('mix', [[idC, '1/2'], [zC, '1/2']]);
+  const D = deph.evaluate().tensor;
+  const plusDoubled = liftPure(Tensor.fromRows([[[1 / Math.SQRT2, 0]], [[1 / Math.SQRT2, 0]]]), 1, 0);
+  assert(D && D.rows === 4 && D.cols === 4 && isMat(densityOf(Tensor.mul(D, plusDoubled), ['q']), [[0.5, 0], [0, 0.5]]), 'Mix ½ I, ½ Z is the dephasing channel: it sends |+⟩⟨+| to I/2');
+  assert(/\\rho \\mapsto/.test(deph.generateDirac().familiar.latex), 'A mix of maps reads ρ ↦ Σ pᵢ Kᵢ ρ Kᵢ†: ' + deph.generateDirac().familiar.latex);
+
+  // the record: which term ran, kept on a classical wire
+  const rec = sum('mix', [[z0, '1/2'], [xp, '1/2']], { record: true });
+  const re = rec.evaluate();
+  assert(re.kinds.out.join() === 'q,c' && near(re.tensor.get(0 * 2 + 0, 0)[0], 0.5) && near(re.tensor.get(0 * 2 + 1, 0)[0], 0.25), 'Record: a quantum wire and a classical bit, Σ pᵢ ρᵢ ⊗ |i⟩⟨i|');
+  rec.setMode('superpose');
+  assert(rec.record === false, 'Superposing has no record');
+
+  // live references
+  let fired = 0; mZ.onChange(() => fired++);
+  z1.setInput(0, '+');
+  assert(fired > 0 && isMat(rho(mZ), [[0.75, 0.25], [0.25, 0.25]]), 'Editing a term’s circuit changes the sum (live reference)');
+  z1.setInput(0, '1');
+  DocumentStore.remove(z1.id);
+  assert(!mZ.check().ok && /missing/.test(mZ.check().problems.join()) && mZ.terms.length === 2, 'A deleted term reads “missing”, and is kept');
+  DocumentStore.add(z1);
+  assert(mZ.check().ok, 'Added back, it is found again');
+
+  // ⊗ order: terms are brought into the first term's order
+  const be = DocumentStore.add(new CircuitDocument('be', 2)); be.setInput(0, '0'); be.setInput(1, '1');
+  const le = DocumentStore.add(new CircuitDocument('le', 2)); le.setInput(0, '0'); le.setInput(1, '1'); le.setTensorOrder('little-endian');
+  const ord = sum('mix', [[be, '1/2'], [le, '1/2']]);
+  const r2 = rho(ord);
+  assert(r2 && near(r2.get(1, 1)[0], 1), 'A little-endian term is reordered to match: both are qubit 0 = 0, qubit 1 = 1');
+  assert(reverseWires(Tensor.ket(1, 2), [2, 2], [1]).get(2, 0)[0] === 1, 'reverseWires: |01⟩ ↔ |10⟩');
+
+  // Dirac
+  const g = mZ.generateDirac();
+  assert(/\\tfrac\{1\}\{2\}/.test(g.familiar.latex) && /\\langle/.test(g.familiar.latex) && /\\widehat/.test(g.pqp.latex), 'Dirac: ' + g.familiar.latex + '  ·  ' + g.pqp.latex);
+  assert(/\\rangle/.test(sZ.generateDirac().latex) && !/\\langle/.test(sZ.generateDirac().latex), 'A superposition reads as kets: ' + sZ.generateDirac().latex);
+
+  // workbooks
+  const wb = captureWorkbook({ name: 'sums' }, null);
+  assert(wb.summary.sums >= 1 && /sum/.test(summaryText(wb.summary)), 'Workbook summary counts sums: ' + summaryText(wb.summary));
+  const before = mX.evaluate().tensor;
+  openWorkbookDocuments(JSON.parse(JSON.stringify(wb)));
+  const back = DocumentStore.list('sum');
+  const mX2 = back.find(s => s.terms.length === 2 && s.terms.every(t => ['plus', 'minus'].includes((DocumentStore.get(t.ref) || {}).name)));
+  assert(back.length === wb.summary.sums && mX2 && Tensor.equal(mX2.evaluate().tensor, before, 1e-9), 'Saved and reopened: the sums come back, their terms pointing at the reopened circuits');
+  DocumentStore.clear();
 }
 
 // === Summary ===

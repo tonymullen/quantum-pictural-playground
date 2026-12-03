@@ -6,11 +6,12 @@
  *   {
  *     format: 'qpp-workbook', version: 1,
  *     name, description, savedAt,
- *     summary: { circuits, diagrams, proofs },          // for listings
+ *     summary: { circuits, diagrams, proofs, sums },          // for listings
  *     documents: [
  *       { kind: 'circuit', id, data: CircuitDocument.toJSON() },
  *       { kind: 'diagram', id, data: DiagramDocument.toJSON() },   // incl. generated diagrams & proof steps
  *       { kind: 'proof',   id, data: ProofDocument.toJSON() },
+ *       { kind: 'sum',     id, data: SumDocument.toJSON() },     // terms name circuits/diagrams by id
  *     ],
  *     layout: <layout spec>,     // LayoutManager.serialize(): splits + { editorType, state }
  *     exercise?: {               // a textbook exercise's starter (and any copy saved from it)
@@ -23,13 +24,14 @@
  *
  * Ids inside a workbook are only labels: opening a workbook creates fresh
  * documents and remaps every reference (generated diagrams → their circuit,
- * proof steps → their proof, step sources, and panel states such as the
+ * proof steps → their proof, step sources, a sum's terms, and panel states such as the
  * document a panel shows).
  */
 import DocumentStore from '../editors/DocumentStore.js';
 import DiagramDocument from '../editors/DiagramEditor/DiagramDocument.js';
 import CircuitDocument from '../editors/CircuitEditor/CircuitDocument.js';
 import ProofDocument from '../editors/EquationEditor/ProofDocument.js';
+import SumDocument from '../editors/SumEditor/SumDocument.js';
 import { derivedDiagram } from '../editors/CircuitEditor/CircuitDiagramLink.js';
 
 export const FORMAT = 'qpp-workbook';
@@ -42,13 +44,14 @@ export function summarize(docs) {
     // the diagrams a user thinks of as theirs: not generated, not proof steps
     diagrams: docs.filter(d => d.kind === 'diagram' && !d.data.derivedFrom && !d.data.ownerProof).length,
     proofs: docs.filter(d => d.kind === 'proof').length,
+    sums: docs.filter(d => d.kind === 'sum').length,
   };
 }
 
 export function summaryText(s) {
   if (!s) return '';
   const part = (n, one) => (n ? `${n} ${one}${n === 1 ? '' : 's'}` : null);
-  return [part(s.circuits, 'circuit'), part(s.diagrams, 'diagram'), part(s.proofs, 'proof')]
+  return [part(s.circuits, 'circuit'), part(s.diagrams, 'diagram'), part(s.proofs, 'proof'), part(s.sums, 'sum')]
     .filter(Boolean).join(' · ') || 'empty';
 }
 
@@ -61,6 +64,7 @@ export function captureWorkbook({ name, description = '', exercise = null }, lay
   for (const d of DocumentStore.list('circuit')) docs.push({ kind: 'circuit', id: d.id, data: d.toJSON() });
   for (const d of DocumentStore.list('diagram')) docs.push({ kind: 'diagram', id: d.id, data: d.toJSON() });
   for (const d of DocumentStore.list('proof')) docs.push({ kind: 'proof', id: d.id, data: d.toJSON() });
+  for (const d of DocumentStore.list('sum')) docs.push({ kind: 'sum', id: d.id, data: d.toJSON() });
   const wb = {
     format: FORMAT, version: VERSION, name, description,
     savedAt: new Date().toISOString(),
@@ -107,7 +111,13 @@ export function openWorkbookDocuments(wb) {
     idMap.set(d.id, p.id);
     DocumentStore.add(p);
   }
-  // 4. Generated diagrams follow their circuits again
+  // 4. Sums (their terms name circuits and diagrams, already remapped)
+  for (const d of byKind('sum')) {
+    const s = SumDocument.fromJSON(d.data, map);
+    idMap.set(d.id, s.id);
+    DocumentStore.add(s);
+  }
+  // 5. Generated diagrams follow their circuits again
   for (const c of circuits) derivedDiagram(c);
 
   return { layout: _remapLayout(wb.layout, map), idMap };

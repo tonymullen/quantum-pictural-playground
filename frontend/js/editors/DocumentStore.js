@@ -1,7 +1,7 @@
 /**
  * DocumentStore — Singleton registry of all documents (diagrams and circuits).
  *
- * Every document has { id, kind: 'diagram'|'circuit'|'proof', name }.
+ * Every document has { id, kind: 'diagram'|'circuit'|'proof'|'sum', name }.
  * Diagrams and circuits share the interface onChange/offChange, toIR(),
  * generateDirac(); a proof owns diagram documents (its steps). Editors list
  * the kinds they can show; the Dirac editor links to diagrams and circuits.
@@ -60,13 +60,16 @@ const DocumentStore = {
     const doc = _docs.get(id);
     if (doc && doc.offChange) doc.offChange(_onAnyDocChange);
     _docs.delete(id);
+    if (doc && doc.dispose) doc.dispose();          // e.g. a sum stops following its terms
     _notifyStore();
   },
 
   /** Remove every document (opening a workbook replaces the whole session). */
   clear() {
-    for (const doc of _docs.values()) if (doc.offChange) doc.offChange(_onAnyDocChange);
+    const all = [..._docs.values()];
+    for (const doc of all) if (doc.offChange) doc.offChange(_onAnyDocChange);
     _docs.clear();
+    for (const doc of all) if (doc.dispose) doc.dispose();
     _notifyStore();
   },
 
