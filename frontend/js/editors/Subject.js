@@ -5,6 +5,8 @@
  *     the whole circuit
  *   · a diagram: the nodes selected in it (a fragment), else — with only
  *     wires selected — what is on those wires (their past), else the whole
+ *   · a mix or superposition (SumDocument): added up — a stand-in IR that carries
+ *     the tensor (ir.evaluated), its wire kinds, and why it can't be added
  * Shared by the Numbers Editor and the Amplitude Viewer.
  */
 import DiagramDocument from './DiagramEditor/DiagramDocument.js';
@@ -28,6 +30,7 @@ export function subjectOf(doc, selection, { gates = true } = {}) {
     pasteFragment(d, copyFragment(doc, ids), 0, 0);
     return d.toIR();
   };
+  if (doc.kind === 'sum') return sumSubject(doc);
   if (doc.kind === 'diagram' && selection) {
     const ids = (selection.nodeIds || []).filter(id => doc.nodes.has(id));
     if (ids.length) return { ir: fragmentIR(ids), what: `Selection: ${ids.length} node${ids.length === 1 ? '' : 's'}` };
@@ -54,4 +57,32 @@ export function subjectOf(doc, selection, { gates = true } = {}) {
     }
   }
   return { ir: doc.toIR(), what: '' };
+}
+
+/**
+ * A sum as the views read a diagram: { ir: { isValid, diagnostics, doubled,
+ * boundaryKinds, evaluated }, what, wireNames }. The record's classical
+ * bits are named "term".
+ */
+function sumSubject(doc) {
+  const ev = doc.evaluate();
+  const ok = !!ev.tensor;
+  const kinds = ev.kinds || null;
+  const ir = {
+    isValid: ok,
+    diagnostics: ok ? [] : [{ severity: 'error', message: ev.reason }],
+    doubled: !!kinds, boundaryKinds: kinds,
+    evaluated: { tensor: ev.tensor, symbolic: false, reason: ev.reason },
+  };
+  const what = doc.mode === 'mix' ? `A mix of ${doc.terms.length}` : `A superposition of ${doc.terms.length}`;
+  let wireNames = null;
+  if (ok) {
+    const first = ev.check.terms[0];
+    const nOut = kinds ? kinds.out.length : Math.round(Math.log2(ev.tensor.rows));
+    const rec = doc.record ? doc._recordBits() : 0, own = nOut - rec;
+    const little = first.order === 'little-endian';
+    const base = Array.from({ length: own }, (_, k) => (first.doc.kind === 'circuit' ? `q${little ? own - 1 - k : k}` : `out${k}`));
+    wireNames = [...base, ...Array.from({ length: rec }, (_, k) => (rec === 1 ? 'term' : `term${k}`))];
+  }
+  return { ir, what, wireNames, sum: true };
 }

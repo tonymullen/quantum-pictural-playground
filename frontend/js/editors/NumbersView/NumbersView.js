@@ -96,7 +96,7 @@ export default class NumbersView {
     this.selectEl.innerHTML = '';
     const none = document.createElement('option'); none.value = ''; none.textContent = '(none)'; this.selectEl.appendChild(none);
     for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
-      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)]]) {
+      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)], ['Mixes & superpositions', DocumentStore.list('sum')]]) {
       if (!docs.length) continue;
       const g = document.createElement('optgroup'); g.label = label;
       for (const d of docs) { const o = document.createElement('option'); o.value = d.id; o.textContent = DocumentStore.displayName(d); g.appendChild(o); }
@@ -156,6 +156,7 @@ export default class NumbersView {
     if (subj.none) { this.selNoteEl.textContent = ''; this.wholeBtn.hidden = false; this._note(subj.none); return; }
     this.selNoteEl.textContent = subj.what;
     const ir = subj.ir;
+    if (subj.sum && !ir.isValid) { this._note(`${subj.what.replace(/ of \d+$/, '')} that can’t be worked out yet: ${ir.diagnostics[0].message}`); return; }
     if (!ir.isValid) { this._note('The diagram has errors: ' + ir.diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('; ')); return; }
     const { tensor: T, symbolic, reason } = evaluateDiagram(ir);
     if (!T) { this._note(symbolic ? 'It has symbols (boxes f, phases α, …), so it has no numbers — give them values to see them' : (reason || 'No numbers for this')); return; }

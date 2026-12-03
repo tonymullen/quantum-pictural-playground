@@ -51,7 +51,7 @@ export function summarize(docs) {
 export function summaryText(s) {
   if (!s) return '';
   const part = (n, one) => (n ? `${n} ${one}${n === 1 ? '' : 's'}` : null);
-  return [part(s.circuits, 'circuit'), part(s.diagrams, 'diagram'), part(s.proofs, 'proof'), part(s.sums, 'sum')]
+  return [part(s.circuits, 'circuit'), part(s.diagrams, 'diagram'), part(s.proofs, 'proof'), s.sums ? `${s.sums} ${s.sums === 1 ? 'mix/superposition' : 'mixes/superpositions'}` : null]
     .filter(Boolean).join(' · ') || 'empty';
 }
 

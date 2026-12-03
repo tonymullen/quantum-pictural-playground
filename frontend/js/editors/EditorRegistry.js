@@ -11,7 +11,7 @@
 
 const _editors = new Map();
 /** Names editor types used to have (saved layouts still say them). */
-const RENAMED = { 'Diagram Equation Editor': 'Proof Editor' };
+const RENAMED = { 'Diagram Equation Editor': 'Proof Editor', 'Sum Editor': 'Mix & Superpose Editor' };
 
 const EditorRegistry = {
   /**

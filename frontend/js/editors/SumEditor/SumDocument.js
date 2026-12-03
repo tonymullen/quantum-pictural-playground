@@ -1,8 +1,9 @@
 /**
- * SumDocument — a weighted sum of circuits and diagrams (kind 'sum').
+ * SumDocument — a weighted sum of circuits and diagrams (kind 'sum'): what
+ * the Mix & Superpose Editor edits. Users see it as a mix or a superposition.
  *
  *   { kind: 'sum', name, mode: 'mix' | 'superpose',
- *     terms: [{ ref: <document id>, weight: '1/2' }, …],
+ *     terms: [{ ref: <document id>, weight: '1/2', auto? }, …],   auto: not typed in (kept uniform)
  *     params: { p: 0.3 },          values for symbolic weights ('p', '1-p')
  *     record: false }              mix only: keep a classical wire naming the term
  *
@@ -109,9 +110,12 @@ export function reverseWires(T, radixOut, radixIn) {
   return R;
 }
 
+/** Uniform weights: 1/n in a mix, 1/√n in a superposition (1 for a single term). */
+export const uniformWeight = (mode, n) => (n <= 1 ? '1' : mode === 'mix' ? `1/${n}` : `1/√${n}`);
+
 const radixOf = (kinds, pure) => kinds.map(k => (pure ? 2 : k === 'q' ? 4 : 2));
 const sameKinds = (a, b) => a.in.join() === b.in.join() && a.out.join() === b.out.join();
-const kindsText = k => {
+export const kindsText = k => {
   const part = list => {
     const q = list.filter(x => x === 'q').length, c = list.length - q;
     return [q ? `${q} qubit${q === 1 ? '' : 's'}` : null, c ? `${c} classical bit${c === 1 ? '' : 's'}` : null].filter(Boolean).join(' + ') || 'nothing';
@@ -128,7 +132,7 @@ export default class SumDocument {
   constructor(name) {
     this.id = `sum-${_sumId++}`;
     this.kind = 'sum';
-    this.name = name || `Sum ${_sumId}`;
+    this.name = name || SumDocument.defaultName('mix');
     this.mode = 'mix';
     /** @type {{ ref: string, weight: string }[]} */
     this.terms = [];
@@ -163,10 +167,11 @@ export default class SumDocument {
   }
 
   /* ---- Editing (every change is one undo step) ---- */
-  _snapshot() { return JSON.stringify({ mode: this.mode, terms: this.terms, params: this.params, record: this.record }); }
-  _restore(s) { const d = JSON.parse(s); this.mode = d.mode; this.terms = d.terms; this.params = d.params; this.record = d.record; this._watch(); this._notify(); }
+  _snapshot() { return JSON.stringify({ name: this.name, mode: this.mode, terms: this.terms, params: this.params, record: this.record }); }
+  _restore(s) { const d = JSON.parse(s); this.name = d.name; this.mode = d.mode; this.terms = d.terms; this.params = d.params; this.record = d.record; this._watch(); this._notify(); }
   _edit(fn) {
-    const before = this._snapshot();
+    const before = this._preview || this._snapshot();
+    this._preview = null;
     fn();
     if (this._snapshot() === before) return;
     this._undoStack.push(before); if (this._undoStack.length > 50) this._undoStack.shift();
@@ -179,16 +184,47 @@ export default class SumDocument {
   canRedo() { return this._redoStack.length > 0; }
 
   rename(name) { this.name = name; this._notify(); }
-  setMode(mode) { if (!SUM_MODES.includes(mode)) throw new Error(`Unknown mode "${mode}"`); this._edit(() => { this.mode = mode; if (mode !== 'mix') this.record = false; }); }
-  setRecord(on) { this._edit(() => { this.record = !!on && this.mode === 'mix'; }); }
-  addTerm(ref, weight = '1') {
-    const d = DocumentStore.get(ref);
-    if (d && !['circuit', 'diagram'].includes(d.kind)) throw new Error('A sum’s terms are circuits and diagrams');
-    this._edit(() => { this.terms = [...this.terms, { ref, weight: String(weight) }]; });
+  setMode(mode) {
+    if (!SUM_MODES.includes(mode)) throw new Error(`Unknown mode "${mode}"`);
+    this._edit(() => {
+      // a name still the default follows the mode: "Mix 2" ↔ "Superposition 2"
+      const m = this.name.match(/^(Mix|Superposition) (\d+)$/);
+      if (m && mode !== this.mode) this.name = `${mode === 'mix' ? 'Mix' : 'Superposition'} ${m[2]}`;
+      this.mode = mode; if (mode !== 'mix') this.record = false;
+      this._keepUniform();            // untouched weights: ½, ½ ↔ 1/√2, 1/√2
+    });
+    if (DocumentStore.get(this.id) === this) DocumentStore.notifyListChange();
   }
-  removeTerm(i) { this._edit(() => { this.terms = this.terms.filter((_, k) => k !== i); }); }
+  setRecord(on) { this._edit(() => { this.record = !!on && this.mode === 'mix'; }); }
+  /**
+   * Add a term. With no weight given, its weight is automatic: while no
+   * weight has been typed in, the weights stay uniform — 1/n each in a mix,
+   * 1/√n in a superposition — as terms come and go and the mode changes.
+   * Once one has been edited, a new term gets 1/n (1/√n) and the rest stay.
+   */
+  addTerm(ref, weight) {
+    const d = DocumentStore.get(ref);
+    if (d && !['circuit', 'diagram'].includes(d.kind)) throw new Error('Only circuits and diagrams can be mixed or superposed');
+    this._edit(() => {
+      const t = weight === undefined ? { ref, weight: uniformWeight(this.mode, this.terms.length + 1), auto: true } : { ref, weight: String(weight) };
+      this.terms = [...this.terms, t];
+      this._keepUniform();
+    });
+  }
+  removeTerm(i) { this._edit(() => { this.terms = this.terms.filter((_, k) => k !== i); this._keepUniform(); }); }
+  /** Are the weights all automatic (none typed in)? */
+  isUniformAuto() { return this.terms.length > 0 && this.terms.every(t => t.auto); }
+  /** While every weight is automatic, make them uniform for the mode and the number of terms. */
+  _keepUniform() {
+    if (!this.isUniformAuto()) return;
+    const w = uniformWeight(this.mode, this.terms.length);
+    this.terms = this.terms.map(t => ({ ...t, weight: w }));
+  }
   setTermRef(i, ref) { this._edit(() => { this.terms = this.terms.map((t, k) => (k === i ? { ...t, ref } : t)); }); }
-  setWeight(i, weight) { this._edit(() => { this.terms = this.terms.map((t, k) => (k === i ? { ...t, weight: String(weight) } : t)); }); }
+  /** Type a weight in: from now on it is the user's, not automatic. */
+  setWeight(i, weight) {
+    this._edit(() => { this.terms = this.terms.map((t, k) => { if (k !== i) return t; const { auto, ...rest } = t; void auto; return { ...rest, weight: String(weight) }; }); });
+  }
   moveTerm(i, j) {
     if (j < 0 || j >= this.terms.length) return;
     this._edit(() => { const ts = [...this.terms]; const [t] = ts.splice(i, 1); ts.splice(j, 0, t); this.terms = ts; });
@@ -201,8 +237,21 @@ export default class SumDocument {
       this.params = p;
     });
   }
+  /** A symbol's value while a slider is dragged: no undo step until setParam (on release). */
+  previewParam(name, value) {
+    if (!this._preview) this._preview = this._snapshot();
+    this.params = { ...this.params, [name]: Number(value) };
+    this._notify();
+  }
   /** The symbols the weights use (each wants a value in params). */
   symbols() { return [...new Set(this.terms.flatMap(t => weightSymbols(t.weight)))]; }
+
+  /** "Mix 3" / "Superposition 3": the first number no open mix or superposition uses. */
+  static defaultName(mode) {
+    const used = new Set(DocumentStore.list('sum').map(s => (s.name.match(/^(?:Mix|Superposition) (\d+)$/) || [])[1]).filter(Boolean).map(Number));
+    let n = 1; while (used.has(n)) n++;
+    return `${mode === 'superpose' ? 'Superposition' : 'Mix'} ${n}`;
+  }
 
   /* ---- Serialisation ---- */
   toJSON() {
@@ -212,7 +261,7 @@ export default class SumDocument {
   static fromJSON(data, mapId = id => id) {
     const s = new SumDocument(data.name);
     s.mode = SUM_MODES.includes(data.mode) ? data.mode : 'mix';
-    s.terms = (data.terms || []).map(t => ({ ref: mapId(t.ref), weight: String(t.weight ?? '1') }));
+    s.terms = (data.terms || []).map(t => ({ ref: mapId(t.ref), weight: String(t.weight ?? '1'), ...(t.auto ? { auto: true } : {}) }));
     s.params = { ...(data.params || {}) };
     s.record = !!data.record && s.mode === 'mix';
     s._watch();
@@ -221,12 +270,43 @@ export default class SumDocument {
 
   /* ---- Reading ---- */
 
+  /**
+   * The same terms the other way, with the same probability for each term:
+   * a mix with pᵢ ↔ a superposition with √pᵢ (and back: pᵢ = |cᵢ|²).
+   * The two differ only in the cross terms. null when the mode doesn't
+   * matter (every term already doubled) or the sum isn't well formed.
+   * @returns {{ mode, weights: string[], dirac, tensor, kinds, check } | null}
+   */
+  compare() {
+    const res = this.check();
+    if (!res.ok || !res.modeMatters) return null;
+    const other = this.mode === 'mix' ? 'superpose' : 'mix';
+    const weights = this.terms.map((t, i) => {
+      if (other === 'superpose') return /^[\w.]+$/u.test(t.weight) ? `√${t.weight}` : `√(${t.weight})`;
+      return fmt(C.abs2(res.weights[i]));
+    });
+    const twin = new SumDocument(`${this.name} (${other})`);
+    try {
+      twin.mode = other; twin.params = { ...this.params };
+      twin.terms = this.terms.map((t, i) => ({ ref: t.ref, weight: weights[i] }));
+      const ev = twin.evaluate();
+      if (!ev.tensor) return null;
+      return { mode: other, weights, dirac: twin.generateDirac(), tensor: ev.tensor, kinds: ev.kinds, check: ev.check };
+    } finally { twin.dispose(); }
+  }
+
+  /** The ⊗ order the sum is in: its first term's. */
+  get tensorOrder() {
+    const d = this.terms.length ? DocumentStore.get(this.terms[0].ref) : null;
+    return (d && d.tensorOrder) || 'big-endian';
+  }
+
   /** One term's document and meaning: { doc, name, tensor, kinds (null = pure), order, nOut, nIn } or { problem }. */
   _term(t, i) {
     const label = `Term ${i + 1}`;
     const doc = DocumentStore.get(t.ref);
     if (!doc) return { problem: `${label}: its circuit or diagram is missing (deleted?)` };
-    if (doc === this || doc.kind === 'sum') return { problem: `${label}: a sum cannot contain a sum (yet)`, doc };
+    if (doc === this || doc.kind === 'sum') return { problem: `${label}: a mix or superposition cannot contain another (yet)`, doc };
     let ir, r;
     try { ir = doc.toIR(); r = evaluateDiagram(ir); } catch (e) { return { problem: `${label} (“${doc.name}”): ${e.message}`, doc }; }
     const err = (ir.diagnostics || []).find(d => d.severity === 'error');
@@ -248,7 +328,7 @@ export default class SumDocument {
   check() {
     const problems = [], hints = [];
     const res = { ok: false, problems, hints, pure: false, kinds: null, modeMatters: true, total: null, order: 'big-endian', terms: [], weights: [] };
-    if (!this.terms.length) { problems.push('Add a circuit or diagram to sum'); return res; }
+    if (!this.terms.length) { problems.push(`Add circuits or diagrams to ${this.mode === 'mix' ? 'mix' : 'superpose'}`); return res; }
     const terms = this.terms.map((t, i) => this._term(t, i));
     res.terms = terms;
     for (const t of terms) if (t.problem) problems.push(t.problem);
@@ -325,7 +405,7 @@ export default class SumDocument {
   /** The sum, added up. */
   evaluate() {
     const res = this.check();
-    if (!res.ok) return { tensor: null, kinds: null, reason: res.problems[0] || 'Not a sum yet', check: res };
+    if (!res.ok) return { tensor: null, kinds: null, reason: res.problems[0] || 'Nothing to combine yet', check: res };
     const order = res.order;
     const parts = res.terms.map(t => {
       let T = t.tensor, kinds = t.kinds;
@@ -348,13 +428,13 @@ export default class SumDocument {
   /** The sum in Dirac notation: familiar (ρ, kets, Kraus) and PQP (Σ pᵢ D̂ᵢ). */
   generateDirac() {
     const res = this.check();
-    const none = { latex: '', info: res.problems[0] || 'Not a sum yet', category: 'D', reason: 'Not a sum', tensor: null, ir: null };
+    const none = { latex: '', info: res.problems[0] || 'Nothing to combine yet', category: 'D', reason: 'Not combined', tensor: null, ir: null };
     if (!res.ok) return none;
     const ev = this.evaluate();
     const wl = this.terms.map(t => weightLatex(t.weight));
     const coef = (i, body) => {
       const w = wl[i];
-      return w === '1' ? body : w === '-1' ? `-${body}` : `${/[+-]/.test(w.replace(/^-/, '')) ? `\\left(${w}\\right)` : w}\\,${body}`;
+      return w === '1' ? body : w === '-1' ? `-${body}` : `${wrap(w)}\\,${body}`;
     };
     const join = parts => parts.join(' + ').replace(/\+ -/g, '- ');
     const famParts = [], pqpParts = [];
@@ -400,25 +480,61 @@ export default class SumDocument {
 
 function latexText(s) { return String(s).replace(/([#$%&_{}])/g, '\\$1'); }
 
-/** "1/2" → \tfrac{1}{2}, "1/√2" → \tfrac{1}{\sqrt{2}}, "1-p" → 1-p. */
-export function weightLatex(w) {
-  let s = String(w).trim().replace(/\s+/g, '');
-  s = s.replace(/√\(([^()]*)\)/g, '\\sqrt{$1}').replace(/√([\dA-Za-z.]+)/g, '\\sqrt{$1}');
-  const frac = s.match(/^(-?)([^/+\-*]+)\/([^/+\-*]+)$/);
-  if (frac) return `${frac[1]}\\tfrac{${frac[2]}}{${frac[3]}}`;
-  return s.replace(/\*/g, '\\,').replace(/π/g, '\\pi ');
-}
-
-/** Wrap a LaTeX term in parentheses if it has a top-level + or −. */
-function wrap(L) {
+/** The top-level positions of a character (outside (), {}, [] — and outside kets and bras). */
+function topLevel(L, chars) {
+  const hide = L.replace(/\|[^|]*?\\rangle/g, m => 'K'.repeat(m.length)).replace(/\\langle[^|]*?\|/g, m => 'K'.repeat(m.length));
+  const at = [];
   let depth = 0;
-  for (let k = 0; k < L.length; k++) {
-    const ch = L[k];
+  for (let k = 0; k < hide.length; k++) {
+    const ch = hide[k];
     if (ch === '(' || ch === '{' || ch === '[') depth++;
     else if (ch === ')' || ch === '}' || ch === ']') depth--;
-    else if (depth === 0 && k > 0 && (ch === '+' || ch === '-')) return `\\left(${L}\\right)`;
+    else if (depth === 0 && chars.includes(ch)) at.push(k);
   }
-  return L;
+  return at;
+}
+
+/** "1/2" → \tfrac{1}{2}, "1/√2" → \tfrac{1}{\sqrt{2}}, "√(1/2)" → \sqrt{\tfrac{1}{2}}, "1-p" → 1-p. */
+export function weightLatex(w) {
+  const s = String(w).trim().replace(/\s+/g, '');
+  const L = x => {
+    if (!x) return '';
+    const neg = x[0] === '-' && topLevel(x.slice(1), '+-').length === 0 ? '-' : '';
+    const body = neg ? x.slice(1) : x;
+    if (/^\(.*\)$/.test(body) && topLevel(body.slice(1, -1), ')').length === 0 && matched(body)) return neg + `\\left(${L(body.slice(1, -1))}\\right)`;
+    const sq = body.match(/^√\((.*)\)$/);
+    if (sq && matched(body.slice(1))) return neg + `\\sqrt{${L(sq[1])}}`;
+    if (!topLevel(body, '+-').filter(k => k > 0).length) {
+      const star = topLevel(body, '*·×');
+      if (star.length) {
+        const parts = []; let from = 0;
+        for (const k of [...star, body.length]) { parts.push(L(body.slice(from, k))); from = k + 1; }
+        return neg + parts.join('\\,');
+      }
+      const slash = topLevel(body, '/');
+      const bare = x => (/^\(.*\)$/.test(x) && matched(x) ? x.slice(1, -1) : x);
+      if (slash.length === 1) return neg + `\\tfrac{${L(bare(body.slice(0, slash[0])))}}{${L(bare(body.slice(slash[0] + 1)))}}`;
+    }
+    return neg + body.replace(/\^\(([^()]*)\)/g, (_, a) => `^{${a}}`)
+      .replace(/√\(([^()]*)\)/g, (_, a) => `\\sqrt{${L(a)}}`).replace(/√([\dA-Za-z.]+)/g, '\\sqrt{$1}')
+      .replace(/π/g, '\\pi ');
+  };
+  return L(s);
+}
+
+/** Is a string "( … )" one bracket pair (not "(a)(b)")? */
+function matched(x) {
+  let depth = 0;
+  for (let k = 0; k < x.length; k++) {
+    if (x[k] === '(') depth++;
+    else if (x[k] === ')') { depth--; if (depth === 0 && k < x.length - 1) return false; }
+  }
+  return depth === 0;
+}
+
+/** Wrap a LaTeX term in parentheses if it has a top-level + or − (not inside a ket like |+⟩). */
+function wrap(L) {
+  return topLevel(L, '+-').some(k => k > 0) ? `\\left(${L}\\right)` : L;
 }
 
 /** |x⟩ → |x⟩⟨x|; anything else → (L)(L)†. */

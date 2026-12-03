@@ -33,6 +33,7 @@ import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import DocumentStore from '../js/editors/DocumentStore.js';
+import EditorRegistry from '../js/editors/EditorRegistry.js';
 import { captureWorkbook, openWorkbookDocuments, summaryText } from '../js/workbooks/Workbook.js';
 import { DemoStore, LocalWorkbookStore } from '../js/workbooks/WorkbookStores.js';
 import { parseScalarLabel } from '../js/core/ScalarLabel.js';
@@ -3555,12 +3556,84 @@ log('\n=== SUM: Weighted sums of circuits and diagrams (mix / superpose) ===');
 
   // workbooks
   const wb = captureWorkbook({ name: 'sums' }, null);
-  assert(wb.summary.sums >= 1 && /sum/.test(summaryText(wb.summary)), 'Workbook summary counts sums: ' + summaryText(wb.summary));
+  assert(wb.summary.sums >= 1 && /mixes\/superpositions|mix\/superposition/.test(summaryText(wb.summary)), 'Workbook summary counts sums: ' + summaryText(wb.summary));
   const before = mX.evaluate().tensor;
   openWorkbookDocuments(JSON.parse(JSON.stringify(wb)));
   const back = DocumentStore.list('sum');
   const mX2 = back.find(s => s.terms.length === 2 && s.terms.every(t => ['plus', 'minus'].includes((DocumentStore.get(t.ref) || {}).name)));
   assert(back.length === wb.summary.sums && mX2 && Tensor.equal(mX2.evaluate().tensor, before, 1e-9), 'Saved and reopened: the sums come back, their terms pointing at the reopened circuits');
+  DocumentStore.clear();
+}
+
+log('\n=== SUM2: Sums in the views; compare; sliders ===');
+{
+  DocumentStore.clear();
+  const st = (name, input) => { const c = new CircuitDocument(name, 1); c.setInput(0, input); return DocumentStore.add(c); };
+  const z0 = st('zero', '0'), z1 = st('one', '1');
+  const s = DocumentStore.add(new SumDocument('mixZ'));
+  s.addTerm(z0.id, '1/2'); s.addTerm(z1.id, '1/2');
+  const subj = subjectOf(s, null);
+  const r = evaluateDiagram(subj.ir);
+  assert(subj.sum && subj.ir.isValid && subj.ir.doubled && r.tensor && Tensor.equal(r.tensor, s.evaluate().tensor), 'A sum is a subject the views can read: its tensor, doubled');
+  assert(subj.wireNames.join() === 'q0', 'Its wires are named after the first term’s (a circuit: q0)');
+  s.setRecord(true);
+  assert(subjectOf(s, null).wireNames.join() === 'q0,term', 'The record’s bit is named “term”');
+  s.setRecord(false);
+  const bad = DocumentStore.add(new SumDocument('empty'));
+  const bs = subjectOf(bad, null);
+  assert(!bs.ir.isValid && /Add circuits or diagrams to mix/.test(bs.ir.diagnostics[0].message), 'An empty sum says why there is nothing to show');
+
+  const cmp = s.compare();
+  assert(cmp && cmp.mode === 'superpose' && cmp.weights.join() === '√(1/2),√(1/2)' && Tensor.equal(cmp.tensor, Tensor.fromRows([[[Math.SQRT1_2, 0]], [[Math.SQRT1_2, 0]]]), 1e-9),
+    'Compare a mix ½, ½ with superposing √½, √½: the state |+⟩');
+  s.setMode('superpose'); s.setWeight(0, '1/√2'); s.setWeight(1, '-1/√2');
+  const back = s.compare();
+  assert(back && back.mode === 'mix' && back.weights.join() === '0.5,0.5', 'Compare a superposition with mixing: pᵢ = |cᵢ|² (signs gone)');
+  assert(DocumentStore.list('sum').length === 2, 'Comparing leaves no extra sum behind');
+  const meas = DocumentStore.add(new CircuitDocument('m', 1)); meas.setCell(0, 0, { gate: 'measure' });
+  const dd = DocumentStore.add(new SumDocument('dd')); dd.addTerm(meas.id, '1');
+  assert(dd.compare() === null, 'No comparison when every term is already doubled');
+
+  const p = DocumentStore.add(new SumDocument('p')); p.addTerm(z0.id, 'p'); p.addTerm(z1.id, '1-p');
+  const undos = p._undoStack.length;
+  for (const v of [0.1, 0.2, 0.3]) p.previewParam('p', v);
+  assert(p._undoStack.length === undos && p.evaluate().tensor, 'Dragging a slider previews without undo steps');
+  p.setParam('p', 0.3);
+  assert(p._undoStack.length === undos + 1, 'Releasing it is one undo step');
+  p.undo();
+  assert(p.params.p === undefined, '…which undoes back to before the drag');
+  const n1 = DocumentStore.add(new SumDocument());
+  assert(/^Mix \d+$/.test(n1.name), 'A new one is named “Mix n”: ' + n1.name);
+  n1.setMode('superpose');
+  assert(/^Superposition \d+$/.test(n1.name), 'Switching to superpose renames a default name: ' + n1.name);
+  n1.undo();
+  assert(/^Mix \d+$/.test(n1.name) && n1.mode === 'mix', 'Undo restores mode and name together');
+  n1.rename('Coin'); n1.setMode('superpose');
+  assert(n1.name === 'Coin', 'A name you gave it stays');
+  // untouched weights stay uniform
+  const z2 = st('zero again', '0');
+  const u = DocumentStore.add(new SumDocument('u'));
+  u.addTerm(z0.id);
+  assert(u.terms.map(t => t.weight).join() === '1', 'One automatic term: weight 1');
+  u.addTerm(z1.id); u.addTerm(z2.id);
+  assert(u.terms.map(t => t.weight).join() === '1/3,1/3,1/3' && u.check().ok, 'Adding terms keeps an untouched mix uniform: ⅓ each, adding up to 1');
+  u.removeTerm(2);
+  assert(u.terms.map(t => t.weight).join() === '1/2,1/2', 'Removing one: ½ each again');
+  u.setMode('superpose');
+  assert(u.terms.map(t => t.weight).join() === '1/√2,1/√2' && Math.abs(u.evaluate().tensor.normSq() - 1) < 1e-9, 'Switching to superpose: 1/√2 each, normalised');
+  u.setMode('mix');
+  u.setWeight(0, '3/4');
+  u.addTerm(z2.id);
+  assert(u.terms.map(t => t.weight).join() === '3/4,1/2,1/3', 'Once a weight is typed in, a new term gets 1/n and the others stay');
+  u.undo();
+  assert(u.terms.map(t => t.weight).join() === '3/4,1/2', 'Adding a term is one undo step');
+  const ru = SumDocument.fromJSON(JSON.parse(JSON.stringify(DocumentStore.add(new SumDocument('v')).toJSON())));
+  const v = DocumentStore.list('sum').find(x => x.name === 'v'); v.addTerm(z0.id); v.addTerm(z1.id);
+  const v2 = SumDocument.fromJSON(JSON.parse(JSON.stringify(v.toJSON())));
+  v2.addTerm(z2.id);
+  assert(v2.terms.map(t => t.weight).join() === '1/3,1/3,1/3', 'Saved and reopened, untouched weights still stay uniform');
+  ru.dispose(); v2.dispose();
+  assert(EditorRegistry.canonical('Sum Editor') === 'Mix & Superpose Editor', 'Old layouts naming the Sum Editor open the Mix & Superpose Editor');
   DocumentStore.clear();
 }
 

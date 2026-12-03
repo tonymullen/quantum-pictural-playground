@@ -20,6 +20,7 @@ import NumbersView from './editors/NumbersView/NumbersView.js';
 import AmplitudeViewer from './editors/AmplitudeViewer/AmplitudeViewer.js';
 import ExportEditor from './editors/ExportEditor/ExportEditor.js';
 import RuleReference from './editors/RuleReference/RuleReference.js';
+import SumEditor from './editors/SumEditor/SumEditor.js';
 import { shareURL, decodeWorkbook, sharedFromHash } from './workbooks/ShareLink.js';
 import { openShareDialog } from './ui/ShareDialog.js';
 import WorkbookBrowser from './editors/WorkbookBrowser/WorkbookBrowser.js';
@@ -39,6 +40,7 @@ EditorRegistry.register(NumbersView);
 EditorRegistry.register(AmplitudeViewer);
 EditorRegistry.register(ExportEditor);
 EditorRegistry.register(RuleReference);
+EditorRegistry.register(SumEditor);
 EditorRegistry.register(WorkbookBrowser);
 EditorRegistry.register(ExercisePanel);
 EditorRegistry.register(ClassesPanel);
@@ -159,6 +161,24 @@ window.addEventListener('qpp:open-rules', e => {
   layout.splitArea(from.id, 'horizontal', 0.62);
   const added = [...layout.areas.values()].find(a => !before.has(a.id));
   if (added) added.setEditorType(RuleReference.typeName);
+});
+
+/**
+ * Show a document in a view of a given type ({ type, docId, owner }): link a
+ * view of that type already open, or open one beside the asking panel.
+ */
+window.addEventListener('qpp:open-view', e => {
+  const { type, docId, owner } = e.detail || {};
+  if (!type || !docId) return;
+  const areas = [...layout.areas.values()];
+  const open = areas.find(a => a.editorType === type && a.editorInstance && typeof a.editorInstance._link === 'function');
+  if (open) { open.editorInstance._link(docId); return; }
+  const from = areas.find(a => owner && a.editorInstance === owner) || layout.focusedArea();
+  if (!from) return;
+  const before = new Set(layout.areas.keys());
+  layout.splitArea(from.id, 'horizontal', 0.55);
+  const added = [...layout.areas.values()].find(a => !before.has(a.id));
+  if (added) added.setEditorType(type, { docId });
 });
 
 /** Save in place, or — for a demo or a new workbook — ask for a name in the browser. */
