@@ -29,7 +29,7 @@
  * just it), and the panel says so, naming the wires it is entangled with.
  */
 import DocumentStore from '../DocumentStore.js';
-import { subjectOf, bookmarkName } from '../Subject.js';
+import { subjectOf, bookmarkName, sumNote } from '../Subject.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { stateFromDoubled, basisLabels } from '../../core/DensityMatrix.js';
 import { stateParts, outer } from '../../core/StateParts.js';
@@ -197,7 +197,7 @@ export default class AmplitudeViewer {
     const ir = subj.ir;
     const circuit = doc.kind === 'circuit';
     const where = subj.what || (circuit ? 'The output' : 'The whole diagram');
-    if (subj.sum && !subj.ir.isValid) return { what: where, none: `${subj.what.replace(/ of \d+$/, '')} that can’t be worked out yet: ${subj.ir.diagnostics[0].message}` };
+    if (subj.sum && !subj.ir.isValid) return { what: where, none: sumNote(subj) };
     if (!ir.isValid) return { what: where, none: 'It has errors: ' + ir.diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('; ') };
     const { tensor: T, symbolic, reason } = evaluateDiagram(ir);
     if (!T) return { what: where, none: symbolic ? 'It has symbols (boxes f, phases α, …), so it has no numbers — give them values to see it' : (reason || 'No numbers for this') };

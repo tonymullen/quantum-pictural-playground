@@ -30,6 +30,7 @@ import DocumentStore from './editors/DocumentStore.js';
 import CircuitDocument from './editors/CircuitEditor/CircuitDocument.js';
 import { derivedDiagram } from './editors/CircuitEditor/CircuitDiagramLink.js';
 import Session from './workbooks/WorkbookSession.js';
+import { WORKSPACES, applyWorkspace, workspaceById } from './layout/Workspaces.js';
 
 // Register available editor types
 EditorRegistry.register(CircuitEditor);
@@ -61,7 +62,9 @@ bookLink.title = 'Learning quantum picturalism with the Playground: the textbook
 const classesBtn = el('button', 'wb-btn', '👥 Classes');
 classesBtn.title = 'Join a class, or teach one (opens in the focused panel)';
 const accountEl = el('span', 'app-account');
-bar.append(title, el('span', 'app-sep', '·'), workbookEl, el('span', 'app-spacer'), bookLink, shareBtn, saveBtn, browseBtn, classesBtn, accountEl);
+const workspaceSel = el('select', 'wb-btn app-workspace');
+workspaceSel.title = 'Workspaces: ready-made panel layouts for common tasks. Your documents stay as they are';
+bar.append(title, el('span', 'app-sep', '·'), workbookEl, workspaceSel, el('span', 'app-spacer'), bookLink, shareBtn, saveBtn, browseBtn, classesBtn, accountEl);
 
 /** Share the open workbook by a link (the workbook is inside the link). */
 shareBtn.addEventListener('click', async () => {
@@ -92,6 +95,45 @@ window.addEventListener('hashchange', () => {
   }
   openShared(code);
 });
+
+// ---- Workspaces: ready-made layouts (Layout ▸ Circuits & diagrams, Proofs, Mixed states, …) ----
+let previousLayout = null;     // what the last workspace replaced, for "↶ Previous layout"
+/** The documents a layout spec names (a previous layout is only offered while they all still exist). */
+const specDocIds = n => (!n ? [] : n.type === 'split' ? n.children.flatMap(specDocIds)
+  : Object.entries(n.state || {}).filter(([k, v]) => /Id$/.test(k) && v).map(([, v]) => v));
+function renderWorkspaces() {
+  workspaceSel.innerHTML = '';
+  const head = el('option', '', '▦ Workspace'); head.value = ''; head.hidden = true;
+  workspaceSel.appendChild(head);
+  for (const w of WORKSPACES) {
+    const o = el('option', '', `${w.icon}  ${w.name}`); o.value = w.id; o.title = w.description;
+    workspaceSel.appendChild(o);
+  }
+  const ok = previousLayout && specDocIds(previousLayout).every(id => DocumentStore.get(id));
+  if (ok) {
+    const sep = el('option', '', '──────────'); sep.disabled = true; workspaceSel.appendChild(sep);
+    const back = el('option', '', '↶  Previous layout'); back.value = '__previous'; back.title = 'The panels as they were before the last workspace';
+    workspaceSel.appendChild(back);
+  }
+  workspaceSel.value = '';
+}
+workspaceSel.addEventListener('focus', renderWorkspaces);
+workspaceSel.addEventListener('mousedown', renderWorkspaces);
+workspaceSel.addEventListener('change', () => {
+  const v = workspaceSel.value;
+  workspaceSel.value = '';
+  if (!v) return;
+  if (v === '__previous') {
+    if (!previousLayout) return;
+    const back = previousLayout;
+    previousLayout = layout.serialize();
+    layout.loadLayout(back); layout._changed();
+  } else if (workspaceById(v)) {
+    previousLayout = applyWorkspace(layout, v);
+  }
+  renderWorkspaces();
+});
+renderWorkspaces();
 
 /** Show the Workbook Browser (in its panel if one is open, otherwise in the focused panel). */
 function showBrowser() {

@@ -50,6 +50,7 @@ import { jpegToPdf } from '../js/export/Pdf.js';
 import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../js/workbooks/ShareLink.js';
 import SumDocument, { liftPure, reverseWires, weightValue, weightSymbols, weightLatex } from '../js/editors/SumEditor/SumDocument.js';
 import { densityOf } from '../js/core/DensityMatrix.js';
+import { WORKSPACES, workspaceSpec, currentDocs, applyWorkspace, specHas } from '../js/layout/Workspaces.js';
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
 const out = document.getElementById('out');
@@ -3634,6 +3635,50 @@ log('\n=== SUM2: Sums in the views; compare; sliders ===');
   assert(v2.terms.map(t => t.weight).join() === '1/3,1/3,1/3', 'Saved and reopened, untouched weights still stay uniform');
   ru.dispose(); v2.dispose();
   assert(EditorRegistry.canonical('Sum Editor') === 'Mix & Superpose Editor', 'Old layouts naming the Sum Editor open the Mix & Superpose Editor');
+  DocumentStore.clear();
+}
+
+log('\n=== WS: Workspaces (ready-made layouts) ===');
+{
+  DocumentStore.clear();
+  const leaves = n => (n.type === 'split' ? n.children.flatMap(leaves) : [n]);
+  const types = n => leaves(n).map(l => l.editorType).sort().join(', ');
+  for (const w of WORKSPACES) {
+    const spec = workspaceSpec(w.id, {});
+    const ok = leaves(spec).every(l => EditorRegistry.canonical(l.editorType) === l.editorType) && leaves(spec).length >= 2;
+    assert(ok, `${w.icon} ${w.name}: ${types(spec)}`);
+  }
+  const c1 = DocumentStore.add(new CircuitDocument('first', 1)), c2 = DocumentStore.add(new CircuitDocument('second', 1));
+  const pr = DocumentStore.add(new ProofDocument('P'));
+  const fake = (spec, focusedDoc) => {
+    const areas = new Map([['a', { editorInstance: focusedDoc ? { doc: focusedDoc } : null }]]);
+    return { spec, areas, focusedArea: () => areas.get('a'), serialize() { return this.spec; }, loadLayout(s) { this.spec = s; }, _changed() { this.changed = true; } };
+  };
+  const cd = currentDocs(fake(null, c2));
+  assert(cd.circuit === c2 && cd.proof === pr && cd.sum === null, 'The documents to show: the focused panel’s circuit first, else the first of each kind');
+  const gen = derivedDiagram(c2);
+  assert(currentDocs(fake(null, gen)).circuit === c2, 'A generated diagram counts as its circuit');
+
+  const L = fake({ type: 'leaf', editorType: 'Circuit Editor', state: { docId: c2.id } }, c2);
+  const before = applyWorkspace(L, 'proofs');
+  assert(before.editorType === 'Circuit Editor' && L.changed && specHas(L.spec, 'Proof Editor') && leaves(L.spec)[0].state.proofId === pr.id, 'Proofs: the Proof Editor on the proof, the Rule Reference beside it; it returns the layout it replaced');
+  applyWorkspace(L, 'circuits');
+  const ls = leaves(L.spec);
+  assert(ls.find(l => l.editorType === 'Diagram Editor').state.docId === gen.id && ls.find(l => l.editorType === 'Circuit Editor').state.docId === c2.id
+    && ls.find(l => l.editorType === 'Dirac Formula Editor').state.docId === c2.id,
+    'Circuits & diagrams: the focused circuit, its own generated diagram, and its Dirac formula');
+  assert(DocumentStore.list('sum').length === 0, '(no mix made until it is needed)');
+  applyWorkspace(L, 'mixed-states');
+  const mix = DocumentStore.list('sum')[0];
+  assert(mix && leaves(L.spec).filter(l => l.state.docId === mix.id).length === 3, 'Mixed states: makes an empty mix if there is none; the editor, Numbers and Amplitudes all show it');
+  assert(leaves(L.spec).find(l => l.editorType === 'Numbers Editor').state.stateView === 'density', '…with the Numbers Editor on ρ');
+  const n = DocumentStore.list().length;
+  applyWorkspace(L, 'mixed-states');
+  assert(DocumentStore.list().length === n, 'Choosing it again makes nothing new');
+  const ex = fake({ type: 'split', direction: 'horizontal', ratio: 0.27, children: [{ type: 'leaf', editorType: 'Exercise Area', state: {} }, { type: 'leaf', editorType: 'Circuit Editor', state: {} }] }, null);
+  applyWorkspace(ex, 'diagrams');
+  assert(specHas(ex.spec, 'Exercise Area') && specHas(ex.spec, 'Diagram Editor'), 'An exercise keeps its Exercise Area beside the workspace');
+  assert(leaves(ex.spec).find(l => l.editorType === 'Diagram Editor').state.docId === derivedDiagram(c1).id, 'Diagrams, with no diagram of your own: the circuit’s diagram');
   DocumentStore.clear();
 }
 

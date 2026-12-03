@@ -61,3 +61,7 @@
 .share-url:focus { outline: none; border-color: var(--accent); }
 .share-long { color: var(--warning); }
 .share-status:empty { display: none; }
+
+/* Workspaces menu (app bar): ready-made layouts */
+.app-workspace { margin-left: 10px; padding-right: 6px; max-width: 190px; }
+.app-workspace option { background: var(--bg-secondary); color: var(--text-bright); }

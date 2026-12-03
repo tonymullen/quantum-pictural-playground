@@ -21,7 +21,7 @@
  * panel keeps the numbers one glance away.
  */
 import DocumentStore from '../DocumentStore.js';
-import { subjectOf } from '../Subject.js';
+import { subjectOf, sumNote } from '../Subject.js';
 import { densityOf, pureVector, basisLabels } from '../../core/DensityMatrix.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
@@ -156,7 +156,7 @@ export default class NumbersView {
     if (subj.none) { this.selNoteEl.textContent = ''; this.wholeBtn.hidden = false; this._note(subj.none); return; }
     this.selNoteEl.textContent = subj.what;
     const ir = subj.ir;
-    if (subj.sum && !ir.isValid) { this._note(`${subj.what.replace(/ of \d+$/, '')} that can’t be worked out yet: ${ir.diagnostics[0].message}`); return; }
+    if (subj.sum && !ir.isValid) { this._note(sumNote(subj)); return; }
     if (!ir.isValid) { this._note('The diagram has errors: ' + ir.diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('; ')); return; }
     const { tensor: T, symbolic, reason } = evaluateDiagram(ir);
     if (!T) { this._note(symbolic ? 'It has symbols (boxes f, phases α, …), so it has no numbers — give them values to see them' : (reason || 'No numbers for this')); return; }

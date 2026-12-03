@@ -288,6 +288,10 @@ export default class SumEditor {
     const d = this.doc;
     const r = this.resultEl;
     r.innerHTML = '';
+    if (!d.terms.length) {
+      r.appendChild(el('div', 'sum-start', `Add ${d.mode === 'mix' ? 'the circuits or diagrams to mix' : 'the circuits or diagrams to superpose'} with “＋ Add a term…” — states of the same type (e.g. one-qubit circuits with fixed inputs). Their weights start uniform.`));
+      return;
+    }
     if (res.problems.length) {
       const ul = el('ul', 'sum-msgs');
       for (const p of res.problems) ul.appendChild(el('li', 'sum-problem', p));

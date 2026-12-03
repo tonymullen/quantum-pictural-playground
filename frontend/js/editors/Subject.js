@@ -74,7 +74,8 @@ function sumSubject(doc) {
     doubled: !!kinds, boundaryKinds: kinds,
     evaluated: { tensor: ev.tensor, symbolic: false, reason: ev.reason },
   };
-  const what = doc.mode === 'mix' ? `A mix of ${doc.terms.length}` : `A superposition of ${doc.terms.length}`;
+  const n = doc.terms.length;
+  const what = !n ? (doc.mode === 'mix' ? 'An empty mix' : 'An empty superposition') : doc.mode === 'mix' ? `A mix of ${n}` : `A superposition of ${n}`;
   let wireNames = null;
   if (ok) {
     const first = ev.check.terms[0];
@@ -85,4 +86,10 @@ function sumSubject(doc) {
     wireNames = [...base, ...Array.from({ length: rec }, (_, k) => (rec === 1 ? 'term' : `term${k}`))];
   }
   return { ir, what, wireNames, sum: true };
+}
+
+/** Why a view has nothing to show for a mix or superposition: empty, or not well formed yet. */
+export function sumNote(subj) {
+  if (/^An empty/.test(subj.what)) return `${subj.what}: nothing to show yet — add terms in the Mix & Superpose Editor`;
+  return `${subj.what.replace(/ of \d+$/, '')} that can’t be worked out yet: ${subj.ir.diagnostics[0].message}`;
 }
