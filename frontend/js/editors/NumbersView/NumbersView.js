@@ -21,7 +21,7 @@
  * panel keeps the numbers one glance away.
  */
 import DocumentStore from '../DocumentStore.js';
-import { subjectOf } from '../Subject.js';
+import { subjectOf, sumNote } from '../Subject.js';
 import { densityOf, pureVector, basisLabels } from '../../core/DensityMatrix.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
@@ -96,7 +96,7 @@ export default class NumbersView {
     this.selectEl.innerHTML = '';
     const none = document.createElement('option'); none.value = ''; none.textContent = '(none)'; this.selectEl.appendChild(none);
     for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
-      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)]]) {
+      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)], ['Mixes & superpositions', DocumentStore.list('sum')]]) {
       if (!docs.length) continue;
       const g = document.createElement('optgroup'); g.label = label;
       for (const d of docs) { const o = document.createElement('option'); o.value = d.id; o.textContent = DocumentStore.displayName(d); g.appendChild(o); }
@@ -156,6 +156,7 @@ export default class NumbersView {
     if (subj.none) { this.selNoteEl.textContent = ''; this.wholeBtn.hidden = false; this._note(subj.none); return; }
     this.selNoteEl.textContent = subj.what;
     const ir = subj.ir;
+    if (subj.sum && !ir.isValid) { this._note(sumNote(subj)); return; }
     if (!ir.isValid) { this._note('The diagram has errors: ' + ir.diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('; ')); return; }
     const { tensor: T, symbolic, reason } = evaluateDiagram(ir);
     if (!T) { this._note(symbolic ? 'It has symbols (boxes f, phases α, …), so it has no numbers — give them values to see them' : (reason || 'No numbers for this')); return; }
@@ -196,7 +197,8 @@ export default class NumbersView {
         const a = T.get(0, 0), b = T.get(1, 0);
         const rho = Tensor.mul(T, Tensor.dagger(T));
         this._section('Bloch sphere', 'a pure state is on the surface');
-        this._bloch(blochOf(rho), `${fmt(a)} |0⟩ + ${fmt(b)} |1⟩`);
+        const fb = fmt(b), neg = /^[-−]/.test(fb) && !/[+]|\s[-−]\s/.test(fb.slice(1));
+        this._bloch(blochOf(rho), `${fmt(a)} |0⟩ ${neg ? '−' : '+'} ${neg ? fb.slice(1) : fb} |1⟩`);
       }
     }
   }
@@ -452,36 +454,118 @@ export default class NumbersView {
   }
 
   /** A Bloch sphere with the state's vector (x, y, z). */
+  /**
+   * The Bloch ball, in a true (orthographic) projection you can turn by
+   * dragging (double-click: back to the usual view). The vector is coloured
+   * by its length |r| — green 1 (pure), yellow ½, red 0 (maximally mixed) —
+   * and the dashed circle through its tip is the sphere of radius |r|: in an
+   * orthographic view a sphere is always a circle, so the length can be
+   * read off from any angle. A dashed drop line to the equator separates
+   * height from direction; what is behind the centre is drawn dimmer, and a
+   * vector pointing away from you has a hollow tip.
+   */
   _bloch({ x, y, z }, caption) {
     const S = 220, dpr = window.devicePixelRatio || 1, R = 80, cx = S / 2, cy = S / 2 + 4;
     const cv = document.createElement('canvas');
     cv.width = S * dpr; cv.height = S * dpr; cv.style.width = S + 'px'; cv.style.height = S + 'px';
+    cv.className = 'numbers-bloch-canvas';
+    cv.title = 'Drag to turn the ball · double-click for the usual view';
     const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-    // view: z up, x toward the viewer (down-left), y to the right
-    const P = (a, b, c) => ({ px: cx + R * (b - 0.42 * a), py: cy - R * (c - 0.28 * a) });
-    ctx.strokeStyle = '#7a7a7a'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([3, 3]); ctx.strokeStyle = '#5a5a5a';
-    ctx.beginPath();
-    for (let k = 0; k <= 64; k++) { const t = 2 * Math.PI * k / 64, p = P(Math.cos(t), Math.sin(t), 0); k ? ctx.lineTo(p.px, p.py) : ctx.moveTo(p.px, p.py); }
-    ctx.stroke(); ctx.setLineDash([]);
-    const axis = (a, b, c, label) => {
-      const o = P(0, 0, 0), e = P(a, b, c);
-      ctx.strokeStyle = '#555'; ctx.beginPath(); ctx.moveTo(o.px, o.py); ctx.lineTo(e.px, e.py); ctx.stroke();
-      const t = P(a * 1.18, b * 1.18, c * 1.18);
-      ctx.fillStyle = '#a0a0a0'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, t.px, t.py);
+    const r = Math.min(1, Math.hypot(x, y, z));
+    const col = blochColour(r);
+    if (!this._blochView) this._blochView = { ...BLOCH_VIEW };
+    const view = this._blochView;
+
+    const draw = () => {
+      const { az, el } = view;
+      const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+      // camera: w toward the viewer, u to the right, v up
+      const u = [-sa, ca, 0], v = [-se * ca, -se * sa, ce], w = [ce * ca, ce * sa, se];
+      const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+      const P = p => ({ px: cx + R * dot(p, u), py: cy - R * dot(p, v), d: dot(p, w) });
+      ctx.clearRect(0, 0, S, S);
+      const line = (a, b, style, width = 1, dash = []) => {
+        const A = P(a), B = P(b);
+        ctx.strokeStyle = style; ctx.lineWidth = width; ctx.setLineDash(dash);
+        ctx.beginPath(); ctx.moveTo(A.px, A.py); ctx.lineTo(B.px, B.py); ctx.stroke(); ctx.setLineDash([]);
+      };
+      // the equator, its far half dimmer
+      for (const front of [false, true]) {
+        ctx.strokeStyle = front ? '#6a6a6a' : '#454545'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        let pen = false;
+        for (let k = 0; k <= 96; k++) {
+          const t = 2 * Math.PI * k / 96, p = P([Math.cos(t), Math.sin(t), 0]);
+          if ((p.d >= 0) !== front) { pen = false; continue; }
+          pen ? ctx.lineTo(p.px, p.py) : ctx.moveTo(p.px, p.py); pen = true;
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      // axes (both directions), labelled at the + ends and at |1⟩
+      for (const [a, label] of [[[0, 0, 1], '|0⟩'], [[0, 0, -1], '|1⟩'], [[1, 0, 0], '|+⟩'], [[-1, 0, 0], ''], [[0, 1, 0], '|+i⟩'], [[0, -1, 0], '']]) {
+        const back = P(a).d < -1e-9;
+        line([0, 0, 0], a, back ? '#3e3e3e' : '#5a5a5a');
+        if (label) {
+          const t = P(a.map(c => c * 1.2));
+          ctx.fillStyle = back ? '#6e6e6e' : '#a8a8a8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(label, t.px, t.py);
+        }
+      }
+      // the outline: a circle in any orthographic view
+      ctx.strokeStyle = '#7a7a7a'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      // the sphere of radius |r| (its outline: a circle of radius |r|·R)
+      if (r > 0.02 && r < 0.995) {
+        ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.arc(cx, cy, R * r, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+      }
+      // drop line: tip → its shadow on the equator plane → centre
+      const tip = [x, y, z], foot = [x, y, 0];
+      if (Math.abs(z) > 0.02 && Math.hypot(x, y) > 0.02) {
+        line(tip, foot, '#8a8a8a', 1, [2, 2]);
+        line([0, 0, 0], foot, '#6a6a6a', 1, [2, 2]);
+        const F = P(foot); ctx.fillStyle = '#8a8a8a'; ctx.beginPath(); ctx.arc(F.px, F.py, 2, 0, Math.PI * 2); ctx.fill();
+      }
+      // the vector
+      const T = P(tip), O = P([0, 0, 0]), away = T.d < -1e-6;
+      ctx.globalAlpha = away ? 0.75 : 1;
+      ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(O.px, O.py); ctx.lineTo(T.px, T.py); ctx.stroke();
+      ctx.beginPath(); ctx.arc(T.px, T.py, 4.5, 0, Math.PI * 2);
+      if (away) { ctx.fillStyle = '#1e1e1e'; ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); }
+      else { ctx.fillStyle = col; ctx.fill(); }
+      ctx.globalAlpha = 1;
+      if (r <= 0.02) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill(); }
     };
-    axis(0, 0, 1, '|0⟩'); axis(0, 0, -1, '|1⟩'); axis(1, 0, 0, '|+⟩'); axis(0, 1, 0, '|+i⟩');
-    const o = P(0, 0, 0), e = P(x, y, z);
-    ctx.strokeStyle = '#ffc400'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(o.px, o.py); ctx.lineTo(e.px, e.py); ctx.stroke();
-    ctx.fillStyle = '#ffc400'; ctx.beginPath(); ctx.arc(e.px, e.py, 4.5, 0, Math.PI * 2); ctx.fill();
+    draw();
+
+    // drag to turn
+    let drag = null;
+    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: view.az, el: view.el }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => {
+      if (!drag) return;
+      view.az = drag.az - (e.clientX - drag.x) * 0.012;
+      view.el = Math.max(-1.45, Math.min(1.45, drag.el + (e.clientY - drag.y) * 0.012));
+      draw();
+    });
+    const end = () => { drag = null; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    cv.addEventListener('dblclick', () => { Object.assign(view, BLOCH_VIEW); draw(); });
+
     const wrap = document.createElement('div'); wrap.className = 'numbers-bloch';
     const cap = document.createElement('div'); cap.className = 'numbers-dim';
-    const r = Math.hypot(x, y, z);
-    cap.textContent = `r = (${round(x)}, ${round(y)}, ${round(z)}), |r| = ${round(r)}${caption ? ' · ' + caption : ''}`;
-    wrap.append(cv, cap);
+    const len = document.createElement('b'); len.style.color = col; len.textContent = `|r| = ${round(r)}`;
+    cap.append(`r = (${round(x)}, ${round(y)}, ${round(z)}), `, len, caption ? ' · ' + caption : '');
+    // the length scale: red (maximally mixed) → yellow → green (pure)
+    const scale = document.createElement('div'); scale.className = 'numbers-bloch-scale';
+    const bar = document.createElement('span'); bar.className = 'numbers-bloch-bar';
+    const mark = document.createElement('i'); mark.style.left = `${r * 100}%`; bar.appendChild(mark);
+    const l0 = document.createElement('span'); l0.textContent = '0 maximally mixed';
+    const l1 = document.createElement('span'); l1.textContent = '1 pure';
+    scale.append(l0, bar, l1);
+    scale.title = 'The length of the Bloch vector: 1 on the surface (a pure state), less inside (mixed), 0 at the centre (I/2)';
+    wrap.append(cv, cap, scale);
     this.bodyEl.appendChild(wrap);
   }
 
@@ -504,6 +588,15 @@ const pairLabels = kinds => {
   for (const k of kinds) labels = labels.flatMap(l => (k === 'q' ? ['00', '01', '10', '11'].map(p => l + (l ? ' ' : '') + p) : ['0', '1'].map(b => l + (l ? ' ' : '') + b)));
   return labels.map(l => l || '·');
 };
+
+/** The usual view of the Bloch ball: z up, x toward the viewer (a little to the left), y to the right. */
+const BLOCH_VIEW = { az: 25 * Math.PI / 180, el: 18 * Math.PI / 180 };
+
+/** A Bloch vector's colour by its length: red 0 → yellow ½ → green 1 (hue 0° → 60° → 120°). */
+export function blochColour(r) {
+  const t = Math.max(0, Math.min(1, r));
+  return `hsl(${Math.round(120 * t)}, 80%, ${Math.round(52 - 6 * Math.abs(t - 0.5))}%)`;
+}
 
 /** Bloch vector of a one-qubit (possibly unnormalised) density matrix. */
 function blochOf(rho) {

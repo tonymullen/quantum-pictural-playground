@@ -33,6 +33,7 @@ import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import DocumentStore from '../js/editors/DocumentStore.js';
+import EditorRegistry from '../js/editors/EditorRegistry.js';
 import { captureWorkbook, openWorkbookDocuments, summaryText } from '../js/workbooks/Workbook.js';
 import { DemoStore, LocalWorkbookStore } from '../js/workbooks/WorkbookStores.js';
 import { parseScalarLabel } from '../js/core/ScalarLabel.js';
@@ -47,6 +48,9 @@ import TikzContext, { textToLatex } from '../js/export/TikzContext.js';
 import { diagramSource, matrixSource, quantikz, niceToLatex, THEMES } from '../js/export/Sources.js';
 import { jpegToPdf } from '../js/export/Pdf.js';
 import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../js/workbooks/ShareLink.js';
+import SumDocument, { liftPure, reverseWires, weightValue, weightSymbols, weightLatex } from '../js/editors/SumEditor/SumDocument.js';
+import { densityOf } from '../js/core/DensityMatrix.js';
+import { WORKSPACES, workspaceSpec, currentDocs, applyWorkspace, specHas } from '../js/layout/Workspaces.js';
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
 const out = document.getElementById('out');
@@ -3436,6 +3440,246 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   assert(o.groups.length === 2 && o.groups[1].label === 'QFT' && o.groups[1].macro && o.groups[1].macro.n === 3, 'Copied and pasted: a second QFT (not "QFT′"), still resizable');
   const qk = quantikz(o, '\\columnwidth');
   assert((qk.match(/\\gate\[3\]\{\\mathrm\{QFT\}\}/g) || []).length === 2, 'In Quantikz: \\gate[3]{QFT}, once for each');
+}
+
+log('\n=== SUM: Weighted sums of circuits and diagrams (mix / superpose) ===');
+{
+  DocumentStore.clear();
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  const st = (name, input, f) => { const c = new CircuitDocument(name, 1); c.setInput(0, input); if (f) f(c); return DocumentStore.add(c); };
+  const sum = (mode, terms, extra = {}) => {
+    const s = new SumDocument('s'); s.mode = mode;
+    s.terms = terms.map(([d, w]) => ({ ref: d.id, weight: String(w) }));
+    Object.assign(s, extra); s._watch();
+    return DocumentStore.add(s);
+  };
+  const rho = s => { const e = s.evaluate(); return e.tensor && e.kinds ? densityOf(e.tensor, e.kinds.out) : null; };
+  const isMat = (M, rows) => M && M.rows === rows.length && rows.every((r, i) => r.every((v, j) => C.abs(C.sub(M.get(i, j), typeof v === 'number' ? [v, 0] : v)) < 1e-9));
+  const z0 = st('zero', '0'), z1 = st('one', '1'), xp = st('plus', '+'), xm = st('minus', '-');
+
+  // weights
+  assert(weightSymbols('1-p').join() === 'p' && weightSymbols('e^(iπ/4)').length === 0 && weightSymbols('2p q').join() === 'p,q', 'Weight symbols: 1-p → p; e^(iπ/4) has none; 2p q → p, q');
+  assert(near(weightValue('1-p', { p: 0.3 }).value[0], 0.7) && weightValue('p').missing[0] === 'p' && weightValue('1/').bad && weightValue('foo').missing.length === 2, 'Weights read with params: 1−p at p = 0.3 is 0.7; p alone wants a value; “1/” is not a number; “foo” is f·o·o');
+  assert(weightLatex('1/2') === '\\tfrac{1}{2}' && weightLatex('1/√2') === '\\tfrac{1}{\\sqrt{2}}', 'Weights in LaTeX: \\tfrac{1}{2}, \\tfrac{1}{\\sqrt{2}}');
+
+  // the doubling convention matches the views' density matrices
+  const H = Tensor.fromRows([[1, 1], [1, -1]].map(r => r.map(v => [v / Math.SQRT2, 0])));
+  const psi = Tensor.fromRows([[[0.6, 0]], [[0, 0.8]]]);
+  assert(isMat(densityOf(liftPure(psi, 1, 0), ['q']), [[0.36, [0, -0.48]], [[0, 0.48], 0.64]]), 'A pure state lifted to the doubled picture reads as ρ = |ψ⟩⟨ψ|');
+  { const dd = new DiagramDocument('Ĥ'); const hn = thickN(dd, NT.HADAMARD, 0, 0); void hn;
+    const T = evaluateDiagram(dd.toIR()).tensor;
+    assert(T && Tensor.equal(T, liftPure(H, 1, 1), 1e-9), 'A map lifted (Ĥ = H̄ ⊗ H) is the same tensor as a thick H box'); }
+
+  // the two mixes of PQP's ambiguity
+  const mZ = sum('mix', [[z0, '1/2'], [z1, '1/2']]), mX = sum('mix', [[xp, '1/2'], [xm, '1/2']]);
+  assert(mZ.check().ok && isMat(rho(mZ), [[0.5, 0], [0, 0.5]]), 'Mix ½|0⟩, ½|1⟩: ρ = I/2');
+  assert(Tensor.equal(mZ.evaluate().tensor, mX.evaluate().tensor, 1e-9), 'Mix ½|+⟩, ½|−⟩ gives the same ρ: different ensembles, one mixed state');
+  assert(mZ.evaluate().kinds.out.join() === 'q', 'A mix is in the doubled picture: one quantum wire');
+
+  // superposing the same states is a different thing
+  const sZ = sum('superpose', [[z0, '1/√2'], [z1, '1/√2']]);
+  const v = sZ.evaluate();
+  assert(sZ.check().pure && v.kinds === null && Tensor.equal(v.tensor, Tensor.fromRows([[[1 / Math.SQRT2, 0]], [[1 / Math.SQRT2, 0]]]), 1e-9), 'Superpose (|0⟩ + |1⟩)/√2: the vector |+⟩, not a density matrix');
+  const sHalf = sum('superpose', [[z0, '1/2'], [z1, '1/2']]);
+  assert(sHalf.check().ok && sHalf.check().hints.some(h => h.kind === 'mix'), 'Superpose with ½, ½ is fine (unnormalised), with a hint that a mix would differ');
+  const mFromS = sum('mix', [[z0, '1/2'], [z1, '1/2']]);
+  sHalf.mode = 'mix';
+  assert(!Tensor.equal(liftPure(sZ.evaluate().tensor, 1, 0), mFromS.evaluate().tensor, 1e-9), 'Superposed then doubled ≠ mixed: the cross terms (coherences)');
+
+  // what the weights suggest — never a change of mode
+  const amp = sum('mix', [[z0, '1/√2'], [z1, '1/√2']]);
+  const ac = amp.check();
+  assert(!ac.ok && /more than 1/.test(ac.problems.join()) && ac.hints.some(h => h.kind === 'superpose') && amp.mode === 'mix', 'Mix with 1/√2, 1/√2: probabilities over 1, a hint to superpose (the mode stays mix)');
+  const neg = sum('mix', [[z0, '1/2'], [z1, '-1/2']]);
+  assert(!neg.check().ok && neg.check().hints.some(h => h.kind === 'superpose'), 'A negative probability is a problem, with the hint that it is an amplitude');
+  const sub = sum('mix', [[z0, '1/4'], [z1, '1/4']]);
+  assert(sub.check().ok && sub.check().hints.some(h => h.kind === 'subnormalised'), 'Probabilities adding up to ½: allowed, flagged as sub-normalised');
+
+  // symbolic weights
+  const sym = sum('mix', [[z0, 'p'], [z1, '1-p']]);
+  assert(!sym.check().ok && /Give p a value/.test(sym.check().problems.join()) && sym.symbols().join() === 'p', 'Weights p, 1−p: give p a value');
+  sym.setParam('p', 0.25);
+  assert(isMat(rho(sym), [[0.25, 0], [0, 0.75]]), 'p = 0.25: ρ = diag(¼, ¾)');
+  sym.undo();
+  assert(!sym.check().ok, 'Setting p is one undo step');
+
+  // types
+  const two = DocumentStore.add(new CircuitDocument('two', 2)); two.setInput(0, '0'); two.setInput(1, '0');
+  const bad = sum('mix', [[z0, '1/2'], [two, '1/2']]);
+  assert(!bad.check().ok && /same type/.test(bad.check().problems.join()), 'One qubit and two qubits cannot be added: ' + bad.check().problems[0]);
+  const meas = st('measured +', '+', c => c.setCell(0, 0, { gate: 'measure' }));
+  const qm = sum('superpose', [[z0, '1/2'], [meas, '1/2']]);
+  assert(!qm.check().ok, 'A pure state and a measured (classical) one: not the same type');
+  const meas0 = st('measured 0', '0', c => c.setCell(0, 0, { gate: 'measure' }));
+  const cc = sum('mix', [[meas, '1/2'], [meas0, '1/2']]);
+  assert(cc.check().ok && !cc.check().modeMatters && isMat(cc.evaluate().tensor, [[0.75], [0.25]]), 'Mixing two measured outcomes: the classical distribution (¾, ¼); the mode does not matter for doubled terms');
+  const sm = sum('superpose', [[meas, '1/2'], [meas0, '1/2']]);
+  assert(sm.check().ok && sm.check().hints.some(h => h.kind === 'same'), 'Superposing doubled terms adds the same things, and says so');
+
+  // a channel: the dephasing channel ½ I + ½ Z
+  const idC = DocumentStore.add(new CircuitDocument('I', 1));
+  const zC = DocumentStore.add(new CircuitDocument('Z', 1)); zC.setCell(0, 0, { gate: 'Z' });
+  const deph = sum('mix', [[idC, '1/2'], [zC, '1/2']]);
+  const D = deph.evaluate().tensor;
+  const plusDoubled = liftPure(Tensor.fromRows([[[1 / Math.SQRT2, 0]], [[1 / Math.SQRT2, 0]]]), 1, 0);
+  assert(D && D.rows === 4 && D.cols === 4 && isMat(densityOf(Tensor.mul(D, plusDoubled), ['q']), [[0.5, 0], [0, 0.5]]), 'Mix ½ I, ½ Z is the dephasing channel: it sends |+⟩⟨+| to I/2');
+  assert(/\\rho \\mapsto/.test(deph.generateDirac().familiar.latex), 'A mix of maps reads ρ ↦ Σ pᵢ Kᵢ ρ Kᵢ†: ' + deph.generateDirac().familiar.latex);
+
+  // the record: which term ran, kept on a classical wire
+  const rec = sum('mix', [[z0, '1/2'], [xp, '1/2']], { record: true });
+  const re = rec.evaluate();
+  assert(re.kinds.out.join() === 'q,c' && near(re.tensor.get(0 * 2 + 0, 0)[0], 0.5) && near(re.tensor.get(0 * 2 + 1, 0)[0], 0.25), 'Record: a quantum wire and a classical bit, Σ pᵢ ρᵢ ⊗ |i⟩⟨i|');
+  rec.setMode('superpose');
+  assert(rec.record === false, 'Superposing has no record');
+
+  // live references
+  let fired = 0; mZ.onChange(() => fired++);
+  z1.setInput(0, '+');
+  assert(fired > 0 && isMat(rho(mZ), [[0.75, 0.25], [0.25, 0.25]]), 'Editing a term’s circuit changes the sum (live reference)');
+  z1.setInput(0, '1');
+  DocumentStore.remove(z1.id);
+  assert(!mZ.check().ok && /missing/.test(mZ.check().problems.join()) && mZ.terms.length === 2, 'A deleted term reads “missing”, and is kept');
+  DocumentStore.add(z1);
+  assert(mZ.check().ok, 'Added back, it is found again');
+
+  // ⊗ order: terms are brought into the first term's order
+  const be = DocumentStore.add(new CircuitDocument('be', 2)); be.setInput(0, '0'); be.setInput(1, '1');
+  const le = DocumentStore.add(new CircuitDocument('le', 2)); le.setInput(0, '0'); le.setInput(1, '1'); le.setTensorOrder('little-endian');
+  const ord = sum('mix', [[be, '1/2'], [le, '1/2']]);
+  const r2 = rho(ord);
+  assert(r2 && near(r2.get(1, 1)[0], 1), 'A little-endian term is reordered to match: both are qubit 0 = 0, qubit 1 = 1');
+  assert(reverseWires(Tensor.ket(1, 2), [2, 2], [1]).get(2, 0)[0] === 1, 'reverseWires: |01⟩ ↔ |10⟩');
+
+  // Dirac
+  const g = mZ.generateDirac();
+  assert(/\\tfrac\{1\}\{2\}/.test(g.familiar.latex) && /\\langle/.test(g.familiar.latex) && /\\widehat/.test(g.pqp.latex), 'Dirac: ' + g.familiar.latex + '  ·  ' + g.pqp.latex);
+  assert(/\\rangle/.test(sZ.generateDirac().latex) && !/\\langle/.test(sZ.generateDirac().latex), 'A superposition reads as kets: ' + sZ.generateDirac().latex);
+
+  // workbooks
+  const wb = captureWorkbook({ name: 'sums' }, null);
+  assert(wb.summary.sums >= 1 && /mixes\/superpositions|mix\/superposition/.test(summaryText(wb.summary)), 'Workbook summary counts sums: ' + summaryText(wb.summary));
+  const before = mX.evaluate().tensor;
+  openWorkbookDocuments(JSON.parse(JSON.stringify(wb)));
+  const back = DocumentStore.list('sum');
+  const mX2 = back.find(s => s.terms.length === 2 && s.terms.every(t => ['plus', 'minus'].includes((DocumentStore.get(t.ref) || {}).name)));
+  assert(back.length === wb.summary.sums && mX2 && Tensor.equal(mX2.evaluate().tensor, before, 1e-9), 'Saved and reopened: the sums come back, their terms pointing at the reopened circuits');
+  DocumentStore.clear();
+}
+
+log('\n=== SUM2: Sums in the views; compare; sliders ===');
+{
+  DocumentStore.clear();
+  const st = (name, input) => { const c = new CircuitDocument(name, 1); c.setInput(0, input); return DocumentStore.add(c); };
+  const z0 = st('zero', '0'), z1 = st('one', '1');
+  const s = DocumentStore.add(new SumDocument('mixZ'));
+  s.addTerm(z0.id, '1/2'); s.addTerm(z1.id, '1/2');
+  const subj = subjectOf(s, null);
+  const r = evaluateDiagram(subj.ir);
+  assert(subj.sum && subj.ir.isValid && subj.ir.doubled && r.tensor && Tensor.equal(r.tensor, s.evaluate().tensor), 'A sum is a subject the views can read: its tensor, doubled');
+  assert(subj.wireNames.join() === 'q0', 'Its wires are named after the first term’s (a circuit: q0)');
+  s.setRecord(true);
+  assert(subjectOf(s, null).wireNames.join() === 'q0,term', 'The record’s bit is named “term”');
+  s.setRecord(false);
+  const bad = DocumentStore.add(new SumDocument('empty'));
+  const bs = subjectOf(bad, null);
+  assert(!bs.ir.isValid && /Add circuits or diagrams to mix/.test(bs.ir.diagnostics[0].message), 'An empty sum says why there is nothing to show');
+
+  const cmp = s.compare();
+  assert(cmp && cmp.mode === 'superpose' && cmp.weights.join() === '√(1/2),√(1/2)' && Tensor.equal(cmp.tensor, Tensor.fromRows([[[Math.SQRT1_2, 0]], [[Math.SQRT1_2, 0]]]), 1e-9),
+    'Compare a mix ½, ½ with superposing √½, √½: the state |+⟩');
+  s.setMode('superpose'); s.setWeight(0, '1/√2'); s.setWeight(1, '-1/√2');
+  const back = s.compare();
+  assert(back && back.mode === 'mix' && back.weights.join() === '0.5,0.5', 'Compare a superposition with mixing: pᵢ = |cᵢ|² (signs gone)');
+  assert(DocumentStore.list('sum').length === 2, 'Comparing leaves no extra sum behind');
+  const meas = DocumentStore.add(new CircuitDocument('m', 1)); meas.setCell(0, 0, { gate: 'measure' });
+  const dd = DocumentStore.add(new SumDocument('dd')); dd.addTerm(meas.id, '1');
+  assert(dd.compare() === null, 'No comparison when every term is already doubled');
+
+  const p = DocumentStore.add(new SumDocument('p')); p.addTerm(z0.id, 'p'); p.addTerm(z1.id, '1-p');
+  const undos = p._undoStack.length;
+  for (const v of [0.1, 0.2, 0.3]) p.previewParam('p', v);
+  assert(p._undoStack.length === undos && p.evaluate().tensor, 'Dragging a slider previews without undo steps');
+  p.setParam('p', 0.3);
+  assert(p._undoStack.length === undos + 1, 'Releasing it is one undo step');
+  p.undo();
+  assert(p.params.p === undefined, '…which undoes back to before the drag');
+  const n1 = DocumentStore.add(new SumDocument());
+  assert(/^Mix \d+$/.test(n1.name), 'A new one is named “Mix n”: ' + n1.name);
+  n1.setMode('superpose');
+  assert(/^Superposition \d+$/.test(n1.name), 'Switching to superpose renames a default name: ' + n1.name);
+  n1.undo();
+  assert(/^Mix \d+$/.test(n1.name) && n1.mode === 'mix', 'Undo restores mode and name together');
+  n1.rename('Coin'); n1.setMode('superpose');
+  assert(n1.name === 'Coin', 'A name you gave it stays');
+  // untouched weights stay uniform
+  const z2 = st('zero again', '0');
+  const u = DocumentStore.add(new SumDocument('u'));
+  u.addTerm(z0.id);
+  assert(u.terms.map(t => t.weight).join() === '1', 'One automatic term: weight 1');
+  u.addTerm(z1.id); u.addTerm(z2.id);
+  assert(u.terms.map(t => t.weight).join() === '1/3,1/3,1/3' && u.check().ok, 'Adding terms keeps an untouched mix uniform: ⅓ each, adding up to 1');
+  u.removeTerm(2);
+  assert(u.terms.map(t => t.weight).join() === '1/2,1/2', 'Removing one: ½ each again');
+  u.setMode('superpose');
+  assert(u.terms.map(t => t.weight).join() === '1/√2,1/√2' && Math.abs(u.evaluate().tensor.normSq() - 1) < 1e-9, 'Switching to superpose: 1/√2 each, normalised');
+  u.setMode('mix');
+  u.setWeight(0, '3/4');
+  u.addTerm(z2.id);
+  assert(u.terms.map(t => t.weight).join() === '3/4,1/2,1/3', 'Once a weight is typed in, a new term gets 1/n and the others stay');
+  u.undo();
+  assert(u.terms.map(t => t.weight).join() === '3/4,1/2', 'Adding a term is one undo step');
+  const ru = SumDocument.fromJSON(JSON.parse(JSON.stringify(DocumentStore.add(new SumDocument('v')).toJSON())));
+  const v = DocumentStore.list('sum').find(x => x.name === 'v'); v.addTerm(z0.id); v.addTerm(z1.id);
+  const v2 = SumDocument.fromJSON(JSON.parse(JSON.stringify(v.toJSON())));
+  v2.addTerm(z2.id);
+  assert(v2.terms.map(t => t.weight).join() === '1/3,1/3,1/3', 'Saved and reopened, untouched weights still stay uniform');
+  ru.dispose(); v2.dispose();
+  assert(EditorRegistry.canonical('Sum Editor') === 'Mix & Superpose Editor', 'Old layouts naming the Sum Editor open the Mix & Superpose Editor');
+  DocumentStore.clear();
+}
+
+log('\n=== WS: Workspaces (ready-made layouts) ===');
+{
+  DocumentStore.clear();
+  const leaves = n => (n.type === 'split' ? n.children.flatMap(leaves) : [n]);
+  const types = n => leaves(n).map(l => l.editorType).sort().join(', ');
+  for (const w of WORKSPACES) {
+    const spec = workspaceSpec(w.id, {});
+    const ok = leaves(spec).every(l => EditorRegistry.canonical(l.editorType) === l.editorType) && leaves(spec).length >= 2;
+    assert(ok, `${w.icon} ${w.name}: ${types(spec)}`);
+  }
+  const c1 = DocumentStore.add(new CircuitDocument('first', 1)), c2 = DocumentStore.add(new CircuitDocument('second', 1));
+  const pr = DocumentStore.add(new ProofDocument('P'));
+  const fake = (spec, focusedDoc) => {
+    const areas = new Map([['a', { editorInstance: focusedDoc ? { doc: focusedDoc } : null }]]);
+    return { spec, areas, focusedArea: () => areas.get('a'), serialize() { return this.spec; }, loadLayout(s) { this.spec = s; }, _changed() { this.changed = true; } };
+  };
+  const cd = currentDocs(fake(null, c2));
+  assert(cd.circuit === c2 && cd.proof === pr && cd.sum === null, 'The documents to show: the focused panel’s circuit first, else the first of each kind');
+  const gen = derivedDiagram(c2);
+  assert(currentDocs(fake(null, gen)).circuit === c2, 'A generated diagram counts as its circuit');
+
+  const L = fake({ type: 'leaf', editorType: 'Circuit Editor', state: { docId: c2.id } }, c2);
+  const before = applyWorkspace(L, 'proofs');
+  assert(before.editorType === 'Circuit Editor' && L.changed && specHas(L.spec, 'Proof Editor') && leaves(L.spec)[0].state.proofId === pr.id, 'Proofs: the Proof Editor on the proof, the Rule Reference beside it; it returns the layout it replaced');
+  applyWorkspace(L, 'circuits');
+  const ls = leaves(L.spec);
+  assert(ls.find(l => l.editorType === 'Diagram Editor').state.docId === gen.id && ls.find(l => l.editorType === 'Circuit Editor').state.docId === c2.id
+    && ls.find(l => l.editorType === 'Dirac Formula Editor').state.docId === c2.id,
+    'Circuits & diagrams: the focused circuit, its own generated diagram, and its Dirac formula');
+  assert(DocumentStore.list('sum').length === 0, '(no mix made until it is needed)');
+  applyWorkspace(L, 'mixed-states');
+  const mix = DocumentStore.list('sum')[0];
+  assert(mix && leaves(L.spec).filter(l => l.state.docId === mix.id).length === 3, 'Mixed states: makes an empty mix if there is none; the editor, Numbers and Amplitudes all show it');
+  assert(leaves(L.spec).find(l => l.editorType === 'Numbers Editor').state.stateView === 'density', '…with the Numbers Editor on ρ');
+  const n = DocumentStore.list().length;
+  applyWorkspace(L, 'mixed-states');
+  assert(DocumentStore.list().length === n, 'Choosing it again makes nothing new');
+  const ex = fake({ type: 'split', direction: 'horizontal', ratio: 0.27, children: [{ type: 'leaf', editorType: 'Exercise Area', state: {} }, { type: 'leaf', editorType: 'Circuit Editor', state: {} }] }, null);
+  applyWorkspace(ex, 'diagrams');
+  assert(specHas(ex.spec, 'Exercise Area') && specHas(ex.spec, 'Diagram Editor'), 'An exercise keeps its Exercise Area beside the workspace');
+  assert(leaves(ex.spec).find(l => l.editorType === 'Diagram Editor').state.docId === derivedDiagram(c1).id, 'Diagrams, with no diagram of your own: the circuit’s diagram');
+  DocumentStore.clear();
 }
 
 // === Summary ===

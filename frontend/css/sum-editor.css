@@ -1,0 +1,53 @@
+/* Sum Editor — weighted sums of circuits and diagrams (mix / superpose) */
+.sum-editor { display: flex; flex-direction: column; height: 100%; color: var(--text-primary); font-size: 12px; }
+.sum-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+.sum-dim { color: var(--text-secondary); font-size: 11px; }
+.sum-name { flex: 0 1 160px; min-width: 60px; background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 2px 6px; font-size: 12px; }
+.sum-views { margin-left: auto; display: flex; gap: 4px; }
+.sum-bar .numbers-btn:disabled { opacity: 0.4; cursor: default; }
+.sum-body { flex: 1; overflow: auto; padding: 8px 12px 16px; }
+.sum-empty p { margin: 0 0 6px; line-height: 1.5; max-width: 520px; }
+.sum-empty p:first-child { color: var(--text-bright); }
+.sum-empty .numbers-btn { margin-top: 4px; }
+
+.sum-mode-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 6px; }
+.sum-seg { display: inline-flex; border: 1px solid var(--border-color); border-radius: 4px; overflow: hidden; flex: none; }
+.sum-seg-btn { background: none; color: var(--text-secondary); border: 0; padding: 3px 12px; font-size: 12px; cursor: pointer; }
+.sum-seg-btn + .sum-seg-btn { border-left: 1px solid var(--border-color); }
+.sum-seg-btn.on { background: var(--accent-dim); color: #fff; }
+.sum-mode-what { flex: 1 1 220px; line-height: 1.4; }
+.sum-opts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; }
+.sum-check { font-size: 11px; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
+
+.sum-terms { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.sum-term { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 3px 6px; border: 1px solid var(--border-color); border-radius: 4px; background: rgba(255, 255, 255, 0.02); }
+.sum-weight { width: 72px; font-family: var(--font-mono); background: var(--bg-input, #2a2a2a); color: var(--text-bright); border: 1px solid var(--border-color); border-radius: 3px; padding: 2px 5px; font-size: 12px; text-align: right; }
+.sum-doc { max-width: 220px; }
+.sum-term-note { color: var(--text-secondary); font-size: 11px; flex: 1 1 auto; }
+.sum-term-note.bad { color: var(--danger); }
+.sum-term-tools { display: inline-flex; gap: 2px; margin-left: auto; }
+.sum-icon { background: none; border: 1px solid transparent; color: var(--text-secondary); border-radius: 3px; padding: 0 5px; cursor: pointer; font-size: 12px; }
+.sum-icon:hover:not(:disabled) { border-color: var(--border-color); color: var(--text-bright); }
+.sum-icon:disabled { opacity: 0.3; cursor: default; }
+.sum-add { align-self: flex-start; }
+
+.sum-params { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.sum-param { display: flex; align-items: center; gap: 8px; }
+.sum-param-name { font-family: var(--font-mono); color: var(--text-bright); min-width: 16px; }
+.sum-param input[type=range] { flex: 0 1 220px; }
+.sum-param-num { width: 64px; background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 4px; font-size: 12px; }
+
+.sum-msgs { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.sum-msgs li { padding: 3px 8px; border-radius: 3px; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.sum-problem { color: #f0a0a0; background: rgba(244, 71, 71, 0.1); border-left: 2px solid var(--danger); }
+.sum-hint { color: #e6d58a; background: rgba(204, 167, 0, 0.08); border-left: 2px solid var(--warning); }
+
+.sum-dirac { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 4px 0; }
+.sum-dirac-col { flex: 1 1 220px; min-width: 0; }
+.sum-dirac-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+.sum-dirac-tex { overflow-x: auto; overflow-y: hidden; color: var(--text-bright); }
+.sum-dirac-tex .katex-display { margin: 4px 0; text-align: left; }
+.sum-summary { margin: 4px 0 8px; color: var(--text-bright); }
+.sum-compare { margin-top: 10px; padding: 6px 10px; border: 1px dashed var(--border-color); border-radius: 4px; }
+.sum-compare-head { font-weight: 600; margin-bottom: 2px; }
+.sum-start { color: var(--text-secondary); line-height: 1.5; padding: 4px 0; max-width: 560px; }

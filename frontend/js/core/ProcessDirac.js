@@ -27,6 +27,7 @@ const INDEX_NAMES = ['i', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 'u', 'v',
 
 /** Contract a graph, summing over its Σ indices (states/effects so labelled take 0 and 1). */
 export function evaluateDiagram(ir) {
+  if (ir.evaluated) return ir.evaluated;          // already added up (a sum of diagrams: Subject.js)
   const idx = ir.sumIndices || [];
   if (!idx.length) return contractIR(ir);
   let total = null;

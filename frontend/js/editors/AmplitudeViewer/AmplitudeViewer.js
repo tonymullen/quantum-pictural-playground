@@ -29,7 +29,7 @@
  * just it), and the panel says so, naming the wires it is entangled with.
  */
 import DocumentStore from '../DocumentStore.js';
-import { subjectOf, bookmarkName } from '../Subject.js';
+import { subjectOf, bookmarkName, sumNote } from '../Subject.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { stateFromDoubled, basisLabels } from '../../core/DensityMatrix.js';
 import { stateParts, outer } from '../../core/StateParts.js';
@@ -159,7 +159,7 @@ export default class AmplitudeViewer {
     this.selectEl.innerHTML = '';
     const none = document.createElement('option'); none.value = ''; none.textContent = '(none)'; this.selectEl.appendChild(none);
     for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
-      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)]]) {
+      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)], ['Mixes & superpositions', DocumentStore.list('sum')]]) {
       if (!docs.length) continue;
       const g = document.createElement('optgroup'); g.label = label;
       for (const d of docs) { const o = document.createElement('option'); o.value = d.id; o.textContent = DocumentStore.displayName(d); g.appendChild(o); }
@@ -197,6 +197,7 @@ export default class AmplitudeViewer {
     const ir = subj.ir;
     const circuit = doc.kind === 'circuit';
     const where = subj.what || (circuit ? 'The output' : 'The whole diagram');
+    if (subj.sum && !subj.ir.isValid) return { what: where, none: sumNote(subj) };
     if (!ir.isValid) return { what: where, none: 'It has errors: ' + ir.diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('; ') };
     const { tensor: T, symbolic, reason } = evaluateDiagram(ir);
     if (!T) return { what: where, none: symbolic ? 'It has symbols (boxes f, phases α, …), so it has no numbers — give them values to see it' : (reason || 'No numbers for this') };
@@ -211,7 +212,8 @@ export default class AmplitudeViewer {
     if (nOut === 0) return { what: where, none: 'It is a scalar (no output wires), not a state' };
     if (nOut > MAX_QUBITS) return { what: where, none: `${nOut} qubits: too many circles to draw (up to ${MAX_QUBITS} qubits)` };
     // Each wire's name: a circuit's qubit (q0 …, in ⊗ order), a diagram's output (out0 …)
-    const names = Array.from({ length: nOut }, (_, k) => (circuit ? `q${doc.tensorOrder === 'little-endian' ? nOut - 1 - k : k}` : `out${k}`));
+    const names = subj.wireNames && subj.wireNames.length === nOut ? subj.wireNames
+      : Array.from({ length: nOut }, (_, k) => (circuit ? `q${doc.tensorOrder === 'little-endian' ? nOut - 1 - k : k}` : `out${k}`));
     const wireKinds = kinds ? kinds.out : names.map(() => 'q');
     const show = this.show && this.show.every(w => w < nOut) && this.show.length < nOut ? this.show : null;
     const measured = wireKinds.some(k => k === 'c');
