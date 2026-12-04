@@ -1,0 +1,75 @@
+/*
+ * Touch and pen: what a finger can drag, and room for it to aim.
+ *
+ * Every drag in the app uses pointer events (a mouse, a finger or a pen).
+ * `touch-action: none` on a drag surface tells the browser that a finger
+ * moving there is an edit, not a scroll or a page zoom. The diagram canvas
+ * pans and pinch-zooms with two fingers itself (DiagramCanvas). The circuit
+ * stage still scrolls up and down with a finger on empty space; its gates,
+ * bookmarks and grips drag.
+ *
+ * Under `pointer: coarse` (a touch screen as the main pointer) the targets
+ * that are small for a mouse get larger: dividers, corner grips, toolbar
+ * buttons. The canvas's own hit radii grow too (DiagramCanvas, TOUCH_SCALE).
+ */
+
+/* ---- Drag surfaces ---- */
+.diagram-canvas-wrap canvas,
+.palette-item,
+.circuit-palette-btn,
+.circuit-cell,
+.circuit-bookmark,
+.circuit-group-box,
+.circuit-group-bracket,
+.circuit-group-ctrl,
+.cg-group-grip,
+.split-handle,
+.split-grip,
+.equation-card,
+.numbers-bloch-canvas {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;      /* no "copy / look up" sheet on a long press */
+}
+.circuit-stage-wrap { touch-action: pan-y; }
+
+/* The Components palette item following a finger (or the mouse) to the canvas */
+.palette-ghost {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* ---- A touch screen: bigger targets ---- */
+@media (pointer: coarse) {
+  /* dividers: the line stays thin, the area that catches a finger is 24 px */
+  .split-handle::before { content: ''; position: absolute; }
+  .split-handle.horizontal::before { top: 0; bottom: 0; left: -10px; right: -10px; }
+  .split-handle.vertical::before { left: 0; right: 0; top: -10px; bottom: -10px; }
+
+  /* corner grips: always shown (there is no hover), and larger */
+  .split-grip { opacity: 0.7; width: 22px; height: 22px; }
+  .split-grip.top-right { border-top-width: 22px; border-left-width: 22px; }
+  .split-grip.bottom-left { border-bottom-width: 22px; border-right-width: 22px; }
+
+  /* toolbar and palette buttons: icon buttons become 40 px squares; text buttons
+     (＋ New, ◇ Diagram, ＋ Step …) keep their width and just get taller */
+  .diagram-tool-btn { width: 40px; height: 40px; font-size: 17px; }
+  .diagram-tool-btn.circuit-text-btn { width: auto; height: auto; min-height: 36px; padding: 0 10px; font-size: 12px; }
+  .circuit-palette-btn { min-width: 40px; min-height: 40px; }
+  .numbers-btn, .wb-btn { min-height: 34px; padding-left: 10px; padding-right: 10px; }
+  .editor-area-actions button { min-width: 34px; min-height: 30px; }
+  .palette-item { padding-top: 8px; padding-bottom: 8px; }
+}

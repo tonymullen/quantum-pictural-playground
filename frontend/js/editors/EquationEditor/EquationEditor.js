@@ -80,8 +80,8 @@ export default class EquationEditor {
     this.stripEl.className = 'equation-strip';
     this.stripEl.tabIndex = 0;
     this.stripEl.addEventListener('keydown', e => this._onStripKey(e));
-    window.addEventListener('mousemove', this._stepMM = e => this._onStepDragMove(e));
-    window.addEventListener('mouseup', this._stepMU = () => this._onStepDragEnd());
+    window.addEventListener('pointermove', this._stepMM = e => this._onStepDragMove(e));
+    window.addEventListener('pointerup', this._stepMU = () => this._onStepDragEnd()); window.addEventListener('pointercancel', this._stepMU);
     this.el.appendChild(this.stripEl);
 
     this.editorWrap = document.createElement('div');
@@ -460,9 +460,12 @@ export default class EquationEditor {
       if (src) card.title = `Copy of “${DocumentStore.displayName(src)}” — click to edit this step`;
       card.appendChild(cap);
       card.title += ' · drag it left or right to move it (Alt+← / →)';
-      card.addEventListener('mousedown', e => {
-        if (e.button !== 0) return;
+      card.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || e.isPrimary === false) return;
         e.preventDefault();
+        // the strip is redrawn below, replacing this card; a finger's events stay with the element they
+        // began on, so hand them to the strip, which stays
+        try { this.stripEl.setPointerCapture(e.pointerId); } catch { /* not supported */ }
         this._stepDrag = { from: i, sx: e.clientX, sy: e.clientY, moved: false, to: null };
         this.selected = i; this.editing = null; this.render(); this.stripEl.focus({ preventScroll: true });
       });
@@ -474,6 +477,7 @@ export default class EquationEditor {
   /* ---- Dragging a step left or right ---- */
 
   _onStepDragMove(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     const d = this._stepDrag;
     if (!d) return;
     if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 5) return;
@@ -540,7 +544,7 @@ export default class EquationEditor {
     rel.title = '= exactly equal · ≈ equal up to a nonzero scalar';
     for (const r of this.proof.form === 'witness' ? ['≈', '=', '≠'] : ['≈', '=']) { const o = document.createElement('option'); o.value = r; o.textContent = r; rel.appendChild(o); }
     rel.value = st.relation;
-    rel.addEventListener('mousedown', e => e.stopPropagation());
+    rel.addEventListener('pointerdown', e => e.stopPropagation());
     rel.addEventListener('change', () => this.proof.setRelation(i, rel.value));
     const badge = document.createElement('div');
     const cls = result.status === 'ok' ? 'ok' : result.status === 'fail' ? 'fail' : 'unknown';
@@ -564,7 +568,7 @@ export default class EquationEditor {
     const book = document.createElement('button');
     book.className = 'equation-book'; book.textContent = '📖'; book.type = 'button';
     book.title = 'Rule Reference: look up a rule and name it here';
-    book.addEventListener('mousedown', e => e.stopPropagation());
+    book.addEventListener('pointerdown', e => e.stopPropagation());
     book.addEventListener('click', () => { this.selected = i; this.render(); window.dispatchEvent(new CustomEvent('qpp:open-rules', { detail: { owner: this } })); });
     if (st.ops && st.ops.length) badge.title += ` · made with: ${st.ops.map(o => o.op === 'rewrite' ? o.rule : o.op === 'hyp' ? `${o.eq} ${o.dir}` : o.op).join(', ')}`;
     box.append(rel, badge, note, book);
@@ -949,8 +953,8 @@ export default class EquationEditor {
   destroy() {
     window.removeEventListener('qpp:rule-pick', this._onRulePick);
     window.removeEventListener('qpp:proof-step-ask', this._onStepAsk);
-    window.removeEventListener('mousemove', this._stepMM);
-    window.removeEventListener('mouseup', this._stepMU);
+    window.removeEventListener('pointermove', this._stepMM);
+    window.removeEventListener('pointerup', this._stepMU); window.removeEventListener('pointercancel', this._stepMU);
     if (this._stepDrag && this._stepDrag.ghost) this._stepDrag.ghost.remove();
     if (this.proof) this.proof.offChange(this._onProofChange);
     DocumentStore.offListChange(this._onStoreChange);

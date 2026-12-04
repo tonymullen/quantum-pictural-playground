@@ -74,7 +74,7 @@ export default class EditorArea {
       const g = document.createElement('div');
       g.className = `split-grip ${corner}`;
       g.title = 'Drag into this panel to split it; drag onto a neighbouring panel to merge into it';
-      g.addEventListener('mousedown', (e) => this._onGripDrag(e));
+      g.addEventListener('pointerdown', (e) => this._onGripDrag(e));
       this.el.appendChild(g);
     }
 
@@ -84,7 +84,7 @@ export default class EditorArea {
     this.el.appendChild(this.bodyEl);
 
     // Focus handling
-    this.el.addEventListener('mousedown', () => this.layoutManager.setFocus(this.id));
+    this.el.addEventListener('pointerdown', () => this.layoutManager.setFocus(this.id));
 
     // Create editor
     this._mountEditor();
@@ -189,6 +189,7 @@ export default class EditorArea {
    * Escape cancels.
    */
   _onGripDrag(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     e.preventDefault();
     e.stopPropagation();
     const lm = this.layoutManager;
@@ -241,8 +242,8 @@ export default class EditorArea {
       show(r, 'merge-yes', `<span class="arrow">${arrows[dir]}</span><span>Merge: ${this.editorType} replaces ${over.editorType}</span>`);
     };
     const finish = () => {
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', onUp);
       document.removeEventListener('keydown', onKey, true);
       document.body.classList.remove('area-dragging');
       ov.remove();
@@ -254,8 +255,8 @@ export default class EditorArea {
       else lm.mergeAreas(this.id, action.target);
     };
     const onKey = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); action = null; finish(); } };
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onUp);
     document.addEventListener('keydown', onKey, true);
   }
 

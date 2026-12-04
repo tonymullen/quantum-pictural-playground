@@ -14,10 +14,11 @@ export default class SplitHandle {
     this.el.className = `split-handle ${direction}`;
 
     this._onMouseDown = this._onMouseDown.bind(this);
-    this.el.addEventListener('mousedown', this._onMouseDown);
+    this.el.addEventListener('pointerdown', this._onMouseDown);
   }
 
   _onMouseDown(e) {
+    if (e.isPrimary === false) return;
     e.preventDefault();
     e.stopPropagation();
     const isH = this.direction === 'horizontal';
@@ -27,6 +28,7 @@ export default class SplitHandle {
     this.el.classList.add('active');
 
     const onMove = (ev) => {
+      if (ev.isPrimary === false) return;
       const currentPos = isH ? ev.clientX : ev.clientY;
       const delta = currentPos - startPos;
       this.onDragCallback(delta, ev);
@@ -35,16 +37,16 @@ export default class SplitHandle {
     const onUp = () => {
       document.body.classList.remove('resizing', 'resizing-v');
       this.el.classList.remove('active', 'snapped');
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', onUp);
     };
 
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onUp);
   }
 
   destroy() {
-    this.el.removeEventListener('mousedown', this._onMouseDown);
+    this.el.removeEventListener('pointerdown', this._onMouseDown);
     this.el.remove();
   }
 }

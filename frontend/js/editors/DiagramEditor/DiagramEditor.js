@@ -584,7 +584,6 @@ export default class DiagramEditor {
     for (const t of Object.values(NODE_TYPES)) {
       const item = document.createElement('div');
       item.className = 'palette-item';
-      item.draggable = true;
 
       const swatch = document.createElement('div');
       swatch.className = 'swatch';
@@ -638,30 +637,53 @@ export default class DiagramEditor {
       label.textContent = t.label;
       item.appendChild(label);
 
-      item.addEventListener('dragstart', (e) => {
-        e.dataTransfer.setData('text/plain', t.key);
-      });
+      // Drag it onto the canvas (mouse, finger or pen), or tap it to add it in the middle
+      item.addEventListener('pointerdown', e => this._paletteDrag(e, t, item));
       item.addEventListener('click', () => {
+        if (this._paletteDragged) { this._paletteDragged = false; return; }   // that was a drop, not a tap
         this.canvas.addNode(t);
       });
 
       this.paletteEl.appendChild(item);
     }
 
-    // Handle drops onto canvas
-    this.canvasWrap.addEventListener('dragover', e => { e.preventDefault(); });
-    this.canvasWrap.addEventListener('drop', e => {
-      e.preventDefault();
-      const key = e.dataTransfer.getData('text/plain');
-      const type = Object.values(NODE_TYPES).find(t => t.key === key);
-      if (!type) return;
+    this.canvasWrap.appendChild(this.paletteEl);
+  }
+
+  /**
+   * Drag a Components item onto the canvas with pointer events (HTML drag and
+   * drop does not work with a finger): a ghost follows the pointer, and
+   * dropping it over the canvas adds the piece there.
+   */
+  _paletteDrag(e, type, item) {
+    if (e.button !== 0 || e.isPrimary === false) return;
+    const sx0 = e.clientX, sy0 = e.clientY;
+    let ghost = null;
+    const move = ev => {
+      if (ev.pointerId !== e.pointerId) return;
+      if (!ghost && Math.hypot(ev.clientX - sx0, ev.clientY - sy0) < 6) return;
+      if (!ghost) {
+        ghost = item.cloneNode(true);
+        ghost.classList.add('palette-ghost');
+        document.body.appendChild(ghost);
+      }
+      ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+    };
+    const up = ev => {
+      if (ev.pointerId !== e.pointerId) return;
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      if (!ghost) return;                                   // a tap: the click adds it
+      ghost.remove();
+      this._paletteDragged = true;
+      setTimeout(() => { this._paletteDragged = false; }, 0);
+      if (ev.type === 'pointercancel') return;
       const rect = this.canvas.canvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      const sx = ev.clientX - rect.left, sy = ev.clientY - rect.top;
+      if (sx < 0 || sy < 0 || sx > rect.width || sy > rect.height) return;
       const wc = this.canvas._screenToWorld(sx, sy);
       this.canvas.addNode(type, wc.x, wc.y);
-    });
-
-    this.canvasWrap.appendChild(this.paletteEl);
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   }
 
   _togglePalette() {
