@@ -1,0 +1,591 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.10 Spiders multiply, anti-spiders add",
+ "description": "Feed generalised phase states to a spider and an anti-spider (×, +), and prove that × distributes over + (§13.3.4).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 3,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1882",
+   "data": {
+    "name": "Pieces",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8413",
+      "typeKey": "state",
+      "x": 100,
+      "y": 300,
+      "label": "2:",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 1,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8414",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "3:",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 1,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8415",
+      "typeKey": "morphism",
+      "x": 320,
+      "y": 280,
+      "label": "A",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1883",
+   "data": {
+    "name": "Multiply",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1884",
+   "data": {
+    "name": "Add",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1886",
+   "data": {
+    "name": "Times distributes over plus step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-322",
+    "nodes": [
+     {
+      "id": "node-8420",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8421",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8422",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 280,
+      "label": "A",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8423",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 170,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5907",
+      "fromNodeId": "node-8420",
+      "fromPort": 0,
+      "toNodeId": "node-8422",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5908",
+      "fromNodeId": "node-8421",
+      "fromPort": 0,
+      "toNodeId": "node-8422",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5909",
+      "fromNodeId": "node-8422",
+      "fromPort": 0,
+      "toNodeId": "node-8423",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1888",
+   "data": {
+    "name": "Times distributes over plus step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-322",
+    "nodes": [
+     {
+      "id": "node-8429",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8430",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8431",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 290,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8432",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 290,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8433",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 170,
+      "label": "A",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5914",
+      "fromNodeId": "node-8429",
+      "fromPort": 0,
+      "toNodeId": "node-8431",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5915",
+      "fromNodeId": "node-8430",
+      "fromPort": 0,
+      "toNodeId": "node-8432",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5916",
+      "fromNodeId": "node-8431",
+      "fromPort": 0,
+      "toNodeId": "node-8433",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5917",
+      "fromNodeId": "node-8432",
+      "fromPort": 0,
+      "toNodeId": "node-8433",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-322",
+   "data": {
+    "name": "Times distributes over plus",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1886",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1888",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-1882",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "doc-1882"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-322",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp13-ex10",
+  "chapter": 13,
+  "number": "13.10",
+  "title": "Spiders multiply, anti-spiders add",
+  "level": 3,
+  "statement": "PQP §13.3.4: write λ: for the state $|0\\rangle + \\lambda|1\\rangle$, a **generalised phase state** (p. 853). Two of them fed into a Z spider give their product, (λλ′):; fed into an anti-spider, their sum. Theorem 13.53: up to an invertible map, spiders and anti-spiders are the only fusing families on a qubit. The diagram **Pieces** holds the states 2: and 3: (boxes with their numbers) and the two-input anti-spider A.\n\n- (a) In **Multiply**, feed 2: and 3: into a Z spider with two inputs and one output. Generate its Dirac form.\n- (b) In **Add**, feed 2: and 3: into the anti-spider A.\n- (c) A Z spider with phase α on one wire multiplies the amplitude of |1⟩ by $e^{i\\alpha}$: a phase gate. PQP p. 854: phases copy through an anti-spider, which is λ·(μ + μ′) = λμ + λμ′. Prove it in the proof **Times distributes over plus**: add at least one step between the given diagrams, and name the rule each step uses. There is no named rule for anti-spiders: a step is checked by its numbers (α is random).\n- (d) Answer the question below.",
+  "done": "Multiply is 6:, Add is 5:, the proof is solved, and the question is answered.",
+  "book": "textbook/ch13.html#ex-13-10",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Multiply",
+    "equals": "|0\\rangle + 6|1\\rangle",
+    "nodes": {
+     "state": [
+      "2:",
+      "3:"
+     ],
+     "z-spider": [
+      ""
+     ]
+    },
+    "label": "(a) “Multiply” feeds 2: and 3: into a Z spider: 6:"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Add",
+    "equals": "|0\\rangle + 5|1\\rangle",
+    "nodes": {
+     "state": [
+      "2:",
+      "3:"
+     ],
+     "morphism": [
+      "A"
+     ]
+    },
+    "label": "(b) “Add” feeds 2: and 3: into the anti-spider: 5:"
+   },
+   {
+    "kind": "goal",
+    "proof": "Times distributes over plus",
+    "label": "(c) Times distributes over plus: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(d) Why only two",
+    "question": "Theorem 13.53 says a family of qubit maps that swaps legs and fuses is, up to an invertible map f, either the spiders or the anti-spiders. On generalised phase states, what does that say?",
+    "options": [
+     "That every way of combining two numbers is a spider.",
+     "That a fusing family on a qubit, read on generalised phase states, is multiplication or addition — the two operations you would try first.",
+     "That spiders and anti-spiders are the same up to f.",
+     "That anti-spiders do not fuse."
+    ],
+    "answer": 1,
+    "explain": "Spiders correspond to ×, anti-spiders to + (PQP p. 853), and Theorem 13.53 says there is nothing else that fuses. With the π phase (−1) they make every integer matrix (p. 854).",
+    "why": [
+     "Most ways of combining numbers do not fuse.",
+     null,
+     "One explodes and the other does not: they cannot be isomorphic.",
+     "They fuse along one wire, (13.38); it is two wires that make them explode."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

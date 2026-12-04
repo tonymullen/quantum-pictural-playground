@@ -1,0 +1,211 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.4 Any one-qubit gate from phases",
+ "description": "The Euler decomposition: H is an X phase, a Z phase and an X phase (Prop. 9.99); with CNOT, everything (Thm 12.14).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-179",
+   "data": {
+    "name": "H from phases",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1735",
+   "data": {
+    "name": "H from phases · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-179",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7628",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7629",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7630",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7631",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5455",
+      "fromNodeId": "node-7629",
+      "fromPort": 0,
+      "toNodeId": "node-7630",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-179"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "circ-179",
+       "autoGenerate": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp12-ex04",
+  "chapter": 12,
+  "number": "12.4",
+  "title": "Any one-qubit gate from phases",
+  "level": 2,
+  "statement": "PQP Prop. 9.99, used in §12.1.2–12.1.3: every single-qubit unitary, as a *quantum* map (so up to a global phase), is an X phase α, then a Z phase β, then an X phase γ. In the Circuit Editor the X phase is **X(θ)** and the Z phase **Z(θ)**.\n\n- (a) In the circuit **H from phases**, put an X(α), a Z(β) and an X(γ) on the top wire, in that order, so that it is the Hadamard. The bottom wire is there only to be discarded: that makes the circuit a quantum process, which does not see global phases, as Prop. 9.99 needs. Verify in the Dirac editor with `\\rho \\mapsto H \\rho H`.\n- (b) Is there a choice of the three angles in which one of them is 0? Why can a gate never need more than three?\n- (c) Answer the question below about Theorem 12.14.",
+  "done": "The circuit is ρ ↦ HρH, built from three phase gates, and (c) is answered.",
+  "book": "textbook/ch12.html#ex-12-4",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "H from phases",
+    "equals": "\\rho \\mapsto H \\rho H",
+    "label": "(a) “H from phases” is the Hadamard, as a quantum process"
+   },
+   {
+    "kind": "diagram",
+    "doc": "H from phases · diagram",
+    "equals": "\\rho \\mapsto H \\rho H",
+    "nodes": {
+     "hadamard": []
+    },
+    "label": "(a) … and it is built from phase gates, with no H gate"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) What universality needs",
+    "question": "Theorem 12.14 says every n-qubit unitary can be built from phase gates and one more gate. Which, and why can’t one-qubit gates alone do it?",
+    "options": [
+     "H: one-qubit gates are enough",
+     "CNOT: gates on one qubit each can never entangle, and most unitaries do",
+     "SWAP: it lets one-qubit gates reach every wire",
+     "Measurement"
+    ],
+    "answer": 1,
+    "explain": "Gates that each act on one wire make a product of one-wire gates, which sends product states to product states. CNOT (or CZ) entangles, and with the phases it is enough (PQP §12.1.3, Thm 12.14).",
+    "why": [
+     "H is one of the one-qubit gates (and itself made of phases, as in (a)).",
+     null,
+     "A swap of product states is still a product state: no entanglement.",
+     "Theorem 12.14 is about unitaries, which a measurement is not."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(b) a zero angle, and why three"
+  ]
+ }
+}

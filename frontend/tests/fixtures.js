@@ -2075,9 +2075,14 @@ log('\n=== X6: Every textbook exercise starter opens, and its goals are true ===
     if (!wb.exercise || wb.exercise.number !== item.exercise.number || !wb.exercise.statement) bad.push(item.id + ' (no exercise)');
     for (const p of DocumentStore.list('proof')) if (p.goal) {
       goals++;
-      // a strict claim, a contradiction or a witness is not true by numbers — only unsolved at the start
+      // a strict claim, a contradiction or a witness is not true by numbers — only unsolved at the start.
+      // A chain may hold a deliberate mistake for the student to find ("Find the mistake"), so what must
+      // be true is the claim: its first diagram against its last.
       const byNumbers = !p.strict && p.form === 'equation' && !p.hypotheses.length;
-      if ((byNumbers && p.checkAll().status !== 'ok') || p.goalStatus().solved) bad.push(`${item.id}: ${p.name}`);
+      const st = p.steps, rel = st.slice(1).some(x => x.relation === '≈') ? '≈' : '=';
+      const claimTrue = () => p.checkAll().status === 'ok'
+        || checkStep(st[0].diagram.toIR(), st[st.length - 1].diagram.toIR(), rel, { assumptions: p.assumptions || {} }).status === 'ok';
+      if ((byNumbers && !claimTrue()) || p.goalStatus().solved) bad.push(`${item.id}: ${p.name}`);
     }
   }
   assert(list.length >= 10 && goals >= 2 && !bad.length, `${list.length} exercise starters; ${goals} goals, each true and not yet solved${bad.length ? '; bad: ' + bad.join(', ') : ''}`);
@@ -3508,6 +3513,15 @@ log('\n=== SUM: Weighted sums of circuits and diagrams (mix / superpose) ===');
   const bad = sum('mix', [[z0, '1/2'], [two, '1/2']]);
   assert(!bad.check().ok && /same type/.test(bad.check().problems.join()), 'One qubit and two qubits cannot be added: ' + bad.check().problems[0]);
   const meas = st('measured +', '+', c => c.setCell(0, 0, { gate: 'measure' }));
+  const gate = DocumentStore.add(new CircuitDocument('rot', 1)); gate.setCell(0, 0, { gate: 'Z' });
+  const og = sum('mix', [[z0, '1/2'], [gate, '1/2']]);
+  assert(!og.check().ok && og.check().hints.some(h => h.kind === 'open-inputs' && /input states/.test(h.text)), 'A circuit with an open input is a process: the hint says to give it input states');
+  const tm = DocumentStore.add(new CircuitDocument('T on minus', 1)); tm.setInput(0, '-'); tm.setCell(0, 0, { gate: 'T' });
+  const withOps = sum('mix', [[z0, '1/2'], [tm, '1/2']]);
+  const fam = withOps.generateDirac().familiar.latex;
+  const ev = withOps.evaluate();
+  assert(/T\\,\|-\\rangle\\langle -\|\\,T\^\\dagger/.test(fam) && Tensor.equal(evalDirac(parseDirac(fam)), densityOf(ev.tensor, ev.kinds.out), 1e-9),
+    'A term T|−⟩ is written T|−⟩⟨−|T† (not two copies run together), and the formula is ρ: ' + fam);
   const qm = sum('superpose', [[z0, '1/2'], [meas, '1/2']]);
   assert(!qm.check().ok, 'A pure state and a measured (classical) one: not the same type');
   const meas0 = st('measured 0', '0', c => c.setCell(0, 0, { gate: 'measure' }));
@@ -3679,6 +3693,23 @@ log('\n=== WS: Workspaces (ready-made layouts) ===');
   applyWorkspace(ex, 'diagrams');
   assert(specHas(ex.spec, 'Exercise Area') && specHas(ex.spec, 'Diagram Editor'), 'An exercise keeps its Exercise Area beside the workspace');
   assert(leaves(ex.spec).find(l => l.editorType === 'Diagram Editor').state.docId === derivedDiagram(c1).id, 'Diagrams, with no diagram of your own: the circuit’s diagram');
+  DocumentStore.clear();
+}
+
+log('\n=== HYPBY: A hypothesis that follows from another by a cited result ===');
+{
+  DocumentStore.clear();
+  const pr = DocumentStore.add(new ProofDocument('cited'));
+  pr.setForm && pr.setForm('contradiction');
+  const d = n => { const x = new DiagramDocument(n); const w = new DiagramNode(NT.IDENTITY, 200, 200); x.nodes.set(w.id, w); return x; };
+  pr.addHypothesis(d('a'), d('b'), { given: true });
+  const h3 = pr.addHypothesis(d('c'), d('e'), { given: true, by: 'from H1, by PQP Prop. 6.80' });
+  const back = ProofDocument.fromJSON(JSON.parse(JSON.stringify(pr.toJSON())), new Map(DocumentStore.list('diagram').map(x => [x.id, x])));
+  assert(back.hypotheses.find(h => h.id === h3).by === 'from H1, by PQP Prop. 6.80' && !back.hypotheses[0].by, 'A hypothesis’s source is saved with the proof, and only on the one that has it');
+  if (pr.form === 'contradiction') {
+    const msg = pr._contradictionStatus().message;
+    assert(/from H1 \(and H2, which follows from it\)/.test(msg), 'The summary names only what is supposed: ' + msg);
+  }
   DocumentStore.clear();
 }
 

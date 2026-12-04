@@ -1,0 +1,356 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "8.1 Copying basis states",
+ "description": "A basis state copies through the copy spider; |+⟩ does not (Thm 8.18).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 2,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-925",
+   "data": {
+    "name": "i is copied step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-152",
+    "nodes": [
+     {
+      "id": "node-3503",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3504",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        false,
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2282",
+      "fromNodeId": "node-3503",
+      "fromPort": 0,
+      "toNodeId": "node-3504",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-927",
+   "data": {
+    "name": "i is copied step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-152",
+    "nodes": [
+     {
+      "id": "node-3507",
+      "typeKey": "state",
+      "x": 170,
+      "y": 250,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3508",
+      "typeKey": "state",
+      "x": 230,
+      "y": 250,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-933",
+   "data": {
+    "name": "Is + copied? step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-153",
+    "nodes": [
+     {
+      "id": "node-3519",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "+",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3520",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        false,
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2286",
+      "fromNodeId": "node-3519",
+      "fromPort": 0,
+      "toNodeId": "node-3520",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-152",
+   "data": {
+    "name": "i is copied",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-925",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-927",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "equation",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-925",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-927",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "forAll": [
+     "i"
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-153",
+   "data": {
+    "name": "Is + copied?",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-933",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "witness",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-933",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-152",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {}
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp08-ex01",
+  "chapter": 8,
+  "number": "8.1",
+  "title": "Copying basis states",
+  "level": 1,
+  "statement": "PQP Definition 8.17: the **copy** spider is $\\sum_i |ii\\rangle\\langle i|$, a white dot with one thin input and two thin outputs. It copies basis states, equation (8.21); Theorem 8.18 says the non-zero states it copies are exactly the basis states.\n\n- (a) Prove (8.21) in the proof **i is copied**: it is checked for i = 0 and i = 1 at once (for all i). Add a step between the given ends, drawn by hand (＋ Step, then edit the copy), and name its rule.\n- (b) In the proof **Is + copied?**, D₁ is |+⟩ fed into the copy spider. Add D₂, two |+⟩ side by side, and set the relation to ≠: a counterexample.\n- (c) Generate the Dirac form of D₁ in (b), and answer the questions below.",
+  "done": "Both proofs are solved and the questions answered.",
+  "book": "textbook/ch08.html#ex-8-1",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "i is copied",
+    "label": "(a) The basis state i copies, for every i"
+   },
+   {
+    "kind": "goal",
+    "proof": "Is + copied?",
+    "label": "(b) |+⟩ is not copied: a counterexample"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) What copying |+⟩ gives",
+    "question": "What does the copy spider make from |+⟩ = (|0⟩ + |1⟩)/√2?",
+    "options": [
+     "|+⟩ ⊗ |+⟩",
+     "(|00⟩ + |11⟩)/√2, the Bell state: a superposition of two copies of each basis state",
+     "|0⟩ ⊗ |0⟩",
+     "Nothing: copy is zero on |+⟩"
+    ],
+    "answer": 1,
+    "explain": "Copy is linear, so it copies |0⟩ and |1⟩ separately and adds: (|00⟩ + |11⟩)/√2. That is entangled, and not |+⟩ ⊗ |+⟩.",
+    "why": [
+     "That is what a cloner would give; D₁ ≠ D₂ in (b) says copy does not.",
+     null,
+     "Only |0⟩ copies to that.",
+     "Generate D₁’s formula: it is not zero."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(c) Why only basis states",
+    "question": "PQP’s proof of Theorem 8.18 uses that copy is an isometry (8.22). Why does that rule out copying any normalised state other than a basis state?",
+    "options": [
+     "Because an isometry cannot change the norm.",
+     "Because copy is not linear on superpositions.",
+     "An isometry can clone two normalised states only if they are equal or orthogonal (Thm 4.85); a state copied as well as every basis state would have to be orthogonal to all of them, so it would be 0.",
+     "Because |+⟩ is not normalised."
+    ],
+    "answer": 2,
+    "explain": "Copying is an isometry, and isometries clone only orthogonal (or equal) states. A non-zero state orthogonal to a whole basis does not exist.",
+    "why": [
+     "True of isometries, but it does not say which states can be copied.",
+     "Copy is a linear map: that is exactly why it cannot copy superpositions.",
+     null,
+     "|+⟩ is normalised."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

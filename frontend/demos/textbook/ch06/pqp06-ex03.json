@@ -1,0 +1,148 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.3 Half a Bell state",
+ "description": "Discard one half of the doubled Bell state: the maximally mixed state ½·1 (Def. 6.34).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-502",
+   "data": {
+    "name": "Half a Bell state",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-502",
+       "orientation": "pqp"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "doc-502",
+         "autoGenerate": false
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-502"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex03",
+  "chapter": 6,
+  "number": "6.3",
+  "title": "Half a Bell state",
+  "level": 1,
+  "statement": "PQP Definition 6.34 and p. 309: what is left when one half of a Bell state is discarded is the **maximally mixed state**. The doubled Bell state is the thick cup times a number (PQP p. 294).\n\n- (a) In **Half a Bell state**, build the normalised doubled Bell state and discard its left half with ⏚. Choose the number with care: a thin number in a doubled diagram counts as it is, a thick one is doubled.\n- (b) Write its density operator in the Dirac Formula Editor (Familiar form; write fractions as `\\frac{1}{2}`) and Verify it.\n- (c) Find it in the Numbers Editor’s Bloch ball, and answer the questions below.",
+  "done": "The diagram is half a Bell state, discarded, and equals ½·1; your formula for it verifies.",
+  "book": "textbook/ch06.html#ex-6-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Half a Bell state",
+    "equals": "\\frac{1}{2} I",
+    "nodes": {
+     "cup": [
+      ""
+     ],
+     "discard": [
+      ""
+     ]
+    },
+    "label": "(a) “Half a Bell state” is the doubled cup, one leg discarded, and is ½·1"
+   },
+   {
+    "kind": "formula",
+    "doc": "Half a Bell state",
+    "label": "(b) A formula of yours for it verifies"
+   },
+   {
+    "kind": "choice",
+    "id": "where",
+    "label": "(c) Where it is in the Bloch ball",
+    "question": "Where is this state in the Bloch ball?",
+    "options": [
+     "On the surface, at the north pole",
+     "At the centre",
+     "On the surface, on the equator",
+     "Halfway between the centre and the surface"
+    ],
+    "answer": 1,
+    "explain": "Its Bloch vector has length 0: it has no bias towards any pure state (PQP p. 334, (6.46)).",
+    "why": [
+     "That is |0⟩, a pure state; this one is mixed.",
+     null,
+     "The equator’s surface holds pure states like |+⟩; this one is mixed.",
+     "Its Bloch vector has length 0, not ½: look at the bar under the ball."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "side",
+    "label": "(c) Which half",
+    "question": "Would discarding the other half of the Bell state give anything different?",
+    "options": [
+     "Yes: the other half gives |0⟩⟨0|",
+     "Yes: the other half gives a pure state",
+     "No: it is ½·1 again",
+     "It cannot be done: only the left half can be discarded"
+    ],
+    "answer": 2,
+    "explain": "The cup is symmetric, so either reduced state of the Bell state is maximally mixed. By Prop. 6.33 neither can be pure, because the Bell state is entangled.",
+    "why": [
+     "Try it: move the ⏚ to the other leg.",
+     "Prop. 6.33: a reduced state of a pure state is pure only if the state is separable, and the Bell state is not.",
+     null,
+     "Either leg can be discarded."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

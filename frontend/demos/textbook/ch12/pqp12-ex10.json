@@ -1,0 +1,382 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.10 Two measurements: X(β) after Z(α)",
+ "description": "A line of three, two Xα-measurements and feed-forward: Z(α), then X(β), for every α and β (12.34)–(12.35).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-195",
+   "data": {
+    "name": "Two steps",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "+",
+     "+"
+    ],
+    "outputs": [
+     "discard",
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "Z"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "Z"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1760",
+   "data": {
+    "name": "Two steps · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-195",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7899",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7900",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7901",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7902",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7903",
+      "typeKey": "hadamard",
+      "x": 175,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7904",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7905",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7906",
+      "typeKey": "hadamard",
+      "x": 285,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7907",
+      "typeKey": "discard",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7908",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5614",
+      "fromNodeId": "node-7899",
+      "fromPort": 0,
+      "toNodeId": "node-7902",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5615",
+      "fromNodeId": "node-7901",
+      "fromPort": 1,
+      "toNodeId": "node-7903",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5616",
+      "fromNodeId": "node-7903",
+      "fromPort": 0,
+      "toNodeId": "node-7902",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5617",
+      "fromNodeId": "node-7902",
+      "fromPort": 0,
+      "toNodeId": "node-7904",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5618",
+      "fromNodeId": "node-7900",
+      "fromPort": 0,
+      "toNodeId": "node-7905",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5619",
+      "fromNodeId": "node-7904",
+      "fromPort": 1,
+      "toNodeId": "node-7906",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5620",
+      "fromNodeId": "node-7906",
+      "fromPort": 0,
+      "toNodeId": "node-7905",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5621",
+      "fromNodeId": "node-7901",
+      "fromPort": 0,
+      "toNodeId": "node-7907",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5622",
+      "fromNodeId": "node-7904",
+      "fromPort": 0,
+      "toNodeId": "node-7908",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-195"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Amplitude Viewer",
+        "state": {
+         "docId": "circ-195"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-195",
+         "autoGenerate": false
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp12-ex10",
+  "chapter": 12,
+  "number": "12.10",
+  "title": "Two measurements: X(β) after Z(α)",
+  "level": 3,
+  "statement": "Chain two steps of the previous exercise on a graph state on a line of three: q0 is the input, q1 and q2 start in $|+\\rangle$, and CZs join q0–q1 and q1–q2 (already in the circuit **Two steps**). Measuring q0 with angle α and q1 with angle β should leave $X(\\beta)\\,Z(\\alpha)$ on q2: H Z(α) from the first step, H Z(β) from the second, and $H Z(\\beta) H = X(\\beta)$. (PQP (12.32) does three steps and gets a whole Euler decomposition.)\n\n- (a) Add the two Xα-measurements, with phases **α** and **β**, and corrections controlled by the outcomes, so that the circuit is $\\rho \\mapsto X(\\beta) Z(\\alpha)\\, \\rho\\, (X(\\beta) Z(\\alpha))^\\dagger$ for every α and β. Careful: q1 is already joined to q2 when you correct it. Where does PQP (12.34) say an error on the first qubit ends up?\n- (b) Answer the question below.\n- (c) PQP p. 791 corrects the first error differently, by changing the *angle* of the second measurement. Which angle replaces β?",
+  "done": "The circuit is X(β) Z(α) as a channel, checked for random α and β, and (b) is answered.",
+  "book": "textbook/ch12.html#ex-12-10",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Two steps",
+    "equals": "\\rho \\mapsto (|+\\rangle\\langle +| + e^{i\\beta}|-\\rangle\\langle -|) (|0\\rangle\\langle 0| + e^{i\\alpha}|1\\rangle\\langle 1|) \\rho ((|+\\rangle\\langle +| + e^{i\\beta}|-\\rangle\\langle -|) (|0\\rangle\\langle 0| + e^{i\\alpha}|1\\rangle\\langle 1|))^\\dagger",
+    "label": "(a) “Two steps” is X(β) ∘ Z(α), deterministically, for every α and β"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) Where the first error goes",
+    "question": "Outcome 1 on q0 puts an X on q1 (the previous exercise). Why is an X on q1 not enough to correct it here?",
+    "options": [
+     "It is enough",
+     "q1 is joined to q2 by a CZ, and an X pushed through a CZ comes out as an X on its own wire and a Z on the other: the π error spreads to q2 (PQP (12.34))",
+     "Because q1 is measured later",
+     "Because X and Z commute"
+    ],
+    "answer": 1,
+    "explain": "CZ (X ⊗ 1) = (X ⊗ Z) CZ. In spiders: the red π copies through the green spider of the edge and, through the H, turns green on the next qubit. So the first outcome controls an X on q1 and a Z on q2 (PQP (12.35)).",
+    "why": [
+     "Try it: the check fails with only an X on q1.",
+     null,
+     "Measuring q1 later is the reason a correction there can be folded into its angle (p. 791), not the reason it spreads.",
+     "They anticommute: XZ = −ZX."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(c) the adapted angle"
+  ]
+ }
+}

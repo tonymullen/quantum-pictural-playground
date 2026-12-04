@@ -52,6 +52,21 @@ export default class DiagramToolbar {
     utilGroup.appendChild(deleteBtn);
 
     this.el.appendChild(utilGroup);
+
+    // On a touch screen (css/touch.css shows .touch-only): what the keyboard does elsewhere
+    if (callbacks.undo) {
+      const touch = this._group(); touch.classList.add('touch-only');
+      const tb = (text, title, fn) => { const b = document.createElement('button'); b.className = 'diagram-tool-btn touch-only'; b.textContent = text; b.title = title; b.addEventListener('click', fn); touch.appendChild(b); return b; };
+      tb('↶', 'Undo', () => callbacks.undo());
+      tb('↷', 'Redo', () => callbacks.redo());
+      const more = tb('⊕', 'Select more: while on, a tap adds to the selection (or takes away), like Shift-click', () => {
+        more.classList.toggle('active', callbacks.selectMore());
+      });
+      this.selectMoreBtn = more;
+      tb('▣', 'Select everything', () => callbacks.selectAll());
+      tb('⤢', 'Frame: fit the selection (or everything) in view', () => callbacks.frame());
+      this.el.appendChild(touch);
+    }
     this._editTitles = new Map([...this.el.querySelectorAll('[data-edits]')].map(b => [b, b.title]));
     containerEl.appendChild(this.el);
   }

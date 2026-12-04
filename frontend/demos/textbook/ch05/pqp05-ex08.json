@@ -6,12 +6,13 @@
  "summary": {
   "circuits": 1,
   "diagrams": 1,
-  "proofs": 0
+  "proofs": 0,
+  "sums": 0
  },
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-14",
+   "id": "circ-15",
    "data": {
     "name": "Toffoli",
     "nQubits": 3,
@@ -34,7 +35,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-395",
+   "id": "doc-427",
    "data": {
     "name": "COPY then XOR",
     "tensorOrder": "big-endian",
@@ -47,16 +48,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-396",
+   "id": "doc-428",
    "data": {
     "name": "Toffoli · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-14",
+    "derivedFrom": "circ-15",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1264",
+      "id": "node-1424",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -70,7 +71,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1265",
+      "id": "node-1425",
       "typeKey": "identity",
       "x": 230,
       "y": 520,
@@ -84,7 +85,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1266",
+      "id": "node-1426",
       "typeKey": "identity",
       "x": 340,
       "y": 520,
@@ -121,7 +122,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-395",
+       "docId": "doc-427",
        "orientation": "pqp"
       }
      },
@@ -129,7 +130,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "doc-395",
+       "docId": "doc-427",
        "autoGenerate": false
       }
      }

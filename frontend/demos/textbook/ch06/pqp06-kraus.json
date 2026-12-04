@@ -1,0 +1,335 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.3 Kraus, Stinespring and mixing",
+ "description": "PQP §6.2.6–6.2.7: the dephasing channel ρ ↦ ½ρ + ½ZρZ two ways — as a mix of “do nothing” and Z in the Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), and as a unitary on the qubit and an environment qubit that is then discarded (Stinespring, Cor. 6.63). The Numbers Editor and the Dirac editor show they agree.",
+ "summary": {
+  "circuits": 3,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-19",
+   "data": {
+    "name": "Dephasing, as Stinespring",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "+"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "Z"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-20",
+   "data": {
+    "name": "Do nothing",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-21",
+   "data": {
+    "name": "Z",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "Z"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-474",
+   "data": {
+    "name": "Dephasing, as Stinespring · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-19",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1557",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1558",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1559",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1560",
+      "typeKey": "hadamard",
+      "x": 175,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1561",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1030",
+      "fromNodeId": "node-1557",
+      "fromPort": 0,
+      "toNodeId": "node-1558",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1031",
+      "fromNodeId": "node-1558",
+      "fromPort": 1,
+      "toNodeId": "node-1560",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1032",
+      "fromNodeId": "node-1560",
+      "fromPort": 0,
+      "toNodeId": "node-1559",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1033",
+      "fromNodeId": "node-1558",
+      "fromPort": 0,
+      "toNodeId": "node-1561",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-475",
+   "data": {
+    "name": "Do nothing · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-20",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1562",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-476",
+   "data": {
+    "name": "Z · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-21",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1563",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-0",
+   "data": {
+    "name": "Dephasing, as a mix",
+    "mode": "mix",
+    "terms": [
+     {
+      "ref": "circ-20",
+      "weight": "1/2"
+     },
+     {
+      "ref": "circ-21",
+      "weight": "1/2"
+     }
+    ],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Mix & Superpose Editor",
+      "state": {
+       "docId": "sum-0"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "sum-0"
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-19"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "circ-19"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

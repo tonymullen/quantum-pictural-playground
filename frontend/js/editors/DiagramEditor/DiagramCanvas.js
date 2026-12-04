@@ -37,7 +37,9 @@ import Highlight from '../../core/Highlight.js';
 // Handle sizes are in SCREEN pixels (converted with px()), so ports, wires and
 // the + handle stay grabbable however far the view is zoomed out.
 const PORT_HIT_R = 9;     // screen-px radius for grabbing a port handle
-const DRAG_THRESHOLD = 3; // screen px before a press becomes a drag
+// On a touch screen a finger needs about twice the room: hit areas (not drawings) grow by this much (css/touch.css)
+const TOUCH_SCALE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 2 : 1;
+const DRAG_THRESHOLD = 3 * TOUCH_SCALE; // screen px before a press becomes a drag (a fingertip wobbles more)
 const LEG_HANDLE_R = 7;   // screen-px radius of a spider's "+ new leg" handle
 const NODE_CORE = 0.55;   // the inner part of a node always grabs the node, not a port
 const PLUG_R = 18;        // screen-px: a dropped node's free port this close to a fitting one is wired to it
@@ -440,7 +442,7 @@ export default class DiagramCanvas {
   }
 
   _slideHandleAt(wx, wy) {
-    const r = this.px(LEG_HANDLE_R + 2);
+    const r = this.px((LEG_HANDLE_R + 2) * TOUCH_SCALE);
     return this._slideHandles().find(h => (wx - h.x) ** 2 + (wy - h.y) ** 2 <= r * r) || null;
   }
 
@@ -1038,7 +1040,7 @@ export default class DiagramCanvas {
   /** Nearest port handle within PORT_HIT_R (optionally only one direction). */
   _portAt(wx, wy, dirOnly = null) {
     if (this._nodeCoreAt(wx, wy)) return null;   // the middle of a node grabs the node
-    let best = null, bestD = this.px(PORT_HIT_R) ** 2;
+    let best = null, bestD = this.px(PORT_HIT_R * TOUCH_SCALE) ** 2;
     for (const node of this.nodes.values()) {
       for (const dir of ['in', 'out']) {
         if (dirOnly && dir !== dirOnly) continue;
@@ -1073,7 +1075,7 @@ export default class DiagramCanvas {
   _legHandleAt(wx, wy) {
     for (const n of this._legHandleNodes()) {
       const p = this._legHandlePos(n);
-      if ((wx - p.x) ** 2 + (wy - p.y) ** 2 <= this.px(LEG_HANDLE_R + 2) ** 2) return n;
+      if ((wx - p.x) ** 2 + (wy - p.y) ** 2 <= this.px((LEG_HANDLE_R + 2) * TOUCH_SCALE) ** 2) return n;
     }
     return null;
   }
@@ -1178,6 +1180,12 @@ export default class DiagramCanvas {
   }
 
   /** A: select every piece, or, when every piece already is, select nothing. */
+  /** Select every node (⌘A, or the ▣ button on a touch screen). */
+  selectAll() {
+    for (const n of this.nodes.values()) n.selected = true;
+    this.draw(); this._selectionChanged();
+  }
+
   toggleSelectAll() {
     const all = [...this.nodes.values()];
     if (!all.length) return;
@@ -1197,10 +1205,16 @@ export default class DiagramCanvas {
 
   _bindEvents() {
     const c = this.canvas;
-    c.addEventListener('mousedown', e => this._onMouseDown(e));
-    window.addEventListener('mousemove', this._mm = e => this._onMouseMove(e));
-    window.addEventListener('mouseup', this._mu = e => this._onMouseUp(e));
+    // Fingers: one drags as a mouse does; two pan (their midpoint) and pinch-zoom (their spread)
+    this._touches = new Map();
+    c.addEventListener('pointerdown', e => { this._lpFired = false; if (!this._touchDown(e)) { this._onMouseDown(e); this._armLongPress(e); } });
+    window.addEventListener('pointermove', this._mm = e => { this._checkLongPress(e); if (!this._touchMove(e)) this._onMouseMove(e); });
+    window.addEventListener('pointerup', this._mu = e => { const tap = this._endLongPress(e); if (!this._touchUp(e)) { this._onMouseUp(e); if (tap) this._tapHover(e); } }); window.addEventListener('pointercancel', this._mu);
     c.addEventListener('mouseleave', () => { this._emitHover(null); if (!this.gesture) { this.hover = null; this.draw(); } });
+    // After a long press has opened a label, the finger's release still sends a mouse-down and a
+    // click to the canvas (compatibility events), which would pull the focus off the label
+    c.addEventListener('mousedown', e => { if (this._lpFired) e.preventDefault(); });
+    c.addEventListener('click', e => { if (this._lpFired) { this._lpFired = false; e.stopPropagation(); } });
     c.addEventListener('wheel', e => this._onWheel(e), { passive: false });
     c.addEventListener('dblclick', e => this._onDblClick(e));
     c.addEventListener('contextmenu', e => e.preventDefault());
@@ -1603,7 +1617,7 @@ export default class DiagramCanvas {
     cancel.title = 'Leave the diagram as it was (Esc)';
     cancel.addEventListener('click', () => this.cancelPullTaut());
     bar.append(label, play, range, apply, cancel);
-    bar.addEventListener('mousedown', e => e.stopPropagation());
+    bar.addEventListener('pointerdown', e => e.stopPropagation());
     this.wrapEl.appendChild(bar);
   }
 
@@ -1636,6 +1650,7 @@ export default class DiagramCanvas {
   }
 
   _onMouseDown(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     this._stopAnimation();
     if (this._taut) return;                    // the preview is not editable
     // preventScroll: focusing must not scroll an ancestor (that would move the
@@ -1683,7 +1698,7 @@ export default class DiagramCanvas {
     // 2. Node → select, and get ready to move the selection
     const node = this._nodeAt(x, y);
     if (node) {
-      if (e.shiftKey) node.selected = !node.selected;
+      if (e.shiftKey || this.addMode) node.selected = !node.selected;
       else if (!node.selected) { this._deselectAll(); node.selected = true; }
       const origins = new Map();
       for (const n of this.nodes.values()) if (n.selected) origins.set(n, { x: n.x, y: n.y });
@@ -1696,19 +1711,20 @@ export default class DiagramCanvas {
     // 3. Wire → select
     const wire = this._wireAt(x, y);
     if (wire) {
-      if (e.shiftKey) wire.selected = !wire.selected;
+      if (e.shiftKey || this.addMode) wire.selected = !wire.selected;
       else { this._deselectAll(); wire.selected = true; }
       this.draw(); this._selectionChanged();
       return;
     }
 
     // 4. Empty space → box select
-    if (!e.shiftKey) this._deselectAll();
+    if (!e.shiftKey && !this.addMode) this._deselectAll();
     this.gesture = { kind: 'rect', x1: sx, y1: sy, x2: sx, y2: sy };
     this.draw(); this._selectionChanged();
   }
 
   _onMouseMove(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     const { sx, sy, x, y } = this._eventPos(e);
     const g = this.gesture;
     if (e.target === this.canvas) this._pointer = { x, y };
@@ -1760,6 +1776,7 @@ export default class DiagramCanvas {
   }
 
   _onMouseUp(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     const g = this.gesture;
     if (!g) return;
     this.gesture = null;
@@ -1778,7 +1795,7 @@ export default class DiagramCanvas {
         this._commit();
       }
     } else if (g.kind === 'wire') {
-      if (g.pressed && !g.moved) this._clickPort(g.pressed, e.shiftKey);
+      if (g.pressed && !g.moved) this._clickPort(g.pressed, e.shiftKey || this.addMode);
       else this._finishWire(g);
     } else if (g.kind === 'rect') {
       const x1 = Math.min(g.x1, g.x2), y1 = Math.min(g.y1, g.y2);
@@ -1865,6 +1882,90 @@ export default class DiagramCanvas {
     this._commit();
   }
 
+  /* ---- Two fingers: pan and pinch-zoom (true = handled here) ---- */
+
+  _touchDown(e) {
+    if (e.pointerType !== 'touch') return false;
+    this._touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this._touches.size < 2) return false;
+    // a second finger: whatever the first one started is dropped, and the two move the view
+    if (this.gesture) { this.gesture = null; this.draw(); }
+    this._pinch = this._pinchState();
+    return true;
+  }
+
+  _touchMove(e) {
+    if (e.pointerType !== 'touch' || !this._touches.has(e.pointerId)) return false;
+    this._touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!this._pinch) return false;
+    const now = this._pinchState();
+    if (!now) return true;
+    const rect = this.canvas.getBoundingClientRect();
+    const px = now.cx - rect.left, py = now.cy - rect.top;
+    const nz = Math.max(0.1, Math.min(5, this.zoom * (now.d / Math.max(1, this._pinch.d))));
+    // zoom about the fingers' midpoint, then follow the midpoint
+    this.panX = px - (px - this.panX) * (nz / this.zoom) + (now.cx - this._pinch.cx);
+    this.panY = py - (py - this.panY) * (nz / this.zoom) + (now.cy - this._pinch.cy);
+    this.zoom = nz;
+    this._fitted = false;
+    this._pinch = now;
+    this.draw();
+    return true;
+  }
+
+  _touchUp(e) {
+    if (e.pointerType !== 'touch') return false;
+    this._touches.delete(e.pointerId);
+    if (!this._pinch) return false;
+    if (this._touches.size < 2) this._pinch = null;
+    return true;                       // the end of a pinch is not the end of a drag
+  }
+
+  /*
+   * A finger has no hover and no double-click. A long press (half a second,
+   * barely moving) does what a double-click does: edit the piece's label.
+   * A tap on a piece shows what hovering shows: its term in a linked formula.
+   */
+  _armLongPress(e) {
+    if (e.pointerType !== 'touch' || this._touches.size > 1) return;
+    clearTimeout(this._lp && this._lp.timer);
+    const lp = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    lp.timer = setTimeout(() => {
+      if (this._lp !== lp || lp.moved || this._pinch) return;
+      this._lp = null;
+      this.gesture = null;                                   // the press was not a drag
+      this._lpFired = true;                                  // its release must not take the focus back (below)
+      this._onDblClick({ clientX: lp.x, clientY: lp.y });
+    }, 550);
+    this._lp = lp;
+  }
+
+  _checkLongPress(e) {
+    const lp = this._lp;
+    if (lp && e.pointerId === lp.id && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 8) { lp.moved = true; clearTimeout(lp.timer); }
+  }
+
+  /** The press ends; true if it was a short tap with a finger. */
+  _endLongPress(e) {
+    const lp = this._lp;
+    if (!lp || e.pointerId !== lp.id) return false;
+    clearTimeout(lp.timer); this._lp = null;
+    return e.type === 'pointerup' && !lp.moved;
+  }
+
+  _tapHover(e) {
+    const { x, y } = this._eventPos(e);
+    const node = this._nodeAt(x, y);
+    this._emitHover(node || null);
+  }
+
+  /** The two fingers' midpoint and spread. */
+  _pinchState() {
+    const [a, b] = [...this._touches.values()];
+    if (!a || !b) return null;
+    return { cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+  }
+
   _onWheel(e) {
     e.preventDefault();
     this._fitted = false;
@@ -1882,8 +1983,8 @@ export default class DiagramCanvas {
     const sx = e.clientX, sy = e.clientY;
     const opx = this.panX, opy = this.panY;
     const mv = ev => { this.panX = opx + (ev.clientX - sx); this.panY = opy + (ev.clientY - sy); this.draw(); };
-    const up = () => { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); };
-    document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+    const up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); };
+    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
   }
 
   _onDblClick(e) {
@@ -1918,11 +2019,7 @@ export default class DiagramCanvas {
         for (const [n, o] of this.gesture.origins) { n.x = o.x; n.y = o.y; }
       this.gesture = null; this.draw();
     }
-    else if (e.key === 'a' && mod) {
-      e.preventDefault();
-      for (const n of this.nodes.values()) n.selected = true;
-      this.draw(); this._selectionChanged();
-    }
+    else if (e.key === 'a' && mod) { e.preventDefault(); this.selectAll(); }
     else if ((e.key === 'a' || e.key === 'A') && !mod && !e.altKey) { e.preventDefault(); this.toggleSelectAll(); }
     else if ((e.key === 'm' || e.key === 'M') && !mod && !e.altKey) { e.preventDefault(); this.mergeWirePieces(); }
     else if ((e.key === 'f' || e.key === 'F') && !mod && !e.altKey) { e.preventDefault(); this.frameSelection(); }
@@ -2029,8 +2126,8 @@ export default class DiagramCanvas {
     if (this._offHighlight) this._offHighlight();
     if (this._ro) this._ro.disconnect();
     this.doc.offChange(this._onDocChange);
-    window.removeEventListener('mousemove', this._mm);
-    window.removeEventListener('mouseup', this._mu);
+    window.removeEventListener('pointermove', this._mm);
+    window.removeEventListener('pointerup', this._mu); window.removeEventListener('pointercancel', this._mu);
     this.wrapEl.remove();
   }
 }

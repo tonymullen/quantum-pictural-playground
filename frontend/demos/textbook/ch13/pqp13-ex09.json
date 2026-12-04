@@ -1,0 +1,495 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.9 Exploding spiders",
+ "description": "A spider loop is a wire; an anti-spider loop falls apart, and a double loop is zero (13.41, 13.44).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 4,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1874",
+   "data": {
+    "name": "Anti-spiders",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8405",
+      "typeKey": "morphism",
+      "x": 80,
+      "y": 300,
+      "label": "A",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 2,
+       "d": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8406",
+      "typeKey": "morphism",
+      "x": 180,
+      "y": 300,
+      "label": "A",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8407",
+      "typeKey": "morphism",
+      "x": 290,
+      "y": 300,
+      "label": "A",
+      "inputs": 1,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 8,
+       "cols": 2,
+       "d": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8408",
+      "typeKey": "morphism",
+      "x": 400,
+      "y": 300,
+      "label": "A",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 8,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1875",
+   "data": {
+    "name": "Spider loop",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1876",
+   "data": {
+    "name": "Anti-spider loop",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1877",
+   "data": {
+    "name": "Double loop",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1874",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-1874"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "doc-1874"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp13-ex09",
+  "chapter": 13,
+  "number": "13.9",
+  "title": "Exploding spiders",
+  "level": 3,
+  "statement": "PQP §13.3.3: the W class comes from **anti-spiders**, a family like the spiders that fuses along one wire (13.38) but **explodes** when two wires join two of them (13.40). The diagram **Anti-spiders** holds them as boxes labelled A, with the matrices of (13.36): one with one input and two outputs, one with two inputs and one output, one with one input and three outputs, and one with three inputs and one output.\n\n- (a) In **Spider loop**, join a Z spider with one input and two outputs to one with two inputs and one output by both wires. In **Anti-spider loop**, do the same with the two anti-spiders. Compare them, as in (13.41).\n- (b) In **Double loop**, join the one-to-three anti-spider to the three-to-one by all three wires (13.44).\n- (c) Answer the questions below.",
+  "done": "The three loops are built and right, and the questions are answered.",
+  "book": "textbook/ch13.html#ex-13-9",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Spider loop",
+    "equals": "I",
+    "nodes": {
+     "z-spider": [
+      "",
+      ""
+     ]
+    },
+    "label": "(a) “Spider loop” is two Z spiders joined by two wires"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Anti-spider loop",
+    "equals": "2|1\\rangle\\langle 0|",
+    "nodes": {
+     "morphism": [
+      "A",
+      "A"
+     ]
+    },
+    "label": "(a) “Anti-spider loop” is two anti-spiders joined by two wires"
+   },
+   {
+    "kind": "matrix",
+    "doc": "Double loop",
+    "rank": 0,
+    "nodes": {
+     "morphism": [
+      "A",
+      "A"
+     ]
+    },
+    "label": "(b) “Double loop” is two anti-spiders joined by three wires"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(a) What the anti-spider loop is",
+    "question": "The anti-spider loop is 2 |1⟩⟨0|. What kind of process is that?",
+    "options": [
+     "A plain wire, as for spiders.",
+     "Disconnected: an effect ⟨0| followed by a state |1⟩, times 2 — nothing gets through from input to output.",
+     "A unitary.",
+     "Zero."
+    ],
+    "answer": 1,
+    "explain": "It ∘-separates: a state after an effect, the stubs of (13.40) and (13.43), with |1⟩ and ⟨0| as PQP says (p. 848).",
+    "why": [
+     "That is the spider loop. Compare the two matrices.",
+     null,
+     "It has rank 1, so it is not invertible.",
+     "It is not zero: |0⟩ goes to 2|1⟩."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(b) Why the double loop is zero",
+    "question": "Why is the double loop zero (PQP Exercise* 13.51)?",
+    "options": [
+     "Because 2 + 2 = 0.",
+     "Because the anti-spiders are not unitary.",
+     "Fuse along one of the three wires; the other two then make a loop, which separates into a state |1⟩ followed by the effect ⟨0|; and ⟨0|1⟩ = 0.",
+     "Because three wires are too many to draw."
+    ],
+    "answer": 2,
+    "explain": "Explosion leaves stubs ⟨0| and |1⟩ facing each other on the same wire, and that number is 0. A spider double loop would just be a wire.",
+    "why": [
+     "The numbers are complex: 2 + 2 is 4.",
+     "Not being unitary does not make a map zero.",
+     null,
+     "It draws fine: you built it."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q3",
+    "label": "(c) Why W needs anti-spiders",
+    "question": "Why can the W state not be the three-legged state of any spider, white, grey or any other ONB’s (PQP Prop. 13.47)?",
+    "options": [
+     "Because a spider’s three-legged state is Σᵢ |iii⟩ for its ONB, and a local unitary takes that to GHZ: every spider gives the GHZ class.",
+     "Because spiders only have phases 0 and π.",
+     "Because W is not normalised.",
+     "Because spiders cannot have three legs."
+    ],
+    "answer": 0,
+    "explain": "Every spider is the copy map of some ONB (Thm 8.41), so its three-legged state is GHZ in another basis. W is in the other class.",
+    "why": [
+     null,
+     "Spiders can have any phase.",
+     "Normalisation is a number, and SLOCC ignores numbers.",
+     "Spiders can have any number of legs."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

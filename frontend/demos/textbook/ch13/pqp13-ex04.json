@@ -1,0 +1,448 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.4 Majorisation, purity and entropy",
+ "description": "Two mixed states that neither majorises: two measures of impurity disagree about them (Thm 13.25, §13.2.2).",
+ "summary": {
+  "circuits": 3,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 2
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-231",
+   "data": {
+    "name": "|00⟩",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-232",
+   "data": {
+    "name": "|01⟩",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "1"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-233",
+   "data": {
+    "name": "|10⟩",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "1",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1840",
+   "data": {
+    "name": "|00⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-231",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8345",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8346",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8347",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1841",
+   "data": {
+    "name": "|01⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-232",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8348",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8349",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8350",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1842",
+   "data": {
+    "name": "|10⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-233",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8351",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8352",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8353",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-24",
+   "data": {
+    "name": "ρ",
+    "mode": "mix",
+    "terms": [
+     {
+      "ref": "circ-231",
+      "weight": "1/2"
+     },
+     {
+      "ref": "circ-232",
+      "weight": "1/2"
+     }
+    ],
+    "params": {},
+    "record": false
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-25",
+   "data": {
+    "name": "σ",
+    "mode": "mix",
+    "terms": [
+     {
+      "ref": "circ-231",
+      "weight": "3/4"
+     },
+     {
+      "ref": "circ-232",
+      "weight": "1/8"
+     },
+     {
+      "ref": "circ-233",
+      "weight": "1/8"
+     }
+    ],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Mix & Superpose Editor",
+      "state": {
+       "docId": "sum-24"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "sum-24",
+       "stateView": "density"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp13-ex04",
+  "chapter": 13,
+  "number": "13.4",
+  "title": "Majorisation, purity and entropy",
+  "level": 2,
+  "statement": "PQP Theorem 13.25: in purity theory, ρ ≽ ρ′ exactly when the **spectrum** of ρ (its eigenvalues, a probability distribution) **majorises** that of ρ′: sorted in decreasing order, every partial sum of ρ’s is at least ρ′’s, equation (13.5) (Def. 13.16).\n\nThe mixes **ρ** and **σ** are two states of two qubits: ρ = ½|00⟩⟨00| + ½|01⟩⟨01| and σ = ¾|00⟩⟨00| + ⅛|01⟩⟨01| + ⅛|10⟩⟨10|. Both are diagonal, so their spectra are their diagonals.\n\n- (a) Look at both in the Mix & Superpose Editor and the Numbers Editor (Linked to: ρ or σ): their density matrices, rank and purity tr ρ².\n- (b) Compare the spectra by majorisation (PQP p. 818 has the same pair, with three outcomes).\n- (c) Compare them by two numbers: the purity tr ρ², and the von Neumann entropy $S = -\\sum_i p_i \\log_2 p_i$ (§13.2.2). Both are measures in PQP’s sense: neither can get better under a free process. Answer the questions below.",
+  "done": "The questions are answered.",
+  "book": "textbook/ch13.html#ex-13-4",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(b) Majorisation",
+    "question": "Sorted, the spectra are (½, ½, 0, 0) and (¾, ⅛, ⅛, 0). Which holds?",
+    "options": [
+     "ρ ≽ σ only",
+     "σ ≽ ρ only",
+     "both: they are equivalent",
+     "neither"
+    ],
+    "answer": 3,
+    "explain": "First partial sums: ½ < ¾, so ρ does not majorise σ. Second: ½ + ½ = 1 > ¾ + ⅛ = ⅞, so σ does not majorise ρ. They are incomparable.",
+    "why": [
+     "Check the first partial sum: ½ against ¾.",
+     "Check the second partial sum: 1 against ⅞.",
+     "Equivalent spectra would be rearrangements of each other.",
+     null
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) Purity tr ρ²",
+    "question": "Which has the larger purity tr ρ² (the Numbers Editor shows it)?",
+    "options": [
+     "ρ, with ½",
+     "σ, with 19/32 ≈ 0.59",
+     "They are equal",
+     "Neither has one: they are not qubits"
+    ],
+    "answer": 1,
+    "explain": "tr ρ² = Σ pᵢ²: ¼ + ¼ = ½ for ρ, and 9/16 + 1/64 + 1/64 = 19/32 for σ.",
+    "why": [
+     "Work out Σ pᵢ² for σ too.",
+     null,
+     "Σ pᵢ² differs: ½ and 19/32.",
+     "tr ρ² is defined for a state of any size."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q3",
+    "label": "(c) Entropy",
+    "question": "Which has the smaller von Neumann entropy (base 2)?",
+    "options": [
+     "ρ, with S = 1",
+     "σ, with S ≈ 0.81",
+     "They are equal",
+     "σ, with S = 0"
+    ],
+    "answer": 0,
+    "explain": "S(ρ) = 2 · ½ · 1 = 1. S(σ) = ¾ log₂(4/3) + 2 · ⅛ · 3 ≈ 0.311 + 0.75 ≈ 1.06.",
+    "why": [
+     null,
+     "Compute −Σ pᵢ log₂ pᵢ for σ: the two ⅛ terms alone give 0.75.",
+     "They differ: 1 and about 1.06.",
+     "Only a pure state has entropy 0."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q4",
+    "label": "(c) What the two numbers prove",
+    "question": "A measure can rule out a conversion (PQP p. 813). From the purity and the entropy alone, what follows (tick all that apply)?",
+    "options": [
+     "ρ cannot be converted into σ: that would raise the purity from ½ to 19/32.",
+     "ρ and σ are equivalent.",
+     "σ cannot be converted into ρ: that would lower the entropy from about 1.06 to 1.",
+     "Nothing: numbers never rule out a conversion."
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "explain": "Each number rules out one direction, which is exactly what majorisation said in (b). No single number can do both, because real numbers are totally ordered and these states are not (§13.1.3).",
+    "why": [
+     null,
+     "Equivalent states have the same value of every measure; these do not.",
+     null,
+     "If M(A) < M(B) for a measure of how good a resource is, A ≽ B is impossible."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(a) reading the two states"
+  ]
+ }
+}

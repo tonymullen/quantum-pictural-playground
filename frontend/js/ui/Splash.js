@@ -3,7 +3,11 @@
  * splash screen). It is only a greeting: moving the mouse, pressing a key or
  * clicking makes it fade away, and the empty workbook underneath is ready.
  *
- *   showSplash({ signedIn, hasServer })
+ * Asked for again (the app bar's title: { onDemand: true }) it comes up over
+ * whatever is open and stays until a click, a tap or a key; that click goes
+ * no further, so it never edits what is underneath.
+ *
+ *   showSplash({ signedIn, hasServer, onDemand })
  */
 const DIAGRAM = `
 <svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true">
@@ -25,10 +29,10 @@ const DIAGRAM = `
   <polygon points="150,128 170,128 160,148 150,135" fill="#4fc1ff" stroke="#e0e0e0" stroke-width="1.5"/>
 </svg>`;
 
-export function showSplash({ signedIn = false, hasServer = false } = {}) {
+export function showSplash({ signedIn = false, hasServer = false, onDemand = false } = {}) {
   if (document.querySelector('.splash')) return;
   const el = document.createElement('div');
-  el.className = 'splash';
+  el.className = onDemand ? 'splash splash-on-demand' : 'splash';
   el.innerHTML = `
     <div class="splash-card" role="dialog" aria-label="Welcome">
       <div class="splash-art">${DIAGRAM}</div>
@@ -39,6 +43,23 @@ export function showSplash({ signedIn = false, hasServer = false } = {}) {
       </div>
     </div>`;
   document.body.appendChild(el);
+
+  if (onDemand) {
+    let gone = false;
+    const close = e => {
+      if (gone) return;
+      if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+      gone = true;
+      if (e.type !== 'keydown' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); }
+      window.removeEventListener('keydown', close, true);
+      el.classList.add('splash-out');
+      setTimeout(() => el.remove(), 300);
+    };
+    el.addEventListener('pointerdown', close);
+    el.addEventListener('click', e => e.stopPropagation());
+    window.addEventListener('keydown', close, true);
+    return;
+  }
 
   // Dismiss on the first real movement (not the jitter of the page appearing), a key or a click
   const shownAt = performance.now();

@@ -1,0 +1,255 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.1 Doubling",
+ "description": "PQP §6.1: a doubled box is the box’s conjugate beside the box, f̂ = f̄ ⊗ f (equation (6.6)) — the checker agrees picture with picture; and the Born rule (6.4) as a doubled state met by a doubled effect.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-456",
+   "data": {
+    "name": "Doubling a box (6.6) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-74",
+    "nodes": [
+     {
+      "id": "node-1503",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1504",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-999",
+      "fromNodeId": "node-1503",
+      "fromPort": 0,
+      "toNodeId": "node-1504",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-457",
+   "data": {
+    "name": "Doubling a box (6.6) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-74",
+    "nodes": [
+     {
+      "id": "node-1505",
+      "typeKey": "identity",
+      "x": 160,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1506",
+      "typeKey": "identity",
+      "x": 240,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1507",
+      "typeKey": "morphism",
+      "x": 160,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": false,
+       "h": true
+      }
+     },
+     {
+      "id": "node-1508",
+      "typeKey": "morphism",
+      "x": 240,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1000",
+      "fromNodeId": "node-1505",
+      "fromPort": 0,
+      "toNodeId": "node-1507",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1001",
+      "fromNodeId": "node-1506",
+      "fromPort": 0,
+      "toNodeId": "node-1508",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-458",
+   "data": {
+    "name": "The Born rule (6.4)",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1509",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1510",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 150,
+      "label": "φ",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1002",
+      "fromNodeId": "node-1509",
+      "fromPort": 0,
+      "toNodeId": "node-1510",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-74",
+   "data": {
+    "name": "Doubling a box (6.6)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-456",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-457",
+      "relation": "=",
+      "note": "unfold the doubling: f̂ is f̄ beside f (PQP (6.6))",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.55,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-74",
+     "selected": 1
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Dirac Formula Editor",
+    "state": {
+     "docId": "doc-458"
+    }
+   }
+  ]
+ }
+}

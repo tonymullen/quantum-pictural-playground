@@ -37,7 +37,8 @@ import { processToDirac } from '../../core/ProcessDirac.js';
 let _circId = 0;
 const STATES = ['open', '0', '1', '+', '-'];
 const OUTPUTS = [...STATES, 'discard'];
-const CELL_IDS = new Set([...Object.keys(GATES), CONTROL, ANTI_CONTROL, SWAP, MEASURE]);
+/** Every gate id a cell can hold (gates, controls, swap, measure). */
+export const CELL_IDS = new Set([...Object.keys(GATES), CONTROL, ANTI_CONTROL, SWAP, MEASURE]);
 export const MAX_QUBITS = 8;
 
 /**

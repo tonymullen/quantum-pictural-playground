@@ -87,6 +87,8 @@ const BOOKMARK_TITLE = 'Bookmark π: drag it between two steps to mark the state
 
 export default class CircuitEditor {
   static get typeName() { return 'Circuit Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};
@@ -113,8 +115,8 @@ export default class CircuitEditor {
     // whether ✎ is allowed depends on the open workbook (an exercise's documents keep their names)
     this._onSessionRename = () => this._refreshRenameBtn();
     Session.onChange(this._onSessionRename);
-    window.addEventListener('mousemove', this._mm = e => this._onMouseMove(e));
-    window.addEventListener('mouseup', this._mu = e => this._onMouseUp(e));
+    window.addEventListener('pointermove', this._mm = e => this._onMouseMove(e));
+    window.addEventListener('pointerup', this._mu = e => this._onMouseUp(e)); window.addEventListener('pointercancel', this._mu);
   }
 
   /* ---------------- Documents ---------------- */
@@ -187,7 +189,7 @@ export default class CircuitEditor {
       b.dataset.gate = cell.gate;
       b.title = `${TITLES[cell.gate]} — drag onto a wire`;
       b.appendChild(this._cellFace(cell));
-      b.addEventListener('mousedown', e => this._startDrag(e, { kind: 'new', cell }));
+      b.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'new', cell }));
       group.appendChild(b);
     }
     const bm = document.createElement('button');
@@ -195,7 +197,7 @@ export default class CircuitEditor {
     bm.dataset.gate = 'bookmark';
     bm.title = BOOKMARK_TITLE;
     bm.appendChild(this._bookmarkFace('π'));
-    bm.addEventListener('mousedown', e => this._startDrag(e, { kind: 'new-bookmark' }));
+    bm.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'new-bookmark' }));
     group.appendChild(bm);
     // gates made of gates: QFT, QFT†
     for (const [kind, m] of Object.entries(MACROS)) {
@@ -204,7 +206,7 @@ export default class CircuitEditor {
       b.dataset.gate = kind;
       b.title = `${m.title} — drag onto a wire: it covers that qubit and the ones below (resize it afterwards)`;
       b.appendChild(this._macroFace(m.label));
-      b.addEventListener('mousedown', e => this._startDrag(e, { kind: 'new-macro', macro: kind }));
+      b.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'new-macro', macro: kind }));
       group.appendChild(b);
     }
     bar.appendChild(group);
@@ -218,6 +220,16 @@ export default class CircuitEditor {
     trash.addEventListener('click', () => this.deleteSelected());
     util.appendChild(trash);
     bar.appendChild(util);
+    // On a touch screen (css/touch.css shows .touch-only): what the keyboard does elsewhere
+    const touch = document.createElement('div'); touch.className = 'tool-group touch-only';
+    const tb = (text, title, fn) => { const b = document.createElement('button'); b.className = 'diagram-tool-btn touch-only'; b.textContent = text; b.title = title; b.addEventListener('click', fn); touch.appendChild(b); return b; };
+    tb('↶', 'Undo', () => { if (!this.doc.undo()) this._toast('Nothing to undo'); });
+    tb('↷', 'Redo', () => { if (!this.doc.redo()) this._toast('Nothing to redo'); });
+    const more = tb('⊕', 'Select more: while on, a tap adds to the selection, like Shift-click', () => {
+      this.addMode = !this.addMode; more.classList.toggle('active', this.addMode);
+    });
+    tb('▣', 'Select every gate', () => this._selectCells(this.doc.columns.flatMap((col, t) => col.map((c, q) => (c ? { t, q } : null)).filter(Boolean))));
+    bar.appendChild(touch);
     this.el.appendChild(bar);
   }
 
@@ -316,7 +328,7 @@ export default class CircuitEditor {
     this.stageWrap.className = 'circuit-stage-wrap';
     this.stageWrap.tabIndex = 0;
     this.stageWrap.addEventListener('keydown', e => this._onKeyDown(e));
-    this.stageWrap.addEventListener('mousedown', e => {
+    this.stageWrap.addEventListener('pointerdown', e => {
       if (e.target === this.stageWrap || e.target === this.stage || e.target.tagName === 'svg' || e.target.tagName === 'line') {
         this._startMarquee(e);
       }
@@ -548,7 +560,7 @@ export default class CircuitEditor {
       const shown = doc.shownBookmark === b;
       if (shown) tab.classList.add('shown');
       tab.title = `${bookmarkName(b)}: the state ${b === 0 ? 'at the inputs' : `after step${b === 1 ? '' : 's'} ${b === 1 ? '1' : `1–${b}`}`} · click to ${shown ? 'show the output instead' : 'show it in the Amplitude Viewer and the Numbers Editor'} · drag to move, off the circuit to remove`;
-      tab.addEventListener('mousedown', e => this._startDrag(e, { kind: 'bookmark', from: b }));
+      tab.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'bookmark', from: b }));
       place(tab, G.boundaryX(b), G.bandY(G.boundaryBand(b)) + 13, 30, 18);
     }
 
@@ -562,7 +574,7 @@ export default class CircuitEditor {
       holder.appendChild(face);
       if (this._isSelected(t, q)) holder.classList.add('selected');
       holder.title = TITLES[cell.gate];
-      holder.addEventListener('mousedown', e => this._startDrag(e, { kind: 'move', from: { t, q }, cell, add: e.shiftKey || e.metaKey || e.ctrlKey }));
+      holder.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'move', from: { t, q }, cell, add: e.shiftKey || e.metaKey || e.ctrlKey || this.addMode }));
       // hover-linking: this step ↔ its term in Dirac and its nodes in the diagram
       holder.addEventListener('mouseenter', () => Highlight.emit({ circuitId: doc.id, columns: [t] }, 'circuit'));
       holder.addEventListener('mouseleave', () => Highlight.clear('circuit'));
@@ -584,7 +596,7 @@ export default class CircuitEditor {
         lab.title = b ? `Qubit ${q}, carried on from the band above (click to select it)` : 'Click to select this qubit (🗑 removes it)';
         const sel = this.selection;
         if (sel && sel.kind === 'qubit' && sel.q === q) lab.classList.add('selected');
-        lab.addEventListener('mousedown', e => { e.stopPropagation(); this._select({ kind: 'qubit', q }); this.stageWrap.focus({ preventScroll: true }); });
+        lab.addEventListener('pointerdown', e => { e.stopPropagation(); this._select({ kind: 'qubit', q }); this.stageWrap.focus({ preventScroll: true }); });
         place(lab, b ? 72 : 88, G.wireY(q, undefined, b), 28, 20);
       }
       const classicalEnd = measuredAt[q] >= 0;
@@ -629,25 +641,25 @@ export default class CircuitEditor {
         box.dataset.group = g.id;
         const lab = document.createElement('span'); lab.className = 'cg-group-label'; lab.textContent = g.label;
         const exp = document.createElement('button'); exp.className = 'cg-group-toggle'; exp.textContent = '⊞'; exp.title = 'Expand the group to see and edit its gates';
-        exp.addEventListener('mousedown', e => e.stopPropagation());
+        exp.addEventListener('pointerdown', e => e.stopPropagation());
         exp.addEventListener('click', e => { e.stopPropagation(); doc.setCollapsed(g.id, false); });
         box.append(lab, exp);
         if (g.macro) {
           const grip = document.createElement('div');
           grip.className = 'cg-group-grip';
           grip.title = `Drag to make it more or fewer qubits (now ${g.macro.n})`;
-          grip.addEventListener('mousedown', e => { e.stopPropagation(); this._startDrag(e, { kind: 'resize-macro', group: g.id, label: g.label }); });
+          grip.addEventListener('pointerdown', e => { e.stopPropagation(); this._startDrag(e, { kind: 'resize-macro', group: g.id, label: g.label }); });
           box.appendChild(grip);
           box.title = `${MACROS[g.macro.kind].title} on ${g.macro.n} qubit${g.macro.n === 1 ? '' : 's'} (${g.q0}–${g.q1}) · click to select it, double-click to see its gates, drag its bottom edge to resize it`;
         }
         box.title = `Group “${g.label}”: ${steps} · click to select it (its matrix is in the Numbers Editor), double-click to expand and edit it`;
-        box.addEventListener('mousedown', e => {
+        box.addEventListener('pointerdown', e => {
           if (e.button !== 0) return;
           e.preventDefault(); e.stopPropagation();
           this.stageWrap.focus({ preventScroll: true });
           // a second click expands (the first one redraws the box, so there is no dblclick on it)
           if (e.detail >= 2) { this.selection = { kind: 'group', id: g.id }; doc.setCollapsed(g.id, false); return; }
-          if (e.shiftKey || e.metaKey || e.ctrlKey) { this._selectCells([...this._selectedCells(), ...doc.groupCells(g).filter(c => !this._isSelected(c.t, c.q))]); return; }
+          if (e.shiftKey || e.metaKey || e.ctrlKey || this.addMode) { this._selectCells([...this._selectedCells(), ...doc.groupCells(g).filter(c => !this._isSelected(c.t, c.q))]); return; }
           // select it, and get ready to drag it: along the circuit, or up and down the qubits
           this._startDrag(e, { kind: 'group', group: g.id, grabQ: this._rowAt(e.clientY), label: g.label });
           this._select({ kind: 'group', id: g.id });
@@ -665,7 +677,7 @@ export default class CircuitEditor {
           const cells = Array.from({ length: g.end - g.start + 1 }, (_, k) => ({ t: g.start + k, q }));
           if (cells.every(c => this._isSelected(c.t, c.q))) dot.classList.add('selected');
           dot.title = `${anti ? 'Anti-control' : 'Control'} on the group “${g.label}”: every gate in it is controlled by qubit ${q} · drag it off to remove it`;
-          dot.addEventListener('mousedown', e => this._startDrag(e, { kind: 'groupctrl', group: g.id, q, cell, add: e.shiftKey || e.metaKey || e.ctrlKey }));
+          dot.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'groupctrl', group: g.id, q, cell, add: e.shiftKey || e.metaKey || e.ctrlKey || this.addMode }));
           hover(dot);
           place(dot, sl.cx, G.wireY(q, g.start), GATE, GATE);
         }
@@ -687,12 +699,12 @@ export default class CircuitEditor {
           br.appendChild(lab);
           if (first) {
             const col = document.createElement('button'); col.className = 'cg-group-toggle'; col.textContent = '⊟'; col.title = 'Collapse the group into one gate';
-            col.addEventListener('mousedown', e => e.stopPropagation());
+            col.addEventListener('pointerdown', e => e.stopPropagation());
             col.addEventListener('click', e => { e.stopPropagation(); doc.setCollapsed(g.id, true); });
             br.appendChild(col);
           }
           br.title = `Group “${g.label}”: ${steps} · click to select it, ⊟ to collapse it`;
-          br.addEventListener('mousedown', e => {
+          br.addEventListener('pointerdown', e => {
             if (e.button !== 0) return;
             e.preventDefault(); e.stopPropagation();
             this.stageWrap.focus({ preventScroll: true });
@@ -743,7 +755,7 @@ export default class CircuitEditor {
       const o = document.createElement('option'); o.value = v; o.textContent = t; s.appendChild(o);
     }
     s.value = value;
-    s.addEventListener('mousedown', e => e.stopPropagation());
+    s.addEventListener('pointerdown', e => e.stopPropagation());
     s.addEventListener('change', () => onChange(s.value));
     return s;
   }
@@ -909,8 +921,12 @@ export default class CircuitEditor {
   /* ---------------- Drag and drop ---------------- */
 
   _startDrag(e, info) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     if (e.button !== 0) return;
     e.preventDefault(); e.stopPropagation();
+    // selecting redraws the stage, replacing the element under the finger: keep the finger's events
+    // with the editor, which stays (a mouse's events go wherever the mouse is anyway)
+    try { this.el.setPointerCapture(e.pointerId); } catch { /* not supported */ }
     this.stageWrap.focus({ preventScroll: true });
     const ghost = document.createElement('div');
     ghost.className = 'circuit-ghost';
@@ -925,10 +941,14 @@ export default class CircuitEditor {
 
   /** Drag a box over empty space to select the gates in it (Shift / ⌘ adds to the selection). */
   _startMarquee(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     if (e.button !== 0) return;
     e.preventDefault();
+    // selecting redraws the stage, replacing the element under the finger: keep the finger's events
+    // with the editor, which stays (a mouse's events go wherever the mouse is anyway)
+    try { this.el.setPointerCapture(e.pointerId); } catch { /* not supported */ }
     this.stageWrap.focus({ preventScroll: true });
-    const add = e.shiftKey || e.metaKey || e.ctrlKey;
+    const add = e.shiftKey || e.metaKey || e.ctrlKey || this.addMode;
     const box = document.createElement('div');
     box.className = 'circuit-marquee'; box.hidden = true;
     this.stage.appendChild(box);
@@ -972,6 +992,7 @@ export default class CircuitEditor {
   }
 
   _onMouseMove(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     if (this.marquee) { this._moveMarquee(e); return; }
     const d = this.drag;
     if (!d) return;
@@ -1008,7 +1029,8 @@ export default class CircuitEditor {
     this._showIndicator(d.target);
   }
 
-  _onMouseUp() {
+  _onMouseUp(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     if (this.marquee) { this._endMarquee(); return; }
     const d = this.drag;
     if (!d) return;
@@ -1268,8 +1290,8 @@ export default class CircuitEditor {
     if (this.doc) this.doc.offChange(this._onDocChange);
     DocumentStore.offListChange(this._onStoreChange);
     Session.offChange(this._onSessionRename);
-    window.removeEventListener('mousemove', this._mm);
-    window.removeEventListener('mouseup', this._mu);
+    window.removeEventListener('pointermove', this._mm);
+    window.removeEventListener('pointerup', this._mu); window.removeEventListener('pointercancel', this._mu);
     if (this.drag) this.drag.ghost.remove();
     if (this.doc) { this.selection = null; this._announceSelection(); }
     this.el.remove();

@@ -1,0 +1,221 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.6 A bit-flip channel",
+ "description": "Build ρ ↦ ¾ρ + ¼XρX from an environment qubit; read its Kraus form and its doubled form (Thm 6.66).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-33",
+   "data": {
+    "name": "Bit flip",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-516",
+   "data": {
+    "name": "Bit flip · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-33",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1676",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1677",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1678",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1679",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1090",
+      "fromNodeId": "node-1677",
+      "fromPort": 0,
+      "toNodeId": "node-1678",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-33"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-33",
+         "autoGenerate": false
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-33"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex06",
+  "chapter": 6,
+  "number": "6.6",
+  "title": "A bit-flip channel",
+  "level": 2,
+  "statement": "PQP Theorem 6.66: every quantum map is a sum of doubled pure maps, $\\sum_i \\hat f_i$, a **Kraus decomposition**; in the familiar notation $\\rho \\mapsto \\sum_i f_i \\rho f_i^\\dagger$ (Remark 6.67). By (6.38) such a sum is one pure map f with an extra output that is discarded: $f = \\sum_i |i\\rangle \\otimes f_i$.\n\nThe **bit-flip channel** with probability ¼ leaves the qubit alone with probability ¾ and applies X with probability ¼.\n\n- (a) In the circuit **Bit flip**, q0 is the qubit and q1 an environment that starts in |0⟩ and is discarded. Add gates so that the whole circuit is the bit-flip channel. (Make q1 hold amplitudes whose squares are ¾ and ¼, then let it control an X on q0.)\n- (b) In the Dirac Formula Editor, write the channel yourself, in the Familiar form $\\rho \\mapsto \\dots$ or the doubled PQP form with `\\widehat{X}`, and Verify it. Write fractions as `\\frac{3}{4}`.\n- (c) Answer the question below. Going further: build the same channel in the Mix & Superpose Editor as a mix of two circuits, and compare.",
+  "done": "The circuit is the bit-flip channel, your formula verifies, and the question is answered.",
+  "book": "textbook/ch06.html#ex-6-6",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Bit flip",
+    "equals": "\\rho \\mapsto \\frac{3}{4}\\rho + \\frac{1}{4} X \\rho X",
+    "label": "(a) “Bit flip” is the channel ρ ↦ ¾ρ + ¼XρX"
+   },
+   {
+    "kind": "formula",
+    "doc": "Bit flip",
+    "label": "(b) A formula of yours for “Bit flip” verifies"
+   },
+   {
+    "kind": "choice",
+    "id": "kraus",
+    "label": "(c) Its Kraus operators",
+    "question": "Which pair of operators is a Kraus decomposition of this channel?",
+    "options": [
+     "¾·I and ¼·X",
+     "√¾·I and √¼·X",
+     "I and X",
+     "½(I + X) and ½(I − X)"
+    ],
+    "answer": 1,
+    "explain": "Each Kraus operator appears twice in fᵢ ρ fᵢ† (once doubled, in PQP’s picture), so the probabilities are the squares: (√¾)² = ¾ and (√¼)² = ¼.",
+    "why": [
+     "fᵢ ρ fᵢ† squares the number: that gives 9/16 and 1/16.",
+     null,
+     "That gives ρ + XρX, which is not causal: its trace is 2 tr ρ.",
+     "That gives ½ρ + ½XρX: the right shape, the wrong probability."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(c) the same channel as a mix"
+  ]
+ }
+}

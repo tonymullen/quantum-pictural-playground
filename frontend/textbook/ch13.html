@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13 · Quantum resources — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Chapter 13</p>
+    <h1>Quantum resources</h1>
+    <p class="chapter-pqp">Follows PQP Chapter 13, §13.1–13.3 (printed pages 804–854) <a class="cite" data-key="pqp" data-loc="Ch. 13"></a>.
+      The starred material is left out: irrational conversion rates (Remark* 13.8), and the general LOCC
+      arguments of Exercises* 13.32 and 13.36. The long diagrammatic proofs of Lemma 13.24 and Theorem 13.35 are
+      summarised, not followed step by step.</p>
+
+    <p class="lead">Until now we have had every state and process we wanted, as many times as we wanted. PQP Chapter 13
+      asks what things cost. A Bell pair, a pure state, a GHZ state: each takes effort to make, and each can be traded
+      for others. A <em>resource theory</em> says which trades are possible. PQP builds two, one for purity and one for
+      entanglement, and finds that the answers are pictures too. For three qubits there are exactly two kinds of
+      entanglement at the top, and each kind is a kind of spider. One is the spider of Chapters 8–12. The other is a new
+      kind, which explodes when two of them are joined by two wires.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: mixtures, purity and parts of states</h2>
+    <p>Open the tour workbook beside this page:</p>
+    <p><a class="demo-link" data-demo="pqp13-tour">Open “13.0 Mixing, purity and parts of states” ↗</a></p>
+    <ul>
+      <li><strong>The Mix &amp; Superpose Editor.</strong> Its terms are circuits or diagrams of the same type, each with a
+        weight. In <span class="ui">Mix</span> mode the result is $\sum_i p_i \rho_i$: one term at random, and you forget
+        which. Weights can be symbols such as p and 1 − p; each symbol gets a slider. The tour’s mix is a noisy
+        $|+\rangle$, with a fraction p of the maximally mixed state mixed in. Its terms are live: change a term’s circuit
+        and the mix follows.</li>
+      <li><strong>Purity and the Bloch ball.</strong> The Numbers Editor, linked to a mixed state, shows ρ, its rank and its
+        purity tr ρ². For one qubit it also shows the Bloch ball: drag to turn it. The vector’s colour and length show how
+        pure the state is: on the surface for a pure state, at the centre for $\tfrac12 I$.</li>
+      <li><strong>Entanglement across cuts.</strong> For a pure state of several qubits, the Numbers Editor lists the
+        Schmidt coefficients across each cut. One coefficient means a product state.</li>
+      <li><strong>Parts of a state.</strong> The Amplitude Viewer’s wire chips show the state of some of the wires. If
+        those wires are entangled with the hidden ones, they have no pure state of their own. The viewer then says so, and
+        shows the mixed state of the part as grey probability circles. In the tour, hide one qubit of the GHZ state.</li>
+      <li><strong>Mixed states are graded too.</strong> An exercise can check a circuit that discards or measures, or a
+        doubled diagram, against a density matrix written in Dirac notation.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-13-1" data-nav="Resource theories">Resource theories <small>(PQP §13.1)</small></h2>
+    <p>A <strong>resource theory</strong> is a process theory, read differently: its types are called resources and its
+      processes conversions (Def. 13.1). To study a property of states, such as being entangled, PQP takes the states of
+      a theory as the resources. If every process were allowed, there would be nothing to compare: discard anything and
+      prepare a Bell state, equation (13.2), and every state becomes a Bell state. So one chooses a sub-theory of
+      <strong>free</strong> processes, those that cannot create the resource. The resource theory P-states/F has the
+      states of P as its types, and as processes the free ones that turn one state into another (Def. 13.3, equation (13.1)).
+      Free processes compose to free processes, so they form a theory. The costly ones need not: a CNOT creates
+      entanglement, but CNOT twice is the identity, which is free (Remark 13.2).</p>
+    <figure class="qpp-figure" data-demo="pqp13-resources" data-proof="CNOT twice is free (Remark 13.2)">
+      <figcaption>Two costly processes compose to a free one (PQP Remark 13.2). The CNOT boxes have their matrix.</figcaption>
+    </figure>
+    <p><strong>Comparing resources.</strong> Write A ≽ B when some free process converts A into B (Def. 13.4). The identity
+      makes ≽ reflexive, and composition makes it transitive, so it is a <em>preorder</em>. It is not a partial order:
+      two different resources can each be converted into the other. Conversions also run side by side, so
+      (R, ≽, ⊗) is a preordered monoid (Thm 13.5). The parallel composition gives conversion <em>rates</em> (Def. 13.7):
+      how many copies of B per copy of A, as a supremum over M copies of A turned into N copies of B. It also lets PQP
+      define catalysts, and resources that behave like quantities of stuff (pp. 811–812).</p>
+    <p><strong>Measuring resources.</strong> A measure is a function M to the non-negative reals that respects ≽ and turns
+      ⊗ into + (an additive measure) or into max (a supremal one) (Def. 13.11). If M(A) &lt; M(B), then A cannot be
+      converted into B. The converse fails. The real numbers are totally ordered and resources need not be: two resources
+      can be <em>incomparable</em>, neither convertible into the other. A single number cannot show that (§13.1.3).
+      Exercise 13.4 has two such states.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-13-2" data-nav="Purity">Purity theory <small>(PQP §13.2)</small></h2>
+    <p>For purity, the free processes must not make states purer. In particular they must send the maximally mixed state to
+      the maximally mixed state, equation (13.3). These are the <strong>unital</strong> quantum maps, and
+      <em>purity</em> := causal quantum states / unital quantum maps (Def. 13.12). Equivalently, Φ and $\tfrac{D'}{D}\Phi^\dagger$
+      are both causal (Prop. 13.13). A pure map is unital exactly when it is unitary (Cor. 13.14). The only unital state is
+      the maximally mixed state, because discarding is the only causal effect (p. 815). That state is the one free
+      resource, and every state can be converted into it.</p>
+    <figure class="qpp-figure" data-demo="pqp13-purity" data-proof="A unitary is unital (13.3)">
+      <figcaption>A doubled unitary sends the maximally mixed state to itself. The white dot with one thick leg is that state,
+        unnormalised; PQP draws it as ⏚ turned over, divided by D.</figcaption>
+    </figure>
+    <p>The <strong>noise map</strong> mixes a fraction p of the maximally mixed state into its input,
+      $\rho \mapsto (1-p)\rho + p\,\tfrac{1}{D}I$. It is free, equation (13.4). For a qubit it shrinks the Bloch ball toward the
+      centre, and a unitary rotates it. So a free process can take ρ to ρ′ when ρ′ is no further from the centre (pp. 816–817).
+      Exercise 13.3 checks this. In any dimension the answer is <strong>majorisation</strong> (Def. 13.16): sort two probability
+      distributions in decreasing order; p majorises q when every partial sum of p is at least that of q, equation (13.5).
+      This is a preorder but not a total one: $(\tfrac12, \tfrac12, 0)$ and $(\tfrac34, \tfrac18, \tfrac18)$ are incomparable
+      (p. 818). The classical free maps are the <em>doubly stochastic</em> ones, which send the uniform distribution to
+      itself (Def. 13.18). p majorises q exactly when a doubly stochastic map sends p to q (Prop. 13.19). Measuring
+      and encoding carry unital maps to doubly stochastic ones and back (Thm 13.22). With the spectral theorem this
+      gives PQP’s characterisation (Thm 13.25, which it credits to Alberti and Uhlmann): ρ ≽ ρ′ in purity exactly when
+      the spectrum of ρ majorises the spectrum of ρ′.</p>
+    <p><strong>Measuring impurity.</strong> The von Neumann entropy $S(\rho) = -\sum_i p_i \log_D p_i$, over the eigenvalues
+      of ρ, is 0 for a pure state and 1 for a maximally mixed one (§13.2.2). It is the Shannon entropy of the spectrum
+      (Remark 13.26). It adds over ⊗, equation (13.13), and never goes down under a free process. So it measures
+      <em>im</em>purity (p. 825). The Numbers Editor shows a different number, the purity tr ρ², which is $\sum_i p_i^2$
+      for the spectrum. This one is not in PQP. It never goes <em>up</em> under a free process: by Birkhoff’s theorem, which
+      PQP mentions in §13.5, a doubly stochastic map is a mixture of permutations, and $\sum_i p_i^2$ is convex. Both are
+      measures in the sense of Def. 13.11, but they can disagree (Exercise 13.4).</p>
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: one equation, two theories</p>
+      <p>Unital and doubly stochastic maps are defined by the same picture: the map, and its adjoint scaled, are both causal.
+        The quantum one has thick wires and the classical one thin wires (Remark 13.23). Theorem 13.22 is then little more
+        than sliding measurement and encoding past each other. In matrices the two notions look unrelated: one is a
+        condition on Kraus operators, $\sum_i K_i K_i^\dagger = I$, the other on the rows and columns of a stochastic
+        matrix.</p>
+    </div>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: purity</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>⏚ turned over, divided by D</td><td>$\tfrac{1}{D} I$</td>
+            <td class="source">the maximally mixed state. PQP p. 815; density operators <a class="cite" data-key="nc2010" data-loc="§2.4"></a></td></tr>
+          <tr><td>Φ unital, (13.3)</td><td>$\Phi(I) = I$ (for $D = D'$), with $\operatorname{tr}\Phi(\rho) = \operatorname{tr}\rho$</td>
+            <td class="source">PQP Def. 13.12; a unital channel</td></tr>
+          <tr><td>the noise map (13.4)</td><td>$\rho \mapsto (1-p)\rho + p\,I/D$</td>
+            <td class="source">PQP Remark 13.15; the depolarizing channel <a class="cite" data-key="nc2010" data-loc="§8.3.4, “Depolarizing channel”"></a></td></tr>
+          <tr><td>the distance from the centre of the Bloch ball</td><td>$|\vec r|$, with $\operatorname{tr}\rho^2 = \tfrac12(1 + |\vec r|^2)$</td>
+            <td class="source">PQP pp. 816–817; the Numbers Editor shows both</td></tr>
+          <tr><td>spec(ρ) majorises spec(ρ′)</td><td>$\lambda(\rho) \succ \lambda(\rho')$</td>
+            <td class="source">PQP Def. 13.16, Thm 13.25</td></tr>
+          <tr><td>$S(\rho) = -\sum_i p_i \log_D p_i$</td><td>$S(\rho) = -\operatorname{tr}\rho\log\rho$</td>
+            <td class="source">PQP §13.2.2; von Neumann entropy <a class="cite" data-key="nc2010" data-loc="§11.3, “Von Neumann entropy”"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-13-3" data-nav="Entanglement">Entanglement theory <small>(PQP §13.3.1–13.3.2)</small></h2>
+    <p>PQP now takes the resources to be pure states of two (or more) copies of a system, one copy for each agent (§13.3).
+      Each agent can act on their own systems, and the processes must be causal so that they can really be carried out.
+      The agents may also send each other classical data: one-way communication in either direction, equation (13.15).
+      These processes and their composites are <strong>LOCC</strong>, local operations and classical communication
+      (Def. 13.28). Local unitaries can swap the two halves of any pure bipartite state (Lemma 13.29), and with that
+      the two directions are interchangeable (Prop. 13.30, from Lo and Popescu). So a protocol needs only one message,
+      from Aleks to Bob, equation (13.19).</p>
+    <figure class="qpp-figure" data-demo="pqp13-locc" data-diagram="One-way LOCC (13.19)">
+      <figcaption>One-way LOCC (PQP (13.19)): Aleks’s process Φ₁ has a classical output (thin), which Bob’s Φ₂ uses. Each
+        lab’s quantum wires are thick.</figcaption>
+    </figure>
+    <p>The resulting order looks like purity turned upside down. If ψ converts to ψ′ by LOCC, the spectrum of ψ′’s
+      <em>reduced</em> state (one half discarded) majorises the spectrum of ψ’s (Thm 13.35, from Nielsen). The converse
+      is Exercise* 13.36. The less pure the reduced state, the more entangled the pair. The Bell state’s reduced state is
+      maximally mixed, so a Bell pair converts into every pure bipartite state (Example 13.37). Exercise 13.6 does one
+      such conversion with a measurement and a correction.</p>
+    <h3 id="sec-13-3-2">SLOCC <small>(§13.3.2)</small></h3>
+    <p>With an unlimited supply of copies, a conversion only has to succeed sometimes. PQP therefore allows local processes
+      that may fail: any cq-maps, not only causal ones. These are <strong>SLOCC</strong> (Def. 13.38). Classical
+      communication is then no help: a conversion is just one local map on each side (Thm 13.39), and pure ones suffice
+      (Exercise 13.40). What survives is the <strong>rank</strong> of the state, the number of non-zero terms in its
+      singular value decomposition (Def. 13.41). Drawn sideways, that decomposition is the Schmidt decomposition, and the
+      rank is the Schmidt rank (Remark 13.42). ψ ≽ ψ′ exactly when rank ψ ≥ rank ψ′ (Exercise 13.43). For two qubits there
+      are just two classes: entangled, and separable below it (pp. 843–844).</p>
+    <p>Three qubits are different (Thm 13.44). There are three classes in which only two of the three qubits are entangled,
+      the separable class below them, and two incomparable classes at the top. One is the class of the
+      <strong>GHZ</strong> state, a three-legged spider. The other is the class of the <strong>W</strong> state. PQP
+      draws a W-type state as a triangle: grey spiders at the corners, each with one open leg, and a white π/3 phase on
+      each edge. It is $|011\rangle + |101\rangle + |110\rangle$ up to a number (Exercise 13.45; you build it in
+      Exercise 13.7). Discard one qubit of GHZ and the other two are only classically correlated. Discard one of W and
+      they stay entangled (p. 845).</p>
+    <figure class="qpp-figure" data-demo="pqp13-ghz-w" data-proof="GHZ, one discarded">
+      <figcaption>GHZ (the Z spider, doubled) with one qubit discarded is a perfect classical correlation: the white dot with
+        two thick legs, Σᵢ |ii⟩⟨ii|. It is separable (PQP p. 845).</figcaption>
+    </figure>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: entanglement</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>ψ with one output discarded</td><td>$\rho_A = \operatorname{tr}_B |\psi\rangle\langle\psi|$</td>
+            <td class="source">the reduced state. PQP §13.3.1; <a class="cite" data-key="nc2010" data-loc="§2.4.3, “The reduced density operator”"></a></td></tr>
+          <tr><td>the sideways SVD of ψ; its rank</td><td>$|\psi\rangle = \sum_i \lambda_i |i_A\rangle|i_B\rangle$; the Schmidt rank</td>
+            <td class="source">PQP Def. 13.41, Remark 13.42; <a class="cite" data-key="nc2010" data-loc="§2.5, “The Schmidt decomposition and purifications”"></a>. The spectrum of $\rho_A$ is $(\lambda_i^2)$.</td></tr>
+          <tr><td>ψ ≽ ψ′ by LOCC</td><td>$|\psi\rangle \to |\psi'\rangle$ iff $\lambda_\psi \prec \lambda_{\psi'}$</td>
+            <td class="source">PQP Thm 13.35 and Exercise* 13.36; Nielsen’s theorem <a class="cite" data-key="nielsen1999"></a>,
+              <a class="cite" data-key="nc2010" data-loc="§12.5.1, “Transforming bi-partite pure state entanglement”"></a>. Here ≺ is “is majorised by”: the arrow points the other way from purity.</td></tr>
+          <tr><td>the two top classes for three qubits</td><td>$|GHZ\rangle = \tfrac{1}{\sqrt2}(|000\rangle + |111\rangle)$, $|W\rangle = \tfrac{1}{\sqrt3}(|001\rangle + |010\rangle + |100\rangle)$</td>
+            <td class="source">PQP Thm 13.44, which takes the classification from <a class="cite" data-key="dur2000"></a>. PQP’s W-type state is $|011\rangle + |101\rangle + |110\rangle$, which is X ⊗ X ⊗ X applied to W.</td></tr>
+          <tr><td>anti-spiders</td><td>the W state as an algebraic structure</td>
+            <td class="source">PQP §13.3.3; <a class="cite" data-key="coecke2010"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-13-3-3" data-nav="Anti-spiders">Exploding spiders, and arithmetic <small>(PQP §13.3.3–13.3.4)</small></h2>
+    <p>Every spider is the copy map of some orthonormal basis, so its three-legged state is GHZ in that basis. A local
+      unitary turns it into the usual GHZ state: no spider gives W (Prop. 13.47). W comes from a different family, the
+      <strong>anti-spiders</strong> (13.36). Each is a sum over the bitstrings with exactly one 0, written onto its legs,
+      with the bits on its inputs negated. Like spiders, anti-spiders can swap legs (13.37), fuse along one wire (13.38),
+      and make a cup and a cap (13.39). But when two of them are joined by two wires, they <em>explode</em>: the result
+      falls apart into stubs, a state |1⟩ and an effect ⟨0|, up to a number (13.40). That is the definition of a family
+      of anti-spiders (Def. 13.48). A spider loop is a plain wire; an anti-spider loop separates (13.41). Separating is
+      already enough to make a family anti-spiders (Prop. 13.50). With three wires the loop is zero (Exercise* 13.51).
+      The three-legged state of any qubit anti-spider family is in W’s class (Thm 13.52).</p>
+    <figure class="qpp-figure" data-demo="pqp13-anti" data-proof="Anti-spiders fuse (13.38)">
+      <figcaption>Anti-spiders fuse along one wire (PQP (13.38)). Here the anti-spiders are boxes A with the matrices of
+        (13.36), so the step checks by its numbers.</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp13-anti" data-proof="A spider loop is a wire (13.41)">
+      <figcaption>For spiders, a loop is a plain wire (PQP (13.41), left). Exercise 13.9 builds the anti-spider loop.</figcaption>
+    </figure>
+    <h3 id="sec-13-3-4">Back to arithmetic <small>(§13.3.4)</small></h3>
+    <p>By Theorem 13.53, any family of qubit maps that swaps legs and fuses like this is isomorphic to the spiders or to the
+      anti-spiders. They have a plain meaning. Write λ: for the state $|0\rangle + \lambda|1\rangle$, a generalised phase
+      state. Fed two of these, a spider multiplies, giving (λλ′):, and an anti-spider adds, giving (λ + λ′): (p. 853). A
+      phase on a wire then copies through an anti-spider, which is the law λ(μ + μ′) = λμ + λμ′ (p. 854). With the π
+      phase, which is −1, these pieces describe every matrix of integers, and PQP notes that a complete calculus for them exists.</p>
+    <figure class="qpp-figure" data-demo="pqp13-arith" data-proof="Spiders multiply">
+      <figcaption>The Z spider multiplies generalised phases: 2: and 3: make 6: (PQP p. 853).</figcaption>
+    </figure>
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: two kinds of entanglement, two kinds of spider</p>
+      <p>In Dirac notation, GHZ and W are two sums of three basis states, and why they differ is not obvious. In pictures
+        the difference is how each family behaves when two of its members are joined by two wires. Spiders fuse; anti-spiders
+        explode. This one rule controls which three-qubit states can be reached from which. It even reappears in school
+        arithmetic, as multiplication against addition.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 13 · Quantum resources ▸ Exercises</span>.
+      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it.</p>
+
+    <section class="exercise" data-exercise="pqp13-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A CNOT entangles only if its control is in a superposition. What can you put on q0 first?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For the questions: what is special about the free processes that the costly ones lack? Think about composing two
+          of each kind.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Make a Bell pair as in Chapter 5. Then set the second qubit’s output picker, on the right of the circuit, to ⏚.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For each process in the first question, ask what it does to $\tfrac12 I$. Does it come out as $\tfrac12 I$ of the
+          same size?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The Bloch ball shows the vector. Which one-qubit gate swaps the z axis and the x axis?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Put the gate on q0 in a new step after the CNOT, so it acts on what is left after the copy is discarded.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For the last question, compare lengths: free processes can rotate a vector and shorten it, never lengthen it.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Write both spectra with four entries, sorted. Then compare the partial sums one at a time, in both directions.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>$\log_2 8 = 3$ and $\log_2 \tfrac43 \approx 0.415$.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>A measure of how good a resource is cannot go up under a conversion; a measure of how bad it is cannot go down.
+          Which kind is each number?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Chapter 4’s process–state duality: a cup, with the box on its right-hand leg.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Link the Numbers Editor to P or Q to see the box’s singular values, then to the state to see its Schmidt
+          coefficients.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For SLOCC only one number per state matters. Which?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Aleks first rotates q2 a little away from |0⟩, then lets q0 control a flip of q2. Measuring q2 then gives him a
+          weak measurement of q0. Which gate rotates by an angle you choose?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>X(π/3) on |0⟩ gives $\tfrac{\sqrt3}{2}|0\rangle$ plus a small |1⟩ part. Work out both outcomes of the measurement:
+          they give the target with |00⟩ and |11⟩ weighted differently. A correction on both sides, controlled by the
+          outcome, makes them agree.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>If the Numbers Editor shows the right numbers but a factor of −i on |11⟩, a phase gate on q0 at the end removes it.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A spider can have no inputs: set In to 0 and Out to 3 in the inspector.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Each corner spider has three legs: one open, and one along each edge of the triangle. Each edge spider has two
+          legs, phase π/3. The legs’ directions do not matter for a spider, so an edge spider can have two inputs.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>Type the sum of three basis states in the Dirac editor and press Verify: it reports the number.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A discarded leg must be thick, so the whole state must be: copy it, then tick Thick in the inspector.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>An effect on one leg of a three-leg state leaves a state of two wires, which the Numbers Editor checks for
+          entanglement.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For the proof: in GHZ’s class, what is left when the effect on the first leg undoes A?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Copy the anti-spiders from “Anti-spiders”, and wire one output to each input, like the spider loop.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The Numbers Editor’s rank says whether a one-wire process lets anything through: a wire has rank 2.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For the double loop, imagine fusing the two boxes along one of the three wires. What do the other two wires make?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp13-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>2: is $|0\rangle + 2|1\rangle$. Multiply out the two states and see what a Z spider keeps.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For the proof, ＋ Step copies the selected step. An intermediate step might put one phase spider before the
+          anti-spider and one after, or plug in basis states.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>A step that needs the anti-spider’s numbers can be named “work out the numbers” from the Rule Reference.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>A resource theory: states as resources, free processes as conversions</td><td>Defs 13.1, 13.3</td><td>Circuits and diagrams</td></tr>
+        <tr><td>A ≽ B is a preorder, compatible with ⊗</td><td>Def. 13.4, Thm 13.5</td><td>—</td></tr>
+        <tr><td>Measures rule conversions out, never in</td><td>Def. 13.11</td><td>Purity tr ρ²; entropy by hand</td></tr>
+        <tr><td>Purity: the free maps are the unital ones; the maximally mixed state is the one free state</td><td>Def. 13.12, Cor. 13.14</td><td>⏚ on half a Bell pair; the white dot</td></tr>
+        <tr><td>The noise map shrinks the Bloch ball</td><td>(13.4)</td><td>Mix &amp; Superpose with p; Bloch ball</td></tr>
+        <tr><td>Purity order = majorisation of spectra</td><td>Def. 13.16, Thm 13.25</td><td>Numbers: ρ</td></tr>
+        <tr><td>Von Neumann entropy measures impurity</td><td>§13.2.2, (13.13)</td><td>—</td></tr>
+        <tr><td>LOCC: one-way communication is enough</td><td>Def. 13.28, Prop. 13.30, (13.19)</td><td>Measure, classically controlled gates</td></tr>
+        <tr><td>LOCC order = majorisation of reduced spectra, reversed</td><td>Thm 13.35, Example 13.37</td><td>Amplitude Viewer: parts; Numbers: Schmidt</td></tr>
+        <tr><td>SLOCC order = Schmidt rank</td><td>Def. 13.41, Ex. 13.43</td><td>Numbers: Entanglement across cuts</td></tr>
+        <tr><td>Three qubits: GHZ and W, incomparable</td><td>Thm 13.44, Ex. 13.45</td><td>Z spider; the triangle; a W box</td></tr>
+        <tr><td>Anti-spiders fuse on one wire, explode on two</td><td>(13.36)–(13.41), Def. 13.48</td><td>Boxes A with their matrices</td></tr>
+        <tr><td>Spiders multiply, anti-spiders add</td><td>Thm 13.53, pp. 853–854</td><td>States λ: as boxes</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,763 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.5 The ZX-calculus",
+ "description": "PQP §9.4: colour change with H on every leg, for any phase ((9.125), (9.132)); the colour changer Z(π/2) X(π/2) Z(π/2) is the Hadamard up to a global phase ((9.120), p. 655); π-copy (9.119); the Euler decomposition of a qubit unitary (Prop. 9.99); and a graph state (Def. 9.120).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 3,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1223",
+   "data": {
+    "name": "Colour change (9.125) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-198",
+    "nodes": [
+     {
+      "id": "node-4628",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4629",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4630",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 250,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4631",
+      "typeKey": "hadamard",
+      "x": 150,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4632",
+      "typeKey": "hadamard",
+      "x": 250,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3047",
+      "fromNodeId": "node-4628",
+      "fromPort": 0,
+      "toNodeId": "node-4629",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3048",
+      "fromNodeId": "node-4629",
+      "fromPort": 0,
+      "toNodeId": "node-4630",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3049",
+      "fromNodeId": "node-4630",
+      "fromPort": 0,
+      "toNodeId": "node-4631",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3050",
+      "fromNodeId": "node-4630",
+      "fromPort": 1,
+      "toNodeId": "node-4632",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1224",
+   "data": {
+    "name": "Colour change (9.125) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-198",
+    "nodes": [
+     {
+      "id": "node-4633",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4643",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 250,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3059",
+      "fromNodeId": "node-4633",
+      "fromPort": 0,
+      "toNodeId": "node-4643",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1228",
+   "data": {
+    "name": "The colour changer is H (9.120) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-199",
+    "nodes": [
+     {
+      "id": "node-4655",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4656",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3069",
+      "fromNodeId": "node-4655",
+      "fromPort": 0,
+      "toNodeId": "node-4656",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1229",
+   "data": {
+    "name": "The colour changer is H (9.120) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-199",
+    "nodes": [
+     {
+      "id": "node-4657",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4658",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4659",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 200,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4660",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 120,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3070",
+      "fromNodeId": "node-4657",
+      "fromPort": 0,
+      "toNodeId": "node-4658",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3071",
+      "fromNodeId": "node-4658",
+      "fromPort": 0,
+      "toNodeId": "node-4659",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3072",
+      "fromNodeId": "node-4659",
+      "fromPort": 0,
+      "toNodeId": "node-4660",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1231",
+   "data": {
+    "name": "π-copy (9.119) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-200",
+    "nodes": [
+     {
+      "id": "node-4663",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 300,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4664",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3074",
+      "fromNodeId": "node-4663",
+      "fromPort": 0,
+      "toNodeId": "node-4664",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1232",
+   "data": {
+    "name": "π-copy (9.119) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-200",
+    "nodes": [
+     {
+      "id": "node-4669",
+      "typeKey": "x-spider",
+      "x": 188,
+      "y": 148,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4670",
+      "typeKey": "x-spider",
+      "x": 212,
+      "y": 148,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4671",
+      "typeKey": "scalar",
+      "x": 272,
+      "y": 148,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865477,
+         4.3297802811774677e-17
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1236",
+   "data": {
+    "name": "Euler angles (Prop. 9.99)",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4679",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4680",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4681",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 200,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4682",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 120,
+      "label": "γ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3079",
+      "fromNodeId": "node-4679",
+      "fromPort": 0,
+      "toNodeId": "node-4680",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3080",
+      "fromNodeId": "node-4680",
+      "fromPort": 0,
+      "toNodeId": "node-4681",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3081",
+      "fromNodeId": "node-4681",
+      "fromPort": 0,
+      "toNodeId": "node-4682",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1237",
+   "data": {
+    "name": "A graph state (Def. 9.120)",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4683",
+      "typeKey": "z-spider",
+      "x": 130,
+      "y": 260,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4684",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4685",
+      "typeKey": "z-spider",
+      "x": 270,
+      "y": 260,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4686",
+      "typeKey": "hadamard",
+      "x": 165,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4687",
+      "typeKey": "hadamard",
+      "x": 235,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3082",
+      "fromNodeId": "node-4683",
+      "fromPort": 1,
+      "toNodeId": "node-4686",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3083",
+      "fromNodeId": "node-4686",
+      "fromPort": 0,
+      "toNodeId": "node-4684",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3084",
+      "fromNodeId": "node-4684",
+      "fromPort": 1,
+      "toNodeId": "node-4687",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3085",
+      "fromNodeId": "node-4687",
+      "fromPort": 0,
+      "toNodeId": "node-4685",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-198",
+   "data": {
+    "name": "Colour change (9.125)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1223",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1224",
+      "relation": "=",
+      "note": "Colour change (remove the H’s)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "colour",
+        "sel": [
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-199",
+   "data": {
+    "name": "The colour changer is H (9.120)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1228",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1229",
+      "relation": "≈",
+      "note": "up to the global phase e^{iπ/4} (PQP p. 655) — checked with numbers",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-200",
+   "data": {
+    "name": "π-copy (9.119)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1231",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1232",
+      "relation": "=",
+      "note": "Copy state: X(π) is a basis state for Z, up to a number (PQP (9.119))",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "copy",
+        "sel": [
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.55,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-198",
+     "selected": 1
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Dirac Formula Editor",
+    "state": {
+     "docId": "doc-1223"
+    }
+   }
+  ]
+ }
+}

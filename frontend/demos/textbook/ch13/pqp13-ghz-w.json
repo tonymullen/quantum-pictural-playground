@@ -1,0 +1,345 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.4 GHZ and W",
+ "description": "PQP §13.3.2: the GHZ state is a three-legged spider; the W state, here as a box with its numbers. Discard one qubit of GHZ and what is left is a classical correlation, a separable mixture (p. 845); discard one of W and what is left is still entangled.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 3,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1793",
+   "data": {
+    "name": "GHZ",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8156",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1794",
+   "data": {
+    "name": "W",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8157",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "W",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 8,
+       "cols": 1,
+       "d": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1795",
+   "data": {
+    "name": "W, one discarded",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8158",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "W",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 8,
+       "cols": 1,
+       "d": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8159",
+      "typeKey": "discard",
+      "x": 250,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5795",
+      "fromNodeId": "node-8158",
+      "fromPort": 2,
+      "toNodeId": "node-8159",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1796",
+   "data": {
+    "name": "GHZ, one discarded step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-312",
+    "nodes": [
+     {
+      "id": "node-8160",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8161",
+      "typeKey": "discard",
+      "x": 250,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5796",
+      "fromNodeId": "node-8160",
+      "fromPort": 2,
+      "toNodeId": "node-8161",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1797",
+   "data": {
+    "name": "GHZ, one discarded step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-312",
+    "nodes": [
+     {
+      "id": "node-8162",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 260,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [],
+       "out": [
+        true,
+        true
+       ]
+      }
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-312",
+   "data": {
+    "name": "GHZ, one discarded",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1796",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1797",
+      "relation": "=",
+      "note": "what is left is a perfect classical correlation, Σᵢ |ii⟩⟨ii|: separable",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1793",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-312",
+       "selected": 1
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Numbers Editor",
+    "state": {
+     "docId": "doc-1793"
+    }
+   }
+  ]
+ }
+}

@@ -6,21 +6,22 @@
  "summary": {
   "circuits": 0,
   "diagrams": 1,
-  "proofs": 5
+  "proofs": 5,
+  "sums": 0
  },
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-493",
+   "id": "doc-1967",
    "data": {
     "name": "The snake straightens step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-94",
+    "ownerProof": "proof-344",
     "nodes": [
      {
-      "id": "node-1521",
+      "id": "node-8649",
       "typeKey": "cap",
       "x": 100,
       "y": 110,
@@ -34,7 +35,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1522",
+      "id": "node-8650",
       "typeKey": "cup",
       "x": 160,
       "y": 210,
@@ -50,10 +51,10 @@
     ],
     "wires": [
      {
-      "id": "wire-975",
-      "fromNodeId": "node-1522",
+      "id": "wire-6046",
+      "fromNodeId": "node-8650",
       "fromPort": 0,
-      "toNodeId": "node-1521",
+      "toNodeId": "node-8649",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -62,16 +63,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-495",
+   "id": "doc-1969",
    "data": {
     "name": "The snake straightens step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-94",
+    "ownerProof": "proof-344",
     "nodes": [
      {
-      "id": "node-1529",
+      "id": "node-8657",
       "typeKey": "identity",
       "x": 130,
       "y": 160,
@@ -90,16 +91,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-499",
+   "id": "doc-1973",
    "data": {
     "name": "A box through a snake comes out transposed step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-95",
+    "ownerProof": "proof-345",
     "nodes": [
      {
-      "id": "node-1533",
+      "id": "node-8661",
       "typeKey": "cap",
       "x": 100,
       "y": 60,
@@ -113,7 +114,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1534",
+      "id": "node-8662",
       "typeKey": "morphism",
       "x": 160,
       "y": 150,
@@ -127,7 +128,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1535",
+      "id": "node-8663",
       "typeKey": "cup",
       "x": 220,
       "y": 240,
@@ -143,18 +144,18 @@
     ],
     "wires": [
      {
-      "id": "wire-980",
-      "fromNodeId": "node-1534",
+      "id": "wire-6051",
+      "fromNodeId": "node-8662",
       "fromPort": 0,
-      "toNodeId": "node-1533",
+      "toNodeId": "node-8661",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-981",
-      "fromNodeId": "node-1535",
+      "id": "wire-6052",
+      "fromNodeId": "node-8663",
       "fromPort": 0,
-      "toNodeId": "node-1534",
+      "toNodeId": "node-8662",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -163,16 +164,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-501",
+   "id": "doc-1975",
    "data": {
     "name": "A box through a snake comes out transposed step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-95",
+    "ownerProof": "proof-345",
     "nodes": [
      {
-      "id": "node-1537",
+      "id": "node-8665",
       "typeKey": "morphism",
       "x": 160,
       "y": -16,
@@ -190,7 +191,7 @@
       }
      },
      {
-      "id": "node-1542",
+      "id": "node-8670",
       "typeKey": "identity",
       "x": 160,
       "y": 70,
@@ -204,7 +205,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1543",
+      "id": "node-8671",
       "typeKey": "identity",
       "x": 160,
       "y": -102,
@@ -220,18 +221,18 @@
     ],
     "wires": [
      {
-      "id": "wire-986",
-      "fromNodeId": "node-1542",
+      "id": "wire-6057",
+      "fromNodeId": "node-8670",
       "fromPort": 0,
-      "toNodeId": "node-1537",
+      "toNodeId": "node-8665",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-987",
-      "fromNodeId": "node-1537",
+      "id": "wire-6058",
+      "fromNodeId": "node-8665",
       "fromPort": 0,
-      "toNodeId": "node-1543",
+      "toNodeId": "node-8671",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -240,16 +241,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-505",
+   "id": "doc-1979",
    "data": {
     "name": "The necklace in one pull step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-96",
+    "ownerProof": "proof-346",
     "nodes": [
      {
-      "id": "node-1549",
+      "id": "node-8677",
       "typeKey": "morphism",
       "x": 120,
       "y": 260,
@@ -263,7 +264,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1550",
+      "id": "node-8678",
       "typeKey": "cap",
       "x": 160,
       "y": 150,
@@ -280,7 +281,7 @@
       ]
      },
      {
-      "id": "node-1551",
+      "id": "node-8679",
       "typeKey": "morphism",
       "x": 200,
       "y": 260,
@@ -294,7 +295,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1552",
+      "id": "node-8680",
       "typeKey": "cup",
       "x": 240,
       "y": 370,
@@ -311,7 +312,7 @@
       ]
      },
      {
-      "id": "node-1553",
+      "id": "node-8681",
       "typeKey": "morphism",
       "x": 280,
       "y": 260,
@@ -327,34 +328,34 @@
     ],
     "wires": [
      {
-      "id": "wire-992",
-      "fromNodeId": "node-1549",
+      "id": "wire-6063",
+      "fromNodeId": "node-8677",
       "fromPort": 0,
-      "toNodeId": "node-1550",
+      "toNodeId": "node-8678",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-993",
-      "fromNodeId": "node-1552",
+      "id": "wire-6064",
+      "fromNodeId": "node-8680",
       "fromPort": 0,
-      "toNodeId": "node-1551",
+      "toNodeId": "node-8679",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-994",
-      "fromNodeId": "node-1551",
+      "id": "wire-6065",
+      "fromNodeId": "node-8679",
       "fromPort": 0,
-      "toNodeId": "node-1550",
+      "toNodeId": "node-8678",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-995",
-      "fromNodeId": "node-1552",
+      "id": "wire-6066",
+      "fromNodeId": "node-8680",
       "fromPort": 1,
-      "toNodeId": "node-1553",
+      "toNodeId": "node-8681",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -363,16 +364,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-507",
+   "id": "doc-1981",
    "data": {
     "name": "The necklace in one pull step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-96",
+    "ownerProof": "proof-346",
     "nodes": [
      {
-      "id": "node-1554",
+      "id": "node-8682",
       "typeKey": "morphism",
       "x": 200,
       "y": 260,
@@ -386,7 +387,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1556",
+      "id": "node-8684",
       "typeKey": "morphism",
       "x": 200,
       "y": 168,
@@ -404,7 +405,7 @@
       }
      },
      {
-      "id": "node-1558",
+      "id": "node-8686",
       "typeKey": "morphism",
       "x": 200,
       "y": 76,
@@ -420,18 +421,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1004",
-      "fromNodeId": "node-1554",
+      "id": "wire-6075",
+      "fromNodeId": "node-8682",
       "fromPort": 0,
-      "toNodeId": "node-1556",
+      "toNodeId": "node-8684",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1005",
-      "fromNodeId": "node-1556",
+      "id": "wire-6076",
+      "fromNodeId": "node-8684",
       "fromPort": 0,
-      "toNodeId": "node-1558",
+      "toNodeId": "node-8686",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -440,16 +441,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-511",
+   "id": "doc-1985",
    "data": {
     "name": "Two crossings undo step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-97",
+    "ownerProof": "proof-347",
     "nodes": [
      {
-      "id": "node-1570",
+      "id": "node-8698",
       "typeKey": "morphism",
       "x": 100,
       "y": 320,
@@ -463,7 +464,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1571",
+      "id": "node-8699",
       "typeKey": "morphism",
       "x": 200,
       "y": 320,
@@ -477,7 +478,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1572",
+      "id": "node-8700",
       "typeKey": "swap",
       "x": 150,
       "y": 230,
@@ -491,7 +492,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1573",
+      "id": "node-8701",
       "typeKey": "swap",
       "x": 150,
       "y": 150,
@@ -505,7 +506,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1574",
+      "id": "node-8702",
       "typeKey": "morphism",
       "x": 100,
       "y": 60,
@@ -519,7 +520,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1575",
+      "id": "node-8703",
       "typeKey": "morphism",
       "x": 200,
       "y": 60,
@@ -535,50 +536,50 @@
     ],
     "wires": [
      {
-      "id": "wire-1012",
-      "fromNodeId": "node-1570",
+      "id": "wire-6083",
+      "fromNodeId": "node-8698",
       "fromPort": 0,
-      "toNodeId": "node-1572",
+      "toNodeId": "node-8700",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1013",
-      "fromNodeId": "node-1571",
+      "id": "wire-6084",
+      "fromNodeId": "node-8699",
       "fromPort": 0,
-      "toNodeId": "node-1572",
+      "toNodeId": "node-8700",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1014",
-      "fromNodeId": "node-1572",
+      "id": "wire-6085",
+      "fromNodeId": "node-8700",
       "fromPort": 0,
-      "toNodeId": "node-1573",
+      "toNodeId": "node-8701",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1015",
-      "fromNodeId": "node-1572",
+      "id": "wire-6086",
+      "fromNodeId": "node-8700",
       "fromPort": 1,
-      "toNodeId": "node-1573",
+      "toNodeId": "node-8701",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1016",
-      "fromNodeId": "node-1573",
+      "id": "wire-6087",
+      "fromNodeId": "node-8701",
       "fromPort": 0,
-      "toNodeId": "node-1574",
+      "toNodeId": "node-8702",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1017",
-      "fromNodeId": "node-1573",
+      "id": "wire-6088",
+      "fromNodeId": "node-8701",
       "fromPort": 1,
-      "toNodeId": "node-1575",
+      "toNodeId": "node-8703",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -587,16 +588,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-513",
+   "id": "doc-1987",
    "data": {
     "name": "Two crossings undo step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-97",
+    "ownerProof": "proof-347",
     "nodes": [
      {
-      "id": "node-1576",
+      "id": "node-8704",
       "typeKey": "morphism",
       "x": 100,
       "y": 320,
@@ -610,7 +611,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1577",
+      "id": "node-8705",
       "typeKey": "morphism",
       "x": 200,
       "y": 320,
@@ -624,7 +625,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1580",
+      "id": "node-8708",
       "typeKey": "morphism",
       "x": 100,
       "y": 60,
@@ -638,7 +639,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1581",
+      "id": "node-8709",
       "typeKey": "morphism",
       "x": 200,
       "y": 60,
@@ -654,18 +655,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1030",
-      "fromNodeId": "node-1576",
+      "id": "wire-6101",
+      "fromNodeId": "node-8704",
       "fromPort": 0,
-      "toNodeId": "node-1580",
+      "toNodeId": "node-8708",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1031",
-      "fromNodeId": "node-1577",
+      "id": "wire-6102",
+      "fromNodeId": "node-8705",
       "fromPort": 0,
-      "toNodeId": "node-1581",
+      "toNodeId": "node-8709",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -674,16 +675,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-517",
+   "id": "doc-1991",
    "data": {
     "name": "Two states joined: one cap stays step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-98",
+    "ownerProof": "proof-348",
     "nodes": [
      {
-      "id": "node-1593",
+      "id": "node-8721",
       "typeKey": "state",
       "x": 80,
       "y": 330,
@@ -697,7 +698,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1594",
+      "id": "node-8722",
       "typeKey": "state",
       "x": 300,
       "y": 330,
@@ -711,7 +712,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1595",
+      "id": "node-8723",
       "typeKey": "cap",
       "x": 125,
       "y": 100,
@@ -728,7 +729,7 @@
       ]
      },
      {
-      "id": "node-1596",
+      "id": "node-8724",
       "typeKey": "cup",
       "x": 205,
       "y": 250,
@@ -745,7 +746,7 @@
       ]
      },
      {
-      "id": "node-1597",
+      "id": "node-8725",
       "typeKey": "cap",
       "x": 270,
       "y": 140,
@@ -764,34 +765,34 @@
     ],
     "wires": [
      {
-      "id": "wire-1036",
-      "fromNodeId": "node-1593",
+      "id": "wire-6107",
+      "fromNodeId": "node-8721",
       "fromPort": 0,
-      "toNodeId": "node-1595",
+      "toNodeId": "node-8723",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1037",
-      "fromNodeId": "node-1596",
+      "id": "wire-6108",
+      "fromNodeId": "node-8724",
       "fromPort": 0,
-      "toNodeId": "node-1595",
+      "toNodeId": "node-8723",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1038",
-      "fromNodeId": "node-1596",
+      "id": "wire-6109",
+      "fromNodeId": "node-8724",
       "fromPort": 1,
-      "toNodeId": "node-1597",
+      "toNodeId": "node-8725",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1039",
-      "fromNodeId": "node-1594",
+      "id": "wire-6110",
+      "fromNodeId": "node-8722",
       "fromPort": 0,
-      "toNodeId": "node-1597",
+      "toNodeId": "node-8725",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -800,16 +801,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-519",
+   "id": "doc-1993",
    "data": {
     "name": "Two states joined: one cap stays step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-98",
+    "ownerProof": "proof-348",
     "nodes": [
      {
-      "id": "node-1598",
+      "id": "node-8726",
       "typeKey": "state",
       "x": 80,
       "y": 330,
@@ -823,7 +824,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1599",
+      "id": "node-8727",
       "typeKey": "state",
       "x": 300,
       "y": 330,
@@ -837,7 +838,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1608",
+      "id": "node-8736",
       "typeKey": "cap",
       "x": 190,
       "y": 240,
@@ -856,18 +857,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1048",
-      "fromNodeId": "node-1598",
+      "id": "wire-6119",
+      "fromNodeId": "node-8726",
       "fromPort": 0,
-      "toNodeId": "node-1608",
+      "toNodeId": "node-8736",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1049",
-      "fromNodeId": "node-1599",
+      "id": "wire-6120",
+      "fromNodeId": "node-8727",
       "fromPort": 0,
-      "toNodeId": "node-1608",
+      "toNodeId": "node-8736",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -876,7 +877,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-522",
+   "id": "doc-1996",
    "data": {
     "name": "A tangle to pull taut",
     "tensorOrder": "big-endian",
@@ -885,7 +886,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1609",
+      "id": "node-8737",
       "typeKey": "morphism",
       "x": 100,
       "y": 300,
@@ -899,7 +900,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1610",
+      "id": "node-8738",
       "typeKey": "cap",
       "x": 140,
       "y": 190,
@@ -913,7 +914,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1611",
+      "id": "node-8739",
       "typeKey": "morphism",
       "x": 180,
       "y": 300,
@@ -927,7 +928,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1612",
+      "id": "node-8740",
       "typeKey": "cup",
       "x": 220,
       "y": 410,
@@ -941,7 +942,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1613",
+      "id": "node-8741",
       "typeKey": "morphism",
       "x": 260,
       "y": 300,
@@ -955,7 +956,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1614",
+      "id": "node-8742",
       "typeKey": "cap",
       "x": 300,
       "y": 190,
@@ -969,7 +970,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1615",
+      "id": "node-8743",
       "typeKey": "morphism",
       "x": 340,
       "y": 300,
@@ -983,7 +984,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1616",
+      "id": "node-8744",
       "typeKey": "cup",
       "x": 380,
       "y": 410,
@@ -997,7 +998,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1617",
+      "id": "node-8745",
       "typeKey": "morphism",
       "x": 420,
       "y": 300,
@@ -1013,66 +1014,66 @@
     ],
     "wires": [
      {
-      "id": "wire-1050",
-      "fromNodeId": "node-1609",
+      "id": "wire-6121",
+      "fromNodeId": "node-8737",
       "fromPort": 0,
-      "toNodeId": "node-1610",
+      "toNodeId": "node-8738",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1051",
-      "fromNodeId": "node-1611",
+      "id": "wire-6122",
+      "fromNodeId": "node-8739",
       "fromPort": 0,
-      "toNodeId": "node-1610",
+      "toNodeId": "node-8738",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1052",
-      "fromNodeId": "node-1612",
+      "id": "wire-6123",
+      "fromNodeId": "node-8740",
       "fromPort": 0,
-      "toNodeId": "node-1611",
+      "toNodeId": "node-8739",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1053",
-      "fromNodeId": "node-1612",
+      "id": "wire-6124",
+      "fromNodeId": "node-8740",
       "fromPort": 1,
-      "toNodeId": "node-1613",
+      "toNodeId": "node-8741",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1054",
-      "fromNodeId": "node-1613",
+      "id": "wire-6125",
+      "fromNodeId": "node-8741",
       "fromPort": 0,
-      "toNodeId": "node-1614",
+      "toNodeId": "node-8742",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1055",
-      "fromNodeId": "node-1615",
+      "id": "wire-6126",
+      "fromNodeId": "node-8743",
       "fromPort": 0,
-      "toNodeId": "node-1614",
+      "toNodeId": "node-8742",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1056",
-      "fromNodeId": "node-1616",
+      "id": "wire-6127",
+      "fromNodeId": "node-8744",
       "fromPort": 0,
-      "toNodeId": "node-1615",
+      "toNodeId": "node-8743",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1057",
-      "fromNodeId": "node-1616",
+      "id": "wire-6128",
+      "fromNodeId": "node-8744",
       "fromPort": 1,
-      "toNodeId": "node-1617",
+      "toNodeId": "node-8745",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1081,19 +1082,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-94",
+   "id": "proof-344",
    "data": {
     "name": "The snake straightens",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-493",
+      "diagram": "doc-1967",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-495",
+      "diagram": "doc-1969",
       "relation": "=",
       "note": "pull taut (yanking)",
       "source": null
@@ -1103,19 +1104,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-95",
+   "id": "proof-345",
    "data": {
     "name": "A box through a snake comes out transposed",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-499",
+      "diagram": "doc-1973",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-501",
+      "diagram": "doc-1975",
       "relation": "=",
       "note": "pull taut: f rode both bends — fᵀ",
       "source": null
@@ -1125,19 +1126,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-96",
+   "id": "proof-346",
    "data": {
     "name": "The necklace in one pull",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-505",
+      "diagram": "doc-1979",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-507",
+      "diagram": "doc-1981",
       "relation": "=",
       "note": "pull taut: a, then bᵀ, then c",
       "source": null
@@ -1147,19 +1148,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-97",
+   "id": "proof-347",
    "data": {
     "name": "Two crossings undo",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-511",
+      "diagram": "doc-1985",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-513",
+      "diagram": "doc-1987",
       "relation": "=",
       "note": "pull taut: σ∘σ = 1",
       "source": null
@@ -1169,19 +1170,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-98",
+   "id": "proof-348",
    "data": {
     "name": "Two states joined: one cap stays",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-517",
+      "diagram": "doc-1991",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-519",
+      "diagram": "doc-1993",
       "relation": "=",
       "note": "pull taut: two outputs need exactly one cap",
       "source": null
@@ -1199,7 +1200,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-94",
+     "proofId": "proof-344",
      "selected": 0
     }
    },
@@ -1207,7 +1208,7 @@
     "type": "leaf",
     "editorType": "Diagram Editor",
     "state": {
-     "docId": "doc-522",
+     "docId": "doc-1996",
      "orientation": "pqp",
      "view": {
       "fitted": true

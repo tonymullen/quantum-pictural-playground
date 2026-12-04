@@ -1,0 +1,397 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.9 Two phase groups",
+ "description": "The phase π/2 has order 4 (Z₄); in spek every phase is its own inverse (Z₂ × Z₂), §11.2.3.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 2,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1671",
+   "data": {
+    "name": "Four quarter turns step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-296",
+    "nodes": [
+     {
+      "id": "node-6754",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6755",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 310,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6756",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 245,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6757",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 180,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6758",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 115,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4646",
+      "fromNodeId": "node-6754",
+      "fromPort": 0,
+      "toNodeId": "node-6755",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4647",
+      "fromNodeId": "node-6755",
+      "fromPort": 0,
+      "toNodeId": "node-6756",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4648",
+      "fromNodeId": "node-6756",
+      "fromPort": 0,
+      "toNodeId": "node-6757",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4649",
+      "fromNodeId": "node-6757",
+      "fromPort": 0,
+      "toNodeId": "node-6758",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1673",
+   "data": {
+    "name": "Four quarter turns step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-296",
+    "nodes": [
+     {
+      "id": "node-6760",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1675",
+   "data": {
+    "name": "Not order 2 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-297",
+    "nodes": [
+     {
+      "id": "node-6764",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6765",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 310,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6766",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 245,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4652",
+      "fromNodeId": "node-6764",
+      "fromPort": 0,
+      "toNodeId": "node-6765",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4653",
+      "fromNodeId": "node-6765",
+      "fromPort": 0,
+      "toNodeId": "node-6766",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-296",
+   "data": {
+    "name": "Four quarter turns",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1671",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1673",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-297",
+   "data": {
+    "name": "Not order 2",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1675",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "witness",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-1675",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-296",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-297",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp11-ex09",
+  "chapter": 11,
+  "number": "11.9",
+  "title": "Two phase groups",
+  "level": 2,
+  "statement": "PQP §11.2.3 and Theorem 11.12: Clifford maps and Spekkens’ toy theory (spek) differ only in their phase group. The Clifford phases 0, π/2, π, −π/2 form $\\mathbb{Z}_4$; spek’s phases are pairs (a, b) with a, b ∈ {0, π}, added elementwise: $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$.\n\n- (a) In the proof **Four quarter turns**, fuse the four red π/2 spiders and remove what is left: X(π/2) four times is the plain wire.\n- (b) In the witness **Not order 2**, D₁ is X(π/2) twice. Add D₂, the plain wire (＋ Step, then delete the spiders), and set the relation to ≠: a concrete counterexample to “π/2 + π/2 = 0”.\n- (c) Answer the questions below.",
+  "done": "Both proofs are solved and both questions are answered.",
+  "book": "textbook/ch11.html#ex-11-9",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Four quarter turns",
+    "label": "(a) X(π/2)⁴ is the plain wire: the proof is solved"
+   },
+   {
+    "kind": "goal",
+    "proof": "Not order 2",
+    "label": "(b) The witness checks"
+   },
+   {
+    "kind": "proof",
+    "proof": "Not order 2",
+    "status": "ok",
+    "first": "X",
+    "label": "(b) … and its first diagram is still X(π/2) twice (the X gate)"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) spek arithmetic",
+    "question": "In spek, what is (0, π) + (0, π)?",
+    "options": [
+     "(0, π)",
+     "(0, 2π), a new phase",
+     "(0, 0)",
+     "(π, π)"
+    ],
+    "answer": 2,
+    "explain": "Elementwise: 0 + 0 = 0 and π + π = 2π = 0. Every element of Z₂ × Z₂ added to itself gives (0, 0).",
+    "why": [
+     "Add the second entries: π + π.",
+     "Each entry lives in {0, π}, with 2π = 0.",
+     null,
+     "The first entries are 0 + 0."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(c) The difference",
+    "question": "What does Z₄ have that Z₂ × Z₂ lacks?",
+    "options": [
+     "More elements",
+     "An element y with y + y ≠ 0 (π/2 + π/2 = π): an element of order 4",
+     "A zero element",
+     "Commutativity"
+    ],
+    "answer": 1,
+    "explain": "Both have four elements and are commutative. In Z₂ × Z₂ every element has order 1 or 2; in Z₄ the element π/2 has order 4 — (a) and (b).",
+    "why": [
+     "Both have four.",
+     null,
+     "Both have one.",
+     "Both are commutative (PQP p. 729)."
+    ]
+   }
+  ]
+ }
+}

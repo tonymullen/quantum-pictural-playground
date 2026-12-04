@@ -31,11 +31,15 @@ import { matrixKinds, rank, singularValues, schmidtCoefficients } from '../../co
 import { exportButton } from '../../export/ExportHub.js';
 import { matrixSource } from '../../export/Sources.js';
 
+/** What the reader does to an entry: hover with a mouse, tap with a finger. */
+const POINT = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'tap' : 'hover';
 const MAX_DIM = 64;           // matrices up to 64 × 64 (6 qubits) are drawn
 const MAX_NUM_COLS = 16, MAX_NUM_ROWS = 64;   // …and written out up to 16 columns, 64 rows
 
 export default class NumbersView {
   static get typeName() { return 'Numbers Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};
@@ -358,7 +362,7 @@ export default class NumbersView {
     const tooBig = M.cols > MAX_NUM_COLS || M.rows > MAX_NUM_ROWS;
     const numbers = this.matrixView === 'numbers' && !tooBig;
     const d = document.createElement('span'); d.className = 'numbers-dim';
-    d.textContent = [sub, numbers ? 'hover an entry for its size and phase' : 'brightness: size · colour: phase (hover a cell)',
+    d.textContent = [sub, numbers ? `${POINT} an entry for its size and phase` : `brightness: size · colour: phase (${POINT} a cell)`,
       this.matrixView === 'numbers' && tooBig ? `too large to write out (up to ${MAX_NUM_COLS} columns), so as a colour map` : ''].filter(Boolean).join(' · ');
     const ex = exportButton(() => matrixSource(M, rowLabels, colLabels, { title: `${title}${this.doc ? ` · ${this.doc.name}` : ''}`, view: numbers ? 'numbers' : 'colour', owner: this }),
       { className: 'mini', text: '⤓', title: `Export this ${M.cols === 1 ? 'vector' : 'matrix'} — PNG, JPEG, PDF, LaTeX (opens Export Options)` });

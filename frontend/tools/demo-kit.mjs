@@ -9,7 +9,7 @@ import DocumentStore from '../js/editors/DocumentStore.js';
 import DiagramDocument from '../js/editors/DiagramEditor/DiagramDocument.js';
 import DiagramNode, { NODE_TYPES as NT } from '../js/editors/DiagramEditor/DiagramNode.js';
 import DiagramWire from '../js/editors/DiagramEditor/DiagramWire.js';
-import CircuitDocument from '../js/editors/CircuitEditor/CircuitDocument.js';
+import CircuitDocument, { CELL_IDS } from '../js/editors/CircuitEditor/CircuitDocument.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import Tensor from '../js/core/Tensor.js';
@@ -33,7 +33,18 @@ export const R2 = Math.SQRT1_2;
 
 export function circuit(name, n, cells, inputs) {
   const c = DocumentStore.add(new CircuitDocument(name, n));
-  for (const [t, q, gate, param] of cells) c.setCell(t, q, param ? { gate, param } : { gate });
+  // All the cells in one edit: the editor drops empty steps after every edit, so cells placed one by one
+  // after a gap (steps 1, 2 with step 0 empty) would slide into different steps from each other.
+  for (const [, q, gate] of cells) {
+    if (!CELL_IDS.has(gate)) throw new Error(`circuit "${name}": unknown gate "${gate}"`);
+    if (q < 0 || q >= n) throw new Error(`circuit "${name}": no qubit ${q}`);
+  }
+  c._edit(() => {
+    for (const [t, q, gate, param] of cells) {
+      while (c.columns.length <= t) c.columns.push(Array(n).fill(null));
+      c.columns[t][q] = param ? { gate, param } : { gate };
+    }
+  });
   (inputs || []).forEach((s, q) => c.setInput(q, s));
   derivedDiagram(c);
   return c;
@@ -79,7 +90,7 @@ export function goalProof(name, given, goal, { relation = '=', minSteps = 1, ass
  * An exercise's proof beyond a chain of equations (ProofDocument): its form,
  * strictness, hypotheses, premises and claim. given / goal: builders of the
  * claim's two diagrams (goal omitted for a contradiction or a witness, whose
- * first line the student draws). hypotheses: [[lhs, rhs], …] builders;
+ * first line the student draws). hypotheses: [[lhs, rhs, by?], …] builders (by: the cited result one follows from);
  * premises: [{ name, text, lhs, rhs }]. An equation's claim must hold for
  * linear maps when it has no hypotheses (so every goal set can be proved).
  */
@@ -89,7 +100,7 @@ export function richProof(name, { form = 'equation', strict = false, given = nul
   p.assumptions = { ...assumptions };
   p.form = form; p.strict = strict; p.forAll = [...forAll]; p.claim = claim ? { ...claim } : null;
   const mk = b => { const d = new DiagramDocument('part'); b(d); return d; };
-  for (const [l, r] of hypotheses) p.addHypothesis(mk(l), mk(r), { given: true });
+  for (const [l, r, by] of hypotheses) p.addHypothesis(mk(l), mk(r), { given: true, by: by || null });   // by: a cited result it follows from
   for (const q of premises) p.addPremise(q.name, mk(q.lhs), mk(q.rhs), q.text || '', { given: true });
   if (given) p.insertDiagram(mk(given));
   if (goal) { p.insertDiagram(mk(goal)); p.steps[1].relation = relation; p.steps[1].note = ''; }

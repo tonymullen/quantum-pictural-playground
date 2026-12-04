@@ -66,6 +66,8 @@ const LIST_ALL_UP_TO = 32;      // longer lists leave out the zero amplitudes
 
 export default class AmplitudeViewer {
   static get typeName() { return 'Amplitude Viewer'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};

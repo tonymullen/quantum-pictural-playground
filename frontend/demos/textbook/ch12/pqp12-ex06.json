@@ -1,0 +1,576 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.6 Grover’s search on two qubits",
+ "description": "One oracle call and one d: with one marked string in four, the search succeeds every time (§12.2.3).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-187",
+   "data": {
+    "name": "Grover",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "-"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "actrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "g-grover-uf",
+      "start": 0,
+      "end": 0,
+      "q0": 0,
+      "q1": 2,
+      "label": "U_f",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1747",
+   "data": {
+    "name": "Grover · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-187",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7784",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7785",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7786",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7787",
+      "typeKey": "morphism",
+      "x": 230,
+      "y": 440,
+      "label": "CC̄X",
+      "inputs": 3,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 8,
+       "cols": 8,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -110,
+       0,
+       110
+      ],
+      "thick": true
+     },
+     {
+      "id": "node-7788",
+      "typeKey": "discard",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7789",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.3535533905932737,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5541",
+      "fromNodeId": "node-7784",
+      "fromPort": 0,
+      "toNodeId": "node-7787",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5542",
+      "fromNodeId": "node-7785",
+      "fromPort": 0,
+      "toNodeId": "node-7787",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5543",
+      "fromNodeId": "node-7786",
+      "fromPort": 0,
+      "toNodeId": "node-7787",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5544",
+      "fromNodeId": "node-7787",
+      "fromPort": 2,
+      "toNodeId": "node-7788",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-187"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Amplitude Viewer",
+        "state": {
+         "docId": "circ-187"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-187"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp12-ex06",
+  "chapter": 12,
+  "number": "12.6",
+  "title": "Grover’s search on two qubits",
+  "level": 2,
+  "statement": "PQP §12.2.3: with $|-\\rangle$ on its answer wire, the oracle puts a minus sign on each marked string i (f(i) = 1), equation (12.19). The map $d = \\lambda\\,(\\text{Z state})(\\text{Z effect}) - 1$ then cancels the unmarked part. PQP shows this finds a marked string with certainty when exactly one string in four is marked: two qubits and one marked string.\n\n- (a) In the circuit **Grover**, the box U_f marks one string of the top two qubits (q2 starts in |−⟩ and is discarded). Before it, put both top qubits in |+⟩. After it, build d: H on both, X on both, a CZ, X on both, H on both. Then measure both top qubits. The Numbers Editor should show one outcome with probability 1.\n- (b) Put a bookmark just after U_f and look at the Amplitude Viewer. Answer the first question below.\n- (c) PQP Exercise 12.18: for d to be unitary, λ must be 2/N. Answer the second question.",
+  "done": "The circuit finds the marked string with certainty, and both questions are answered.",
+  "book": "textbook/ch12.html#ex-12-6",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Grover",
+    "equals": "|10\\rangle",
+    "label": "(a) “Grover” finds the marked string every time"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) After the oracle",
+    "question": "Just after U_f, before d, what would measuring the top two qubits give?",
+    "options": [
+     "The marked string, always",
+     "Each string with probability 1/4: the oracle only changed a sign, which a measurement cannot see",
+     "Nothing: the state is zero",
+     "The marked string with probability 1/2"
+    ],
+    "answer": 1,
+    "explain": "The marked amplitude is −1/2 and the others +1/2: the same sizes. All the information is in the phase, and d turns it into size.",
+    "why": [
+     "Look at the circle sizes at the bookmark: are they different?",
+     null,
+     "A unitary never sends a normalised state to zero.",
+     "Look at the circle sizes at the bookmark."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(c) λ for two qubits",
+    "question": "With two qubits, N = 4. What is λ, and what is d on the uniform superposition |+⟩|+⟩?",
+    "options": [
+     "λ = 1/2, and d leaves |+⟩|+⟩ alone",
+     "λ = 2, and d doubles it",
+     "λ = 1/4, and d kills it",
+     "λ = 1/2, and d sends it to −|+⟩|+⟩"
+    ],
+    "answer": 0,
+    "explain": "λ = 2/N = 1/2. The unnormalised Z state is 2|+⟩|+⟩, so λ (Z state)(Z effect) = 2|++⟩⟨++|, and d = 2|++⟩⟨++| − 1 fixes |++⟩ and flips the sign of everything orthogonal to it: a reflection.",
+    "why": [
+     null,
+     "λ = 2/N (Exercise 12.18).",
+     "λ = 2/N (Exercise 12.18).",
+     "Check the sign: 2|++⟩⟨++| − 1 on |++⟩ is 2|++⟩ − |++⟩."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

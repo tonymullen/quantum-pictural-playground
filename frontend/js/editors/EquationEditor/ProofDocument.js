@@ -18,7 +18,9 @@
  *   form        'equation' | 'contradiction' | 'cases' | 'witness'
  *   strict      every step must be a rule of every process theory, applied with
  *               the Playground and checked picture for picture (no numbers)
- *   hypotheses  equations it is given or supposes: H₁: lhs = rhs (usable as rules)
+ *   hypotheses  equations it is given or supposes: H₁: lhs = rhs (usable as rules);
+ *               one with `by` follows from the others by a cited result
+ *               ("from H₁, by PQP Prop. 6.80"), as a textbook proof would say
  *   premises    equations that cannot hold (a contradiction ends in one of these)
  *   cases       { variable, values }: one line per value (proof by cases)
  *   forAll      basis variables (i, j, …): each step is checked for every value
@@ -108,7 +110,7 @@ export default class ProofDocument {
     this.goal = null;
     this.form = 'equation';
     this.strict = false;
-    this.hypotheses = [];      // [{ id: 'H1', lhs, rhs, relation, given }]
+    this.hypotheses = [];      // [{ id: 'H1', lhs, rhs, relation, given, by? }]
     this.premises = [];        // [{ id: 'P1', name, text, lhs, rhs }]
     this.cases = null;         // { variable, values }
     this.forAll = [];          // basis variables, e.g. ['i', 'j']
@@ -150,7 +152,7 @@ export default class ProofDocument {
         if (p.case !== undefined) q.case = p.case;
         return q;
       });
-      if (this.hypotheses.length) out.hypotheses = this.hypotheses.map(h => ({ id: h.id, lhs: h.lhs.id, rhs: h.rhs.id, relation: h.relation || '=', given: !!h.given }));
+      if (this.hypotheses.length) out.hypotheses = this.hypotheses.map(h => ({ id: h.id, lhs: h.lhs.id, rhs: h.rhs.id, relation: h.relation || '=', given: !!h.given, ...(h.by ? { by: h.by } : {}) }));
       if (this.premises.length) out.premises = this.premises.map(q => ({ id: q.id, name: q.name, text: q.text || '', lhs: q.lhs.id, rhs: q.rhs.id, given: !!q.given }));
       if (this.cases) out.cases = { ...this.cases, values: [...this.cases.values] };
       if (this.forAll.length) out.forAll = [...this.forAll];
@@ -184,7 +186,7 @@ export default class ProofDocument {
     } else p.parts = [{ label: '', steps: data.steps.map(step), lockEnds: !!data.goal }];
     p.form = data.form || 'equation';
     p.strict = !!data.strict;
-    p.hypotheses = (data.hypotheses || []).map(h => ({ id: h.id, lhs: adopt(h.lhs), rhs: adopt(h.rhs), relation: h.relation || '=', given: !!h.given }));
+    p.hypotheses = (data.hypotheses || []).map(h => ({ id: h.id, lhs: adopt(h.lhs), rhs: adopt(h.rhs), relation: h.relation || '=', given: !!h.given, ...(h.by ? { by: h.by } : {}) }));
     p.premises = (data.premises || []).map(q => ({ id: q.id, name: q.name, text: q.text || '', lhs: adopt(q.lhs), rhs: adopt(q.rhs), given: !!q.given }));
     p.cases = data.cases ? { variable: data.cases.variable, values: [...data.cases.values] } : null;
     p.forAll = [...(data.forAll || [])];
@@ -346,12 +348,16 @@ export default class ProofDocument {
   }
   refreshDerived(k) { this._edit(() => this._refreshDerived(k)); }
 
-  /** Add a hypothesis lhs = rhs (copies of the two diagrams). Returns its id. */
-  addHypothesis(lhs, rhs, { relation = '=', given = false } = {}) {
+  /**
+   * Add a hypothesis lhs = rhs (copies of the two diagrams). Returns its id.
+   * by: where it comes from, when it is not supposed but follows from the
+   * others by a cited result ("from H₁, by PQP Prop. 6.80").
+   */
+  addHypothesis(lhs, rhs, { relation = '=', given = false, by = null } = {}) {
     const id = this._nextId('H', this.hypotheses);
     this._edit(() => {
       const own = (d, side) => { const c = DiagramDocument.copyOf(d, `${this.name} ${id} ${side}`); c.ownerProof = this.id; DocumentStore.add(c); c.onChange(this._onStepChange); return c; };
-      this.hypotheses.push({ id, lhs: own(lhs, 'left'), rhs: own(rhs, 'right'), relation, given });
+      this.hypotheses.push({ id, lhs: own(lhs, 'left'), rhs: own(rhs, 'right'), relation, given, ...(by ? { by } : {}) });
     });
     return id;
   }
@@ -621,7 +627,8 @@ export default class ProofDocument {
       const r = checkStep(e.lhs.toIR(), e.rhs.toIR(), '=');
       if (r.status === 'fail' && !(r.symbols || []).length) return { solved: true, check: e.check, message: `✓ Solved — line ${k + 1} proves an equation between two different numbers: so the supposition is false` };
     }
-    const sup = this.hypotheses.length ? this.hypotheses.map(h => h.id).join(', ') : 'a supposition';
+    const supposed = this.hypotheses.filter(h => !h.by), derived = this.hypotheses.filter(h => h.by);
+    const sup = (supposed.length ? supposed.map(h => h.id).join(', ') : 'a supposition') + (derived.length ? ` (and ${derived.map(h => h.id).join(', ')}, which follow${derived.length === 1 ? 's' : ''} from it)` : '');
     return { solved: false, check: this.checkAll(0), message: `Not yet: from ${sup}, reach an equation that cannot hold${this.premises.length ? ` (${this.premises.map(q => q.name).join('; ')})` : ''} — every step a rule, named` };
   }
 

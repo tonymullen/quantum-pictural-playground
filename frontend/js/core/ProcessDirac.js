@@ -22,6 +22,7 @@ import { irToDirac, tensorToLatex } from './DiagramToDirac.js';
 import parseDirac from './DiracParser.js';
 import evalDirac, { evalProcess } from './DiracEval.js';
 import Tensor from './Tensor.js';
+import { seededRandom, evaluateWithRandomSymbols, symbolValues } from './ProofCheck.js';
 
 const INDEX_NAMES = ['i', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 'u', 'v', 'w'];
 
@@ -179,6 +180,28 @@ function groupTerms(terms) {
 }
 
 /** Does `latex` evaluate (as a process on these wires) to T? */
+/**
+ * For a diagram with symbols (no numbers to compare with): does the formula
+ * agree with it when every symbol gets a random value, the same on both
+ * sides? Two trials, as Verify does. If the diagram can't be evaluated even
+ * then, the formula is trusted.
+ */
+function verifiesSymbolic(latex, kinds, ir) {
+  let ast;
+  try { ast = parseDirac(latex); } catch { return false; }
+  const rand = seededRandom(9002);
+  for (let k = 0; k < 2; k++) {
+    const values = new Map();
+    let d;
+    try { d = evaluateWithRandomSymbols(ir, values, rand); } catch { return true; }
+    if (!d || !d.tensor) return true;
+    let r;
+    try { r = evalProcess(ast, kinds, { symbols: symbolValues(values) }); } catch { return false; }
+    if (!r || !r.tensor || r.leak || !Tensor.equal(r.tensor, d.tensor, 1e-9)) return false;
+  }
+  return true;
+}
+
 function verifies(latex, kinds, T) {
   try {
     const r = evalProcess(parseDirac(latex), kinds);
@@ -228,7 +251,7 @@ export function processToDirac(doc) {
   const Ksym = pureLatex(k.kraus);
   if (Ksym && hasIn) famCands.push(`\\rho \\mapsto ${S}${paren(Ksym)} \\rho ${paren(Ksym)}^\\dagger`);
   // The explicit sum is the familiar one: keep it unless it is much longer than the Σ form
-  const ok = famCands.map(c => (c && (T ? verifies(c, kinds, T) : true) ? c : ''));
+  const ok = famCands.map(c => (c && (T ? verifies(c, kinds, T) : verifiesSymbolic(c, kinds, ir)) ? c : ''));
   familiar = ok[0] && (!ok[1] || ok[0].length <= 1.6 * ok[1].length) ? ok[0] : shortest(ok);
   if (!familiar) famInfo = 'Familiar form: could not be written';
 
@@ -253,7 +276,7 @@ export function processToDirac(doc) {
     const Ql = qDoc.nodes.size ? pureLatex(qDoc) : '', Cl = cDoc.nodes.size ? pureLatex(cDoc) : '';
     if (Ql !== null && Cl !== null) {
       const cand = S + join(Cl, Ql ? `\\widehat{${Ql}}` : '');
-      if (!T || verifies(cand, kinds, T)) pqp = cand;
+      if (T ? verifies(cand, kinds, T) : verifiesSymbolic(cand, kinds, ir)) pqp = cand;
     }
     // 2. explicit: Σ over groups of C ⊗ \widehat{M} (kept if shorter)
     if (T) {

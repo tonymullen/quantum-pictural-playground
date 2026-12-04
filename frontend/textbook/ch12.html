@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 · Quantum computation — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Chapter 12</p>
+    <h1>Quantum computation</h1>
+    <p class="chapter-pqp">Follows PQP Chapter 12, §12.1–12.3 (printed pages 741–799) <a class="cite" data-key="pqp" data-loc="Ch. 12"></a>.
+      The cosine–sine decomposition behind full circuit universality (§12.1.3.3) is summarised, not worked through;
+      the group-theoretic machinery of §12.2.4 is met only in its smallest case; and the brickwork state of §12.3.5 is
+      described, not built. Starred exercises in PQP are left out.</p>
+
+    <p class="lead">Computing, PQP says, is just another process theory: small processes wired together by a program.
+      Quantum computing changes only what the small processes are. This chapter takes the two models PQP describes. In
+      the <em>circuit model</em> you prepare qubits, apply gates and measure; written as ZX diagrams, the gates come
+      apart into spiders, and the ZX rules prove things about circuits that the gates hide. In
+      <em>measurement-based</em> computing there are no gates at all after the start: a graph state is prepared and then
+      measured qubit by qubit, with each outcome steering the measurements that follow. In between come the first
+      quantum algorithms: oracles, Deutsch–Jozsa, search and the hidden subgroup problem.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: circuits that compute</h2>
+    <p>Open the tour workbook beside this page. It runs Deutsch’s algorithm on one bit:</p>
+    <p><a class="demo-link" data-demo="pqp12-tour">Open “12.0 A first quantum algorithm” ↗</a></p>
+    <ul>
+      <li><strong>Groups.</strong> The oracle $U_f$ is drawn as one labelled box. Select some steps and press
+        <span class="ui">G</span> to group them; expand a group to see inside it, rename it, or ungroup it. A group is
+        only a drawing: the circuit means the same. This is how the chapter hands you an oracle without saying what is
+        in it.</li>
+      <li><strong>Bookmarks.</strong> Drag a <span class="ui">π</span> bookmark between two steps, and the linked
+        Amplitude Viewer and Numbers Editor show the state at that point. In the tour, π₁ sits just after the oracle.</li>
+      <li><strong>Measurement and outcomes.</strong> After a <span class="ui">measure</span> the wire is classical (a
+        double line), and the circuit becomes a quantum process, drawn doubled in the Diagram Editor (Chapters 6–8). The
+        Numbers Editor shows the probability of each outcome as bars; the Amplitude Viewer can show one panel per
+        outcome.</li>
+      <li><strong>Classical control.</strong> A control dot on a measured wire makes its step happen only when the
+        outcome is 1: feed-forward, which §12.3 needs.</li>
+      <li><strong>Phase gates.</strong> <span class="ui">Z(θ)</span> and <span class="ui">X(θ)</span> take any phase,
+        typed in LaTeX, including a symbol such as <code>\alpha</code>; a circuit with a symbol in it is checked for
+        random values of the symbol. S, T and the <span class="ui">QFT</span> blocks are there too.</li>
+      <li><strong>From circuit to ZX.</strong> <span class="ui">◇ Diagram</span> shows any circuit as a ZX diagram: CNOT
+        as a green and a red spider, phase gates as spiders with phases. Copy it into a proof step to rewrite it.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-12-1" data-nav="The circuit model">The circuit model <small>(PQP §12.1)</small></h2>
+    <p>A computation in the circuit model has three steps: prepare some qubits in a fixed state, apply a circuit of
+      gates from a fixed set, and measure some of what comes out (§12.1). Phase gates are single spiders, but a CNOT is
+      two: a Z spider on the control joined to an X spider on the target. Neither spider is unitary on its own; PQP calls
+      them <em>gate pieces</em> (§12.1.1). Written as one ZX diagram, a whole computation can be rewritten freely, ignoring
+      where one gate ends and the next begins. PQP’s example in §12.1.1 is a circuit that looks complicated until a
+      square of spiders is rewritten by strong complementarity; then half the circuit falls away, equations (12.1) and
+      (12.2). The Playground has no strong complementarity rewrite yet, so Exercise 12.1 below takes a smaller example that
+      plain complementarity can do.</p>
+    <p><strong>Building gates.</strong> Put an H on either side of a CNOT’s target, change the red spider’s colour,
+      cancel the H pairs, and you get the <strong>CZ gate</strong>: a Z spider on each wire, joined through an H
+      (Def. 12.3). In this form it is plain that CZ does not care which wire is the control.</p>
+    <figure class="qpp-figure" data-demo="pqp12-gates" data-diagram="CZ (Def. 12.3)">
+      <figcaption>CZ as PQP Def. 12.3 draws it: two Z spiders joined by an H (the √2 matches it to the gate).</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp12-gates" data-proof="CZ is symmetric">
+      <figcaption>Swapping the wires before and after changes nothing: CZ is symmetric. The circuit’s control dot hides this.</figcaption>
+    </figure>
+    <p>To control a phase other than π, PQP builds an <em>α-box</em> from spiders with phases ±α/2, which sends the Z
+      phases 0 and π to the X phases 0 and α (Prop. 12.4); joined to a Z spider it gives a unitary controlled phase
+      CZ(α) (Prop. 12.6), and for α = π the box is just H (Prop. 12.7). CZ(α) can also be built from two CNOTs and phase
+      gates α/2, α/2 and −α/2, equation (12.9), which PQP leaves as Exercise 12.8 with the hint that the right-hand side
+      contains a square of spiders. The demo has that circuit, checked against the matrix of CZ(α) for random α. With an
+      H on both sides of the target, CZ(α) becomes CX(α), and CNOT is CX(π) (p. 752).</p>
+    <p><strong>Universality.</strong> Every single-qubit unitary, as a quantum map, is an X phase, a Z phase and an X
+      phase: the Euler decomposition, PQP Prop. 9.99, from Chapter 9. Controlled phases of both colours then give a
+      controlled version of any single-qubit unitary, (12.10), and two of those make a <em>multiplexor</em> that applies
+      U₀ or U₁ according to a control bit, (12.11), whose matrix is block-diagonal (PQP Exercise 12.9). PQP then builds the
+      Toffoli gate from CNOTs and phase gates (§12.1.3.1), uses it to add a control to any circuit (§12.1.3.2), and uses
+      the cosine–sine decomposition (Prop. 12.12) to build every n-qubit unitary from smaller ones. The upshot is
+      Theorem 12.14: <strong>CNOT and phase gates make every unitary</strong>.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: gates and spiders</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>a Z spider with phase α on a wire</td><td>$Z(\alpha) = |0\rangle\langle 0| + e^{i\alpha}|1\rangle\langle 1|$, a $z$-rotation up to a global phase</td>
+            <td class="source">PQP §12.1; rotations in <a class="cite" data-key="nc2010" data-loc="§4.2, “Single qubit operations”"></a>. The Playground’s Z(θ) gate.</td></tr>
+          <tr><td>an X spider with phase α</td><td>$X(\alpha) = H Z(\alpha) H$</td>
+            <td class="source">PQP §12.1, Prop. 9.99; the Playground’s X(θ) gate</td></tr>
+          <tr><td>Z spider joined to X spider (×√2)</td><td>$\mathrm{CNOT} = |0\rangle\langle 0| \otimes I + |1\rangle\langle 1| \otimes X$</td>
+            <td class="source">PQP §12.1.1 (and Chapter 5, (5.48)); controlled operations <a class="cite" data-key="nc2010" data-loc="§4.3, “Controlled operations”"></a></td></tr>
+          <tr><td>two Z spiders joined by H</td><td>$\mathrm{CZ} = \mathrm{diag}(1, 1, 1, -1)$</td>
+            <td class="source">PQP Def. 12.3</td></tr>
+          <tr><td>X α, Z β, X γ in a row</td><td>any single-qubit $U$, up to a global phase</td>
+            <td class="source">PQP Prop. 9.99; <a class="cite" data-key="nc2010" data-loc="§4.2"></a></td></tr>
+          <tr><td>phase gates + CNOT</td><td>a universal gate set</td>
+            <td class="source">PQP Thm 12.14; <a class="cite" data-key="nc2010" data-loc="§4.5.2, “Single qubit and CNOT gates are universal”"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-12-2" data-nav="Quantum algorithms">Quantum algorithms <small>(PQP §12.2)</small></h2>
+    <p>PQP starts with two disclaimers: known quantum algorithms cover a fairly narrow range of problems, and analysing
+      them with diagrams is a young subject (§12.2). Then it asks how a function $f : \{0,1\}^n \to \{0,1\}$ can go into a
+      quantum computer at all. As a linear map f is unitary only if it is a bijection (§12.2.1), which a function to one
+      bit never is for n &gt; 1.</p>
+    <p><strong>Oracles.</strong> The way out is the trick that made CZ(α) unitary: copy the input with a Z spider, feed
+      one copy to f, and XOR f’s output into an extra input with an X spider. This is the <strong>oracle</strong>
+      $U_f$, and it is unitary for every f exactly when the two spiders are complementary (Prop. 12.15). With $|i\rangle$
+      and $|0\rangle$ in, it hands back $i$ and $f(i)$ (p. 764). With the Z spider’s state in, it makes the whole of f
+      into one state, $\sum_i |i\rangle|f(i)\rangle$: every input at once. But measuring that state gives a single random
+      pair, so the oracle alone is no better than one call of f (p. 765).</p>
+    <figure class="qpp-figure" data-demo="pqp12-algorithms" data-diagram="The oracle U_f">
+      <figcaption>The oracle $U_f$ (PQP Prop. 12.15): copy, f, XOR. Here f is the constant function 1.</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp12-algorithms" data-diagram="Phase kickback">
+      <figcaption>$|+\rangle$ and $|-\rangle$ in: the value f = 1 comes out as a sign, $-|+\rangle|-\rangle$, on the
+        input wire. This is the move behind every algorithm below.</figcaption>
+    </figure>
+    <p><strong>Deutsch–Jozsa.</strong> Quantum algorithms do best on <em>promise problems</em>: something is known about
+      f in advance, and something more is asked (§12.2.2). Here f is promised to be constant or balanced (0 on exactly
+      half its inputs), and the question is which. PQP finds the algorithm by working backwards. If f is constant, the
+      oracle’s first output comes apart from f and is an X-basis state, so an X measurement gives 0…0, equation (12.16);
+      note that it is the oracle’s “extra” output that is measured, not f’s (Remark 12.16). For that outcome to be
+      impossible when f is balanced, the answer wire must be given the X-π state, $|-\rangle$ up to a number, (12.17). So:
+      $|+\rangle$s in, $|-\rangle$ on the answer wire, one call of the oracle, an X measurement; 0…0 means constant
+      (pp. 769–770). A classical computer needs $2^{n-1} + 1$ calls to be sure, though PQP adds that this counts only if
+      the oracle itself is cheap (Remark 12.17).</p>
+    <p><strong>Search.</strong> With $|-\rangle$ on the answer wire, the oracle puts a minus sign on each string i with
+      f(i) = 1, (12.19). The map $d = \lambda\,(\text{Z state})(\text{Z effect}) - 1$ subtracts the result from the
+      uniform state, and with the right λ only the marked strings are left (§12.2.3). For d to be unitary λ must be 2/N
+      (PQP Exercise 12.18); both conditions on λ hold together exactly when one string in four is marked, and then one call
+      and one d find it with certainty (pp. 774–775). For other proportions, repeating oracle-then-d raises the chance;
+      with one marked string among N, about √N rounds are enough. This is <strong>Grover’s algorithm</strong>. The demo
+      runs two rounds on three qubits: watch the bars at each bookmark.</p>
+    <p><strong>The hidden subgroup problem.</strong> PQP ends with the algorithm behind factoring (§12.2.4). A
+      commutative group G and its subgroups are encoded with strongly complementary spiders. f is promised to be
+      constant on the cosets of some subgroup H and different on different cosets, (12.26); the task is to find H.
+      Running the oracle on the Z state and measuring the input in the X basis gives outcomes g that all lie in the
+      <em>annihilator</em> $H^\perp$, the g that act like deleting on H, (12.31); a few runs give enough of $H^\perp$ to
+      work out $H = (H^\perp)^\perp$ classically (PQP Exercise 12.20). For G the integers mod D and f(x) = aˣ mod D, the hidden
+      subgroup tells you f’s period, and the period gives a factor of D (pp. 782–783). With G = n bits under XOR this is
+      Simon’s problem; Exercise 12.7 below does its smallest case. PQP notes that the one-bit Deutsch problem is a hidden
+      subgroup problem, but that for more bits Deutsch–Jozsa is not one (PQP Exercise 12.22).</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: algorithms</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>copy, f, XOR</td><td>$U_f |x\rangle|y\rangle = |x\rangle|y \oplus f(x)\rangle$</td>
+            <td class="source">PQP Prop. 12.15; <a class="cite" data-key="nc2010" data-loc="§1.4.4, “The Deutsch–Jozsa algorithm”"></a>; <a class="cite" data-key="deutsch1992"></a></td></tr>
+          <tr><td>the X-π state on the answer wire</td><td>phase kickback: $U_f |x\rangle|-\rangle = (-1)^{f(x)}|x\rangle|-\rangle$</td>
+            <td class="source">PQP (12.18)–(12.19)</td></tr>
+          <tr><td>the X-π effect after f is 0</td><td>f balanced: $\sum_x (-1)^{f(x)} = 0$</td>
+            <td class="source">PQP (12.17)</td></tr>
+          <tr><td>$d = \tfrac{2}{N}\,(\text{Z state})(\text{Z effect}) - 1$</td><td>the diffusion $2|s\rangle\langle s| - I$, with $|s\rangle$ the uniform superposition</td>
+            <td class="source">PQP §12.2.3, Exercise 12.18 there; <a class="cite" data-key="nc2010" data-loc="§6.1, “The quantum search algorithm”"></a>; <a class="cite" data-key="grover1996"></a></td></tr>
+          <tr><td>outcomes κ_g that delete H</td><td>outcomes y with $y \cdot s = 0$ (Simon); the dual group in general</td>
+            <td class="source">PQP (12.31) and its Exercise 12.20; <a class="cite" data-key="nc2010" data-loc="§5.4.3, “The hidden subgroup problem”"></a>; <a class="cite" data-key="simon1997"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-12-3" data-nav="Measurement-based computing">Measurement-based quantum computation <small>(PQP §12.3)</small></h2>
+    <p>In the <strong>one-way model</strong> every quantum operation after the start is a measurement of a single qubit
+      (§12.3). The computation prepares a <em>graph state</em>, measures its qubits one by one, letting later measurements
+      depend on earlier outcomes (feed-forward), and post-processes the outcomes classically. Chapter 7’s gate
+      teleportation (§7.2.2) was a first taste. The appeal is practical: once the graph state is made, nothing acts on two
+      qubits at once (p. 785).</p>
+    <p><strong>Graph states.</strong> A graph state, as a ZX diagram, is one phase-free Z spider per vertex, each with one
+      output, and an H on each edge (PQP Def. 9.120). As a circuit: put every qubit in $|+\rangle$ and apply a CZ for each
+      edge; since the spiders fuse, the order of the CZs does not matter (§12.3.1). A <em>cluster state</em> is a graph
+      state on a grid (Def. 12.23).</p>
+    <figure class="qpp-figure" data-demo="pqp12-mbqc" data-diagram="Graph state on a line (Def. 9.120)">
+      <figcaption>The graph state of a line of three, drawn as PQP Def. 9.120 does (with a number to normalise it). The
+        demo makes the same state with a circuit.</figcaption>
+    </figure>
+    <p><strong>Measuring.</strong> Two kinds of single-qubit measurement suffice (§12.3.2). An <strong>Xα-measurement</strong>
+      is a Z phase α followed by an X measurement: an orthonormal basis on the equator of the Bloch sphere. On a graph
+      state, outcome 0 leaves the phase α in the state, so measuring along a chain can apply Z and X phases; three of them
+      make any single-qubit unitary, (12.32). Outcome 1 leaves α + π instead, which PQP treats as an error to correct
+      later. A <strong>Z measurement</strong> cuts a qubit out of the graph, so a big cluster state can be carved into any
+      shape, (12.33).</p>
+    <p><strong>Feed-forward.</strong> Errors are pushed through the graph with the ZX rules until they reach qubits not yet
+      measured (§12.3.3). An α + π error on the first qubit of a chain becomes an X-π on the second and a Z-π on the third,
+      (12.34), so correcting those two gives the phase gate with certainty, (12.35). If those qubits are measured later
+      anyway, the correction can be folded into their measurement angles instead (p. 791). PQP §12.3.4 then puts the
+      classical wires back: corrections become processes controlled by a classical bit, and four rules move them through
+      a diagram, (12.36)–(12.39). In the Playground, a correction is a gate with a control on the measured wire.</p>
+    <p><strong>Universality.</strong> Measurement patterns give any single-qubit unitary and CZ gates, so with the
+      circuit-model results they give everything (§12.3.5). The original proof carved circuits out of a cluster state.
+      A cleverer graph, the <em>brickwork state</em>, needs no carving: only Xα-measurements, so the whole program is a
+      list of angles. One brick with suitable angles is a controlled phase, (12.9) again, and errors on one row can be
+      fixed on the next two (PQP Exercise 12.28), which gives Theorem 12.29: MBQC with brickwork states and Xα-measurements
+      is universal.</p>
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: where the error goes</p>
+      <p>In matrices, the fact that an X error on one qubit of a graph state turns into an X there and a Z on its
+        neighbour is the identity $\mathrm{CZ}\,(X \otimes I) = (X \otimes Z)\,\mathrm{CZ}$: true, and checkable, but it
+        has to be known in advance. In the picture it is one move you can see: the red π copies through the green spider
+        of the edge, crosses the H and turns green on the far side. Exercise 12.10 below asks you to find this out by
+        experiment, and PQP (12.34) to see it.</p>
+    </div>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: measurement-based computing</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>Z spiders, an H per edge</td><td>$|G\rangle = \prod_{(a,b) \in E} \mathrm{CZ}_{ab}\, |+\rangle^{\otimes n}$</td>
+            <td class="source">PQP Def. 9.120, §12.3.1; <a class="cite" data-key="hein2004"></a></td></tr>
+          <tr><td>Z phase α, then X measurement</td><td>measuring $\tfrac{1}{\sqrt2}(|0\rangle \pm e^{-i\alpha}|1\rangle)$; conventions for the sign of α differ between papers</td>
+            <td class="source">PQP §12.3.2; <a class="cite" data-key="raussendorf2001"></a></td></tr>
+          <tr><td>a correction on a classical wire</td><td>a Pauli $X^s$ or $Z^s$ depending on an outcome $s$</td>
+            <td class="source">PQP §12.3.4; <a class="cite" data-key="raussendorf2001"></a>; measurement in circuits <a class="cite" data-key="nc2010" data-loc="§4.4, “Measurement”"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 12 · Quantum computation ▸ Exercises</span>.
+      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it.</p>
+
+    <section class="exercise" data-exercise="pqp12-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Spiders of the same colour that touch can be fused. Select the two green ones first.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Once each colour is a single spider, how many wires join the green one to the red one? There is a rule for
+          exactly that.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>A spider with one leg in and one out and no phase is a plain wire; numbers left over can be multiplied.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): insert a step before the CNOT for the first H. The Dirac editor knows <code>\operatorname{CZ}</code>.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): select the red spider; colour change puts an H on each of its legs. Which H boxes now sit next to
+          each other?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Copy the whole of U_f (⌘A, ⌘C) into the empty diagram, then replace each input wire by a state with the right
+          label.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): try the two basis inputs |0⟩ and |1⟩ with |−⟩ on the answer wire first. What does XOR with f(x) do to
+          |−⟩?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Order matters: the X(α) gate is the leftmost (first in time). The angles are multiples of π/2.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>H sends the Z axis of the Bloch sphere to the X axis. What do a quarter turn about X, a quarter turn about Z and
+          a quarter turn about X do to the two axes?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>H on |1⟩ makes |−⟩. You need an H on all three wires before U_f, and on the two input wires after it.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Select the gates you added (drag a box round them), copy, open the next circuit and paste them in the same
+          places.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A CZ is a control on one wire and a Z on the other, in the same step.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>H X CZ X H is $-(2|{+}{+}\rangle\langle{+}{+}| - 1)$: d up to a sign, which a measurement does not see.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The circuit is the same shape as Deutsch–Jozsa, but the answer wire starts at |0⟩, not |−⟩.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): $g \cdot h$ is $g_0 h_0 \oplus g_1 h_1$. Find every h with $g \cdot h = 0$ for both outcomes g.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): when is the one-bit f constant on the cosets of a subgroup of {0, 1}? There are only two subgroups.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): set every input to |+⟩ with the pickers on the left. A line of three has two edges.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): each spider needs one output for its qubit plus one leg for each of its two edges. Draw the spiders at
+          different heights, and let the lower spider’s edge legs go up into H boxes and on into the higher spiders’
+          inputs.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>If the check says the value is right up to a number: count. The triangle’s diagram needs no extra number.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The measurement of q0 is three steps on q0: Z(α), H, measure. Type <code>\alpha</code> as the phase.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Your answer to the question says which Pauli gate undoes the error. Put a control on q0, after the
+          measurement, in the same step as that gate on q1.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp12-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Start as in the previous exercise: measure q0 with α and correct q1. Then do the same for q1 with β and q2.
+          The check will tell you it is not yet right.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Give q0 the input |0⟩ for a moment and use the Amplitude Viewer, split by outcome, to see what each outcome of
+          q0 leaves on q2.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>PQP (12.34): the first outcome needs a correction on q1 <em>and</em> one on q2. Which gate goes on q2?</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Prepare, apply gates, measure</td><td>§12.1</td><td>Circuit Editor: inputs, gates, measure</td></tr>
+        <tr><td>A circuit is a ZX diagram of gate pieces</td><td>§12.1.1</td><td>◇ Diagram; rewrites in proof steps</td></tr>
+        <tr><td>CZ: two Z spiders joined by H; symmetric</td><td>Def. 12.3</td><td>Colour change, cancel H·H</td></tr>
+        <tr><td>Controlled phases CZ(α) from CNOTs and α/2 phases</td><td>Props 12.4–12.7, (12.9)</td><td>Z(θ) with a symbol</td></tr>
+        <tr><td>Euler decomposition; CNOT + phases are universal</td><td>Prop. 9.99, Thm 12.14</td><td>X(θ), Z(θ); ⏚ for “up to phase”</td></tr>
+        <tr><td>The oracle U_f is unitary iff its spiders are complementary</td><td>Prop. 12.15</td><td>Groups; boxes with matrices</td></tr>
+        <tr><td>Deutsch–Jozsa: 0…0 iff constant</td><td>§12.2.2, (12.16)–(12.17)</td><td>Numbers: outcome bars</td></tr>
+        <tr><td>Search: d = (2/N)(Z state)(Z effect) − 1; one in four found at once</td><td>§12.2.3, PQP Ex. 12.18</td><td>Bookmarks, Amplitude Viewer</td></tr>
+        <tr><td>Hidden subgroup: outcomes in H^⊥</td><td>§12.2.4, (12.31)</td><td>Outcome bars</td></tr>
+        <tr><td>Graph states: |+⟩s and a CZ per edge</td><td>Def. 9.120, §12.3.1, Def. 12.23</td><td>Circuits and ZX diagrams</td></tr>
+        <tr><td>Xα-measurement; outcome 1 is an error</td><td>§12.3.2</td><td>Z(α), H, measure</td></tr>
+        <tr><td>Feed-forward: errors pushed to later qubits and corrected</td><td>(12.34)–(12.35), §12.3.4</td><td>Classical control</td></tr>
+        <tr><td>MBQC is universal</td><td>Thm 12.29</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

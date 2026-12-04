@@ -1,0 +1,574 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.5 Entanglement swapping",
+ "description": "Two Bell pairs, a Bell measurement in the middle, corrections: the ends are entangled (§7.2.4).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-85",
+   "data": {
+    "name": "Entanglement swapping",
+    "nQubits": 4,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null,
+      null
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-742",
+   "data": {
+    "name": "Entanglement swapping · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-85",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2899",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2900",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2901",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2902",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2903",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2904",
+      "typeKey": "hadamard",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2905",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2906",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2907",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2908",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2909",
+      "typeKey": "scalar",
+      "x": 560,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1937",
+      "fromNodeId": "node-2899",
+      "fromPort": 0,
+      "toNodeId": "node-2903",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1938",
+      "fromNodeId": "node-2901",
+      "fromPort": 0,
+      "toNodeId": "node-2904",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1939",
+      "fromNodeId": "node-2903",
+      "fromPort": 0,
+      "toNodeId": "node-2905",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1940",
+      "fromNodeId": "node-2900",
+      "fromPort": 0,
+      "toNodeId": "node-2906",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1941",
+      "fromNodeId": "node-2905",
+      "fromPort": 1,
+      "toNodeId": "node-2906",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1942",
+      "fromNodeId": "node-2904",
+      "fromPort": 0,
+      "toNodeId": "node-2907",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1943",
+      "fromNodeId": "node-2902",
+      "fromPort": 0,
+      "toNodeId": "node-2908",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1944",
+      "fromNodeId": "node-2907",
+      "fromPort": 1,
+      "toNodeId": "node-2908",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-744",
+   "data": {
+    "name": "Three bends step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-116",
+    "nodes": [
+     {
+      "id": "node-2913",
+      "typeKey": "cup",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2914",
+      "typeKey": "cup",
+      "x": 270,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2915",
+      "typeKey": "cap",
+      "x": 210,
+      "y": 190,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": [
+       -40,
+       40
+      ]
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1947",
+      "fromNodeId": "node-2913",
+      "fromPort": 1,
+      "toNodeId": "node-2915",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1948",
+      "fromNodeId": "node-2914",
+      "fromPort": 0,
+      "toNodeId": "node-2915",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-746",
+   "data": {
+    "name": "Three bends step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-116",
+    "nodes": [
+     {
+      "id": "node-2917",
+      "typeKey": "cup",
+      "x": 210,
+      "y": 250,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-116",
+   "data": {
+    "name": "Three bends",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-744",
+      "relation": "=",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-746",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "equation",
+    "strict": true,
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-744",
+        "relation": "=",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-746",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.6,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-85"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-85",
+         "stateView": "density"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Amplitude Viewer",
+        "state": {
+         "docId": "circ-85",
+         "split": true
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Proof Editor",
+        "state": {
+         "proofId": "proof-116",
+         "selected": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp07-ex05",
+  "chapter": 7,
+  "number": "7.5",
+  "title": "Entanglement swapping",
+  "level": 2,
+  "statement": "PQP §7.2.4: start with two Bell pairs, (q0, q1) and (q2, q3). Measure q1 and q2 in the Bell basis and correct q3: then q0 and q3, which never met, share a Bell state — “entangling without touching”.\n\n- (a) The circuit **Entanglement swapping** prepares the two pairs. Add the Bell-basis measurement on q1 and q2 (as in teleportation: CNOT from q1 to q2, H on q1, then measure both), then Bob’s corrections on q3: an X controlled by q2’s outcome and a Z controlled by q1’s. Set the outputs of q1 and q2 to ⏚. Check in the Numbers Editor that q0 and q3 are left in $B_0 = \\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$.\n- (b) Remove the corrections for a moment (or copy the circuit) and use the Amplitude Viewer, split by outcome, to answer the first question below.\n- (c) PQP Remark 7.15: teleportation rests on the snake equation, with two bends; entanglement swapping on the equation with three. Prove it in the strict proof **Three bends**.\n- (d) PQP Exercise 7.14: with n short Bell pairs in a row, how would you make one long one? Which corrections are needed, and can they wait until the end?",
+  "done": "The circuit leaves q0 and q3 in B₀, the proof of (c) is solved, and the question is answered.",
+  "book": "textbook/ch07.html#ex-7-5",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Entanglement swapping",
+    "equals": "\\frac{1}{2}(|00\\rangle + |11\\rangle)(\\langle 00| + \\langle 11|)",
+    "label": "(a) “Entanglement swapping” leaves q0 and q3 in B₀, with q1 and q2 discarded"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(b) Before the corrections",
+    "question": "Without the corrections, suppose q1’s outcome is 1 and q2’s is 0. Which Bell state are q0 and q3 in (PQP’s numbering, (5.50))?",
+    "options": [
+     "B₀ = (|00⟩ + |11⟩)/√2",
+     "B₁ = (|01⟩ + |10⟩)/√2",
+     "B₂ = (|00⟩ − |11⟩)/√2",
+     "B₃ = (|01⟩ − |10⟩)/√2"
+    ],
+    "answer": 2,
+    "explain": "q1’s outcome (after the H) records a phase error, so a Z on q3 fixes it: B₂ is B₀ with a Z on one qubit.",
+    "why": [
+     "That is outcome (0, 0), when no correction is needed.",
+     "B₁ is B₀ with a bit flip: that is q2’s outcome, not q1’s.",
+     null,
+     "B₃ needs both corrections."
+    ]
+   },
+   {
+    "kind": "goal",
+    "proof": "Three bends",
+    "label": "(c) Two cups and a cap make a cup: the strict proof is solved"
+   }
+  ],
+  "ungraded": [
+   "(d) PQP Exercise 7.14"
+  ]
+ }
+}

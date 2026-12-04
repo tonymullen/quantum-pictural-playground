@@ -1,0 +1,406 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.2 Complementarity and the CNOT",
+ "description": "PQP §9.2: a Z spider and an X spider joined by two wires come apart (complementarity, (9.30)–(9.32)); the CNOT is a Z spider and an X spider joined by one wire, times √2 (Exercise 9.49), and its matrix is in the Numbers Editor. The Y-basis state |+i⟩ is a Z phase state with phase π/2 (9.45).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1183",
+   "data": {
+    "name": "Complementarity: two wires come apart (9.30) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-194",
+    "nodes": [
+     {
+      "id": "node-4472",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4473",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 260,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4474",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2929",
+      "fromNodeId": "node-4472",
+      "fromPort": 0,
+      "toNodeId": "node-4473",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2930",
+      "fromNodeId": "node-4473",
+      "fromPort": 0,
+      "toNodeId": "node-4474",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2931",
+      "fromNodeId": "node-4473",
+      "fromPort": 1,
+      "toNodeId": "node-4474",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1184",
+   "data": {
+    "name": "Complementarity: two wires come apart (9.30) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-194",
+    "nodes": [
+     {
+      "id": "node-4475",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4476",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 260,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4477",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4484",
+      "typeKey": "scalar",
+      "x": 260,
+      "y": 205,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.49999999999999994,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2932",
+      "fromNodeId": "node-4475",
+      "fromPort": 0,
+      "toNodeId": "node-4476",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1194",
+   "data": {
+    "name": "The CNOT from two spiders",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4495",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4496",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4497",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4498",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4499",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 230,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2948",
+      "fromNodeId": "node-4497",
+      "fromPort": 1,
+      "toNodeId": "node-4498",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2949",
+      "fromNodeId": "node-4495",
+      "fromPort": 0,
+      "toNodeId": "node-4497",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2950",
+      "fromNodeId": "node-4496",
+      "fromPort": 0,
+      "toNodeId": "node-4498",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1195",
+   "data": {
+    "name": "|+i⟩ as a phase state",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4500",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 240,
+      "label": "π/2",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4501",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 240,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-194",
+   "data": {
+    "name": "Complementarity: two wires come apart (9.30)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1183",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1184",
+      "relation": "=",
+      "note": "Disconnect (complementarity)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "hopf",
+        "sel": [
+         1,
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.55,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-194",
+     "selected": 1
+    }
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1194",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1194"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

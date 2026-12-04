@@ -216,6 +216,7 @@ export default class LayoutManager {
       const named = EditorRegistry.canonical(s.editorType);
       const type = types.includes(named) ? named : (types[0] || named);
       const area = new EditorArea(type, this, s.state || null);
+      if (typeof s.folded === 'boolean') area.setFolded(s.folded, { quiet: true });
       this.areas.set(area.id, area);
       return { type: 'leaf', areaId: area.id, area };
     };

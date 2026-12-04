@@ -1,0 +1,472 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.5 From pictures to formulas",
+ "description": "Three doubled processes, drawn: write each one in Dirac notation.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 3,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-147",
+   "data": {
+    "name": "R",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "measure"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1490",
+   "data": {
+    "name": "P",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5720",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5721",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5722",
+      "typeKey": "state",
+      "x": 200,
+      "y": 160,
+      "label": "+",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3802",
+      "fromNodeId": "node-5720",
+      "fromPort": 0,
+      "toNodeId": "node-5721",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1491",
+   "data": {
+    "name": "Q",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5723",
+      "typeKey": "cup",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5724",
+      "typeKey": "scalar",
+      "x": 330,
+      "y": 300,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5725",
+      "typeKey": "discard",
+      "x": 170,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3803",
+      "fromNodeId": "node-5723",
+      "fromPort": 0,
+      "toNodeId": "node-5725",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1492",
+   "data": {
+    "name": "R · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-147",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5730",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-5731",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        false,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-5732",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5733",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-5734",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3806",
+      "fromNodeId": "node-5730",
+      "fromPort": 0,
+      "toNodeId": "node-5731",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3807",
+      "fromNodeId": "node-5731",
+      "fromPort": 1,
+      "toNodeId": "node-5732",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3808",
+      "fromNodeId": "node-5731",
+      "fromPort": 0,
+      "toNodeId": "node-5733",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1493",
+   "data": {
+    "name": "S",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5735",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5736",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3809",
+      "fromNodeId": "node-5735",
+      "fromPort": 0,
+      "toNodeId": "node-5736",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1490",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "doc-1490",
+       "autoGenerate": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex05",
+  "chapter": 10,
+  "number": "10.5",
+  "title": "From pictures to formulas",
+  "level": 2,
+  "statement": "The other direction. Each of these is given as a picture; write its formula in the Dirac Formula Editor (choose the document in its menu) and Verify it. Either notation will do: familiar, $\\rho \\mapsto \\dots$, or PQP’s, with hats on doubled pieces. Write it yourself before you press Generate.\n\n- (a) **P**: discard the input, then prepare |+⟩.\n- (b) **Q**: a Bell pair, $\\tfrac12$ times a doubled cup, with its left half discarded. What is left is a state of one qubit.\n- (c) **R** (a circuit): the top qubit is measured, the result classically controls an X on the bottom qubit, and the measured bit is then discarded. The input is two qubits, the output one. (Hint: the familiar form is a sum of two terms $K_i \\rho K_i^\\dagger$, one for each result.)\n- (d) Now press Generate on the measurement in **S**. Its familiar form is the same as decoherence’s. Answer the question below.",
+  "done": "Your formulas for P, Q and R verify, and you have answered the question.",
+  "book": "textbook/ch10.html#ex-10-5",
+  "checks": [
+   {
+    "kind": "formula",
+    "doc": "P",
+    "label": "(a) A formula of yours is P"
+   },
+   {
+    "kind": "formula",
+    "doc": "Q",
+    "label": "(b) A formula of yours is Q"
+   },
+   {
+    "kind": "formula",
+    "doc": "R",
+    "label": "(c) A formula of yours is R"
+   },
+   {
+    "kind": "choice",
+    "id": "s",
+    "label": "(d) Measurement and decoherence",
+    "question": "Measuring (thick in, thin out) and decohering (thick in, thick out) have the same familiar formula $\\rho \\mapsto \\sum_i |i\\rangle\\langle i|\\rho|i\\rangle\\langle i|$. Why, and what tells them apart?",
+    "options": [
+     "They are the same process; the Playground only draws them differently.",
+     "The familiar notation writes a classical value as the diagonal density matrix |i⟩⟨i|, so a classical wire looks like a decohered quantum one. The diagrams (thin or thick wire) and PQP’s formulas (|i⟩ or a hatted piece) keep the two types apart.",
+     "The formula is wrong for measurement: a measurement gives a number, not a matrix.",
+     "They differ by a factor of 2, which the formula leaves out."
+    ],
+    "answer": 1,
+    "explain": "PQP keeps classical and quantum systems as different types (thin and thick, §10.2). Density matrices embed classical data as diagonal matrices, which is why both have the same ρ ↦ … form; the types are what you can do next (copy a classical wire, but not a quantum one).",
+    "why": [
+     "They have different output types: you can copy the classical one with a white dot, and not the quantum one.",
+     null,
+     "A measurement outputs a classical system, written as a probability distribution: the diagonal.",
+     "There is no factor between them."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

@@ -1,0 +1,866 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.9 No broadcasting",
+ "description": "Follow PQP’s no-broadcasting proof as a strict contradiction; a classical copier broadcasts basis states.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 2,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-540",
+   "data": {
+    "name": "No broadcasting H1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [
+     {
+      "id": "node-1812",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1813",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 250,
+      "label": "Δ",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1814",
+      "typeKey": "discard",
+      "x": 180,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1815",
+      "typeKey": "identity",
+      "x": 220,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1167",
+      "fromNodeId": "node-1812",
+      "fromPort": 0,
+      "toNodeId": "node-1813",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1168",
+      "fromNodeId": "node-1813",
+      "fromPort": 0,
+      "toNodeId": "node-1814",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1169",
+      "fromNodeId": "node-1813",
+      "fromPort": 1,
+      "toNodeId": "node-1815",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-541",
+   "data": {
+    "name": "No broadcasting H1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [
+     {
+      "id": "node-1816",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-544",
+   "data": {
+    "name": "No broadcasting H2 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [
+     {
+      "id": "node-1822",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1823",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 250,
+      "label": "Δ",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1824",
+      "typeKey": "discard",
+      "x": 220,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1825",
+      "typeKey": "identity",
+      "x": 180,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1173",
+      "fromNodeId": "node-1822",
+      "fromPort": 0,
+      "toNodeId": "node-1823",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1174",
+      "fromNodeId": "node-1823",
+      "fromPort": 1,
+      "toNodeId": "node-1824",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1175",
+      "fromNodeId": "node-1823",
+      "fromPort": 0,
+      "toNodeId": "node-1825",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-545",
+   "data": {
+    "name": "No broadcasting H2 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [
+     {
+      "id": "node-1826",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-548",
+   "data": {
+    "name": "No broadcasting H3 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [
+     {
+      "id": "node-1832",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1833",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 250,
+      "label": "Δ",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        true
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1178",
+      "fromNodeId": "node-1832",
+      "fromPort": 0,
+      "toNodeId": "node-1833",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-549",
+   "data": {
+    "name": "No broadcasting H3 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [
+     {
+      "id": "node-1834",
+      "typeKey": "state",
+      "x": 160,
+      "y": 220,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1835",
+      "typeKey": "identity",
+      "x": 240,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1836",
+      "typeKey": "identity",
+      "x": 240,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1179",
+      "fromNodeId": "node-1835",
+      "fromPort": 0,
+      "toNodeId": "node-1836",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-552",
+   "data": {
+    "name": "No broadcasting P1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [
+     {
+      "id": "node-1840",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-553",
+   "data": {
+    "name": "No broadcasting P1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [
+     {
+      "id": "node-1841",
+      "typeKey": "discard",
+      "x": 170,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1842",
+      "typeKey": "state",
+      "x": 230,
+      "y": 160,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true
+       ]
+      }
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-554",
+   "data": {
+    "name": "No broadcasting step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-90",
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-556",
+   "data": {
+    "name": "Copying basis states broadcasts them step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [
+     "i"
+    ],
+    "derivedFrom": null,
+    "ownerProof": "proof-91",
+    "nodes": [
+     {
+      "id": "node-1848",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 330,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1849",
+      "typeKey": "state",
+      "x": 170,
+      "y": 210,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1850",
+      "typeKey": "state",
+      "x": 230,
+      "y": 210,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1851",
+      "typeKey": "discard",
+      "x": 170,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1852",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1182",
+      "fromNodeId": "node-1849",
+      "fromPort": 0,
+      "toNodeId": "node-1851",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1183",
+      "fromNodeId": "node-1852",
+      "fromPort": 0,
+      "toNodeId": "node-1848",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-558",
+   "data": {
+    "name": "Copying basis states broadcasts them step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [
+     "i"
+    ],
+    "derivedFrom": null,
+    "ownerProof": "proof-91",
+    "nodes": [
+     {
+      "id": "node-1856",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1857",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 290,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1858",
+      "typeKey": "state",
+      "x": 200,
+      "y": 160,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1185",
+      "fromNodeId": "node-1856",
+      "fromPort": 0,
+      "toNodeId": "node-1857",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-90",
+   "data": {
+    "name": "No broadcasting",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-554",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "contradiction",
+    "strict": true,
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-554",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "hypotheses": [
+     {
+      "id": "H1",
+      "lhs": "doc-540",
+      "rhs": "doc-541",
+      "relation": "=",
+      "given": true
+     },
+     {
+      "id": "H2",
+      "lhs": "doc-544",
+      "rhs": "doc-545",
+      "relation": "=",
+      "given": true
+     },
+     {
+      "id": "H3",
+      "lhs": "doc-548",
+      "rhs": "doc-549",
+      "relation": "=",
+      "given": true,
+      "by": "from H1, by PQP Prop. 6.80"
+     }
+    ],
+    "premises": [
+     {
+      "id": "P1",
+      "name": "The wire is not separable",
+      "text": "the plain wire of a non-trivial system is not a discard followed by a state (it would make every process separable)",
+      "lhs": "doc-552",
+      "rhs": "doc-553",
+      "given": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-91",
+   "data": {
+    "name": "Copying basis states broadcasts them",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-556",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-558",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-90",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Rule Reference",
+      "state": {}
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex09",
+  "chapter": 6,
+  "number": "6.9",
+  "title": "No broadcasting",
+  "level": 3,
+  "statement": "PQP §6.2.8: a **broadcasting** map Δ gives back the input whichever of its two outputs is discarded, (6.49), equivalently (6.53). Theorem 6.81: no quantum map broadcasts.\n\n- (a) The proof **No broadcasting** is a strict proof by contradiction, following PQP’s proof of Theorem 6.81. It supposes H₁ and H₂, the two halves of (6.53). As in PQP, Proposition 6.80 (already proved) applied to H₁ gives H₃: Δ = ρ ⊗ 1 (6.54); the proof lists H₃ under **So:**, citing where it comes from. Starting from a plain thick wire, reach the premise P₁ (the wire is a discard followed by a state), using H₂ and H₃ one at a time (select the pieces, then the equation, in either direction).\n- (b) Classical data can be broadcast. Prove **Copying basis states broadcasts them**: PQP’s map Δ̃ (6.47), with its left output discarded, is $\\sum_i \\hat\\imath\\,\\hat\\imath^\\dagger$, “measure and prepare again”. *Adapted from PQP Exercise 6.78.*\n- (c) Answer the question below.",
+  "done": "Both proofs are solved and the question is answered.",
+  "book": "textbook/ch06.html#ex-6-9",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "No broadcasting",
+    "label": "(a) The supposition leads to P₁: the proof by contradiction is solved"
+   },
+   {
+    "kind": "goal",
+    "proof": "Copying basis states broadcasts them",
+    "label": "(b) Δ̃ with one output discarded is Σᵢ î î†: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "classical",
+    "label": "(c) Why the argument does not stop Δ̃",
+    "question": "Δ̃ broadcasts probability distributions, so why does the proof of (a) not rule it out?",
+    "options": [
+     "Because Δ̃ is not a quantum map.",
+     "With one output discarded, Δ̃ is Σᵢ î î†, not the plain wire, so H₁ fails for it: it gives back only the states that are mixtures of basis states, not |+⟩.",
+     "Because (a) is strict and (b) is not.",
+     "It does rule it out: Exercise 6.78 is wrong."
+    ],
+    "answer": 1,
+    "explain": "Δ̃ broadcasts the states Σ pᵢ î (Prop. 6.75), for which Σᵢ î î† acts as the identity. For all quantum states H₁ would need the identity itself, and then Prop. 6.80 applies.",
+    "why": [
+     "It is one: a sum of doubled pure maps (Thm 6.66).",
+     null,
+     "Strictness is about how the steps are checked, not about what holds.",
+     "Both are right: they are about different sets of states."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

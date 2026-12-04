@@ -1,0 +1,299 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.2 Demolition and non-demolition",
+ "description": "A branch of each kind of ONB measurement, the whole measurement as a white dot, and (7.6) as a proof.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-678",
+   "data": {
+    "name": "Branch 0",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-679",
+   "data": {
+    "name": "Non-demolition measurement",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-681",
+   "data": {
+    "name": "(7.6) Forgetting the outcome state step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-110",
+    "nodes": [
+     {
+      "id": "node-2762",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 300,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2763",
+      "typeKey": "state",
+      "x": 200,
+      "y": 200,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2764",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1889",
+      "fromNodeId": "node-2763",
+      "fromPort": 0,
+      "toNodeId": "node-2764",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-683",
+   "data": {
+    "name": "(7.6) Forgetting the outcome state step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-110",
+    "nodes": [
+     {
+      "id": "node-2766",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 220,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-110",
+   "data": {
+    "name": "(7.6) Forgetting the outcome state",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-681",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-683",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "equation",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-681",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-683",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "forAll": [
+     "i"
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-678",
+         "orientation": "pqp"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "doc-678",
+         "autoGenerate": false
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-110",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp07-ex02",
+  "chapter": 7,
+  "number": "7.2",
+  "title": "Demolition and non-demolition",
+  "level": 1,
+  "statement": "PQP Definition 7.1: a **demolition** ONB measurement has branches $\\hat i$, the doubled basis effects; nothing is left afterwards. Definition 7.6: a **non-demolition** one has branches $\\hat i$ followed by the doubled basis state i, the outcome state. The Playground can also draw the whole family as one process, a white dot whose thin (classical) output carries the outcome i (PQP introduces this in §8.3.1).\n\n- (a) In **Branch 0**, build branch 0 of the non-demolition measurement: a thick effect 0, and above it, not connected, a thick state 0. Check its formula, ρ ↦ |0⟩⟨0| ρ |0⟩⟨0|, in the Dirac editor.\n- (b) In **Non-demolition measurement**, draw the whole measurement as a white dot with one leg in and two out: the input and the left output **Thick**, the right output **Thin** (select a leg to set it). Generate its formula.\n- (c) Equation (7.6): discarding the outcome state turns each non-demolition branch into the demolition one. Prove it, for every i, in the proof **(7.6) Forgetting the outcome state**.\n- (d) Answer the question below.",
+  "done": "Branch 0 and the white dot are right, and the proof of (c) is solved.",
+  "book": "textbook/ch07.html#ex-7-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Branch 0",
+    "equals": "\\rho \\mapsto |0\\rangle\\langle 0| \\rho |0\\rangle\\langle 0|",
+    "nodes": {
+     "state": [
+      "0"
+     ],
+     "effect": [
+      "0"
+     ]
+    },
+    "label": "(a) “Branch 0” is the doubled effect 0 followed by the doubled state 0"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Non-demolition measurement",
+    "equals": "\\rho \\mapsto |00\\rangle\\langle 0| \\rho |0\\rangle\\langle 00| + |11\\rangle\\langle 1| \\rho |1\\rangle\\langle 11|",
+    "nodes": {
+     "dot": [
+      ""
+     ]
+    },
+    "label": "(b) “Non-demolition measurement” is one white dot: thick in, thick and thin out"
+   },
+   {
+    "kind": "goal",
+    "proof": "(7.6) Forgetting the outcome state",
+    "label": "(c) (7.6): the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(d) What the two kinds do to a state",
+    "question": "A qubit in the state |+⟩ goes through the non-demolition Z measurement and outcome 1 happens. What is left, and what would the demolition measurement have left?",
+    "options": [
+     "The qubit, now in |1⟩ (the state collapses to the outcome state, (7.7)); the demolition measurement leaves no system at all, only the outcome.",
+     "The qubit, still in |+⟩: a non-demolition measurement does not disturb the state.",
+     "The qubit, in |1⟩, in both cases.",
+     "Nothing in either case; “non-demolition” only means the outcome is recorded."
+    ],
+    "answer": 0,
+    "explain": "Non-demolition keeps the system but not its state: each branch sends every state to its outcome state (7.7), unless the state was already an eigenstate (Def. 7.7).",
+    "why": [
+     null,
+     "“Non-demolition” keeps the system, not its state. Only an eigenstate is left unchanged (Def. 7.7).",
+     "After a demolition measurement there is no output wire: compare (a) with the demolition branch, a doubled effect alone.",
+     "The non-demolition measurement has a thick output: a quantum system is left."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

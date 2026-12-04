@@ -1,0 +1,408 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.1 Resources and conversions",
+ "description": "PQP §13.1: a conversion Φ of a resource ρ into ρ′ (13.1), drawn in the doubled picture; and Remark 13.2 as a proof: CNOT is not free for entanglement, but CNOT twice is the identity.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1769",
+   "data": {
+    "name": "A conversion (13.1)",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8002",
+      "typeKey": "state",
+      "x": 200,
+      "y": 320,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true
+     },
+     {
+      "id": "node-8003",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 210,
+      "label": "Φ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5693",
+      "fromNodeId": "node-8002",
+      "fromPort": 0,
+      "toNodeId": "node-8003",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1770",
+   "data": {
+    "name": "CNOT twice is free (Remark 13.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-308",
+    "nodes": [
+     {
+      "id": "node-8004",
+      "typeKey": "identity",
+      "x": 170,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8005",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8006",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 290,
+      "label": "CNOT",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8007",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 170,
+      "label": "CNOT",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5694",
+      "fromNodeId": "node-8004",
+      "fromPort": 0,
+      "toNodeId": "node-8006",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5695",
+      "fromNodeId": "node-8005",
+      "fromPort": 0,
+      "toNodeId": "node-8006",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5696",
+      "fromNodeId": "node-8006",
+      "fromPort": 0,
+      "toNodeId": "node-8007",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5697",
+      "fromNodeId": "node-8006",
+      "fromPort": 1,
+      "toNodeId": "node-8007",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1771",
+   "data": {
+    "name": "CNOT twice is free (Remark 13.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-308",
+    "nodes": [
+     {
+      "id": "node-8008",
+      "typeKey": "identity",
+      "x": 170,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8009",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-308",
+   "data": {
+    "name": "CNOT twice is free (Remark 13.2)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1770",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1771",
+      "relation": "=",
+      "note": "CNOT ∘ CNOT = 1: doing nothing, which is free",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.45,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Diagram Editor",
+    "state": {
+     "docId": "doc-1769",
+     "orientation": "pqp",
+     "view": {
+      "fitted": true
+     }
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-308",
+     "selected": 1
+    }
+   }
+  ]
+ }
+}

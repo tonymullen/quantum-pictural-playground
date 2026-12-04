@@ -41,6 +41,11 @@ demos.push({
   description: 'The workbook used in the walkthrough at the start of Chapter 3: a state ψ, a box f and an effect π '
     + 'in the Diagram Editor (with its ∘⊗ reading switched on), the same diagram in Dirac notation, and a first '
     + 'proof — moving a box changes nothing, because only connectivity matters (PQP Cor. 3.5).',
+  features: ['panel-editor-type', 'panel-split', 'panel-merge', 'panel-resize', 'wb-browser', 'app-save',
+    'diagram-add-node', 'diagram-draw-wire', 'diagram-select-move', 'diagram-delete', 'diagram-undo',
+    'diagram-pan-zoom-frame', 'diagram-label', 'diagram-legs', 'diagram-structure-view', 'node-state', 'node-box',
+    'node-effect', 'dirac-linked', 'dirac-generate', 'dirac-verify', 'proof-step-strip', 'proof-edit-step',
+    'proof-add-step', 'proof-insert', 'proof-relation', 'proof-check', 'proof-rule-note', 'rule-deform'],
   build() {
     const d = diagram('ψ, f and π', statBoxEffect);
     const moved = new DiagramDocument('moved');
@@ -65,6 +70,8 @@ demos.push({
   description: 'Parallel (⊗) and sequential (∘) composition (PQP §3.2). The interchange law '
     + '(g₁ ⊗ g₂) ∘ (f₁ ⊗ f₂) = (g₁ ∘ f₁) ⊗ (g₂ ∘ f₂), equation (3.16), is one picture drawn twice; an effect '
     + 'followed by a state is the two side by side; and a circuit — H, then CNOT — shown with its ∘⊗ layers.',
+  features: ['node-box', 'node-state', 'node-effect', 'proof-relation', 'proof-check', 'rule-deform', 'gate-h',
+    'gate-x', 'circuit-control', 'link-circuit-diagram', 'diagram-structure-view'],
   build() {
     const inter = proof('The interchange law (3.16)', [
       { build: d => {   // drawn as layers: f₁ ⊗ f₂ first, then g₁ ⊗ g₂
@@ -98,6 +105,8 @@ demos.push({
   description: 'PQP §3.4: a state meets an effect and a number pops out. Here ⟨+|0⟩ = 1/√2 in the Diagram Editor, '
     + 'its Dirac form and its Numbers; ⟨1|0⟩ is the impossible number 0; and 2·f ≈ f, equal up to a number '
     + '(PQP Def. 3.39).',
+  features: ['node-state', 'node-effect', 'node-scalar', 'node-box', 'dirac-linked', 'dirac-generate',
+    'numbers-linked', 'numbers-matrix', 'proof-relation', 'proof-check', 'rule-approx'],
   build() {
     const plus0 = diagram('⟨+|0⟩', d => { const s = add(d, NT.STATE, 200, 260, { label: '0' }), e = add(d, NT.EFFECT, 200, 160, { label: '+' }); wire(d, s, 0, e, 0); });
     proof('⟨1|0⟩ is impossible', [
@@ -127,6 +136,8 @@ exercises.push({
   title: 'A state, a box and an effect',
   level: 1,
   summary: 'Blank starter: build ψ → f → π and read it in Dirac notation.',
+  features: ['diagram-add-node', 'diagram-draw-wire', 'diagram-label', 'node-state', 'node-box', 'node-effect',
+    'dirac-generate', 'exercise-submit', 'exercise-choice'],
   statement: 'In the Diagram Editor, add a **state**, a **box** and an **effect** with the toolbar buttons, and wire them '
     + 'into a column: drag from the state\'s output handle to the box\'s input, and from the box\'s output to the effect. '
     + 'Double-click a node to rename it: call them ψ, f and π (type `\\psi` and `\\pi` in the Label field; LaTeX is turned into the symbol).\n\n'
@@ -149,6 +160,8 @@ exercises.push({
   title: 'Side by side, one after the other',
   level: 1,
   summary: 'Two empty diagrams: build f ⊗ g and g ∘ f and compare their ∘⊗ readings and Dirac forms.',
+  features: ['diagram-doc-select', 'diagram-add-node', 'diagram-draw-wire', 'diagram-label', 'node-box',
+    'diagram-structure-view', 'dirac-linked', 'dirac-generate', 'exercise-submit', 'exercise-choice'],
   statement: 'In the diagram **f ⊗ g**, put two boxes f and g side by side, each on its own wire. In the diagram '
     + '**g ∘ f** (choose it in the top panel\'s diagram menu), wire f\'s output into g\'s input, with g above f.\n\n'
     + 'Tick **∘⊗** in the Diagram Editor\'s bar to see each diagram as layers composed in sequence, with pieces side '
@@ -171,6 +184,9 @@ exercises.push({
   title: 'Numbers from states and effects',
   level: 1,
   summary: 'Blank starter: plug basis states into basis effects and read off the numbers.',
+  features: ['diagram-doc-select', 'diagram-add-node', 'diagram-draw-wire', 'diagram-label', 'node-state',
+    'node-effect', 'dirac-linked', 'dirac-generate', 'numbers-linked', 'numbers-matrix', 'exercise-submit',
+    'exercise-choice'],
   statement: 'A state or effect labelled **0**, **1**, **+** or **−** is that basis vector, $|0\\rangle$, $|1\\rangle$, '
     + '$|+\\rangle$ or $|-\\rangle$ (any other label is a symbol). Build three small diagrams, each a state wired '
     + 'into an effect: $\\langle 0|0\\rangle$, $\\langle 1|0\\rangle$ and $\\langle +|0\\rangle$ (use ＋ New in the Diagram '
@@ -195,6 +211,8 @@ exercises.push({
   title: 'Only connectivity matters',
   level: 1,
   summary: 'Four diagrams and two proofs to finish: which pairs are equal, and why?',
+  features: ['proof-doc-select', 'proof-insert', 'proof-step-strip', 'proof-check', 'proof-rule-note', 'rule-deform',
+    'exercise-submit', 'exercise-choice'],
   statement: 'The workbook has four diagrams: **A**, **A moved**, **B** and **B crossed**. Each proof starts from one of '
     + 'them. In the proof **A = ?**, use **Insert diagram…** to add *A moved* as the next step; in **B = ?** (choose it in '
     + 'the Proof menu), add *B crossed*.\n\n'
@@ -228,6 +246,9 @@ exercises.push({
   title: 'Equal up to a number',
   level: 2,
   summary: 'A proof that fails with = : make it hold, then see why zero is special.',
+  features: ['proof-doc-select', 'proof-edit-step', 'proof-relation', 'proof-check', 'diagram-add-node',
+    'diagram-label', 'node-scalar', 'diagram-rewrite-buttons', 'rewrite-zero', 'rule-zero', 'rule-approx',
+    'rules-reference', 'proof-goal', 'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'The proof claims $2\\cdot f = f$, and the checker says ✗.\n\n'
     + '- (a) Read the checker\'s message (hover the ✗). Change the step\'s relation from = to ≈. What does ≈ claim (PQP Def. 3.39)?\n'
     + '- (b) Change it back to =, and make the claim true by adding a **number** node (the Scalar in the toolbar) to D₂. A label that reads as a number — 2, 1/2, 0.5, 1/√2, −i — is that number; any other label is a symbol.\n'
@@ -265,6 +286,9 @@ exercises.push({
   title: 'A circuit is a diagram',
   level: 2,
   summary: 'A two-gate circuit: find its layers and write it as one ∘/⊗ formula.',
+  features: ['circuit-place-gates', 'gate-h', 'gate-x', 'circuit-control', 'circuit-tensor-order',
+    'link-circuit-diagram', 'diagram-generated-readonly', 'diagram-structure-view', 'dirac-linked', 'dirac-input',
+    'dirac-verify', 'exercise-submit', 'exercise-choice'],
   statement: 'The Circuit Editor builds circuits from gates; its PQP diagram is shown below it with the ∘⊗ layers '
     + 'switched on. (The CNOT is drawn as a green and a red dot joined by a line — a picture PQP explains in Chapter 9. '
     + 'For now, treat the pair as one box with two inputs and two outputs.)\n\n'
@@ -293,6 +317,10 @@ exercises.push({
   title: 'Diagram substitution',
   level: 2,
   summary: 'A goal proof: replace part of a diagram using an equation (PQP §3.1.5).',
+  features: ['proof-add-step', 'proof-edit-step', 'diagram-select-move', 'diagram-copy-paste',
+    'diagram-paste-replace', 'link-shared-clipboard', 'proof-rule-note', 'node-hadamard', 'node-wire',
+    'rule-identity-box', 'diagram-rewrite-buttons', 'rewrite-hh', 'rewrite-identity-box', 'diagram-merge-wire-pieces',
+    'proof-goal', 'exercise-goal-progress', 'exercise-submit'],
   statement: 'Two H boxes in a row are a plain wire: $H H = 1$ (you will see why in Chapter 5). Use this equation to '
     + 'get from the proof\'s given first step to its given last step.\n\n'
     + '- Select D₁ and press **＋ Step**: a copy appears as the next step.\n'
@@ -328,6 +356,7 @@ exercises.push({
   title: 'Dirac notation on one line',
   level: 2,
   summary: 'Three diagrams to write in Dirac notation and verify.',
+  features: ['dirac-linked', 'dirac-input', 'dirac-verify', 'dirac-saved-formulas', 'exercise-submit'],
   statement: 'For each of the diagrams **A**, **B** and **C**, write a Dirac expression in the Dirac Formula Editor '
     + '(choose the diagram in its menu) and press **Verify**. Write your own before you look at Generate.\n\n'
     + '- **A** is a state, a box and an effect: the box is the X gate, with matrix $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$.\n'
@@ -354,6 +383,10 @@ exercises.push({
   title: 'Zero eats everything',
   level: 3,
   summary: 'A goal proof about the zero number (PQP §3.4.2), and a strict proof that f ≈ 0 means f = 0.',
+  features: ['proof-add-step', 'proof-edit-step', 'node-scalar', 'proof-rule-note', 'rule-evaluate', 'rule-zero',
+    'rewrite-zero', 'proof-strict', 'proof-assumptions', 'proof-hypotheses', 'proof-lines', 'proof-line-derived',
+    'rule-hyp', 'rule-nozero', 'rules-reference', 'rules-use-for-step', 'proof-doc-select', 'proof-goal',
+    'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'PQP §3.4.2: if part of a process is impossible, the whole process is — a zero process absorbs everything '
     + 'it is composed with (equations (3.27)). In the Playground the two sides of an equation must have the same wires, '
     + 'so "zero" here is the number 0 beside a plain wire.\n\n'
@@ -397,6 +430,8 @@ exercises.push({
   title: 'What the checker checks',
   level: 3,
   summary: 'Two look-alike claims, one ✓ and one ✗: diagram equations vs process equations.',
+  features: ['proof-doc-select', 'proof-check', 'proof-rule-note', 'diagram-add-node', 'node-box', 'node-state',
+    'node-hadamard', 'node-scalar', 'exercise-submit', 'exercise-choice'],
   statement: 'The two proofs look alike: **H twice is nothing** checks, **f twice is nothing?** does not.\n\n'
     + '- (a) The Playground interprets every diagram in one process theory: linear maps on qubits (PQP Chapter 5). A box with a symbol for a label, like f, stands for *any* such map, and the checker tries random ones. Explain both results.\n'
     + '- (b) PQP §3.1.4 distinguishes *diagram equations*, true in every process theory just by deforming the picture, from *process equations*, true in a particular theory. Which kind is each claim? Is either a diagram equation?\n'

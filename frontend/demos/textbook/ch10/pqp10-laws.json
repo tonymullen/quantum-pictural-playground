@@ -1,0 +1,1950 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.3 The laws",
+ "description": "PQP §10.3 in the Playground’s numbers: complementarity (10.48); the κ-copy rule (10.56); CNOT twice is nothing (10.54); the π-commute rule (10.70), up to a global phase; colour change (10.66); strong complementarity (10.58), checked with numbers; and an X error spreading through a CNOT, step by step.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 7,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1410",
+   "data": {
+    "name": "Complementarity (10.48) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-244",
+    "nodes": [
+     {
+      "id": "node-5451",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5452",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5453",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3624",
+      "fromNodeId": "node-5451",
+      "fromPort": 0,
+      "toNodeId": "node-5452",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3625",
+      "fromNodeId": "node-5452",
+      "fromPort": 0,
+      "toNodeId": "node-5453",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3626",
+      "fromNodeId": "node-5452",
+      "fromPort": 1,
+      "toNodeId": "node-5453",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1411",
+   "data": {
+    "name": "Complementarity (10.48) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-244",
+    "nodes": [
+     {
+      "id": "node-5454",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5455",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5456",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5457",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 220,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3627",
+      "fromNodeId": "node-5454",
+      "fromPort": 0,
+      "toNodeId": "node-5455",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1412",
+   "data": {
+    "name": "The κ-copy rule (10.56) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-245",
+    "nodes": [
+     {
+      "id": "node-5458",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 300,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5459",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3628",
+      "fromNodeId": "node-5458",
+      "fromPort": 0,
+      "toNodeId": "node-5459",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1413",
+   "data": {
+    "name": "The κ-copy rule (10.56) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-245",
+    "nodes": [
+     {
+      "id": "node-5460",
+      "typeKey": "x-spider",
+      "x": 170,
+      "y": 200,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5461",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 200,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5462",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 200,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1414",
+   "data": {
+    "name": "CNOT twice is nothing (10.54) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-246",
+    "nodes": [
+     {
+      "id": "node-5463",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5464",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5465",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5466",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 290,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5467",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5468",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 150,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5469",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 80,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5470",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 80,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5471",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 260,
+      "label": "2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3629",
+      "fromNodeId": "node-5463",
+      "fromPort": 0,
+      "toNodeId": "node-5465",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3630",
+      "fromNodeId": "node-5464",
+      "fromPort": 0,
+      "toNodeId": "node-5466",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3631",
+      "fromNodeId": "node-5465",
+      "fromPort": 1,
+      "toNodeId": "node-5466",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3632",
+      "fromNodeId": "node-5465",
+      "fromPort": 0,
+      "toNodeId": "node-5467",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3633",
+      "fromNodeId": "node-5466",
+      "fromPort": 0,
+      "toNodeId": "node-5468",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3634",
+      "fromNodeId": "node-5467",
+      "fromPort": 1,
+      "toNodeId": "node-5468",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3635",
+      "fromNodeId": "node-5467",
+      "fromPort": 0,
+      "toNodeId": "node-5469",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3636",
+      "fromNodeId": "node-5468",
+      "fromPort": 0,
+      "toNodeId": "node-5470",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1415",
+   "data": {
+    "name": "CNOT twice is nothing (10.54) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-246",
+    "nodes": [
+     {
+      "id": "node-5472",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5473",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1416",
+   "data": {
+    "name": "π-commute (10.70) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-247",
+    "nodes": [
+     {
+      "id": "node-5474",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5475",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 280,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5476",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 180,
+      "label": "\\alpha",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3637",
+      "fromNodeId": "node-5474",
+      "fromPort": 0,
+      "toNodeId": "node-5475",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3638",
+      "fromNodeId": "node-5475",
+      "fromPort": 0,
+      "toNodeId": "node-5476",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1417",
+   "data": {
+    "name": "π-commute (10.70) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-247",
+    "nodes": [
+     {
+      "id": "node-5477",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5478",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "-\\alpha",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5479",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 180,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3639",
+      "fromNodeId": "node-5477",
+      "fromPort": 0,
+      "toNodeId": "node-5478",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3640",
+      "fromNodeId": "node-5478",
+      "fromPort": 0,
+      "toNodeId": "node-5479",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1418",
+   "data": {
+    "name": "Colour change (10.66) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-248",
+    "nodes": [
+     {
+      "id": "node-5480",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5481",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 240,
+      "label": "\\alpha",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3641",
+      "fromNodeId": "node-5480",
+      "fromPort": 0,
+      "toNodeId": "node-5481",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1419",
+   "data": {
+    "name": "Colour change (10.66) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-248",
+    "nodes": [
+     {
+      "id": "node-5482",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5483",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5484",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 220,
+      "label": "\\alpha",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5485",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3642",
+      "fromNodeId": "node-5482",
+      "fromPort": 0,
+      "toNodeId": "node-5483",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3643",
+      "fromNodeId": "node-5483",
+      "fromPort": 0,
+      "toNodeId": "node-5484",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3644",
+      "fromNodeId": "node-5484",
+      "fromPort": 0,
+      "toNodeId": "node-5485",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1420",
+   "data": {
+    "name": "Strong complementarity (10.58) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-249",
+    "nodes": [
+     {
+      "id": "node-5486",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5487",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5488",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5489",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3645",
+      "fromNodeId": "node-5486",
+      "fromPort": 0,
+      "toNodeId": "node-5488",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3646",
+      "fromNodeId": "node-5487",
+      "fromPort": 0,
+      "toNodeId": "node-5488",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3647",
+      "fromNodeId": "node-5488",
+      "fromPort": 0,
+      "toNodeId": "node-5489",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1421",
+   "data": {
+    "name": "Strong complementarity (10.58) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-249",
+    "nodes": [
+     {
+      "id": "node-5490",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5491",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5492",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5493",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5494",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5495",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5496",
+      "typeKey": "scalar",
+      "x": 330,
+      "y": 250,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3648",
+      "fromNodeId": "node-5490",
+      "fromPort": 0,
+      "toNodeId": "node-5492",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3649",
+      "fromNodeId": "node-5491",
+      "fromPort": 0,
+      "toNodeId": "node-5493",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3650",
+      "fromNodeId": "node-5492",
+      "fromPort": 0,
+      "toNodeId": "node-5494",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3651",
+      "fromNodeId": "node-5492",
+      "fromPort": 1,
+      "toNodeId": "node-5495",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3652",
+      "fromNodeId": "node-5493",
+      "fromPort": 0,
+      "toNodeId": "node-5494",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3653",
+      "fromNodeId": "node-5493",
+      "fromPort": 1,
+      "toNodeId": "node-5495",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1422",
+   "data": {
+    "name": "An X error spreads through a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-250",
+    "nodes": [
+     {
+      "id": "node-5497",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5498",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5499",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 370,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5500",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5501",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5502",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5503",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3654",
+      "fromNodeId": "node-5497",
+      "fromPort": 0,
+      "toNodeId": "node-5499",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3655",
+      "fromNodeId": "node-5499",
+      "fromPort": 0,
+      "toNodeId": "node-5500",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3656",
+      "fromNodeId": "node-5500",
+      "fromPort": 0,
+      "toNodeId": "node-5502",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3657",
+      "fromNodeId": "node-5500",
+      "fromPort": 1,
+      "toNodeId": "node-5501",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3658",
+      "fromNodeId": "node-5498",
+      "fromPort": 0,
+      "toNodeId": "node-5501",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3659",
+      "fromNodeId": "node-5501",
+      "fromPort": 0,
+      "toNodeId": "node-5503",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1423",
+   "data": {
+    "name": "An X error spreads through a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-250",
+    "nodes": [
+     {
+      "id": "node-5504",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5505",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5506",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5507",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5508",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 190,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5509",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5510",
+      "typeKey": "x-spider",
+      "x": 205,
+      "y": 260,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5511",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3660",
+      "fromNodeId": "node-5504",
+      "fromPort": 0,
+      "toNodeId": "node-5506",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3661",
+      "fromNodeId": "node-5506",
+      "fromPort": 0,
+      "toNodeId": "node-5508",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3662",
+      "fromNodeId": "node-5508",
+      "fromPort": 0,
+      "toNodeId": "node-5509",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3663",
+      "fromNodeId": "node-5506",
+      "fromPort": 1,
+      "toNodeId": "node-5510",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3664",
+      "fromNodeId": "node-5510",
+      "fromPort": 0,
+      "toNodeId": "node-5507",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3665",
+      "fromNodeId": "node-5505",
+      "fromPort": 0,
+      "toNodeId": "node-5507",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3666",
+      "fromNodeId": "node-5507",
+      "fromPort": 0,
+      "toNodeId": "node-5511",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1424",
+   "data": {
+    "name": "An X error spreads through a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-250",
+    "nodes": [
+     {
+      "id": "node-5512",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5513",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5514",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5515",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 220,
+      "label": "π",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5516",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 190,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5517",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5518",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3667",
+      "fromNodeId": "node-5512",
+      "fromPort": 0,
+      "toNodeId": "node-5514",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3668",
+      "fromNodeId": "node-5514",
+      "fromPort": 0,
+      "toNodeId": "node-5516",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3669",
+      "fromNodeId": "node-5516",
+      "fromPort": 0,
+      "toNodeId": "node-5517",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3670",
+      "fromNodeId": "node-5514",
+      "fromPort": 1,
+      "toNodeId": "node-5515",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3671",
+      "fromNodeId": "node-5513",
+      "fromPort": 0,
+      "toNodeId": "node-5515",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3672",
+      "fromNodeId": "node-5515",
+      "fromPort": 0,
+      "toNodeId": "node-5518",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1425",
+   "data": {
+    "name": "An X error spreads through a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-250",
+    "nodes": [
+     {
+      "id": "node-5519",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5520",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5521",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5522",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5523",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 190,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5524",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5525",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 160,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5526",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3673",
+      "fromNodeId": "node-5519",
+      "fromPort": 0,
+      "toNodeId": "node-5521",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3674",
+      "fromNodeId": "node-5521",
+      "fromPort": 0,
+      "toNodeId": "node-5523",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3675",
+      "fromNodeId": "node-5523",
+      "fromPort": 0,
+      "toNodeId": "node-5524",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3676",
+      "fromNodeId": "node-5521",
+      "fromPort": 1,
+      "toNodeId": "node-5522",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3677",
+      "fromNodeId": "node-5520",
+      "fromPort": 0,
+      "toNodeId": "node-5522",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3678",
+      "fromNodeId": "node-5522",
+      "fromPort": 0,
+      "toNodeId": "node-5525",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3679",
+      "fromNodeId": "node-5525",
+      "fromPort": 0,
+      "toNodeId": "node-5526",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-244",
+   "data": {
+    "name": "Complementarity (10.48)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1410",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1411",
+      "relation": "=",
+      "note": "complementarity: no data flows from Z to X (10.48)",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-245",
+   "data": {
+    "name": "The κ-copy rule (10.56)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1412",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1413",
+      "relation": "=",
+      "note": "κ-copy: an X phase state copies through a Z spider (10.56)",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-246",
+   "data": {
+    "name": "CNOT twice is nothing (10.54)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1414",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1415",
+      "relation": "=",
+      "note": "fuse, complementarity, fuse again (10.54)",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-247",
+   "data": {
+    "name": "π-commute (10.70)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1416",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1417",
+      "relation": "≈",
+      "note": "π-copy: the π passes through and negates α, up to a global phase (10.70)",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-248",
+   "data": {
+    "name": "Colour change (10.66)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1418",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1419",
+      "relation": "=",
+      "note": "colour change: H on every leg (10.66)",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-249",
+   "data": {
+    "name": "Strong complementarity (10.58)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1420",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1421",
+      "relation": "=",
+      "note": "strong complementarity (bialgebra), checked with numbers: there is no rewrite for it",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-250",
+   "data": {
+    "name": "An X error spreads through a CNOT",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1422",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1423",
+      "relation": "=",
+      "note": "π-copy through the Z spider (10.68)",
+      "source": null
+     },
+     {
+      "diagram": "doc-1424",
+      "relation": "=",
+      "note": "spider fusion (10.29)",
+      "source": null
+     },
+     {
+      "diagram": "doc-1425",
+      "relation": "=",
+      "note": "spider fusion (10.29), read backwards",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.64,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-244",
+     "selected": 1
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Rule Reference",
+    "state": {}
+   }
+  ]
+ }
+}

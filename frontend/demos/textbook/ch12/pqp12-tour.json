@@ -1,0 +1,349 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.0 A first quantum algorithm",
+ "description": "The workbook for Chapter 12’s walkthrough: Deutsch’s algorithm on one bit. The oracle U_f is a group (one labelled box; double-click to look inside), a bookmark π₁ shows the state just after it, the top wire is measured in the X basis and the bottom one discarded. The Numbers Editor shows the outcome’s probability, the Amplitude Viewer the state at the bookmark, and the Diagram Editor the circuit as a (doubled) ZX diagram (PQP §12.2).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-163",
+   "data": {
+    "name": "Deutsch’s algorithm",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "+",
+     "-"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "measure"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [
+     2
+    ],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "g-tour-uf",
+      "start": 0,
+      "end": 1,
+      "q0": 0,
+      "q1": 1,
+      "label": "U_f",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1685",
+   "data": {
+    "name": "Deutsch’s algorithm · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-163",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-6865",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6866",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6867",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6868",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6869",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6870",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6871",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6872",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6873",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4735",
+      "fromNodeId": "node-6865",
+      "fromPort": 0,
+      "toNodeId": "node-6867",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4736",
+      "fromNodeId": "node-6866",
+      "fromPort": 0,
+      "toNodeId": "node-6868",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4737",
+      "fromNodeId": "node-6867",
+      "fromPort": 1,
+      "toNodeId": "node-6868",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4738",
+      "fromNodeId": "node-6868",
+      "fromPort": 0,
+      "toNodeId": "node-6869",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4739",
+      "fromNodeId": "node-6867",
+      "fromPort": 0,
+      "toNodeId": "node-6870",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4740",
+      "fromNodeId": "node-6870",
+      "fromPort": 0,
+      "toNodeId": "node-6871",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4741",
+      "fromNodeId": "node-6869",
+      "fromPort": 0,
+      "toNodeId": "node-6872",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-163"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1685",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-163"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Amplitude Viewer",
+      "state": {
+       "docId": "circ-163"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

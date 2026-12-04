@@ -1,0 +1,647 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.6 Pushing a NOT through a CNOT",
+ "description": "π-copy and fusion move X through the control and Z through the target (Example 9.81, (9.85)).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 2,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1315",
+   "data": {
+    "name": "X on the control step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-220",
+    "nodes": [
+     {
+      "id": "node-4910",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4911",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4912",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 320,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4913",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4914",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3222",
+      "fromNodeId": "node-4910",
+      "fromPort": 0,
+      "toNodeId": "node-4912",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3223",
+      "fromNodeId": "node-4913",
+      "fromPort": 1,
+      "toNodeId": "node-4914",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3224",
+      "fromNodeId": "node-4912",
+      "fromPort": 0,
+      "toNodeId": "node-4913",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3225",
+      "fromNodeId": "node-4911",
+      "fromPort": 0,
+      "toNodeId": "node-4914",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1317",
+   "data": {
+    "name": "X on the control step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-220",
+    "nodes": [
+     {
+      "id": "node-4921",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4922",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4923",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4924",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 300,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4925",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 200,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4926",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 200,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3231",
+      "fromNodeId": "node-4923",
+      "fromPort": 1,
+      "toNodeId": "node-4924",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3232",
+      "fromNodeId": "node-4921",
+      "fromPort": 0,
+      "toNodeId": "node-4923",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3233",
+      "fromNodeId": "node-4922",
+      "fromPort": 0,
+      "toNodeId": "node-4924",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3234",
+      "fromNodeId": "node-4923",
+      "fromPort": 0,
+      "toNodeId": "node-4925",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3235",
+      "fromNodeId": "node-4924",
+      "fromPort": 0,
+      "toNodeId": "node-4926",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1319",
+   "data": {
+    "name": "Z on the target step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-221",
+    "nodes": [
+     {
+      "id": "node-4932",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4933",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4934",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 320,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4935",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4936",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3240",
+      "fromNodeId": "node-4933",
+      "fromPort": 0,
+      "toNodeId": "node-4934",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3241",
+      "fromNodeId": "node-4935",
+      "fromPort": 1,
+      "toNodeId": "node-4936",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3242",
+      "fromNodeId": "node-4932",
+      "fromPort": 0,
+      "toNodeId": "node-4935",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3243",
+      "fromNodeId": "node-4934",
+      "fromPort": 0,
+      "toNodeId": "node-4936",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1321",
+   "data": {
+    "name": "Z on the target step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-221",
+    "nodes": [
+     {
+      "id": "node-4943",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4944",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4945",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4946",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 300,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4947",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 200,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4948",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 200,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3249",
+      "fromNodeId": "node-4945",
+      "fromPort": 1,
+      "toNodeId": "node-4946",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3250",
+      "fromNodeId": "node-4943",
+      "fromPort": 0,
+      "toNodeId": "node-4945",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3251",
+      "fromNodeId": "node-4944",
+      "fromPort": 0,
+      "toNodeId": "node-4946",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3252",
+      "fromNodeId": "node-4945",
+      "fromPort": 0,
+      "toNodeId": "node-4947",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3253",
+      "fromNodeId": "node-4946",
+      "fromPort": 0,
+      "toNodeId": "node-4948",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-220",
+   "data": {
+    "name": "X on the control",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1315",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1317",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 2,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-221",
+   "data": {
+    "name": "Z on the target",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1319",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1321",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 2,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-220",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp09-ex06",
+  "chapter": 9,
+  "number": "9.6",
+  "title": "Pushing a NOT through a CNOT",
+  "level": 2,
+  "statement": "A NOT gate is the X spider with phase π (one input, one output); a Z gate is the Z spider with phase π. For qubits π is a basis state of the other colour, up to a number, so it is copied (PQP (9.85), Example 9.79). PQP Example 9.81 uses this to push a NOT gate through a CNOT. The **π-copy** rewrite does the copying: an X(π) next to a Z spider passes through it onto all its other legs.\n\n- (a) Prove **X on the control**: an X before the CNOT’s control is an X on both outputs after it. You will need π-copy, a fusion, and one step drawn by hand: fusion read backwards (＋ Step, then edit the copy).\n- (b) Prove **Z on the target**: a Z before the CNOT’s target is a Z on both outputs after it.\n- (c) Answer the question below: these are the rules by which Pauli errors spread through CNOTs.",
+  "done": "Both proofs are solved and the question is answered.",
+  "book": "textbook/ch09.html#ex-9-6",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "X on the control",
+    "label": "(a) X on the control: the proof is solved"
+   },
+   {
+    "kind": "goal",
+    "proof": "Z on the target",
+    "label": "(b) Z on the target: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) How Paulis pass a CNOT",
+    "question": "Tick every rule that is true, reading “before the CNOT = after the CNOT”.",
+    "options": [
+     "X on the control = X on the control and X on the target",
+     "X on the target = X on the target only",
+     "Z on the target = Z on the control and Z on the target",
+     "Z on the control = Z on the control and Z on the target",
+     "X on the target = X on both"
+    ],
+    "answer": [
+     0,
+     1,
+     2
+    ],
+    "explain": "X fuses into the X spider (the target) and copies through the Z spider (the control); Z fuses into the Z spider and copies through the X spider.",
+    "why": [
+     null,
+     null,
+     null,
+     "A Z on the control meets the Z spider there and just fuses into it: it stays on the control.",
+     "An X on the target fuses into the X spider and comes out on the target alone."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

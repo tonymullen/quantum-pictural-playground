@@ -1,0 +1,875 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.8 No signalling",
+ "description": "From causality alone, Bob’s outputs do not depend on Aleks’ input, and the other way round (Thm 6.84).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 2,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-527",
+   "data": {
+    "name": "Bob cannot learn Aleks’ input step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-86",
+    "nodes": [
+     {
+      "id": "node-1730",
+      "typeKey": "state",
+      "x": 200,
+      "y": 370,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1731",
+      "typeKey": "identity",
+      "x": 90,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1732",
+      "typeKey": "identity",
+      "x": 310,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1733",
+      "typeKey": "morphism",
+      "x": 130,
+      "y": 240,
+      "label": "Φ",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true,
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1734",
+      "typeKey": "morphism",
+      "x": 270,
+      "y": 240,
+      "label": "Ψ",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true,
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1735",
+      "typeKey": "discard",
+      "x": 130,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1736",
+      "typeKey": "identity",
+      "x": 270,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1104",
+      "fromNodeId": "node-1731",
+      "fromPort": 0,
+      "toNodeId": "node-1733",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1105",
+      "fromNodeId": "node-1730",
+      "fromPort": 0,
+      "toNodeId": "node-1733",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1106",
+      "fromNodeId": "node-1730",
+      "fromPort": 1,
+      "toNodeId": "node-1734",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1107",
+      "fromNodeId": "node-1732",
+      "fromPort": 0,
+      "toNodeId": "node-1734",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1108",
+      "fromNodeId": "node-1733",
+      "fromPort": 0,
+      "toNodeId": "node-1735",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1109",
+      "fromNodeId": "node-1734",
+      "fromPort": 0,
+      "toNodeId": "node-1736",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-529",
+   "data": {
+    "name": "Bob cannot learn Aleks’ input step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-86",
+    "nodes": [
+     {
+      "id": "node-1744",
+      "typeKey": "state",
+      "x": 200,
+      "y": 370,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1745",
+      "typeKey": "identity",
+      "x": 90,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1746",
+      "typeKey": "identity",
+      "x": 310,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1747",
+      "typeKey": "morphism",
+      "x": 270,
+      "y": 240,
+      "label": "Ψ",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true,
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1748",
+      "typeKey": "identity",
+      "x": 270,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1749",
+      "typeKey": "discard",
+      "x": 90,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1750",
+      "typeKey": "discard",
+      "x": 170,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1115",
+      "fromNodeId": "node-1745",
+      "fromPort": 0,
+      "toNodeId": "node-1749",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1116",
+      "fromNodeId": "node-1744",
+      "fromPort": 0,
+      "toNodeId": "node-1750",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1117",
+      "fromNodeId": "node-1744",
+      "fromPort": 1,
+      "toNodeId": "node-1747",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1118",
+      "fromNodeId": "node-1746",
+      "fromPort": 0,
+      "toNodeId": "node-1747",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1119",
+      "fromNodeId": "node-1747",
+      "fromPort": 0,
+      "toNodeId": "node-1748",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-531",
+   "data": {
+    "name": "Aleks cannot learn Bob’s input step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-87",
+    "nodes": [
+     {
+      "id": "node-1758",
+      "typeKey": "state",
+      "x": 200,
+      "y": 370,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1759",
+      "typeKey": "identity",
+      "x": 90,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1760",
+      "typeKey": "identity",
+      "x": 310,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1761",
+      "typeKey": "morphism",
+      "x": 130,
+      "y": 240,
+      "label": "Φ",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true,
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1762",
+      "typeKey": "morphism",
+      "x": 270,
+      "y": 240,
+      "label": "Ψ",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true,
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1763",
+      "typeKey": "discard",
+      "x": 270,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1764",
+      "typeKey": "identity",
+      "x": 130,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1126",
+      "fromNodeId": "node-1759",
+      "fromPort": 0,
+      "toNodeId": "node-1761",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1127",
+      "fromNodeId": "node-1758",
+      "fromPort": 0,
+      "toNodeId": "node-1761",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1128",
+      "fromNodeId": "node-1758",
+      "fromPort": 1,
+      "toNodeId": "node-1762",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1129",
+      "fromNodeId": "node-1760",
+      "fromPort": 0,
+      "toNodeId": "node-1762",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1130",
+      "fromNodeId": "node-1762",
+      "fromPort": 0,
+      "toNodeId": "node-1763",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1131",
+      "fromNodeId": "node-1761",
+      "fromPort": 0,
+      "toNodeId": "node-1764",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-533",
+   "data": {
+    "name": "Aleks cannot learn Bob’s input step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-87",
+    "nodes": [
+     {
+      "id": "node-1772",
+      "typeKey": "state",
+      "x": 200,
+      "y": 370,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1773",
+      "typeKey": "identity",
+      "x": 90,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1774",
+      "typeKey": "identity",
+      "x": 310,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1775",
+      "typeKey": "morphism",
+      "x": 130,
+      "y": 240,
+      "label": "Φ",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true,
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-1776",
+      "typeKey": "identity",
+      "x": 130,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1777",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1778",
+      "typeKey": "discard",
+      "x": 310,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1137",
+      "fromNodeId": "node-1773",
+      "fromPort": 0,
+      "toNodeId": "node-1775",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1138",
+      "fromNodeId": "node-1772",
+      "fromPort": 0,
+      "toNodeId": "node-1775",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1139",
+      "fromNodeId": "node-1775",
+      "fromPort": 0,
+      "toNodeId": "node-1776",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1140",
+      "fromNodeId": "node-1772",
+      "fromPort": 1,
+      "toNodeId": "node-1777",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1141",
+      "fromNodeId": "node-1774",
+      "fromPort": 0,
+      "toNodeId": "node-1778",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-86",
+   "data": {
+    "name": "Bob cannot learn Aleks’ input",
+    "assumptions": {
+     "Φ": "causal"
+    },
+    "steps": [
+     {
+      "diagram": "doc-527",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-529",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-87",
+   "data": {
+    "name": "Aleks cannot learn Bob’s input",
+    "assumptions": {
+     "Ψ": "causal"
+    },
+    "steps": [
+     {
+      "diagram": "doc-531",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-533",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-86",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex08",
+  "chapter": 6,
+  "number": "6.8",
+  "title": "No signalling",
+  "level": 2,
+  "statement": "PQP §6.3.2: Dave gives Aleks and Bob the two halves of a state ρ; Aleks applies Φ, fed by his own input, and Bob Ψ, fed by his. Bob cannot see Aleks’ output, so for Bob it is discarded (6.61). Theorem 6.84: causality alone makes the theory **non-signalling**.\n\n- (a) In the proof **Bob cannot learn Aleks’ input**, which assumes Φ causal, show that Bob’s view equals a picture in which Aleks’ input wire is simply discarded. Add a step that uses causality of Φ, and name its rule.\n- (b) Do the same for **Aleks cannot learn Bob’s input**, which assumes Ψ causal.\n- (c) Answer the question below. *Adapted from PQP §6.3.2; PQP Exercise 6.85 extends it to any causal structure.*",
+  "done": "Both proofs are solved and the question is answered.",
+  "book": "textbook/ch06.html#ex-6-8",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Bob cannot learn Aleks’ input",
+    "label": "(a) Bob’s view does not involve Aleks’ input: the proof is solved"
+   },
+   {
+    "kind": "goal",
+    "proof": "Aleks cannot learn Bob’s input",
+    "label": "(b) Aleks’ view does not involve Bob’s input: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "which",
+    "label": "(c) What the proof used",
+    "question": "For (a), which assumptions did the proof need?",
+    "options": [
+     "That Φ, Ψ and ρ are all causal",
+     "Only that Ψ is causal",
+     "Only that Φ is causal",
+     "That Φ is unitary"
+    ],
+    "answer": 2,
+    "explain": "Only the discarded process needs to be causal: ⏚ ∘ Φ = ⏚ ⊗ ⏚ removes Aleks’ input from Bob’s view. Nothing about quantum theory beyond causality is used (Thm 6.84).",
+    "why": [
+     "The proof’s assumption bar lists only one; PQP assumes all three, but one is enough here.",
+     "Ψ is still there at the end: nothing was assumed about it.",
+     null,
+     "Φ is a general quantum map, and causal is weaker than unitary."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

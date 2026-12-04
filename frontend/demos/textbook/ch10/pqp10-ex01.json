@@ -1,0 +1,732 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.1 Five kinds of diagram",
+ "description": "Sort five diagrams into PQP’s layers (§10.1): circuit, string, doubled, spider, ZX.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 5,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1442",
+   "data": {
+    "name": "A",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5603",
+      "typeKey": "cup",
+      "x": 230,
+      "y": 330,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5604",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5605",
+      "typeKey": "cap",
+      "x": 230,
+      "y": 110,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3736",
+      "fromNodeId": "node-5603",
+      "fromPort": 0,
+      "toNodeId": "node-5604",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3737",
+      "fromNodeId": "node-5604",
+      "fromPort": 0,
+      "toNodeId": "node-5605",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3738",
+      "fromNodeId": "node-5603",
+      "fromPort": 1,
+      "toNodeId": "node-5605",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1443",
+   "data": {
+    "name": "B",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5606",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5607",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5608",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 290,
+      "label": "\\pi/2",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5609",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 210,
+      "label": "\\pi/4",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5610",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 120,
+      "label": "\\pi",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5611",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3739",
+      "fromNodeId": "node-5606",
+      "fromPort": 0,
+      "toNodeId": "node-5608",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3740",
+      "fromNodeId": "node-5608",
+      "fromPort": 0,
+      "toNodeId": "node-5611",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3741",
+      "fromNodeId": "node-5608",
+      "fromPort": 1,
+      "toNodeId": "node-5609",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3742",
+      "fromNodeId": "node-5607",
+      "fromPort": 0,
+      "toNodeId": "node-5609",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3743",
+      "fromNodeId": "node-5609",
+      "fromPort": 0,
+      "toNodeId": "node-5610",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1444",
+   "data": {
+    "name": "C",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5612",
+      "typeKey": "state",
+      "x": 160,
+      "y": 340,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5613",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5614",
+      "typeKey": "morphism",
+      "x": 210,
+      "y": 250,
+      "label": "g",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5615",
+      "typeKey": "morphism",
+      "x": 260,
+      "y": 150,
+      "label": "h",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5616",
+      "typeKey": "identity",
+      "x": 160,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3744",
+      "fromNodeId": "node-5612",
+      "fromPort": 0,
+      "toNodeId": "node-5614",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3745",
+      "fromNodeId": "node-5613",
+      "fromPort": 0,
+      "toNodeId": "node-5614",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3746",
+      "fromNodeId": "node-5614",
+      "fromPort": 0,
+      "toNodeId": "node-5616",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3747",
+      "fromNodeId": "node-5614",
+      "fromPort": 1,
+      "toNodeId": "node-5615",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1445",
+   "data": {
+    "name": "D",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5617",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5618",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5619",
+      "typeKey": "discard",
+      "x": 180,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5620",
+      "typeKey": "identity",
+      "x": 220,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3748",
+      "fromNodeId": "node-5617",
+      "fromPort": 0,
+      "toNodeId": "node-5618",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3749",
+      "fromNodeId": "node-5618",
+      "fromPort": 0,
+      "toNodeId": "node-5619",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3750",
+      "fromNodeId": "node-5618",
+      "fromPort": 1,
+      "toNodeId": "node-5620",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1446",
+   "data": {
+    "name": "E",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5621",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5622",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 310,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5623",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5624",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 140,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5625",
+      "typeKey": "morphism",
+      "x": 250,
+      "y": 140,
+      "label": "h",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3751",
+      "fromNodeId": "node-5621",
+      "fromPort": 0,
+      "toNodeId": "node-5622",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3752",
+      "fromNodeId": "node-5622",
+      "fromPort": 0,
+      "toNodeId": "node-5623",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3753",
+      "fromNodeId": "node-5623",
+      "fromPort": 0,
+      "toNodeId": "node-5624",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3754",
+      "fromNodeId": "node-5623",
+      "fromPort": 1,
+      "toNodeId": "node-5625",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Diagram Editor",
+    "state": {
+     "docId": "doc-1442",
+     "orientation": "pqp",
+     "view": {
+      "fitted": true
+     }
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex01",
+  "chapter": 10,
+  "number": "10.1",
+  "title": "Five kinds of diagram",
+  "level": 1,
+  "statement": "PQP §10.1 tells the book’s story as a sequence of diagram languages, each one adding something to the one before: **circuit** diagrams (no directed cycles), **string** diagrams (cups and caps, so wires can bend back), **doubled** diagrams (thick wires and discarding), **spider** diagrams (wires that join any number of ends) and **ZX**-diagrams (made only of phase spiders, Z and X).\n\n- (a) The starter has five diagrams, **A** to **E** (choose them in the Diagram Editor’s menu). For each, answer the question below: the first layer, in that order, that has every piece it uses.\n- (b) Diagram A is not a circuit diagram. Why not? Answer the last question.",
+  "done": "All six questions are answered.",
+  "book": "textbook/ch10.html#ex-10-1",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "a",
+    "label": "(a) Diagram A",
+    "question": "What is diagram **A**? Choose the first layer of PQP §10.1 (in the book’s order) that has everything it needs.",
+    "options": [
+     "A circuit diagram (§10.1.1)",
+     "A string diagram (§10.1.2)",
+     "A doubled diagram (§10.1.3)",
+     "A spider diagram (§10.1.4)",
+     "A ZX-diagram (§10.1.5)"
+    ],
+    "answer": 1,
+    "explain": "The cap and cup feed f’s output back into its input: a loop, which a circuit cannot have.",
+    "why": [
+     "It has a cap and a cup in it.",
+     null,
+     "Its wires are thin: nothing is doubled.",
+     "It has no spiders.",
+     "It has a box f, not just spiders."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "b",
+    "label": "(a) Diagram B",
+    "question": "What is diagram **B**? Choose the first layer of PQP §10.1 (in the book’s order) that has everything it needs.",
+    "options": [
+     "A circuit diagram (§10.1.1)",
+     "A string diagram (§10.1.2)",
+     "A doubled diagram (§10.1.3)",
+     "A spider diagram (§10.1.4)",
+     "A ZX-diagram (§10.1.5)"
+    ],
+    "answer": 4,
+    "explain": "Every piece is a Z or an X spider with a phase: that is a ZX-diagram (it is also a spider diagram, but ZX is what it is made of).",
+    "why": [
+     "Spiders with several legs are not boxes of a circuit in PQP’s sense; look at what the pieces are.",
+     "There is no cup or cap.",
+     "Nothing is thick.",
+     "Close: but these spiders have phases and come in two colours.",
+     null
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "c",
+    "label": "(a) Diagram C",
+    "question": "What is diagram **C**? Choose the first layer of PQP §10.1 (in the book’s order) that has everything it needs.",
+    "options": [
+     "A circuit diagram (§10.1.1)",
+     "A string diagram (§10.1.2)",
+     "A doubled diagram (§10.1.3)",
+     "A spider diagram (§10.1.4)",
+     "A ZX-diagram (§10.1.5)"
+    ],
+    "answer": 0,
+    "explain": "A state and two boxes, wired upwards with no loops: a circuit diagram.",
+    "why": [
+     null,
+     "There is no cup or cap.",
+     "Nothing is thick.",
+     "There is no spider.",
+     "There are boxes, not only spiders."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "d",
+    "label": "(a) Diagram D",
+    "question": "What is diagram **D**? Choose the first layer of PQP §10.1 (in the book’s order) that has everything it needs.",
+    "options": [
+     "A circuit diagram (§10.1.1)",
+     "A string diagram (§10.1.2)",
+     "A doubled diagram (§10.1.3)",
+     "A spider diagram (§10.1.4)",
+     "A ZX-diagram (§10.1.5)"
+    ],
+    "answer": 2,
+    "explain": "A thick (doubled) box with one output discarded is PQP’s general form (10.10) of a doubled diagram.",
+    "why": [
+     "Thick wires and ⏚ are not in a circuit of single processes.",
+     "There is no cup or cap.",
+     null,
+     "Discarding is a (bastard) spider in PQP (10.21), but the layer that brings ⏚ is earlier.",
+     "There is a box f."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "e",
+    "label": "(a) Diagram E",
+    "question": "What is diagram **E**? Choose the first layer of PQP §10.1 (in the book’s order) that has everything it needs.",
+    "options": [
+     "A circuit diagram (§10.1.1)",
+     "A string diagram (§10.1.2)",
+     "A doubled diagram (§10.1.3)",
+     "A spider diagram (§10.1.4)",
+     "A ZX-diagram (§10.1.5)"
+    ],
+    "answer": 3,
+    "explain": "The green dot joins f’s output to both g and h: a “generalised wire” with three ends, a spider (10.13).",
+    "why": [
+     "A wire with three ends is not a circuit wire.",
+     "Cups and caps have two ends each; this has three.",
+     "Nothing is thick.",
+     null,
+     "It has boxes f, g and h as well as the spider."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "why",
+    "label": "(b) Why A is not a circuit",
+    "question": "Why is diagram A not a circuit diagram (§10.1.1)?",
+    "options": [
+     "Because it contains a box with a label.",
+     "Because it has a directed cycle: following the wires upwards, f’s output comes back round into f’s own input, so there is no way to order it into time steps.",
+     "Because it has no inputs or outputs.",
+     "Because the cup is not normalised."
+    ],
+    "answer": 1,
+    "explain": "Circuits are exactly the diagrams with no directed cycles, which is what lets them be read as time steps (p. 685). The loop is the trace (Chapter 4), a string diagram.",
+    "why": [
+     "Circuits have labelled boxes too.",
+     null,
+     "A number (a diagram with no legs) can be a circuit: a state then an effect, say.",
+     "Normalisation has nothing to do with being a circuit."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

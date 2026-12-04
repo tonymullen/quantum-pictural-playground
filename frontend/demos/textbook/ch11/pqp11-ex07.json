@@ -1,0 +1,822 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.7 Drawing a contradiction",
+ "description": "Suppose a local model reproduces the quantum parities; reach “odd = even” (§11.1.3).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1641",
+   "data": {
+    "name": "Drawing a contradiction H1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-292",
+    "nodes": [
+     {
+      "id": "node-6663",
+      "typeKey": "state",
+      "x": 225,
+      "y": 470,
+      "label": "λ",
+      "inputs": 0,
+      "outputs": 6,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6664",
+      "typeKey": "z-spider",
+      "x": 70,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6665",
+      "typeKey": "z-spider",
+      "x": 132,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6666",
+      "typeKey": "z-spider",
+      "x": 194,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6667",
+      "typeKey": "z-spider",
+      "x": 256,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6668",
+      "typeKey": "z-spider",
+      "x": 318,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6669",
+      "typeKey": "z-spider",
+      "x": 380,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6670",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 240,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6671",
+      "typeKey": "x-spider",
+      "x": 185,
+      "y": 240,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6672",
+      "typeKey": "x-spider",
+      "x": 270,
+      "y": 240,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6673",
+      "typeKey": "x-spider",
+      "x": 355,
+      "y": 240,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6674",
+      "typeKey": "scalar",
+      "x": 460,
+      "y": 240,
+      "label": "16",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4576",
+      "fromNodeId": "node-6663",
+      "fromPort": 0,
+      "toNodeId": "node-6664",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4577",
+      "fromNodeId": "node-6663",
+      "fromPort": 1,
+      "toNodeId": "node-6665",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4578",
+      "fromNodeId": "node-6663",
+      "fromPort": 2,
+      "toNodeId": "node-6666",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4579",
+      "fromNodeId": "node-6663",
+      "fromPort": 3,
+      "toNodeId": "node-6667",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4580",
+      "fromNodeId": "node-6663",
+      "fromPort": 4,
+      "toNodeId": "node-6668",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4581",
+      "fromNodeId": "node-6663",
+      "fromPort": 5,
+      "toNodeId": "node-6669",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4582",
+      "fromNodeId": "node-6664",
+      "fromPort": 0,
+      "toNodeId": "node-6670",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4583",
+      "fromNodeId": "node-6666",
+      "fromPort": 0,
+      "toNodeId": "node-6670",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4584",
+      "fromNodeId": "node-6668",
+      "fromPort": 0,
+      "toNodeId": "node-6670",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4585",
+      "fromNodeId": "node-6664",
+      "fromPort": 1,
+      "toNodeId": "node-6671",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4586",
+      "fromNodeId": "node-6667",
+      "fromPort": 0,
+      "toNodeId": "node-6671",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4587",
+      "fromNodeId": "node-6669",
+      "fromPort": 0,
+      "toNodeId": "node-6671",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4588",
+      "fromNodeId": "node-6665",
+      "fromPort": 0,
+      "toNodeId": "node-6672",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4589",
+      "fromNodeId": "node-6666",
+      "fromPort": 1,
+      "toNodeId": "node-6672",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4590",
+      "fromNodeId": "node-6669",
+      "fromPort": 1,
+      "toNodeId": "node-6672",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4591",
+      "fromNodeId": "node-6665",
+      "fromPort": 1,
+      "toNodeId": "node-6673",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4592",
+      "fromNodeId": "node-6667",
+      "fromPort": 1,
+      "toNodeId": "node-6673",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4593",
+      "fromNodeId": "node-6668",
+      "fromPort": 1,
+      "toNodeId": "node-6673",
+      "toPort": 2,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1642",
+   "data": {
+    "name": "Drawing a contradiction H1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-292",
+    "nodes": [
+     {
+      "id": "node-6675",
+      "typeKey": "state",
+      "x": 100,
+      "y": 240,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6676",
+      "typeKey": "state",
+      "x": 185,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6677",
+      "typeKey": "state",
+      "x": 270,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6678",
+      "typeKey": "state",
+      "x": 355,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1645",
+   "data": {
+    "name": "Drawing a contradiction H2 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-292",
+    "nodes": [
+     {
+      "id": "node-6687",
+      "typeKey": "state",
+      "x": 225,
+      "y": 470,
+      "label": "λ",
+      "inputs": 0,
+      "outputs": 6,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6688",
+      "typeKey": "z-spider",
+      "x": 70,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6689",
+      "typeKey": "z-spider",
+      "x": 132,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6690",
+      "typeKey": "z-spider",
+      "x": 194,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6691",
+      "typeKey": "z-spider",
+      "x": 256,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6692",
+      "typeKey": "z-spider",
+      "x": 318,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6693",
+      "typeKey": "z-spider",
+      "x": 380,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4600",
+      "fromNodeId": "node-6687",
+      "fromPort": 0,
+      "toNodeId": "node-6688",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4601",
+      "fromNodeId": "node-6687",
+      "fromPort": 1,
+      "toNodeId": "node-6689",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4602",
+      "fromNodeId": "node-6687",
+      "fromPort": 2,
+      "toNodeId": "node-6690",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4603",
+      "fromNodeId": "node-6687",
+      "fromPort": 3,
+      "toNodeId": "node-6691",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4604",
+      "fromNodeId": "node-6687",
+      "fromPort": 4,
+      "toNodeId": "node-6692",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4605",
+      "fromNodeId": "node-6687",
+      "fromPort": 5,
+      "toNodeId": "node-6693",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1646",
+   "data": {
+    "name": "Drawing a contradiction H2 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-292",
+    "nodes": [
+     {
+      "id": "node-6694",
+      "typeKey": "scalar",
+      "x": 200,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1649",
+   "data": {
+    "name": "Drawing a contradiction P1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-292",
+    "nodes": [
+     {
+      "id": "node-6697",
+      "typeKey": "state",
+      "x": 200,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1650",
+   "data": {
+    "name": "Drawing a contradiction P1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-292",
+    "nodes": [
+     {
+      "id": "node-6698",
+      "typeKey": "state",
+      "x": 200,
+      "y": 240,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1652",
+   "data": {
+    "name": "Drawing a contradiction step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-292",
+    "nodes": [
+     {
+      "id": "node-6700",
+      "typeKey": "state",
+      "x": 200,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-292",
+   "data": {
+    "name": "Drawing a contradiction",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1652",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "contradiction",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-1652",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "hypotheses": [
+     {
+      "id": "H1",
+      "lhs": "doc-1641",
+      "rhs": "doc-1642",
+      "relation": "=",
+      "given": true
+     },
+     {
+      "id": "H2",
+      "lhs": "doc-1645",
+      "rhs": "doc-1646",
+      "relation": "=",
+      "given": true
+     }
+    ],
+    "premises": [
+     {
+      "id": "P1",
+      "name": "Odd is not even",
+      "text": "a bit that is certainly 1 is not a bit that is certainly 0",
+      "lhs": "doc-1649",
+      "rhs": "doc-1650",
+      "given": true
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-292",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp11-ex07",
+  "chapter": 11,
+  "number": "11.7",
+  "title": "Drawing a contradiction",
+  "level": 3,
+  "statement": "PQP §11.1.3. A local model’s state is a probability distribution λ over the six values (11.2). Suppose it agrees with quantum theory:\n\n- **H₁**: the four scenarios’ parities, computed from the copied values, are even, odd, odd, odd: |0⟩|1⟩|1⟩|1⟩ (quantum theory predicts these with certainty);\n- **H₂**: λ is normalised: deleting all six values gives the number 1.\n\n- (a) In the proof **Drawing a contradiction**, start from the first line, the state |1⟩ (the overall parity is odd, Exercise 11.3), and reach |0⟩, which the premise says cannot be: write |1⟩ as the overall parity of |0⟩|1⟩|1⟩|1⟩ (with the number 2√2), use H₁ backwards (select the four states, Use H₁ ←), then use Exercise 11.6 (a step checked with numbers, named), and finally H₂.\n- (b) Answer the questions below.",
+  "done": "The contradiction is reached and both questions are answered.",
+  "book": "textbook/ch11.html#ex-11-7",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Drawing a contradiction",
+    "label": "(a) The contradiction is reached"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) What was assumed",
+    "question": "The contradiction shows that H₁ and H₂ cannot both hold. Which assumption of local realism is built into the picture rather than into H₁ or H₂?",
+    "options": [
+     "That the outcome of each measurement on a system is a copy of a value fixed in advance on that system alone, whatever is measured on the others (locality and realism).",
+     "That quantum theory is wrong.",
+     "That the measurements are made in the Z basis only.",
+     "That λ is a pure state."
+    ],
+    "answer": 0,
+    "explain": "Each scenario’s outcome on system A is z_A or y_A, the same value whatever B and C measure: that is what the copy spiders say (PQP’s “common cause in the past”).",
+    "why": [
+     null,
+     "The argument uses quantum theory’s predictions as true (H₁).",
+     "Z and Y are both measured, in different scenarios.",
+     "λ is any probability distribution; the proof never uses more than H₂."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(b) Why steps by numbers are safe",
+    "question": "H₁ is false. Why can the steps that do not use it still be checked with numbers?",
+    "options": [
+     "Because H₁ is never used.",
+     "Those steps are true equations for every λ: checking them by random substitution says nothing about H₁. The steps that use H₁ are checked as rule applications, picture for picture.",
+     "Because numbers are always right.",
+     "They cannot: the proof is unsound."
+    ],
+    "answer": 1,
+    "explain": "Under a false supposition anything follows, so a step that uses H₁ is checked by replaying the rule; the other steps are ordinary equations of linear maps, and hold for every λ.",
+    "why": [
+     "H₁ is used, once, backwards.",
+     null,
+     "Random substitution is evidence for an equation that holds for all values; it is not about H₁.",
+     "Each step is a valid equation or a valid use of a hypothesis, so the reasoning is sound."
+    ]
+   }
+  ]
+ }
+}

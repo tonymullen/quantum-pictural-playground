@@ -1,0 +1,663 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.7 Which processes are causal?",
+ "description": "Sort five processes by causality (10.31) with the Numbers Editor, and prove one is causal.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 5,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1510",
+   "data": {
+    "name": "A",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5845",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5846",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5847",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3897",
+      "fromNodeId": "node-5845",
+      "fromPort": 0,
+      "toNodeId": "node-5846",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3898",
+      "fromNodeId": "node-5846",
+      "fromPort": 0,
+      "toNodeId": "node-5847",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1511",
+   "data": {
+    "name": "B",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5848",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5849",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3899",
+      "fromNodeId": "node-5848",
+      "fromPort": 0,
+      "toNodeId": "node-5849",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1512",
+   "data": {
+    "name": "C",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5850",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5851",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 260,
+      "label": "0",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5852",
+      "typeKey": "state",
+      "x": 200,
+      "y": 160,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3900",
+      "fromNodeId": "node-5850",
+      "fromPort": 0,
+      "toNodeId": "node-5851",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1513",
+   "data": {
+    "name": "D",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5853",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5854",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 200,
+      "label": "+",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3901",
+      "fromNodeId": "node-5853",
+      "fromPort": 0,
+      "toNodeId": "node-5854",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1514",
+   "data": {
+    "name": "E",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5855",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5856",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5857",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-5858",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 200,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3902",
+      "fromNodeId": "node-5855",
+      "fromPort": 0,
+      "toNodeId": "node-5856",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1516",
+   "data": {
+    "name": "Measure, then encode, is causal step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-270",
+    "nodes": [
+     {
+      "id": "node-5863",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5864",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-5865",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-5866",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3906",
+      "fromNodeId": "node-5863",
+      "fromPort": 0,
+      "toNodeId": "node-5864",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3907",
+      "fromNodeId": "node-5864",
+      "fromPort": 0,
+      "toNodeId": "node-5865",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3908",
+      "fromNodeId": "node-5865",
+      "fromPort": 0,
+      "toNodeId": "node-5866",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1518",
+   "data": {
+    "name": "Measure, then encode, is causal step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-270",
+    "nodes": [
+     {
+      "id": "node-5869",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5870",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3910",
+      "fromNodeId": "node-5869",
+      "fromPort": 0,
+      "toNodeId": "node-5870",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-270",
+   "data": {
+    "name": "Measure, then encode, is causal",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1516",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1518",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-1510",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-1510"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-270",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex07",
+  "chapter": 10,
+  "number": "10.7",
+  "title": "Which processes are causal?",
+  "level": 2,
+  "statement": "A process is **causal** if discarding its outputs is the same as discarding its inputs, (10.31): if the output is thrown away, the process may as well not have happened (§10.2.1). Quantum processes that can be done with certainty are causal; post-selections are not (p. 698).\n\n- (a) The diagrams **A** to **E** are processes. Look at each in the Numbers Editor: it shows the doubled matrix and a causal / not causal badge. Answer the first question.\n- (b) Prove that measuring and then encoding (decoherence) is causal, in the proof **Measure, then encode, is causal**: one or two steps, each naming its rule.\n- (c) Answer the second question.",
+  "done": "The proof is solved and both questions are answered.",
+  "book": "textbook/ch10.html#ex-10-7",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "causal",
+    "label": "(a) The causal ones",
+    "question": "Which of A–E are causal? Tick all that are.",
+    "options": [
+     "A: a doubled H",
+     "B: measure in Z (classical output)",
+     "C: post-select ⟨0|, then prepare |0⟩",
+     "D: test for |+⟩ (the doubled effect ⟨+|)",
+     "E: discard, then prepare ½ × the white dot (the maximally mixed state)"
+    ],
+    "answer": [
+     0,
+     1,
+     4
+    ],
+    "explain": "A is a doubled unitary, B a measurement and E discard-and-prepare a normalised state: each, discarded, is ⏚. C and D succeed only sometimes: discarding C’s output leaves ⟨0|ρ|0⟩, not tr ρ.",
+    "why": [
+     null,
+     null,
+     "Discard its output: you get ⟨0|ρ|0⟩, which is not tr ρ for every ρ.",
+     "An effect other than ⏚ is never causal: discarding its (no) outputs leaves the effect itself.",
+     null
+    ]
+   },
+   {
+    "kind": "goal",
+    "proof": "Measure, then encode, is causal",
+    "label": "(b) The proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "why",
+    "label": "(c) Why post-selection is not causal",
+    "question": "Post-selecting on ⟨0| is a perfectly good cq-map (10.30). Why can it not be a quantum process, one that happens with certainty?",
+    "options": [
+     "Because it is not linear.",
+     "Because it only happens with probability ⟨0|ρ|0⟩: if it were causal, throwing away its output would always give 1, and with it one could make Bob’s side depend on what Aleks chose, which non-signalling (§10.2.1) forbids.",
+     "Because ⟨0| is not normalised.",
+     "Because it has no classical output."
+    ],
+    "answer": 1,
+    "explain": "Causality says discarding the output leaves ⏚: the process happened for sure. A post-selection happens only with some probability, and that probability depends on the input.",
+    "why": [
+     "It is linear, like every cq-map.",
+     null,
+     "⟨0|0⟩ = 1: it is normalised.",
+     "Doubled unitaries have no classical output, and are causal."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

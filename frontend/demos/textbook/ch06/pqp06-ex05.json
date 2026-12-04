@@ -1,0 +1,357 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.5 Causality makes unitaries",
+ "description": "Prove a doubled isometry is causal by unfolding ⏚ into a cap (Thm 6.56); see a non-isometry fail.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-509",
+   "data": {
+    "name": "Û is causal step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-84",
+    "nodes": [
+     {
+      "id": "node-1657",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1658",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 240,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1659",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1081",
+      "fromNodeId": "node-1657",
+      "fromPort": 0,
+      "toNodeId": "node-1658",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1082",
+      "fromNodeId": "node-1658",
+      "fromPort": 0,
+      "toNodeId": "node-1659",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-511",
+   "data": {
+    "name": "Û is causal step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-84",
+    "nodes": [
+     {
+      "id": "node-1662",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 290,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1663",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 190,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1084",
+      "fromNodeId": "node-1662",
+      "fromPort": 0,
+      "toNodeId": "node-1663",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-512",
+   "data": {
+    "name": "M̂",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1664",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1665",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "M",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1085",
+      "fromNodeId": "node-1664",
+      "fromPort": 0,
+      "toNodeId": "node-1665",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-84",
+   "data": {
+    "name": "Û is causal",
+    "assumptions": {
+     "U": "isometry"
+    },
+    "steps": [
+     {
+      "diagram": "doc-509",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-511",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 2,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-84",
+       "selected": 0
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-512",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-512"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex05",
+  "chapter": 6,
+  "number": "6.5",
+  "title": "Causality makes unitaries",
+  "level": 2,
+  "statement": "PQP Theorem 6.56: a pure quantum map Û is **causal** — ⏚ ∘ Û = ⏚ — exactly when U is an isometry; for a map from a system to itself, exactly when it is unitary (Cor. 6.57).\n\n- (a) Prove one direction in the proof **Û is causal**, which assumes U is an isometry: follow PQP’s proof (6.33) backwards. Unfold: ⏚ is a cap on the pair (Def. 6.29) and Û is Ū beside U (6.6). Then slide Ū round the cap (its transpose is U†), remove U† ∘ U, and fold back up. One of your steps must show the cap.\n- (b) The diagram **M̂** is a doubled box whose matrix is not an isometry. Look at its causality badge in the Numbers Editor, and answer the questions below.",
+  "done": "The proof is solved through the unfolded picture, and both questions are answered.",
+  "book": "textbook/ch06.html#ex-6-5",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Û is causal",
+    "stepHas": {
+     "cap": 1
+    },
+    "stepHint": "Solved, but not through the unfolded picture: one of your steps should show ⏚ as a cap on Ū and U",
+    "label": "(a) For U an isometry, ⏚ ∘ Û = ⏚: the proof is solved, through the unfolded picture"
+   },
+   {
+    "kind": "choice",
+    "id": "M",
+    "label": "(b) Why M̂ is not causal",
+    "question": "Why is M̂ not causal?",
+    "options": [
+     "Because M is drawn thick.",
+     "Because M† ∘ M is not the identity: M is not an isometry, so ⏚ ∘ M̂ = tr(M ρ M†) differs from tr ρ for some ρ.",
+     "Because M has a negative entry.",
+     "It is causal: every doubled map is."
+    ],
+    "answer": 1,
+    "explain": "Thm 6.56: for a pure map, causal is the same as isometry. Unfolded, ⏚ ∘ M̂ is the cap on M̄ and M, which bends into M† ∘ M.",
+    "why": [
+     "Û in (a) is thick too, and it is causal.",
+     null,
+     "Unitaries can have negative entries (Z does).",
+     "Look at the badge: Thm 6.56 says which doubled maps are causal."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "effects",
+    "label": "(b) No pure causal effects",
+    "question": "PQP Theorem 6.54: the only causal effect is ⏚. Why is no doubled effect φ̂ causal?",
+    "options": [
+     "An effect has no output, so it would have to be an isometry from a wire to no wire: impossible when the wire has dimension 2 or more.",
+     "Effects are never normalised.",
+     "Because ⏚ is not pure.",
+     "Some are: the effect 0 doubled is causal."
+    ],
+    "answer": 0,
+    "explain": "Thm 6.56 with Prop. 5.81: there is no isometry from a larger space to a smaller one, and a pure effect is a map to the trivial system.",
+    "why": [
+     null,
+     "They can be: ⟨0| is.",
+     "True, but that is the conclusion, not the reason.",
+     "Doubled ⟨0| after the doubled |1⟩ is 0, not 1, so it is not causal."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

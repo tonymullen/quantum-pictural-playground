@@ -1,0 +1,255 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.9 A gate by measurement",
+ "description": "Measure one qubit of a graph state in the Xα basis, correct the other: H Z(α), deterministically (§12.3.2–12.3.3).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-193",
+   "data": {
+    "name": "One step",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "+"
+    ],
+    "outputs": [
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "Z"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1757",
+   "data": {
+    "name": "One step · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-193",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7862",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7863",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7864",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7865",
+      "typeKey": "hadamard",
+      "x": 175,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7866",
+      "typeKey": "discard",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5583",
+      "fromNodeId": "node-7862",
+      "fromPort": 0,
+      "toNodeId": "node-7864",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5584",
+      "fromNodeId": "node-7863",
+      "fromPort": 1,
+      "toNodeId": "node-7865",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5585",
+      "fromNodeId": "node-7865",
+      "fromPort": 0,
+      "toNodeId": "node-7864",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5586",
+      "fromNodeId": "node-7863",
+      "fromPort": 0,
+      "toNodeId": "node-7866",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-193"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Amplitude Viewer",
+        "state": {
+         "docId": "circ-193"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-193",
+         "autoGenerate": false
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp12-ex09",
+  "chapter": 12,
+  "number": "12.9",
+  "title": "A gate by measurement",
+  "level": 3,
+  "statement": "PQP §12.3.2: an **Xα-measurement** is a Z phase α followed by an X measurement. On the first qubit of a graph state with two qubits, outcome 0 leaves $H\\,Z(\\alpha)$ applied to the input on the second qubit; outcome 1 leaves the phase α + π instead, an “error” (p. 787). PQP §12.3.3 corrects errors by feed-forward: a gate on a later qubit, controlled by the outcome.\n\n- (a) The circuit **One step** has the input on q0 (open), q1 in |+⟩, and a CZ: a graph state with an input. Measure q0 in the Xα basis: a Z(θ) gate with the phase **α** (type `\\alpha`), H, then measure. q0’s outcome is discarded at the end.\n- (b) Look at the Amplitude Viewer, split by the outcome (give q0 the input |0⟩ for a moment). How do the two branches on q1 differ?\n- (c) Add the correction: a gate on q1, controlled by the measured q0 (a control on a classical wire). Then the whole circuit should be $\\rho \\mapsto H Z(\\alpha)\\, \\rho\\, (H Z(\\alpha))^\\dagger$ for every α.",
+  "done": "The circuit is the channel ρ ↦ H Z(α) ρ (H Z(α))†, checked for random α.",
+  "book": "textbook/ch12.html#ex-12-9",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "One step",
+    "equals": "\\rho \\mapsto H (|0\\rangle\\langle 0| + e^{i\\alpha}|1\\rangle\\langle 1|) \\rho (H (|0\\rangle\\langle 0| + e^{i\\alpha}|1\\rangle\\langle 1|))^\\dagger",
+    "label": "(c) “One step” is H Z(α), deterministically, for every α"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) The two branches",
+    "question": "Without the correction, what does q1 hold after outcome 1, compared with outcome 0?",
+    "options": [
+     "The same state",
+     "H Z(α + π) applied, which is X applied after H Z(α): an X error",
+     "Nothing: outcome 1 never happens",
+     "Z applied after H Z(α)"
+    ],
+    "answer": 1,
+    "explain": "Z(α + π) = Z Z(α) and H Z = X H, so H Z(α + π) = X H Z(α). An X controlled by the outcome undoes it.",
+    "why": [
+     "Compare the circles of the two panels.",
+     null,
+     "Each outcome has probability 1/2 (PQP p. 794).",
+     "Push the extra Z(π) through the H: which colour does it come out?"
+    ]
+   }
+  ],
+  "ungraded": [
+   "(b) what the Amplitude Viewer shows"
+  ]
+ }
+}

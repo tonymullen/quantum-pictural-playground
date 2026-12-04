@@ -1,0 +1,458 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "8.2 Spiders fuse",
+ "description": "A connected tangle of white dots is one spider (Cor. 8.35); yanking is fusion (8.36); the spider with no legs is 2.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 2,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-950",
+   "data": {
+    "name": "A tangle is one spider step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-156",
+    "nodes": [
+     {
+      "id": "node-3555",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 420,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3556",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        false,
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3557",
+      "typeKey": "dot",
+      "x": 160,
+      "y": 260,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        false,
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3558",
+      "typeKey": "dot",
+      "x": 240,
+      "y": 180,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false,
+        false
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2299",
+      "fromNodeId": "node-3555",
+      "fromPort": 0,
+      "toNodeId": "node-3556",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2300",
+      "fromNodeId": "node-3556",
+      "fromPort": 0,
+      "toNodeId": "node-3557",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2301",
+      "fromNodeId": "node-3556",
+      "fromPort": 1,
+      "toNodeId": "node-3558",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2302",
+      "fromNodeId": "node-3557",
+      "fromPort": 1,
+      "toNodeId": "node-3558",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-952",
+   "data": {
+    "name": "A tangle is one spider step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-156",
+    "nodes": [
+     {
+      "id": "node-3561",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3562",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        false,
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2304",
+      "fromNodeId": "node-3561",
+      "fromPort": 0,
+      "toNodeId": "node-3562",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-954",
+   "data": {
+    "name": "Yanking is spider fusion step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-157",
+    "nodes": [
+     {
+      "id": "node-3566",
+      "typeKey": "identity",
+      "x": 140,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3567",
+      "typeKey": "dot",
+      "x": 170,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false,
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-3568",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 290,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [],
+       "out": [
+        false,
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2307",
+      "fromNodeId": "node-3566",
+      "fromPort": 0,
+      "toNodeId": "node-3567",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2308",
+      "fromNodeId": "node-3568",
+      "fromPort": 0,
+      "toNodeId": "node-3567",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-956",
+   "data": {
+    "name": "Yanking is spider fusion step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-157",
+    "nodes": [
+     {
+      "id": "node-3570",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-957",
+   "data": {
+    "name": "The spider with no legs",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-156",
+   "data": {
+    "name": "A tangle is one spider",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-950",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-952",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-157",
+   "data": {
+    "name": "Yanking is spider fusion",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-954",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-956",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-156",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp08-ex02",
+  "chapter": 8,
+  "number": "8.2",
+  "title": "Spiders fuse",
+  "level": 1,
+  "statement": "PQP Theorem 8.34: two spiders joined by at least one wire **fuse** into one, keeping all their other legs. So any connected diagram of spiders is a single spider, fixed by its numbers of inputs and outputs (Cor. 8.35).\n\n- (a) In the proof **A tangle is one spider**, fuse the white dots one pair at a time until one is left. Each step is drawn by hand: copy the step (＋ Step), delete two joined dots and put one dot with their outside legs in their place. Name the rule (*Fuse spiders*).\n- (b) The cup and the cap are spiders too (8.39). Prove **Yanking is spider fusion** (8.36) the same way.\n- (c) In the diagram **The spider with no legs**, put one white dot with no inputs and no outputs. What number is it? PQP Exercise 8.37 asks you to show it is the circle, the dimension.",
+  "done": "Both proofs are solved, the spider with no legs is drawn, and the question answered.",
+  "book": "textbook/ch08.html#ex-8-2",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "A tangle is one spider",
+    "label": "(a) The tangle fuses to one spider"
+   },
+   {
+    "kind": "goal",
+    "proof": "Yanking is spider fusion",
+    "label": "(b) Yanking, by fusion"
+   },
+   {
+    "kind": "diagram",
+    "doc": "The spider with no legs",
+    "equals": "2",
+    "nodes": {
+     "dot": [
+      ""
+     ]
+    },
+    "label": "(c) “The spider with no legs” is one white dot, and is the dimension"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "Counting legs",
+    "question": "A connected diagram of white dots on thin wires has three loose inputs and one loose output (and some wires between the dots). By Corollary 8.35, what is it?",
+    "options": [
+     "It depends on how the dots are wired.",
+     "The spider with three inputs and one output.",
+     "Zero: matching three things never works.",
+     "Three copies of the wire."
+    ],
+    "answer": 1,
+    "explain": "Fusion squashes a connected diagram of spiders into one, so only the numbers of inputs and outputs are left.",
+    "why": [
+     "Only connectivity matters, and for spiders even less: just whether they are connected, and the loose legs.",
+     null,
+     "It sends |iii⟩ to |i⟩, so it is not zero.",
+     "Three wires have three outputs."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

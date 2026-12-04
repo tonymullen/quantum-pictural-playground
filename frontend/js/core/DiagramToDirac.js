@@ -118,7 +118,7 @@ export function irToDirac(ir) {
   } else if (prefactorIsOne) {
     latex = combined;
   } else {
-    const pre = C.isZero(scalarPrefactor) ? '0' : _complexToLatex(scalarPrefactor);
+    const pre = C.isZero(scalarPrefactor) ? '0' : _factorLatex(scalarPrefactor);
     latex = pre + ' \\cdot ' + (all.length > 1 ? '(' + combined + ')' : combined);
   }
   // A component that could not be printed would silently change the shape of
@@ -127,7 +127,7 @@ export function irToDirac(ir) {
   let annotated = '';
   if (latex && all.length) {
     annotated = prefactorIsOne ? annotatedParts
-      : (C.isZero(scalarPrefactor) ? '0' : _complexToLatex(scalarPrefactor)) + ' \\cdot ' + (all.length > 1 ? '(' + annotatedParts + ')' : annotatedParts);
+      : (C.isZero(scalarPrefactor) ? '0' : _factorLatex(scalarPrefactor)) + ' \\cdot ' + (all.length > 1 ? '(' + annotatedParts + ')' : annotatedParts);
   }
 
   const names = [...new Set(symbolNames)].sort();
@@ -312,6 +312,19 @@ function _coeffToLatex(z, isFirst) {
   return `${prefix}(${_complexToLatex(z)})`;
 }
 
+/** A number as a multiplier: bracketed when it is a sum (a + bi, 3 − √2), so all of it multiplies what follows. */
+function _factorLatex(z) {
+  const t = _complexToLatex(z);
+  let depth = 0;
+  for (let k = 1; k < t.length; k++) {
+    const ch = t[k];
+    if (ch === '{' || ch === '(') depth++;
+    else if (ch === '}' || ch === ')') depth--;
+    else if (!depth && (ch === '+' || ch === '-')) return `(${t})`;
+  }
+  return t;
+}
+
 function _complexToLatex(z) {
   const [re, im] = z;
   if (Math.abs(im) < 1e-14) return _niceReal(re);
@@ -333,5 +346,19 @@ function _niceReal(x) {
     const n = a * d;
     if (Math.abs(n - Math.round(n)) < tol) return `${sign}\\frac{${Math.round(n)}}{${d}}`;
   }
-  return x.toFixed(Config.complexPrecision);
+  // (p + q√2)/d, as π/4 phases give: (1+√2)/4, (√2−1)/4, √2/4, …
+  for (const d of [1, 2, 4, 8, 16]) {
+    for (let q = -4; q <= 4; q++) {
+      if (!q) continue;
+      const p = a * d - q * Math.SQRT2;
+      if (Math.abs(p - Math.round(p)) > tol || Math.abs(Math.round(p)) > 16) continue;
+      const P = Math.round(p), Q = Math.abs(q) === 1 ? '' : Math.abs(q);
+      const root = `${Q}\\sqrt{2}`;
+      const num = !P ? (q < 0 ? '-' : '') + root
+        : q > 0 ? (P < 0 ? `${root}-${-P}` : `${P}+${root}`) : `${P}-${root}`;
+      return sign + (d === 1 ? (P ? `(${num})` : num) : `\\frac{${num}}{${d}}`);   // (3-√2), so it stays one number before a ket
+    }
+  }
+  // Anything else: enough digits that the formula still checks against the diagram (Verify's tolerance is 1e-9)
+  return String(+x.toPrecision(12));
 }

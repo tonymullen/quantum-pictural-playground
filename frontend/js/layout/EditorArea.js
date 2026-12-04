@@ -7,6 +7,9 @@ import EditorRegistry from '../editors/EditorRegistry.js';
 let _areaIdCounter = 0;
 
 export default class EditorArea {
+  /** A panel smaller than this folds its tools away by itself (until someone unfolds it). */
+  static AUTO_FOLD = { width: 330, height: 250 };
+
   /**
    * @param {string} editorType  — initial editor type name
    * @param {object} layoutManager — reference to LayoutManager
@@ -49,6 +52,16 @@ export default class EditorArea {
     this.actionsEl = document.createElement('div');
     this.actionsEl.className = 'editor-area-actions';
 
+    // Fold the editor's tools (palettes, option rows, parameters) away, for the room
+    // they take on a small screen: only for editors that have some (static foldsTools)
+    this.foldBtn = this._makeBtn('▴', 'Hide this editor’s tools');
+    this.foldBtn.className = 'area-fold-btn';
+    this.foldBtn.addEventListener('click', () => this.setFolded(!this.isFolded));
+    this.actionsEl.appendChild(this.foldBtn);
+    // true / false: someone chose; null: folded only while the panel is small (AUTO_FOLD)
+    this.folded = null;
+    this._small = false;
+
     // Split horizontal
     const splitHBtn = this._makeBtn('⬌', 'Split Horizontal');
     splitHBtn.addEventListener('click', () => this.layoutManager.splitArea(this.id, 'horizontal'));
@@ -74,7 +87,7 @@ export default class EditorArea {
       const g = document.createElement('div');
       g.className = `split-grip ${corner}`;
       g.title = 'Drag into this panel to split it; drag onto a neighbouring panel to merge into it';
-      g.addEventListener('mousedown', (e) => this._onGripDrag(e));
+      g.addEventListener('pointerdown', (e) => this._onGripDrag(e));
       this.el.appendChild(g);
     }
 
@@ -84,10 +97,68 @@ export default class EditorArea {
     this.el.appendChild(this.bodyEl);
 
     // Focus handling
-    this.el.addEventListener('mousedown', () => this.layoutManager.setFocus(this.id));
+    this.el.addEventListener('pointerdown', () => this.layoutManager.setFocus(this.id));
+
+    // Tucked headers (app bar ▭, body.headers-tucked): a tap on the thin strip
+    // that is left brings the header out until the next tap elsewhere
+    this.headerEl.addEventListener('pointerdown', () => {
+      if (!document.body.classList.contains('headers-tucked') || this.headerEl.classList.contains('peek')) return;
+      this.headerEl.classList.add('peek');
+      const away = ev => {
+        if (this.headerEl.contains(ev.target)) return;
+        this.headerEl.classList.remove('peek');
+        window.removeEventListener('pointerdown', away, true);
+      };
+      setTimeout(() => window.addEventListener('pointerdown', away, true), 0);
+    });
+    this._watchSize();
 
     // Create editor
     this._mountEditor();
+  }
+
+  /**
+   * Fold (or unfold) the editor's tools: the panel keeps its document
+   * selector and its content. Saved with the layout ({ folded: true }).
+   */
+  setFolded(on, { quiet = false } = {}) {
+    on = on === null || on === undefined ? null : !!on;
+    if (on === this.folded) return;
+    this.folded = on;
+    this._renderFold();
+    if (!quiet) this.layoutManager._changed();
+  }
+
+  /** Folded now: as chosen, or (nobody chose) because the panel is small. */
+  get isFolded() { return this.folded === null ? this._small : this.folded; }
+
+  _renderFold() {
+    const cls = EditorRegistry.get(this.editorType);
+    const can = !!(cls && cls.foldsTools);
+    const on = can && this.isFolded;
+    this.foldBtn.hidden = !can;
+    const was = this.el.classList.contains('tools-folded');
+    this.el.classList.toggle('tools-folded', on);
+    this.foldBtn.textContent = on ? '▾' : '▴';
+    this.foldBtn.title = !on ? 'Hide this editor’s tools (more room for the work)'
+      : this.folded === null ? 'Tools folded away: this panel is small. Show them'
+      : 'Show this editor’s tools';
+    this.foldBtn.classList.toggle('on', on);
+    if (was !== on) window.dispatchEvent(new Event('resize'));   // canvases fit the room they now have
+  }
+
+  /** A small panel folds its tools by itself, unless someone chose otherwise for it. */
+  _watchSize() {
+    if (typeof ResizeObserver !== 'function') return;
+    this._ro = new ResizeObserver(() => {
+      const r = this.el.getBoundingClientRect();
+      if (!r.width || !r.height) return;       // not laid out (yet)
+      const small = r.width < EditorArea.AUTO_FOLD.width || r.height < EditorArea.AUTO_FOLD.height;
+      if (small === this._small) return;
+      this._small = small;
+      if (this.folded === null) this._renderFold();
+    });
+    this._ro.observe(this.el);
   }
 
   _makeBtn(text, title) {
@@ -153,8 +224,9 @@ export default class EditorArea {
 
   /** What this panel should be saved as in a workbook. */
   specForSave() {
-    if (this._isTransient(this.editorType) && this._underlying) return { ...this._underlying };
-    return { editorType: this.editorType, state: this.getState() };
+    const fold = this.folded === null ? {} : { folded: this.folded };
+    if (this._isTransient(this.editorType) && this._underlying) return { ...this._underlying, ...fold };
+    return { editorType: this.editorType, state: this.getState(), ...fold };
   }
 
   /** The editor's state, for saving in a workbook. */
@@ -165,6 +237,7 @@ export default class EditorArea {
   }
 
   _mountEditor() {
+    if (this.foldBtn) this._renderFold();
     this.bodyEl.innerHTML = '';
     try {
       this.editorInstance = EditorRegistry.create(this.editorType, this.bodyEl,
@@ -189,6 +262,7 @@ export default class EditorArea {
    * Escape cancels.
    */
   _onGripDrag(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     e.preventDefault();
     e.stopPropagation();
     const lm = this.layoutManager;
@@ -241,8 +315,8 @@ export default class EditorArea {
       show(r, 'merge-yes', `<span class="arrow">${arrows[dir]}</span><span>Merge: ${this.editorType} replaces ${over.editorType}</span>`);
     };
     const finish = () => {
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', onUp);
       document.removeEventListener('keydown', onKey, true);
       document.body.classList.remove('area-dragging');
       ov.remove();
@@ -254,8 +328,8 @@ export default class EditorArea {
       else lm.mergeAreas(this.id, action.target);
     };
     const onKey = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); action = null; finish(); } };
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onUp);
     document.addEventListener('keydown', onKey, true);
   }
 
@@ -270,6 +344,7 @@ export default class EditorArea {
   }
 
   destroy() {
+    if (this._ro) this._ro.disconnect();
     this._destroyEditor();
     this.el.remove();
   }

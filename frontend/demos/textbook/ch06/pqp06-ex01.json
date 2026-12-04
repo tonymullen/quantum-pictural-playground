@@ -1,0 +1,244 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.1 Global phases disappear",
+ "description": "Doubling removes a global phase (Prop. 6.6) but not a relative one; place a state on the Bloch sphere.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-489",
+   "data": {
+    "name": "Doubling kills a global phase step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-82",
+    "nodes": [
+     {
+      "id": "node-1623",
+      "typeKey": "scalar",
+      "x": 120,
+      "y": 220,
+      "label": "e^{i\\pi/4}",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1624",
+      "typeKey": "state",
+      "x": 200,
+      "y": 220,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-491",
+   "data": {
+    "name": "Doubling kills a global phase step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-82",
+    "nodes": [
+     {
+      "id": "node-1626",
+      "typeKey": "state",
+      "x": 200,
+      "y": 220,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-492",
+   "data": {
+    "name": "Doubled |0⟩ + i|1⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-82",
+   "data": {
+    "name": "Doubling kills a global phase",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-489",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-491",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-82",
+       "selected": 0
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-492",
+         "orientation": "pqp"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-492"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex01",
+  "chapter": 6,
+  "number": "6.1",
+  "title": "Global phases disappear",
+  "level": 1,
+  "statement": "PQP Proposition 6.6: two states become the same doubled state exactly when they differ by a number $e^{i\\alpha}$, a **global phase**. A thick node is a doubled one, $\\hat f = \\bar f \\otimes f$; a thick number λ is doubled too, to $\\bar\\lambda\\lambda = |\\lambda|^2$.\n\n- (a) The proof **Doubling kills a global phase** starts from the thick number $e^{i\\pi/4}$ beside a thick state ψ and must end at the thick ψ alone. Add at least one step between, and name its rule: for example, unfold the doubling (thin conjugate copies beside thin originals), or replace the thick number by the number it doubles to.\n- (b) A **relative** phase is another matter. In the diagram **Doubled |0⟩ + i|1⟩**, build the doubled state of $\\tfrac{1}{\\sqrt2}(|0\\rangle + i|1\\rangle)$ from a thick state + and a thick Z spider with phase π/2. Check it in the Numbers Editor: its density matrix, and its point on the Bloch sphere.\n- (c) Answer the questions below. *Adapted from PQP Exercise 6.7.*",
+  "done": "The proof is solved, the diagram of (b) is the doubled state asked for, and both questions are answered.",
+  "book": "textbook/ch06.html#ex-6-1",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Doubling kills a global phase",
+    "label": "(a) The doubled e^{iπ/4}ψ is the doubled ψ: the proof is solved"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Doubled |0⟩ + i|1⟩",
+    "equals": "\\frac{1}{2}(|0\\rangle\\langle 0| - i|0\\rangle\\langle 1| + i|1\\rangle\\langle 0| + |1\\rangle\\langle 1|)",
+    "nodes": {
+     "state": [
+      "+"
+     ]
+    },
+    "label": "(b) “Doubled |0⟩ + i|1⟩” is built on a thick |+⟩ and is that doubled state"
+   },
+   {
+    "kind": "choice",
+    "id": "bloch",
+    "label": "(c) Where it is on the Bloch sphere",
+    "question": "Where on the Bloch sphere is the doubled state of (b)?",
+    "options": [
+     "At the north pole, with |0⟩",
+     "At the centre of the ball",
+     "On the equator, a quarter turn round from |+⟩",
+     "At the south pole, with |1⟩"
+    ],
+    "answer": 2,
+    "explain": "Equal weights on |0⟩ and |1⟩ put it on the equator; the relative phase π/2 is the angle round it from |+⟩ (phase 0). PQP Exercise 6.7 places all four of these states.",
+    "why": [
+     "|0⟩ is the north pole; this state has equal weights on |0⟩ and |1⟩.",
+     "The centre is the maximally mixed state; this state is pure, so it is on the surface.",
+     null,
+     "|1⟩ is the south pole; this state has equal weights on |0⟩ and |1⟩."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "relative",
+    "label": "(c) Why that phase survives doubling",
+    "question": "The Z spider in (b) multiplies only the |1⟩ part by i. Why does doubling not remove it, when it removes e^{iπ/4} in (a)?",
+    "options": [
+     "Because the Z spider is drawn thick and the number in (a) is not.",
+     "Doubling removes only a number multiplying the whole state (Prop. 6.6); a phase on one part changes how the parts combine, so the states differ by more than a number.",
+     "Because i is not of the form e^{iα}.",
+     "It does remove it: (b) is the same doubled state as |+⟩."
+    ],
+    "answer": 1,
+    "explain": "Prop. 6.6: ψ̂ = φ̂ exactly when ψ = e^{iα}φ. |0⟩ + i|1⟩ is not a number times |0⟩ + |1⟩, so their doubles differ, as their Bloch points do.",
+    "why": [
+     "Both are thick in the starter; it is what the phase multiplies that matters.",
+     null,
+     "i = e^{iπ/2}, so it is of that form.",
+     "Compare their density matrices in the Numbers Editor: the off-diagonal entries differ."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

@@ -12,7 +12,25 @@ body { display: flex; flex-direction: column; }
   font-size: 12px;
   user-select: none;
 }
-#app-bar .app-title { color: var(--text-bright); font-weight: 600; }
+#app-bar .app-title { color: var(--text-bright); font-weight: 600; font-size: 12px; background: none; border: none; padding: 0; cursor: pointer; white-space: nowrap; flex: none; }
+#app-bar .app-title:hover { color: var(--accent); }
+#app-bar .app-title-short { display: none; }
+#app-bar .app-bar-btn { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+#app-bar .app-workbook { min-width: 0; }
+/* A narrow screen: “QPP”, and icons without their labels (the tooltips name them) */
+@media (max-width: 1100px) {
+  #app-bar { gap: 6px; padding: 0 6px; }
+  #app-bar .app-title-long, #app-bar .app-label, #app-bar .app-user { display: none; }
+  #app-bar .app-title-short { display: inline; }
+  #app-bar .app-bar-btn { padding-left: 7px; padding-right: 7px; }
+  #app-bar .app-workspace { margin-left: 0; max-width: 64px; }
+}
+@media (max-width: 560px) {
+  #app-bar { gap: 4px; padding: 0 4px; overflow-x: auto; scrollbar-width: none; }
+  #app-bar .app-sep { display: none; }
+  #app-bar .app-bar-btn, #app-bar .wb-btn { padding-left: 5px; padding-right: 5px; }
+  #app-bar .app-workspace { max-width: 46px; }
+}
 #app-bar .app-sep { color: var(--handle-color); }
 #app-bar .app-workbook { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #app-bar .app-spacer { flex: 1; }

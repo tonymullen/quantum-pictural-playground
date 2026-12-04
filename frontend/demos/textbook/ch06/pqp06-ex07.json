@@ -1,0 +1,410 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.7 Purifying a mixed state",
+ "description": "Find a pure two-qubit state whose half is ρ = ¾|0⟩⟨0| + ¼|1⟩⟨1| (Def. 6.47); it must be entangled.",
+ "summary": {
+  "circuits": 3,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-35",
+   "data": {
+    "name": "|0⟩",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-36",
+   "data": {
+    "name": "|1⟩",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "1"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-37",
+   "data": {
+    "name": "Purification",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-519",
+   "data": {
+    "name": "|0⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-35",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1692",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1693",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-520",
+   "data": {
+    "name": "|1⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-36",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1694",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1695",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-521",
+   "data": {
+    "name": "Purification · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-37",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1699",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1700",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1701",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1702",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1094",
+      "fromNodeId": "node-1700",
+      "fromPort": 0,
+      "toNodeId": "node-1701",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-4",
+   "data": {
+    "name": "ρ",
+    "mode": "mix",
+    "terms": [
+     {
+      "ref": "circ-35",
+      "weight": "3/4"
+     },
+     {
+      "ref": "circ-36",
+      "weight": "1/4"
+     }
+    ],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Mix & Superpose Editor",
+        "state": {
+         "docId": "sum-4"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "sum-4",
+         "stateView": "density"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-37"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-37"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex07",
+  "chapter": 6,
+  "number": "6.7",
+  "title": "Purifying a mixed state",
+  "level": 2,
+  "statement": "PQP Proposition 6.46 and Definition 6.47: every quantum state is a pure state with part of it discarded; that pure state is a **purification**. The Mix & Superpose Editor shows **ρ**, the mix ¾ |0⟩ + ¼ |1⟩, and its Bloch point.\n\n- (a) In the circuit **Purification**, both qubits start in |0⟩ and q1 is discarded. Add gates (no measurements) so that what is left on q0 is ρ.\n- (b) Open q1’s output for a moment and look at the two-qubit state in the Numbers Editor: is it a product, or entangled? Then discard q1 again.\n- (c) Answer the questions below.",
+  "done": "With q1 discarded, the circuit is ρ on a quantum wire, and both questions are answered.",
+  "book": "textbook/ch06.html#ex-6-7",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Purification",
+    "equals": "\\frac{3}{4}\\widehat{|0\\rangle} + \\frac{1}{4}\\widehat{|1\\rangle}",
+    "label": "(a) “Purification”, with q1 discarded, leaves the quantum state ρ on q0"
+   },
+   {
+    "kind": "choice",
+    "id": "entangled",
+    "label": "(c) Why it must be entangled",
+    "question": "Why can no product state |a⟩ ⊗ |b⟩ purify ρ?",
+    "options": [
+     "Because ρ has a ¼ in it.",
+     "Discarding half of a product state leaves the pure state |a⟩⟨a|, and ρ is not pure (PQP Prop. 6.33).",
+     "Because circuits cannot make product states.",
+     "It can: |0⟩ ⊗ |0⟩ does."
+    ],
+    "answer": 1,
+    "explain": "Prop. 6.33: the reduced state of a pure state is pure exactly when the state is ⊗-separable. ρ has rank 2, so its purification is entangled.",
+    "why": [
+     "The numbers do not matter: any mixed ρ needs an entangled purification.",
+     null,
+     "They can: |0⟩ ⊗ |0⟩ is one.",
+     "Discarding q1 of |00⟩ leaves |0⟩⟨0|, not ρ."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "unique",
+    "label": "(c) Is it unique?",
+    "question": "Is your purification the only one?",
+    "options": [
+     "Yes: a mixed state has exactly one purification",
+     "No: any unitary on q1 after your gates gives another, since q1 is discarded and the doubled unitary is causal",
+     "No, but only a global phase can change",
+     "Yes, up to swapping the two qubits"
+    ],
+    "answer": 1,
+    "explain": "Discarding absorbs any causal map on the discarded wire: ⏚ ∘ Û = ⏚ (Thm 6.56). So (1 ⊗ U)ψ purifies ρ as well, for every unitary U.",
+    "why": [
+     "Try it: add an H on q1 after your gates; the check still passes.",
+     null,
+     "A unitary on q1 can change the two-qubit state by far more than a phase.",
+     "Swapping the qubits changes which one is discarded: that is not a purification of q0 any more."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(b) product or entangled"
+  ]
+ }
+}

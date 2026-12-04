@@ -48,6 +48,8 @@ setProofLookup(id => DocumentStore.get(id));
 
 export default class EquationEditor {
   static get typeName() { return 'Proof Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};
@@ -80,8 +82,8 @@ export default class EquationEditor {
     this.stripEl.className = 'equation-strip';
     this.stripEl.tabIndex = 0;
     this.stripEl.addEventListener('keydown', e => this._onStripKey(e));
-    window.addEventListener('mousemove', this._stepMM = e => this._onStepDragMove(e));
-    window.addEventListener('mouseup', this._stepMU = () => this._onStepDragEnd());
+    window.addEventListener('pointermove', this._stepMM = e => this._onStepDragMove(e));
+    window.addEventListener('pointerup', this._stepMU = () => this._onStepDragEnd()); window.addEventListener('pointercancel', this._stepMU);
     this.el.appendChild(this.stripEl);
 
     this.editorWrap = document.createElement('div');
@@ -174,9 +176,13 @@ export default class EquationEditor {
       btn('⟿ Taut step', 'Add the selected step pulled taut as the next step: watch the wires straighten, then Apply', () => this._tautStep()),
       this.insertSelectEl,
       btn('🗑', 'Delete the selected step (Del)', () => this._deleteStep()),
+      // on a touch screen, in place of Alt+← / →: one group, so the two never wrap apart
+      Object.assign(document.createElement('span'), { className: 'equation-step-move touch-only' }),
       exportButton(() => this.proof && proofSource(this.proof, this.stepEditor ? this.stepEditor.canvas.orientation : null, this),
         { title: 'Export the whole proof — its steps side by side — as PNG, JPEG, PDF or TikZ (opens Export Options)' }));
 
+    const moveGroup = bar.querySelector('.equation-step-move');
+    moveGroup.append(btn('◀', 'Move the selected step left', () => this._nudgeStep(-1)), btn('▶', 'Move the selected step right', () => this._nudgeStep(1)));
     this.inspEl = document.createElement('div');
     this.inspEl.className = 'diagram-inspector';
     this.inspTextEl = span('', 'insp-type');
@@ -460,9 +466,12 @@ export default class EquationEditor {
       if (src) card.title = `Copy of “${DocumentStore.displayName(src)}” — click to edit this step`;
       card.appendChild(cap);
       card.title += ' · drag it left or right to move it (Alt+← / →)';
-      card.addEventListener('mousedown', e => {
-        if (e.button !== 0) return;
+      card.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || e.isPrimary === false) return;
         e.preventDefault();
+        // the strip is redrawn below, replacing this card; a finger's events stay with the element they
+        // began on, so hand them to the strip, which stays
+        try { this.stripEl.setPointerCapture(e.pointerId); } catch { /* not supported */ }
         this._stepDrag = { from: i, sx: e.clientX, sy: e.clientY, moved: false, to: null };
         this.selected = i; this.editing = null; this.render(); this.stripEl.focus({ preventScroll: true });
       });
@@ -474,6 +483,7 @@ export default class EquationEditor {
   /* ---- Dragging a step left or right ---- */
 
   _onStepDragMove(e) {
+    if (e && e.isPrimary === false) return;   // a second finger: not a drag of its own
     const d = this._stepDrag;
     if (!d) return;
     if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 5) return;
@@ -524,6 +534,13 @@ export default class EquationEditor {
     return !(p._endsLocked() && (to <= 0 || to >= p.steps.length - 1));
   }
 
+  /** Move the selected step one place left (−1) or right (+1). */
+  _nudgeStep(dir) {
+    if (!this.proof) return;
+    const to = this.selected + dir;
+    if (to >= 0 && to < this.proof.steps.length) this._moveStepTo(this.selected, to);
+  }
+
   _moveStepTo(from, to) {
     if (!this._canMove(from, to)) { this._toast('The given first and last steps stay where they are'); this.render(); return; }
     this.proof.moveStep(from, to);
@@ -540,7 +557,7 @@ export default class EquationEditor {
     rel.title = '= exactly equal · ≈ equal up to a nonzero scalar';
     for (const r of this.proof.form === 'witness' ? ['≈', '=', '≠'] : ['≈', '=']) { const o = document.createElement('option'); o.value = r; o.textContent = r; rel.appendChild(o); }
     rel.value = st.relation;
-    rel.addEventListener('mousedown', e => e.stopPropagation());
+    rel.addEventListener('pointerdown', e => e.stopPropagation());
     rel.addEventListener('change', () => this.proof.setRelation(i, rel.value));
     const badge = document.createElement('div');
     const cls = result.status === 'ok' ? 'ok' : result.status === 'fail' ? 'fail' : 'unknown';
@@ -564,7 +581,7 @@ export default class EquationEditor {
     const book = document.createElement('button');
     book.className = 'equation-book'; book.textContent = '📖'; book.type = 'button';
     book.title = 'Rule Reference: look up a rule and name it here';
-    book.addEventListener('mousedown', e => e.stopPropagation());
+    book.addEventListener('pointerdown', e => e.stopPropagation());
     book.addEventListener('click', () => { this.selected = i; this.render(); window.dispatchEvent(new CustomEvent('qpp:open-rules', { detail: { owner: this } })); });
     if (st.ops && st.ops.length) badge.title += ` · made with: ${st.ops.map(o => o.op === 'rewrite' ? o.rule : o.op === 'hyp' ? `${o.eq} ${o.dir}` : o.op).join(', ')}`;
     box.append(rel, badge, note, book);
@@ -633,8 +650,19 @@ export default class EquationEditor {
     lab.textContent = p.form === 'contradiction' ? 'Suppose:' : 'Given:';
     el.appendChild(lab);
     if (!eqs.length) { const n = document.createElement('span'); n.className = 'equation-dim'; n.textContent = 'nothing yet'; el.appendChild(n); }
-    for (const eq of eqs) el.appendChild(this._equationChip(eq, true));
+    // supposed (or given) first; then what follows from them by a cited result ("So: H₃, from H₁ by …")
+    const byOf = eq => (p.hypotheses.find(h => h.id === eq.id) || {}).by;
+    for (const eq of eqs.filter(e => !byOf(e))) el.appendChild(this._equationChip(eq, true));
     if (!p.goal || p.form === 'contradiction') el.appendChild(this._addEquationMenu('hyp'));
+    if (eqs.some(byOf)) {
+      // one group, so "So:" never wraps away from what it introduces
+      const group = document.createElement('span'); group.className = 'equation-so';
+      const so = document.createElement('span'); so.className = 'circuit-dim'; so.textContent = 'So:';
+      so.title = 'Equations that follow from the ones above by a result already proved (cited on each)';
+      group.appendChild(so);
+      for (const eq of eqs.filter(byOf)) group.appendChild(this._equationChip(eq, true));
+      el.appendChild(group);
+    }
     if (p.premises.length || p.form === 'contradiction') {
       const cl = document.createElement('span'); cl.className = 'circuit-dim'; cl.textContent = 'Cannot hold:';
       el.appendChild(cl);
@@ -695,6 +723,7 @@ export default class EquationEditor {
     const chip = document.createElement('span');
     chip.className = 'equation-hyp' + (usable ? '' : ' premise') + (this.editing && this.editing.id === eq.id ? ' editing' : '');
     const t = document.createElement('b'); t.textContent = eq.id.replace(/\d+/, d => SUB(d)); chip.appendChild(t);
+    const by = own && kind === 'hyp' ? own.by : null;
     const orientation = this.stepEditor ? this.stepEditor.canvas.orientation : null;
     for (const [k, d, side] of [[0, eq.lhs, 'lhs'], [1, eq.rhs, 'rhs']]) {
       if (k === 1) { const r = document.createElement('span'); r.textContent = usable ? eq.relation : '≠'; r.className = 'equation-hyp-rel'; chip.appendChild(r); }
@@ -707,8 +736,9 @@ export default class EquationEditor {
       chip.appendChild(cv);
       drawThumbnail(cv, d, orientation, { width: 64, height: 46 });
     }
+    if (by) { const n = document.createElement('span'); n.className = 'equation-dim equation-hyp-by'; n.textContent = by.replace(/H(\d+)/g, (_, d) => 'H' + SUB(d)); chip.appendChild(n); }
     chip.title = usable
-      ? `${eq.id}: select the pieces that are one side of it in a step, then Use → (left side → right side) or ← (right → left)`
+      ? `${eq.id}${by ? ` (${by})` : ''}: select the pieces that are one side of it in a step, then Use → (left side → right side) or ← (right → left)`
       : `${eq.name}${eq.text ? ` — ${eq.text}` : ''}: an equation that cannot hold. Its symbols stand for any box, state or effect (the same symbol for the same one). A contradiction ends in it.`;
     if (usable) {
       for (const dir of ['→', '←']) {
@@ -936,8 +966,8 @@ export default class EquationEditor {
   destroy() {
     window.removeEventListener('qpp:rule-pick', this._onRulePick);
     window.removeEventListener('qpp:proof-step-ask', this._onStepAsk);
-    window.removeEventListener('mousemove', this._stepMM);
-    window.removeEventListener('mouseup', this._stepMU);
+    window.removeEventListener('pointermove', this._stepMM);
+    window.removeEventListener('pointerup', this._stepMU); window.removeEventListener('pointercancel', this._stepMU);
     if (this._stepDrag && this._stepDrag.ghost) this._stepDrag.ghost.remove();
     if (this.proof) this.proof.offChange(this._onProofChange);
     DocumentStore.offListChange(this._onStoreChange);

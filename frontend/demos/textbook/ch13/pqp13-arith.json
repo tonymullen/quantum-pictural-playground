@@ -1,0 +1,315 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.6 Spiders multiply",
+ "description": "PQP §13.3.4: generalised phase states λ: = |0⟩ + λ|1⟩ (here 2: and 3:, boxes with their numbers). Fed into a Z spider they multiply: 2: and 3: make 6: (p. 853).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1817",
+   "data": {
+    "name": "2: and 3: into a Z spider",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8204",
+      "typeKey": "state",
+      "x": 150,
+      "y": 320,
+      "label": "2:",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 1,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8205",
+      "typeKey": "state",
+      "x": 250,
+      "y": 320,
+      "label": "3:",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 1,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8206",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5815",
+      "fromNodeId": "node-8204",
+      "fromPort": 0,
+      "toNodeId": "node-8206",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5816",
+      "fromNodeId": "node-8205",
+      "fromPort": 0,
+      "toNodeId": "node-8206",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1818",
+   "data": {
+    "name": "Spiders multiply step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-320",
+    "nodes": [
+     {
+      "id": "node-8207",
+      "typeKey": "state",
+      "x": 150,
+      "y": 320,
+      "label": "2:",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 1,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8208",
+      "typeKey": "state",
+      "x": 250,
+      "y": 320,
+      "label": "3:",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 1,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8209",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5817",
+      "fromNodeId": "node-8207",
+      "fromPort": 0,
+      "toNodeId": "node-8209",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5818",
+      "fromNodeId": "node-8208",
+      "fromPort": 0,
+      "toNodeId": "node-8209",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1819",
+   "data": {
+    "name": "Spiders multiply step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-320",
+    "nodes": [
+     {
+      "id": "node-8210",
+      "typeKey": "state",
+      "x": 200,
+      "y": 260,
+      "label": "6:",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 2,
+       "cols": 1,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         6,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-320",
+   "data": {
+    "name": "Spiders multiply",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1818",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1819",
+      "relation": "=",
+      "note": "a Z spider multiplies generalised phases: 2 · 3 = 6 (PQP p. 853)",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1817",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "doc-1817"
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-320",
+     "selected": 1
+    }
+   }
+  ]
+ }
+}

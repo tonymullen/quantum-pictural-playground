@@ -401,7 +401,7 @@ export default class ClassesPanel {
     }
     wrap.appendChild(t);
     if (exIds.length) {
-      const key = h('p', 'classes-dim', '✓ solved (every check passed) · ◐ submitted, not yet all passing · · opened. Hover a mark for details.');
+      const key = h('p', 'classes-dim', '✓ solved (every check passed) · ◐ submitted, not yet all passing · · opened. ' + (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Hover') + ' a mark for details.');
       wrap.appendChild(key);
     } else wrap.appendChild(h('p', 'classes-dim', 'No exercise activity yet.'));
     return wrap;

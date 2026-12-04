@@ -1,0 +1,360 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.5 Four parties",
+ "description": "A GHZ state of four qubits: which settings give odd parity, and which scenarios make a contradiction?",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1631",
+   "data": {
+    "name": "Four parties",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-6533",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 330,
+      "label": "",
+      "inputs": 0,
+      "outputs": 4,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6534",
+      "typeKey": "x-spider",
+      "x": 87.5,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6535",
+      "typeKey": "dot",
+      "x": 87.5,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6536",
+      "typeKey": "x-spider",
+      "x": 162.5,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6537",
+      "typeKey": "dot",
+      "x": 162.5,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6538",
+      "typeKey": "x-spider",
+      "x": 237.5,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6539",
+      "typeKey": "dot",
+      "x": 237.5,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6540",
+      "typeKey": "x-spider",
+      "x": 312.5,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6541",
+      "typeKey": "dot",
+      "x": 312.5,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4458",
+      "fromNodeId": "node-6533",
+      "fromPort": 0,
+      "toNodeId": "node-6534",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4459",
+      "fromNodeId": "node-6534",
+      "fromPort": 0,
+      "toNodeId": "node-6535",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4460",
+      "fromNodeId": "node-6533",
+      "fromPort": 1,
+      "toNodeId": "node-6536",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4461",
+      "fromNodeId": "node-6536",
+      "fromPort": 0,
+      "toNodeId": "node-6537",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4462",
+      "fromNodeId": "node-6533",
+      "fromPort": 2,
+      "toNodeId": "node-6538",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4463",
+      "fromNodeId": "node-6538",
+      "fromPort": 0,
+      "toNodeId": "node-6539",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4464",
+      "fromNodeId": "node-6533",
+      "fromPort": 3,
+      "toNodeId": "node-6540",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4465",
+      "fromNodeId": "node-6540",
+      "fromPort": 0,
+      "toNodeId": "node-6541",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1631",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "doc-1631",
+       "autoGenerate": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp11-ex05",
+  "chapter": 11,
+  "number": "11.5",
+  "title": "Four parties",
+  "level": 2,
+  "statement": "The GHZ–Mermin argument works for more parties. The diagram **Four parties** is the doubled red GHZ spider with four legs, a phase on each and a measurement on top, all phases 0 for now.\n\n- (a) Choose Z (phase 0) or Y (phase π/2) on each leg so that every outcome has an **odd** number of 1s. Verify it in the Dirac editor against $\\tfrac14(|0001\\rangle\\langle0001| + |0010\\rangle\\langle0010| + |0100\\rangle\\langle0100| + |1000\\rangle\\langle1000| + |0111\\rangle\\langle0111| + |1011\\rangle\\langle1011| + |1101\\rangle\\langle1101| + |1110\\rangle\\langle1110|)$.\n- (b) Answer the questions below.",
+  "done": "Four parties gives only odd outcomes, and both questions are answered.",
+  "book": "textbook/ch11.html#ex-11-5",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Four parties",
+    "equals": "\\frac{1}{4}(|0001\\rangle\\langle 0001| + |0010\\rangle\\langle 0010| + |0100\\rangle\\langle 0100| + |1000\\rangle\\langle 1000| + |0111\\rangle\\langle 0111| + |1011\\rangle\\langle 1011| + |1101\\rangle\\langle 1101| + |1110\\rangle\\langle 1110|)",
+    "nodes": {
+     "dot": [
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    "label": "(a) “Four parties”: every outcome has odd parity"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) Four Y’s",
+    "question": "With Y on all four legs, what is the parity of the outcomes?",
+    "options": [
+     "Always odd",
+     "Always even: 4 · π/2 = 2π = 0",
+     "Not definite",
+     "Always 0000"
+    ],
+    "answer": 1,
+    "explain": "Four phases π/2 add to 2π, which is 0: the even-parity state.",
+    "why": [
+     "Add the four phases: 2π is the same as 0.",
+     null,
+     "The sum 2π is in the classical subgroup.",
+     "Even parity allows 0011, 1111, … too."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(b) A four-party contradiction",
+    "question": "A local model fixes z and y values for each of the four parties. Which set of four scenarios gives a GHZ contradiction, like PQP’s three-party one?",
+    "options": [
+     "ZZZZ, YYYY, ZZYY, YYZZ",
+     "ZZZZ, ZYYZ, YZYZ, YYZZ",
+     "ZZYY, ZYZY, ZYYZ, YYYY",
+     "Any four scenarios will do"
+    ],
+    "answer": 1,
+    "explain": "In ZZZZ, ZYYZ, YZYZ, YYZZ every value is used an even number of times (so a local model’s overall parity is even), while the quantum parities are even, odd, odd, odd: overall odd. It is PQP’s argument with Z always on the fourth party.",
+    "why": [
+     "Every value is used twice, but the quantum parities are even, even, odd, odd: overall even. No contradiction.",
+     null,
+     "Count the uses: z_A appears in ZZYY, ZYZY and ZYYZ, three times. A value used an odd number of times does not cancel.",
+     "The argument needs every value used an even number of times and an odd overall quantum parity."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,730 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.1 Phase spiders and phase gates",
+ "description": "PQP §9.1: connected phase spiders fuse into one with the sum of the phases (Cor. 9.16); phases on the legs of a GHZ state only matter through their sum (Example 9.26); and measuring a leg of a phase state wipes out its phase (Thm 9.11, in the doubled picture).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 3,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1102",
+   "data": {
+    "name": "Three spiders, one phase (9.20) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-188",
+    "nodes": [
+     {
+      "id": "node-4257",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4258",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4259",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4260",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 120,
+      "label": "γ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2782",
+      "fromNodeId": "node-4257",
+      "fromPort": 0,
+      "toNodeId": "node-4258",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2783",
+      "fromNodeId": "node-4258",
+      "fromPort": 0,
+      "toNodeId": "node-4259",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2784",
+      "fromNodeId": "node-4259",
+      "fromPort": 0,
+      "toNodeId": "node-4260",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1103",
+   "data": {
+    "name": "Three spiders, one phase (9.20) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-188",
+    "nodes": [
+     {
+      "id": "node-4261",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4264",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 120,
+      "label": "γ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4272",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 240,
+      "label": "α+β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2792",
+      "fromNodeId": "node-4261",
+      "fromPort": 0,
+      "toNodeId": "node-4272",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2793",
+      "fromNodeId": "node-4272",
+      "fromPort": 0,
+      "toNodeId": "node-4264",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1108",
+   "data": {
+    "name": "Three spiders, one phase (9.20) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-188",
+    "nodes": [
+     {
+      "id": "node-4273",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4282",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 180,
+      "label": "γ+α+β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2799",
+      "fromNodeId": "node-4273",
+      "fromPort": 0,
+      "toNodeId": "node-4282",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1124",
+   "data": {
+    "name": "GHZ phases add up (Example 9.26) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-189",
+    "nodes": [
+     {
+      "id": "node-4309",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4310",
+      "typeKey": "z-spider",
+      "x": 130,
+      "y": 180,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4311",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 180,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4312",
+      "typeKey": "z-spider",
+      "x": 270,
+      "y": 180,
+      "label": "γ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2818",
+      "fromNodeId": "node-4309",
+      "fromPort": 0,
+      "toNodeId": "node-4310",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2819",
+      "fromNodeId": "node-4309",
+      "fromPort": 1,
+      "toNodeId": "node-4311",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2820",
+      "fromNodeId": "node-4309",
+      "fromPort": 2,
+      "toNodeId": "node-4312",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1125",
+   "data": {
+    "name": "GHZ phases add up (Example 9.26) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-189",
+    "nodes": [
+     {
+      "id": "node-4315",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 180,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4316",
+      "typeKey": "z-spider",
+      "x": 270,
+      "y": 180,
+      "label": "γ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4321",
+      "typeKey": "z-spider",
+      "x": 165,
+      "y": 240,
+      "label": "α",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2827",
+      "fromNodeId": "node-4321",
+      "fromPort": 0,
+      "toNodeId": "node-4315",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2828",
+      "fromNodeId": "node-4321",
+      "fromPort": 1,
+      "toNodeId": "node-4316",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1127",
+   "data": {
+    "name": "GHZ phases add up (Example 9.26) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-189",
+    "nodes": [
+     {
+      "id": "node-4323",
+      "typeKey": "z-spider",
+      "x": 270,
+      "y": 180,
+      "label": "γ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4328",
+      "typeKey": "z-spider",
+      "x": 182.5,
+      "y": 210,
+      "label": "α+β",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2833",
+      "fromNodeId": "node-4328",
+      "fromPort": 0,
+      "toNodeId": "node-4323",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1129",
+   "data": {
+    "name": "GHZ phases add up (Example 9.26) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-189",
+    "nodes": [
+     {
+      "id": "node-4333",
+      "typeKey": "z-spider",
+      "x": 226.25,
+      "y": 195,
+      "label": "α+β+γ",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1138",
+   "data": {
+    "name": "Measuring kills the phase (9.15) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-190",
+    "nodes": [
+     {
+      "id": "node-4357",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 300,
+      "label": "α",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4358",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2852",
+      "fromNodeId": "node-4357",
+      "fromPort": 0,
+      "toNodeId": "node-4358",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1140",
+   "data": {
+    "name": "Measuring kills the phase (9.15) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-190",
+    "nodes": [
+     {
+      "id": "node-4360",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-188",
+   "data": {
+    "name": "Three spiders, one phase (9.20)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1102",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1103",
+      "relation": "=",
+      "note": "Fuse spiders",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         1,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-1108",
+      "relation": "=",
+      "note": "Fuse spiders",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         1,
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-189",
+   "data": {
+    "name": "GHZ phases add up (Example 9.26)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1124",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1125",
+      "relation": "=",
+      "note": "Fuse spiders",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         0,
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-1127",
+      "relation": "=",
+      "note": "Fuse spiders",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         2,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-1129",
+      "relation": "=",
+      "note": "Fuse spiders",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         1,
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-190",
+   "data": {
+    "name": "Measuring kills the phase (9.15)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1138",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1140",
+      "relation": "=",
+      "note": "measuring a phase spider wipes out its phase (PQP Thm 9.11) — checked with numbers",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.6,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-188",
+     "selected": 2
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Dirac Formula Editor",
+    "state": {
+     "docId": "doc-1108"
+    }
+   }
+  ]
+ }
+}

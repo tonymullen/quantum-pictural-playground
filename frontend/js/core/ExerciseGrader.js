@@ -6,11 +6,15 @@
  * the parts it cannot (`ungraded`: explanations, proofs on paper). Each check
  * is one of:
  *
- *   { kind: 'diagram', doc?, equals, nodes?, label }
+ *   { kind: 'diagram', doc?, equals, nodes?, gates?, label }
  *       The diagram named `doc` (or, without `doc`, some diagram) is exactly
  *       the Dirac formula `equals`. `nodes` ({ state: ['0'], effect: ['0'] })
  *       also fixes the labels on nodes of those types, so a diagram that
- *       merely has the same value does not count.
+ *       merely has the same value does not count. `gates` ({ X: 3 }), for a
+ *       circuit: it holds at least that many of each gate, so the value must
+ *       come from the gates asked for (a check that the untouched starter
+ *       already passes can insist on them). A measured circuit can be checked
+ *       against its outcome distribution: `equals` ½|00⟩ + ½|11⟩ (as in Ch. 12).
  *   { kind: 'formula', doc, tensor?, orderMatters?, label }
  *       A formula the student wrote (in a Dirac Formula Editor linked to the
  *       document, or saved in any editor's list) is exactly the document.
@@ -93,9 +97,16 @@ export function namesUsedBy(checks) {
 
 const byName = (store, kind, name) => store.list(kind).find(d => d.name === name) || null;
 
+/** A circuit holds at least `spec[gate]` cells of each gate (no spec, or not a circuit: true). */
+function gatesMatch(doc, spec) {
+  if (!spec || doc.kind !== 'circuit') return true;
+  const count = g => doc.columns.reduce((k, col) => k + col.filter(cell => cell && cell.gate === g).length, 0);
+  return Object.entries(spec).every(([g, n]) => count(g) >= n);
+}
+
 /** Labels on the nodes of each type in `spec` match it exactly (as multisets). */
 function nodesMatch(doc, spec) {
-  if (!spec) return true;
+  if (!spec || !doc.nodes) return true;
   const d = typeof doc.unfolded === 'function' ? doc.unfolded().doc : doc;     // what is in folded boxes counts
   for (const [type, labels] of Object.entries(spec)) {
     const have = [...d.nodes.values()].filter(n => n.type.key === type).map(n => n.label).sort();
@@ -129,11 +140,11 @@ const GRADERS = {
     for (const d of docs) {
       if (d.nodes && !d.nodes.size) continue;
       const r = SyncController.check(d, c.equals);
-      if (r.exact && nodesMatch(d, c.nodes)) return { ok: true, detail: c.doc ? '' : `“${d.name}”` };
+      if (r.exact && nodesMatch(d, c.nodes) && gatesMatch(d, c.gates)) return { ok: true, detail: c.doc ? '' : `“${d.name}”` };
       if (r.exact) near = d;   // the right value, built from other pieces
     }
     if (c.doc && docs[0].nodes && !docs[0].nodes.size) return { detail: `“${c.doc}” is still empty` };
-    if (near) return { detail: `“${near.name}” has the right value, but not from the states and effects asked for` };
+    if (near) return { detail: `“${near.name}” has the right value, but not from the ${near.kind === 'circuit' ? 'gates' : 'states and effects'} asked for` };
     return { detail: c.doc ? `“${c.doc}” is not this yet` : 'No diagram is this yet' };
   },
 

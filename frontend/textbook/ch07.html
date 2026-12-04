@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 · Quantum measurement — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Chapter 7</p>
+    <h1>Quantum measurement</h1>
+    <p class="chapter-pqp">Follows PQP Chapter 7, §7.1–7.5 (printed pages 381–436) <a class="cite" data-key="pqp" data-loc="Ch. 7"></a>.
+      The Stern–Gerlach story of §7.1.1 is only summarised, and the starred advanced material of §7.6 (the measurement
+      problem, quantum logic, the failure of local tomography over the reals) is not covered.</p>
+
+    <p class="lead">Chapter 6 gave us the doubled picture, discarding, causality and non-deterministic processes: families
+      of branches $\{\Phi_i\}_i$ of which one happens. PQP Chapter 7 looks at the families that have been called
+      <em>measurements</em>. Its opening point is that measuring is not looking: a measurement is a process that changes the
+      state, usually beyond repair, and tells you little about what the state was. Its second point is that this change is
+      useful. Measurements move states from place to place, apply gates, and create entanglement between systems that never
+      met. The chapter goes from the purest kind of measurement, in an orthonormal basis, through von Neumann’s projective
+      measurements to the most general kind, POVMs, and shows that all of them are an ONB measurement on a bigger
+      system. It ends with tomography: how many copies, and which measurements, it takes to learn a state.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: measuring, outcomes and branches</h2>
+    <p>Open the tour workbook beside this page:</p>
+    <p><a class="demo-link" data-demo="pqp07-tour">Open “7.0 Measuring in the Playground” ↗</a></p>
+    <ul>
+      <li><strong>Measure in the Circuit Editor.</strong> The <span class="ui">Measure</span> gate measures a qubit in the Z
+        basis. From then on its wire is drawn double, it is classical, and only a control (•/∘) can go on it. A control on a
+        measured wire is a <em>classically controlled</em> gate: it runs only when the outcome was 1. This is how
+        teleportation’s corrections are made. To measure in another basis, rotate first: H, then measure, is an X
+        measurement (PQP Prop. 7.4).</li>
+      <li><strong>Outcome probabilities.</strong> When a circuit measures, the Numbers Editor shows a bar for each outcome of
+        the measured (classical) wires: the Born rule, worked out. Where some wires are still quantum, it shows their
+        state together with the outcomes.</li>
+      <li><strong>Split by outcome.</strong> The Amplitude Viewer has a <span class="ui">Split by outcome</span> box: one
+        panel per outcome, each with its probability and the state it leaves the other wires in. This is the picture of
+        backaction and collapse.</li>
+      <li><strong>A measurement as one process.</strong> PQP Chapter 7 writes a measurement as its family of branches, one
+        diagram per outcome i. The Playground can draw a branch (a thick effect labelled 0, 1, + or −, or i with a
+        <span class="ui">Σ over</span> or a <span class="ui">for all</span>), or draw the whole family as one process, a
+        white dot with a thick leg in and a thin leg out, whose thin wire carries the outcome. PQP introduces that
+        notation in Chapter 8 (§8.1 and equation (8.56)); we use it here a little early, beside PQP’s own branches.</li>
+    </ul>
+    <figure class="qpp-figure" data-demo="pqp07-tour" data-diagram="Measurement as a white dot">
+      <figcaption>A Z-basis measurement as one process: a thick (quantum) wire in, a thin (classical) wire out. The
+        Circuit Editor’s Measure gate becomes this in the circuit’s diagram.</figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-1" data-nav="ONB measurements">ONB measurements <small>(PQP §7.1)</small></h2>
+    <p>PQP starts with a physical example, the Stern–Gerlach device (§7.1.1): electrons whose spin axis could point
+      anywhere are found, every time, to have gone one of only two ways. Their spin is “projected” onto one of two
+      antipodal points of the Bloch sphere.</p>
+    <p><strong>Demolition and non-demolition.</strong> For any ONB the doubled effects $\hat i$ together form a quantum
+      process, and PQP calls it a <strong>demolition ONB measurement</strong>, with the indices i as its outcomes
+      (Def. 7.1). Nothing is left afterwards: think of a photon absorbed by a pixel of a camera sensor. If instead each
+      branch is the doubled effect i followed by the doubled state i, (7.5), the system survives in the
+      <em>outcome state</em> i: a <strong>non-demolition ONB measurement</strong> (Def. 7.6). Discarding its output gives
+      the demolition measurement back, equation (7.6), because a normalised doubled state, discarded, is the number 1.</p>
+    <figure class="qpp-figure" data-demo="pqp07-onb" data-diagram="Non-demolition ONB measurement: branch i">
+      <figcaption>Branch i of a non-demolition ONB measurement: the doubled effect i, then the doubled state i
+        (PQP (7.5)).</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp07-onb" data-proof="(7.6) Discarding the outcome state">
+      <figcaption>PQP (7.6), branch by branch: the proof is checked for every i.</figcaption>
+    </figure>
+    <p>Each branch sends every state to its outcome state, up to a number, equation (7.7). So a non-demolition
+      measurement keeps the system and destroys its state, except for the measurement’s <strong>eigenstates</strong>, the
+      doubled basis states themselves; every other state is a <em>superposition state</em> for that measurement
+      (Def. 7.7).</p>
+    <p><strong>Changing the basis.</strong> Qubit unitaries are exactly the rotations of the Bloch sphere (Prop. 7.2, with
+      a sketch of a proof). Every ONB measurement is a fixed one with a unitary before it (Prop. 7.4), and rotating the
+      state by $\hat U$ or the measurement by $\hat U$ gives the same probabilities (Prop. 7.5): the Schrödinger and
+      Heisenberg pictures, which differ only in where you draw the line (p. 392). In the Circuit Editor that is the only
+      way to measure in another basis: H, then measure, is the X measurement.</p>
+    <figure class="qpp-figure" data-demo="pqp07-onb" data-proof="Prop. 7.4: the X basis is Ĥ then the Z basis">
+      <figcaption>Branch 0 of the Z measurement after Ĥ is branch + of the X measurement.</figcaption>
+    </figure>
+    <p><strong>The Born rule and interference.</strong> The probability of outcome i is ρ followed by $\hat i$, and it is 0
+      only when ρ is orthogonal to the basis state i (§7.1.4). So for most states every outcome can happen, and one run
+      says little about the state. The phases do not show in the probabilities of one measurement. But they matter: in
+      PQP’s two-slit set-up (Remark 7.8), the superposition of the two one-slit states (7.10) gives fringes (7.11) that
+      neither slit gives alone, while detecting which slit the photon took makes a mixture (7.12), and the fringes go. The
+      Playground’s version uses H as the two slits: H, then H, gives 0 for certain; H, a record of the path on another
+      qubit, then H gives ½ and ½ (open the demo <a class="demo-link" data-demo="pqp07-onb">7.1 ↗</a>).</p>
+    <figure class="qpp-figure" data-demo="pqp07-onb" data-proof="The Born rule: P(0 | +) = ½">
+      <figcaption>The Born rule as a doubled diagram: the doubled + under the doubled effect 0 is the number
+        $|\langle 0|+\rangle|^2 = \tfrac12$.</figcaption>
+    </figure>
+    <p><strong>Observing is impossible.</strong> “Observing”, a process that would tell us the state, is not a quantum
+      process (Thm 7.9). PQP makes that precise as (7.13): a branch for each pure state that happens with certainty on that
+      state and never on any other. No quantum process has that (Lemma 7.10): the doubled Z basis and the doubled X basis
+      add up to the same thing, so an effect that is 1 on the doubled 0 and 0 on the doubled 1, the doubled + and the
+      doubled − would give 1 = 0. The best one can do is tell orthogonal states apart (Exercise* 7.11), and an ONB
+      measurement does that for as many states at once as possible: the “next-best thing to observation” (§7.1.5).</p>
+
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: a measurement is a box like any other</p>
+      <p>In the familiar formalism measurement is a postulate of its own, separate from evolution. In PQP it is just a
+        quantum process whose branches are doubled effects (and, for non-demolition, doubled states). Everything you know
+        about diagrams applies: you can slide it, compose it, put it on part of a system, and discard what you don’t
+        need. Equation (7.6) is then not a new rule but causality, and the Heisenberg–Schrödinger equivalence of
+        Prop. 7.5 is the same diagram read with the line drawn in a different place.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-2" data-nav="Backaction and collapse">Measurement dynamics: backaction, collapse and protocols <small>(PQP §7.2)</small></h2>
+    <p><strong>Backaction.</strong> Measure one half of a Bell pair and the other half instantly becomes the state that
+      matches the effect you saw. PQP calls this instant change, caused by a demolition measurement on part of a composite
+      system, <strong>backaction</strong> (Def. 7.12). In diagrams it is the effect bending round the cup. Teleportation
+      is the same thing with an extra system: the Bell measurement moves ρ from Aleks to Bob, with an error that Bob
+      corrects ((7.15) and Chapter 6). PQP compares backaction with two sealed envelopes holding the same message: opening
+      one tells you the other. The difference (p. 402) is that classically only our knowledge changes; in the standard
+      view of quantum theory the state itself does, and Chapter 11’s non-locality rules out a local explanation in terms of
+      knowledge. Nor can backaction be used to signal (§6.3.2): averaged over the outcomes, the far system is unchanged.</p>
+    <figure class="qpp-figure" data-demo="pqp07-dynamics" data-proof="Backaction: branch i">
+      <figcaption>Backaction, one branch: the doubled effect i on the left leg of the doubled cup is the doubled state i on
+        the right (PQP §7.2.1). The cup is unnormalised; with the Bell state’s ½ this is the probability ½ times
+        $\hat i$.</figcaption>
+    </figure>
+    <p><strong>Gate teleportation.</strong> By process–state duality a map Φ can be held in a two-system state. Teleporting
+      through that state instead of a Bell pair applies Φ to the input, but the error $\hat B_i$ now sits behind Φ, where
+      Bob cannot simply undo it. It can still be corrected if there are unitaries $\beta_i$ with
+      $\Phi \circ B_i = \beta_i \circ \Phi$: then $\beta_i$ is the new correction (§7.2.2). This is the seed of
+      measurement-based quantum computation, PQP §12.3 <a class="cite" data-key="gottesman1999"></a>.</p>
+    <figure class="qpp-figure" data-demo="pqp07-dynamics" data-proof="Gate teleportation applies H">
+      <figcaption>Teleportation through a state holding H, with the corrections changed to match, is Ĥ: the circuit’s doubled
+        diagram, checked against one thick H box.</figcaption>
+    </figure>
+    <p><strong>Collapse.</strong> A non-demolition measurement also changes the system it measures: each branch sends the
+      state to the outcome state (7.7). PQP calls it collapse, or “forward-action” (§7.2.3), and shows how a
+      non-demolition Bell measurement entangles two systems that were not entangled, (7.16). If you then forget the
+      outcome, adding up the branches, a classical “measurement” (opening an envelope) leaves things as they were (7.17),
+      but a quantum one leaves <em>decoherence</em>, which is not the plain wire (7.18), (Exercise 7.13; PQP gives it a
+      sum-free picture in §8.3.2).</p>
+    <figure class="qpp-figure" data-demo="pqp07-dynamics" data-proof="(7.18) Decoherence is the branches added up">
+      <figcaption>Decoherence (a white dot, one thick leg in and one out) is the branches $\hat i \circ \hat i$ of a
+        non-demolition measurement, summed over i: PQP (7.18).</figcaption>
+    </figure>
+    <p><strong>Entanglement swapping.</strong> Backaction and collapse together (§7.2.4): start with two Bell pairs, 1a–1b
+      and 2a–2b, and make a non-demolition Bell measurement on 1b and 2a. After corrections, 1a is entangled with 2b,
+      which have never been near each other, “entangling without touching” <a class="cite" data-key="zukowski1993"></a>.
+      Chained, this makes long-distance entanglement out of short pieces: a quantum repeater. Remark 7.15 puts the
+      protocols side by side: teleportation captures the snake equation, with two bends, and entanglement swapping the
+      equation with three.</p>
+    <figure class="qpp-figure" data-demo="pqp07-dynamics" data-proof="Entanglement swapping makes a Bell pair">
+      <figcaption>The four-qubit swapping circuit, with the middle qubits measured, corrected for and discarded: q0 and q3
+        are left in $B_0$, half the doubled cup.</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp07-dynamics" data-proof="Remark 7.15: three bends">
+      <figcaption>The equation behind entanglement swapping: two cups joined by a cap are one cup (PQP Remark 7.15).</figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-3" data-nav="von Neumann and POVM">More general measurements: von Neumann measurements and POVMs <small>(PQP §7.3)</small></h2>
+    <p><strong>von Neumann measurements.</strong> Measure one of two systems and leave the other alone. That is not an ONB
+      measurement, since its branches do not separate, but it shares one feature with one: doing it twice is the same as
+      doing it once (§7.3.1). That is von Neumann’s collapse postulate, and PQP makes it the definition: a
+      <strong>von Neumann measurement</strong> is a process whose branches $\hat P_i$ satisfy
+      $\hat P_j \circ \hat P_i = \delta_{ij}\hat P_i$, (7.19) (Def. 7.16). The branches are then projectors
+      (Prop. 7.17), and causality says they add up to the identity, (7.20). Every one comes from an ONB measurement by
+      <em>coarse-graining</em>, grouping outcomes, (7.23) (Exercise 7.18), and a coarse-grained measurement learns less and
+      damages less: it keeps a state that lies inside one group intact (pp. 413–414). The grouping is not unique
+      (Exercise 7.20).</p>
+    <figure class="qpp-figure" data-demo="pqp07-general" data-diagram="P₀ = |0⟩⟨0| ⊗ 1">
+      <figcaption>Measuring the first of two qubits is a von Neumann measurement with rank-2 projectors $|i\rangle\langle i|
+        \otimes 1$.</figcaption>
+    </figure>
+    <p><strong>von Neumann’s formalism.</strong> §7.3.2 sets PQP beside the textbook postulates, where a measurement is a
+      self-adjoint operator $f = \sum_i r_i P_i$, (7.24). The Pauli matrices are the Z, X and Y measurements
+      (Example 7.21). The Born rule is $\langle\psi|P_i|\psi\rangle$, or $\mathrm{tr}(P_i\rho)$ for mixed states, (7.25)
+      and Remark 7.22, and $\langle\psi|f|\psi\rangle = \sum_i r_i P(i|\psi)$ is the expectation value (Remark 7.25). PQP’s
+      objection is that unitaries and von Neumann measurements are not closed under composition: two of them in a row are
+      a von Neumann measurement only when they commute (Exercise 7.23), so the formalism is not closed under forming
+      diagrams (Thm 7.24).</p>
+    <p><strong>POVMs.</strong> The most general demolition measurement is any process into nothing, a family of effects
+      that is causal as a whole: a <strong>demolition POVM measurement</strong> (Def. 7.27). Each effect is $\otimes$-positive
+      (7.26), its operator $E_i = f_i^\dagger f_i$ is positive, and causality is $\sum_i E_i = 1$, (7.27): a
+      “positive-operator-valued measure”. The Born rule is $P(i|\rho) = \mathrm{tr}(E_i\rho)$, (7.28). A non-demolition POVM
+      is simply a pure quantum process (p. 421); many give the same probabilities and act differently on the system.</p>
+    <figure class="qpp-figure" data-demo="pqp07-general" data-diagram="E₁ = ½|1⟩⟨1|">
+      <figcaption>One element of an unsharp measurement: half a projector. It is positive but not a projector, so the
+        measurement is a POVM and not a von Neumann measurement.</figcaption>
+    </figure>
+    <p><strong>Naimark and Ozawa.</strong> Stinespring dilation (Chapter 6, (7.30)) makes every causal map an isometry with
+      an output discarded. Its counterpart for measurements: $U = \sum_i |i\rangle \otimes f_i$ is an isometry, by
+      causality (Lemma 7.30), and so every POVM is an isometry followed by an ONB measurement on one output, with the
+      other output discarded for a demolition one: <strong>Naimark dilation</strong>, (7.31)–(7.32) (Thm 7.31). Adding
+      Stinespring gives <strong>Ozawa dilation</strong>: every quantum process at all is an isometry, a discard and an ONB
+      measurement (Thm 7.33). PQP’s moral (Remark 7.32): POVMs are new names for things we had, but we learn that every
+      probability any process can produce comes from an isometry and an ONB measurement. The demo’s
+      <a class="demo-link" data-demo="pqp07-general">unsharp measurement ↗</a> is one, built from a controlled gate and a
+      helper qubit.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: measurements</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>ρ followed by the doubled effect $\hat i$</td><td>$p_i = \langle i|\rho|i\rangle = \mathrm{tr}(|i\rangle\langle i|\rho)$</td>
+            <td class="source">the Born rule for an ONB measurement. PQP §7.1.4; measurement <a class="cite" data-key="nc2010" data-loc="§2.2.3"></a></td></tr>
+          <tr><td>branches $\hat i \circ \hat i$ (non-demolition)</td><td>$\rho \mapsto |i\rangle\langle i|\rho|i\rangle\langle i| / p_i$</td>
+            <td class="source">the post-measurement state. PQP Def. 7.6, (7.7). PQP’s branches are unnormalised: the number $p_i$ is part of the branch</td></tr>
+          <tr><td>the white dot, thick in, thin out</td><td>$\rho \mapsto \sum_i \langle i|\rho|i\rangle\, |i\rangle\langle i|$ on a classical register</td>
+            <td class="source">the whole measurement as one process. PQP §8.3.1, (8.56); the Playground’s Measure gate</td></tr>
+          <tr><td>branches $\hat P_i$ with $\hat P_j\hat P_i = \delta_{ij}\hat P_i$</td><td>a projective measurement $\{P_i\}$: $p_i = \mathrm{tr}(P_i\rho)$, then $P_i\rho P_i/p_i$</td>
+            <td class="source">PQP Def. 7.16, (7.25), Remark 7.22; projective measurements <a class="cite" data-key="nc2010" data-loc="§2.2.5"></a></td></tr>
+          <tr><td>self-adjoint $f = \sum_i r_i P_i$</td><td>an observable; $\langle f\rangle = \langle\psi|f|\psi\rangle$</td>
+            <td class="source">PQP (7.24), Remark 7.25; <a class="cite" data-key="nc2010" data-loc="§2.2.5"></a></td></tr>
+          <tr><td>effects $\varphi_i$, causal together</td><td>a POVM $\{E_i\}$, $E_i \ge 0$, $\sum_i E_i = I$, $p_i = \mathrm{tr}(E_i\rho)$</td>
+            <td class="source">PQP Def. 7.27, (7.26)–(7.29); POVM measurements <a class="cite" data-key="nc2010" data-loc="§2.2.6"></a></td></tr>
+          <tr><td>isometry $\hat U$, then an ONB measurement</td><td>Naimark: a POVM is a projective measurement on a larger space</td>
+            <td class="source">PQP Thm 7.31, Lemma 7.30; the Playground: a helper qubit, a controlled gate, Measure (Exercise 7.9)</td></tr>
+          <tr><td>measure, then a classically controlled gate</td><td>a measurement and a gate conditioned on its result</td>
+            <td class="source">the Circuit Editor’s classical control; measurement in circuits <a class="cite" data-key="nc2010" data-loc="§4.4"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-4" data-nav="Tomography">Tomography <small>(PQP §7.4)</small></h2>
+    <p>One measurement destroys a state and says little about it; many copies and the right measurements say everything.
+      Repeating one ONB measurement is not enough, however often, because a doubled ONB is not a basis of the doubled
+      system. A bigger set of states is (Chapter 6’s Thm 6.24), and the probabilities (7.34) of their effects fix ρ
+      (§7.4.1). For a qubit, measurements in the Z, X and Y bases do it (Example 7.35), and no two ONB measurements can:
+      two antipodal pairs span a plane, and the two points of the Bloch sphere off that plane look the same to both
+      (Prop. 7.36).</p>
+    <p>A single POVM can do the job: a <strong>SIC-POVM</strong> has $D^2$ equally overlapping effects, scaled by $1/D$ to
+      make them causal; for a qubit they are the corners of a tetrahedron in the Bloch sphere (§7.4.2, Def. 7.37,
+      Exercise* 7.38). PQP motivates it by a die that picks one of the three ONB measurements at random; the SIC-POVM does
+      the same job “more directly”. This chapter’s Exercise 7.7 is that construction with a coin and two bases.</p>
+    <p>For several systems, <strong>local tomography</strong> asks whether measuring each part separately is enough; in
+      quantum theory it is, because product bases are bases (Thm 7.40). Process tomography, identifying a black box by
+      feeding states in and measuring what comes out, is the same question by process–state duality (Thm 7.41). Quantum
+      theory over the real numbers fails local tomography (§7.6.3, starred).</p>
+    <p><a class="demo-link" data-demo="pqp07-tomography">Open “7.4 Tomography” ↗</a> to see the state $TH|0\rangle$ measured in
+      the three bases; the probabilities give its Bloch vector, $(1/\sqrt2, 1/\sqrt2, 0)$.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: protocols and tomography</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>an effect bending round the cup</td><td>$(\langle i| \otimes I)|\Phi^+\rangle = \tfrac{1}{\sqrt2}|i\rangle$</td>
+            <td class="source">backaction. PQP Def. 7.12; Bell states <a class="cite" data-key="nc2010" data-loc="§1.3.6"></a></td></tr>
+          <tr><td>teleportation, with Φ in the shared state</td><td>gate teleportation: Bob’s corrections become $\Phi B_i \Phi^\dagger$</td>
+            <td class="source">PQP §7.2.2 <a class="cite" data-key="gottesman1999"></a>; teleportation <a class="cite" data-key="bennett1993"></a>, <a class="cite" data-key="nc2010" data-loc="§1.3.7"></a></td></tr>
+          <tr><td>two cups and a cap</td><td>entanglement swapping: a Bell measurement on 1b, 2a leaves 1a, 2b in a Bell state</td>
+            <td class="source">PQP §7.2.4, Remark 7.15 <a class="cite" data-key="zukowski1993"></a></td></tr>
+          <tr><td>Z, X, Y measurements</td><td>$\rho = \tfrac12(I + \langle X\rangle X + \langle Y\rangle Y + \langle Z\rangle Z)$</td>
+            <td class="source">state tomography from Pauli expectation values. PQP Example 7.35; density operators <a class="cite" data-key="nc2010" data-loc="§2.4"></a>; tomography <a class="cite" data-key="nc2010" data-loc="§8.4.2"></a></td></tr>
+          <tr><td>states in, effects out, a black box between</td><td>process tomography</td>
+            <td class="source">PQP Thm 7.41; quantum process tomography <a class="cite" data-key="nc2010" data-loc="§8.4.2"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: one equation, three protocols</p>
+      <p>Teleportation, gate teleportation and entanglement swapping look like three tricks with Bell pairs. In the picture
+        they are one move: a measurement branch is a cap, and a cap meeting a cup is a straight wire (or, with a third bend,
+        a longer cup). The Bell errors $\hat B_i$ are boxes on the wire that must be slid out of the way, which is all the
+        corrections are, and gate teleportation is the case where they have to slide past Φ.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 7 · Quantum measurement ▸ Exercises</span>.
+      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it.</p>
+
+    <section class="exercise" data-exercise="pqp07-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The input picker is the label at the left end of the wire; the Measure gate is in the palette with the
+          others.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): thin, the diagram is the amplitude $\langle 0|+\rangle$; doubled, it is that amplitude times its conjugate.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): which gate takes $|+\rangle$ to $|0\rangle$ and $|-\rangle$ to $|1\rangle$?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The Thick box is in the inspector. For the white dot, set the legs with the In/Out steppers, then select one leg
+          at a time to make it thick or thin.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c): one step is enough. What is a normalised doubled state followed by ⏚? Name that rule in the step’s
+          note.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A CNOT is a control • on q0 and an X on q1 in the same step. The output picker for q1 is at the right end of its
+          wire.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (d): split the white dot into “measure, then encode”, then write each as a sum over i. Each step is checked
+          with numbers.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>Compare (c) with (b): what has the CNOT plus ⏚ done to q0?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For the X measurement, rotate q0 first, then measure.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): the effect sits on one leg of the cup. Chapter 4 told you what bending a state or effect round a cup or
+          cap does; the effect i is its own conjugate.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): discard q0 in both circuits and compare what Bob is left with in the Numbers Editor.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Copy the Bell measurement and corrections from the teleportation demo in the Software tour if you like: here
+          q1 plays Aleks’s qubit and q2 his half of the second pair.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A correction is a control on a measured wire and a gate on q3 in the same step.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): the strict proof wants named rules. Which rule of Chapter 4 straightens a cup joined to a cap?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): every state and effect is labelled i, and Σ over i makes the whole diagram one sum, so the two wires
+          always get the same value.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): after the two CNOTs, q2 holds q0 ⊕ q1. Show q0 and q1 only in the Amplitude Viewer’s wire chips.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (d): which Bell states are made of $|00\rangle$ and $|11\rangle$ only?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A number is a Scalar piece: give it the label 1/2.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): positive means no negative eigenvalue; a projector satisfies $P \circ P = P$. What is
+          $E_+ \circ E_+$?</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): add each diagram as a term with ＋, weight 1, and keep the mode on Superpose.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Run the starter with a few input states (the picker on q0) and compare the output with H applied to the input.
+          For which outcomes does it go wrong?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The error from q1’s outcome is an X on Bob’s qubit before the H. Slide it past the H: what does it become?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A controlled H is a control • on q1 and an H on q0 in the same step.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): q1 is the coin. Which value of the coin runs the H, and what does H do to $|+\rangle$?</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (d): Ozawa’s isometry is Stinespring’s isometry for the process with its outcome forgotten, followed by
+          Naimark’s.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp07-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Add gates after the box ρ ?, on q0 only. q1 is already discarded.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>⟨σ⟩ = P(0) − P(1): with probabilities 7/8 and 1/8, it is 3/4.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>In the Dirac editor, choose “Mystery” in its menu; the Pauli matrices are typed X, Y, Z and the identity I.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>A demolition ONB measurement: branches $\hat i$</td><td>Def. 7.1</td><td>Measure; the white dot, thick in, thin out</td></tr>
+        <tr><td>Non-demolition: branches $\hat i$ then $\hat i$; discarding gives demolition</td><td>Def. 7.6, (7.6)</td><td>The white dot with a thick and a thin output</td></tr>
+        <tr><td>Other bases: a unitary first; Heisenberg vs Schrödinger</td><td>Props 7.4, 7.5</td><td>H (or S†, H) before Measure</td></tr>
+        <tr><td>Eigenstates and collapse</td><td>Def. 7.7, (7.7)</td><td>Amplitude Viewer, split by outcome</td></tr>
+        <tr><td>Born rule; phases interfere; which-path kills fringes</td><td>§7.1.4, (7.10)–(7.12)</td><td>Numbers: outcome probabilities</td></tr>
+        <tr><td>Observing is not a process</td><td>Thm 7.9, Lemma 7.10</td><td>—</td></tr>
+        <tr><td>Backaction</td><td>Def. 7.12</td><td>Measure half a Bell pair; effect bent round a cup</td></tr>
+        <tr><td>Gate teleportation: corrections $\beta_i$ with $\Phi B_i = \beta_i\Phi$</td><td>§7.2.2</td><td>Classically controlled gates</td></tr>
+        <tr><td>Decoherence is the forgotten branches</td><td>(7.18)</td><td>White dot, thick in and out; Σ over</td></tr>
+        <tr><td>Entanglement swapping: three bends</td><td>§7.2.4, Remark 7.15</td><td>Four-qubit circuit; strict proof</td></tr>
+        <tr><td>von Neumann measurements: orthogonal projectors; coarse-graining</td><td>Def. 7.16, Prop. 7.17, (7.23)</td><td>Numbers: projector, rank</td></tr>
+        <tr><td>POVMs: positive $E_i$ adding to 1</td><td>Def. 7.27, (7.26)–(7.28)</td><td>Numbers: positive; Mix &amp; Superpose</td></tr>
+        <tr><td>Naimark and Ozawa dilation</td><td>Thms 7.31, 7.33</td><td>A helper qubit, a controlled gate, Measure</td></tr>
+        <tr><td>Tomography needs three bases for a qubit; SIC-POVMs; local = process tomography</td><td>Ex. 7.35, Prop. 7.36, Def. 7.37, Thms 7.40–7.41</td><td>Numbers: Bloch ball</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

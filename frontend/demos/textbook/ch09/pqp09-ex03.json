@@ -1,0 +1,221 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.3 An unbiased state",
+ "description": "|+i⟩ = Z(π/2) phase state: unbiased for Z and for X, in numbers and in pictures (Def. 9.1, (9.45)).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 4,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1286",
+   "data": {
+    "name": "|+i⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4826",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 260,
+      "label": "π/2",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4827",
+      "typeKey": "scalar",
+      "x": 290,
+      "y": 260,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1287",
+   "data": {
+    "name": "⟨0|+i⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1288",
+   "data": {
+    "name": "⟨1|+i⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1289",
+   "data": {
+    "name": "⟨+|+i⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1286",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1286"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp09-ex03",
+  "chapter": 9,
+  "number": "9.3",
+  "title": "An unbiased state",
+  "level": 1,
+  "statement": "PQP Definition 9.1: a normalised state is **unbiased** for a basis when measuring it gives every outcome with the same probability, 1/D; by Exercise 9.2 that means $|\\langle i|\\psi\\rangle|^2 = 1/D$ for each basis state $|i\\rangle$. Dropping the normalisation gives a phase state (Def. 9.4). The Y-basis state $|{+i}\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + i|1\\rangle)$ is the Z phase state with phase π/2, times 1/√2 (PQP (9.45)); the diagram **|+i⟩** has it.\n\n- (a) Build **⟨0|+i⟩** and **⟨1|+i⟩**: copy |+i⟩ and put the effect 0 (or 1) on top. No state triangles: use the spider.\n- (b) Build **⟨+|+i⟩** the same way, with the effect +.\n- (c) Answer the questions below. Look at |+i⟩ on the Bloch ball in the Numbers Editor.",
+  "done": "The three numbers are built from the spider and are right, and the questions are answered.",
+  "book": "textbook/ch09.html#ex-9-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "⟨0|+i⟩",
+    "equals": "\\frac{1}{\\sqrt{2}}",
+    "nodes": {
+     "effect": [
+      "0"
+     ],
+     "state": []
+    },
+    "label": "(a) “⟨0|+i⟩” is the effect 0 on the phase state"
+   },
+   {
+    "kind": "diagram",
+    "doc": "⟨1|+i⟩",
+    "equals": "\\frac{i}{\\sqrt{2}}",
+    "nodes": {
+     "effect": [
+      "1"
+     ],
+     "state": []
+    },
+    "label": "(a) “⟨1|+i⟩” is the effect 1 on the phase state"
+   },
+   {
+    "kind": "diagram",
+    "doc": "⟨+|+i⟩",
+    "equals": "\\frac{1+i}{2}",
+    "nodes": {
+     "effect": [
+      "+"
+     ],
+     "state": []
+    },
+    "label": "(b) “⟨+|+i⟩” is the effect + on the phase state"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) Unbiased for which bases",
+    "question": "From your three numbers (and ⟨−|+i⟩ = (1−i)/2), for which bases is |+i⟩ unbiased?",
+    "options": [
+     "Only Z",
+     "Only X",
+     "Both Z and X: every probability is 1/2",
+     "Neither: the amplitudes are complex"
+    ],
+    "answer": 2,
+    "explain": "|1/√2|² = |i/√2|² = 1/2 and |(1±i)/2|² = 1/2: no outcome is favoured in either basis (PQP Example 9.44).",
+    "why": [
+     "Work out |⟨+|+i⟩|² too.",
+     "Work out |⟨0|+i⟩|² too.",
+     null,
+     "Unbiasedness is about the size of the amplitudes, not their phase."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(c) Where the Z phase states live",
+    "question": "PQP (9.13): where on the Bloch sphere are the states that are unbiased for Z?",
+    "options": [
+     "At the poles",
+     "On the equator",
+     "At the centre",
+     "Anywhere in the northern half"
+    ],
+    "answer": 1,
+    "explain": "They are (|0⟩ + e^{iα}|1⟩)/√2: the polar angle is π/2, and α is the longitude.",
+    "why": [
+     "The poles are |0⟩ and |1⟩: the most biased states of all.",
+     null,
+     "The centre is the maximally mixed state, not a pure state.",
+     "Northern states are more likely to give 0."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

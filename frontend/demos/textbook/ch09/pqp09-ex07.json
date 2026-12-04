@@ -1,0 +1,557 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.7 BB84 and the eavesdropper",
+ "description": "Same basis: the bit gets through; complementary bases: noise; Dave in the wrong basis learns nothing and leaves a trace (§9.2.6).",
+ "summary": {
+  "circuits": 4,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-125",
+   "data": {
+    "name": "Same basis",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-126",
+   "data": {
+    "name": "Different bases",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-127",
+   "data": {
+    "name": "Dave in the wrong basis",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-128",
+   "data": {
+    "name": "Dave in the right basis",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1326",
+   "data": {
+    "name": "Same basis · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-125",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4971",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1327",
+   "data": {
+    "name": "Different bases · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-126",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4972",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1328",
+   "data": {
+    "name": "Dave in the wrong basis · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-127",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4973",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4974",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4975",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1329",
+   "data": {
+    "name": "Dave in the right basis · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-128",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4976",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4977",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4978",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4979",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4980",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-4981",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-4982",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3272",
+      "fromNodeId": "node-4976",
+      "fromPort": 0,
+      "toNodeId": "node-4978",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3273",
+      "fromNodeId": "node-4977",
+      "fromPort": 0,
+      "toNodeId": "node-4979",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3274",
+      "fromNodeId": "node-4978",
+      "fromPort": 1,
+      "toNodeId": "node-4979",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3275",
+      "fromNodeId": "node-4978",
+      "fromPort": 0,
+      "toNodeId": "node-4980",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3276",
+      "fromNodeId": "node-4979",
+      "fromPort": 0,
+      "toNodeId": "node-4981",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-10",
+   "data": {
+    "name": "Dave guesses",
+    "mode": "mix",
+    "terms": [
+     {
+      "ref": "circ-128",
+      "weight": "1/2"
+     }
+    ],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-125"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-125"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Mix & Superpose Editor",
+      "state": {
+       "docId": "sum-10"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp09-ex07",
+  "chapter": 9,
+  "number": "9.7",
+  "title": "BB84 and the eavesdropper",
+  "level": 2,
+  "statement": "PQP §9.2.6: in BB84 Aleks encodes each bit in Z or in X at random, and Bob measures in Z or X at random; when their colours agree Bob gets the bit, when they differ he gets noise, because the bases are complementary. A circuit encodes a bit b in Z by the input |b⟩, and in X by |b⟩ then H; it measures in X by H then measure. With measured outputs the Numbers Editor shows the probabilities of the outcomes.\n\n- (a) In **Same basis**, Aleks X-encodes the bit 1 and Bob X-measures. In **Different bases**, Aleks X-encodes 1 and Bob Z-measures. Choose the input and place the gates.\n- (b) Dave listens in. He cannot clone the qubit; the best he can do is measure it (PQP p. 603). In **Dave in the wrong basis**, Aleks X-encodes 0 on the top wire, and Dave copies it in the **Z** basis onto his own qubit (the bottom wire, starting at |0⟩) with a CNOT and measures his qubit; then Bob X-measures the top wire. Both measured wires stay as outputs.\n- (c) Answer the questions below. *Adapted from PQP Exercise* 9.55.*\n- (d) Optional: Dave picks his basis at random. In the Mix & Superpose Editor, mix **Dave in the right basis** and your **Dave in the wrong basis** with weights 1/2 each, and read Bob’s chance of the right bit.",
+  "done": "The three circuits give the right outcome probabilities, and the questions are answered.",
+  "book": "textbook/ch09.html#ex-9-7",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Same basis",
+    "equals": "|1\\rangle\\langle 1|",
+    "label": "(a) “Same basis”: Bob gets 1 for sure"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Different bases",
+    "equals": "\\frac{1}{2}(|0\\rangle\\langle 0| + |1\\rangle\\langle 1|)",
+    "label": "(a) “Different bases”: a fair coin"
+   },
+   {
+    "kind": "circuit",
+    "doc": "Dave in the wrong basis",
+    "minColumns": 4,
+    "label": "(b) “Dave in the wrong basis” has Aleks, Dave and Bob in it"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Dave in the wrong basis",
+    "equals": "\\frac{1}{4}(|00\\rangle\\langle 00| + |01\\rangle\\langle 01| + |10\\rangle\\langle 10| + |11\\rangle\\langle 11|)",
+    "label": "(b) “Dave in the wrong basis”: Bob’s and Dave’s bits are two fair coins"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) What Dave gets and what he leaves",
+    "question": "Aleks sent 0 in X, and both bits in “Dave in the wrong basis” are fair coins. What follows?",
+    "options": [
+     "Dave learns Aleks’ bit, and Bob still gets it",
+     "Dave learns nothing about the bit, and Bob now gets it wrong half the time",
+     "Dave learns the bit, but Bob gets noise",
+     "Nothing has changed: Bob’s bit is right"
+    ],
+    "answer": 1,
+    "explain": "Dave’s outcome does not depend on what Aleks sent (encode in X, measure in Z: no data flow, (9.25)), and his measurement turned Bob’s certain 0 into a coin.",
+    "why": [
+     "Change the input to |1⟩: Dave’s outcomes stay a fair coin, so they carry no information.",
+     null,
+     "Dave’s outcomes are the same whatever Aleks sent.",
+     "Without Dave Bob would get 0 for sure; now he gets 1 half the time."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(c) Bob’s chance with Dave there",
+    "question": "Aleks and Bob use the same basis; Dave picks Z or X at random. How often does Bob get Aleks’ bit?",
+    "options": [
+     "1/2",
+     "3/4",
+     "1",
+     "1/4"
+    ],
+    "answer": 1,
+    "explain": "Half the time Dave is right and Bob gets the bit; half the time Dave is wrong and Bob is right with probability 1/2: 1/2 + 1/4 = 3/4. Without Dave it is 1, so comparing spare bits gives Dave away.",
+    "why": [
+     "That is what happens when Bob’s own basis is wrong.",
+     null,
+     "That is without Dave.",
+     "Bob is right at least half the time whatever Dave does."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(d) the mix"
+  ]
+ }
+}

@@ -20,6 +20,8 @@ import { tensorOrderLabels } from '../../core/FlowDirection.js';
 
 export default class DiracEditor {
   static get typeName() { return 'Dirac Formula Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};

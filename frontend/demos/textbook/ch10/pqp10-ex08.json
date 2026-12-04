@@ -1,0 +1,657 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.8 No-broadcasting",
+ "description": "PQP’s four-line proof that no process broadcasts (10.36)–(10.37), as a strict proof by contradiction.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1528",
+   "data": {
+    "name": "No-broadcasting H1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5896",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5897",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 250,
+      "label": "Δ",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-5898",
+      "typeKey": "discard",
+      "x": 180,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5899",
+      "typeKey": "identity",
+      "x": 220,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3924",
+      "fromNodeId": "node-5896",
+      "fromPort": 0,
+      "toNodeId": "node-5897",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3925",
+      "fromNodeId": "node-5897",
+      "fromPort": 0,
+      "toNodeId": "node-5898",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3926",
+      "fromNodeId": "node-5897",
+      "fromPort": 1,
+      "toNodeId": "node-5899",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1529",
+   "data": {
+    "name": "No-broadcasting H1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5900",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1532",
+   "data": {
+    "name": "No-broadcasting H2 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5906",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5907",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 250,
+      "label": "Δ",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-5908",
+      "typeKey": "discard",
+      "x": 220,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5909",
+      "typeKey": "identity",
+      "x": 180,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3930",
+      "fromNodeId": "node-5906",
+      "fromPort": 0,
+      "toNodeId": "node-5907",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3931",
+      "fromNodeId": "node-5907",
+      "fromPort": 1,
+      "toNodeId": "node-5908",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3932",
+      "fromNodeId": "node-5907",
+      "fromPort": 0,
+      "toNodeId": "node-5909",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1533",
+   "data": {
+    "name": "No-broadcasting H2 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5910",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1536",
+   "data": {
+    "name": "No-broadcasting H3 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5915",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5916",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 250,
+      "label": "Δ",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        true
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3934",
+      "fromNodeId": "node-5915",
+      "fromPort": 0,
+      "toNodeId": "node-5916",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1537",
+   "data": {
+    "name": "No-broadcasting H3 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5917",
+      "typeKey": "morphism",
+      "x": 160,
+      "y": 220,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-5918",
+      "typeKey": "identity",
+      "x": 240,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1540",
+   "data": {
+    "name": "No-broadcasting P1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5922",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1541",
+   "data": {
+    "name": "No-broadcasting P1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5923",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 290,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5924",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 160,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true
+       ]
+      }
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1543",
+   "data": {
+    "name": "No-broadcasting step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-272",
+    "nodes": [
+     {
+      "id": "node-5926",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-272",
+   "data": {
+    "name": "No-broadcasting",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1543",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "contradiction",
+    "strict": true,
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-1543",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "hypotheses": [
+     {
+      "id": "H1",
+      "lhs": "doc-1528",
+      "rhs": "doc-1529",
+      "relation": "=",
+      "given": true
+     },
+     {
+      "id": "H2",
+      "lhs": "doc-1532",
+      "rhs": "doc-1533",
+      "relation": "=",
+      "given": true
+     },
+     {
+      "id": "H3",
+      "lhs": "doc-1536",
+      "rhs": "doc-1537",
+      "relation": "=",
+      "given": true
+     }
+    ],
+    "premises": [
+     {
+      "id": "P1",
+      "name": "Something gets through",
+      "text": "the plain wire is not “discard, then prepare ρ”: that would send every input to the same ρ",
+      "lhs": "doc-1540",
+      "rhs": "doc-1541",
+      "given": true
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-272",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex08",
+  "chapter": 10,
+  "number": "10.8",
+  "title": "No-broadcasting",
+  "level": 2,
+  "statement": "A **broadcasting** process Δ would take one quantum system to two, so that each output alone, with the other discarded, is the input again: (10.36). PQP §10.2.2 shows there is none. The left half of (10.36) says that Δ with its left output discarded is the identity; the identity is pure, so by the separation result (10.34)–(10.35) Δ itself must be a state ρ beside a plain wire, (10.37). The right half of (10.36) then gives a contradiction (p. 698).\n\n- (a) Prove it in the proof **No-broadcasting** (*strict*: every step is a rule, here only by hypothesis). The hypotheses: H₁ and H₂ are the two halves of (10.36), H₃ is (10.37). Start from the plain wire, and reach the premise that cannot hold.\n- (b) Answer the questions below.",
+  "done": "The contradiction is reached and both questions are answered.",
+  "book": "textbook/ch10.html#ex-10-8",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "No-broadcasting",
+    "label": "(a) The contradiction is reached"
+   },
+   {
+    "kind": "choice",
+    "id": "pure",
+    "label": "(b) Where purity is used",
+    "question": "The proof never draws anything to do with purity. Where does “the identity is pure” come in?",
+    "options": [
+     "In H₂: discarding the right output only works for pure processes.",
+     "It is not needed: the argument works for any process.",
+     "In H₃: Δ separates as ρ beside a wire only because the map left when one output is discarded, the identity, is pure (10.34)–(10.35). For a classical bit the same steps would fail, and indeed bits can be copied.",
+     "In the premise: discarding is pure."
+    ],
+    "answer": 2,
+    "explain": "H₃ packs PQP’s separation result: if a cq-map’s reduced map is pure, the map is that pure map beside a state. That is where the quantum-ness lives; copying classical data (a white dot) is fine.",
+    "why": [
+     "H₂ is just what broadcasting means.",
+     "Classical bits can be broadcast (copied), so something about quantum systems must be used.",
+     null,
+     "Discarding is impure: it does not come from doubling anything (p. 689)."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "tele",
+    "label": "(b) No-broadcasting in teleportation",
+    "question": "In teleportation (open the demo 10.2), Bob ends with Aleks’s state. Which step makes sure Aleks is not left with a copy too?",
+    "options": [
+     "The Bell pair being shared beforehand.",
+     "Bob’s corrections.",
+     "Aleks’s Bell measurement: it turns his two qubits into classical bits, so nothing quantum of ψ stays with him.",
+     "Nothing: Aleks keeps a copy, but cannot read it."
+    ],
+    "answer": 2,
+    "explain": "Measuring destroys Aleks’s quantum systems: what he keeps is two classical bits, which say nothing about ψ (each outcome is equally likely). That is how teleportation moves a state without broadcasting it.",
+    "why": [
+     "The pair is shared before ψ is involved.",
+     "The corrections act only on Bob’s qubit.",
+     null,
+     "If he kept a copy, the process would broadcast, which the proof forbids."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

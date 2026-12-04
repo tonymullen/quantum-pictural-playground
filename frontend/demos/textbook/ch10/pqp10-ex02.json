@@ -1,0 +1,356 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.2 One state, five ways",
+ "description": "The Bell state as a circuit, a ZX-diagram, a Dirac formula, a density matrix and a superposition.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 4,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-145",
+   "data": {
+    "name": "Bell circuit",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1452",
+   "data": {
+    "name": "Bell circuit · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-145",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5649",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5650",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5651",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1453",
+   "data": {
+    "name": "Bell as spiders",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1454",
+   "data": {
+    "name": "Bell, doubled",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1455",
+   "data": {
+    "name": "|00⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5652",
+      "typeKey": "state",
+      "x": 170,
+      "y": 240,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5653",
+      "typeKey": "state",
+      "x": 230,
+      "y": 240,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1456",
+   "data": {
+    "name": "|11⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5654",
+      "typeKey": "state",
+      "x": 170,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5655",
+      "typeKey": "state",
+      "x": 230,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-16",
+   "data": {
+    "name": "Bell as a sum",
+    "mode": "superpose",
+    "terms": [
+     {
+      "ref": "doc-1455",
+      "weight": "1"
+     },
+     {
+      "ref": "doc-1456",
+      "weight": "1"
+     }
+    ],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-145"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-145",
+         "autoGenerate": false
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Mix & Superpose Editor",
+        "state": {
+         "docId": "sum-16"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "sum-16",
+         "stateView": "density"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex02",
+  "chapter": 10,
+  "number": "10.2",
+  "title": "One state, five ways",
+  "level": 1,
+  "statement": "The point of PQP Chapter 10 is that one process can be written in many languages. Take the Bell state $\\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$ (PQP’s $B_0$, p. 701).\n\n- (a) **As a circuit**: in **Bell circuit** (both inputs are |0⟩), put H on the top wire, then a CNOT.\n- (b) **In Dirac notation**: write its formula in the Dirac Formula Editor (linked to **Bell circuit**) and Verify it.\n- (c) **As a ZX-diagram**: in **Bell as spiders**, draw it with spiders and numbers only — no cups, states or boxes.\n- (d) **As a density matrix**: in **Bell, doubled**, draw $|B_0\\rangle\\langle B_0|$ with thick (doubled) pieces.\n- (e) **As a superposition**: in the Mix & Superpose Editor, **Bell as a sum** has the terms |00⟩ and |11⟩. Give them the weights that make the Bell state, look at it in the Numbers Editor (as ρ), then switch the mode to **Mix** and answer the question below.",
+  "done": "Your circuit, formula, ZX-diagram and density matrix are the Bell state, and you have answered the question.",
+  "book": "textbook/ch10.html#ex-10-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Bell circuit",
+    "equals": "\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)",
+    "label": "(a) “Bell circuit” makes the Bell state"
+   },
+   {
+    "kind": "formula",
+    "doc": "Bell circuit",
+    "label": "(b) A formula of yours is the Bell state"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Bell as spiders",
+    "equals": "\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)",
+    "nodes": {
+     "cup": [],
+     "state": [],
+     "morphism": []
+    },
+    "label": "(c) “Bell as spiders” is the Bell state, from spiders and numbers"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Bell, doubled",
+    "equals": "\\frac{1}{2} (|00\\rangle + |11\\rangle)(\\langle 00| + \\langle 11|)",
+    "label": "(d) “Bell, doubled” is |B₀⟩⟨B₀|"
+   },
+   {
+    "kind": "choice",
+    "id": "mix",
+    "label": "(e) Superposed or mixed",
+    "question": "With the weights 1/√2 the sum is the Bell state. Switch **Bell as a sum** to Mix, with weights ½ and ½. What changes in its density matrix?",
+    "options": [
+     "Nothing: a mix and a superposition of the same states are the same.",
+     "The two corner entries |00⟩⟨11| and |11⟩⟨00| (the coherences) disappear: what is left is ½|00⟩⟨00| + ½|11⟩⟨11|, perfectly correlated bits but no longer entangled, with purity ½.",
+     "The diagonal changes: |01⟩ and |10⟩ become possible.",
+     "It is no longer normalised."
+    ],
+    "answer": 1,
+    "explain": "Superposing adds before doubling, so the cross terms survive; mixing doubles first and adds after, so they do not. The diagonal (the probabilities of 00 and 11) is the same either way.",
+    "why": [
+     "Compare the two matrices: the corners differ.",
+     null,
+     "The probabilities of each outcome are the same in both: only 00 and 11 occur.",
+     "With weights ½ and ½ the mix has trace 1."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(e) the weights in the Mix & Superpose Editor"
+  ]
+ }
+}

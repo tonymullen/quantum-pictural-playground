@@ -1,0 +1,273 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.1 Measuring |+⟩",
+ "description": "The Born rule: |+⟩ measured in the Z basis and in the X basis, in a circuit and as a doubled diagram.",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-73",
+   "data": {
+    "name": "Z measurement of |+⟩",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-74",
+   "data": {
+    "name": "X measurement of |+⟩",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "+"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-672",
+   "data": {
+    "name": "Z measurement of |+⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-73",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2750",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-673",
+   "data": {
+    "name": "X measurement of |+⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-74",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2751",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2752",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-674",
+   "data": {
+    "name": "P(0 | +)",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-73"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-73"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-674",
+         "orientation": "pqp"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-674"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp07-ex01",
+  "chapter": 7,
+  "number": "7.1",
+  "title": "Measuring |+⟩",
+  "level": 1,
+  "statement": "PQP §7.1.4: the probability of outcome i when an ONB measurement is made on ρ is the Born rule, ρ followed by the doubled effect î. Proposition 7.4: measuring in another ONB is a unitary followed by the measurement you have.\n\n- (a) In the circuit **Z measurement of |+⟩**, start the qubit in |+⟩ (the picker on the left) and measure it (Measure in the gate palette). Read the two outcome probabilities in the Numbers Editor.\n- (b) The same number as a doubled diagram: in **P(0 | +)**, put a state labelled + below an effect labelled 0, wire them, and tick **Thick** on both (the doubled state and effect). What number is it? What would it be with the two left thin?\n- (c) The circuit **X measurement of |+⟩** starts in |+⟩. Make it measure in the X basis instead: rotate the X basis onto the Z basis with one gate, then measure. Read the probabilities.\n- (d) Answer the question below.",
+  "done": "Both circuits measure as asked, and “P(0 | +)” is the doubled Born rule.",
+  "book": "textbook/ch07.html#ex-7-1",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Z measurement of |+⟩",
+    "equals": "\\frac{1}{2}|0\\rangle\\langle 0| + \\frac{1}{2}|1\\rangle\\langle 1|",
+    "label": "(a) “Z measurement of |+⟩” gives 0 and 1 with probability ½ each"
+   },
+   {
+    "kind": "diagram",
+    "doc": "P(0 | +)",
+    "equals": "\\frac{1}{2}",
+    "nodes": {
+     "state": [
+      "+"
+     ],
+     "effect": [
+      "0"
+     ]
+    },
+    "label": "(b) “P(0 | +)” is the doubled + under the doubled 0, and is ½"
+   },
+   {
+    "kind": "circuit",
+    "doc": "X measurement of |+⟩",
+    "minColumns": 2,
+    "label": "(c) “X measurement of |+⟩” has a gate before the measurement"
+   },
+   {
+    "kind": "diagram",
+    "doc": "X measurement of |+⟩",
+    "equals": "|0\\rangle\\langle 0|",
+    "label": "(c) “X measurement of |+⟩” gives outcome 0 for certain"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(d) Eigenstates",
+    "question": "PQP Definition 7.7 calls the doubled basis states the eigenstates of an ONB measurement. In (a) and (c), for which measurement is |+⟩ an eigenstate, and what does that mean?",
+    "options": [
+     "The Z measurement: it gives ½ and ½, the most even result.",
+     "Both: every state is an eigenstate of some measurement, so of every one.",
+     "The X measurement: it gives its outcome with certainty, and its non-demolition version would leave |+⟩ unchanged.",
+     "Neither: only |0⟩ and |1⟩ are eigenstates."
+    ],
+    "answer": 2,
+    "explain": "An eigenstate is sent to itself with certainty by the non-demolition measurement (Def. 7.7). For the Z measurement |+⟩ is a superposition state.",
+    "why": [
+     "Even probabilities are the sign of a superposition state, not an eigenstate.",
+     "Every state is an eigenstate of some ONB measurement, but not of all of them: compare (a) and (c).",
+     null,
+     "That is so for the Z measurement only; each ONB has its own eigenstates."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(b) the thin version"
+  ]
+ }
+}

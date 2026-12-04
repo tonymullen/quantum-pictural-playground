@@ -35,6 +35,8 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 
 export default class SumEditor {
   static get typeName() { return 'Mix & Superpose Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};
@@ -269,14 +271,18 @@ export default class SumEditor {
     const s = el('select', 'editor-type-select sum-doc');
     if (placeholder) { const o = el('option', '', placeholder); o.value = ''; s.appendChild(o); }
     let found = false;
-    for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(x => !x.ownerProof)],
+    // (a circuit's generated diagram is the circuit itself: listed once, as the circuit)
+    for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(x => !x.ownerProof && !x.derivedFrom)],
       ['Proof steps', DocumentStore.list('diagram').filter(x => x.ownerProof)]]) {
       if (!docs.length) continue;
       const g = el('optgroup'); g.label = label;
       for (const x of docs) { const o = el('option', '', DocumentStore.displayName(x)); o.value = x.id; if (x.id === cur) found = true; g.appendChild(o); }
       s.appendChild(g);
     }
-    if (cur && !found) { const o = el('option', '', '(missing)'); o.value = cur; s.insertBefore(o, s.firstChild); }
+    if (cur && !found) {
+      const doc = DocumentStore.get(cur);     // a document not offered here (e.g. a generated diagram), or a deleted one
+      const o = el('option', '', doc ? DocumentStore.displayName(doc) : '(missing)'); o.value = cur; s.insertBefore(o, s.firstChild);
+    }
     s.value = cur || '';
     s.addEventListener('change', () => { if (s.value) onPick(s.value); if (placeholder) s.value = ''; });
     return s;

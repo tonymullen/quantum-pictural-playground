@@ -1,0 +1,351 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.7 A four-outcome POVM",
+ "description": "Toss a coin, then measure in Z or X: four effects ½0̂, ½1̂, ½+̂, ½−̂ that add up to ⏚ but are not projectors.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 5,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-754",
+   "data": {
+    "name": "E₀",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2956",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 290,
+      "label": "0",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2957",
+      "typeKey": "state",
+      "x": 200,
+      "y": 170,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2958",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 230,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-755",
+   "data": {
+    "name": "E₁",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2959",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 290,
+      "label": "1",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2960",
+      "typeKey": "state",
+      "x": 200,
+      "y": 170,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2961",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 230,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-756",
+   "data": {
+    "name": "E₋",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2962",
+      "typeKey": "effect",
+      "x": 200,
+      "y": 290,
+      "label": "-",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2963",
+      "typeKey": "state",
+      "x": 200,
+      "y": 170,
+      "label": "-",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2964",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 230,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-757",
+   "data": {
+    "name": "E₊",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-758",
+   "data": {
+    "name": "P(+ | 0)",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-6",
+   "data": {
+    "name": "E₀ + E₁ + E₊ + E₋",
+    "mode": "superpose",
+    "terms": [],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-758",
+         "orientation": "pqp"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-757",
+         "orientation": "pqp"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Mix & Superpose Editor",
+        "state": {
+         "docId": "sum-6"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-757"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp07-ex07",
+  "chapter": 7,
+  "number": "7.7",
+  "title": "A four-outcome POVM",
+  "level": 2,
+  "statement": "PQP Definition 7.27: a demolition **POVM measurement** is any family of effects that is causal as a whole: its operators $E_i = f_i^\\dagger f_i$ are positive (7.26) and add up to the identity (7.27), and $P(i|\\rho) = \\mathrm{tr}(E_i\\rho)$ (Remark 7.28). Here: toss a fair coin, then measure in the Z basis or the X basis. The four branches are $\\tfrac12\\hat 0$, $\\tfrac12\\hat 1$, $\\tfrac12\\hat +$ and $\\tfrac12\\hat -$.\n\n- (a) In **P(+ | 0)**, build the probability of the branch ½+̂ on the state |0⟩: a thick state 0, a thick effect + and a number ½.\n- (b) The operator of that branch is $E_+ = \\tfrac12|+\\rangle\\langle +|$. Build it in **E₊** (thin: an effect + below a state +, not connected, and a number ½). Is it positive? A projector? Compare it with **E₀**, **E₁** and **E₋**.\n- (c) In the Mix & Superpose Editor, add **E₀**, **E₁**, **E₊** and **E₋** to the sum **E₀ + E₁ + E₊ + E₋** (Superpose, weights 1) and look at it in the Numbers Editor: what is it, and which equation of PQP is that?\n- (d) Answer the question below.",
+  "done": "“P(+ | 0)” is ¼, “E₊” is a positive operator of rank 1 that is not a projector, and the question is answered.",
+  "book": "textbook/ch07.html#ex-7-7",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "P(+ | 0)",
+    "equals": "\\frac{1}{4}",
+    "nodes": {
+     "state": [
+      "0"
+     ],
+     "effect": [
+      "+"
+     ]
+    },
+    "label": "(a) “P(+ | 0)” is ½ · the doubled + on the doubled 0, and is ¼"
+   },
+   {
+    "kind": "matrix",
+    "doc": "E₊",
+    "is": [
+     "positive"
+    ],
+    "isNot": [
+     "projector"
+    ],
+    "rank": 1,
+    "nodes": {
+     "state": [
+      "+"
+     ],
+     "effect": [
+      "+"
+     ]
+    },
+    "label": "(b) “E₊” is ½|+⟩⟨+|: positive, rank 1, not a projector"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(d) Not von Neumann",
+    "question": "Why is this POVM not a von Neumann measurement (Def. 7.16)?",
+    "options": [
+     "Its effects do not add up to ⏚, so it is not causal.",
+     "It has four outcomes and a qubit has dimension 2, so its Eᵢ cannot be orthogonal projectors: each is half a projector, and E₀E₊ ≠ 0.",
+     "It uses a coin, and von Neumann measurements are deterministic.",
+     "Its probabilities on |0⟩ do not add up to 1."
+    ],
+    "answer": 1,
+    "explain": "Orthogonal projectors on a qubit come at most two at a time (their ranks add up to 2). On |0⟩ the four probabilities are ½, 0, ¼, ¼.",
+    "why": [
+     "They do add up: that is (c).",
+     null,
+     "Every measurement is non-deterministic; the question is whether the branches are orthogonal projectors.",
+     "On |0⟩ they are ½, 0, ¼ and ¼."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(c) the sum of the Eᵢ"
+  ]
+ }
+}
