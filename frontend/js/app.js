@@ -21,7 +21,7 @@ import AmplitudeViewer from './editors/AmplitudeViewer/AmplitudeViewer.js';
 import ExportEditor from './editors/ExportEditor/ExportEditor.js';
 import RuleReference from './editors/RuleReference/RuleReference.js';
 import SumEditor from './editors/SumEditor/SumEditor.js';
-import { shareURL, decodeWorkbook, sharedFromHash } from './workbooks/ShareLink.js';
+import { shareURL, decodeWorkbook, workFromHash, workHash } from './workbooks/ShareLink.js';
 import { openShareDialog } from './ui/ShareDialog.js';
 import WorkbookBrowser from './editors/WorkbookBrowser/WorkbookBrowser.js';
 import ExercisePanel from './editors/ExercisePanel/ExercisePanel.js';
@@ -53,18 +53,27 @@ installTapTips();
 // ---- App bar: the open workbook, Save, Workbooks ----
 const bar = document.getElementById('app-bar');
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-const title = el('span', 'app-title', 'Quantum Pictural Playground');
+// On a narrow screen the bar keeps to icons (css: .app-label) and the title to “QPP”
+const narrowBar = typeof matchMedia === 'function' ? matchMedia('(max-width: 1100px)') : { matches: false, addEventListener() {} };
+/** A bar button: an icon, and a label that a narrow screen leaves out (the tooltip still names it). */
+const barBtn = (tag, icon, label, tip) => {
+  const b = el(tag, 'wb-btn app-bar-btn');
+  b.append(el('span', 'app-icon', icon), el('span', 'app-label', label));
+  b.title = tip ? `${label}: ${tip}` : label;
+  return b;
+};
+const title = el('button', 'app-title');
+title.append(el('span', 'app-title-long', 'Quantum Pictural Playground'), el('span', 'app-title-short', 'QPP'));
+title.title = 'Quantum Pictural Playground: show the welcome card';
+title.addEventListener('click', () => showSplash({ signedIn: !!Account.user, hasServer: Account.reachable, onDemand: true }));
 const workbookEl = el('span', 'app-workbook');
 const saveBtn = el('button', 'wb-btn', 'Save');
-const browseBtn = el('button', 'wb-btn', '▤ Workbooks');
-const shareBtn = el('button', 'wb-btn', '🔗 Share');
-shareBtn.title = 'A link to this workbook: whoever opens it gets their own copy';
-browseBtn.title = 'Open the Workbook Browser in the focused panel';
-const bookLink = el('a', 'wb-btn app-book', '📖 Textbook');
+const browseBtn = barBtn('button', '▤', 'Workbooks', 'open the Workbook Browser in the focused panel');
+const shareBtn = barBtn('button', '🔗', 'Share', 'a link to this workbook; whoever opens it gets their own copy');
+const bookLink = barBtn('a', '📖', 'Textbook', 'learning quantum picturalism with the Playground (opens in a new tab)');
+bookLink.classList.add('app-book');
 bookLink.href = 'textbook/index.html'; bookLink.target = '_blank'; bookLink.rel = 'noopener';
-bookLink.title = 'Learning quantum picturalism with the Playground: the textbook (opens in a new tab)';
-const classesBtn = el('button', 'wb-btn', '👥 Classes');
-classesBtn.title = 'Join a class, or teach one (opens in the focused panel)';
+const classesBtn = barBtn('button', '👥', 'Classes', 'join a class, or teach one (opens in the focused panel)');
 const accountEl = el('span', 'app-account');
 const workspaceSel = el('select', 'wb-btn app-workspace');
 workspaceSel.title = 'Workspaces: ready-made panel layouts for common tasks. Your documents stay as they are';
@@ -78,26 +87,37 @@ shareBtn.addEventListener('click', async () => {
   } catch (e) { console.error(e); alert(`Could not make a link: ${e.message}`); }
 });
 
-/** Open the workbook in a shared link (#wb=…): as a new, unsaved workbook — Save keeps a copy. */
-async function openShared(code) {
+/**
+ * Open the workbook in a #wb=… link: a shared one opens as a new, unsaved
+ * workbook (Save keeps a copy). Work in progress the address bar kept (with
+ * `from`, below) goes on where it was: still a demo, or still the workbook in
+ * My Workbooks that Save saves to, with its changes unsaved.
+ */
+async function openShared(code, from = null) {
   try {
     const wb = await decodeWorkbook(code);
-    Session.openJSON(wb, { origin: 'new' });
+    let origin = 'new', storeId = null;
+    if (from) {
+      // only if it is still there (and, for My Workbooks, this person's)
+      try { await Session.stores[from.origin].load(from.id); origin = from.origin; storeId = from.id; } catch { /* a copy, then */ }
+    }
+    Session.openJSON(wb, { origin, storeId });
+    if (from) Session.markDirty();
   } catch (e) {
     console.warn('Could not open the shared workbook:', e.message);
     alert(`Could not open the shared workbook: ${e.message}`);
-  }
-  // the workbook is open now: take it out of the address bar, so a reload does not open it again over your changes
-  history.replaceState(null, '', location.pathname + location.search);
-}
-window.addEventListener('hashchange', () => {
-  const code = sharedFromHash(location.hash);
-  if (!code) return;
-  if (Session.dirty && !confirm('Open the shared workbook? Your unsaved changes to this one will be lost.')) {
     history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+let lastHash = location.hash, lastURL = null;   // what syncURL (below) last put in the address bar
+window.addEventListener('hashchange', () => {
+  const w = workFromHash(location.hash);
+  if (!w || location.hash === lastHash) return;
+  if (Session.dirty && !confirm('Open the shared workbook? Your unsaved changes to this one will be lost.')) {
+    history.replaceState(null, '', lastURL || location.pathname + location.search);
     return;
   }
-  openShared(code);
+  openShared(w.code, w.from);
 });
 
 // ---- Workspaces: ready-made layouts (Layout ▸ Circuits & diagrams, Proofs, Mixed states, …) ----
@@ -107,7 +127,7 @@ const specDocIds = n => (!n ? [] : n.type === 'split' ? n.children.flatMap(specD
   : Object.entries(n.state || {}).filter(([k, v]) => /Id$/.test(k) && v).map(([, v]) => v));
 function renderWorkspaces() {
   workspaceSel.innerHTML = '';
-  const head = el('option', '', '▦ Workspace'); head.value = ''; head.hidden = true;
+  const head = el('option', '', narrowBar.matches ? '▦' : '▦ Workspace'); head.value = ''; head.hidden = true;
   workspaceSel.appendChild(head);
   for (const w of WORKSPACES) {
     const o = el('option', '', `${w.icon}  ${w.name}`); o.value = w.id; o.title = w.description;
@@ -138,6 +158,7 @@ workspaceSel.addEventListener('change', () => {
   renderWorkspaces();
 });
 renderWorkspaces();
+narrowBar.addEventListener('change', () => { renderWorkspaces(); renderBar(); });
 
 /** Show the Workbook Browser (in its panel if one is open, otherwise in the focused panel). */
 function showBrowser() {
@@ -241,9 +262,10 @@ function renderBar() {
     : { demo: 'Demo', assignment: 'Assignment', mine: 'My Workbooks', new: 'not saved', view: 'a student’s work, read-only' }[c.origin];
   const ex = c.exercise;
   const tag = !ex ? '' : ex.draft ? '✎ Exercise draft · ' : /^a-/.test(ex.id || '') ? `Assignment ${ex.number} · ` : `Exercise ${ex.number} · `;
-  workbookEl.textContent = `${tag}${c.name} (${where})${Session.dirty ? ' ●' : ''}`;
-  workbookEl.title = Session.dirty ? 'Unsaved changes' : '';
-  saveBtn.textContent = Session.canSave ? 'Save' : 'Save a copy…';
+  workbookEl.textContent = narrowBar.matches ? `${tag}${c.name}${Session.dirty ? ' ●' : ''}` : `${tag}${c.name} (${where})${Session.dirty ? ' ●' : ''}`;
+  workbookEl.title = `${c.name} (${where})${Session.dirty ? ': unsaved changes' : ''}`;
+  saveBtn.textContent = Session.canSave ? 'Save' : narrowBar.matches ? 'Save…' : 'Save a copy…';
+  saveBtn.title = Session.canSave ? 'Save (⌘S)' : 'Save a copy to My Workbooks (⌘S)';
   saveBtn.disabled = Session.canSave && !Session.dirty;
   document.title = `${c.name}${Session.dirty ? ' ●' : ''} — Quantum Pictural Playground`;
 }
@@ -278,9 +300,11 @@ if (Account.user) progress = connectProgress(Account.baseUrl);
 renderAccount();
 try {
   const file = params.get('open');
-  const shared = sharedFromHash(location.hash);
+  const shared = workFromHash(location.hash);
   if (shared) {
-    await openShared(shared);
+    await openShared(shared.code, shared.from);
+  } else if (params.get('mine')) {
+    await Session.open('mine', params.get('mine'));
   } else if (file && /^[\w./-]+\.json$/.test(file) && !file.startsWith('/') && !file.includes('..')) {
     const r = await fetch(file, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`Could not load ${file}`);
@@ -296,6 +320,41 @@ try {
   Session.newWorkbook();
 }
 renderBar();
+
+// ---- The address bar follows the work ----
+// So that a reload, or Back after leaving the page by mistake, comes back to
+// the work: an untouched demo or workbook of My Workbooks is named in the
+// query (?demo=…, ?mine=…); anything else (changes, a new workbook, a shared
+// one) is in the fragment, as a Share link carries it (#wb=…), with where it
+// came from (&from=mine:…). Replaced, not pushed: Back still leaves the page.
+const PLACE_PARAMS = ['demo', 'open', 'mine'];
+const MAX_HASH = 1_500_000;           // beyond this, browsers may refuse the address
+let urlSeq = 0, urlTimer = null;
+async function syncURL() {
+  const seq = ++urlSeq;
+  const c = Session.current;
+  const q = new URLSearchParams(location.search);
+  PLACE_PARAMS.forEach(k => q.delete(k));
+  let hash = '';
+  if (!Session.dirty && c.origin === 'demo' && c.storeId && !c.preview) q.set('demo', c.storeId);
+  else if (!Session.dirty && c.origin === 'mine' && c.storeId) q.set('mine', c.storeId);
+  else if (Session.dirty || !c.blank) {
+    try {
+      const from = (c.origin === 'mine' || c.origin === 'demo') && c.storeId ? { origin: c.origin, id: c.storeId } : null;
+      hash = await workHash(Session.capture(), from);
+    } catch (e) { console.warn('Could not keep the work in the address bar:', e.message); return; }
+    if (seq !== urlSeq) return;         // a later change is on its way
+    if (hash.length > MAX_HASH) { console.warn('This workbook is too large to keep in the address bar'); return; }
+  }
+  const qs = q.toString().replace(/=(?=&|$)/g, '');   // ?nosplash stays ?nosplash
+  const url = location.pathname + (qs ? `?${qs}` : '') + hash;
+  lastHash = hash; lastURL = url;
+  if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
+}
+const scheduleURL = () => { clearTimeout(urlTimer); urlTimer = setTimeout(syncURL, 600); };
+Session.onChange(scheduleURL);
+Session.onEdit(scheduleURL);
+syncURL();
 
 // Expose for debugging (and building circuits from the console)
 window.__QPP = { layout, EditorRegistry, DocumentStore, CircuitDocument, derivedDiagram, Session, Account };

@@ -29,6 +29,8 @@ function orientedName(n) {
 
 export default class DiagramEditor {
   static get typeName() { return 'Diagram Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   /**
    * @param {HTMLElement} containerEl

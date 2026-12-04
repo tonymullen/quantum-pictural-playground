@@ -49,6 +49,14 @@ export default class EditorArea {
     this.actionsEl = document.createElement('div');
     this.actionsEl.className = 'editor-area-actions';
 
+    // Fold the editor's tools (palettes, option rows, parameters) away, for the room
+    // they take on a small screen: only for editors that have some (static foldsTools)
+    this.foldBtn = this._makeBtn('▴', 'Hide this editor’s tools');
+    this.foldBtn.className = 'area-fold-btn';
+    this.foldBtn.addEventListener('click', () => this.setFolded(!this.folded));
+    this.actionsEl.appendChild(this.foldBtn);
+    this.folded = false;
+
     // Split horizontal
     const splitHBtn = this._makeBtn('⬌', 'Split Horizontal');
     splitHBtn.addEventListener('click', () => this.layoutManager.splitArea(this.id, 'horizontal'));
@@ -88,6 +96,29 @@ export default class EditorArea {
 
     // Create editor
     this._mountEditor();
+  }
+
+  /**
+   * Fold (or unfold) the editor's tools: the panel keeps its document
+   * selector and its content. Saved with the layout ({ folded: true }).
+   */
+  setFolded(on, { quiet = false } = {}) {
+    on = !!on;
+    if (on === this.folded) return;
+    this.folded = on;
+    this._renderFold();
+    if (!quiet) this.layoutManager._changed();
+    window.dispatchEvent(new Event('resize'));   // canvases fit the room they now have
+  }
+
+  _renderFold() {
+    const cls = EditorRegistry.get(this.editorType);
+    const can = !!(cls && cls.foldsTools);
+    this.foldBtn.hidden = !can;
+    this.el.classList.toggle('tools-folded', can && this.folded);
+    this.foldBtn.textContent = this.folded ? '▾' : '▴';
+    this.foldBtn.title = this.folded ? 'Show this editor’s tools' : 'Hide this editor’s tools (more room for the work)';
+    this.foldBtn.classList.toggle('on', this.folded);
   }
 
   _makeBtn(text, title) {
@@ -153,8 +184,9 @@ export default class EditorArea {
 
   /** What this panel should be saved as in a workbook. */
   specForSave() {
-    if (this._isTransient(this.editorType) && this._underlying) return { ...this._underlying };
-    return { editorType: this.editorType, state: this.getState() };
+    const fold = this.folded ? { folded: true } : {};
+    if (this._isTransient(this.editorType) && this._underlying) return { ...this._underlying, ...fold };
+    return { editorType: this.editorType, state: this.getState(), ...fold };
   }
 
   /** The editor's state, for saving in a workbook. */
@@ -165,6 +197,7 @@ export default class EditorArea {
   }
 
   _mountEditor() {
+    if (this.foldBtn) this._renderFold();
     this.bodyEl.innerHTML = '';
     try {
       this.editorInstance = EditorRegistry.create(this.editorType, this.bodyEl,

@@ -87,6 +87,8 @@ const BOOKMARK_TITLE = 'Bookmark π: drag it between two steps to mark the state
 
 export default class CircuitEditor {
   static get typeName() { return 'Circuit Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};

@@ -8,6 +8,7 @@
  *              server; preview: true when its instructor looks at it as students will)
  *             (exercise: the exercise this workbook is a starter for — a textbook
  *              one, a class's assignment, or an author's draft (exercise.draft) — or null)
+ *             (blank: a new, empty workbook nobody has touched yet)
  *   dirty   — true once anything changes after opening or saving
  *
  * Opening a workbook replaces every document and every panel. Demos are
@@ -116,8 +117,12 @@ const Session = {
   offChange(fn) { this._listeners.delete(fn); },
   _notify() { for (const fn of this._listeners) fn(this); },
 
+  /** Every change, not only the first (onChange hears only when `dirty` turns on). */
+  onEdit(fn) { (this._editListeners ||= new Set()).add(fn); },
+
   markDirty() {
     if (this._loading) return;
+    for (const fn of this._editListeners || []) fn(this);
     this._scheduleAutosave();
     if (this.dirty) return;
     this.dirty = true;
@@ -239,7 +244,7 @@ const Session = {
     try {
       DocumentStore.clear();
       this._layout.loadLayout(this._layout.constructor.defaultSpec());
-      this.current = { name, description: '', origin: 'new', storeId: null, exercise: null };
+      this.current = { name, description: '', origin: 'new', storeId: null, exercise: null, blank: true };
       this._names = new Map(DocumentStore.list().map(d => [d.id, d.name]));
     } finally {
       this._loading = false;

@@ -194,3 +194,21 @@ body.area-dragging, body.area-dragging * { cursor: crosshair !important; user-se
   border: 2px dashed #d16969;
 }
 .area-drag-overlay span { padding: 0 12px; text-shadow: 0 1px 2px #000; }
+
+/* ---- A panel's ▴: fold the editor's tools away (EditorArea.setFolded) ----
+   What stays: the document selector and the work itself. What goes: palettes,
+   option rows, parameters. ▾ brings them back. */
+.editor-area-actions .area-fold-btn.on { color: var(--accent); }
+.tools-folded .diagram-editor > .diagram-toolbar:not(.doc-bar),
+.tools-folded .circuit-editor > .circuit-toolbar,
+.tools-folded .equation-editor > .equation-assumptions,
+.tools-folded .dirac-editor .dirac-snippets,
+.tools-folded .dirac-head .dirac-order-note,
+.tools-folded .dirac-head .dirac-notation { display: none !important; }
+/* the document bar keeps its label and selector (and a diagram's "generated from" note) */
+.tools-folded .diagram-editor > .doc-bar > :not(select.editor-type-select):not(span:first-child):not(.diagram-derived-note),
+.tools-folded .circuit-editor > .doc-bar > :not(select.editor-type-select):not(span:first-child) { display: none !important; }
+.tools-folded .diagram-editor > .doc-bar,
+.tools-folded .circuit-editor > .doc-bar { flex-wrap: nowrap; }
+/* inside a proof, the step's own document bar has nothing left to show */
+.tools-folded .equation-step-editor .diagram-editor > .doc-bar { display: none !important; }

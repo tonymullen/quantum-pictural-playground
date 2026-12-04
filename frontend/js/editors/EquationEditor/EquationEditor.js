@@ -48,6 +48,8 @@ setProofLookup(id => DocumentStore.get(id));
 
 export default class EquationEditor {
   static get typeName() { return 'Proof Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};

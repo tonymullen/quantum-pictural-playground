@@ -10,6 +10,8 @@
  *   await shareURL(wb)        → the link
  *   await decodeWorkbook(s)   → the workbook (s: the part after #wb=)
  *   sharedFromHash(hash)      → the code in a #wb=… fragment, or null
+ *   workFromHash(hash)        → { code, from } (work in progress the app keeps in the address bar)
+ *   await workHash(wb, from)  → that fragment
  */
 import { FORMAT } from './Workbook.js';
 
@@ -62,8 +64,28 @@ export async function shareURL(wb, base = typeof location !== 'undefined' ? loca
 
 /** The code in a "#wb=…" fragment, or null. */
 export function sharedFromHash(hash) {
-  const m = /^#wb=(.+)$/.exec(hash || '');
-  return m ? decodeURIComponent(m[1]) : null;
+  const w = workFromHash(hash);
+  return w ? w.code : null;
+}
+
+/**
+ * A "#wb=…" fragment in full: the code, and — when the app put the work in
+ * progress there itself (app.js keeps the address bar up to date) — where the
+ * workbook came from, `from: { origin: 'mine'|'demo', id }`, so that a reload
+ * goes on with it (Save still saves in place). Null if there is no workbook.
+ */
+export function workFromHash(hash) {
+  const m = /^#wb=([^&]+)(?:&(.*))?$/.exec(hash || '');
+  if (!m) return null;
+  const extra = new URLSearchParams(m[2] || '');
+  const f = /^(mine|demo):(.+)$/.exec(extra.get('from') || '');
+  return { code: decodeURIComponent(m[1]), from: f ? { origin: f[1], id: f[2] } : null };
+}
+
+/** The fragment that keeps work in progress in the address bar ("#wb=…", "&from=…"). */
+export async function workHash(wb, from = null) {
+  const code = await encodeWorkbook(wb);
+  return `#wb=${code}${from ? `&from=${from.origin}:${encodeURIComponent(from.id)}` : ''}`;
 }
 
 /** Links longer than this may be cut short by some chat apps and mail programs. */
