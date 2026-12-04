@@ -218,6 +218,16 @@ export default class CircuitEditor {
     trash.addEventListener('click', () => this.deleteSelected());
     util.appendChild(trash);
     bar.appendChild(util);
+    // On a touch screen (css/touch.css shows .touch-only): what the keyboard does elsewhere
+    const touch = document.createElement('div'); touch.className = 'tool-group touch-only';
+    const tb = (text, title, fn) => { const b = document.createElement('button'); b.className = 'diagram-tool-btn touch-only'; b.textContent = text; b.title = title; b.addEventListener('click', fn); touch.appendChild(b); return b; };
+    tb('↶', 'Undo', () => { if (!this.doc.undo()) this._toast('Nothing to undo'); });
+    tb('↷', 'Redo', () => { if (!this.doc.redo()) this._toast('Nothing to redo'); });
+    const more = tb('⊕', 'Select more: while on, a tap adds to the selection, like Shift-click', () => {
+      this.addMode = !this.addMode; more.classList.toggle('active', this.addMode);
+    });
+    tb('▣', 'Select every gate', () => this._selectCells(this.doc.columns.flatMap((col, t) => col.map((c, q) => (c ? { t, q } : null)).filter(Boolean))));
+    bar.appendChild(touch);
     this.el.appendChild(bar);
   }
 
@@ -562,7 +572,7 @@ export default class CircuitEditor {
       holder.appendChild(face);
       if (this._isSelected(t, q)) holder.classList.add('selected');
       holder.title = TITLES[cell.gate];
-      holder.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'move', from: { t, q }, cell, add: e.shiftKey || e.metaKey || e.ctrlKey }));
+      holder.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'move', from: { t, q }, cell, add: e.shiftKey || e.metaKey || e.ctrlKey || this.addMode }));
       // hover-linking: this step ↔ its term in Dirac and its nodes in the diagram
       holder.addEventListener('mouseenter', () => Highlight.emit({ circuitId: doc.id, columns: [t] }, 'circuit'));
       holder.addEventListener('mouseleave', () => Highlight.clear('circuit'));
@@ -647,7 +657,7 @@ export default class CircuitEditor {
           this.stageWrap.focus({ preventScroll: true });
           // a second click expands (the first one redraws the box, so there is no dblclick on it)
           if (e.detail >= 2) { this.selection = { kind: 'group', id: g.id }; doc.setCollapsed(g.id, false); return; }
-          if (e.shiftKey || e.metaKey || e.ctrlKey) { this._selectCells([...this._selectedCells(), ...doc.groupCells(g).filter(c => !this._isSelected(c.t, c.q))]); return; }
+          if (e.shiftKey || e.metaKey || e.ctrlKey || this.addMode) { this._selectCells([...this._selectedCells(), ...doc.groupCells(g).filter(c => !this._isSelected(c.t, c.q))]); return; }
           // select it, and get ready to drag it: along the circuit, or up and down the qubits
           this._startDrag(e, { kind: 'group', group: g.id, grabQ: this._rowAt(e.clientY), label: g.label });
           this._select({ kind: 'group', id: g.id });
@@ -665,7 +675,7 @@ export default class CircuitEditor {
           const cells = Array.from({ length: g.end - g.start + 1 }, (_, k) => ({ t: g.start + k, q }));
           if (cells.every(c => this._isSelected(c.t, c.q))) dot.classList.add('selected');
           dot.title = `${anti ? 'Anti-control' : 'Control'} on the group “${g.label}”: every gate in it is controlled by qubit ${q} · drag it off to remove it`;
-          dot.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'groupctrl', group: g.id, q, cell, add: e.shiftKey || e.metaKey || e.ctrlKey }));
+          dot.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'groupctrl', group: g.id, q, cell, add: e.shiftKey || e.metaKey || e.ctrlKey || this.addMode }));
           hover(dot);
           place(dot, sl.cx, G.wireY(q, g.start), GATE, GATE);
         }
@@ -936,7 +946,7 @@ export default class CircuitEditor {
     // with the editor, which stays (a mouse's events go wherever the mouse is anyway)
     try { this.el.setPointerCapture(e.pointerId); } catch { /* not supported */ }
     this.stageWrap.focus({ preventScroll: true });
-    const add = e.shiftKey || e.metaKey || e.ctrlKey;
+    const add = e.shiftKey || e.metaKey || e.ctrlKey || this.addMode;
     const box = document.createElement('div');
     box.className = 'circuit-marquee'; box.hidden = true;
     this.stage.appendChild(box);

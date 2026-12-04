@@ -31,6 +31,7 @@ import CircuitDocument from './editors/CircuitEditor/CircuitDocument.js';
 import { derivedDiagram } from './editors/CircuitEditor/CircuitDiagramLink.js';
 import Session from './workbooks/WorkbookSession.js';
 import { WORKSPACES, applyWorkspace, workspaceById } from './layout/Workspaces.js';
+import { installTapTips } from './ui/TapTips.js';
 
 // Register available editor types
 EditorRegistry.register(CircuitEditor);
@@ -45,6 +46,9 @@ EditorRegistry.register(SumEditor);
 EditorRegistry.register(WorkbookBrowser);
 EditorRegistry.register(ExercisePanel);
 EditorRegistry.register(ClassesPanel);
+
+// On a touch screen, a tap shows the tooltips a mouse sees by hovering
+installTapTips();
 
 // ---- App bar: the open workbook, Save, Workbooks ----
 const bar = document.getElementById('app-bar');

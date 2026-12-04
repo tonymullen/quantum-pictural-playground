@@ -51,6 +51,12 @@ export default class DiagramEditor {
       insertSnake: () => this.canvas.insertSnake(),
       copy: () => this.canvas.copySelection(),
       paste: e => this.canvas.paste({ alongside: !!(e && e.shiftKey) }),
+      // touch screens: buttons for what the keyboard does
+      undo: () => this.canvas.undo(),
+      redo: () => this.canvas.redo(),
+      selectMore: () => (this.canvas.addMode = !this.canvas.addMode),
+      selectAll: () => this.canvas.selectAll(),
+      frame: () => this.canvas.frameSelection(),
     });
 
     // --- Diagram document selector row ---

@@ -72,4 +72,36 @@
   .numbers-btn, .wb-btn { min-height: 34px; padding-left: 10px; padding-right: 10px; }
   .editor-area-actions button { min-width: 34px; min-height: 30px; }
   .palette-item { padding-top: 8px; padding-bottom: 8px; }
+
+  /* toolbars wrap rather than scroll sideways: every button stays in sight, and a swipe
+     on a gate is a drag, not a scroll */
+  .diagram-toolbar { flex-wrap: wrap; overflow-x: visible; row-gap: 2px; }
+}
+
+/* Buttons for what the keyboard does elsewhere (undo, select all, frame, move a step):
+   only on a touch screen */
+.touch-only { display: none !important; }
+@media (pointer: coarse) {
+  .tool-group.touch-only { display: flex !important; }
+  .diagram-tool-btn.touch-only { display: flex !important; }
+  .diagram-tool-btn.circuit-text-btn.touch-only { display: inline-flex !important; align-items: center; }
+  .diagram-tool-btn.touch-only.active { background: var(--accent-dim); color: #fff; border-color: var(--accent); }
+}
+
+/* A tooltip shown by a tap (js/ui/TapTips.js): a finger cannot hover */
+.tap-tip {
+  position: fixed;
+  z-index: 2000;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: rgba(30, 30, 30, 0.97);
+  border: 1px solid var(--accent-dim);
+  color: var(--text-bright);
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+@media (pointer: coarse) {
+  .equation-step-move.touch-only { display: inline-flex !important; gap: 2px; flex: none; }
 }

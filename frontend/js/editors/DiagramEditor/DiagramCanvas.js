@@ -1180,6 +1180,12 @@ export default class DiagramCanvas {
   }
 
   /** A: select every piece, or, when every piece already is, select nothing. */
+  /** Select every node (⌘A, or the ▣ button on a touch screen). */
+  selectAll() {
+    for (const n of this.nodes.values()) n.selected = true;
+    this.draw(); this._selectionChanged();
+  }
+
   toggleSelectAll() {
     const all = [...this.nodes.values()];
     if (!all.length) return;
@@ -1201,10 +1207,14 @@ export default class DiagramCanvas {
     const c = this.canvas;
     // Fingers: one drags as a mouse does; two pan (their midpoint) and pinch-zoom (their spread)
     this._touches = new Map();
-    c.addEventListener('pointerdown', e => { if (!this._touchDown(e)) this._onMouseDown(e); });
-    window.addEventListener('pointermove', this._mm = e => { if (!this._touchMove(e)) this._onMouseMove(e); });
-    window.addEventListener('pointerup', this._mu = e => { if (!this._touchUp(e)) this._onMouseUp(e); }); window.addEventListener('pointercancel', this._mu);
+    c.addEventListener('pointerdown', e => { this._lpFired = false; if (!this._touchDown(e)) { this._onMouseDown(e); this._armLongPress(e); } });
+    window.addEventListener('pointermove', this._mm = e => { this._checkLongPress(e); if (!this._touchMove(e)) this._onMouseMove(e); });
+    window.addEventListener('pointerup', this._mu = e => { const tap = this._endLongPress(e); if (!this._touchUp(e)) { this._onMouseUp(e); if (tap) this._tapHover(e); } }); window.addEventListener('pointercancel', this._mu);
     c.addEventListener('mouseleave', () => { this._emitHover(null); if (!this.gesture) { this.hover = null; this.draw(); } });
+    // After a long press has opened a label, the finger's release still sends a mouse-down and a
+    // click to the canvas (compatibility events), which would pull the focus off the label
+    c.addEventListener('mousedown', e => { if (this._lpFired) e.preventDefault(); });
+    c.addEventListener('click', e => { if (this._lpFired) { this._lpFired = false; e.stopPropagation(); } });
     c.addEventListener('wheel', e => this._onWheel(e), { passive: false });
     c.addEventListener('dblclick', e => this._onDblClick(e));
     c.addEventListener('contextmenu', e => e.preventDefault());
@@ -1688,7 +1698,7 @@ export default class DiagramCanvas {
     // 2. Node → select, and get ready to move the selection
     const node = this._nodeAt(x, y);
     if (node) {
-      if (e.shiftKey) node.selected = !node.selected;
+      if (e.shiftKey || this.addMode) node.selected = !node.selected;
       else if (!node.selected) { this._deselectAll(); node.selected = true; }
       const origins = new Map();
       for (const n of this.nodes.values()) if (n.selected) origins.set(n, { x: n.x, y: n.y });
@@ -1701,14 +1711,14 @@ export default class DiagramCanvas {
     // 3. Wire → select
     const wire = this._wireAt(x, y);
     if (wire) {
-      if (e.shiftKey) wire.selected = !wire.selected;
+      if (e.shiftKey || this.addMode) wire.selected = !wire.selected;
       else { this._deselectAll(); wire.selected = true; }
       this.draw(); this._selectionChanged();
       return;
     }
 
     // 4. Empty space → box select
-    if (!e.shiftKey) this._deselectAll();
+    if (!e.shiftKey && !this.addMode) this._deselectAll();
     this.gesture = { kind: 'rect', x1: sx, y1: sy, x2: sx, y2: sy };
     this.draw(); this._selectionChanged();
   }
@@ -1785,7 +1795,7 @@ export default class DiagramCanvas {
         this._commit();
       }
     } else if (g.kind === 'wire') {
-      if (g.pressed && !g.moved) this._clickPort(g.pressed, e.shiftKey);
+      if (g.pressed && !g.moved) this._clickPort(g.pressed, e.shiftKey || this.addMode);
       else this._finishWire(g);
     } else if (g.kind === 'rect') {
       const x1 = Math.min(g.x1, g.x2), y1 = Math.min(g.y1, g.y2);
@@ -1911,6 +1921,44 @@ export default class DiagramCanvas {
     return true;                       // the end of a pinch is not the end of a drag
   }
 
+  /*
+   * A finger has no hover and no double-click. A long press (half a second,
+   * barely moving) does what a double-click does: edit the piece's label.
+   * A tap on a piece shows what hovering shows: its term in a linked formula.
+   */
+  _armLongPress(e) {
+    if (e.pointerType !== 'touch' || this._touches.size > 1) return;
+    clearTimeout(this._lp && this._lp.timer);
+    const lp = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    lp.timer = setTimeout(() => {
+      if (this._lp !== lp || lp.moved || this._pinch) return;
+      this._lp = null;
+      this.gesture = null;                                   // the press was not a drag
+      this._lpFired = true;                                  // its release must not take the focus back (below)
+      this._onDblClick({ clientX: lp.x, clientY: lp.y });
+    }, 550);
+    this._lp = lp;
+  }
+
+  _checkLongPress(e) {
+    const lp = this._lp;
+    if (lp && e.pointerId === lp.id && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 8) { lp.moved = true; clearTimeout(lp.timer); }
+  }
+
+  /** The press ends; true if it was a short tap with a finger. */
+  _endLongPress(e) {
+    const lp = this._lp;
+    if (!lp || e.pointerId !== lp.id) return false;
+    clearTimeout(lp.timer); this._lp = null;
+    return e.type === 'pointerup' && !lp.moved;
+  }
+
+  _tapHover(e) {
+    const { x, y } = this._eventPos(e);
+    const node = this._nodeAt(x, y);
+    this._emitHover(node || null);
+  }
+
   /** The two fingers' midpoint and spread. */
   _pinchState() {
     const [a, b] = [...this._touches.values()];
@@ -1971,11 +2019,7 @@ export default class DiagramCanvas {
         for (const [n, o] of this.gesture.origins) { n.x = o.x; n.y = o.y; }
       this.gesture = null; this.draw();
     }
-    else if (e.key === 'a' && mod) {
-      e.preventDefault();
-      for (const n of this.nodes.values()) n.selected = true;
-      this.draw(); this._selectionChanged();
-    }
+    else if (e.key === 'a' && mod) { e.preventDefault(); this.selectAll(); }
     else if ((e.key === 'a' || e.key === 'A') && !mod && !e.altKey) { e.preventDefault(); this.toggleSelectAll(); }
     else if ((e.key === 'm' || e.key === 'M') && !mod && !e.altKey) { e.preventDefault(); this.mergeWirePieces(); }
     else if ((e.key === 'f' || e.key === 'F') && !mod && !e.altKey) { e.preventDefault(); this.frameSelection(); }

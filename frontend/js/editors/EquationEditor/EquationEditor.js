@@ -174,9 +174,13 @@ export default class EquationEditor {
       btn('⟿ Taut step', 'Add the selected step pulled taut as the next step: watch the wires straighten, then Apply', () => this._tautStep()),
       this.insertSelectEl,
       btn('🗑', 'Delete the selected step (Del)', () => this._deleteStep()),
+      // on a touch screen, in place of Alt+← / →: one group, so the two never wrap apart
+      Object.assign(document.createElement('span'), { className: 'equation-step-move touch-only' }),
       exportButton(() => this.proof && proofSource(this.proof, this.stepEditor ? this.stepEditor.canvas.orientation : null, this),
         { title: 'Export the whole proof — its steps side by side — as PNG, JPEG, PDF or TikZ (opens Export Options)' }));
 
+    const moveGroup = bar.querySelector('.equation-step-move');
+    moveGroup.append(btn('◀', 'Move the selected step left', () => this._nudgeStep(-1)), btn('▶', 'Move the selected step right', () => this._nudgeStep(1)));
     this.inspEl = document.createElement('div');
     this.inspEl.className = 'diagram-inspector';
     this.inspTextEl = span('', 'insp-type');
@@ -526,6 +530,13 @@ export default class EquationEditor {
     const p = this.proof;
     if (p.isLocked(from)) return false;
     return !(p._endsLocked() && (to <= 0 || to >= p.steps.length - 1));
+  }
+
+  /** Move the selected step one place left (−1) or right (+1). */
+  _nudgeStep(dir) {
+    if (!this.proof) return;
+    const to = this.selected + dir;
+    if (to >= 0 && to < this.proof.steps.length) this._moveStepTo(this.selected, to);
   }
 
   _moveStepTo(from, to) {
