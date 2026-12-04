@@ -29,4 +29,12 @@ for (const l of text.split('\n')) {
   if (bad) failed = true;
   if (all || bad || /passed, /.test(l)) console.log(l);
 }
+// The deployed pages must name every module by its current version (tools/stamp-assets.mjs):
+// a stale stamp lets a browser pair a new module with an old one it cached
+{
+  const { spawnSync } = await import('node:child_process');
+  const r = spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'tools', 'stamp-assets.mjs'), '--check'], { encoding: 'utf8' });
+  if (r.status !== 0) { failed = true; console.log((r.stderr || r.stdout).trim()); }
+  else if (all) console.log(r.stdout.trim());
+}
 process.exit(failed ? 1 : 0);
