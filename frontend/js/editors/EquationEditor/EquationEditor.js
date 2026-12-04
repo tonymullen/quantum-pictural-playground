@@ -633,8 +633,19 @@ export default class EquationEditor {
     lab.textContent = p.form === 'contradiction' ? 'Suppose:' : 'Given:';
     el.appendChild(lab);
     if (!eqs.length) { const n = document.createElement('span'); n.className = 'equation-dim'; n.textContent = 'nothing yet'; el.appendChild(n); }
-    for (const eq of eqs) el.appendChild(this._equationChip(eq, true));
+    // supposed (or given) first; then what follows from them by a cited result ("So: H₃, from H₁ by …")
+    const byOf = eq => (p.hypotheses.find(h => h.id === eq.id) || {}).by;
+    for (const eq of eqs.filter(e => !byOf(e))) el.appendChild(this._equationChip(eq, true));
     if (!p.goal || p.form === 'contradiction') el.appendChild(this._addEquationMenu('hyp'));
+    if (eqs.some(byOf)) {
+      // one group, so "So:" never wraps away from what it introduces
+      const group = document.createElement('span'); group.className = 'equation-so';
+      const so = document.createElement('span'); so.className = 'circuit-dim'; so.textContent = 'So:';
+      so.title = 'Equations that follow from the ones above by a result already proved (cited on each)';
+      group.appendChild(so);
+      for (const eq of eqs.filter(byOf)) group.appendChild(this._equationChip(eq, true));
+      el.appendChild(group);
+    }
     if (p.premises.length || p.form === 'contradiction') {
       const cl = document.createElement('span'); cl.className = 'circuit-dim'; cl.textContent = 'Cannot hold:';
       el.appendChild(cl);
@@ -695,6 +706,7 @@ export default class EquationEditor {
     const chip = document.createElement('span');
     chip.className = 'equation-hyp' + (usable ? '' : ' premise') + (this.editing && this.editing.id === eq.id ? ' editing' : '');
     const t = document.createElement('b'); t.textContent = eq.id.replace(/\d+/, d => SUB(d)); chip.appendChild(t);
+    const by = own && kind === 'hyp' ? own.by : null;
     const orientation = this.stepEditor ? this.stepEditor.canvas.orientation : null;
     for (const [k, d, side] of [[0, eq.lhs, 'lhs'], [1, eq.rhs, 'rhs']]) {
       if (k === 1) { const r = document.createElement('span'); r.textContent = usable ? eq.relation : '≠'; r.className = 'equation-hyp-rel'; chip.appendChild(r); }
@@ -707,8 +719,9 @@ export default class EquationEditor {
       chip.appendChild(cv);
       drawThumbnail(cv, d, orientation, { width: 64, height: 46 });
     }
+    if (by) { const n = document.createElement('span'); n.className = 'equation-dim equation-hyp-by'; n.textContent = by.replace(/H(\d+)/g, (_, d) => 'H' + SUB(d)); chip.appendChild(n); }
     chip.title = usable
-      ? `${eq.id}: select the pieces that are one side of it in a step, then Use → (left side → right side) or ← (right → left)`
+      ? `${eq.id}${by ? ` (${by})` : ''}: select the pieces that are one side of it in a step, then Use → (left side → right side) or ← (right → left)`
       : `${eq.name}${eq.text ? ` — ${eq.text}` : ''}: an equation that cannot hold. Its symbols stand for any box, state or effect (the same symbol for the same one). A contradiction ends in it.`;
     if (usable) {
       for (const dir of ['→', '←']) {

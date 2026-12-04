@@ -147,6 +147,9 @@ function _agrees(comp, latex, trials = 2) {
 
 /* ---- The layered form ---- */
 
+/** The widest a layered formula may get (wires side by side) and still be checked against the diagram. */
+const MAX_LAYER_WIRES = 10;
+
 /**
  * Write a component as a product of layers, first layer rightmost, read off
  * the picture from the bottom up. The wires crossing the current height are
@@ -236,6 +239,9 @@ function _layeredForm(comp, tag) {
       done.add(n.id);
     }
     fs.push(...ids(wires.length - pos)); next.push(...wires.slice(pos));
+    // Too wide to check (or to read): each layer is a 2^w × 2^w matrix, and at 12 wires checking it
+    // takes gigabytes. Write no layered formula then.
+    if (next.length > MAX_LAYER_WIRES || wires.length > MAX_LAYER_WIRES) return null;
     // a layer of nothing but plain wires (identity nodes) changes nothing: leave it out
     if (!placed.every(({ n }) => n.kind === GenKind.IDENTITY)) layers.push(row(fs));
     wires = next;

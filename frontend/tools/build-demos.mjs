@@ -8,27 +8,41 @@
  *   Textbook ▸ Chapter N · … ▸ Demos | Exercises    tools/textbook/chNN.mjs → demos/textbook/chNN/
  *   Software tour                                   tools/demos/software.mjs → demos/software/
  *
+ *   node tools/build-demos.mjs --only 7 --out /tmp/ch07   one chapter, into another folder
+ *     (to check a chapter being written without touching demos/; several can run at once)
+ *
+ * Chapters are the files tools/textbook/ch03.mjs … ch13.mjs that exist.
+ * Each exercise's checks are also run once against its starter: a check
+ * that cannot run (an unknown kind, an error) fails the build, and a check
+ * naming a document the starter lacks is reported as a warning.
+ *
  * Each workbook is built with the app's own document model and written as
  * workbook JSON (js/workbooks/Workbook.js). The build fails if a demo proof
  * does not check, or if an exercise's goal is not true (every goal set must
  * be provable). The JSON files are the data the app ships; edit these
  * scripts, not them.
  */
-import { writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 import { DocumentStore } from './demo-kit.mjs';
 import { captureWorkbook, openWorkbookDocuments } from '../js/workbooks/Workbook.js';
 import { DEMOS as SOFTWARE } from './demos/software.mjs';
-import CH03 from './textbook/ch03.mjs';
-import CH04 from './textbook/ch04.mjs';
-import CH05 from './textbook/ch05.mjs';
 import { withQuestions } from './textbook/questions.mjs';
+import { gradeExercise, namesUsedBy } from '../js/core/ExerciseGrader.js';
 
-const CHAPTERS = [CH03, CH04, CH05];
-const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'demos');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 const pad = n => String(n).padStart(2, '0');
+const arg = name => { const k = process.argv.indexOf(name); return k > 0 ? process.argv[k + 1] : null; };
+const ONLY = arg('--only') ? arg('--only').split(',').map(Number) : null;
+const OUT = arg('--out') ? path.resolve(arg('--out')) : path.join(HERE, '..', 'demos');
+const CHAPTERS = [];
+for (let n = 3; n <= 13; n++) {
+  const f = path.join(HERE, 'textbook', `ch${pad(n)}.mjs`);
+  if (existsSync(f) && (!ONLY || ONLY.includes(n))) CHAPTERS.push((await import(pathToFileURL(f).href)).default);
+}
+const warnings = [];
 
 /** Build one workbook, check it, write it, and return its index entry. */
 function build(item, { file, folder, exercise = null, book = null, mayFail = [] }) {
@@ -46,6 +60,15 @@ function build(item, { file, folder, exercise = null, book = null, mayFail = [] 
     }
   };
   check('Building');
+  if (exercise && exercise.checks) {
+    // every check must be able to run against the starter (it should not pass yet, but must not error)
+    const g = gradeExercise(exercise.checks, { store: DocumentStore, formulas: [], answers: {} });
+    const broken = g.results.filter(r => /^(Could not check this|Unknown check)/.test(r.detail));
+    if (broken.length) throw new Error(`"${item.name}": check “${broken[0].label}” cannot run: ${broken[0].detail}`);
+    const have = new Set(DocumentStore.list().map(d => d.name));
+    const missing = [...namesUsedBy(exercise.checks)].filter(nm => !have.has(nm));
+    if (missing.length) warnings.push(`${item.name}: its checks name ${missing.map(m => `“${m}”`).join(', ')}, not in the starter (fine if the student makes it)`);
+  }
   const wb = captureWorkbook({ name: item.name, description: item.description || '', exercise }, layout);
   delete wb.savedAt;   // demos are versioned with the app, not timestamped
   // Round trip: the written workbook must open, and its proofs must still check
@@ -62,9 +85,10 @@ function build(item, { file, folder, exercise = null, book = null, mayFail = [] 
 }
 
 // Generated folders are rebuilt from scratch (so a removed demo disappears)
-for (const dir of ['textbook', 'software']) rmSync(path.join(OUT, dir), { recursive: true, force: true });
+if (ONLY) for (const ch of CHAPTERS) rmSync(path.join(OUT, 'textbook', `ch${pad(ch.number)}`), { recursive: true, force: true });
+else for (const dir of ['textbook', 'software']) rmSync(path.join(OUT, dir), { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of readdirSync(OUT)) if (f.endsWith('.json') && f !== 'index.json') rmSync(path.join(OUT, f));
+if (!ONLY) for (const f of readdirSync(OUT)) if (f.endsWith('.json') && f !== 'index.json') rmSync(path.join(OUT, f));
 
 const index = [];
 const ids = new Set();
@@ -89,7 +113,8 @@ for (const ch of CHAPTERS) {
       file: `${dir}/${id}.json`, folder: ['Textbook', chapterFolder, 'Exercises'], exercise, book, mayFail: ex.mayFail || [] }));
   });
 }
-for (const demo of SOFTWARE) add(build(demo, { file: `software/${demo.id}.json`, folder: ['Software tour'] }));
+if (!ONLY) for (const demo of SOFTWARE) add(build(demo, { file: `software/${demo.id}.json`, folder: ['Software tour'] }));
 
-writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ demos: index }, null, 1) + '\n');
-console.log(`✓ index.json  (${index.length} workbooks)`);
+writeFileSync(path.join(OUT, ONLY ? `index-ch${ONLY.map(pad).join('-')}.json` : 'index.json'), JSON.stringify({ demos: index }, null, 1) + '\n');
+for (const w of warnings) console.log(`  ⚠ ${w}`);
+console.log(`✓ ${ONLY ? 'chapter ' + ONLY.join(', ') : 'index.json'}  (${index.length} workbooks)`);

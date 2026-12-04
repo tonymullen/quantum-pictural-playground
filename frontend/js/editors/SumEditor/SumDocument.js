@@ -349,8 +349,16 @@ export default class SumDocument {
       // every term the same type: same wires in and out, each quantum or classical alike
       const first = good[0];
       for (let i = 1; i < good.length; i++) {
-        if (!sameKinds(good[i].type, first.type))
-          problems.push(`Term ${i + 1} (“${good[i].name}”) is ${kindsText(good[i].type)}, but term 1 (“${first.name}”) is ${kindsText(first.type)}: only things of the same type can be added`);
+        if (sameKinds(good[i].type, first.type)) continue;
+        problems.push(`Term ${i + 1} (“${good[i].name}”) is ${kindsText(good[i].type)}, but term 1 (“${first.name}”) is ${kindsText(first.type)}: only things of the same type can be added`);
+        // the usual cause: a circuit whose inputs are left open is a process (a gate), not a state
+        const open = [good[i], first].find(t => t.type.in.length) , state = [good[i], first].find(t => !t.type.in.length);
+        if (open && state) {
+          const how = open.doc && open.doc.kind === 'circuit' ? 'set its input states in the Circuit Editor (|0⟩, |+⟩, …)' : 'put states on its open inputs';
+          hints.push({ kind: 'open-inputs', text: `“${open.name}” has open inputs, so it is a process, not a state. To mix it with states, ${how}.` });
+        } else if (good[i].type.out.length !== first.type.out.length) {
+          hints.push({ kind: 'width', text: `“${good[i].name}” and “${first.name}” have different numbers of wires: every term must act on the same qubits.` });
+        }
       }
       res.order = first.order;
       const anyDoubled = good.some(t => t.kinds), allDoubled = good.every(t => t.kinds);
@@ -541,5 +549,13 @@ function wrap(L) {
 function ketBra(L) {
   const m = L.match(/^\|([^|]*)\\rangle$/) || L.match(/^\\ket\{([^{}]*)\}$/);
   if (m) return `|${m[1]}\\rangle\\langle ${m[1]}|`;
-  return `${wrap(L)}${wrap(L)}^\\dagger`;
+  // operators then a ket, A B |x⟩: its bra is ⟨x| B† A† (the operators reversed, each daggered)
+  const k = L.match(/^((?:\\?[A-Za-z]+(?:_\{?[A-Za-z0-9]+\}?)?(?:\^\{?\\dagger\}?)?\s*)+)\|([^|]*)\\rangle$/);
+  if (k) {
+    const ops = k[1].trim().split(/\s+/);
+    const dag = op => (/\^\{?\\dagger\}?$/.test(op) ? op.replace(/\^\{?\\dagger\}?$/, '') : `${op}^\\dagger`);
+    return `${ops.join(' ')}\\,|${k[2]}\\rangle\\langle ${k[2]}|\\,${ops.slice().reverse().map(dag).join(' ')}`;
+  }
+  // anything else: (ψ)(ψ)†, each copy bracketed so the two can't run together
+  return `\\left(${L}\\right)\\left(${L}\\right)^\\dagger`;
 }

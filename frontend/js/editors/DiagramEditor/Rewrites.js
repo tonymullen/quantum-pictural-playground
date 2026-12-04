@@ -1,16 +1,16 @@
 /**
  * Rewrites — PQP's diagrammatic rules, applied to a selection.
  *
- *   spider fusion        two connected spiders of one colour → one; phases add   (PQP 8.1)
+ *   spider fusion        two connected spiders of one colour → one; phases add   (PQP Thm 8.34, 9.15)
  *   identity             a phase-free spider with one input and one output → a wire
  *   identity box         a Wire node (the identity process 1_A drawn as a box) → a plain wire  (PQP 3.4)
  *   identity (selection) any selection that equals plain wires on its legs (checked, under the proof's
  *                        assumptions: V ∘ V† for a unitary V, H ∘ H, …) → those wires
  *   H–H                  two Hadamards in a row → a wire (H is self-inverse)
- *   colour change        Z(α) ↔ X(α) with H on every leg  (and back)            (PQP 9.2)
- *   π-copy               X(π) through Z(α): Z(−α) with X(π) on every other leg  (PQP 9.4)
- *   state copy           a basis state through a phase-free spider: copied      (PQP 8.4)
- *   complementarity      a Z and an X spider joined by two wires: disconnected  (PQP 9.3, Hopf)
+ *   colour change        Z(α) ↔ X(α) with H on every leg  (and back)            (PQP (9.125))
+ *   π-copy               X(π) through Z(α): Z(−α) with X(π) on every other leg  (PQP Prop. 9.116)
+ *   state copy           a basis state through a phase-free spider: copied      (PQP (8.21), Prop. 9.68)
+ *   complementarity      a Z and an X spider joined by two wires: disconnected  (PQP (9.30), Hopf)
  *
  * Every rewrite is checked with the proof checker before it is kept, so a
  * rule can only ever give an equal diagram. Scalars are exact where they can
@@ -216,7 +216,7 @@ const RULES = [
     apply(doc, { n, opt }) { return { nodes: [doc.slide(n, opt)] }; },
   },
   {
-    id: 'fuse', name: 'Fuse spiders', ref: 'spider fusion (PQP 8.1)',
+    id: 'fuse', name: 'Fuse spiders', ref: 'spider fusion (PQP Thm 8.34; with phases Thm 9.15)',
     match(doc, sel) {
       const pair = (a, b) => a && b && a !== b && isSpider(a) && a.type === b.type && !!a.thick === !!b.thick && wireBetween(doc, a, b).length > 0;
       if (sel.length === 2 && pair(sel[0], sel[1])) return { a: sel[0], b: sel[1] };
@@ -337,7 +337,7 @@ const RULES = [
     },
   },
   {
-    id: 'colour', name: 'Colour change', ref: 'colour change: Z(α) = H X(α) H on every leg (PQP 9.2)',
+    id: 'colour', name: 'Colour change', ref: 'colour change: Z(α) = H X(α) H on every leg (PQP (9.125))',
     match(doc, sel) {
       const n = sel.length === 1 && sel[0];
       if (!n || !isSpider(n)) return null;
@@ -379,7 +379,7 @@ const RULES = [
     },
   },
   {
-    id: 'picopy', name: 'π-copy', ref: 'π-copy: X(π) passes through Z(α), which becomes Z(−α) (PQP 9.4)',
+    id: 'picopy', name: 'π-copy', ref: 'π-copy: X(π) passes through Z(α), which becomes Z(−α) (PQP Prop. 9.116)',
     match(doc, sel) {
       const isPi = (p, s) => p && isSpider(p) && p.type !== s.type && p.inputs === 1 && p.outputs === 1 && !!p.thick === !!s.thick && isPiPhase(phaseOf(p.label));
       const piOn = s => legs(doc, s).filter(l => isPi(l.other, s));
@@ -413,7 +413,7 @@ const RULES = [
     },
   },
   {
-    id: 'copy', name: 'Copy state', ref: 'a basis state copies through a phase-free spider (PQP 8.4)',
+    id: 'copy', name: 'Copy state', ref: 'a basis state copies through a phase-free spider (PQP (8.21), Prop. 9.68)',
     match(doc, sel) {
       // k: an other-colour spider with one leg, phase 0 or π, wired to the spider s
       const basis = (k, s) => k && isSpider(k) && k.type !== s.type && k.inputs + k.outputs === 1 && !!k.thick === !!s.thick
@@ -452,7 +452,7 @@ const RULES = [
     },
   },
   {
-    id: 'hopf', name: 'Disconnect (complementarity)', ref: 'complementarity: two wires between a Z and an X spider disconnect (PQP 9.3)',
+    id: 'hopf', name: 'Disconnect (complementarity)', ref: 'complementarity: two wires between a Z and an X spider disconnect (PQP (9.30))',
     match(doc, sel) {
       if (sel.length !== 2) return null;
       const [a, b] = sel;
