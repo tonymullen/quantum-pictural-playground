@@ -212,3 +212,45 @@ body.area-dragging, body.area-dragging * { cursor: crosshair !important; user-se
 .tools-folded .circuit-editor > .doc-bar { flex-wrap: nowrap; }
 /* inside a proof, the step's own document bar has nothing left to show */
 .tools-folded .equation-step-editor .diagram-editor > .doc-bar { display: none !important; }
+/* Numbers: the switches, export and hints go; the numbers stay */
+.tools-folded .numbers-bar > button,
+.tools-folded .numbers-section > .numbers-switch,
+.tools-folded .numbers-section > .qpp-export-btn,
+.tools-folded .numbers-section > .numbers-dim { display: none !important; }
+/* Amplitudes: the whole option row and the note go; the circles stay */
+.tools-folded .amp-bar > :not(select.editor-type-select):not(span:first-child),
+.tools-folded .amp-body > .amp-note { display: none !important; }
+/* Mix & Superpose: the terms and their parameters go; the name and the result stay
+   (an empty one keeps its start: there is nothing else to show) */
+.tools-folded .sum-bar > button,
+.tools-folded .sum-bar > .sum-views,
+.tools-folded .sum-controls:not(:has(.sum-empty)) { display: none !important; }
+
+/* ---- Tucked headers (app bar ▭): each panel's header is a thin strip until
+   the pointer comes to it (or a finger taps it); then it lies over the top of
+   the panel, so nothing underneath moves ---- */
+body.headers-tucked .editor-area { padding-top: 7px; }
+body.headers-tucked .editor-area-header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+  height: 7px; min-height: 7px; overflow: hidden;
+  border-bottom-color: var(--accent-dim);
+  transition: height 0.12s ease;
+  cursor: pointer;
+}
+body.headers-tucked .editor-area-header > * { opacity: 0; transition: opacity 0.12s; }
+body.headers-tucked .editor-area-header:hover,
+body.headers-tucked .editor-area-header:has(select:focus),
+body.headers-tucked .editor-area-header.peek {
+  height: var(--header-height); min-height: var(--header-height); overflow: visible; cursor: default;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+body.headers-tucked .editor-area-header:is(:hover, :has(select:focus), .peek) > * { opacity: 1; }
+@media (pointer: coarse) {
+  body.headers-tucked .editor-area { padding-top: 10px; }
+  body.headers-tucked .editor-area-header { height: 10px; min-height: 10px; }
+}
+#app-bar .app-bar-btn.on { border-color: var(--accent); color: var(--accent); }
+/* a narrow panel: its editor menu shrinks, so the ▴ ⬌ ⬍ ✕ buttons stay in reach */
+.editor-area-header > .editor-type-select { min-width: 0; flex: 0 1 auto; max-width: 100%; }
+.editor-area-header > .editor-area-title { min-width: 0; }
+.editor-area-header > .editor-area-actions { flex: none; margin-left: auto; }

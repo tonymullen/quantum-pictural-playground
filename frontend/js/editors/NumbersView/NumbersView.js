@@ -38,6 +38,8 @@ const MAX_NUM_COLS = 16, MAX_NUM_ROWS = 64;   // …and written out up to 16 col
 
 export default class NumbersView {
   static get typeName() { return 'Numbers Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};

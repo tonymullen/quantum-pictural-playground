@@ -77,7 +77,20 @@ const classesBtn = barBtn('button', '👥', 'Classes', 'join a class, or teach o
 const accountEl = el('span', 'app-account');
 const workspaceSel = el('select', 'wb-btn app-workspace');
 workspaceSel.title = 'Workspaces: ready-made panel layouts for common tasks. Your documents stay as they are';
-bar.append(title, el('span', 'app-sep', '·'), workbookEl, workspaceSel, el('span', 'app-spacer'), bookLink, shareBtn, saveBtn, browseBtn, classesBtn, accountEl);
+// Tuck the panels' headers away (a thin strip each, shown by pointing at it or tapping it):
+// a preference of this browser, not of the workbook
+const headersBtn = barBtn('button', '▭', 'Headers', 'tuck the panels’ header bars away for more room; point at (or tap) the strip at the top of a panel to show its header');
+const HEADERS_KEY = 'qpp.headersTucked';
+function setHeadersTucked(on) {
+  document.body.classList.toggle('headers-tucked', on);
+  headersBtn.classList.toggle('on', on);
+  headersBtn.setAttribute('aria-pressed', String(on));
+  try { localStorage.setItem(HEADERS_KEY, on ? '1' : '0'); } catch { /* not kept: fine */ }
+  window.dispatchEvent(new Event('resize'));
+}
+headersBtn.addEventListener('click', () => setHeadersTucked(!document.body.classList.contains('headers-tucked')));
+try { if (localStorage.getItem(HEADERS_KEY) === '1') setHeadersTucked(true); } catch { /* no storage */ }
+bar.append(title, el('span', 'app-sep', '·'), workbookEl, workspaceSel, headersBtn, el('span', 'app-spacer'), bookLink, shareBtn, saveBtn, browseBtn, classesBtn, accountEl);
 
 /** Share the open workbook by a link (the workbook is inside the link). */
 shareBtn.addEventListener('click', async () => {

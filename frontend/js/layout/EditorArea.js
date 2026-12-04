@@ -7,6 +7,9 @@ import EditorRegistry from '../editors/EditorRegistry.js';
 let _areaIdCounter = 0;
 
 export default class EditorArea {
+  /** A panel smaller than this folds its tools away by itself (until someone unfolds it). */
+  static AUTO_FOLD = { width: 330, height: 250 };
+
   /**
    * @param {string} editorType  — initial editor type name
    * @param {object} layoutManager — reference to LayoutManager
@@ -53,9 +56,11 @@ export default class EditorArea {
     // they take on a small screen: only for editors that have some (static foldsTools)
     this.foldBtn = this._makeBtn('▴', 'Hide this editor’s tools');
     this.foldBtn.className = 'area-fold-btn';
-    this.foldBtn.addEventListener('click', () => this.setFolded(!this.folded));
+    this.foldBtn.addEventListener('click', () => this.setFolded(!this.isFolded));
     this.actionsEl.appendChild(this.foldBtn);
-    this.folded = false;
+    // true / false: someone chose; null: folded only while the panel is small (AUTO_FOLD)
+    this.folded = null;
+    this._small = false;
 
     // Split horizontal
     const splitHBtn = this._makeBtn('⬌', 'Split Horizontal');
@@ -94,6 +99,20 @@ export default class EditorArea {
     // Focus handling
     this.el.addEventListener('pointerdown', () => this.layoutManager.setFocus(this.id));
 
+    // Tucked headers (app bar ▭, body.headers-tucked): a tap on the thin strip
+    // that is left brings the header out until the next tap elsewhere
+    this.headerEl.addEventListener('pointerdown', () => {
+      if (!document.body.classList.contains('headers-tucked') || this.headerEl.classList.contains('peek')) return;
+      this.headerEl.classList.add('peek');
+      const away = ev => {
+        if (this.headerEl.contains(ev.target)) return;
+        this.headerEl.classList.remove('peek');
+        window.removeEventListener('pointerdown', away, true);
+      };
+      setTimeout(() => window.addEventListener('pointerdown', away, true), 0);
+    });
+    this._watchSize();
+
     // Create editor
     this._mountEditor();
   }
@@ -103,22 +122,43 @@ export default class EditorArea {
    * selector and its content. Saved with the layout ({ folded: true }).
    */
   setFolded(on, { quiet = false } = {}) {
-    on = !!on;
+    on = on === null || on === undefined ? null : !!on;
     if (on === this.folded) return;
     this.folded = on;
     this._renderFold();
     if (!quiet) this.layoutManager._changed();
-    window.dispatchEvent(new Event('resize'));   // canvases fit the room they now have
   }
+
+  /** Folded now: as chosen, or (nobody chose) because the panel is small. */
+  get isFolded() { return this.folded === null ? this._small : this.folded; }
 
   _renderFold() {
     const cls = EditorRegistry.get(this.editorType);
     const can = !!(cls && cls.foldsTools);
+    const on = can && this.isFolded;
     this.foldBtn.hidden = !can;
-    this.el.classList.toggle('tools-folded', can && this.folded);
-    this.foldBtn.textContent = this.folded ? '▾' : '▴';
-    this.foldBtn.title = this.folded ? 'Show this editor’s tools' : 'Hide this editor’s tools (more room for the work)';
-    this.foldBtn.classList.toggle('on', this.folded);
+    const was = this.el.classList.contains('tools-folded');
+    this.el.classList.toggle('tools-folded', on);
+    this.foldBtn.textContent = on ? '▾' : '▴';
+    this.foldBtn.title = !on ? 'Hide this editor’s tools (more room for the work)'
+      : this.folded === null ? 'Tools folded away: this panel is small. Show them'
+      : 'Show this editor’s tools';
+    this.foldBtn.classList.toggle('on', on);
+    if (was !== on) window.dispatchEvent(new Event('resize'));   // canvases fit the room they now have
+  }
+
+  /** A small panel folds its tools by itself, unless someone chose otherwise for it. */
+  _watchSize() {
+    if (typeof ResizeObserver !== 'function') return;
+    this._ro = new ResizeObserver(() => {
+      const r = this.el.getBoundingClientRect();
+      if (!r.width || !r.height) return;       // not laid out (yet)
+      const small = r.width < EditorArea.AUTO_FOLD.width || r.height < EditorArea.AUTO_FOLD.height;
+      if (small === this._small) return;
+      this._small = small;
+      if (this.folded === null) this._renderFold();
+    });
+    this._ro.observe(this.el);
   }
 
   _makeBtn(text, title) {
@@ -184,7 +224,7 @@ export default class EditorArea {
 
   /** What this panel should be saved as in a workbook. */
   specForSave() {
-    const fold = this.folded ? { folded: true } : {};
+    const fold = this.folded === null ? {} : { folded: this.folded };
     if (this._isTransient(this.editorType) && this._underlying) return { ...this._underlying, ...fold };
     return { editorType: this.editorType, state: this.getState(), ...fold };
   }
@@ -304,6 +344,7 @@ export default class EditorArea {
   }
 
   destroy() {
+    if (this._ro) this._ro.disconnect();
     this._destroyEditor();
     this.el.remove();
   }

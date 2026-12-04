@@ -25,7 +25,12 @@ body { display: flex; flex-direction: column; }
   #app-bar .app-bar-btn { padding-left: 7px; padding-right: 7px; }
   #app-bar .app-workspace { margin-left: 0; max-width: 64px; }
 }
-@media (max-width: 560px) { #app-bar .app-sep { display: none; } }
+@media (max-width: 560px) {
+  #app-bar { gap: 4px; padding: 0 4px; overflow-x: auto; scrollbar-width: none; }
+  #app-bar .app-sep { display: none; }
+  #app-bar .app-bar-btn, #app-bar .wb-btn { padding-left: 5px; padding-right: 5px; }
+  #app-bar .app-workspace { max-width: 46px; }
+}
 #app-bar .app-sep { color: var(--handle-color); }
 #app-bar .app-workbook { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #app-bar .app-spacer { flex: 1; }

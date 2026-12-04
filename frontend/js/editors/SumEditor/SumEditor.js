@@ -35,6 +35,8 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 
 export default class SumEditor {
   static get typeName() { return 'Mix & Superpose Editor'; }
+  /** Its panel's ▴ folds the tools away (css/layout.css: .tools-folded). */
+  static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};
