@@ -1,0 +1,283 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.4 Mixing two pure states",
+ "description": "Mix |0⟩ and |+⟩ in the Mix & Superpose Editor and watch the Bloch point move inside the ball (§6.2.7).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-29",
+   "data": {
+    "name": "State A",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-30",
+   "data": {
+    "name": "State B",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-504",
+   "data": {
+    "name": "State A · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-29",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1642",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1643",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-505",
+   "data": {
+    "name": "State B · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-30",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1644",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-1645",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-2",
+   "data": {
+    "name": "My mix",
+    "mode": "mix",
+    "terms": [
+     {
+      "ref": "circ-29",
+      "weight": "p"
+     },
+     {
+      "ref": "circ-30",
+      "weight": "1-p"
+     }
+    ],
+    "params": {
+     "p": 1
+    },
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.55,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Mix & Superpose Editor",
+        "state": {
+         "docId": "sum-2"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-30"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "sum-2",
+       "stateView": "density"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex04",
+  "chapter": 6,
+  "number": "6.4",
+  "title": "Mixing two pure states",
+  "level": 1,
+  "statement": "PQP §6.2.7: a **mixture** $p\\,\\hat\\psi_1 + (1-p)\\,\\hat\\psi_2$ of two pure states lies on the straight line between them, inside the Bloch ball (p. 333). It is a sum of *doubled* states; a sum before doubling is a superposition instead (p. 300).\n\nThe Mix & Superpose Editor holds **My mix**: the circuits **State A** and **State B**, with weights p and 1 − p.\n\n- (a) Set State B’s input to |+⟩.\n- (b) Move the p slider from 0 to 1 and watch the Bloch-ball point in the Numbers Editor (it shows My mix).\n- (c) Switch the sum to **Superpose** (or press Compare), and answer the questions below.",
+  "done": "State B is |+⟩, and the questions are answered.",
+  "book": "textbook/ch06.html#ex-6-4",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "State B",
+    "equals": "|+\\rangle",
+    "label": "(a) State B is |+⟩"
+   },
+   {
+    "kind": "choice",
+    "id": "half",
+    "label": "(b) The mix at p = ½",
+    "question": "At p = ½, where is the mix of |0⟩ and |+⟩ in the Bloch ball?",
+    "options": [
+     "On the surface, halfway along the arc from |0⟩ to |+⟩",
+     "At the centre",
+     "At the midpoint of the straight line from |0⟩ to |+⟩, inside the ball: its Bloch vector has length about 0.71",
+     "At |+⟩"
+    ],
+    "answer": 2,
+    "explain": "Mixing adds the Bloch vectors with the weights: ½(0, 0, 1) + ½(1, 0, 0) = (½, 0, ½), of length 1/√2 ≈ 0.71 (PQP p. 333).",
+    "why": [
+     "A point on the surface is pure; a mixture of two different pure states is not.",
+     "The centre needs opposite states, such as |0⟩ and |1⟩, mixed half and half.",
+     null,
+     "That is p = 0."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "superpose",
+    "label": "(c) Superposing instead",
+    "question": "Superposing the same two states, ½|0⟩ + ½|+⟩ (normalised), instead of mixing them: what do you get?",
+    "options": [
+     "The same point: the weights are the same",
+     "A pure state, on the surface of the ball",
+     "The centre of the ball",
+     "Nothing: |0⟩ and |+⟩ cannot be superposed"
+    ],
+    "answer": 1,
+    "explain": "A superposition is a sum before doubling (PQP §6.1.5.2): it is still one vector, so once normalised it is a pure state on the surface. The mix is the sum after doubling, and drops the cross terms.",
+    "why": [
+     "Superposing keeps the cross terms that mixing drops: compare the two density matrices.",
+     null,
+     "The centre is maximally mixed; a single vector is pure.",
+     "Any two states of one qubit can be added."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

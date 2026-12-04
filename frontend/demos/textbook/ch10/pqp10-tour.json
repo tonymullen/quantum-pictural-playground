@@ -1,0 +1,900 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.0 The whole picture",
+ "description": "One diagram for each layer of PQP §10.1 — circuit, string, doubled, spider and ZX — and the Bell state three ways: as a circuit, as a superposition of |00⟩ and |11⟩ in the Mix & Superpose Editor, and as a density matrix in the Numbers Editor. Switch the sum to Mix to see what the coherences were doing.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 7,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-141",
+   "data": {
+    "name": "Bell pair",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1356",
+   "data": {
+    "name": "Circuit diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5200",
+      "typeKey": "state",
+      "x": 160,
+      "y": 340,
+      "label": "ψ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5201",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5202",
+      "typeKey": "morphism",
+      "x": 210,
+      "y": 250,
+      "label": "g",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5203",
+      "typeKey": "morphism",
+      "x": 260,
+      "y": 150,
+      "label": "h",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5204",
+      "typeKey": "identity",
+      "x": 160,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3435",
+      "fromNodeId": "node-5200",
+      "fromPort": 0,
+      "toNodeId": "node-5202",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3436",
+      "fromNodeId": "node-5201",
+      "fromPort": 0,
+      "toNodeId": "node-5202",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3437",
+      "fromNodeId": "node-5202",
+      "fromPort": 0,
+      "toNodeId": "node-5204",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3438",
+      "fromNodeId": "node-5202",
+      "fromPort": 1,
+      "toNodeId": "node-5203",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1357",
+   "data": {
+    "name": "String diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5205",
+      "typeKey": "cup",
+      "x": 230,
+      "y": 330,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5206",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 220,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5207",
+      "typeKey": "cap",
+      "x": 230,
+      "y": 110,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3439",
+      "fromNodeId": "node-5205",
+      "fromPort": 0,
+      "toNodeId": "node-5206",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3440",
+      "fromNodeId": "node-5206",
+      "fromPort": 0,
+      "toNodeId": "node-5207",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3441",
+      "fromNodeId": "node-5205",
+      "fromPort": 1,
+      "toNodeId": "node-5207",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1358",
+   "data": {
+    "name": "Doubled diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5208",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5209",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 240,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5210",
+      "typeKey": "discard",
+      "x": 180,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5211",
+      "typeKey": "identity",
+      "x": 220,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3442",
+      "fromNodeId": "node-5208",
+      "fromPort": 0,
+      "toNodeId": "node-5209",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3443",
+      "fromNodeId": "node-5209",
+      "fromPort": 0,
+      "toNodeId": "node-5210",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3444",
+      "fromNodeId": "node-5209",
+      "fromPort": 1,
+      "toNodeId": "node-5211",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1359",
+   "data": {
+    "name": "Spider diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5212",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5213",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 310,
+      "label": "f",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5214",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5215",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 140,
+      "label": "g",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5216",
+      "typeKey": "morphism",
+      "x": 250,
+      "y": 140,
+      "label": "h",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3445",
+      "fromNodeId": "node-5212",
+      "fromPort": 0,
+      "toNodeId": "node-5213",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3446",
+      "fromNodeId": "node-5213",
+      "fromPort": 0,
+      "toNodeId": "node-5214",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3447",
+      "fromNodeId": "node-5214",
+      "fromPort": 0,
+      "toNodeId": "node-5215",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3448",
+      "fromNodeId": "node-5214",
+      "fromPort": 1,
+      "toNodeId": "node-5216",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1360",
+   "data": {
+    "name": "ZX-diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5217",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5218",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5219",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 290,
+      "label": "\\pi/2",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5220",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 210,
+      "label": "\\pi/4",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5221",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 120,
+      "label": "\\pi",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5222",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3449",
+      "fromNodeId": "node-5217",
+      "fromPort": 0,
+      "toNodeId": "node-5219",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3450",
+      "fromNodeId": "node-5219",
+      "fromPort": 0,
+      "toNodeId": "node-5222",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3451",
+      "fromNodeId": "node-5219",
+      "fromPort": 1,
+      "toNodeId": "node-5220",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3452",
+      "fromNodeId": "node-5218",
+      "fromPort": 0,
+      "toNodeId": "node-5220",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3453",
+      "fromNodeId": "node-5220",
+      "fromPort": 0,
+      "toNodeId": "node-5221",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1361",
+   "data": {
+    "name": "Bell pair · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-141",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5223",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5224",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5225",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5226",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5227",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5228",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3454",
+      "fromNodeId": "node-5223",
+      "fromPort": 0,
+      "toNodeId": "node-5225",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3455",
+      "fromNodeId": "node-5225",
+      "fromPort": 0,
+      "toNodeId": "node-5226",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3456",
+      "fromNodeId": "node-5224",
+      "fromPort": 0,
+      "toNodeId": "node-5227",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3457",
+      "fromNodeId": "node-5226",
+      "fromPort": 1,
+      "toNodeId": "node-5227",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1362",
+   "data": {
+    "name": "|00⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5229",
+      "typeKey": "state",
+      "x": 170,
+      "y": 240,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5230",
+      "typeKey": "state",
+      "x": 230,
+      "y": 240,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1363",
+   "data": {
+    "name": "|11⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5231",
+      "typeKey": "state",
+      "x": 170,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5232",
+      "typeKey": "state",
+      "x": 230,
+      "y": 240,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-12",
+   "data": {
+    "name": "Bell, as a sum",
+    "mode": "superpose",
+    "terms": [
+     {
+      "ref": "doc-1362",
+      "weight": "1/√2"
+     },
+     {
+      "ref": "doc-1363",
+      "weight": "1/√2"
+     }
+    ],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1356",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-141"
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Mix & Superpose Editor",
+      "state": {
+       "docId": "sum-12"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "sum-12",
+       "stateView": "density"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

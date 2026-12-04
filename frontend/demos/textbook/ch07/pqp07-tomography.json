@@ -1,0 +1,769 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.4 Tomography",
+ "description": "PQP §7.4: the state TH|0⟩, measured in the Z, X and Y bases (Example 7.35). The three pairs of probabilities give its Bloch vector, (1/√2, 1/√2, 0); compare the Bloch ball.",
+ "summary": {
+  "circuits": 4,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-65",
+   "data": {
+    "name": "The state TH|0⟩",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-66",
+   "data": {
+    "name": "Z measurement",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "measure"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-67",
+   "data": {
+    "name": "X measurement",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "measure"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-68",
+   "data": {
+    "name": "Y measurement",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "Sdg"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "measure"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-664",
+   "data": {
+    "name": "The state TH|0⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-65",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2684",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2685",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2686",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2687",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1846",
+      "fromNodeId": "node-2684",
+      "fromPort": 0,
+      "toNodeId": "node-2685",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1847",
+      "fromNodeId": "node-2685",
+      "fromPort": 0,
+      "toNodeId": "node-2686",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-665",
+   "data": {
+    "name": "Z measurement · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-66",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2688",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2689",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2690",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2691",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-2692",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1848",
+      "fromNodeId": "node-2688",
+      "fromPort": 0,
+      "toNodeId": "node-2689",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1849",
+      "fromNodeId": "node-2689",
+      "fromPort": 0,
+      "toNodeId": "node-2690",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1850",
+      "fromNodeId": "node-2690",
+      "fromPort": 0,
+      "toNodeId": "node-2691",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-666",
+   "data": {
+    "name": "X measurement · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-67",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2693",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2694",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2695",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2696",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2697",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-2698",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1851",
+      "fromNodeId": "node-2693",
+      "fromPort": 0,
+      "toNodeId": "node-2694",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1852",
+      "fromNodeId": "node-2694",
+      "fromPort": 0,
+      "toNodeId": "node-2695",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1853",
+      "fromNodeId": "node-2695",
+      "fromPort": 0,
+      "toNodeId": "node-2696",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1854",
+      "fromNodeId": "node-2696",
+      "fromPort": 0,
+      "toNodeId": "node-2697",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-667",
+   "data": {
+    "name": "Y measurement · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-68",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2699",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2700",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2701",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2702",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 280,
+      "label": "-π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2703",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2704",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-2705",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1855",
+      "fromNodeId": "node-2699",
+      "fromPort": 0,
+      "toNodeId": "node-2700",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1856",
+      "fromNodeId": "node-2700",
+      "fromPort": 0,
+      "toNodeId": "node-2701",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1857",
+      "fromNodeId": "node-2701",
+      "fromPort": 0,
+      "toNodeId": "node-2702",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1858",
+      "fromNodeId": "node-2702",
+      "fromPort": 0,
+      "toNodeId": "node-2703",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1859",
+      "fromNodeId": "node-2703",
+      "fromPort": 0,
+      "toNodeId": "node-2704",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-66"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-66"
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-65"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-65",
+       "stateView": "density"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.8 Graph states",
+ "description": "A line of three as a circuit, a triangle as a ZX diagram (§12.3.1, Def. 9.120).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-191",
+   "data": {
+    "name": "Line of three",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1753",
+   "data": {
+    "name": "Line of three · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-191",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7849",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7850",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7851",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1754",
+   "data": {
+    "name": "Triangle",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-191"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.6,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-1754",
+         "orientation": "pqp"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "doc-1754",
+         "autoGenerate": false
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp12-ex08",
+  "chapter": 12,
+  "number": "12.8",
+  "title": "Graph states",
+  "level": 2,
+  "statement": "PQP §12.3.1: a graph state is made by putting every qubit in $|+\\rangle$ and applying a CZ for each edge of a graph. As a ZX diagram (PQP Def. 9.120) it is one phase-free Z spider per qubit, each with one output, and an H on each edge.\n\n- (a) In the circuit **Line of three**, make the graph state of the line 1 — 2 — 3: inputs |+⟩, a CZ (a control and a Z) for each edge.\n- (b) In the diagram **Triangle**, draw the graph state of the triangle (three qubits, every pair joined) as PQP draws it: three green spiders, one output each, and an H on each of the three edges. (Spider legs can point down as well as up: give each spider the inputs and outputs it needs.)\n- (c) Answer the question below.",
+  "done": "Both are the right graph states, and (c) is answered.",
+  "book": "textbook/ch12.html#ex-12-8",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Line of three",
+    "equals": "\\frac{1}{2\\sqrt{2}}(|000\\rangle + |001\\rangle + |010\\rangle - |011\\rangle + |100\\rangle + |101\\rangle - |110\\rangle + |111\\rangle)",
+    "label": "(a) “Line of three” is the graph state of a line"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Triangle",
+    "equals": "\\frac{1}{2\\sqrt{2}}(|000\\rangle + |001\\rangle + |010\\rangle - |011\\rangle + |100\\rangle - |101\\rangle - |110\\rangle - |111\\rangle)",
+    "nodes": {
+     "hadamard": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "label": "(b) “Triangle” is the triangle’s graph state, with an H on each edge"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) Order of the CZs",
+    "question": "Does it matter in which order the CZ gates are applied?",
+    "options": [
+     "Yes: CZs on overlapping wires don’t commute",
+     "No: as spiders, every CZ’s green spiders fuse with the qubits’ green spiders, and fusion does not care about order",
+     "Only for the triangle",
+     "Only if a qubit starts in |0⟩"
+    ],
+    "answer": 1,
+    "explain": "PQP p. 785: the spiders all fuse, so any order gives the same graph state. In matrices: CZs are all diagonal, and diagonal matrices commute.",
+    "why": [
+     "Try it: swap the two CZs of (a) and verify again.",
+     null,
+     "The triangle’s three CZs can go in any order too.",
+     "The CZs commute whatever the input."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

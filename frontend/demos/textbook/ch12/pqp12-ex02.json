@@ -1,0 +1,710 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.2 CZ from a CNOT",
+ "description": "H on both sides of a CNOT’s target is CZ: a colour change in pictures (Def. 12.3).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-175",
+   "data": {
+    "name": "CZ, from a CNOT",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-176",
+   "data": {
+    "name": "H, CNOT, H (for the proof)",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "H"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1718",
+   "data": {
+    "name": "CZ, from a CNOT · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-175",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7541",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7542",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7543",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5401",
+      "fromNodeId": "node-7541",
+      "fromPort": 1,
+      "toNodeId": "node-7542",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1719",
+   "data": {
+    "name": "H, CNOT, H (for the proof) · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-176",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7549",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7550",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7551",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7552",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7553",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5405",
+      "fromNodeId": "node-7549",
+      "fromPort": 0,
+      "toNodeId": "node-7551",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5406",
+      "fromNodeId": "node-7550",
+      "fromPort": 1,
+      "toNodeId": "node-7551",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5407",
+      "fromNodeId": "node-7551",
+      "fromPort": 0,
+      "toNodeId": "node-7552",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1722",
+   "data": {
+    "name": "H, CNOT, H = CZ step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-306",
+    "nodes": [
+     {
+      "id": "node-7559",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7560",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7561",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7562",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7563",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5411",
+      "fromNodeId": "node-7559",
+      "fromPort": 0,
+      "toNodeId": "node-7561",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5412",
+      "fromNodeId": "node-7560",
+      "fromPort": 1,
+      "toNodeId": "node-7561",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5413",
+      "fromNodeId": "node-7561",
+      "fromPort": 0,
+      "toNodeId": "node-7562",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1724",
+   "data": {
+    "name": "H, CNOT, H = CZ step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-306",
+    "nodes": [
+     {
+      "id": "node-7572",
+      "typeKey": "identity",
+      "x": 140,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7573",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7574",
+      "typeKey": "z-spider",
+      "x": 140,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7575",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7576",
+      "typeKey": "z-spider",
+      "x": 260,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7577",
+      "typeKey": "identity",
+      "x": 140,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7578",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7579",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 220,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5420",
+      "fromNodeId": "node-7572",
+      "fromPort": 0,
+      "toNodeId": "node-7574",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5421",
+      "fromNodeId": "node-7574",
+      "fromPort": 0,
+      "toNodeId": "node-7577",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5422",
+      "fromNodeId": "node-7574",
+      "fromPort": 1,
+      "toNodeId": "node-7575",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5423",
+      "fromNodeId": "node-7575",
+      "fromPort": 0,
+      "toNodeId": "node-7576",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5424",
+      "fromNodeId": "node-7573",
+      "fromPort": 0,
+      "toNodeId": "node-7576",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5425",
+      "fromNodeId": "node-7576",
+      "fromPort": 0,
+      "toNodeId": "node-7578",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-306",
+   "data": {
+    "name": "H, CNOT, H = CZ",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1722",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1724",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-175"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-175",
+         "autoGenerate": false
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-306",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp12-ex02",
+  "chapter": 12,
+  "number": "12.2",
+  "title": "CZ from a CNOT",
+  "level": 1,
+  "statement": "PQP §12.1.2 builds the **CZ gate** from a CNOT by putting an H on the target wire before and after it, and then uses colour change to turn the red spider green: the result is a green spider on each wire, joined through an H (Def. 12.3).\n\n- (a) In the circuit **CZ, from a CNOT**, add the two H gates to the target wire. Check in the Dirac editor that it is `\\operatorname{CZ}`.\n- (b) Prove it in pictures, in the proof **H, CNOT, H = CZ**: change the red spider’s colour, then cancel the H pairs.\n- (c) Which of the two wires is the control of a CZ?",
+  "done": "The circuit is CZ, the proof is solved through a colour change, and (c) is answered.",
+  "book": "textbook/ch12.html#ex-12-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "CZ, from a CNOT",
+    "equals": "\\operatorname{CZ}",
+    "label": "(a) “CZ, from a CNOT” is the CZ gate"
+   },
+   {
+    "kind": "diagram",
+    "doc": "CZ, from a CNOT · diagram",
+    "equals": "\\operatorname{CZ}",
+    "nodes": {
+     "hadamard": [
+      "",
+      ""
+     ],
+     "x-spider": [
+      ""
+     ]
+    },
+    "label": "(a) … made from the CNOT and two H gates"
+   },
+   {
+    "kind": "goal",
+    "proof": "H, CNOT, H = CZ",
+    "stepHas": {
+     "z-spider": 2,
+     "hadamard": 3
+    },
+    "stepHint": "Solved, but not through a colour change: one of your steps should have two green spiders and the H boxes it brings",
+    "label": "(b) H, CNOT, H = CZ: the proof is solved, by colour change"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) Control and target",
+    "question": "In the ZX picture of CZ, which wire is the control?",
+    "options": [
+     "The left one: the circuit drew the control there",
+     "The right one: it had the CNOT’s target",
+     "Either: the picture is the same with the wires swapped, so CZ acts on both alike",
+     "Neither: CZ is not controlled"
+    ],
+    "answer": 2,
+    "explain": "Two green spiders and an H between them look the same either way round, so CZ is symmetric; the circuit’s control dot is just a way of drawing it. The demo 12.1 proves it.",
+    "why": [
+     "Swap the wires in the picture: does anything change?",
+     "Swap the wires in the picture: does anything change?",
+     null,
+     "On |1⟩|1⟩ it gives −1: it does something only when both wires are 1."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

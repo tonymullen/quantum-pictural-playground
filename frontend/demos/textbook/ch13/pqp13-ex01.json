@@ -1,0 +1,212 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.1 Free and costly processes",
+ "description": "Make entanglement with a CNOT (not free), and say why the costly processes do not form a theory (Remark 13.2).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-215",
+   "data": {
+    "name": "Not free",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1823",
+   "data": {
+    "name": "Not free · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-215",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8218",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8219",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8220",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-215"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-215"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp13-ex01",
+  "chapter": 13,
+  "number": "13.1",
+  "title": "Free and costly processes",
+  "level": 1,
+  "statement": "PQP §13.1: a **resource theory** is a process theory read differently — its types are resources, its processes conversions (Def. 13.1). From a process theory one picks a sub-theory of **free** processes, those that cannot create the resource (§13.1.1, Def. 13.3). For entanglement, local processes are free; a CNOT is not.\n\n- (a) In the circuit **Not free**, which starts in $|00\\rangle$, use a CNOT (and whatever else you need) to make an entangled state. Check in the Numbers Editor’s Entanglement section that the cut between the wires has Schmidt rank 2.\n- (b) Add a second CNOT right after the first. What does the pair do? Answer the first question below (Remark 13.2).\n- (c) Answer the other two questions: about comparing resources (Def. 13.4, Thm 13.5), and about what a number can tell you (Def. 13.11).",
+  "done": "“Not free” makes an entangled state, and the three questions are answered.",
+  "book": "textbook/ch13.html#ex-13-1",
+  "checks": [
+   {
+    "kind": "matrix",
+    "doc": "Not free",
+    "schmidtRank": 2,
+    "label": "(a) “Not free” makes an entangled state (Schmidt rank 2)"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(b) CNOT twice",
+    "question": "A CNOT can create entanglement, so it is not free; yet CNOT followed by CNOT is the identity. What does PQP’s Remark 13.2 conclude from this?",
+    "options": [
+     "That the CNOT must be free after all.",
+     "That the processes which are not free are not closed under composition, so they do not form a process theory — unlike the free ones, which always do.",
+     "That entanglement is not a resource.",
+     "That the identity is not free."
+    ],
+    "answer": 1,
+    "explain": "Free processes compose to free processes, so they form a sub-theory. Two costly processes can compose to a free one: the costly ones are not a theory.",
+    "why": [
+     "One CNOT turns |+⟩|0⟩ into a Bell state: it creates entanglement, so it is not free.",
+     null,
+     "Being able to do teleportation with it is exactly what makes entanglement worth having.",
+     "Doing nothing never creates anything: the identity is always free."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) A preorder, not a partial order",
+    "question": "In the resource theory of purity, |0⟩ can be converted into |1⟩ by an X gate and back again, but |0⟩ ≠ |1⟩. What does this show about the conversion relation ≽ (Def. 13.4)?",
+    "options": [
+     "Nothing: ≽ is equality.",
+     "That ≽ is not transitive.",
+     "That X is not a free process.",
+     "That ≽ is a preorder but not a partial order: two different resources can be equivalent, A ≃ B with A ≠ B."
+    ],
+    "answer": 3,
+    "explain": "Reflexive (the identity) and transitive (composition) make ≽ a preorder (Thm 13.5); antisymmetry fails, so it is not a partial order.",
+    "why": [
+     "|0⟩ ≽ |1⟩ and |1⟩ ≽ |0⟩, but they are different states.",
+     "It is transitive: compose the two conversions.",
+     "X is unitary, and unitaries are free in purity theory (PQP Cor. 13.14).",
+     null
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q3",
+    "label": "(c) What a measure can tell you",
+    "question": "M is a measure of a resource (Def. 13.11), and M(A) < M(B). What follows?",
+    "options": [
+     "A cannot be converted into B.",
+     "B can be converted into A.",
+     "A and B are equivalent.",
+     "Nothing at all."
+    ],
+    "answer": 0,
+    "explain": "A ≽ B would give M(A) ≥ M(B). The converse is not true: M(A) ≥ M(B) does not mean A ≽ B (PQP p. 813).",
+    "why": [
+     null,
+     "A measure can rule a conversion out, but it cannot prove one exists.",
+     "Equivalent resources would have the same measure.",
+     "It does tell you something: which conversion is impossible."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

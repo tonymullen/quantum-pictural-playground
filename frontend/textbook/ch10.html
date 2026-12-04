@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 · Quantum theory: the full picture — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Chapter 10</p>
+    <h1>Quantum theory: the full picture</h1>
+    <p class="chapter-pqp">Follows PQP Chapter 10, §10.1–10.4 (printed pages 683–713) <a class="cite" data-key="pqp" data-loc="Ch. 10"></a>.
+      PQP’s chapter is a summary with no new results; so is this one. The historical notes of §10.4 are only
+      sketched, and the Y-rule form of the ZX-calculus (p. 709) is mentioned but not built.</p>
+
+    <p class="lead">Nine chapters in, PQP stops and retells the whole of quantum theory in pictures alone, with no Hilbert
+      spaces in sight: first the diagrams, layer by layer; then the processes that make up quantum theory; then the
+      laws that govern them. This chapter does the same with the Playground. It introduces no new features. Instead it
+      puts everything you have used side by side, and gathers the two notations of every earlier chapter into one
+      dictionary. The exercises ask you to move between languages, find mistakes, and design and explain protocols.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: everything at once</h2>
+    <p>Open the tour workbook beside this page:</p>
+    <p><a class="demo-link" data-demo="pqp10-tour">Open “10.0 The whole picture” ↗</a></p>
+    <ul>
+      <li><strong>One diagram per layer.</strong> The Diagram Editor’s menu has five diagrams, one for each layer of
+        PQP §10.1: a circuit, a string diagram, a doubled diagram, a spider diagram and a ZX-diagram. Every piece in them
+        is one you have met: boxes and states (Chapter 3), cups and caps (Chapter 4), thick pieces and ⏚ (Chapter 6),
+        white dots (Chapters 7–8), and phase spiders (Chapter 9).</li>
+      <li><strong>One state, several languages.</strong> The circuit <span class="ui">Bell pair</span> and the sum
+        <span class="ui">Bell, as a sum</span> in the Mix &amp; Superpose Editor are the same Bell state. The Numbers
+        Editor shows the sum’s density matrix. Switch the sum from <span class="ui">Superpose</span> to
+        <span class="ui">Mix</span> (or press <span class="ui">Compare</span>) and the corners of ρ vanish: the
+        difference between a superposition and a mixture is in those coherences.</li>
+      <li><strong>Workspaces.</strong> <span class="ui">▦ Workspace</span> in the app bar lays out the panels for a task
+        and keeps your documents: <em>Circuits &amp; diagrams</em>, <em>Circuit analysis</em> (amplitudes, ρ and the
+        Bloch ball), <em>Diagrams</em>, <em>Proofs</em> (with the Rule Reference) and <em>Mixed states</em>. A synthesis
+        chapter jumps between these all the time; <span class="ui">↶ Previous layout</span> brings back what you had.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-10-1" data-nav="The diagrams">The diagrams <small>(PQP §10.1)</small></h2>
+    <p>PQP’s one rule for all diagrams is that only connectivity matters (p. 684): the same boxes, wired the same way,
+      are the same diagram however they are drawn. The book’s diagram language grew in layers (its §2.2.1), and §10.1
+      lists them, each one adding something to the one before.</p>
+
+    <h3>Circuits <small>(§10.1.1)</small></h3>
+    <p>Circuit diagrams have no directed cycles, so they can always be cut into time steps. States have no inputs,
+      effects no outputs, and a state meeting an effect gives a number, read as a probability: PQP calls this the
+      generalised Born rule, (10.1). The empty diagram is the number 1, and a zero number, when there is one, eats
+      everything, (10.2).</p>
+    <figure class="qpp-figure" data-demo="pqp10-tour" data-diagram="Circuit diagram">
+      <figcaption>A circuit diagram: ψ and a second wire into g, then h on one output. No wire ever goes back down.</figcaption>
+    </figure>
+
+    <h3>String diagrams <small>(§10.1.2)</small></h3>
+    <p>Adding cups and caps, with the yanking equations (10.3), lets outputs connect to outputs and inputs to inputs.
+      A cup can never be split into two states, and it lets a process be written as a two-system state and back,
+      (10.4). Cups also give the transpose, (10.5); with the adjoint, which turns a box upside down, every box has four
+      versions, (10.6). Normalised states give 1 when tested by their own adjoint, (10.7); isometries, unitaries and
+      positive processes are defined with adjoints, (10.8)–(10.9).</p>
+    <figure class="qpp-figure" data-demo="pqp10-tour" data-diagram="String diagram">
+      <figcaption>A string diagram: f’s output goes round a cap and a cup into its own input. This loop is the trace
+        (Chapter 4), and it is not a circuit.</figcaption>
+    </figure>
+
+    <h3>Doubled diagrams <small>(§10.1.3)</small></h3>
+    <p>Doubling a wire or a box (thick, f̂) preserves every equation, and loses only global phases, which have no effect
+      on probabilities (p. 689). What doubling makes room for is <strong>discarding</strong> (10.11): a normalised doubled
+      state, discarded, is 1, (10.12), and doubled processes with some outputs discarded, (10.10), are the impure
+      processes. Doubling every quantum wire also leaves the single wires free to be something else: classical
+      systems.</p>
+    <figure class="qpp-figure" data-demo="pqp10-tour" data-diagram="Doubled diagram">
+      <figcaption>A doubled diagram in PQP’s general form (10.10): a doubled f̂ with one output discarded.</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp10-diagrams" data-proof="Discarding a normalised state (10.12)">
+      <figcaption>Discarding a normalised doubled state gives 1 (PQP (10.12)), here for |+⟩.</figcaption>
+    </figure>
+
+    <h3>Spider diagrams <small>(§10.1.4)</small></h3>
+    <p>Spiders are “generalised wires” that join any number of ends, (10.13), and their one rule is that connected
+      spiders fuse, (10.14). Two-legged spiders are cups, caps and plain wires, (10.15), so spider diagrams include string
+      diagrams. Doubling gives quantum spiders, (10.17); spiders whose legs are partly thick and partly thin, which PQP
+      calls bastard spiders, (10.18), are measurement, encoding and decoherence, and discarding itself is one, (10.21).
+      Each spider family has its copiable states, an orthonormal basis, (10.23)–(10.25). In the Playground the classical
+      spider is the white dot; set each leg thin or thick.</p>
+    <figure class="qpp-figure" data-demo="pqp10-tour" data-diagram="Spider diagram">
+      <figcaption>A spider diagram: one green spider joins f’s output to both g and h.</figcaption>
+    </figure>
+
+    <h3>ZX-diagrams <small>(§10.1.5)</small></h3>
+    <p>ZX-diagrams are made only of Z and X phase spiders. Spiders of one colour fuse and their phases add, mod 2π
+      (p. 693, (10.29)). A phase spider meeting a bastard spider of its colour, at a measurement, loses its phase,
+      (10.28); PQP shows that this property alone makes the phases a group (p. 694): the circle U(1) for ZX, and the
+      four phases 0, π/2, π, −π/2 for Clifford ZX-diagrams.</p>
+    <figure class="qpp-figure" data-demo="pqp10-tour" data-diagram="ZX-diagram">
+      <figcaption>A ZX-diagram: phase spiders only.</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp10-diagrams" data-proof="A phase does not survive measurement (10.28)">
+      <figcaption>A Z phase, then a Z measurement, is just the measurement (PQP (10.28)), checked for every α. With an X
+        phase it fails: try it.</figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-10-2" data-nav="The processes">The processes <small>(PQP §10.2)</small></h2>
+    <p>A process theory is closed under making diagrams. PQP’s quantum theory has two kinds of system, thin (classical)
+      and thick (quantum), and its processes that <em>may</em> happen are the cq-maps of (10.30): doubled processes with
+      some outputs discarded, wired to classical wires by white dots, built from phase spiders. Those that happen
+      <em>with certainty</em> are the causal ones, (10.31): discarding all their outputs is the same as discarding all
+      their inputs (p. 698 calls causal cq-maps quantum processes).</p>
+
+    <h3>Causality and non-signalling <small>(§10.2.1)</small></h3>
+    <p>In words: if a process’s output is thrown away, it may as well not have happened. For a doubled pure process this
+      is the same as being an isometry (p. 696). Its consequence is that information cannot outrun the causal structure:
+      if Aleks and Bob share a state and Aleks does anything causal to his half, Bob’s half, on its own, is unchanged.
+      The proof is one line of picture for every state and every causal process (Chapter 6 did it in detail). Exercise
+      10.10 asks what that line gives that matrices do not.</p>
+    <figure class="qpp-figure" data-demo="pqp10-processes" data-proof="Aleks cannot signal to Bob (§10.2.1)">
+      <figcaption>Whatever causal Φ Aleks applies to his half of ρ, discarding it leaves Bob’s half as it was (PQP §10.2.1).</figcaption>
+    </figure>
+
+    <h3>Decompositions and no-broadcasting <small>(§10.2.2)</small></h3>
+    <p>Positive processes have spectral decompositions, (10.32), and all processes singular value decompositions,
+      (10.33); so every quantum state is a classical probability distribution, encoded, then a unitary (p. 697). From these,
+      PQP shows that a cq-map whose reduced map is pure must split off that pure part, (10.34)–(10.35). No-broadcasting
+      follows in two lines: a process Δ whose two outputs, each on its own, give back the input (10.36) would have to be a
+      state beside a wire, (10.37), and then the plain wire would be “discard, then prepare ρ”, which it is not
+      (p. 698). Exercise 10.8 is this proof, done strictly in the Proof Editor.</p>
+
+    <h3>The examples <small>(§10.2.3)</small></h3>
+    <p>PQP’s catalogue, all of which you have built in earlier chapters:</p>
+    <ul>
+      <li><strong>Classical maps</strong> (§10.2.3.1): cq-maps with only thin wires, (10.38); classical values and tests
+        (copiable states and effects); function maps, (10.42)–(10.44); copy, delete, perfect correlation and the uniform
+        distribution (white dots); XOR, NOT and CNOT (pp. 699–700).</li>
+      <li><strong>Quantum maps</strong> (§10.2.3.2): the maximally mixed state, the Bell and GHZ states, the Z, X and Y bases
+        on the Bloch sphere, the Bell basis, and the gates: phase gates, H, CNOT and CZ (pp. 700–702).</li>
+      <li><strong>Classical–quantum interactions</strong> (§10.2.3.3): encode, measure, non-demolition measurement and
+        decoherence, all white dots with mixed legs; measurement in other bases (a unitary first); and classically
+        controlled unitaries, (10.45), such as the teleportation corrections, (10.46)–(10.47).</li>
+    </ul>
+    <figure class="qpp-figure" data-demo="pqp10-processes" data-proof="Half a Bell pair is maximally mixed">
+      <figcaption>Discard half of a Bell pair and the other half is the maximally mixed state: the white dot with one
+        thick output is the (unnormalised) identity, $\sum_i |i\rangle\langle i|$.</figcaption>
+    </figure>
+    <p>The demo <a class="demo-link" data-demo="pqp10-processes">10.2 Quantum processes ↗</a> has the maximally mixed state
+      as a mix of |0⟩ and |1⟩ in the Mix &amp; Superpose Editor: the Numbers Editor shows ρ = ½I, and its Bloch ball puts it
+      at the centre (drag the ball to turn it). It also has the teleportation circuit, measurement and classical control
+      included.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-10-3" data-nav="The laws">The laws <small>(PQP §10.3)</small></h2>
+    <h3>Complementarity <small>(§10.3.1)</small></h3>
+    <p>Two spider families are complementary if encoding in one and measuring in the other lets no data through,
+      (10.48)–(10.49). From that one equation PQP derives versions for bastard and doubled spiders, (10.50)–(10.53), which
+      explain the Stern–Gerlach experiment and teleportation (pp. 705–706), and the fact that two CNOTs cancel, (10.54).
+      The copiable states of one colour are phase states of the other, (10.55), which gives the κ-copy rules, (10.56).</p>
+    <figure class="qpp-figure" data-demo="pqp10-laws" data-proof="Complementarity (10.48)">
+      <figcaption>Complementarity (PQP (10.48)). The Playground’s spiders are unnormalised, so the number is ½ rather than
+        PQP’s 1/D.</figcaption>
+    </figure>
+
+    <h3>Strong complementarity <small>(§10.3.2)</small></h3>
+    <p>A stronger law, (10.58), lets spiders of different colours pass through each other; it comes to three rules,
+      (10.59)–(10.60), which imply complementarity. It is behind the GHZ correlations, (10.61), and makes the copiable
+      phases a subgroup of the phases, the classical subgroup: {0, π} for ZX, (10.65). The Playground has no one-click
+      rewrite for strong complementarity; its proof in the demo is checked with numbers.</p>
+
+    <h3>The ZX-calculus <small>(§10.3.3)</small></h3>
+    <p>Four rules: fusion for each colour, strong complementarity, and a rule about the Y basis, or equivalently the
+      colour-change rule, (10.66). PQP states that the ZX-calculus is complete for Clifford ZX-diagrams (p. 709): any
+      equation between them that holds can be proved with these rules. From them come the 0- and π-copy rules,
+      (10.67)–(10.69), the π-commute rule, (10.70), phase elimination, (10.71)–(10.72), H·H = 1, (10.80), and their doubled
+      versions, in which most ≈ become =, (10.81)–(10.87).</p>
+    <figure class="qpp-figure" data-demo="pqp10-laws" data-proof="An X error spreads through a CNOT">
+      <figcaption>An X before the control of a CNOT is an X on both wires after it: π-copy, then fusion twice. Exercise
+        10.6 is this proof with one step drawn wrongly.</figcaption>
+    </figure>
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: one law, many consequences</p>
+      <p>In matrices, “an X error on the control becomes an X on both wires” is a 4 × 4 multiplication, and “two CNOTs
+        cancel” is another, and neither says why. In ZX both come from the same two facts: a π phase copies through a
+        spider of the other colour, and same-coloured spiders fuse. The picture also tells you what would happen to a Z
+        error (it copies through the X spider instead, travelling from target to control), without a new calculation.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="history" data-nav="History">A short history <small>(PQP §10.4)</small></h2>
+    <p>PQP’s timeline: pictures of teleportation first appear in work of Coecke; the categorical semantics of quantum
+      protocols follows <a class="cite" data-key="abramsky2004"></a>; doubling, and asymmetric boxes that tell apart the
+      transpose, adjoint and conjugate, come from Coecke and independently Selinger <a class="cite" data-key="selinger2007"></a>;
+      discarding from Coecke and Perdrix; spiders took several papers to settle; phases and (strong) complementarity appear
+      in Coecke and Duncan <a class="cite" data-key="coecke2011"></a>; and causality was the last ingredient to enter. PQP
+      gives the details and the remaining references.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="dictionary" data-nav="Master dictionary">The master dictionary</h2>
+    <p>Every “Two notations” box of the book in one table. The left column is PQP’s picture (thin wires are classical,
+      thick wires quantum); the middle the familiar notation, Dirac kets for pure states and density matrices for the
+      rest. The Dirac Formula Editor accepts either column, and for doubled diagrams writes both.</p>
+    <section class="two-notations">
+      <p class="box-title">Two notations: the whole of quantum theory</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><th colspan="3">Pure (single, thin wires: Chapters 3–5)</th></tr>
+          <tr><td>state ψ; effect φ; ψ then φ</td><td>$|\psi\rangle$; $\langle\phi|$; $\langle\phi|\psi\rangle$</td>
+            <td class="source">PQP (10.1); kets and bras <a class="cite" data-key="dirac1939"></a>, <a class="cite" data-key="nc2010" data-loc="§2.1.2"></a></td></tr>
+          <tr><td>boxes in sequence; side by side</td><td>$g f$; $f \otimes g$</td>
+            <td class="source">PQP §3.2; tensor products <a class="cite" data-key="nc2010" data-loc="§2.1.7"></a></td></tr>
+          <tr><td>f turned over (†); rotated (ᵀ); mirrored (‾)</td><td>$f^\dagger$, $f^T$, $\bar f$</td>
+            <td class="source">PQP (10.5)–(10.6); <a class="cite" data-key="nc2010" data-loc="§2.1.6"></a></td></tr>
+          <tr><td>$U^\dagger U = 1$; $f = g^\dagger g$</td><td>isometry / unitary; positive operator</td>
+            <td class="source">PQP (10.8)–(10.9); <a class="cite" data-key="nc2010" data-loc="§2.1.6"></a></td></tr>
+          <tr><td>the cup</td><td>$\sum_i |ii\rangle$, unnormalised; $\tfrac{1}{\sqrt2}$ of it is the Bell state</td>
+            <td class="source">PQP (10.3), p. 701; Bell states <a class="cite" data-key="nc2010" data-loc="§1.3.6"></a></td></tr>
+          <tr><th colspan="3">Mixed (doubled, thick wires: Chapter 6)</th></tr>
+          <tr><td>ψ̂, the doubled state</td><td>$|\psi\rangle\langle\psi|$</td>
+            <td class="source">PQP §10.1.3; density operators <a class="cite" data-key="nc2010" data-loc="§2.4.1"></a>. Global phases vanish (p. 689).</td></tr>
+          <tr><td>a general (impure) thick state ρ</td><td>a density matrix: $\rho \ge 0$, $\operatorname{tr}\rho = 1$</td>
+            <td class="source">PQP (10.10), (10.32); <a class="cite" data-key="nc2010" data-loc="§2.4.2"></a></td></tr>
+          <tr><td>⏚, discarding</td><td>the trace; on one of two systems, the partial trace</td>
+            <td class="source">PQP (10.11)–(10.12); reduced density operator <a class="cite" data-key="nc2010" data-loc="§2.4.3"></a>, <a class="cite" data-key="nc2010" data-loc="§8.3.1"></a></td></tr>
+          <tr><td>f̂ with outputs discarded</td><td>a channel $\rho \mapsto \sum_k K_k \rho K_k^\dagger$</td>
+            <td class="source">PQP (10.10); operator-sum (Kraus) form <a class="cite" data-key="nc2010" data-loc="§8.2.3"></a></td></tr>
+          <tr><td>causal: ⏚ after it is ⏚</td><td>trace-preserving: $\sum_k K_k^\dagger K_k = I$</td>
+            <td class="source">PQP (10.31); <a class="cite" data-key="nc2010" data-loc="§8.2.3"></a></td></tr>
+          <tr><td>½ × the white dot with one thick output; ⏚ then that</td><td>$\tfrac12 I$; $\rho \mapsto \operatorname{tr}(\rho)\tfrac12 I$</td>
+            <td class="source">PQP p. 700; the depolarizing channel at full strength <a class="cite" data-key="nc2010" data-loc="§8.3.4"></a></td></tr>
+          <tr><th colspan="3">Classical (thin wires in the doubled picture: Chapters 7–8)</th></tr>
+          <tr><td>a classical value i (a thin state)</td><td>the diagonal $|i\rangle\langle i|$</td>
+            <td class="source">PQP (10.41); classical data as diagonal density matrices. This is why measuring and decohering have the same ρ ↦ … formula (Exercise 10.5).</td></tr>
+          <tr><td>white dots: copy, delete, compare</td><td>$|i\rangle \mapsto |ii\rangle$; $\sum_i \langle i|$; $|i\rangle\langle ii|$</td>
+            <td class="source">PQP pp. 699–700; copying classical data, not quantum <a class="cite" data-key="nc2010" data-loc="§1.3.5"></a></td></tr>
+          <tr><td>a function map f</td><td>$|i\rangle \mapsto |f(i)\rangle$</td>
+            <td class="source">PQP (10.42)–(10.44)</td></tr>
+          <tr><th colspan="3">Classical–quantum (white dots with mixed legs: Chapter 8)</th></tr>
+          <tr><td>measure: thick in, thin out</td><td>$\rho \mapsto \sum_i \langle i|\rho|i\rangle\, |i\rangle\langle i|$; outcome probabilities $\langle i|\rho|i\rangle$</td>
+            <td class="source">PQP §10.2.3.3; projective measurement <a class="cite" data-key="nc2010" data-loc="§2.2.5"></a>, <a class="cite" data-key="nc2010" data-loc="§2.2.3"></a></td></tr>
+          <tr><td>encode: thin in, thick out</td><td>$|i\rangle\langle i| \mapsto |i\rangle\langle i|$, now quantum</td>
+            <td class="source">PQP §10.2.3.3</td></tr>
+          <tr><td>decohere: thick in, thick out</td><td>$\rho \mapsto \sum_i |i\rangle\langle i|\rho|i\rangle\langle i|$</td>
+            <td class="source">PQP §10.2.3.3; the phase-damping limit <a class="cite" data-key="nc2010" data-loc="§8.3.6"></a></td></tr>
+          <tr><td>Û, then measure</td><td>measure in the basis $U^\dagger|i\rangle$</td>
+            <td class="source">PQP p. 702; <a class="cite" data-key="nc2010" data-loc="§1.3.3"></a></td></tr>
+          <tr><td>a controlled unitary: thin control, thick target</td><td>$\sum_i |i\rangle\langle i| \otimes U_i \rho U_i^\dagger$</td>
+            <td class="source">PQP (10.45)–(10.47); controlled operations <a class="cite" data-key="nc2010" data-loc="§4.3"></a>; teleportation <a class="cite" data-key="nc2010" data-loc="§1.3.7"></a> <a class="cite" data-key="bennett1993"></a></td></tr>
+          <tr><th colspan="3">ZX (phase spiders: Chapter 9)</th></tr>
+          <tr><td>Z spider, phase α</td><td>$|0\cdots0\rangle\langle 0\cdots0| + e^{i\alpha}|1\cdots1\rangle\langle 1\cdots1|$</td>
+            <td class="source">PQP p. 693; <a class="cite" data-key="coecke2011"></a></td></tr>
+          <tr><td>X spider, phase α</td><td>the same in the basis $|\pm\rangle$</td>
+            <td class="source">PQP p. 693. The Playground’s X spiders are unnormalised: X with no input is $\sqrt2|0\rangle$.</td></tr>
+          <tr><td>Z(α) with one leg in and one out; X(π); Z(π)</td><td>the phase gate $\operatorname{diag}(1, e^{i\alpha})$; NOT; $Z$</td>
+            <td class="source">PQP p. 702; single-qubit gates <a class="cite" data-key="nc2010" data-loc="§4.2"></a></td></tr>
+          <tr><td>H; Z joined to X</td><td>Hadamard; $\mathrm{CNOT}$ (times √2)</td>
+            <td class="source">PQP p. 702; <a class="cite" data-key="nc2010" data-loc="§4.3"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><strong>In the Playground:</strong> every row can be checked. Draw the picture, type the familiar formula into the
+        Dirac Formula Editor and press <span class="ui">Verify</span>; for doubled diagrams, <span class="ui">Generate</span>
+        writes the familiar and the PQP form side by side.</p>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 10 · Quantum theory: the full picture ▸ Exercises</span>.
+      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it.</p>
+
+    <section class="exercise" data-exercise="pqp10-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Go through the layers in order and ask, for each diagram, whether it uses anything the layer does not have yet:
+          a loop, a cup or cap, a thick piece or ⏚, a wire with three ends.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A ZX-diagram has nothing but phase spiders in it; a spider diagram may still have boxes.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (c): one green spider with two legs and no inputs is a cup made of a spider. What number is missing?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (d): doubling a state ψ gives $|\psi\rangle\langle\psi|$. Make the pieces of (c), or a cup, thick.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (e): the weights of a superposition are amplitudes; those of a mix are probabilities.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Compare what is in the first diagram with what is left in the second. Which pieces met, and which disappeared?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Same colour meeting: fusion. Different colours with two wires between them: complementarity. A thick wire into ⏚:
+          causality.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A white dot with one thick leg in and one thick leg out decoheres; make its output thin and it measures.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), the measurement is in the X basis: what turns the X basis into the Z basis?</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (d), work out what the formula does to |0⟩⟨0| and to |0⟩⟨1|. Does the answer depend on what goes in?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), ⏚ is the trace: whatever ρ comes in, $\operatorname{tr}(\rho)$ times the prepared state goes out.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), with the result i the bottom qubit gets $X^i$, and what is left of the top one is $\langle i|$.
+          Write $(\langle i| \otimes \dots)$ for each i.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The first red arrow is into the wrong diagram; the second, out of it.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>In D₂ the X(π) on the middle leg touches two spiders. Its rule says it fuses. With which one can it?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Select each diagram in the Numbers Editor’s menu and read its badge.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): encoding then discarding is deleting; measuring then deleting is discarding (both spider fusion).</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Select the plain wire and use one of the hypotheses backwards (←), so that Δ appears.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Which half of (10.36) did H₃ already use? Use the other one first. Then select Δ with its input wire and use H₃.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Teleport qubit 1 to qubit 3: qubit 2 is the half of Bob’s pair that Aleks’s station can reach.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The Bell measurement on qubits 1 and 2 is a CNOT from 1 to 2, H on 1, then measure both. One bit decides an X
+          on qubit 3, the other a Z.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>A control on a measured wire is a classical control. Put each correction in a column of its own.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp10-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): which is closer to the discard, Φ or Ψ? Remove that one first.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): start from Bob’s half, nothing done (in the starter): copy it, and put Aleks’s operation between the
+          cup’s left leg and the discard.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): in a witness both sides are yours to draw. The post-selection is the effect ⟨0| and the state |0⟩ on top,
+          not wired to each other.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Only connectivity matters; diagrams come in layers</td><td>p. 684, §10.1</td><td>Every editor</td></tr>
+        <tr><td>Circuits: no directed cycles; the Born rule</td><td>§10.1.1, (10.1)</td><td>Circuit Editor; states and effects</td></tr>
+        <tr><td>String diagrams: cups, caps, transpose, adjoint</td><td>§10.1.2, (10.3)–(10.9)</td><td>∪ ∩; ᵀ † ‾</td></tr>
+        <tr><td>Doubling and discarding</td><td>§10.1.3, (10.10)–(10.12)</td><td>Thick pieces; ⏚</td></tr>
+        <tr><td>Spiders, fusion, classical and bastard spiders</td><td>§10.1.4, (10.13)–(10.25)</td><td>Z/X spiders; white dots with thin/thick legs</td></tr>
+        <tr><td>ZX-diagrams; a phase dies at a measurement</td><td>§10.1.5, (10.28)–(10.29)</td><td>Phases on spiders</td></tr>
+        <tr><td>Quantum theory as cq-maps; causality</td><td>§10.2, (10.30)–(10.31)</td><td>General processes; the causal badge</td></tr>
+        <tr><td>Non-signalling</td><td>§10.2.1</td><td>Proofs with “Assume causal”</td></tr>
+        <tr><td>No-broadcasting</td><td>§10.2.2, (10.36)–(10.37)</td><td>A strict proof by contradiction</td></tr>
+        <tr><td>Classical, quantum and cq examples</td><td>§10.2.3</td><td>White dots, circuits that measure, Mix &amp; Superpose</td></tr>
+        <tr><td>Complementarity; κ-copy; CNOT twice</td><td>§10.3.1, (10.48), (10.54), (10.56)</td><td>Disconnect, π-copy rewrites</td></tr>
+        <tr><td>Strong complementarity; classical subgroup</td><td>§10.3.2, (10.58), (10.65)</td><td>Checked with numbers (no rewrite)</td></tr>
+        <tr><td>The ZX-calculus: fusion, strong complementarity, colour change</td><td>§10.3.3, (10.66)–(10.87)</td><td>Fuse, colour-change rewrites; Rule Reference</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

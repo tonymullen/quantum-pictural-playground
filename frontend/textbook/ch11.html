@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 · Quantum foundations — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Chapter 11</p>
+    <h1>Quantum foundations</h1>
+    <p class="chapter-pqp">Follows PQP Chapter 11, §11.1–11.2 (printed pages 714–737) <a class="cite" data-key="pqp" data-loc="Ch. 11"></a>.
+      The theory of relations and Spekkens’ toy theory (§11.2) cannot be computed in the Playground, which works with
+      complex matrices; there we compute the quantum side and reason about the other side with questions. The starred
+      exercises 11.8 and 11.13 are not covered.</p>
+
+    <p class="lead">Everything so far has been about what quantum theory says. PQP Chapter 11 asks what it forbids us to
+      believe. If every measurement outcome were fixed in advance by something local — a hidden value carried by each
+      system — some simple pictures would have to be equal that quantum theory says are not. The proof is a
+      contradiction drawn in diagrams, and it rests on one piece of arithmetic: π/2 + π/2 = π. In the second half PQP
+      changes that arithmetic. In Spekkens’ toy theory phases add differently, the same pictures prove nothing, and the
+      theory is local. The difference between the two is a single group.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: the GHZ–Mermin toolkit</h2>
+    <p>This chapter needs no new tools. It uses ones from earlier chapters together. Open the tour workbook beside this page:</p>
+    <p><a class="demo-link" data-demo="pqp11-tour">Open “11.0 The GHZ–Mermin toolkit” ↗</a></p>
+    <ul>
+      <li><strong>Measuring in a circuit</strong> (Chapter 7). The circuit <em>Measure X, Y, Y</em> prepares the GHZ state,
+        turns each qubit’s measurement basis to X or Y (H; S† then H), and measures. The Numbers Editor lists the
+        probabilities of the classical outcomes, and the Amplitude Viewer can split the state by outcome. Every outcome
+        that occurs has an odd number of 1s.</li>
+      <li><strong>Doubled spiders with phases</strong> (Chapters 8–9). Select a red spider and tick
+        <span class="ui">Thick</span> to make it a quantum (doubled) spider. A white dot with a thick leg in and a thin
+        leg out is a measurement. Type a phase in the inspector as <code>π/2</code> or <code>pi/2</code>. A LaTeX
+        fraction such as <code>\frac{\pi}{2}</code> is not read as a phase; it is taken as a symbol.</li>
+      <li><strong>Phase arithmetic by fusion</strong> (Chapter 9). Select two joined spiders of one colour and pick
+        <span class="ui">Fuse spiders</span>: their phases add, symbols too (α + β).</li>
+      <li><strong>Proof by contradiction with hypotheses checked by numbers</strong> (Chapter 4 introduced the form). In
+        Exercise 11.7 the supposition is about a symbolic state λ. A step that uses it is replayed as a rule. Every
+        other step is an ordinary equation, checked with numbers for random λ.</li>
+    </ul>
+    <figure class="qpp-figure" data-demo="pqp11-tour" data-diagram="A GHZ–Mermin scenario">
+      <figcaption>PQP’s GHZ–Mermin scenario (§11.1.2): the doubled GHZ spider, a phase on each leg (the setting), and a
+        measurement (white dot) on each.</figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-11-1" data-nav="Non-locality">Quantum non-locality <small>(PQP §11.1)</small></h2>
+    <p>PQP begins with two habits of classical thinking. <strong>Realism</strong> says that what a measurement reveals
+      was already there before it was made. <strong>Locality</strong> says that nothing done here can instantly change
+      something far away (p. 714–715). Quantum theory is not a local-realistic theory. That failure is what PQP calls
+      <em>quantum non-locality</em>.</p>
+    <p><strong>Refinements</strong> (§11.1.1). Nothing stops us from adding extra variables to quantum theory that fix
+      every outcome in advance, as long as the predictions stay the same. PQP calls such a theory a
+      <em>refinement</em>: a hidden-variable or ontological model. De Broglie–Bohm theory is one, and it is not local. To
+      fit relativity, a refinement’s variables should travel no faster than light. Then correlations between distant
+      systems must come from a common cause in their past (p. 716).</p>
+    <p>Correlations alone don’t rule this out. Measure the two halves of a Bell state with opposite phases α and −α:
+      the phases fuse away and the two outcomes always agree (pp. 716–717). But two coins printed alike in advance do the
+      same, so a classical process could produce this too. The argument needs <em>several</em> choices of measurement on
+      one state.</p>
+    <figure class="qpp-figure" data-demo="pqp11-nonlocality" data-proof="Perfect correlations (§11.1.1)">
+      <figcaption>A Bell state measured with phases α and −α (PQP pp. 716–717). The phases fuse to 0, and the outcomes
+        are perfectly correlated: a thin cup.</figcaption>
+    </figure>
+
+    <h3>GHZ–Mermin scenarios <small>(§11.1.2)</small></h3>
+    <p>PQP takes a three-party GHZ state, drawn as a <em>grey</em> spider (red in the Playground), and measures each leg
+      after a phase: α, β, γ. Phase fusion and strong complementarity give a striking result: only the sum
+      α + β + γ matters. The outcomes are a parity spider fed by the phase state α + β + γ (equation (10.61), p. 707). When
+      the sum is 0 or π, that phase state is in the classical subgroup (10.69). The outcomes then have definite parity:
+      always an even number of 1s for 0, always odd for π (p. 718; parity maps are §9.3.5).</p>
+    <figure class="qpp-figure" data-demo="pqp11-nonlocality" data-proof="Scenario ZZZ is even (p. 718)">
+      <figcaption>All three settings Z (phase 0): the phases fuse, and the outcomes are the even-parity state.</figcaption>
+    </figure>
+    <p>PQP calls phase 0 the Z-measurement and π/2 the Y-measurement (p. 718). Four scenarios are chosen. ZZZ has phase sum
+      0, so its parity is even. ZYY, YZY and YYZ each have phase sum π, so their parity is odd (the table on p. 719). Their
+      <strong>overall parity</strong> joins all twelve outcomes in one parity spider. Substituting each scenario’s parity
+      and fusing gives 0 + π + π + π = π: odd (Exercise 11.3).</p>
+    <figure class="qpp-figure" data-demo="pqp11-nonlocality" data-diagram="The overall parity (p. 719)">
+      <figcaption>The overall parity of the four scenarios ZZZ, ZYY, YZY, YYZ: twelve outcomes into one parity
+        spider.</figcaption>
+    </figure>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: GHZ–Mermin</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>the grey (red) spider with three legs, doubled</td><td>$\tfrac{1}{\sqrt2}(|{+}{+}{+}\rangle + |{-}{-}{-}\rangle)$; with H on every wire, $\tfrac{1}{\sqrt2}(|000\rangle + |111\rangle)$</td>
+            <td class="source">The GHZ state <a class="cite" data-key="greenberger1990"></a>. PQP draws it in the grey basis and measures in white. Colour change (Chapter 9) turns this into the usual GHZ state measured in X and Y.</td></tr>
+          <tr><td>settings: phase 0 (“Z”), π/2 (“Y”), then white measurement</td><td>measuring X or Y on $|000\rangle + |111\rangle$</td>
+            <td class="source">PQP p. 718. The Playground checks this match: compare Exercises 11.2 and 11.4.</td></tr>
+          <tr><td>ZZZ even; ZYY, YZY, YYZ odd</td><td>$XXX|GHZ\rangle = +|GHZ\rangle$; $XYY$, $YXY$, $YYX$ give $-|GHZ\rangle$</td>
+            <td class="source">Mermin’s form of the argument <a class="cite" data-key="mermin1990"></a>. Outcome ±1 corresponds to bit 0/1, and a product of ±1’s to the parity of bits.</td></tr>
+          <tr><td>each value used twice: complementarity disconnects</td><td>$y^2 = 1$ for a value $y = \pm1$</td>
+            <td class="source">The product of the three odd settings’ values is $x_A x_B x_C$, which must then be −1, but XXX gives +1 <a class="cite" data-key="mermin1990"></a>.</td></tr>
+          <tr><td>a local refinement</td><td>a local hidden-variable model</td>
+            <td class="source">Bell’s theorem <a class="cite" data-key="bell1964"></a>; GHZ’s “Bell’s theorem without inequalities” <a class="cite" data-key="greenberger1990"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-11-1-3" data-nav="Drawing a contradiction">Drawing a contradiction <small>(PQP §11.1.3)</small></h2>
+    <p>A local-realistic refinement must already “know” every outcome. Give each system two classical values: the
+      outcome it will show if measured in Z, and the one for Y. That makes six values: $z_A, y_A, z_B, y_B, z_C, y_C$
+      (11.1). In the Playground they are called a, p, b, q, c, r. A state of the model is a probability distribution λ over the six (11.2). In each
+      scenario, a system’s outcome is a <em>copy</em> of one of its own values, the same whatever the others measure.
+      Locality is exactly this.</p>
+    <figure class="qpp-figure" data-demo="pqp11-local" data-diagram="The scenarios of a local model">
+      <figcaption>The four scenarios in a local model: the six values copied (green) into each scenario’s parity (red).
+        The number 16 makes each red spider exactly XOR.</figcaption>
+    </figure>
+    <p>Since quantum theory predicts each scenario’s parity with certainty, every value of λ must reproduce them, so the
+      overall parity must be odd. Now draw the overall parity of the copied values. PQP calls the result the “locality
+      Spaghetti Monster”: every copy spider has exactly two legs into the parity spider. Complementarity (10.49) cuts each
+      such pair, and what remains is the even parity, for <em>every</em> λ (pp. 720–721). Even is not odd, so quantum
+      theory is non-local.</p>
+    <figure class="qpp-figure" data-demo="pqp11-local" data-diagram="The locality Spaghetti Monster">
+      <figcaption>The overall parity of a local model’s predetermined outcomes. Each value enters twice and cancels (Exercise 11.6).</figcaption>
+    </figure>
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: locality is a wiring</p>
+      <p>In the algebraic form of Mermin’s argument the key step is $y^2 = 1$, which is easy to miss. In the picture,
+        locality <em>is</em> the wiring: each outcome is a wire from one system’s own value. The contradiction comes from
+        counting legs. Every value has two legs into one parity, and two legs between complementary spiders cut. The
+        quantum side never has to be drawn this way. Its outcomes are not copies of anything, and only the phases
+        add.</p>
+    </div>
+    <p>Exercise 11.7 draws this as a proof by contradiction. The suppositions are that the local model’s scenario parities
+      are the quantum ones (H₁) and that λ is normalised (H₂). From these the proof reaches |1⟩ = |0⟩.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-11-2" data-nav="Spiders in relations">Quantum-like process theories <small>(PQP §11.2–11.2.1)</small></h2>
+    <p>To see what is special about a thing, compare it with its near relatives (§11.2). Many quantum features were
+      expressed with spiders alone. Read the same spider diagrams in another process theory and you can ask which
+      features survive there.</p>
+    <p><strong>Complementarity in relations</strong> (§11.2.1). In relations the two-element set has only one ONB, the
+      singletons (PQP recalls Example 5.6). Spiders, though, are not tied to ONBs there. Besides the copy spiders there is
+      a second colour: the <em>parity</em> spider, which relates bit strings with an even number of 1s. Relational XOR and
+      the three-system parity state $\{000, 011, 101, 110\}$ are examples (pp. 722–723). PQP Exercise 11.1 asks you to show
+      that they are spiders and strongly complementary.</p>
+    <p>The Playground cannot compute with relations, but it gets close. <em>Going beyond PQP:</em> the phase-free red
+      spider’s matrix has non-negative entries, and they are non-zero exactly where PQP’s relation holds. Since nothing
+      cancels among non-negative numbers, the non-zero pattern of a composite is the relational composite of the patterns.
+      So the phase-free spider equations you check here also hold for PQP’s relational spiders (Exercise 11.8).</p>
+    <figure class="qpp-figure" data-demo="pqp11-quantumlike" data-diagram="A red spider, 1 in, 2 out">
+      <figcaption>Open the demo and look at the Numbers Editor: the non-zero entries are the even-parity triples.</figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-11-2-2" data-nav="Spekkens’ toy theory">Spekkens’ toy theory and its phases <small>(PQP §11.2.2–11.2.5)</small></h2>
+    <p><strong>spek</strong> (§11.2.2). Take the four-element set IV = {1, 2, 3, 4}, and as states only the six two-element
+      subsets. They form three orthogonal pairs, which PQP arranges on a “spek sphere” like the six Clifford states on
+      the Bloch sphere (pp. 723–724). The processes are the permutations of IV, together with the {1, 2}-parity spiders,
+      which copy the spek-Z states (11.3). That is Definition 11.2. Proposition 11.3 describes Clifford maps the same way:
+      Z quantum spiders plus one-system Clifford unitaries. Remark 11.4 notes that the numbers differ, booleans against
+      positive reals, and that this can be adjusted.</p>
+    <p><strong>Phases in spek</strong> (§11.2.3). There are exactly two commutative groups with four elements. The
+      Clifford phases 0, π/2, π, −π/2 form $\mathbb{Z}_4$, addition mod 4 in disguise. spek’s phases are pairs (a, b) with
+      a, b ∈ {0, π}, added entry by entry: $\mathbb{Z}_2 \times \mathbb{Z}_2$ (pp. 729–730). With them spek gets phase
+      spiders, spider fusion and a Y-rule, which together make up the spek ZX-calculus of Definition 11.7. That calculus is
+      complete (Theorem 11.11, due to Backens and Nabi Duman <a class="cite" data-key="backens2015"></a>), and Theorem 11.12
+      concludes that the phase group is the <em>only</em> difference between Clifford maps and spek.</p>
+    <figure class="qpp-figure" data-demo="pqp11-quantumlike" data-proof="π/2 + π/2 = π">
+      <figcaption>In quantum theory two Y phases make π. In spek, (0, π) + (0, π) = (0, 0).</figcaption>
+    </figure>
+    <p><strong>Non-locality in spek?</strong> (§11.2.5). Replay the GHZ–Mermin scenarios with spek’s Y phase (0, π).
+      Every pair of (0, π)’s cancels, so the overall parity is (0, 0): even. That is what a local model predicts, and
+      the contradiction disappears (pp. 735–736). No other choice of measurements helps either, because spek is local by
+      construction. Its states are <em>epistemic</em>: knowledge about which of four boxes Dave is hiding in. The box
+      itself, the <em>ontic</em> state, is a local hidden variable (pp. 736–737). This is Spekkens’ toy theory
+      <a class="cite" data-key="spekkens2007"></a>, recast as a process theory. The phase-group explanation is due to
+      Coecke, Edwards and Spekkens <a class="cite" data-key="coecke2011phase"></a>.</p>
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: one group decides</p>
+      <p>The GHZ–Mermin pictures are drawn the same way in both theories. The only thing that changes is the result of
+        adding phases. Non-locality comes down to whether some phase y has y + y = π, an element of order 4. Seen
+        through the picture, one of the most debated facts in physics depends on a single property of a four-element
+        group (PQP §11.3, point 5).</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 11 · Quantum foundations ▸ Exercises</span>.
+      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it.</p>
+
+    <section class="exercise" data-exercise="pqp11-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Start with the X state that goes into the H box: colour change turns the pair into a green state.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A red input state fused into a CNOT’s red spider leaves a red spider with one leg in and one out, and no phase.
+          What is that?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Put the three gates in the same new column, after the second CNOT.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c): S† then H turns the Y basis into the Z basis, so the measurement after it reads Y.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (d): what is $y_B \cdot y_B$ when $y_B = \pm 1$?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Select the big spider and one phase state, then pick Fuse spiders. Repeat.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Phases are added modulo 2π.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Thick spiders fuse with thick spiders, just as thin ones do.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): select the phase spider on a leg and type the phase in the inspector. Check the label preview shows π/2,
+          not a symbol.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The parity is odd when the four phases add up to π.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For the last question, count how many times each of the eight values appears across the four scenarios, and add
+          the quantum parities.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Fuse the top spider with the first scenario’s spider, then with the second. Now one green spider has two wires
+          into the top one: select both and pick Disconnect.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Disconnect as soon as you can. Fusing everything first makes a spider with twelve legs, which the checker is
+          slow with.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>At the end a red spider with one output and no phase is √2|0⟩. Collect all the numbers in one hand-made step
+          named “Work out the numbers”.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>An overall parity of 0, 1, 1, 1 is a red spider with four inputs, fed by the states 0, 1, 1, 1, times 2√2. Draw it as
+          the next step by hand.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>After H₁ ← the step is the Spaghetti Monster on λ. You proved in Exercise 11.6 what it equals for every input, so
+          one step checked with numbers is enough.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>The last step uses H₂: select λ together with the six green spiders below it.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Add a red spider and set its legs in the inspector. Leave the phase empty.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c): select the green and the red spider together.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>After three fusions you have one spider with phase 2π. What is a phase-free spider with one leg in and one out?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): a witness’s steps must be concrete, and its relation ≠.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp11-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Fuse each scenario’s three phases first, then the four results into the top spider.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>In spek, add (a, b) entry by entry, with π + π = 0.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Realism, locality; a refinement adds hidden variables</td><td>§11.1, §11.1.1</td><td>Six predetermined values, copied</td></tr>
+        <tr><td>Measured GHZ: only α + β + γ matters</td><td>§11.1.2, (10.61)</td><td>Fuse thick spiders</td></tr>
+        <tr><td>Sum 0 or π: definite parity</td><td>(10.69), p. 718</td><td>Dirac check of the outcome distribution</td></tr>
+        <tr><td>Scenarios ZZZ, ZYY, YZY, YYZ; overall parity odd</td><td>p. 719</td><td>Fusion: 0 + π + π + π = π</td></tr>
+        <tr><td>A local model’s overall parity is even</td><td>(11.1), (11.2), p. 720–721, (10.49)</td><td>Fuse, then Disconnect</td></tr>
+        <tr><td>Even ≠ odd: quantum theory is non-local</td><td>§11.1.3</td><td>A proof by contradiction</td></tr>
+        <tr><td>Two colours of spiders in relations</td><td>§11.2.1, Exercise 11.1</td><td>Non-zero entries of the red spider</td></tr>
+        <tr><td>spek: a sub-theory of relations</td><td>Def. 11.2, Prop. 11.3</td><td>Questions</td></tr>
+        <tr><td>Phase groups Z₄ and Z₂ × Z₂; the only difference</td><td>§11.2.3, Thm 11.12</td><td>π/2 has order 4</td></tr>
+        <tr><td>No GHZ contradiction in spek</td><td>§11.2.5</td><td>Overall parity 6y</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

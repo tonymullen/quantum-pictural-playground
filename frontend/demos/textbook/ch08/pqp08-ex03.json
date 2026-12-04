@@ -1,0 +1,460 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "8.3 Decoherence",
+ "description": "Encoding then measuring is nothing (8.58); measuring then encoding, decoherence, is a projector but not the identity.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 3,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-964",
+   "data": {
+    "name": "Encode, then measure step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-160",
+    "nodes": [
+     {
+      "id": "node-3583",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 270,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-3584",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 170,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2317",
+      "fromNodeId": "node-3583",
+      "fromPort": 0,
+      "toNodeId": "node-3584",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-966",
+   "data": {
+    "name": "Encode, then measure step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-160",
+    "nodes": [
+     {
+      "id": "node-3586",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-968",
+   "data": {
+    "name": "Decoherence is a projector step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-161",
+    "nodes": [
+     {
+      "id": "node-3589",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-3590",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 170,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2319",
+      "fromNodeId": "node-3589",
+      "fromPort": 0,
+      "toNodeId": "node-3590",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-970",
+   "data": {
+    "name": "Decoherence is a projector step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-161",
+    "nodes": [
+     {
+      "id": "node-3592",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-972",
+   "data": {
+    "name": "Decoherence is not the identity step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-162",
+    "nodes": [
+     {
+      "id": "node-3594",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-973",
+   "data": {
+    "name": "Decohered |+⟩",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-160",
+   "data": {
+    "name": "Encode, then measure",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-964",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-966",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-161",
+   "data": {
+    "name": "Decoherence is a projector",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-968",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-970",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-162",
+   "data": {
+    "name": "Decoherence is not the identity",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-972",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "witness",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-972",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-160",
+       "selected": 0
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-973",
+         "orientation": "pqp"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-973",
+         "stateView": "density"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp08-ex03",
+  "chapter": 8,
+  "number": "8.3",
+  "title": "Decoherence",
+  "level": 1,
+  "statement": "PQP Definition 8.61: **decoherence** is measuring, then encoding. Measuring and encoding are white dots, so decoherence is one white dot with a thick input and a thick output (8.63). In the other order, encoding then measuring is a plain classical wire (Prop. 8.58, (8.58)).\n\n- (a) Prove (8.58) in the proof **Encode, then measure**.\n- (b) Prove PQP Lemma 8.63 in **Decoherence is a projector**: decoherence twice is decoherence once.\n- (c) In the proof **Decoherence is not the identity**, add D₂, a thick wire, with ≠.\n- (d) In the diagram **Decohered |+⟩**, feed the thick state |+⟩ into decoherence. Look at it in the Numbers Editor, as a density matrix and on the Bloch ball, and answer the question below (PQP Exercise 8.65).",
+  "done": "The three proofs are solved, “Decohered |+⟩” is built, and the question answered.",
+  "book": "textbook/ch08.html#ex-8-3",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Encode, then measure",
+    "label": "(a) Encoding, then measuring, is a classical wire"
+   },
+   {
+    "kind": "goal",
+    "proof": "Decoherence is a projector",
+    "label": "(b) Decoherence twice is decoherence once"
+   },
+   {
+    "kind": "goal",
+    "proof": "Decoherence is not the identity",
+    "label": "(c) Decoherence is not the thick wire: a counterexample"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Decohered |+⟩",
+    "equals": "\\frac{1}{2}(|0\\rangle\\langle 0| + |1\\rangle\\langle 1|)",
+    "nodes": {
+     "state": [
+      "+"
+     ],
+     "dot": [
+      ""
+     ]
+    },
+    "label": "(d) “Decohered |+⟩” is |+⟩ through decoherence"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(d) What decoherence does to a density matrix",
+    "question": "What does decoherence do to the density matrix of a state, written in its basis?",
+    "options": [
+     "Nothing: it is causal, so it keeps the state.",
+     "It keeps the diagonal (the outcome probabilities) and sets every off-diagonal entry to 0.",
+     "It replaces the state by the maximally mixed state, whatever it was.",
+     "It transposes the matrix."
+    ],
+    "answer": 1,
+    "explain": "PQP §8.3.2: measuring keeps only ρᵢᵢ = P(i|ρ), and encoding puts them back on the diagonal. On the Bloch ball, every state drops onto the axis through |0⟩ and |1⟩ (8.65). |+⟩ has no Z component, so it lands in the centre.",
+    "why": [
+     "Causal means it preserves the trace (discarding), not that it does nothing: (c) shows it changes states.",
+     null,
+     "That is true of |+⟩ only; |0⟩ decoheres to itself.",
+     "Transposing is a different map; check it on |+⟩ with a phase."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

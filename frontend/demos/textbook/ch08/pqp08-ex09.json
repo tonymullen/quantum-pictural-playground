@@ -1,0 +1,783 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "8.9 Which spiders are causal?",
+ "description": "Causal cq-maps compose (a strict proof); a white dot is causal exactly when it has one input (Exercise 8.38).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 3,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1045",
+   "data": {
+    "name": "Causal cq-maps compose H1 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-176",
+    "nodes": [
+     {
+      "id": "node-4121",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 300,
+      "label": "Φ",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-4122",
+      "typeKey": "discard",
+      "x": 188,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4123",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2695",
+      "fromNodeId": "node-4121",
+      "fromPort": 0,
+      "toNodeId": "node-4122",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2696",
+      "fromNodeId": "node-4121",
+      "fromPort": 1,
+      "toNodeId": "node-4123",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1046",
+   "data": {
+    "name": "Causal cq-maps compose H1 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-176",
+    "nodes": [
+     {
+      "id": "node-4124",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1049",
+   "data": {
+    "name": "Causal cq-maps compose H2 left",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-176",
+    "nodes": [
+     {
+      "id": "node-4128",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 300,
+      "label": "Ψ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-4129",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2698",
+      "fromNodeId": "node-4128",
+      "fromPort": 0,
+      "toNodeId": "node-4129",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1050",
+   "data": {
+    "name": "Causal cq-maps compose H2 right",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-176",
+    "nodes": [
+     {
+      "id": "node-4130",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 250,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1052",
+   "data": {
+    "name": "Causal cq-maps compose step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-176",
+    "nodes": [
+     {
+      "id": "node-4135",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 330,
+      "label": "Φ",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-4136",
+      "typeKey": "morphism",
+      "x": 188,
+      "y": 220,
+      "label": "Ψ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-4137",
+      "typeKey": "discard",
+      "x": 188,
+      "y": 130,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4138",
+      "typeKey": "dot",
+      "x": 250,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2702",
+      "fromNodeId": "node-4135",
+      "fromPort": 0,
+      "toNodeId": "node-4136",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2703",
+      "fromNodeId": "node-4136",
+      "fromPort": 0,
+      "toNodeId": "node-4137",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2704",
+      "fromNodeId": "node-4135",
+      "fromPort": 1,
+      "toNodeId": "node-4138",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1054",
+   "data": {
+    "name": "Causal cq-maps compose step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-176",
+    "nodes": [
+     {
+      "id": "node-4140",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1056",
+   "data": {
+    "name": "A causal bastard spider step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-177",
+    "nodes": [
+     {
+      "id": "node-4144",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        true,
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-4145",
+      "typeKey": "discard",
+      "x": 180,
+      "y": 180,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4146",
+      "typeKey": "discard",
+      "x": 220,
+      "y": 180,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2707",
+      "fromNodeId": "node-4144",
+      "fromPort": 0,
+      "toNodeId": "node-4145",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2708",
+      "fromNodeId": "node-4144",
+      "fromPort": 1,
+      "toNodeId": "node-4146",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1058",
+   "data": {
+    "name": "A causal bastard spider step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-177",
+    "nodes": [
+     {
+      "id": "node-4148",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1060",
+   "data": {
+    "name": "A spider that is not causal step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-178",
+    "nodes": [
+     {
+      "id": "node-4151",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true,
+        true
+       ],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-4152",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 180,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2710",
+      "fromNodeId": "node-4151",
+      "fromPort": 0,
+      "toNodeId": "node-4152",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-176",
+   "data": {
+    "name": "Causal cq-maps compose",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1052",
+      "relation": "=",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1054",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "equation",
+    "strict": true,
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-1052",
+        "relation": "=",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-1054",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "hypotheses": [
+     {
+      "id": "H1",
+      "lhs": "doc-1045",
+      "rhs": "doc-1046",
+      "relation": "=",
+      "given": true
+     },
+     {
+      "id": "H2",
+      "lhs": "doc-1049",
+      "rhs": "doc-1050",
+      "relation": "=",
+      "given": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-177",
+   "data": {
+    "name": "A causal bastard spider",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1056",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1058",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-178",
+   "data": {
+    "name": "A spider that is not causal",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1060",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "witness",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-1060",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-176",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp08-ex09",
+  "chapter": 8,
+  "number": "8.9",
+  "title": "Which spiders are causal?",
+  "level": 3,
+  "statement": "PQP Definition 8.8: a cq-map is **causal** when discarding its quantum outputs and deleting its classical ones is the same as discarding and deleting its inputs. Deleting is a white dot with one thin leg, and discarding a white dot with one thick leg (8.70), so for spiders causality is a question of fusion. PQP Exercise 8.38 asks which spiders are causal.\n\n- (a) PQP shows (p. 466) that causal cq-maps compose to causal ones. Prove it in **Causal cq-maps compose**. It is *strict*: it holds in every process theory, so its only rules are the hypotheses H₁ and H₂ (Φ and Ψ are causal): select the pieces that are one side of a hypothesis, then Use H₁ →.\n- (b) Prove that the white dot with one thick input and two thick outputs is causal, in **A causal bastard spider**.\n- (c) The white dot with two thick inputs and one thick output is not. In **A spider that is not causal**, D₁ is that dot with its output discarded: add D₂, the two inputs discarded, with ≠.\n- (d) Answer the questions below. *Adapted from PQP Exercise 8.38.*",
+  "done": "The three proofs are solved and the questions answered.",
+  "book": "textbook/ch08.html#ex-8-9",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Causal cq-maps compose",
+    "label": "(a) Causal cq-maps compose (strict)"
+   },
+   {
+    "kind": "goal",
+    "proof": "A causal bastard spider",
+    "label": "(b) The dot with one thick input and two thick outputs is causal"
+   },
+   {
+    "kind": "goal",
+    "proof": "A spider that is not causal",
+    "label": "(c) The dot with two thick inputs is not causal: a counterexample"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(d) Which are causal",
+    "question": "Tick every white dot below that is causal as it stands.",
+    "options": [
+     "measure: one thick input, one thin output",
+     "encode: one thin input, one thick output",
+     "decoherence: one thick input, one thick output",
+     "two thick inputs, one thick output",
+     "no inputs, one thick output (the encoded uniform state)",
+     "one thick input, two thin outputs"
+    ],
+    "answer": [
+     0,
+     1,
+     2,
+     5
+    ],
+    "explain": "Discarding or deleting every output of a single white dot fuses into one dot on its inputs alone. That is the discard (or delete) of the inputs exactly when there is one input.",
+    "why": [
+     null,
+     null,
+     null,
+     "Fuse the discard into it: you get one dot joining two inputs, a comparison, not two discards.",
+     "Discarding its output gives the dot with no legs, the number 2, not 1.",
+     null
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(d) Normalising",
+    "question": "Which white dots can be made causal by multiplying by a number?",
+    "options": [
+     "All of them.",
+     "Those with one input are causal already; those with no inputs become causal times 1/D; those with two or more inputs cannot be fixed by any number.",
+     "None of the non-causal ones.",
+     "Only those with no thin legs."
+    ],
+    "answer": 1,
+    "explain": "With no inputs, discarding the outputs gives the spider with no legs, D; dividing by D fixes it. With two inputs the result is a connected comparison of the inputs, which is 0 on |i⟩|j⟩ for i ≠ j while the discards give 1: no number helps (PQP Exercise 8.38).",
+    "why": [
+     "Try the comparison on two different basis states.",
+     null,
+     "The normalised uniform state is causal.",
+     "Thin or thick legs make no difference to the count."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p3",
+    "label": "(d) Quantum and bastard spiders",
+    "question": "The thick green spider (phase 0) with one input and one output, and the white dot with one thick input and one thick output: what are they?",
+    "options": [
+     "Both the thick wire.",
+     "Both decoherence.",
+     "The green one is a quantum spider (a doubled spider), the thick wire; the white one is a bastard spider, decoherence (Def. 8.71).",
+     "The green one is decoherence and the white one the wire."
+    ],
+    "answer": 2,
+    "explain": "A quantum spider is a doubled spider: two dots, one per copy. A bastard spider is a single dot with some legs read in pairs, so it joins the two copies: that is what makes it classical.",
+    "why": [
+     "Exercise 8.3 (c) shows the white one is not the wire.",
+     "A doubled spider with two legs is the doubled wire (8.39).",
+     null,
+     "The other way round."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

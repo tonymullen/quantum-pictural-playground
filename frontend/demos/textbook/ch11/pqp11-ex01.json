@@ -1,0 +1,614 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.1 GHZ is one spider",
+ "description": "The GHZ circuit’s diagram simplifies to a single green spider with three legs.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-155",
+   "data": {
+    "name": "GHZ",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1602",
+   "data": {
+    "name": "GHZ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-155",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-6327",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6328",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6329",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6330",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6331",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6332",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6333",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6334",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6335",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4302",
+      "fromNodeId": "node-6327",
+      "fromPort": 0,
+      "toNodeId": "node-6330",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4303",
+      "fromNodeId": "node-6330",
+      "fromPort": 0,
+      "toNodeId": "node-6331",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4304",
+      "fromNodeId": "node-6328",
+      "fromPort": 0,
+      "toNodeId": "node-6332",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4305",
+      "fromNodeId": "node-6331",
+      "fromPort": 1,
+      "toNodeId": "node-6332",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4306",
+      "fromNodeId": "node-6332",
+      "fromPort": 0,
+      "toNodeId": "node-6333",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4307",
+      "fromNodeId": "node-6329",
+      "fromPort": 0,
+      "toNodeId": "node-6334",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4308",
+      "fromNodeId": "node-6333",
+      "fromPort": 1,
+      "toNodeId": "node-6334",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1605",
+   "data": {
+    "name": "GHZ is a spider step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-284",
+    "nodes": [
+     {
+      "id": "node-6345",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6346",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6347",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6348",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6349",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6350",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6351",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6352",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6353",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4316",
+      "fromNodeId": "node-6345",
+      "fromPort": 0,
+      "toNodeId": "node-6348",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4317",
+      "fromNodeId": "node-6348",
+      "fromPort": 0,
+      "toNodeId": "node-6349",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4318",
+      "fromNodeId": "node-6346",
+      "fromPort": 0,
+      "toNodeId": "node-6350",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4319",
+      "fromNodeId": "node-6349",
+      "fromPort": 1,
+      "toNodeId": "node-6350",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4320",
+      "fromNodeId": "node-6350",
+      "fromPort": 0,
+      "toNodeId": "node-6351",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4321",
+      "fromNodeId": "node-6347",
+      "fromPort": 0,
+      "toNodeId": "node-6352",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4322",
+      "fromNodeId": "node-6351",
+      "fromPort": 1,
+      "toNodeId": "node-6352",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1607",
+   "data": {
+    "name": "GHZ is a spider step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-284",
+    "nodes": [
+     {
+      "id": "node-6356",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6357",
+      "typeKey": "scalar",
+      "x": 320,
+      "y": 220,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-284",
+   "data": {
+    "name": "GHZ is a spider",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1605",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1607",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-155"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-284",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp11-ex01",
+  "chapter": 11,
+  "number": "11.1",
+  "title": "GHZ is one spider",
+  "level": 1,
+  "statement": "The circuit **GHZ** (H on the top wire, then two CNOTs, on |000⟩) prepares the GHZ state $\\tfrac{1}{\\sqrt2}(|000\\rangle + |111\\rangle)$, on which PQP §11.1.2 builds its argument. Chapter 9 drew each CNOT as a green and a red spider.\n\n- (a) In the proof **GHZ is a spider**, simplify the circuit’s diagram to one green spider with three outputs and the number 1/√2. Select pieces and use the rewrites (colour change, fuse, remove identity); each rewrite adds the number it needs.\n- (b) Answer the question below.",
+  "done": "The proof is solved.",
+  "book": "textbook/ch11.html#ex-11-1",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "GHZ is a spider",
+    "label": "(a) The circuit’s diagram is one spider: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) What a spider with three legs says",
+    "question": "Read the GHZ state as a green spider with three outputs. What does that picture tell you at once?",
+    "options": [
+     "The three qubits are in a product state.",
+     "Measured in the Z basis, the three outcomes are always equal: a spider copies a basis state onto all its legs.",
+     "Measured in the Z basis, the outcomes are independent coin flips.",
+     "The state is the same as three Bell pairs."
+    ],
+    "answer": 1,
+    "explain": "A Z basis effect on one leg copies through the spider to the others (the copy rule): 0 on one leg forces 0 on all, and likewise 1.",
+    "why": [
+     "A product state would be three separate states; the spider connects all three legs.",
+     null,
+     "The legs are joined by one spider: they are perfectly correlated, not independent.",
+     "Three qubits cannot hold three Bell pairs (six qubits)."
+    ]
+   }
+  ]
+ }
+}

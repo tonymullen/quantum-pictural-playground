@@ -1,0 +1,209 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.9 Naimark dilation",
+ "description": "The coin-toss POVM of this chapter’s Exercise 7.7 (not a PQP exercise) as a helper qubit, a controlled H and an ONB measurement of both (Thm 7.31).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-91",
+   "data": {
+    "name": "Naimark dilation",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-767",
+   "data": {
+    "name": "Naimark dilation · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-91",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3085",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3086",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3087",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-91"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-91"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-91",
+         "autoGenerate": false
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp07-ex09",
+  "chapter": 7,
+  "number": "7.9",
+  "title": "Naimark dilation",
+  "level": 3,
+  "statement": "PQP Theorem 7.31 (Naimark dilation): every POVM measurement is an isometry followed by an ONB measurement. Lemma 7.30 builds the isometry as $U = \\sum_i |i\\rangle \\otimes f_i$, and Remark 7.32 says this is the one thing to remember from §7.3: all the probabilities of any process come from an isometry and an ONB measurement.\n\n- (a) Realise the POVM of this chapter’s Exercise 7.7 (not a PQP exercise) in the circuit **Naimark dilation**. q0 is the system (its input is open); q1 is the coin. Start q1 in |+⟩, apply H to q0 controlled by q1, then measure both. (Preparing q1 and applying the controlled H is the isometry.) Check with the Numbers Editor that, on any input state you choose for q0, the four outcome probabilities are those of ½0̂, ½1̂, ½+̂, ½−̂ — then set q0’s input back to open.\n- (b) and (c): answer the questions below.\n- (d) PQP Theorem 7.33 (Ozawa dilation) adds a discarded output, for processes whose branches are not pure. Prove it, following PQP Exercise 7.34: combine Theorem 7.31 with Stinespring dilation (Chapter 6).",
+  "done": "The circuit is the four-outcome POVM, and both questions are answered.",
+  "book": "textbook/ch07.html#ex-7-9",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Naimark dilation",
+    "equals": "\\rho \\mapsto \\frac{1}{2}|00\\rangle\\langle 0|\\rho|0\\rangle\\langle 00| + \\frac{1}{2}|01\\rangle\\langle +|\\rho|+\\rangle\\langle 01| + \\frac{1}{2}|10\\rangle\\langle 1|\\rho|1\\rangle\\langle 10| + \\frac{1}{2}|11\\rangle\\langle -|\\rho|-\\rangle\\langle 11|",
+    "label": "(a) “Naimark dilation” measures the four-outcome POVM, q0 open"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(b) Which outcome is which",
+    "question": "The outcomes are pairs (q0, q1). Which pair is the branch ½+̂, with E₊ = ½|+⟩⟨+|?",
+    "options": [
+     "(0, 0)",
+     "(1, 0)",
+     "(0, 1)",
+     "(1, 1)"
+    ],
+    "answer": 2,
+    "explain": "q1 = 1 means the coin chose the X basis (the controlled H ran), and then q0’s outcome 0 is |+⟩.",
+    "why": [
+     "With q1 = 0 no H runs: (0, 0) is ½0̂.",
+     "With q1 = 0 no H runs: (1, 0) is ½1̂.",
+     null,
+     "(1, 1) is ½−̂."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) Why an isometry",
+    "question": "Lemma 7.30: why is U = Σᵢ |i⟩ ⊗ fᵢ an isometry (U†U = 1)?",
+    "options": [
+     "Because every fᵢ is unitary.",
+     "Because the |i⟩ are orthonormal, so U†U = Σᵢ fᵢ†fᵢ = Σᵢ Eᵢ, and that is 1 exactly because the POVM is causal (7.27).",
+     "Because isometries are closed under sums.",
+     "Because the fᵢ are projectors."
+    ],
+    "answer": 1,
+    "explain": "Causality of the measurement and the isometry condition are the same equation, read two ways.",
+    "why": [
+     "Here fᵢ = (1/√2)⟨i|H^c is an effect, not a unitary.",
+     null,
+     "Sums of isometries are not isometries in general (1 + 1 = 2).",
+     "They are not: Eᵢ = ½|+⟩⟨+| is not a projector (Exercise 7.7)."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(d) Ozawa dilation"
+  ]
+ }
+}

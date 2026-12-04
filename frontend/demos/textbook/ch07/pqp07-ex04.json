@@ -1,0 +1,617 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.4 Backaction",
+ "description": "Measure half of a Bell pair: the other half becomes the effect seen (Def. 7.12), in a circuit and as a proof.",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-81",
+   "data": {
+    "name": "Bell pair, Z measured",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-82",
+   "data": {
+    "name": "Bell pair, X measured",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-716",
+   "data": {
+    "name": "Bell pair, Z measured · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-81",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2830",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2831",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2832",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2833",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2834",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2835",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1902",
+      "fromNodeId": "node-2830",
+      "fromPort": 0,
+      "toNodeId": "node-2832",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1903",
+      "fromNodeId": "node-2832",
+      "fromPort": 0,
+      "toNodeId": "node-2833",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1904",
+      "fromNodeId": "node-2831",
+      "fromPort": 0,
+      "toNodeId": "node-2834",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1905",
+      "fromNodeId": "node-2833",
+      "fromPort": 1,
+      "toNodeId": "node-2834",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-717",
+   "data": {
+    "name": "Bell pair, X measured · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-82",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2836",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2837",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2838",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2839",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2840",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2841",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1906",
+      "fromNodeId": "node-2836",
+      "fromPort": 0,
+      "toNodeId": "node-2838",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1907",
+      "fromNodeId": "node-2838",
+      "fromPort": 0,
+      "toNodeId": "node-2839",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1908",
+      "fromNodeId": "node-2837",
+      "fromPort": 0,
+      "toNodeId": "node-2840",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1909",
+      "fromNodeId": "node-2839",
+      "fromPort": 1,
+      "toNodeId": "node-2840",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-719",
+   "data": {
+    "name": "Backaction: branch i step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-114",
+    "nodes": [
+     {
+      "id": "node-2844",
+      "typeKey": "cup",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2845",
+      "typeKey": "effect",
+      "x": 170,
+      "y": 190,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1911",
+      "fromNodeId": "node-2844",
+      "fromPort": 0,
+      "toNodeId": "node-2845",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-721",
+   "data": {
+    "name": "Backaction: branch i step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-114",
+    "nodes": [
+     {
+      "id": "node-2847",
+      "typeKey": "state",
+      "x": 230,
+      "y": 240,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-114",
+   "data": {
+    "name": "Backaction: branch i",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-719",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-721",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    },
+    "form": "equation",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-719",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-721",
+        "relation": "=",
+        "note": "",
+        "source": null
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "forAll": [
+     "i"
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-81"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Amplitude Viewer",
+        "state": {
+         "docId": "circ-81",
+         "split": true
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-114",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp07-ex04",
+  "chapter": 7,
+  "number": "7.4",
+  "title": "Backaction",
+  "level": 2,
+  "statement": "PQP §7.2.1: when Aleks measures his half of a Bell pair, Bob’s half instantly becomes the state matching the effect Aleks’s outcome was. PQP calls this instant change **backaction** (Def. 7.12).\n\n- (a) The circuits **Bell pair, Z measured** and **Bell pair, X measured** prepare a Bell pair on q0 (Aleks) and q1 (Bob). In the first, measure q0. In the second, measure q0 in the X basis (Proposition 7.4). Open the Amplitude Viewer with **Split by outcome**: which state does Bob hold after each outcome?\n- (b) Prove the backaction of one branch in the proof **Backaction: branch i**: the doubled effect i on the left leg of the doubled cup (the Bell state, unnormalised) is the doubled state i, for every i.\n- (c) and (d): answer the questions below.",
+  "done": "Both circuits measure as asked, the proof is solved, and both questions are answered.",
+  "book": "textbook/ch07.html#ex-7-4",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Bell pair, Z measured",
+    "equals": "\\frac{1}{2}|0\\rangle\\langle 0| \\otimes |0\\rangle\\langle 0| + \\frac{1}{2}|1\\rangle\\langle 1| \\otimes |1\\rangle\\langle 1|",
+    "label": "(a) “Bell pair, Z measured”: outcome i leaves Bob with |i⟩"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Bell pair, X measured",
+    "equals": "\\frac{1}{2}|0\\rangle\\langle 0| \\otimes |+\\rangle\\langle +| + \\frac{1}{2}|1\\rangle\\langle 1| \\otimes |-\\rangle\\langle -|",
+    "label": "(a) “Bell pair, X measured”: outcomes 0 and 1 leave Bob with |+⟩ and |−⟩"
+   },
+   {
+    "kind": "goal",
+    "proof": "Backaction: branch i",
+    "label": "(b) The backaction of branch i: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) Can Bob tell?",
+    "question": "Aleks chooses to measure in the Z basis or the X basis. Bob does not know the outcome. Can Bob tell, from his qubit alone, which basis Aleks chose?",
+    "options": [
+     "Yes: his qubit is |0⟩ or |1⟩ after a Z measurement and |+⟩ or |−⟩ after an X one.",
+     "Yes, but only if he measures in the same basis.",
+     "No: without the outcome, Bob’s qubit is ½|0⟩⟨0| + ½|1⟩⟨1| = ½|+⟩⟨+| + ½|−⟩⟨−| = ½ · 1 either way, so backaction cannot be used to signal (PQP §6.3.2).",
+     "No, because the measurement destroys Bob’s qubit too."
+    ],
+    "answer": 2,
+    "explain": "Averaged over Aleks’s outcomes, Bob holds the maximally mixed state whichever basis was used. Discard q0 in either circuit and compare.",
+    "why": [
+     "Those are Bob’s states for each outcome, but Bob does not know the outcome: average over it.",
+     "Measuring the maximally mixed state gives ½ and ½ in every basis.",
+     null,
+     "Aleks’s demolition measurement acts on q0 only; Bob’s qubit is still there."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(d) Envelopes",
+    "question": "PQP compares backaction with two sealed envelopes holding the same message: opening one tells you the other (p. 402). What is the difference PQP draws?",
+    "options": [
+     "There is none: backaction is only Bayesian updating.",
+     "With envelopes only our knowledge changes, not the message; in the standard view of quantum theory the state of Bob’s system itself changes, and non-locality (Chapter 11) rules out a local explanation by knowledge.",
+     "The envelopes can be used to signal faster than light, and the qubits cannot.",
+     "The qubits are perfectly correlated in one basis only, the envelopes in every basis."
+    ],
+    "answer": 1,
+    "explain": "PQP §7.2.1 (p. 402): classically, what changes is what we know; quantum mechanically, the pure state of the system itself changes.",
+    "why": [
+     "PQP draws a sharp difference: see p. 402.",
+     null,
+     "Neither can be used to signal.",
+     "The Bell pair is perfectly correlated in the X basis too, as (a) shows; but that is not the difference PQP draws."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

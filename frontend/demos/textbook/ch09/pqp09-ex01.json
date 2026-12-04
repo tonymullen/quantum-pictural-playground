@@ -1,0 +1,547 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.1 Phases add up",
+ "description": "Fuse Z spiders with symbolic phases α, β (Thm 9.15, Cor. 9.16); measuring wipes the phase out (Thm 9.11).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 3,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1255",
+   "data": {
+    "name": "α and β fuse step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-204",
+    "nodes": [
+     {
+      "id": "node-4754",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4755",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 260,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4756",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 160,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3127",
+      "fromNodeId": "node-4754",
+      "fromPort": 0,
+      "toNodeId": "node-4755",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3128",
+      "fromNodeId": "node-4755",
+      "fromPort": 1,
+      "toNodeId": "node-4756",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1257",
+   "data": {
+    "name": "α and β fuse step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-204",
+    "nodes": [
+     {
+      "id": "node-4759",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4760",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 230,
+      "label": "α+β",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3130",
+      "fromNodeId": "node-4759",
+      "fromPort": 0,
+      "toNodeId": "node-4760",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1259",
+   "data": {
+    "name": "α, β and −α make β step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-205",
+    "nodes": [
+     {
+      "id": "node-4765",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4766",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4767",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4768",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 120,
+      "label": "-α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3134",
+      "fromNodeId": "node-4765",
+      "fromPort": 0,
+      "toNodeId": "node-4766",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3135",
+      "fromNodeId": "node-4766",
+      "fromPort": 0,
+      "toNodeId": "node-4767",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3136",
+      "fromNodeId": "node-4767",
+      "fromPort": 0,
+      "toNodeId": "node-4768",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1261",
+   "data": {
+    "name": "α, β and −α make β step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-205",
+    "nodes": [
+     {
+      "id": "node-4771",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4772",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3138",
+      "fromNodeId": "node-4771",
+      "fromPort": 0,
+      "toNodeId": "node-4772",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1263",
+   "data": {
+    "name": "Measuring kills the phase step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-206",
+    "nodes": [
+     {
+      "id": "node-4776",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 340,
+      "label": "α",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4777",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 260,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4778",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 170,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3141",
+      "fromNodeId": "node-4776",
+      "fromPort": 0,
+      "toNodeId": "node-4777",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3142",
+      "fromNodeId": "node-4777",
+      "fromPort": 0,
+      "toNodeId": "node-4778",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1265",
+   "data": {
+    "name": "Measuring kills the phase step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-206",
+    "nodes": [
+     {
+      "id": "node-4780",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-204",
+   "data": {
+    "name": "α and β fuse",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1255",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1257",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-205",
+   "data": {
+    "name": "α, β and −α make β",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1259",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1261",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 2,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-206",
+   "data": {
+    "name": "Measuring kills the phase",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1263",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1265",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-204",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp09-ex01",
+  "chapter": 9,
+  "number": "9.1",
+  "title": "Phases add up",
+  "level": 1,
+  "statement": "PQP Theorem 9.15: two spiders of the same colour joined by a wire fuse into one, and their phases add, equation (9.19). Corollary 9.16: a connected diagram of phase spiders of one colour is a single phase spider carrying the sum of all the phases. The checker gives each symbol (α, β, …) random values.\n\n- (a) Prove **α and β fuse**: select the two green spiders and use the **Fuse spiders** rewrite.\n- (b) Prove **α, β and −α make β**, one rewrite a step.\n- (c) **Measuring kills the phase** is PQP Theorem 9.11 in the doubled picture: a thick Z phase state α, a thick phase gate β, then the white dot that measures (thick in, thin out). Fuse the thick spiders first. No rewrite does the last step, where the measurement swallows the phase: it is checked with numbers, so type the rule you are using in its rule box (PQP proves it by fusing the phase spider into the measurement, then (9.9)).\n- (d) Answer the question below.",
+  "done": "The three proofs are solved and the question is answered.",
+  "book": "textbook/ch09.html#ex-9-1",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "α and β fuse",
+    "label": "(a) α and β fuse: the proof is solved"
+   },
+   {
+    "kind": "goal",
+    "proof": "α, β and −α make β",
+    "label": "(b) α, β and −α make β: the proof is solved"
+   },
+   {
+    "kind": "goal",
+    "proof": "Measuring kills the phase",
+    "label": "(c) Measuring kills the phase: the rule is named"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(d) What a connected diagram of phase spiders depends on",
+    "question": "PQP Corollary 9.17: when Z phase spiders are composed and the result is connected, what does it depend on?",
+    "options": [
+     "The order in which the spiders were joined",
+     "Only the number of inputs and outputs, and the sum of the phases",
+     "The number of wires between the spiders",
+     "Nothing: it is always the plain wire"
+    ],
+    "answer": 1,
+    "explain": "Fusion forgets the shape: one spider remains, with all the legs and all the phases added (PQP (9.20)).",
+    "why": [
+     "Fusion is the same whichever pair you fuse first, and the phases add commutatively (Thm 9.20).",
+     null,
+     "Internal wires disappear in the fusion; only the open legs remain.",
+     "Only if the phases add up to 0 and there is one input and one output."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

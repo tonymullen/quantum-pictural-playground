@@ -1,0 +1,879 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.3 Purity and the Bloch ball",
+ "description": "Rotate a mixed qubit with a unitary, read Bloch radii and purity, and decide which conversions purity theory allows.",
+ "summary": {
+  "circuits": 4,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-223",
+   "data": {
+    "name": "ρ",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "XP",
+       "param": "π/3"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-224",
+   "data": {
+    "name": "ρ along x",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "XP",
+       "param": "π/3"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-225",
+   "data": {
+    "name": "|+⟩",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-226",
+   "data": {
+    "name": "I/2",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1831",
+   "data": {
+    "name": "ρ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-223",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8254",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8255",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8256",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π/3",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8257",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8258",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8259",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8260",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5827",
+      "fromNodeId": "node-8254",
+      "fromPort": 0,
+      "toNodeId": "node-8256",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5828",
+      "fromNodeId": "node-8256",
+      "fromPort": 0,
+      "toNodeId": "node-8257",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5829",
+      "fromNodeId": "node-8255",
+      "fromPort": 0,
+      "toNodeId": "node-8258",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5830",
+      "fromNodeId": "node-8257",
+      "fromPort": 1,
+      "toNodeId": "node-8258",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5831",
+      "fromNodeId": "node-8258",
+      "fromPort": 0,
+      "toNodeId": "node-8259",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1832",
+   "data": {
+    "name": "ρ along x · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-224",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8267",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8268",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8269",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π/3",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8270",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8271",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8272",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8273",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5836",
+      "fromNodeId": "node-8267",
+      "fromPort": 0,
+      "toNodeId": "node-8269",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5837",
+      "fromNodeId": "node-8269",
+      "fromPort": 0,
+      "toNodeId": "node-8270",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5838",
+      "fromNodeId": "node-8268",
+      "fromPort": 0,
+      "toNodeId": "node-8271",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5839",
+      "fromNodeId": "node-8270",
+      "fromPort": 1,
+      "toNodeId": "node-8271",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5840",
+      "fromNodeId": "node-8271",
+      "fromPort": 0,
+      "toNodeId": "node-8272",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1833",
+   "data": {
+    "name": "|+⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-225",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8274",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8275",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8276",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5841",
+      "fromNodeId": "node-8274",
+      "fromPort": 0,
+      "toNodeId": "node-8275",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1834",
+   "data": {
+    "name": "I/2 · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-226",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8283",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8284",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8285",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8286",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8287",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8288",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8289",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5846",
+      "fromNodeId": "node-8283",
+      "fromPort": 0,
+      "toNodeId": "node-8285",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5847",
+      "fromNodeId": "node-8285",
+      "fromPort": 0,
+      "toNodeId": "node-8286",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5848",
+      "fromNodeId": "node-8284",
+      "fromPort": 0,
+      "toNodeId": "node-8287",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5849",
+      "fromNodeId": "node-8286",
+      "fromPort": 1,
+      "toNodeId": "node-8287",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5850",
+      "fromNodeId": "node-8287",
+      "fromPort": 0,
+      "toNodeId": "node-8288",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-22",
+   "data": {
+    "name": "Noisy |+⟩",
+    "mode": "mix",
+    "terms": [
+     {
+      "ref": "circ-225",
+      "weight": "1-p"
+     },
+     {
+      "ref": "circ-226",
+      "weight": "p"
+     }
+    ],
+    "params": {
+     "p": 0.5
+    },
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-223"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Mix & Superpose Editor",
+        "state": {
+         "docId": "sum-22"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-223",
+       "stateView": "density"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp13-ex03",
+  "chapter": 13,
+  "number": "13.3",
+  "title": "Purity and the Bloch ball",
+  "level": 1,
+  "statement": "PQP pp. 816–817: for a qubit, unitaries rotate the Bloch ball and the noise map (13.4) shrinks it toward the centre. So a free process can take ρ to ρ′ exactly when ρ′ is no further from the centre than ρ.\n\n- (a) The circuit **ρ** makes a mixed qubit: an X(π/3) rotation, a CNOT, and the copy discarded. Find its Bloch vector, its length, and its purity tr ρ² in the Numbers Editor.\n- (b) The circuit **ρ along x** starts as a copy of ρ. Add one gate so that its Bloch vector points along +x instead of +z, with the same length.\n- (c) The mix **Noisy |+⟩** is (1 − p)·|+⟩ + p·½ I. Move the slider for p and watch the Bloch vector. Answer the questions below.",
+  "done": "“ρ along x” is ρ turned to point along x, and the questions are answered.",
+  "book": "textbook/ch13.html#ex-13-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "ρ along x",
+    "equals": "\\frac{3}{4}|+\\rangle\\langle +| + \\frac{1}{4}|-\\rangle\\langle -|",
+    "label": "(b) “ρ along x” has the same Bloch length as ρ, pointing along +x"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(a) The length of ρ’s Bloch vector",
+    "question": "How long is ρ’s Bloch vector?",
+    "options": [
+     "¼",
+     "½",
+     "¾",
+     "1"
+    ],
+    "answer": 1,
+    "explain": "ρ = ¾|0⟩⟨0| + ¼|1⟩⟨1|, so z = ¾ − ¼ = ½. Its purity is (1 + r²)/2 = 5/8.",
+    "why": [
+     "That is the weight of |1⟩, not the length.",
+     null,
+     "That is the weight of |0⟩: the length is the difference of the two weights.",
+     "A length of 1 is a pure state on the surface; the Numbers Editor shows ρ is mixed."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) Noise shrinks the vector",
+    "question": "How long is the Bloch vector of Noisy |+⟩, for weight p of noise?",
+    "options": [
+     "p",
+     "1 − p/2",
+     "1 − p",
+     "(1 − p)²"
+    ],
+    "answer": 2,
+    "explain": "The maximally mixed state is the centre, so mixing in a fraction p of it scales the vector by 1 − p.",
+    "why": [
+     "At p = 0 there is no noise and the state is pure, length 1.",
+     "At p = 1 it is all noise, so the length should be 0.",
+     null,
+     "Mixing is linear in p: the vector scales by 1 − p, not its square."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q3",
+    "label": "(c) Which conversions are free",
+    "question": "In purity theory, which of these is possible with a free (unital) process?",
+    "options": [
+     "ρ into Noisy |+⟩ with p = ¼.",
+     "ρ into |0⟩.",
+     "ρ into Noisy |+⟩ with p = ¾.",
+     "None of them: ρ is already mixed."
+    ],
+    "answer": 2,
+    "explain": "At p = ¾ the noisy state has length ¼ < ½: turn ρ toward x, then add noise. At p = ¼ its length is ¾ > ½, further from the centre than ρ.",
+    "why": [
+     "At p = ¼ the noisy state has Bloch length ¾, longer than ρ’s ½: that would create purity.",
+     "|0⟩ is pure, length 1: no free process gets there from a mixed state.",
+     null,
+     "Free processes can always make a state more mixed."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

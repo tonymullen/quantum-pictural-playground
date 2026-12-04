@@ -17,6 +17,9 @@ DEMOS.push({
     + 'one checked rewrite at a time, to a cup; and the Dirac editor writes it out — click a saved formula '
     + 'to check another way of writing the same state. Edit the circuit and its diagram and Dirac follow '
     + '(the proof keeps its own copies).',
+  features: ['gate-h', 'gate-x', 'circuit-control', 'circuit-inputs', 'link-circuit-diagram',
+    'diagram-generated-readonly', 'proof-check', 'rule-colour', 'rule-fuse', 'rule-identity', 'rule-approx',
+    'dirac-linked', 'dirac-saved-formulas', 'dirac-verify'],
   build() {
     const bell = circuit('Bell state', 2, [[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X']], ['0', '0']);
     const gen = derivedDiagram(bell);
@@ -57,6 +60,8 @@ DEMOS.push({
   name: 'Spider rules',
   description: 'The basic ZX rewrites as checked proofs: spider fusion, colour change, π-copy, and '
     + 'identity removal. Each uses symbolic phases, checked for random values.',
+  features: ['node-z-spider', 'node-x-spider', 'node-hadamard', 'diagram-label', 'proof-check', 'rule-fuse',
+    'rule-colour', 'rule-picopy', 'rule-identity', 'dirac-linked'],
   build() {
     const fusion = proof('Spider fusion', [
       { build: d => { const a = add(d, NT.Z_SPIDER, 200, 240, { label: 'α' }); const b = add(d, NT.Z_SPIDER, 200, 140, { label: 'β' }); wire(d, a, 0, b, 0); } },
@@ -89,6 +94,7 @@ DEMOS.push({
   name: 'Snake equations',
   description: 'A cup followed by a cap straightens to a plain wire — the snake (yanking) equation — '
     + 'and a box f slides through the bend. f is symbolic: the check holds for random choices of f.',
+  features: ['node-cup', 'node-cap', 'node-box', 'proof-check', 'rule-yank', 'dirac-linked'],
   build() {
     const snake = proof('Snake', [
       { build: d => { const cap = add(d, NT.CAP, 100, 110), cup = add(d, NT.CUP, 160, 210); wire(d, cup, 0, cap, 1); } },
@@ -112,6 +118,7 @@ DEMOS.push({
     + 'comes out as its transpose (drawn rotated 180°). Each step here was made with the slide handle '
     + '(select a box on a cup or cap leg and press S), and every step is checked for a random box. '
     + 'The necklace strings three boxes along a snake, slides them onto one strand, and yanks it straight.',
+  features: ['diagram-slide', 'diagram-transpose', 'proof-check', 'rule-slide', 'rule-yank'],
   build() {
     // Each step is a copy of the previous one, changed by one slide (exactly what the editor does)
     const slidThen = (prev, pick) => d => {
@@ -174,6 +181,7 @@ DEMOS.push({
     + 'slides along it — coming out transposed if it went round a bend. Every proof step here was made by '
     + '“⟿ Taut step” and is checked equal to the one before. On the right is a tangle to try yourself: '
     + 'press T (or ⟿) to watch it pull taut, scrub back and forth, then Apply.',
+  features: ['diagram-pull-taut', 'proof-taut-step', 'proof-check', 'rule-taut', 'rule-swap', 'node-swap'],
   build() {
     // A taut step: a copy of the diagram, pulled taut exactly as the editor does it
     const taut = src => d => {
@@ -250,6 +258,8 @@ DEMOS.push({
     + 'out), copy and delete; ⏚ discards. The proofs: measuring then deleting is discarding, encoding then '
     + 'discarding is deleting, measuring then encoding is decoherence, discarding a pure state gives the '
     + 'Born rule, and a doubled unitary is causal.',
+  features: ['node-white-dot', 'node-discard', 'diagram-thick', 'diagram-leg-thin-thick', 'diagram-process-kind',
+    'diagram-strict-typing', 'proof-check', 'rule-fuse'],
   build() {
     const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
     const dot = (d, x, y, ins, outs) => {
@@ -299,6 +309,8 @@ DEMOS.push({
     + 'symbols — Φ causal, U unitary — shown in the bar above the steps; every check then uses random values '
     + 'satisfying them. Composing causal processes is causal; measuring is causal (a sum over a basis, Σᵢ); '
     + 'a unitary undoes itself; a doubled isometry is causal; and Σᵢ |i⟩⟨i| is the identity.',
+  features: ['proof-assumptions', 'proof-check', 'diagram-sum-over', 'diagram-process-kind', 'node-white-dot',
+    'node-discard', 'rule-resolve'],
   build() {
     const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
     const dot = (d, x, y, ins, outs) => {
@@ -351,6 +363,8 @@ DEMOS.push({
   name: 'GHZ state',
   description: 'Three qubits: H, then a staircase of CNOTs, prepares (|000⟩ + |111⟩)/√2. '
     + 'Compare the circuit with its PQP diagram — each CNOT is a green and a red spider joined by a leg.',
+  features: ['gate-h', 'gate-x', 'circuit-control', 'circuit-inputs', 'link-circuit-diagram', 'dirac-linked',
+    'dirac-generate'],
   build() {
     const ghz = circuit('GHZ', 3, [[0, 0, 'H'], [1, 0, 'ctrl'], [1, 1, 'X'], [2, 1, 'ctrl'], [2, 2, 'X']], ['0', '0', '0']);
     return split('vertical', 0.6,
@@ -368,6 +382,8 @@ DEMOS.push({
     + 'with an X and a Z controlled by her two bits. Because the circuit measures, its PQP diagram is doubled: '
     + 'thick quantum wires, thin classical ones, white dots for the measurements and the classical controls. '
     + 'The proof checks that the whole process, with the bits discarded, is just a wire: the state arrives intact.',
+  features: ['gate-h', 'gate-x', 'gate-z', 'circuit-control', 'circuit-measure', 'circuit-classical-control',
+    'circuit-outputs', 'link-circuit-diagram', 'diagram-thick', 'proof-check'],
   build() {
     const c = circuit('Teleportation', 3, [
       [0, 1, 'H'], [1, 1, 'ctrl'], [1, 2, 'X'],                     // Bell pair on q1, q2
@@ -411,6 +427,11 @@ DEMOS.push({
     + 'i = 1; “⟨i|i⟩ = 1” is checked for every value of i at once; and “X and Z do not commute” is a witness, a '
     + 'counterexample worked out exactly. Hover a step’s ✓ to see how it was checked, and open the Rule Reference (📖) '
     + 'to look up the rules they use.',
+  features: ['proof-strict', 'proof-form-contradiction', 'proof-hypotheses', 'proof-premises', 'proof-lines',
+    'proof-line-derived', 'proof-cite', 'proof-form-cases', 'proof-for-all', 'proof-form-witness',
+    'proof-assumptions', 'proof-check', 'rules-reference', 'diagram-unfold', 'rule-fold', 'rule-adjoint', 'rule-yank',
+    'rule-hyp', 'rule-bend', 'rule-zero', 'rule-nozero', 'rule-cite', 'rule-identity-region', 'rule-hh',
+    'rule-deform', 'rule-orthonormal'],
   build() {
     setProofLookup(id => DocumentStore.get(id));
     const mk = build => { const d = new DiagramDocument('part'); build(d); return d; };

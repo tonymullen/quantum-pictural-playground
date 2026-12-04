@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6 · Quantum processes — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Chapter 6</p>
+    <h1>Quantum processes</h1>
+    <p class="chapter-pqp">Follows PQP Chapter 6, §6.1–6.4 (printed pages 278–367) <a class="cite" data-key="pqp" data-loc="Ch. 6"></a>.
+      §6.3.3 (covariance) gets only a sentence, and the starred advanced material of §6.6 is not covered.</p>
+
+    <p class="lead">Linear maps are nearly, but not quite, quantum theory: their numbers are complex, so a state met by
+      a test does not give a probability, and states that differ only by a global phase are told apart although no
+      experiment can tell them apart. PQP Chapter 6 fixes both by one construction, <em>doubling</em>: every process is
+      drawn next to its conjugate, as one thick box on thick wires. Doubling makes room for a new process, discarding
+      (⏚), and with it for mixed states, for causality, and for the processes that really happen in a laboratory:
+      measurements with several outcomes, and corrections that depend on them. By the end of the chapter teleportation
+      can be followed in full.</p>
+    <p>The passage has three stages (PQP Fig. 6.1): linear maps, doubled, are <em>pure quantum maps</em>; adding
+      discarding gives <em>quantum maps</em>; and allowing several outcomes gives <em>quantum processes</em>. The
+      sections below follow them.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: the doubled picture</h2>
+    <p>Open the tour workbook beside this page:</p>
+    <p><a class="demo-link" data-demo="pqp06-tour">Open “6.0 The doubled picture” ↗</a></p>
+    <ul>
+      <li><strong>Thick pieces.</strong> Select a state, effect, box, spider, H, cup, cap or number and tick
+        <span class="ui">Thick</span> in the inspector: it becomes doubled, PQP’s $\hat f = \bar f \otimes f$. Wires
+        between thick pieces are thick. A thin number in a doubled diagram counts as it is; a thick one is doubled, to
+        $\bar\lambda\lambda$.</li>
+      <li><strong>Discard ⏚</strong> is in the toolbar. It ends a thick wire.</li>
+      <li><strong>General processes.</strong> A thick box (or state or effect) set to <span class="ui">General process</span> in the inspector
+        stands for any quantum map Φ, not a doubled pure one. Its legs can each be thick (quantum) or thin; in this
+        chapter they are all thick.</li>
+      <li><strong>The Numbers Editor</strong> shows a doubled state as its density matrix, with its rank and purity
+        and, for one qubit, its point in the <strong>Bloch ball</strong> (drag to turn it; the colour and the bar show
+        the length of the Bloch vector). A doubled process gets a <em>causal</em> badge, or not.</li>
+      <li><strong>The Dirac Formula Editor</strong> writes a doubled diagram two ways: the <em>Familiar</em> form, a
+        density operator or $\rho \mapsto \sum_i K_i \rho K_i^\dagger$, and the <em>PQP</em> form, with hats
+        ($\widehat{X}$). Verify reads either.</li>
+      <li><strong>Measurement in the Circuit Editor.</strong> The <span class="ui">Measure</span> cell turns a wire
+        classical (a double line); a measured wire can be the control of a later gate; and an output can be set to
+        <span class="ui">⏚</span>. A circuit that measures or discards is drawn doubled.</li>
+      <li><strong>The Mix &amp; Superpose Editor</strong> adds circuits or diagrams with weights, either after
+        doubling (<em>mix</em>) or before (<em>superpose</em>). Its terms are live: edit a circuit and the sum
+        follows. The app bar’s <span class="ui">Workspaces ▸ Mixed states</span> lays it out with the Numbers Editor and
+        the Amplitude Viewer.</li>
+    </ul>
+    <figure class="qpp-figure" data-demo="pqp06-tour" data-diagram="A doubled state">
+      <figcaption>A doubled state: the thick |0⟩ and a thick H. The Numbers Editor shows its density matrix
+        |+⟩⟨+| and its point on the Bloch sphere.</figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-6-1" data-nav="Doubling">Pure quantum maps from doubling <small>(PQP §6.1)</small></h2>
+    <p><strong>Probabilities.</strong> For linear maps, a state followed by an effect is a complex number, not a
+      probability. But a number times its conjugate is a non-negative real (Prop. 5.70), so PQP looks at the
+      <em>doubled</em> inner product, the diagram drawn beside its conjugate. For a normalised state and an ONB the
+      doubled inner products add up to 1 (Lemma 6.1, equation (6.3)), and for normalised ψ and φ each lies between 0
+      and 1 (Cor. 6.3, (6.4)). This is the Born rule; Remark 6.4 shows its familiar forms,
+      $\langle\psi|\varphi\rangle\langle\varphi|\psi\rangle = |\langle\varphi|\psi\rangle|^2 = \mathrm{tr}(P_\varphi\, \rho_\psi)$.</p>
+    <p>The probability depends only on “ψ doubled”, so PQP makes that a state in its own right: $\hat\psi$, of the
+      doubled type $\hat A$, secretly two copies of A (p. 283). With the doubled effect $\hat\varphi$, the Born rule
+      becomes the plainest possible diagram: a state, then an effect, which is the generalised Born rule (6.1) of
+      Chapter 3. A doubled state carries the same data as the density operator $|\psi\rangle\langle\psi|$ (Remark 6.5).</p>
+    <figure class="qpp-figure" data-demo="pqp06-doubling" data-diagram="The Born rule (6.4)">
+      <figcaption>The Born rule (PQP (6.4)): the doubled state ψ̂ met by the doubled effect φ̂ is a probability.</figcaption>
+    </figure>
+    <p><strong>Global phases.</strong> Two states become the same doubled state exactly when they differ by a number
+      $e^{i\alpha}$, a <em>global phase</em> (Prop. 6.6). Doubling throws away exactly the data that no measurement
+      could detect, and nothing else. With the global phase gone, a normalised qubit state is two angles, a point of the
+      <strong>Bloch sphere</strong>; orthogonal states are antipodes (pp. 286–287).</p>
+    <p><strong>Doubling everything.</strong> Any box can be doubled, $\hat f := \bar f$ beside f, pairing the first
+      wire of one with the first wire of the other (equations (6.6), (6.7)). The doubled maps form the theory of
+      <strong>pure quantum maps</strong> (Def. 6.8). Doubling preserves diagrams (Cor. 6.11), so every equation of
+      Chapters 3–5 also holds doubled (Cor. 6.16); conversely, two doubled diagrams are equal exactly when the thin ones
+      agree up to a global phase (Thm 6.17). Isometries and unitaries stay isometries and unitaries (Prop. 6.20), and
+      quantum gates are just doubled logic gates (Example 6.13). An entangled pure state is a doubled state that does
+      not separate (Def. 6.15).</p>
+    <figure class="qpp-figure" data-demo="pqp06-doubling" data-proof="Doubling a box (6.6)">
+      <figcaption>A thick box is its conjugate beside it (PQP (6.6)). The checker expands every thick wire into its pair,
+        so the two pictures check as equal.</figcaption>
+    </figure>
+    <p><strong>What doubling does not keep.</strong> The numbers of pure quantum maps are the non-negative reals,
+      probabilities (Prop. 6.23). A sum of doubled maps is not the double of the sum: doubling a sum produces
+      cross terms, so the two kinds of sum mean different things. Adding <em>after</em> doubling is <em>mixing</em>;
+      adding before is <em>superposition</em>, which PQP takes up in Chapter 7 (§6.1.5.2, pp. 299–300). And the doubled
+      basis effects are not a basis any more: they cannot see relative phases, which is why a measurement learns only
+      part of a state (§6.1.5.3).</p>
+
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: doubling is drawn, not imposed</p>
+      <p>In the usual formalism a state “is” a ray, an equivalence class of vectors, and global phases are declared
+        meaningless. Here nothing is declared: draw a state beside its conjugate and the phase cancels on its own, as
+        $\bar\lambda\lambda = 1$. PQP notes (Remark 6.19) that even the proof of Theorem 6.17 is diagrammatic. In the
+        Playground the same thing is visible in the Numbers Editor: $e^{i\pi/4}|+\rangle$ drawn thick has exactly the
+        density matrix of $|+\rangle$, while $|0\rangle + i|1\rangle$ does not.</p>
+    </div>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: doubled states and density operators</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>the thick state $\hat\psi$</td><td>$\rho = |\psi\rangle\langle\psi|$</td>
+            <td class="source">the same data (PQP Remark 6.5); density operators <a class="cite" data-key="nc2010" data-loc="§2.4"></a></td></tr>
+          <tr><td>$\hat\varphi$ after $\hat\psi$</td><td>$|\langle\varphi|\psi\rangle|^2 = \mathrm{tr}(|\varphi\rangle\langle\varphi|\,\rho)$</td>
+            <td class="source">the Born rule (PQP Cor. 6.3, Remark 6.4); measurement postulate <a class="cite" data-key="nc2010" data-loc="§2.2.3"></a></td></tr>
+          <tr><td>$\widehat{e^{i\alpha}\psi} = \hat\psi$</td><td>a global phase is unobservable</td>
+            <td class="source">PQP Prop. 6.6; <a class="cite" data-key="nc2010" data-loc="§2.2.7 (Phase)"></a></td></tr>
+          <tr><td>a normalised doubled qubit state</td><td>a point on the Bloch sphere</td>
+            <td class="source">PQP pp. 286–288; the Bloch sphere <a class="cite" data-key="nc2010" data-loc="§1.2"></a></td></tr>
+          <tr><td>$\hat U$ for a gate U</td><td>$\rho \mapsto U\rho U^\dagger$</td>
+            <td class="source">PQP Example 6.13; evolution of a density operator <a class="cite" data-key="nc2010" data-loc="§2.4"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-6-2" data-nav="Discarding, causality">Quantum maps from discarding <small>(PQP §6.2)</small></h2>
+    <p><strong>Discarding.</strong> To discard a system is to ignore it, lose it, or send it to Mars. On a normalised
+      state it should simply remove the state. No pure effect can do that, if the system has more than one dimension
+      (Prop. 6.27). But the doubled wire has room for one more effect: the <strong>discard</strong> ⏚, the cap on the
+      pair (Def. 6.29, (6.14)). It sends every normalised pure state to 1 (Prop. 6.30, (6.15)), and it is the only linear
+      map that does (Thm 6.31). Discarding two systems is discarding each (Exercise 6.32, (6.16)).</p>
+    <figure class="qpp-figure" data-demo="pqp06-discarding" data-proof="Discarding a normalised pure state (6.15)">
+      <figcaption>Discarding the doubled |+⟩: ⏚ is the cap on the pair, which makes ⟨+|+⟩ = 1 (PQP Def. 6.29, Prop. 6.30).</figcaption>
+    </figure>
+    <p><strong>Impurity.</strong> Discard part of a pure state and what is left is pure only if the state was
+      separable (Prop. 6.33). The extreme case is the <strong>maximally mixed state</strong>, $\tfrac1D$ times the
+      discard turned over (Def. 6.34), which is what remains of a Bell state when one half is discarded (p. 309). Any
+      state built from pure maps and discarding is a pure map with some outputs discarded, (6.20) (Thm 6.35). Unfolded,
+      a pure state has no wire between its two halves, and a mixed one may have one: purity is a matter of
+      connectedness (p. 310).</p>
+    <p><strong>Weight and causality.</strong> The <em>weight</em> of a state is the number ⏚ gives it, and a state is
+      <strong>causal</strong> if its weight is 1 (Def. 6.39, (6.22)). Its squared norm is at most its squared weight,
+      with equality exactly for pure states (Prop. 6.42, (6.23)); in density operators, $\mathrm{tr}\,\rho^2 \le
+      (\mathrm{tr}\,\rho)^2$ (Remark 6.43). That is the Numbers Editor’s <em>purity</em>.</p>
+    <p><strong>Quantum maps</strong> are the diagrams of pure quantum maps and discarding (Def. 6.44); they admit string
+      diagrams (Thm 6.45), and every one is a pure map with an output discarded, (6.26) (Prop. 6.46): a
+      <strong>purification</strong> (Def. 6.47). Sending states to states is not enough to be one: the swap of the two
+      halves of a doubled wire does, and is not a quantum map (Prop. 6.48). What is needed is to send states to states
+      even when applied to part of a larger system (Thm 6.49); these are the completely positive maps (Remark 6.50).</p>
+    <p>A quantum map Φ is <strong>causal</strong> if discarding its output is the same as discarding its input,
+      (6.32) (Def. 6.52): <em>if the output of a process is discarded, it may as well never have happened</em>. Causal
+      maps are those that send causal states to causal states (Prop. 6.53). For effects the condition is drastic: the
+      only causal effect is ⏚ itself (Thm 6.54).</p>
+    <figure class="qpp-figure" data-demo="pqp06-discarding" data-proof="A doubled CNOT is causal">
+      <figcaption>The doubled CNOT is causal: discarding its outputs is discarding its inputs (PQP Def. 6.52, Cor. 6.57).</figcaption>
+    </figure>
+    <p><strong>Unitarity from causality.</strong> For a pure map, causal is the same as isometry (Thm 6.56): unfold
+      ⏚ ∘ Û into a cap on $\bar U$ and U, bend, and it says $U^\dagger U = 1$, (6.33). From a system to itself, causal
+      pure maps are exactly the unitaries (Cor. 6.57). Many books assume unitarity; here it follows from a principle
+      with a plain physical meaning (Remark 6.59). With purification it gives <strong>Stinespring dilation</strong>:
+      every causal quantum map is an isometry with an output discarded (Thm 6.61, (6.34)), or a unitary fed a pure
+      state, with an output discarded (Cor. 6.63, (6.36)).</p>
+
+    <h3 id="sec-6-2-7">Kraus decomposition and mixing <small>(PQP §6.2.7)</small></h3>
+    <p>Write the discard as a sum over a basis, $\sum_i \hat\imath^\dagger$, (6.37), and a purification becomes a sum of
+      doubled pure maps: every quantum map is $\sum_i \hat f_i$, a <strong>Kraus decomposition</strong> (Thm 6.66,
+      (6.39)); conversely $\sum_i \hat f_i$ is one pure map $f = \sum_i |i\rangle \otimes f_i$ with its extra output
+      discarded, (6.38). In familiar notation, $\rho \mapsto \sum_i f_i \rho f_i^\dagger$ (Remark 6.67). A
+      <strong>mixture</strong> $\sum_i p_i \Phi_i$ of causal maps with probabilities $p_i$ is causal again (Def. 6.71,
+      Thm 6.72). Every causal state is a mixture of pure states, and these can be taken to be an ONB (Thm 6.73); but not
+      every causal map is a mixture of pure causal maps — ⏚ is not (Thm 6.74).</p>
+    <p>In the Bloch ball, mixtures fill the inside: $p\,\hat\psi_1 + (1-p)\,\hat\psi_2$ lies on the straight line between
+      the two pure states (p. 333). The maximally mixed state is at the centre, an equal mixture of the states of
+      <em>any</em> ONB, (6.46), so a mixed state does not determine which pure states it is a mixture of.</p>
+    <p><a class="demo-link" data-demo="pqp06-kraus">Open “6.3 Kraus, Stinespring and mixing” ↗</a> — the dephasing
+      channel as a mix of “do nothing” and Z, and as a circuit with an environment qubit that is discarded.</p>
+
+    <h3 id="sec-6-2-8">No broadcasting <small>(PQP §6.2.8)</small></h3>
+    <p>No-cloning (Chapter 4) holds in every theory with string diagrams, so it holds for quantum maps — but it also
+      holds for probability distributions, which can be encoded as causal states $\sum_i p_i \hat\imath$ (Prop. 6.75):
+      the map $\tilde\Delta$ that copies basis states, (6.47), does not clone a mixture, (6.48). The truly quantum
+      statement is weaker. A <strong>broadcasting</strong> map Δ only has to give back the input whichever output is
+      discarded, (6.49); a cloning map broadcasts (Prop. 6.77), and $\tilde\Delta$ broadcasts distributions (PQP Exercise
+      6.78). The key lemma is that a map whose reduced map is pure separates (Props 6.79, 6.80). Then
+      <strong>quantum states cannot be broadcast</strong> (Thm 6.81): one of the two equations (6.53) makes Δ equal ρ
+      beside a plain wire, (6.54), and the other then makes the plain wire a discard followed by a state, which is
+      impossible for a non-trivial system. Exercise 6.9 below follows the proof step by step.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: quantum maps and channels</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>⏚ on a wire</td><td>the trace; on part of a system, the partial trace</td>
+            <td class="source">PQP Def. 6.29, Remark 6.43; the reduced density operator <a class="cite" data-key="nc2010" data-loc="§2.4.3"></a></td></tr>
+          <tr><td>$\tfrac1D$ times ⏚ turned over</td><td>$I/D$</td>
+            <td class="source">the maximally mixed state, PQP Def. 6.34; <a class="cite" data-key="nc2010" data-loc="§2.4"></a></td></tr>
+          <tr><td>$\sum_i p_i \hat\psi_i$</td><td>$\sum_i p_i |\psi_i\rangle\langle\psi_i|$</td>
+            <td class="source">a mixture, PQP Def. 6.71, (6.44); ensembles <a class="cite" data-key="nc2010" data-loc="§2.4.1"></a></td></tr>
+          <tr><td>Φ causal: ⏚ ∘ Φ = ⏚</td><td>Φ trace-preserving</td>
+            <td class="source">PQP Def. 6.52, Remark 6.55; quantum operations <a class="cite" data-key="nc2010" data-loc="§8.2"></a></td></tr>
+          <tr><td>a quantum map</td><td>a completely positive map</td>
+            <td class="source">PQP Thm 6.49, Remark 6.50; the axiomatic approach <a class="cite" data-key="nc2010" data-loc="§8.2.4"></a></td></tr>
+          <tr><td>$\sum_i \hat f_i$</td><td>$\rho \mapsto \sum_i f_i \rho f_i^\dagger$</td>
+            <td class="source">the Kraus form, PQP Thm 6.66, Remark 6.67; <a class="cite" data-key="kraus1983"></a>; the operator-sum representation <a class="cite" data-key="nc2010" data-loc="§8.2.3"></a></td></tr>
+          <tr><td>Φ = Û with an output discarded</td><td>$\Phi(\rho) = \mathrm{tr}_E(U(\rho \otimes |0\rangle\langle 0|)U^\dagger)$</td>
+            <td class="source">Stinespring dilation, PQP Thm 6.61, Cor. 6.63; <a class="cite" data-key="stinespring1955"></a>; environments <a class="cite" data-key="nc2010" data-loc="§8.2.2"></a></td></tr>
+          <tr><td>a purification $\hat f$ of Φ</td><td>a pure state whose reduced state is ρ</td>
+            <td class="source">PQP Def. 6.47; purifications <a class="cite" data-key="nc2010" data-loc="§2.5"></a></td></tr>
+          <tr><td>(6.49), (6.53)</td><td>no-broadcasting</td>
+            <td class="source">PQP Thm 6.81; <a class="cite" data-key="barnum1996"></a>, where it is proved for non-commuting states</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-6-3" data-nav="Relativity">Relativity in process theories <small>(PQP §6.3)</small></h2>
+    <p>A <strong>causal structure</strong> is a picture of points and arrows saying which processes can affect which:
+      nothing travels faster than light, so wires may run only along the arrows (§6.3.1, (6.58)–(6.60)). That diagrams
+      are equal however their boxes are slid up and down already accounts for the relativity of simultaneity (p. 341).
+      Teleportation seems to send a state against the arrows, but only in one branch: once the classical message from
+      Aleks to Bob is drawn, the causal structure is respected (p. 345).</p>
+    <p><strong>Non-signalling.</strong> Take the V shape (§6.3.2): Dave hands Aleks and Bob the two halves of ρ; Aleks
+      applies Φ, fed by his own input, and Bob applies Ψ. Bob cannot see Aleks’ output, so for him it is discarded,
+      (6.61). If Φ is causal, ⏚ ∘ Φ is ⏚ on both its inputs, and Aleks’ input drops out of Bob’s picture. So nothing
+      Aleks chooses reaches Bob, and by symmetry the other way round. PQP Theorem 6.84: any process theory with
+      discarding and causality is non-signalling. The argument uses nothing else about quantum theory. (§6.3.3 adds that
+      causality also makes a local state independent of the observer’s slicing of the diagram into moments.)</p>
+    <figure class="qpp-figure" data-demo="pqp06-relativity" data-diagram="Bob’s view (6.61)">
+      <figcaption>Bob’s view of the V shape (PQP (6.61)): Aleks’ output is discarded. Exercise 6.8 below shows that Aleks’ input drops out.</figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-6-4" data-nav="Quantum processes">Quantum processes <small>(PQP §6.4)</small></h2>
+    <p>Causal maps are too few: the only causal effect is ⏚, so causal effects are separable (Prop. 6.86), and
+      teleporting with ⏚ leaves Bob nothing but noise, (6.62). Causal maps form a theory, but one without string diagrams
+      (Prop. 6.87). PQP’s remedy is non-determinism.</p>
+    <p><strong>Non-deterministic processes.</strong> A <strong>quantum process</strong> is a list of quantum maps, its
+      branches, whose <em>sum</em> is causal, (6.63)–(6.64); one branch happens, and that is the outcome. Applied to a
+      state, each branch’s probability is the weight of what it gives, (6.65), and causality makes them add up to 1
+      (pp. 351–352). Composing processes multiplies their branches, and keeps causality (Prop. 6.90). The doubled
+      effects of an ONB form a process, an <strong>ONB measurement</strong> (Prop. 6.93): summed, they are ⏚.</p>
+    <figure class="qpp-figure" data-demo="pqp06-processes" data-proof="The ONB effects form a quantum process (6.68)">
+      <figcaption>The doubled basis effects, summed over i, are the discard, so together they are a quantum process (PQP Prop. 6.93).</figcaption>
+    </figure>
+    <p>With non-determinism every quantum map comes back as a branch, up to a number: the Bell effects are branches of a
+      Bell measurement (Lemma 6.94), and so is any map (Thm 6.95). The branches of a process can be purified together,
+      into one purifying system (Lemma 6.97; Exercise 6.98 bounds its size).</p>
+    <p><strong>Teleportation needs the bits.</strong> If Aleks measures but does not tell Bob the outcome, Bob holds the
+      mixture of all the branches, and by causality that is the maximally mixed state: nothing of ρ (§6.4.4, (6.75)).
+      Bob’s corrections are not a non-deterministic process but a <em>controlled</em> one, depending on Aleks’ outcome
+      rather than producing one, (6.76); Definition 6.101 allows both at once, (6.77).</p>
+    <p><strong>Teleportation in detail</strong> (§6.4.6). Aleks and Bob share a Bell state; Aleks measures his qubit and
+      his half in the Bell basis, the process $(\tfrac12 \hat B_i)_i$; he sends Bob the outcome, two bits; Bob applies
+      the Bell map $\hat B_i$. Every branch gives Bob ρ, so the whole thing is deterministic: the non-determinism has
+      been undone. Any set of unitaries $U_i$ with $\tfrac{1}{\sqrt D}U_i$ an ONB gives such a protocol (Cor. 6.102,
+      (6.79)–(6.80)). In the Circuit Editor this is the circuit of Exercise 6.10 below: measured wires control Bob’s X and Z.</p>
+    <p><a class="demo-link" data-demo="pqp06-processes">Open “6.5 Non-deterministic processes” ↗</a> — the proof
+      above, and a circuit that measures one half of a Bell pair: the Numbers Editor gives the two branches and their
+      probabilities, the Amplitude Viewer Bob’s state in each.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: processes with outcomes</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>$(\Phi_i)_i$ with $\sum_i \Phi_i$ causal</td><td>a set of operations summing to a trace-preserving one (an instrument)</td>
+            <td class="source">PQP (6.64), §6.7 (Davies, Ozawa); quantum operations <a class="cite" data-key="nc2010" data-loc="§8.2"></a></td></tr>
+          <tr><td>$(\hat\imath^\dagger)_i$</td><td>measurement in the computational basis, $p_i = \langle i|\rho|i\rangle$</td>
+            <td class="source">PQP Prop. 6.93; <a class="cite" data-key="nc2010" data-loc="§2.2.3"></a></td></tr>
+          <tr><td>⏚ ∘ Φ = ⏚ ⇒ no signalling</td><td>the no-signalling (no-communication) theorem</td>
+            <td class="source">PQP Thm 6.84; first proved by <a class="cite" data-key="ghirardi1980"></a> (PQP §6.7)</td></tr>
+          <tr><td>Bell measurement, two bits, $\hat B_i$</td><td>teleportation</td>
+            <td class="source">PQP §6.4.6; <a class="cite" data-key="bennett1993"></a>; <a class="cite" data-key="nc2010" data-loc="§1.3.7"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 6 · Quantum processes ▸ Exercises</span>.
+      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it.</p>
+
+    <section class="exercise" data-exercise="pqp06-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): what is $\bar\lambda\lambda$ when $\lambda = e^{i\pi/4}$? A thin number in a doubled diagram counts as it is.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): the Z spider with phase α on one wire is $|0\rangle\langle 0| + e^{i\alpha}|1\rangle\langle 1|$. Tick Thick for both pieces.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): compare the density matrices of (b) and of the thick |+⟩. Which entries differ?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Everything in the diagram must be thick, the state, the spider and the effect: the thin version gives an amplitude.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The phase label is π/3 (type <code>\pi/3</code>). The two numbers should add up to 1.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A thick cup on its own is not normalised: the circle is D = 2 (Cor. 5.33). Look at its weight.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The normalised Bell state is $\tfrac{1}{\sqrt2}$ times the cup; doubled, that number becomes $\tfrac12$. Either
+          a thick $\tfrac{1}{\sqrt2}$ or a thin $\tfrac12$ does it.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (b): one qubit’s density operator is a 2 × 2 matrix; <code>I</code> is the identity.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Click State B’s input in the Circuit Editor to change it. The sum follows the circuit.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The Bloch vectors of |0⟩ and |+⟩ are (0, 0, 1) and (1, 0, 0). A mix adds them with its weights.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The unfolded step is all thin: Ū (the conjugate, flipped left to right) beside U, and a cap joining their outputs.
+          The checker treats a thick wire as a pair of thin ones, so it can compare it with the thick step.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Select Ū and slide it round the cap: it turns into $\bar U^{T} = U^\dagger$ on the other leg, right above U.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>Select U† and U together: <span class="ui">Remove identity</span> uses the assumption. A cap on two plain wires is ⏚ on one thick wire.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>By (6.38), the environment holds $\sqrt{3/4}\,|0\rangle + \sqrt{1/4}\,|1\rangle$ (a phase on either part does
+          no harm), and the term with |1⟩ applies X.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The X(θ) gate on |0⟩ gives the probabilities $\cos^2(\theta/2)$ and $\sin^2(\theta/2)$ (the book’s Exercise 6.2 used one).
+          Then a control on q1 and an X on q0.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>In the Familiar form, write <code>\rho \mapsto \frac{3}{4}\rho + \frac{1}{4} X \rho X</code>, or check what
+          Generate gives against your own.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A purification of $\sum_i p_i |i\rangle\langle i|$ is $\sum_i \sqrt{p_i}\,|i\rangle|i\rangle$.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>First give q0 the amplitudes, as in Exercise 6.6 above; then a CNOT copies the basis value onto q1.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Add a step with ＋ Step (a copy of the one before) and change it by hand: Φ with ⏚ on top becomes a ⏚ on each of Φ’s inputs.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Name the rule in the step’s rule box. The last step only redraws yours if the pieces are joined the same way.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): start the line with a plain thick wire (D₁). Which hypothesis has a plain wire on one side?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Select the wire and use H₂ from right to left; then select Δ and use H₃. Compare what you have with P₁.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (b): in each term of the sum, the discarded state is a normalised pure state (Prop. 6.30).</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp06-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Bob’s corrections are an X and a Z on q2, each with a control on one of the measured wires (q0 or q1).
+          Which outcome flips the basis value, and which the phase? Try both ways round.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): press Generate and read the Familiar form, or look at what it does to |0⟩⟨0| and to |+⟩⟨+|.
+          <code>\mathrm{tr}(\rho)</code> is the trace.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): with one correction missing, the missing gate is applied in half of the branches and not in the other half.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Doubling: $\hat f = \bar f \otimes f$, drawn thick</td><td>(6.6), Def. 6.8</td><td>Thick pieces</td></tr>
+        <tr><td>The Born rule: a doubled state meets a doubled effect</td><td>Cor. 6.3, Remark 6.4</td><td>A thick state, then a thick effect</td></tr>
+        <tr><td>Doubling removes global phases, and only those</td><td>Prop. 6.6, Thm 6.17</td><td>Numbers: the same ρ</td></tr>
+        <tr><td>Pure qubit states are points of the Bloch sphere</td><td>pp. 286–288</td><td>Numbers: the Bloch ball</td></tr>
+        <tr><td>Discarding is the cap on the pair, and is unique</td><td>Def. 6.29, Thm 6.31</td><td>⏚; Output ⏚ in circuits</td></tr>
+        <tr><td>Half a Bell state is maximally mixed</td><td>Def. 6.34, p. 309</td><td>The centre of the Bloch ball</td></tr>
+        <tr><td>Weight, causal states; purity $\mathrm{tr}\rho^2 \le (\mathrm{tr}\rho)^2$</td><td>Def. 6.39, Prop. 6.42</td><td>Numbers: purity</td></tr>
+        <tr><td>Every quantum map has a purification</td><td>Prop. 6.46, Def. 6.47</td><td>A circuit with a discarded wire</td></tr>
+        <tr><td>Causal: ⏚ ∘ Φ = ⏚; pure and causal means isometry</td><td>Def. 6.52, Thm 6.56</td><td>Assume causal; the causal badge</td></tr>
+        <tr><td>Stinespring dilation</td><td>Thm 6.61, Cor. 6.63</td><td>An environment qubit, discarded</td></tr>
+        <tr><td>Kraus decomposition; mixtures</td><td>Thm 6.66, Def. 6.71</td><td>Generate (Familiar); Mix &amp; Superpose</td></tr>
+        <tr><td>Mixing is summing after doubling, superposing before</td><td>§6.1.5.2</td><td>Mix vs Superpose, Compare</td></tr>
+        <tr><td>No broadcasting</td><td>Thm 6.81</td><td>A strict proof by contradiction</td></tr>
+        <tr><td>Causality implies non-signalling</td><td>Thm 6.84</td><td>General process boxes</td></tr>
+        <tr><td>Quantum processes: branches whose sum is causal</td><td>(6.64), Prop. 6.93</td><td>Measure; classical outcomes</td></tr>
+        <tr><td>Teleportation needs the classical bits</td><td>§6.4.4–6.4.6</td><td>Classically controlled gates</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

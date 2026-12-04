@@ -118,6 +118,8 @@ demos.push({
   name: '4.0 Cups, caps and sliding',
   description: 'The workbook for Chapter 4’s walkthrough: a snake to pull taut (PQP (4.8)); a box sliding round a cup '
     + 'and coming out transposed (Prop. 4.30); and the quartet f, fᵀ, f†, f̄ (PQP p. 122).',
+  features: ['node-cup', 'node-cap', 'diagram-pull-taut', 'diagram-insert-snake', 'diagram-slide', 'proof-taut-step',
+    'proof-check', 'rule-slide', 'diagram-transpose', 'diagram-adjoint', 'diagram-conjugate', 'proof-assumptions'],
   build() {
     const sn = diagram('A snake', snake);
     const sl = proof('Sliding round a cup (Prop. 4.30)', [
@@ -137,6 +139,7 @@ demos.push({
   name: '4.1 Transpose and trace',
   description: 'PQP §4.2: the transpose of f is f with its wires bent by a cup and a cap (Def. 4.23), drawn rotated '
     + '(4.15); the trace loops a box’s output back to its input (Def. 4.34).',
+  features: ['node-cup', 'node-cap', 'node-box', 'diagram-transpose', 'proof-relation', 'proof-check'],
   build() {
     const tp = proof('The transpose is f bent round (Def. 4.23)', [
       { build: d => {   // (1 ⊗ ∩)(1 ⊗ f ⊗ 1)(∪ ⊗ 1): in at the bottom right, out at the top left
@@ -158,6 +161,8 @@ demos.push({
   description: 'PQP §4.3: the quartet of a box with real numbers in it, M, Mᵀ, M†, M̄, side by side in the Numbers '
     + 'Editor; the inner product ⟨φ|ψ⟩ = φ† ∘ ψ (Def. 4.48); and U† ∘ U = 1 for a unitary U (Def. 4.56), '
     + 'checked under the assumption that U is unitary.',
+  features: ['diagram-transpose', 'diagram-adjoint', 'diagram-conjugate', 'numbers-linked', 'numbers-matrix',
+    'proof-assumptions', 'proof-check'],
   build() {
     const q = diagram('M, Mᵀ, M†, M̄', quartet('M', M));
     diagram('⟨φ|ψ⟩', d => { const s = add(d, NT.STATE, 200, 280, { label: 'ψ' }), e = flip(d, add(d, NT.STATE, 200, 160, { label: 'φ' }), 'adj'); wire(d, s, 0, e, 0); });
@@ -178,6 +183,7 @@ demos.push({
   name: '4.3 The cup, separability and teleportation',
   description: 'PQP §4.4: the cup is not a product of two states (its Schmidt rank is 2), and teleportation without '
     + 'an error is a snake: ψ arrives at Bob exactly (PQP (4.67), with no error).',
+  features: ['node-cup', 'node-cap', 'node-state', 'numbers-linked', 'numbers-schmidt', 'proof-check', 'rule-yank'],
   build() {
     const cup = diagram('The cup', d => add(d, NT.CUP, 200, 240));
     const tl = proof('Teleportation, with no error', [
@@ -199,6 +205,9 @@ exercises.push({
   title: 'The yanking equations',
   level: 1,
   summary: 'Pull a snake taut; then prove the loop equation (4.10) from (4.8) and (4.9).',
+  features: ['node-cup', 'node-cap', 'node-swap', 'diagram-pull-taut', 'proof-add-step', 'proof-edit-step',
+    'proof-rule-note', 'rule-crossing', 'rule-yank', 'proof-goal', 'exercise-goal-progress', 'exercise-submit',
+    'exercise-choice'],
   statement: 'In PQP the yanking equations are not proved: they are what a cup and a cap must satisfy (§4.1.3, '
     + 'equations (4.8) and (4.11); Theorem 4.8 says why). Pulling a wire taut is their picture.\n\n'
     + '- (a) In the diagram **A snake**, click the canvas and press **T** (Pull taut). Watch the preview straighten it (the scrubber runs it back and forth); **Enter** keeps the result, **Esc** cancels. The snake is a plain wire.\n'
@@ -221,6 +230,9 @@ exercises.push({
   title: 'A process is a state, bent',
   level: 1,
   summary: 'Process–state duality (Thm 4.8): bend f’s input round into a state, then bend it back.',
+  features: ['diagram-delete', 'diagram-add-node', 'diagram-draw-wire', 'node-cup', 'node-cap', 'proof-add-step',
+    'proof-edit-step', 'proof-rule-note', 'rule-yank', 'proof-goal', 'exercise-goal-progress', 'exercise-submit',
+    'exercise-choice'],
   statement: 'PQP Theorem 4.8: a process f from A to B and a state of A ⊗ B are the same thing, through bending '
     + 'wires with a cup and a cap (process–state duality, equation (4.5)).\n\n'
     + '- (a) The diagram **f as a state** starts as f on its input wire. Bend f’s input down and round to the **left** with a cup: delete the input wire, add a cup to the left of f, and wire the cup’s right output into f’s input. You get a state with two outputs.\n'
@@ -246,6 +258,9 @@ exercises.push({
   title: 'Sliding round a cap',
   level: 1,
   summary: 'The half of Prop. 4.30 PQP leaves out: f slides round a cap and comes out transposed.',
+  features: ['proof-doc-select', 'proof-add-step', 'diagram-insert-snake', 'diagram-pull-taut', 'diagram-slide',
+    'proof-rule-note', 'rule-yank', 'rule-taut', 'rule-slide', 'proof-goal', 'exercise-goal-progress',
+    'exercise-submit'],
   statement: 'PQP Proposition 4.30 proves that a box on one leg of a **cup** is its transpose on the other leg, '
     + 'and says the same goes for a **cap**. Prove the cap case.\n\n'
     + '- (a) **Sliding round a cap — PQP’s way**: from f on the cap’s left leg to fᵀ (f rotated) on its right leg, with one step of your own. Press **＋ Step** to copy D₁. In the copy, click the wire between the input and f and press **Y** (Insert snake): the wire gets an S-bend, a cap and a cup, under f. Name the rule: (4.8), the yanking equation.\n'
@@ -269,6 +284,8 @@ exercises.push({
   title: 'The quartet',
   level: 1,
   summary: 'Make Mᵀ, M†, M̄ from a box with numbers in it, and read their matrices.',
+  features: ['diagram-doc-select', 'diagram-copy-paste', 'diagram-transpose', 'diagram-adjoint', 'diagram-conjugate',
+    'numbers-linked', 'numbers-matrix', 'exercise-submit', 'exercise-choice'],
   statement: 'A box M has the matrix shown in the **Numbers Editor**. PQP draws its transpose, adjoint and '
     + 'conjugate by turning the box over (p. 122): Mᵀ is M rotated (Def. 4.23), M† is M reflected top to bottom '
     + '(§4.3.1), and M̄ is M reflected left to right (Def. 4.42).\n\n'
@@ -295,6 +312,8 @@ exercises.push({
   title: 'The trace goes round',
   level: 2,
   summary: 'Prove tr(g∘f) = tr(f∘g) by sliding a box round the loop (Prop. 4.35).',
+  features: ['proof-add-step', 'diagram-slide', 'proof-rule-note', 'rule-slide', 'proof-goal',
+    'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'The trace of a process loops its output back round to its input with a cup and a cap (PQP '
     + 'Def. 4.34). PQP Proposition 4.35 proves tr(g∘f) = tr(f∘g) two ways: the two diagrams are deformations '
     + 'of each other, and boxes slide round the loop like beads on a necklace.\n\n'
@@ -315,6 +334,8 @@ exercises.push({
   title: 'As if time flows backwards',
   level: 2,
   summary: 'PQP (4.65): boxes on the backwards-running part of a snake happen in reverse order.',
+  features: ['proof-add-step', 'diagram-slide', 'proof-rule-note', 'rule-slide', 'proof-goal',
+    'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'PQP §4.4.3: in the diagram below, read upwards, fᵀ comes after gᵀ; but following the wire, f is '
     + 'applied first, then g. Equation (4.65) says the whole thing is g ∘ f.\n\n'
     + '- (a) Fill in the proof **Time reversed** from the snake with fᵀ and gᵀ to g ∘ f, sliding each box off the backwards part of the wire and naming the rules.\n'
@@ -334,6 +355,10 @@ exercises.push({
   title: 'Positive processes',
   level: 2,
   summary: 'g†∘g is positive and self-adjoint (Def. 4.60, Prop. 4.61); a projector from a normalised state.',
+  features: ['diagram-doc-select', 'diagram-copy-paste', 'diagram-draw-wire', 'node-box', 'node-state',
+    'diagram-adjoint', 'numbers-linked', 'numbers-properties', 'numbers-eigenvalues', 'proof-strict',
+    'diagram-unfold', 'rule-fold', 'rule-adjoint', 'proof-goal', 'exercise-goal-progress', 'exercise-submit',
+    'exercise-choice'],
   statement: 'PQP Definition 4.60: a process is **positive** if it is g† ∘ g for some g. Proposition 4.61: every '
     + 'positive process is self-adjoint. The box g here has numbers in it.\n\n'
     + '- (a) In the diagram **g†∘g**, build g† ∘ g: g first, then g turned over top to bottom (**†**). In the Numbers Editor, check that it is self-adjoint and positive, and look at its eigenvalues.\n'
@@ -363,6 +388,9 @@ exercises.push({
   title: 'Unitaries compose',
   level: 2,
   summary: 'Assuming U and V unitary, prove V∘U and U⊗V are unitary (Prop. 4.57).',
+  features: ['proof-doc-select', 'proof-assumptions', 'proof-add-step', 'proof-rule-note', 'diagram-rewrite-buttons',
+    'rewrite-identity-region', 'rule-identity-region', 'rule-adjoint', 'proof-lines', 'proof-cite', 'rule-cite',
+    'proof-goal', 'exercise-goal-progress', 'exercise-submit'],
   statement: 'PQP Definition 4.56: U is **unitary** if U† ∘ U = 1 and U ∘ U† = 1. Proposition 4.57 states that '
     + 'sequential and parallel composites of unitaries are unitary, without a proof. Both proofs here assume '
     + 'U and V are unitary (see **Assume** at the top of the editor).\n\n'
@@ -393,6 +421,9 @@ exercises.push({
   title: 'Teleportation',
   level: 3,
   summary: 'PQP §4.4.4, (4.67): Aleks’s cap comes with an error U; Bob’s fix undoes it. Prove ψ arrives exactly.',
+  features: ['proof-assumptions', 'proof-add-step', 'diagram-slide', 'rule-slide', 'rewrite-identity-region',
+    'rule-identity-region', 'rule-yank', 'proof-rule-note', 'dirac-input', 'dirac-verify', 'proof-goal',
+    'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'PQP §4.4.4. Aleks has a state ψ and shares a cup with Bob. If Aleks could apply a plain **cap** to '
     + 'ψ and his half of the cup, the snake would deliver ψ to Bob exactly: no number, because PQP’s cups and caps '
     + 'are unnormalised (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn '
@@ -432,6 +463,10 @@ exercises.push({
   title: 'The cup is not separable',
   level: 3,
   summary: 'Why no two states make a cup (Prop. 4.74), and what the Numbers Editor sees: Schmidt rank.',
+  features: ['proof-form-contradiction', 'proof-strict', 'proof-hypotheses', 'proof-premises', 'diagram-insert-snake',
+    'rule-yank', 'rule-hyp', 'rewrite-bend', 'rule-bend', 'diagram-doc-select', 'diagram-add-node', 'node-state',
+    'node-cup', 'node-hadamard', 'node-x-spider', 'numbers-linked', 'numbers-schmidt', 'proof-goal',
+    'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'A state of two wires is **⊗-separable** if it is two states side by side (PQP Def. 4.2). PQP '
     + 'Proposition 4.74: if the cup were separable, every process would be ∘-separable, a state after an effect, '
     + 'so “nothing ever happens” (Remark 4.7).\n\n'

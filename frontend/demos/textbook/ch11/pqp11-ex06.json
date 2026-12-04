@@ -1,0 +1,799 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.6 The locality Spaghetti Monster",
+ "description": "In a local model every value feeds the overall parity twice, so complementarity makes it even (§11.1.3).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1634",
+   "data": {
+    "name": "The overall parity of a local model is even step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-290",
+    "nodes": [
+     {
+      "id": "node-6570",
+      "typeKey": "z-spider",
+      "x": 70,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6571",
+      "typeKey": "identity",
+      "x": 70,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6572",
+      "typeKey": "z-spider",
+      "x": 132,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6573",
+      "typeKey": "identity",
+      "x": 132,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6574",
+      "typeKey": "z-spider",
+      "x": 194,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6575",
+      "typeKey": "identity",
+      "x": 194,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6576",
+      "typeKey": "z-spider",
+      "x": 256,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6577",
+      "typeKey": "identity",
+      "x": 256,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6578",
+      "typeKey": "z-spider",
+      "x": 318,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6579",
+      "typeKey": "identity",
+      "x": 318,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6580",
+      "typeKey": "z-spider",
+      "x": 380,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6581",
+      "typeKey": "identity",
+      "x": 380,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6582",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 240,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6583",
+      "typeKey": "x-spider",
+      "x": 185,
+      "y": 240,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6584",
+      "typeKey": "x-spider",
+      "x": 270,
+      "y": 240,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6585",
+      "typeKey": "x-spider",
+      "x": 355,
+      "y": 240,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6586",
+      "typeKey": "scalar",
+      "x": 460,
+      "y": 240,
+      "label": "16",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6587",
+      "typeKey": "x-spider",
+      "x": 228,
+      "y": 110,
+      "label": "",
+      "inputs": 4,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6588",
+      "typeKey": "scalar",
+      "x": 460,
+      "y": 110,
+      "label": "2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4496",
+      "fromNodeId": "node-6571",
+      "fromPort": 0,
+      "toNodeId": "node-6570",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4497",
+      "fromNodeId": "node-6573",
+      "fromPort": 0,
+      "toNodeId": "node-6572",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4498",
+      "fromNodeId": "node-6575",
+      "fromPort": 0,
+      "toNodeId": "node-6574",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4499",
+      "fromNodeId": "node-6577",
+      "fromPort": 0,
+      "toNodeId": "node-6576",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4500",
+      "fromNodeId": "node-6579",
+      "fromPort": 0,
+      "toNodeId": "node-6578",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4501",
+      "fromNodeId": "node-6581",
+      "fromPort": 0,
+      "toNodeId": "node-6580",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4502",
+      "fromNodeId": "node-6570",
+      "fromPort": 0,
+      "toNodeId": "node-6582",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4503",
+      "fromNodeId": "node-6574",
+      "fromPort": 0,
+      "toNodeId": "node-6582",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4504",
+      "fromNodeId": "node-6578",
+      "fromPort": 0,
+      "toNodeId": "node-6582",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4505",
+      "fromNodeId": "node-6570",
+      "fromPort": 1,
+      "toNodeId": "node-6583",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4506",
+      "fromNodeId": "node-6576",
+      "fromPort": 0,
+      "toNodeId": "node-6583",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4507",
+      "fromNodeId": "node-6580",
+      "fromPort": 0,
+      "toNodeId": "node-6583",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4508",
+      "fromNodeId": "node-6572",
+      "fromPort": 0,
+      "toNodeId": "node-6584",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4509",
+      "fromNodeId": "node-6574",
+      "fromPort": 1,
+      "toNodeId": "node-6584",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4510",
+      "fromNodeId": "node-6580",
+      "fromPort": 1,
+      "toNodeId": "node-6584",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4511",
+      "fromNodeId": "node-6572",
+      "fromPort": 1,
+      "toNodeId": "node-6585",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4512",
+      "fromNodeId": "node-6576",
+      "fromPort": 1,
+      "toNodeId": "node-6585",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4513",
+      "fromNodeId": "node-6578",
+      "fromPort": 1,
+      "toNodeId": "node-6585",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4514",
+      "fromNodeId": "node-6582",
+      "fromPort": 0,
+      "toNodeId": "node-6587",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4515",
+      "fromNodeId": "node-6583",
+      "fromPort": 0,
+      "toNodeId": "node-6587",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4516",
+      "fromNodeId": "node-6584",
+      "fromPort": 0,
+      "toNodeId": "node-6587",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4517",
+      "fromNodeId": "node-6585",
+      "fromPort": 0,
+      "toNodeId": "node-6587",
+      "toPort": 3,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1636",
+   "data": {
+    "name": "The overall parity of a local model is even step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-290",
+    "nodes": [
+     {
+      "id": "node-6602",
+      "typeKey": "z-spider",
+      "x": 70,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6603",
+      "typeKey": "identity",
+      "x": 70,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6604",
+      "typeKey": "z-spider",
+      "x": 132,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6605",
+      "typeKey": "identity",
+      "x": 132,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6606",
+      "typeKey": "z-spider",
+      "x": 194,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6607",
+      "typeKey": "identity",
+      "x": 194,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6608",
+      "typeKey": "z-spider",
+      "x": 256,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6609",
+      "typeKey": "identity",
+      "x": 256,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6610",
+      "typeKey": "z-spider",
+      "x": 318,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6611",
+      "typeKey": "identity",
+      "x": 318,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6612",
+      "typeKey": "z-spider",
+      "x": 380,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6613",
+      "typeKey": "identity",
+      "x": 380,
+      "y": 460,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6614",
+      "typeKey": "state",
+      "x": 228,
+      "y": 200,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4524",
+      "fromNodeId": "node-6603",
+      "fromPort": 0,
+      "toNodeId": "node-6602",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4525",
+      "fromNodeId": "node-6605",
+      "fromPort": 0,
+      "toNodeId": "node-6604",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4526",
+      "fromNodeId": "node-6607",
+      "fromPort": 0,
+      "toNodeId": "node-6606",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4527",
+      "fromNodeId": "node-6609",
+      "fromPort": 0,
+      "toNodeId": "node-6608",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4528",
+      "fromNodeId": "node-6611",
+      "fromPort": 0,
+      "toNodeId": "node-6610",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4529",
+      "fromNodeId": "node-6613",
+      "fromPort": 0,
+      "toNodeId": "node-6612",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-290",
+   "data": {
+    "name": "The overall parity of a local model is even",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1634",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1636",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 3,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-290",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp11-ex06",
+  "chapter": 11,
+  "number": "11.6",
+  "title": "The locality Spaghetti Monster",
+  "level": 2,
+  "statement": "PQP §11.1.3, the refined model (11.1): six predetermined values $z_A, y_A, z_B, y_B, z_C, y_C$ — here the six inputs, in that order — are copied (green spiders) into the four scenarios’ outcomes, whose parities (red spiders) go into the overall parity (the red spider on top). The numbers 16 and 2√2 make each red spider exactly XOR. PQP’s observation: every green spider has exactly two legs into the red ones.\n\n- (a) In the proof **The overall parity of a local model is even**, show that the overall parity is 0 whatever the values. Fuse the top spider with one scenario’s spider at a time, and as soon as a green spider has two wires into it, disconnect them (complementarity, (10.49)). At the end, work out the numbers.\n- (b) Answer the question below.",
+  "done": "The proof is solved and the question is answered.",
+  "book": "textbook/ch11.html#ex-11-6",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "The overall parity of a local model is even",
+    "label": "(a) The overall parity is even: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) Why it is even",
+    "question": "In bits, what does the disconnection by complementarity say?",
+    "options": [
+     "A value XORed with itself is 0: each value enters the overall parity twice, so it drops out.",
+     "Every value is 0.",
+     "The values are random, so their parity averages to 0.",
+     "The Y values are the negatives of the Z values."
+    ],
+    "answer": 0,
+    "explain": "Copying v and XORing both copies gives v ⊕ v = 0. In the overall parity every one of the six values appears twice, so the result is 0 for every choice of values — for every hidden state.",
+    "why": [
+     null,
+     "The values can be anything; the parity is 0 for all of them.",
+     "Nothing is random here: the parity is 0 for every single choice of values.",
+     "There is no such relation between them."
+    ]
+   }
+  ]
+ }
+}

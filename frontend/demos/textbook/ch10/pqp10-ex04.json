@@ -1,0 +1,172 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.4 From formulas to pictures",
+ "description": "Four processes given in Dirac notation: draw each one as a doubled diagram.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 4,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1482",
+   "data": {
+    "name": "Decoherence",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1483",
+   "data": {
+    "name": "Measure in the X basis",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1484",
+   "data": {
+    "name": "Measure and prepare",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1485",
+   "data": {
+    "name": "One-time pad",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.6,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1482",
+       "orientation": "pqp"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "doc-1482",
+         "autoGenerate": false
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-1482"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex04",
+  "chapter": 10,
+  "number": "10.4",
+  "title": "From formulas to pictures",
+  "level": 2,
+  "statement": "In the familiar notation a process is written $\\rho \\mapsto \\dots$ (a channel, PQP’s doubled process); a classical output is written as the diagonal $|i\\rangle\\langle i|$. Draw each of these in its diagram, using thick pieces, white dots and ⏚ (PQP §10.2.3). Check each with the Dirac Formula Editor: type the formula and Verify.\n\n- (a) **Decoherence**: $\\rho \\mapsto \\sum_i |i\\rangle\\langle i|\\rho|i\\rangle\\langle i|$, quantum in, quantum out.\n- (b) **Measure in the X basis**: $\\rho \\mapsto \\sum_i (\\langle i|H\\rho H|i\\rangle)\\, |i\\rangle\\langle i|$ with a **classical** output. The PQP form is $\\sum_i |i\\rangle \\otimes \\widehat{\\langle i| H}$: the unhatted $|i\\rangle$ is the classical wire.\n- (c) **Measure and prepare**: $\\rho \\mapsto (\\langle 0|\\rho|0\\rangle)\\,|+\\rangle\\langle +| + (\\langle 1|\\rho|1\\rangle)\\,|-\\rangle\\langle -|$: Aleks measures in Z, and Bob prepares |+⟩ or |−⟩ according to the result.\n- (d) **One-time pad**: $\\rho \\mapsto \\tfrac14(\\rho + X\\rho X + Z\\rho Z + XZ\\rho ZX)$, a random Pauli applied with a key nobody else has. Find a much simpler diagram for it, then answer the question below.",
+  "done": "All four diagrams are their processes, and you have answered the question.",
+  "book": "textbook/ch10.html#ex-10-4",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Decoherence",
+    "equals": "\\rho \\mapsto \\sum_i |i\\rangle\\langle i|\\rho|i\\rangle\\langle i|",
+    "label": "(a) “Decoherence” is decoherence"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Measure in the X basis",
+    "equals": "\\sum_i |i\\rangle \\otimes \\widehat{\\langle i| H}",
+    "label": "(b) “Measure in the X basis” measures in X, with a classical output"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Measure and prepare",
+    "equals": "\\rho \\mapsto (\\langle 0|\\rho|0\\rangle) |+\\rangle\\langle +| + (\\langle 1|\\rho|1\\rangle) |-\\rangle\\langle -|",
+    "label": "(c) “Measure and prepare” is that process"
+   },
+   {
+    "kind": "diagram",
+    "doc": "One-time pad",
+    "equals": "\\rho \\mapsto \\frac{1}{4}(\\rho + X\\rho X + Z\\rho Z + XZ\\rho ZX)",
+    "label": "(d) “One-time pad” is that process"
+   },
+   {
+    "kind": "choice",
+    "id": "pad",
+    "label": "(d) What the eavesdropper sees",
+    "question": "Your diagram for (d) is simpler than the formula. What does it say about what someone without the key receives?",
+    "options": [
+     "A copy of ρ, rotated by a Pauli she can guess.",
+     "Nothing at all: the output is the number 0.",
+     "The state ρ is discarded and the maximally mixed state ½I is prepared in its place: whatever ρ was, she gets the same thing, so she learns nothing about it.",
+     "The decoherence of ρ: she learns its diagonal."
+    ],
+    "answer": 2,
+    "explain": "Averaging over the four Paulis is ρ ↦ tr(ρ)·½I: discard, then the maximally mixed state. With the key, Bob undoes the Pauli; without it, there is nothing left of ρ to see.",
+    "why": [
+     "With all four Paulis equally likely, nothing of ρ survives the average.",
+     "It is still a normalised state: the process is causal.",
+     null,
+     "The X and Z terms together wash out the diagonal too."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

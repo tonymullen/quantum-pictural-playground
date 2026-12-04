@@ -1,0 +1,344 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.2 The one free state",
+ "description": "Make the maximally mixed state from half of a Bell pair; which processes are free in purity theory (Def. 13.12)?",
+ "summary": {
+  "circuits": 3,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-217",
+   "data": {
+    "name": "Half a Bell pair",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-218",
+   "data": {
+    "name": "|0⟩",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-219",
+   "data": {
+    "name": "|1⟩",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "1"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1825",
+   "data": {
+    "name": "Half a Bell pair · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-217",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8227",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8228",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8229",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1826",
+   "data": {
+    "name": "|0⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-218",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8230",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8231",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1827",
+   "data": {
+    "name": "|1⟩ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-219",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8232",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8233",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-217"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-217",
+       "stateView": "density"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp13-ex02",
+  "chapter": 13,
+  "number": "13.2",
+  "title": "The one free state",
+  "level": 1,
+  "statement": "PQP §13.2.1: in the resource theory of **purity**, the free processes are the **unital** ones: causal quantum maps that send the maximally mixed state to the maximally mixed state, equation (13.3) (Def. 13.12). The only free state is the maximally mixed state itself (p. 815).\n\n- (a) In the circuit **Half a Bell pair**, make a Bell state and discard the second qubit (its output picker: ⏚). Check in the Numbers Editor that what is left is $\\tfrac12 I$: at the centre of the Bloch ball, with purity ½.\n- (b) Going further: make the same state in the Mix & Superpose Editor, as ½ |0⟩ mixed with ½ |1⟩ (＋ New, mode Mix). Compare the two in the Numbers Editor.\n- (c) Answer the questions below.",
+  "done": "“Half a Bell pair” is the maximally mixed state, and the questions are answered.",
+  "book": "textbook/ch13.html#ex-13-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Half a Bell pair",
+    "equals": "\\frac{1}{2}(|0\\rangle\\langle 0| + |1\\rangle\\langle 1|)",
+    "label": "(a) “Half a Bell pair” is the maximally mixed state ½ I"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) Which processes are free",
+    "question": "Which of these processes on a qubit are free in purity theory, that is, unital (tick all that apply)?",
+    "options": [
+     "A unitary U.",
+     "Reset: discard the qubit and prepare |0⟩.",
+     "The noise map ρ ↦ (1 − p) ρ + p · ½ I (PQP (13.4)).",
+     "Measure in the Z basis and encode the outcome again (decoherence).",
+     "Discard the qubit and prepare ½ I.",
+     "Add a second qubit in |0⟩: ρ ↦ ρ ⊗ |0⟩⟨0|."
+    ],
+    "answer": [
+     0,
+     2,
+     3,
+     4
+    ],
+    "explain": "Each of these sends ½ I to ½ I and is causal. A pure unital map is unitary (Cor. 13.14); the others are mixtures and measurements that keep the centre of the Bloch ball where it is.",
+    "why": [
+     null,
+     "Reset sends ½ I to |0⟩⟨0|: it creates purity from nothing.",
+     null,
+     null,
+     null,
+     "It sends ½ I to ½ I ⊗ |0⟩⟨0|, which is not the maximally mixed state of two qubits."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) Why only one free state",
+    "question": "Why is the maximally mixed state the only unital state (PQP p. 815)?",
+    "options": [
+     "Because it has the smallest entropy.",
+     "Because every state can be converted into it.",
+     "A state is a process from no wire; turned over, unitality says it is causal as an effect, and discarding is the only causal effect. So the state is ⏚ turned over, divided by D.",
+     "Because it is pure."
+    ],
+    "answer": 2,
+    "explain": "Prop. 13.13: Φ is unital exactly when Φ and (D′/D)·Φ† are both causal. For a state, Φ† is an effect, and the only causal effect is ⏚.",
+    "why": [
+     "It has the largest entropy, not the smallest.",
+     "True (PQP p. 815), but that follows from it being free, not the other way round.",
+     null,
+     "It is as far from pure as a qubit gets."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(b) the same state as a mix"
+  ]
+ }
+}

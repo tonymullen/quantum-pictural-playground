@@ -1,0 +1,1309 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.10 State tomography",
+ "description": "An unknown qubit state, measured in the Z, X and Y bases: rebuild ρ from three expectation values (Example 7.35).",
+ "summary": {
+  "circuits": 4,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-93",
+   "data": {
+    "name": "Measure Z",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "XP",
+       "param": "\\pi/3"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "S"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "mystery",
+      "start": 0,
+      "end": 2,
+      "q0": 0,
+      "q1": 1,
+      "label": "ρ ?",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-94",
+   "data": {
+    "name": "Measure X",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "XP",
+       "param": "\\pi/3"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "S"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "mystery",
+      "start": 0,
+      "end": 2,
+      "q0": 0,
+      "q1": 1,
+      "label": "ρ ?",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-95",
+   "data": {
+    "name": "Measure Y",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "XP",
+       "param": "\\pi/3"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "S"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "mystery",
+      "start": 0,
+      "end": 2,
+      "q0": 0,
+      "q1": 1,
+      "label": "ρ ?",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-96",
+   "data": {
+    "name": "Mystery",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "XP",
+       "param": "\\pi/3"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "S"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "mystery",
+      "start": 0,
+      "end": 2,
+      "q0": 0,
+      "q1": 1,
+      "label": "ρ ?",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-769",
+   "data": {
+    "name": "Measure Z · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-93",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3107",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3108",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3109",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "π/3",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3110",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3111",
+      "typeKey": "morphism",
+      "x": 175,
+      "y": 280,
+      "label": "CS",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -55,
+       55
+      ],
+      "thick": true
+     },
+     {
+      "id": "node-3112",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3113",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2087",
+      "fromNodeId": "node-3108",
+      "fromPort": 0,
+      "toNodeId": "node-3109",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2088",
+      "fromNodeId": "node-3107",
+      "fromPort": 0,
+      "toNodeId": "node-3110",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2089",
+      "fromNodeId": "node-3110",
+      "fromPort": 0,
+      "toNodeId": "node-3111",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2090",
+      "fromNodeId": "node-3109",
+      "fromPort": 0,
+      "toNodeId": "node-3111",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2091",
+      "fromNodeId": "node-3111",
+      "fromPort": 1,
+      "toNodeId": "node-3112",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-770",
+   "data": {
+    "name": "Measure X · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-94",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3127",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3128",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3129",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "π/3",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3130",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3131",
+      "typeKey": "morphism",
+      "x": 175,
+      "y": 280,
+      "label": "CS",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -55,
+       55
+      ],
+      "thick": true
+     },
+     {
+      "id": "node-3132",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3133",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2101",
+      "fromNodeId": "node-3128",
+      "fromPort": 0,
+      "toNodeId": "node-3129",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2102",
+      "fromNodeId": "node-3127",
+      "fromPort": 0,
+      "toNodeId": "node-3130",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2103",
+      "fromNodeId": "node-3130",
+      "fromPort": 0,
+      "toNodeId": "node-3131",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2104",
+      "fromNodeId": "node-3129",
+      "fromPort": 0,
+      "toNodeId": "node-3131",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2105",
+      "fromNodeId": "node-3131",
+      "fromPort": 1,
+      "toNodeId": "node-3132",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-771",
+   "data": {
+    "name": "Measure Y · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-95",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3147",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3148",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3149",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "π/3",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3150",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3151",
+      "typeKey": "morphism",
+      "x": 175,
+      "y": 280,
+      "label": "CS",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -55,
+       55
+      ],
+      "thick": true
+     },
+     {
+      "id": "node-3152",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3153",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2115",
+      "fromNodeId": "node-3148",
+      "fromPort": 0,
+      "toNodeId": "node-3149",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2116",
+      "fromNodeId": "node-3147",
+      "fromPort": 0,
+      "toNodeId": "node-3150",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2117",
+      "fromNodeId": "node-3150",
+      "fromPort": 0,
+      "toNodeId": "node-3151",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2118",
+      "fromNodeId": "node-3149",
+      "fromPort": 0,
+      "toNodeId": "node-3151",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2119",
+      "fromNodeId": "node-3151",
+      "fromPort": 1,
+      "toNodeId": "node-3152",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-772",
+   "data": {
+    "name": "Mystery · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-96",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3167",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3168",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3169",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "π/3",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3170",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3171",
+      "typeKey": "morphism",
+      "x": 175,
+      "y": 280,
+      "label": "CS",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -55,
+       55
+      ],
+      "thick": true
+     },
+     {
+      "id": "node-3172",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3173",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2129",
+      "fromNodeId": "node-3168",
+      "fromPort": 0,
+      "toNodeId": "node-3169",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2130",
+      "fromNodeId": "node-3167",
+      "fromPort": 0,
+      "toNodeId": "node-3170",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2131",
+      "fromNodeId": "node-3170",
+      "fromPort": 0,
+      "toNodeId": "node-3171",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2132",
+      "fromNodeId": "node-3169",
+      "fromPort": 0,
+      "toNodeId": "node-3171",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2133",
+      "fromNodeId": "node-3171",
+      "fromPort": 1,
+      "toNodeId": "node-3172",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-93"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-93"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-96",
+         "autoGenerate": false
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-96",
+         "stateView": "density"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp07-ex10",
+  "chapter": 7,
+  "number": "7.10",
+  "title": "State tomography",
+  "level": 3,
+  "statement": "PQP §7.4.1: one ONB measurement cannot fix a state, but measurements in the Z, X and Y bases can (Example 7.35). The expectation value of a Pauli measurement (Remark 7.25) is $\\langle\\sigma\\rangle = P(0) - P(1)$, and then $\\rho = \\tfrac12(1 + \\langle\\sigma_X\\rangle X + \\langle\\sigma_Y\\rangle Y + \\langle\\sigma_Z\\rangle Z)$.\n\nEach circuit here starts with the same unknown state of q0, made inside the box **ρ ?** (please don’t open it until the end).\n\n- (a) In **Measure Z**, **Measure X** and **Measure Y**, add after the box what each needs, and measure q0: nothing for Z; H for X; S† then H for Y (S† takes the Y basis to the X basis). Read the probabilities.\n- (b) Work out the three expectation values and write ρ in the Dirac editor linked to **Mystery** (for example `\\frac{1}{2}(I + a X + b Y + c Z)` with your numbers). Press Verify, then ＋ Save.\n- (c) Now open the box and the Bloch ball. Answer the question below.",
+  "done": "The three circuits measure in the three bases, your ρ verifies, and the question is answered.",
+  "book": "textbook/ch07.html#ex-7-10",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Measure Z",
+    "equals": "\\frac{1}{2}|0\\rangle\\langle 0| + \\frac{1}{2}|1\\rangle\\langle 1|",
+    "label": "(a) “Measure Z” measures q0 in the Z basis"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Measure X",
+    "equals": "\\frac{7}{8}|0\\rangle\\langle 0| + \\frac{1}{8}|1\\rangle\\langle 1|",
+    "label": "(a) “Measure X” measures q0 in the X basis"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Measure Y",
+    "equals": "\\frac{5}{8}|0\\rangle\\langle 0| + \\frac{3}{8}|1\\rangle\\langle 1|",
+    "label": "(a) “Measure Y” measures q0 in the Y basis"
+   },
+   {
+    "kind": "formula",
+    "doc": "Mystery",
+    "label": "(b) Your formula for ρ verifies against “Mystery”"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) Why three bases",
+    "question": "PQP Proposition 7.36: tomography of a qubit by ONB measurements needs at least three bases. Why are two not enough?",
+    "options": [
+     "Each measurement gives only one number, ⟨σ⟩, and the Bloch vector has three coordinates: with Z and X only, a state and its mirror image through the ZX-plane (Y coordinate +y and −y) give exactly the same probabilities.",
+     "Two measurements disturb the state too much.",
+     "Because the Y measurement is the only one that sees the phases.",
+     "Two would be enough for a pure state; three are needed only because this state is mixed."
+    ],
+    "answer": 0,
+    "explain": "PQP’s proof is the same geometry: two antipodal pairs span a plane, and the two points of the sphere perpendicular to it look alike to both measurements.",
+    "why": [
+     null,
+     "Each measurement is made on a fresh copy of the state.",
+     "X sees phases too (it told |+⟩ from |−⟩); what matters is the number of independent directions.",
+     "Even for pure states: |+i⟩ and |−i⟩ give ½ and ½ in both Z and X."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

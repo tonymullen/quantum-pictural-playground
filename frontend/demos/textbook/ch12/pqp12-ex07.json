@@ -1,0 +1,292 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.7 A hidden subgroup",
+ "description": "Simon’s problem in its smallest case: the outcomes lie in the annihilator H^⊥, and give back H (§12.2.4).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-189",
+   "data": {
+    "name": "Hidden subgroup",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "g-hsp-uf",
+      "start": 0,
+      "end": 0,
+      "q0": 0,
+      "q1": 2,
+      "label": "U_f",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1750",
+   "data": {
+    "name": "Hidden subgroup · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-189",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7821",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7822",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7823",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7824",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7825",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7826",
+      "typeKey": "discard",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7827",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5564",
+      "fromNodeId": "node-7821",
+      "fromPort": 0,
+      "toNodeId": "node-7824",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5565",
+      "fromNodeId": "node-7823",
+      "fromPort": 0,
+      "toNodeId": "node-7825",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5566",
+      "fromNodeId": "node-7824",
+      "fromPort": 1,
+      "toNodeId": "node-7825",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5567",
+      "fromNodeId": "node-7825",
+      "fromPort": 0,
+      "toNodeId": "node-7826",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-189"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-189"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp12-ex07",
+  "chapter": 12,
+  "number": "12.7",
+  "title": "A hidden subgroup",
+  "level": 2,
+  "statement": "PQP §12.2.4, the **hidden subgroup problem**: f is defined on a commutative group G, and is promised to be f′ ∘ q for a quotient map q : G → G/H and an injective f′ (12.26). Here G is two bits under XOR, so its subgroups are {00}, {00, 01}, {00, 10}, {00, 11} and G itself. (With bits this is Simon’s problem.) The algorithm (p. 782): feed the oracle the Z state, measure the input system; every outcome g lies in the annihilator H^⊥, the g with g · h = 0 for every h in H (12.31).\n\n- (a) In the circuit **Hidden subgroup**, the box U_f is the oracle; q2 holds f’s value and is discarded. Put both input qubits in |+⟩ (H) before it, measure them in the X basis (H, then measure) after it.\n- (b) Read the outcomes in the Numbers Editor: they are H^⊥. Which subgroup H is hidden? (PQP Exercise 12.20: (H^⊥)^⊥ = H.) Answer below.\n- (c) PQP Exercise 12.22 says the one-bit Deutsch–Jozsa problem is a hidden subgroup problem. Which subgroup is hidden when f is constant? when f is balanced?",
+  "done": "The circuit runs the algorithm, and (b) is answered.",
+  "book": "textbook/ch12.html#ex-12-7",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Hidden subgroup",
+    "equals": "\\frac{1}{2}|00\\rangle + \\frac{1}{2}|10\\rangle",
+    "label": "(a) “Hidden subgroup” runs the algorithm"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) Which subgroup",
+    "question": "The outcomes are 00 and 10, each half the time. Which subgroup H is f hiding?",
+    "options": [
+     "{00, 10}",
+     "{00, 11}",
+     "{00, 01}",
+     "G itself"
+    ],
+    "answer": 2,
+    "explain": "H^⊥ = {00, 10}: the strings g with g · h = 0 for every h in H. The h with 00 · h = 10 · h = 0 are 00 and 01, so H = {00, 01}: f does not depend on the second bit, f(x₀x₁) = f(x₀(1 − x₁)).",
+    "why": [
+     "That is H^⊥, what you measured. H is the set of h with g · h = 0 for both outcomes g.",
+     "Check 10 · 11: it is 1, not 0.",
+     null,
+     "Then H^⊥ would be {00} alone."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(c) Deutsch–Jozsa as a hidden subgroup problem"
+  ]
+ }
+}

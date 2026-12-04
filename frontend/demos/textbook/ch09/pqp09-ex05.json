@@ -1,0 +1,335 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.5 CNOT twice is nothing",
+ "description": "CNOT ∘ CNOT = 1 by spider fusion and complementarity (Prop. 9.50).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1309",
+   "data": {
+    "name": "CNOT ∘ CNOT = 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-218",
+    "nodes": [
+     {
+      "id": "node-4883",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4884",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4885",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4886",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4887",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4888",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4889",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 300,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4890",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 170,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3206",
+      "fromNodeId": "node-4885",
+      "fromPort": 1,
+      "toNodeId": "node-4886",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3207",
+      "fromNodeId": "node-4883",
+      "fromPort": 0,
+      "toNodeId": "node-4885",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3208",
+      "fromNodeId": "node-4884",
+      "fromPort": 0,
+      "toNodeId": "node-4886",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3209",
+      "fromNodeId": "node-4887",
+      "fromPort": 1,
+      "toNodeId": "node-4888",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3210",
+      "fromNodeId": "node-4885",
+      "fromPort": 0,
+      "toNodeId": "node-4887",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3211",
+      "fromNodeId": "node-4886",
+      "fromPort": 0,
+      "toNodeId": "node-4888",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1311",
+   "data": {
+    "name": "CNOT ∘ CNOT = 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-218",
+    "nodes": [
+     {
+      "id": "node-4893",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4894",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-218",
+   "data": {
+    "name": "CNOT ∘ CNOT = 1",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1309",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1311",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 3,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-218",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp09-ex05",
+  "chapter": 9,
+  "number": "9.5",
+  "title": "CNOT twice is nothing",
+  "level": 2,
+  "statement": "PQP §9.2.3: the CNOT is a Z spider on the control and an X spider on the target, joined by one wire, times √2 (Exercise 9.49). PQP Proposition 9.50 shows that the √D-scaled white–grey map is unitary exactly when the two colours are complementary; for qubits that is CNOT ∘ CNOT = 1.\n\n- (a) Prove **CNOT ∘ CNOT = 1**, keeping every number: the claim is =, not ≈. Every step can be a one-click rewrite (select pieces, then the rewrite under the diagram).\n- (b) Answer the questions below.",
+  "done": "The proof is solved and the questions are answered.",
+  "book": "textbook/ch09.html#ex-9-5",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "CNOT ∘ CNOT = 1",
+    "label": "(a) CNOT ∘ CNOT = 1: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) What complementarity says",
+    "question": "The step that removes two wires between a Z and an X spider is complementarity. What does it say operationally (PQP (9.25))?",
+    "options": [
+     "Encoding in Z, then measuring in X, passes no information: the outcome is uniform noise",
+     "Measuring in Z twice gives the same answer",
+     "A CNOT can copy any state",
+     "Z and X spiders commute"
+    ],
+    "answer": 0,
+    "explain": "Encode-then-measure in complementary bases is a delete followed by the uniform distribution (PQP Def. 9.27).",
+    "why": [
+     null,
+     "That is fusion of one colour, not complementarity.",
+     "No-cloning forbids it; CNOT copies basis states only.",
+     "They do not: that is why the CNOT is not just a swap of two spiders."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(b) Self-inverse",
+    "question": "PQP Lemma 9.48: the white–grey map is self-adjoint. Why does that, with unitarity, make CNOT its own inverse?",
+    "options": [
+     "Because every gate is its own inverse",
+     "Because CNOT† = CNOT and CNOT† ∘ CNOT = 1, so CNOT ∘ CNOT = 1",
+     "Because H ∘ H = 1",
+     "Because the spiders have no phases"
+    ],
+    "answer": 1,
+    "explain": "PQP’s proof of Prop. 9.50 uses exactly this: a self-adjoint map is unitary iff it squares to the identity.",
+    "why": [
+     "T is not: T ∘ T = S.",
+     null,
+     "There is no H in this proof.",
+     "Phase-free spiders are not all self-inverse: a Z spider with two outputs has no inverse."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

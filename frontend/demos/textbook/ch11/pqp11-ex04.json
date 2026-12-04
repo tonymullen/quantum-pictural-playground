@@ -1,0 +1,641 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.4 Phases on the GHZ legs",
+ "description": "The settings’ phases fuse into the GHZ spider: only α + β + γ matters (§11.1.2).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1624",
+   "data": {
+    "name": "The phases fuse step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-288",
+    "nodes": [
+     {
+      "id": "node-6493",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 330,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6494",
+      "typeKey": "x-spider",
+      "x": 125,
+      "y": 240,
+      "label": "α",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6495",
+      "typeKey": "dot",
+      "x": 125,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6496",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 240,
+      "label": "β",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6497",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6498",
+      "typeKey": "x-spider",
+      "x": 275,
+      "y": 240,
+      "label": "γ",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6499",
+      "typeKey": "dot",
+      "x": 275,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4425",
+      "fromNodeId": "node-6493",
+      "fromPort": 0,
+      "toNodeId": "node-6494",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4426",
+      "fromNodeId": "node-6494",
+      "fromPort": 0,
+      "toNodeId": "node-6495",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4427",
+      "fromNodeId": "node-6493",
+      "fromPort": 1,
+      "toNodeId": "node-6496",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4428",
+      "fromNodeId": "node-6496",
+      "fromPort": 0,
+      "toNodeId": "node-6497",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4429",
+      "fromNodeId": "node-6493",
+      "fromPort": 2,
+      "toNodeId": "node-6498",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4430",
+      "fromNodeId": "node-6498",
+      "fromPort": 0,
+      "toNodeId": "node-6499",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1626",
+   "data": {
+    "name": "The phases fuse step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-288",
+    "nodes": [
+     {
+      "id": "node-6504",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 280,
+      "label": "α+β+γ",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6505",
+      "typeKey": "dot",
+      "x": 125,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6506",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6507",
+      "typeKey": "dot",
+      "x": 275,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4434",
+      "fromNodeId": "node-6504",
+      "fromPort": 0,
+      "toNodeId": "node-6505",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4435",
+      "fromNodeId": "node-6504",
+      "fromPort": 1,
+      "toNodeId": "node-6506",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4436",
+      "fromNodeId": "node-6504",
+      "fromPort": 2,
+      "toNodeId": "node-6507",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1627",
+   "data": {
+    "name": "Scenario ZYY",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-6508",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 330,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6509",
+      "typeKey": "x-spider",
+      "x": 125,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6510",
+      "typeKey": "dot",
+      "x": 125,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6511",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6512",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-6513",
+      "typeKey": "x-spider",
+      "x": 275,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6514",
+      "typeKey": "dot",
+      "x": 275,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4437",
+      "fromNodeId": "node-6508",
+      "fromPort": 0,
+      "toNodeId": "node-6509",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4438",
+      "fromNodeId": "node-6509",
+      "fromPort": 0,
+      "toNodeId": "node-6510",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4439",
+      "fromNodeId": "node-6508",
+      "fromPort": 1,
+      "toNodeId": "node-6511",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4440",
+      "fromNodeId": "node-6511",
+      "fromPort": 0,
+      "toNodeId": "node-6512",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4441",
+      "fromNodeId": "node-6508",
+      "fromPort": 2,
+      "toNodeId": "node-6513",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4442",
+      "fromNodeId": "node-6513",
+      "fromPort": 0,
+      "toNodeId": "node-6514",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-288",
+   "data": {
+    "name": "The phases fuse",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1624",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1626",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-288",
+       "selected": 0
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-1627",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "doc-1627",
+         "autoGenerate": false
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp11-ex04",
+  "chapter": 11,
+  "number": "11.4",
+  "title": "Phases on the GHZ legs",
+  "level": 2,
+  "statement": "PQP §11.1.2 measures the doubled GHZ state (a thick red spider) on each leg after a thick red phase: α, β, γ. Phase 0 is PQP’s Z-measurement and π/2 its Y-measurement (p. 718).\n\n- (a) In the proof **The phases fuse**, fuse the three phases into the GHZ spider.\n- (b) The diagram **Scenario ZYY** is scenario ZZZ for now. Make it ZYY: type π/2 (as `π/2` or `pi/2`) as the phase of the second and third legs. Verify in the Dirac editor that only odd outcomes occur: $\\tfrac12(|001\\rangle\\langle001| + |010\\rangle\\langle010| + |100\\rangle\\langle100| + |111\\rangle\\langle111|)$ (the doubled GHZ spider is not normalised).\n- (c) Answer the question below.",
+  "done": "The proof is solved, Scenario ZYY gives only odd outcomes, and the question is answered.",
+  "book": "textbook/ch11.html#ex-11-4",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "The phases fuse",
+    "label": "(a) The three phases fuse into one: the proof is solved"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Scenario ZYY",
+    "equals": "\\frac{1}{2}(|001\\rangle\\langle 001| + |010\\rangle\\langle 010| + |100\\rangle\\langle 100| + |111\\rangle\\langle 111|)",
+    "nodes": {
+     "dot": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "label": "(b) “Scenario ZYY” is measured on all three legs, and every outcome has odd parity"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) When the parity is definite",
+    "question": "Take the setting Y, Z, Z: phases π/2, 0, 0. What can you say about its outcomes?",
+    "options": [
+     "Their parity is always even.",
+     "Their parity is always odd.",
+     "The phases add to π/2, which is not 0 or π: the parity is not definite (each parity has probability ½).",
+     "All three outcomes are equal."
+    ],
+    "answer": 2,
+    "explain": "Only α + β + γ matters (a). The parity is definite exactly when the sum is in the classical subgroup {0, π} ((10.69)); π/2 is not.",
+    "why": [
+     "That needs α + β + γ = 0.",
+     "That needs α + β + γ = π.",
+     null,
+     "That is the Z basis picture of the green GHZ state, not this red one."
+    ]
+   }
+  ]
+ }
+}

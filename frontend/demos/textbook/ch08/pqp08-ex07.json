@@ -1,0 +1,570 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "8.7 Mixing with spiders",
+ "description": "The maximally mixed state from spiders; a mixture is an encoded classical state; mixing vs superposing.",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 2,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-109",
+   "data": {
+    "name": "Heads",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-110",
+   "data": {
+    "name": "Tails",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "1"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1025",
+   "data": {
+    "name": "The maximally mixed state, two ways step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-172",
+    "nodes": [
+     {
+      "id": "node-3972",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-3973",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 240,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1027",
+   "data": {
+    "name": "The maximally mixed state, two ways step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-172",
+    "nodes": [
+     {
+      "id": "node-3977",
+      "typeKey": "cup",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3978",
+      "typeKey": "discard",
+      "x": 180,
+      "y": 210,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3979",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 260,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2592",
+      "fromNodeId": "node-3977",
+      "fromPort": 0,
+      "toNodeId": "node-3978",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1029",
+   "data": {
+    "name": "A mixture is an encoded classical state step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [
+     "i"
+    ],
+    "derivedFrom": null,
+    "ownerProof": "proof-173",
+    "nodes": [
+     {
+      "id": "node-3983",
+      "typeKey": "state",
+      "x": 150,
+      "y": 300,
+      "label": "p",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3984",
+      "typeKey": "effect",
+      "x": 150,
+      "y": 200,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3985",
+      "typeKey": "state",
+      "x": 250,
+      "y": 250,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2594",
+      "fromNodeId": "node-3983",
+      "fromPort": 0,
+      "toNodeId": "node-3984",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1031",
+   "data": {
+    "name": "A mixture is an encoded classical state step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-173",
+    "nodes": [
+     {
+      "id": "node-3988",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "p",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3989",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": [
+        true
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2596",
+      "fromNodeId": "node-3988",
+      "fromPort": 0,
+      "toNodeId": "node-3989",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1032",
+   "data": {
+    "name": "Heads · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-109",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3990",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3991",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1033",
+   "data": {
+    "name": "Tails · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-110",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3992",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3993",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-172",
+   "data": {
+    "name": "The maximally mixed state, two ways",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1025",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1027",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-173",
+   "data": {
+    "name": "A mixture is an encoded classical state",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1029",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1031",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-8",
+   "data": {
+    "name": "Coin flip",
+    "mode": "mix",
+    "terms": [],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-172",
+       "selected": 0
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.55,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Mix & Superpose Editor",
+        "state": {
+         "docId": "sum-8"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "sum-8",
+         "stateView": "density"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp08-ex07",
+  "chapter": 8,
+  "number": "8.7",
+  "title": "Mixing with spiders",
+  "level": 2,
+  "statement": "PQP §8.3.4: mixing needs no sums once there are spiders. A probability distribution p is a classical state, and encoding it gives the quantum state $\\sum_i p_i |i\\rangle\\langle i|$ (§8.1.3). The uniform distribution, encoded, is the maximally mixed state.\n\n- (a) Prove **The maximally mixed state, two ways**: ½ times the white dot with no input and one thick output (the encoded uniform state) is ½ times the thick cup with one leg discarded.\n- (b) Prove **A mixture is an encoded classical state**: the sum over i of (the probability p tested for i) times the doubled basis state i is p encoded. Step through the sum as PQP does in §8.1.3.\n- (c) In the Mix & Superpose Editor, make **Coin flip** a mix of the circuits **Heads** (|0⟩) and **Tails** (|1⟩), ½ each. Switch on *Record which term ran*: the result is the cq-state $\\sum_i p_i\\, \\rho_i \\otimes |i\\rangle\\langle i|$. Then try *Compare*, and answer the questions below.",
+  "done": "Both proofs are solved and the questions answered.",
+  "book": "textbook/ch08.html#ex-8-7",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "The maximally mixed state, two ways",
+    "label": "(a) The encoded uniform state is the cup with a leg discarded"
+   },
+   {
+    "kind": "goal",
+    "proof": "A mixture is an encoded classical state",
+    "label": "(b) Σᵢ pᵢ |i⟩⟨i| is p, encoded"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) Mixing and superposing",
+    "question": "Coin flip mixes |0⟩ and |1⟩ with ½ each. What does Compare (superposing the same terms with 1/√2 each) give instead, and what is the purity of each?",
+    "options": [
+     "The same state both ways, purity ½.",
+     "The superposition is |+⟩, pure (purity 1); the mix is the maximally mixed state, purity ½.",
+     "The superposition is the maximally mixed state; the mix is |+⟩.",
+     "Both are pure."
+    ],
+    "answer": 1,
+    "explain": "Superposing adds amplitudes and keeps the cross terms (coherences); mixing adds density matrices and has none. The mix is ½ I, with tr ρ² = ½.",
+    "why": [
+     "Compare the off-diagonal entries of the two density matrices.",
+     null,
+     "The other way round.",
+     "Look at the purity the editor reports for the mix."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "Pure mixtures",
+    "question": "PQP Proposition 8.76: if a mixture of causal processes with probabilities of full support is pure, what are the processes mixed?",
+    "options": [
+     "They can be anything; mixing can make a pure state.",
+     "They are all equal to the mixture: a pure state is not a mixture of different states.",
+     "They are orthogonal.",
+     "They are all the maximally mixed state."
+    ],
+    "answer": 1,
+    "explain": "Pure states are extremal: no pure state is a non-trivial mixture (PQP §8.3.4, after Prop. 8.76).",
+    "why": [
+     "The proposition says the opposite.",
+     null,
+     "Orthogonal states mix to a mixed state, like the coin flip.",
+     "That one is as mixed as can be."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

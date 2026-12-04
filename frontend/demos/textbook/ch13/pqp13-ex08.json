@@ -1,0 +1,326 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.8 GHZ and W are not SLOCC-equivalent",
+ "description": "Discard or test one qubit: GHZ falls apart two ways, W only one way, and local maps cannot change that.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 7,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1860",
+   "data": {
+    "name": "GHZ",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8401",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1861",
+   "data": {
+    "name": "W",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8402",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "W",
+      "inputs": 0,
+      "outputs": 3,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 8,
+       "cols": 1,
+       "d": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1862",
+   "data": {
+    "name": "GHZ, one discarded",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1863",
+   "data": {
+    "name": "W, one discarded",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1864",
+   "data": {
+    "name": "GHZ after ⟨0|",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1865",
+   "data": {
+    "name": "GHZ after ⟨1|",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1866",
+   "data": {
+    "name": "W after ⟨+|",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1860",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1860"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp13-ex08",
+  "chapter": 13,
+  "number": "13.8",
+  "title": "GHZ and W are not SLOCC-equivalent",
+  "level": 3,
+  "statement": "PQP Theorem 13.44 says GHZ and W are SLOCC-incomparable, and p. 845 shows one difference: discard a qubit of GHZ and the other two are no longer entangled; discard one of W and they still are. Here you find that difference, and one that gives a proof. The diagram **W** holds W = |001⟩ + |010⟩ + |100⟩ as a box (unnormalised); **GHZ** is the spider.\n\n- (a) **GHZ, one discarded** and **W, one discarded**: copy each state, make it thick (the Thick box in the inspector), and discard one leg. Compare what is left in the Numbers Editor.\n- (b) Test the first qubit instead with an effect. Build **GHZ after ⟨0|**, **GHZ after ⟨1|** and **W after ⟨+|**: the effect on the first leg, the other two legs open. Which are products (Schmidt rank 1)?\n- (c) Answer the questions below: they make (b) into a proof that W is not GHZ up to local invertible maps (PQP Theorem 13.39 and Exercise 13.40: SLOCC conversion is by local maps alone).",
+  "done": "All five diagrams are right, and the questions are answered.",
+  "book": "textbook/ch13.html#ex-13-8",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "GHZ, one discarded",
+    "equals": "|00\\rangle\\langle 00| + |11\\rangle\\langle 11|",
+    "nodes": {
+     "z-spider": [
+      ""
+     ]
+    },
+    "label": "(a) “GHZ, one discarded”: GHZ doubled, one leg discarded"
+   },
+   {
+    "kind": "diagram",
+    "doc": "W, one discarded",
+    "equals": "|00\\rangle\\langle 00| + (|01\\rangle + |10\\rangle)(\\langle 01| + \\langle 10|)",
+    "nodes": {
+     "state": [
+      "W"
+     ]
+    },
+    "label": "(a) “W, one discarded”: W doubled, one leg discarded"
+   },
+   {
+    "kind": "matrix",
+    "doc": "GHZ after ⟨0|",
+    "schmidtRank": 1,
+    "nodes": {
+     "z-spider": [
+      ""
+     ],
+     "effect": [
+      "0"
+     ]
+    },
+    "label": "(b) “GHZ after ⟨0|” is a product"
+   },
+   {
+    "kind": "matrix",
+    "doc": "GHZ after ⟨1|",
+    "schmidtRank": 1,
+    "nodes": {
+     "z-spider": [
+      ""
+     ],
+     "effect": [
+      "1"
+     ]
+    },
+    "label": "(b) “GHZ after ⟨1|” is a product"
+   },
+   {
+    "kind": "matrix",
+    "doc": "W after ⟨+|",
+    "schmidtRank": 2,
+    "nodes": {
+     "state": [
+      "W"
+     ],
+     "effect": [
+      "+"
+     ]
+    },
+    "label": "(b) “W after ⟨+|” is entangled"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) Which effects leave W a product",
+    "question": "Put the effect a⟨0| + b⟨1| on W’s first qubit. What is left is a(|01⟩ + |10⟩) + b|00⟩. For which effects is it a product state?",
+    "options": [
+     "All of them",
+     "Only multiples of ⟨0|",
+     "Only multiples of ⟨1| (a = 0)",
+     "None of them"
+    ],
+    "answer": 2,
+    "explain": "As a 2×2 matrix it is [[b, a], [a, 0]], whose determinant is −a²: rank 1 exactly when a = 0. Up to a number, only one effect splits W.",
+    "why": [
+     "⟨+| leaves an entangled state: you built it.",
+     "a⟨0| alone leaves |01⟩ + |10⟩, a Bell-type state.",
+     null,
+     "⟨1| leaves |00⟩, a product."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(c) The proof",
+    "question": "Suppose W = (A ⊗ B ⊗ C)(|000⟩ + |111⟩) with A, B, C invertible (SLOCC-equivalence, Thm 13.39). Which argument gives a contradiction?",
+    "options": [
+     "Then W would be normalised like GHZ.",
+     "Then discarding a qubit of W would leave a separable state, because discarding commutes with B and C.",
+     "Then W would have Schmidt rank 1 across some cut.",
+     "Then the effects ⟨0|A⁻¹ and ⟨1|A⁻¹, which are not multiples of each other, would both leave W in a product state — but only multiples of ⟨1| do."
+    ],
+    "answer": 3,
+    "explain": "⟨i|A⁻¹ on the first leg undoes A and picks the GHZ term |ii⟩, leaving (B ⊗ C)|ii⟩, a product. Two independent splitting effects for any state in GHZ’s class; one for W.",
+    "why": [
+     "SLOCC maps need not preserve normalisation at all.",
+     "A, B, C need not be causal (SLOCC maps can fail), so discarding does not pass through them.",
+     "Every cut of W has Schmidt rank 2, as you saw for the triangle.",
+     null
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

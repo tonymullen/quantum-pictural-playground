@@ -1,0 +1,270 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.6 The parity measurement",
+ "description": "A von Neumann measurement with rank-2 projectors: it tells even from odd and keeps the superposition inside each.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-87",
+   "data": {
+    "name": "Parity measurement",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "+",
+     "+",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-750",
+   "data": {
+    "name": "P_even",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-751",
+   "data": {
+    "name": "Parity measurement · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-87",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2944",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2945",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2946",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2947",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.3535533905932737,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-750",
+         "orientation": "pqp"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "doc-750"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-87"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Amplitude Viewer",
+        "state": {
+         "docId": "circ-87",
+         "split": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp07-ex06",
+  "chapter": 7,
+  "number": "7.6",
+  "title": "The parity measurement",
+  "level": 2,
+  "statement": "PQP §7.3.1: coarse-graining an ONB measurement, by grouping outcomes, gives a **von Neumann measurement**, whose branches are orthogonal projectors (Def. 7.16, Prop. 7.17, (7.23)). The two-qubit **parity measurement** groups {00, 11} (even) and {01, 10} (odd).\n\n- (a) In **P_even**, build $P_{\\text{even}} = \\sum_i |ii\\rangle\\langle ii|$: two effects labelled i side by side, two states labelled i above them (not connected), and i in **Σ over**. Check in the Numbers Editor that it is a projector of rank 2.\n- (b) In the circuit **Parity measurement**, the inputs are |+⟩|+⟩ and a helper qubit q2 in |0⟩. Add a CNOT from q0 to q2 and one from q1 to q2, then measure q2 only. Look at q0 and q1 for each outcome in the Amplitude Viewer.\n- (c) and (d): answer the questions below.",
+  "done": "P_even is a rank-2 projector built as a sum, the circuit measures the parity, and both questions are answered.",
+  "book": "textbook/ch07.html#ex-7-6",
+  "checks": [
+   {
+    "kind": "matrix",
+    "doc": "P_even",
+    "is": [
+     "projector"
+    ],
+    "rank": 2,
+    "nodes": {
+     "state": [
+      "i",
+      "i"
+     ],
+     "effect": [
+      "i",
+      "i"
+     ]
+    },
+    "label": "(a) “P_even” is Σᵢ |ii⟩⟨ii|, a projector of rank 2"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Parity measurement",
+    "equals": "\\frac{1}{4}(|000\\rangle + |110\\rangle)(\\langle 000| + \\langle 110|) + \\frac{1}{4}(|011\\rangle + |101\\rangle)(\\langle 011| + \\langle 101|)",
+    "label": "(b) “Parity measurement” measures q0 ⊕ q1 on q2 and leaves q0, q1 in place"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "(c) What is left",
+    "question": "With outcome “even” in (b), what state are q0 and q1 left in, and what would measuring both qubits in the Z basis have left?",
+    "options": [
+     "|00⟩ or |11⟩, at random, in both cases.",
+     "B₀ = (|00⟩ + |11⟩)/√2, an entangled state: the measurement only learns the parity, and keeps the superposition inside {00, 11}. Measuring both qubits would leave |00⟩ or |11⟩.",
+     "|++⟩ again: a parity measurement does not change a product state.",
+     "The maximally mixed state of two qubits."
+    ],
+    "answer": 1,
+    "explain": "PQP p. 413: a coarse-grained measurement learns less, and does less damage. Here it even makes an entangled state out of a product one.",
+    "why": [
+     "That is what the full ONB measurement does. The projector P_even keeps the superposition of 00 and 11.",
+     null,
+     "P_even applied to |++⟩ is (|00⟩ + |11⟩)/2, not a multiple of |++⟩.",
+     "Each outcome leaves a pure state: look at the Amplitude Viewer."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "(d) Which ONB?",
+    "question": "PQP Exercise 7.20: one von Neumann measurement can coarse-grain several ONBs. Which other ONB of two qubits, grouped in pairs, also gives the parity measurement?",
+    "options": [
+     "The X basis on both qubits, |±±⟩, grouped by the number of minuses.",
+     "No other: the coarse-graining is unique.",
+     "The ONB |0+⟩, |0−⟩, |1+⟩, |1−⟩.",
+     "The Bell basis, grouped as {B₀, B₂} (even) and {B₁, B₃} (odd)."
+    ],
+    "answer": 3,
+    "explain": "B₀ and B₂ span the same plane as |00⟩ and |11⟩, and B₁, B₃ the same as |01⟩, |10⟩: the projectors are the same.",
+    "why": [
+     "Grouped that way they give the X-parity measurement, a different one: |++⟩ is certain to be even for it.",
+     "PQP Exercise 7.20 shows it is not unique.",
+     "Those states are not in the even or the odd plane.",
+     null
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

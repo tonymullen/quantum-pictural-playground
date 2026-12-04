@@ -1,0 +1,321 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "13.6 An LOCC conversion",
+ "description": "Turn a Bell pair into a less entangled pair with a measurement and classical communication (Thm 13.35).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-237",
+   "data": {
+    "name": "LOCC protocol",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1854",
+   "data": {
+    "name": "LOCC protocol · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-237",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8380",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8381",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8382",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8383",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8384",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8385",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8386",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5892",
+      "fromNodeId": "node-8380",
+      "fromPort": 0,
+      "toNodeId": "node-8383",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5893",
+      "fromNodeId": "node-8383",
+      "fromPort": 0,
+      "toNodeId": "node-8384",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5894",
+      "fromNodeId": "node-8381",
+      "fromPort": 0,
+      "toNodeId": "node-8385",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5895",
+      "fromNodeId": "node-8384",
+      "fromPort": 1,
+      "toNodeId": "node-8385",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-237"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-237",
+       "stateView": "density"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp13-ex06",
+  "chapter": 13,
+  "number": "13.6",
+  "title": "An LOCC conversion",
+  "level": 2,
+  "statement": "PQP Theorem 13.35, from Nielsen: a pure bipartite state ψ can be converted into ψ′ by LOCC (local operations and classical communication, Def. 13.28) only if the spectrum of ψ′’s reduced state majorises that of ψ’s. The Bell state’s reduced state is maximally mixed, so it can be converted into every pure state (Example 13.37). Here you do one such conversion.\n\nIn the circuit **LOCC protocol**, q0 is Aleks’s, q1 is Bob’s, and q2 is a spare qubit in Aleks’s lab. The first two steps make a Bell pair on q0 and q1. Make the state $\\tfrac{\\sqrt3}{2}|00\\rangle + \\tfrac12|11\\rangle$ on q0 and q1, whatever happens, using only:\n\n- gates on Aleks’s qubits q0 and q2 (one- or two-qubit), and gates on Bob’s q1;\n- a measurement of q2, whose outcome may then control gates on either side: that is the classical communication.\n\nDiscard q2 at the end (its output picker: ⏚), and check the Numbers Editor: the state of q0 and q1 should be pure. Then answer the questions below.",
+  "done": "The circuit makes √3/2 |00⟩ + ½ |11⟩ on q0 and q1 every time, and the questions are answered.",
+  "book": "textbook/ch13.html#ex-13-6",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "LOCC protocol",
+    "equals": "\\frac{3}{4}|00\\rangle\\langle 00| + \\frac{\\sqrt{3}}{4}(|00\\rangle\\langle 11| + |11\\rangle\\langle 00|) + \\frac{1}{4}|11\\rangle\\langle 11|",
+    "label": "The protocol always ends in √3/2 |00⟩ + ½ |11⟩ on q0 and q1"
+   },
+   {
+    "kind": "choice",
+    "id": "q1",
+    "label": "The classical communication",
+    "question": "Which part of your protocol is the classical communication from Aleks to Bob?",
+    "options": [
+     "The H on q0",
+     "The two-qubit gate between q0 and q2",
+     "A gate on Bob’s q1 controlled by the measured q2",
+     "The measurement of q2"
+    ],
+    "answer": 2,
+    "explain": "Everything else happens in one lab. Bob’s correction depends on Aleks’s outcome, so the bit has to travel: one-way LOCC, PQP (13.19).",
+    "why": [
+     "That is part of making the Bell pair before the protocol starts.",
+     "q0 and q2 are both in Aleks’s lab: a local operation.",
+     null,
+     "Measuring is local; it is sending the outcome to Bob that is communication."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q2",
+    "label": "Theorem 13.35 says it can be done",
+    "question": "The reduced states have spectra (½, ½) for the Bell state and (¾, ¼) for the target. Which statement is the condition of Theorem 13.35, satisfied here?",
+    "options": [
+     "(½, ½) majorises (¾, ¼)",
+     "(¾, ¼) majorises (½, ½): the target’s reduced state is purer, so the target is less entangled",
+     "The two spectra are equal",
+     "The reduced states are both pure"
+    ],
+    "answer": 1,
+    "explain": "¾ ≥ ½ and ¾ + ¼ = ½ + ½. Less purity of the reduced state means more entanglement (PQP p. 839).",
+    "why": [
+     "The first partial sums are ½ and ¾: it is the other way round.",
+     null,
+     "They differ.",
+     "Both reduced states are mixed: the pairs are entangled."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "q3",
+    "label": "And not back",
+    "question": "Could LOCC turn √3/2 |00⟩ + ½ |11⟩ back into a Bell pair, every time?",
+    "options": [
+     "Yes, by running your protocol backwards",
+     "No: (½, ½) does not majorise (¾, ¼)",
+     "Yes, with more classical communication",
+     "Only if Bob measures too"
+    ],
+    "answer": 1,
+    "explain": "Theorem 13.35 needs the Bell state’s reduced spectrum to majorise the target’s; ½ < ¾, so it fails. Entanglement cannot be increased by LOCC.",
+    "why": [
+     "A measurement cannot be run backwards: its outcome is not reversible.",
+     null,
+     "The theorem holds for any amount of communication.",
+     "Local measurements are still local operations."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

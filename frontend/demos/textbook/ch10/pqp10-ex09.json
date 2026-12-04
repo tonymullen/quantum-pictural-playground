@@ -1,0 +1,444 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.9 Design a protocol: entanglement swapping",
+ "description": "Two Bell pairs, 0–1 and 2–3. Using only local gates, measurement and classical control, entangle 0 with 3.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-149",
+   "data": {
+    "name": "Swap",
+    "nQubits": 4,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard",
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null,
+      null
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1553",
+   "data": {
+    "name": "Swap · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-149",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5968",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5969",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5970",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5971",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5972",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5973",
+      "typeKey": "hadamard",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5974",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5975",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5976",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5977",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5978",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5979",
+      "typeKey": "discard",
+      "x": 340,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5980",
+      "typeKey": "scalar",
+      "x": 560,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3959",
+      "fromNodeId": "node-5968",
+      "fromPort": 0,
+      "toNodeId": "node-5972",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3960",
+      "fromNodeId": "node-5970",
+      "fromPort": 0,
+      "toNodeId": "node-5973",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3961",
+      "fromNodeId": "node-5972",
+      "fromPort": 0,
+      "toNodeId": "node-5974",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3962",
+      "fromNodeId": "node-5969",
+      "fromPort": 0,
+      "toNodeId": "node-5975",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3963",
+      "fromNodeId": "node-5974",
+      "fromPort": 1,
+      "toNodeId": "node-5975",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3964",
+      "fromNodeId": "node-5973",
+      "fromPort": 0,
+      "toNodeId": "node-5976",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3965",
+      "fromNodeId": "node-5971",
+      "fromPort": 0,
+      "toNodeId": "node-5977",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3966",
+      "fromNodeId": "node-5976",
+      "fromPort": 1,
+      "toNodeId": "node-5977",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3967",
+      "fromNodeId": "node-5975",
+      "fromPort": 0,
+      "toNodeId": "node-5978",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3968",
+      "fromNodeId": "node-5976",
+      "fromPort": 0,
+      "toNodeId": "node-5979",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-149"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-149",
+       "stateView": "density"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex09",
+  "chapter": 10,
+  "number": "10.9",
+  "title": "Design a protocol: entanglement swapping",
+  "level": 3,
+  "statement": "Aleks holds qubits 0 and 1; Bob holds 2 and 3. The starter circuit **Swap** prepares a Bell pair on 0–1 and another on 2–3 (H, then CNOT, PQP p. 701). Qubits 1 and 2 end discarded (⏚).\n\nDesign the rest so that qubits **0 and 3** end in the Bell state $\\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$, although they never met. The rules: **no quantum gate may act on qubits from both halves**, except that qubits 1 and 2 meet at a measuring station in the middle (any gates on 1 and 2 together are allowed, then measurement); qubit 3 may be corrected by gates **classically controlled** by the bits measured there. (The checker cannot see these rules: keep to them.)\n\n- (a) Build it in **Swap**. The ingredients are all in PQP §10.2.3.3: the Bell measurement and its corrections (10.46)–(10.47).\n- (b) Before adding the corrections, look at qubits 0 and 3 in the Numbers Editor (as ρ). Answer the question below.\n- (c) Not graded: draw the protocol as a diagram, with the Bell pairs as cups and the Bell measurement as a cap, and say in one line why it is “teleportation of half a Bell pair”.",
+  "done": "Qubits 0 and 3 end in the Bell state, and you have answered the question.",
+  "book": "textbook/ch10.html#ex-10-9",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Swap",
+    "equals": "\\frac{1}{2} (|00\\rangle + |11\\rangle)(\\langle 00| + \\langle 11|)",
+    "label": "(a) Qubits 0 and 3 end in the Bell state"
+   },
+   {
+    "kind": "choice",
+    "id": "before",
+    "label": "(b) Before the corrections",
+    "question": "Without the corrections (the bits measured and thrown away), what is the state of qubits 0 and 3?",
+    "options": [
+     "Already the Bell state: the corrections only tidy up.",
+     "The maximally mixed state of two qubits, ¼ I: an even mix of the four Bell states, so no entanglement can be seen until the bits arrive — non-signalling again (§10.2.1).",
+     "|00⟩.",
+     "A product of two pure states."
+    ],
+    "answer": 1,
+    "explain": "Each measured outcome leaves 0 and 3 in one of the four Bell states; forgetting which gives ¼ I. Only with the two bits can Bob turn his half into the right one, so nothing travels faster than the bits.",
+    "why": [
+     "Remove the corrections and look at ρ: it is not the Bell state.",
+     null,
+     "The diagonal of ρ is not concentrated on |00⟩.",
+     "Its purity is ¼, not 1: it is not pure at all."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(c) the diagram and the one-line explanation"
+  ]
+ }
+}

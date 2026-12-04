@@ -1,0 +1,1248 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.10 Teleportation in detail",
+ "description": "Add Bob’s corrections so teleportation is a wire (§6.4.6); without them Bob gets noise (§6.4.4).",
+ "summary": {
+  "circuits": 3,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-41",
+   "data": {
+    "name": "Teleportation",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "discard",
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-42",
+   "data": {
+    "name": "No correction",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "discard",
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-43",
+   "data": {
+    "name": "One correction",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "discard",
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-570",
+   "data": {
+    "name": "Teleportation · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-41",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1906",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1907",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1908",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1909",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1910",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1911",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1912",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1913",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1914",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-1915",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-1916",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-1917",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1216",
+      "fromNodeId": "node-1906",
+      "fromPort": 0,
+      "toNodeId": "node-1908",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1217",
+      "fromNodeId": "node-1908",
+      "fromPort": 0,
+      "toNodeId": "node-1909",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1218",
+      "fromNodeId": "node-1907",
+      "fromPort": 0,
+      "toNodeId": "node-1910",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1219",
+      "fromNodeId": "node-1909",
+      "fromPort": 1,
+      "toNodeId": "node-1910",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1220",
+      "fromNodeId": "node-1909",
+      "fromPort": 0,
+      "toNodeId": "node-1912",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1221",
+      "fromNodeId": "node-1911",
+      "fromPort": 1,
+      "toNodeId": "node-1912",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1222",
+      "fromNodeId": "node-1911",
+      "fromPort": 0,
+      "toNodeId": "node-1913",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1223",
+      "fromNodeId": "node-1913",
+      "fromPort": 0,
+      "toNodeId": "node-1914",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1224",
+      "fromNodeId": "node-1912",
+      "fromPort": 0,
+      "toNodeId": "node-1915",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1225",
+      "fromNodeId": "node-1914",
+      "fromPort": 0,
+      "toNodeId": "node-1916",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1226",
+      "fromNodeId": "node-1915",
+      "fromPort": 0,
+      "toNodeId": "node-1917",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-571",
+   "data": {
+    "name": "No correction · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-42",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1939",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1940",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1941",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1942",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1943",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1944",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1945",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1946",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1947",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-1948",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-1949",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-1950",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1246",
+      "fromNodeId": "node-1939",
+      "fromPort": 0,
+      "toNodeId": "node-1941",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1247",
+      "fromNodeId": "node-1941",
+      "fromPort": 0,
+      "toNodeId": "node-1942",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1248",
+      "fromNodeId": "node-1940",
+      "fromPort": 0,
+      "toNodeId": "node-1943",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1249",
+      "fromNodeId": "node-1942",
+      "fromPort": 1,
+      "toNodeId": "node-1943",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1250",
+      "fromNodeId": "node-1942",
+      "fromPort": 0,
+      "toNodeId": "node-1945",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1251",
+      "fromNodeId": "node-1944",
+      "fromPort": 1,
+      "toNodeId": "node-1945",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1252",
+      "fromNodeId": "node-1944",
+      "fromPort": 0,
+      "toNodeId": "node-1946",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1253",
+      "fromNodeId": "node-1946",
+      "fromPort": 0,
+      "toNodeId": "node-1947",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1254",
+      "fromNodeId": "node-1945",
+      "fromPort": 0,
+      "toNodeId": "node-1948",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1255",
+      "fromNodeId": "node-1947",
+      "fromPort": 0,
+      "toNodeId": "node-1949",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1256",
+      "fromNodeId": "node-1948",
+      "fromPort": 0,
+      "toNodeId": "node-1950",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-572",
+   "data": {
+    "name": "One correction · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-43",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1972",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1973",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1974",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1975",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1976",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1977",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1978",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1979",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1980",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-1981",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-1982",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-1983",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1276",
+      "fromNodeId": "node-1972",
+      "fromPort": 0,
+      "toNodeId": "node-1974",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1277",
+      "fromNodeId": "node-1974",
+      "fromPort": 0,
+      "toNodeId": "node-1975",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1278",
+      "fromNodeId": "node-1973",
+      "fromPort": 0,
+      "toNodeId": "node-1976",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1279",
+      "fromNodeId": "node-1975",
+      "fromPort": 1,
+      "toNodeId": "node-1976",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1280",
+      "fromNodeId": "node-1975",
+      "fromPort": 0,
+      "toNodeId": "node-1978",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1281",
+      "fromNodeId": "node-1977",
+      "fromPort": 1,
+      "toNodeId": "node-1978",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1282",
+      "fromNodeId": "node-1977",
+      "fromPort": 0,
+      "toNodeId": "node-1979",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1283",
+      "fromNodeId": "node-1979",
+      "fromPort": 0,
+      "toNodeId": "node-1980",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1284",
+      "fromNodeId": "node-1978",
+      "fromPort": 0,
+      "toNodeId": "node-1981",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1285",
+      "fromNodeId": "node-1980",
+      "fromPort": 0,
+      "toNodeId": "node-1982",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1286",
+      "fromNodeId": "node-1981",
+      "fromPort": 0,
+      "toNodeId": "node-1983",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-41"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-41",
+         "autoGenerate": false
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-41"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex10",
+  "chapter": 6,
+  "number": "6.10",
+  "title": "Teleportation in detail",
+  "level": 3,
+  "statement": "PQP §6.4.6: Aleks measures his qubit and his half of a Bell pair in the Bell basis; two classical bits go to Bob, who applies a correction controlled by them. Then the whole process is the identity channel. §6.4.4: without the bits, Bob gets the maximally mixed state. The three circuits below stop after Aleks’ measurement, and his two bits are discarded at the end.\n\n- (a) In **Teleportation**, add Bob’s corrections on q2, each controlled by one of the measured wires (a measured wire can be a control), so that the circuit is $\\rho \\mapsto \\rho$.\n- (b) Leave **No correction** as it is. Write in the Dirac Formula Editor what it does to ρ, and Verify it.\n- (c) In **One correction**, add only the correction controlled by q1. Answer the questions below. *Adapted from PQP §6.4.4–6.4.6.*",
+  "done": "Teleportation is the identity channel, your formula for No correction verifies, One correction is the channel asked about, and the questions are answered.",
+  "book": "textbook/ch06.html#ex-6-10",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Teleportation",
+    "equals": "\\rho \\mapsto \\rho",
+    "label": "(a) “Teleportation” is the identity channel ρ ↦ ρ"
+   },
+   {
+    "kind": "formula",
+    "doc": "No correction",
+    "label": "(b) A formula of yours for “No correction” verifies"
+   },
+   {
+    "kind": "diagram",
+    "doc": "One correction",
+    "equals": "\\rho \\mapsto \\frac{1}{2}\\rho + \\frac{1}{2} Z \\rho Z",
+    "label": "(c) “One correction” has the correction controlled by q1 only"
+   },
+   {
+    "kind": "choice",
+    "id": "noise",
+    "label": "(b) What Bob gets without the bits",
+    "question": "Without the corrections, what does Bob’s qubit hold, whatever ρ was?",
+    "options": [
+     "ρ itself",
+     "The maximally mixed state ½·1",
+     "|0⟩⟨0|",
+     "ρ with its phase flipped"
+    ],
+    "answer": 1,
+    "explain": "PQP §6.4.4: averaged over Aleks’ four outcomes, Bob’s state is ½·1 for every ρ. So Aleks cannot signal to Bob without sending the bits (Thm 6.84).",
+    "why": [
+     "Then Aleks could signal to Bob faster than light.",
+     null,
+     "Look at the Numbers Editor: it is the same for every input.",
+     "That is what one correction does in (c), not none."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "one",
+    "label": "(c) What one correction does",
+    "question": "With only the correction controlled by q1, what does the channel keep of ρ?",
+    "options": [
+     "Everything: one correction is enough",
+     "Nothing: Bob still gets ½·1",
+     "Its probabilities in the basis |0⟩, |1⟩, but not the phase between them: it is the phase-flip channel ρ ↦ ½ρ + ½ZρZ",
+     "Its phase, but not its probabilities"
+    ],
+    "answer": 2,
+    "explain": "The missing Z correction is applied or not with probability ½ each, so Bob gets ½ρ + ½ZρZ: the diagonal of ρ survives, the off-diagonal is lost.",
+    "why": [
+     "Then the check of (a) would pass with one correction: try it.",
+     "The X correction already fixes the basis values: compare with No correction.",
+     null,
+     "It is the other way round: Z keeps |0⟩ and |1⟩ and flips the phase."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

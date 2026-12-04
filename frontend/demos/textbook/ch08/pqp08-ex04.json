@@ -1,0 +1,541 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "8.4 Dense coding",
+ "description": "Two classical bits through one qubit, with a shared Bell pair (§8.1.2, §8.4.4).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-103",
+   "data": {
+    "name": "Dense coding",
+    "nQubits": 4,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "discard",
+     "discard",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-980",
+   "data": {
+    "name": "Dense coding · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-103",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3627",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3628",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3629",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3630",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3631",
+      "typeKey": "hadamard",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3632",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3633",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3634",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3635",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3636",
+      "typeKey": "hadamard",
+      "x": 340,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3637",
+      "typeKey": "dot",
+      "x": 340,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3638",
+      "typeKey": "dot",
+      "x": 450,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3639",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-3640",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2343",
+      "fromNodeId": "node-3627",
+      "fromPort": 0,
+      "toNodeId": "node-3631",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2344",
+      "fromNodeId": "node-3631",
+      "fromPort": 0,
+      "toNodeId": "node-3632",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2345",
+      "fromNodeId": "node-3628",
+      "fromPort": 0,
+      "toNodeId": "node-3633",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2346",
+      "fromNodeId": "node-3632",
+      "fromPort": 1,
+      "toNodeId": "node-3633",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2347",
+      "fromNodeId": "node-3632",
+      "fromPort": 0,
+      "toNodeId": "node-3634",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2348",
+      "fromNodeId": "node-3633",
+      "fromPort": 0,
+      "toNodeId": "node-3635",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2349",
+      "fromNodeId": "node-3634",
+      "fromPort": 1,
+      "toNodeId": "node-3635",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2350",
+      "fromNodeId": "node-3634",
+      "fromPort": 0,
+      "toNodeId": "node-3636",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2351",
+      "fromNodeId": "node-3636",
+      "fromPort": 0,
+      "toNodeId": "node-3637",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2352",
+      "fromNodeId": "node-3635",
+      "fromPort": 0,
+      "toNodeId": "node-3638",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2353",
+      "fromNodeId": "node-3629",
+      "fromPort": 0,
+      "toNodeId": "node-3639",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2354",
+      "fromNodeId": "node-3630",
+      "fromPort": 0,
+      "toNodeId": "node-3640",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-103"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-103"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp08-ex04",
+  "chapter": 8,
+  "number": "8.4",
+  "title": "Dense coding",
+  "level": 2,
+  "statement": "PQP §8.1.2: with a Bell state shared in advance, Aleks can send Bob **two** classical bits by sending him **one** qubit. He applies a Pauli correction chosen by his bits to his half of the Bell pair and sends it; Bob measures both halves in the Bell basis (PQP (8.93)).\n\nIn the circuit **Dense coding**, q0 and q1 hold Aleks’s bits a and b: they are measured at once, so from then on they are classical wires. q2 and q3 start as a Bell pair; q2 is Aleks’s half. At the end Bob undoes the Bell pair and measures.\n\n- (a) Between the Bell pair and Bob’s part, add Aleks’s two **classically controlled** gates on q2 (each a control on a measured wire, in a new step of its own: drop a gate between two steps to make one), so that Bob’s outcome on q2 is a and on q3 is b, for every a and b. Try values with the pickers on q0 and q1 and read the outcome probabilities in the Numbers Editor; set both pickers back to open before you Submit.\n- (b) and (c) Answer the questions below.",
+  "done": "Bob reads Aleks’s bits for all four inputs, and the questions are answered.",
+  "book": "textbook/ch08.html#ex-8-4",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Dense coding",
+    "equals": "\\rho \\mapsto |00\\rangle\\langle 00| \\rho |00\\rangle\\langle 00| + |01\\rangle\\langle 01| \\rho |01\\rangle\\langle 01| + |10\\rangle\\langle 10| \\rho |10\\rangle\\langle 10| + |11\\rangle\\langle 11| \\rho |11\\rangle\\langle 11|",
+    "label": "(a) Bob reads a on q2 and b on q3, for every a and b (inputs open)"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) What dense coding relies on",
+    "question": "PQP Remark 8.2 contrasts dense coding with teleportation. Which property of the Bell basis does dense coding rely on?",
+    "options": [
+     "That the Bell maps are unitary.",
+     "That the four Bell states form an orthonormal basis, so Bob’s measurement tells them apart perfectly.",
+     "That the Bell states are entangled, so Bob’s qubit already holds the bits.",
+     "That classical wires can be copied."
+    ],
+    "answer": 1,
+    "explain": "Teleportation uses that the Bell maps are unitary (Bob can undo them); dense coding uses that their states are orthonormal (Bob can distinguish them).",
+    "why": [
+     "That is what teleportation relies on (Remark 8.2).",
+     null,
+     "Before Aleks acts, Bob’s half is maximally mixed: it holds nothing.",
+     "Nothing is copied here."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(c) In dimension D",
+    "question": "With a D-dimensional system in place of the qubit, how many different classical messages can Aleks send this way?",
+    "options": [
+     "D",
+     "2D",
+     "D²",
+     "2^D"
+    ],
+    "answer": 2,
+    "explain": "There are D² Bell-type states for two D-dimensional systems, one per message (PQP §8.1.2).",
+    "why": [
+     "That is what one D-dimensional system carries without the shared pair.",
+     "Count the orthonormal states of two D-dimensional systems.",
+     null,
+     "Count the orthonormal states of two D-dimensional systems."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

@@ -1,0 +1,742 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.5 Deutsch–Jozsa on two bits",
+ "description": "One query tells a constant f from a balanced one: build the algorithm round three oracles (§12.2.2).",
+ "summary": {
+  "circuits": 3,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-181",
+   "data": {
+    "name": "DJ with f_A",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "1"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      null,
+      null,
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "g-dj-A",
+      "start": 0,
+      "end": 0,
+      "q0": 2,
+      "q1": 2,
+      "label": "U_f",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-182",
+   "data": {
+    "name": "DJ with f_B",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "1"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "g-dj-B",
+      "start": 0,
+      "end": 1,
+      "q0": 0,
+      "q1": 2,
+      "label": "U_f",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-183",
+   "data": {
+    "name": "DJ with f_C",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "1"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "g-dj-C",
+      "start": 0,
+      "end": 0,
+      "q0": 1,
+      "q1": 2,
+      "label": "U_f",
+      "collapsed": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1738",
+   "data": {
+    "name": "DJ with f_A · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-181",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7655",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7656",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7657",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7658",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 440,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7659",
+      "typeKey": "discard",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7660",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.3535533905932737,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5462",
+      "fromNodeId": "node-7657",
+      "fromPort": 0,
+      "toNodeId": "node-7658",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5463",
+      "fromNodeId": "node-7658",
+      "fromPort": 0,
+      "toNodeId": "node-7659",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1739",
+   "data": {
+    "name": "DJ with f_B · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-182",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7678",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7679",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7680",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7681",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7682",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7683",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7684",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7685",
+      "typeKey": "discard",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7686",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5477",
+      "fromNodeId": "node-7678",
+      "fromPort": 0,
+      "toNodeId": "node-7681",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5478",
+      "fromNodeId": "node-7680",
+      "fromPort": 0,
+      "toNodeId": "node-7682",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5479",
+      "fromNodeId": "node-7681",
+      "fromPort": 1,
+      "toNodeId": "node-7682",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5480",
+      "fromNodeId": "node-7679",
+      "fromPort": 0,
+      "toNodeId": "node-7683",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5481",
+      "fromNodeId": "node-7682",
+      "fromPort": 0,
+      "toNodeId": "node-7684",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5482",
+      "fromNodeId": "node-7683",
+      "fromPort": 1,
+      "toNodeId": "node-7684",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5483",
+      "fromNodeId": "node-7684",
+      "fromPort": 0,
+      "toNodeId": "node-7685",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1740",
+   "data": {
+    "name": "DJ with f_C · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-183",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7700",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7701",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7702",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7703",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7704",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7705",
+      "typeKey": "discard",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7706",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5491",
+      "fromNodeId": "node-7701",
+      "fromPort": 0,
+      "toNodeId": "node-7703",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5492",
+      "fromNodeId": "node-7702",
+      "fromPort": 0,
+      "toNodeId": "node-7704",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5493",
+      "fromNodeId": "node-7703",
+      "fromPort": 1,
+      "toNodeId": "node-7704",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5494",
+      "fromNodeId": "node-7704",
+      "fromPort": 0,
+      "toNodeId": "node-7705",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-181"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-181"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp12-ex05",
+  "chapter": 12,
+  "number": "12.5",
+  "title": "Deutsch–Jozsa on two bits",
+  "level": 2,
+  "statement": "PQP §12.2.2, the **Deutsch–Jozsa algorithm**: f takes n bits to one bit and is promised to be either *constant* or *balanced* (0 on exactly half the inputs). Feed $|+\\rangle$ into every input of the oracle and $|-\\rangle$ (PQP’s X-π state) into its answer wire, then measure the inputs in the X basis (H, then measure). The outcome 0…0 means constant (12.16); any other outcome, balanced (12.17).\n\n- (a) The circuits **DJ with f_A**, **DJ with f_B** and **DJ with f_C** each hold an oracle for a two-bit function (the box U_f). Around each, build the algorithm: the inputs start at |0⟩, |0⟩ and |1⟩, and the answer wire is already discarded. Build it once, then copy the gates (⌘C, ⌘V) to the other two.\n- (b) Read each outcome in the Numbers Editor. Which f is constant? Answer below.\n- (c) Classically, how many queries of f would you need to be sure, with two input bits? (PQP p. 770.)",
+  "done": "All three circuits run the algorithm (each gives its outcome with certainty), and (b) is answered.",
+  "book": "textbook/ch12.html#ex-12-5",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "DJ with f_A",
+    "equals": "|00\\rangle",
+    "label": "(a) “DJ with f_A” runs Deutsch–Jozsa"
+   },
+   {
+    "kind": "diagram",
+    "doc": "DJ with f_B",
+    "equals": "|11\\rangle",
+    "label": "(a) “DJ with f_B” runs Deutsch–Jozsa"
+   },
+   {
+    "kind": "diagram",
+    "doc": "DJ with f_C",
+    "equals": "|01\\rangle",
+    "label": "(a) “DJ with f_C” runs Deutsch–Jozsa"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) Which is constant",
+    "question": "Which of the three functions is constant?",
+    "options": [
+     "f_A",
+     "f_B",
+     "f_C",
+     "None of them"
+    ],
+    "answer": 0,
+    "explain": "Only f_A gives 00 every time. For a constant f the oracle’s first output comes apart from f (PQP p. 767), so it is still |+⟩|+⟩, and the X measurement gives 00.",
+    "why": [
+     null,
+     "f_B never gives 00, so by (12.17) it is balanced.",
+     "f_C never gives 00, so by (12.17) it is balanced.",
+     "The promise says each is constant or balanced, and one of them gives 00."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(c) the classical number of queries"
+  ]
+ }
+}

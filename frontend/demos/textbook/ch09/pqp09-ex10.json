@@ -1,0 +1,566 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.10 A Clifford circuit in graph form",
+ "description": "Simplify a small Clifford circuit to a graph state plus local Cliffords (Def. 9.120, Prop. 9.122), a rule a step.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-139",
+   "data": {
+    "name": "H, CNOT, H",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "H"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1348",
+   "data": {
+    "name": "H, CNOT, H · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-139",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5170",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5171",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5172",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5173",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5174",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5175",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5176",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3413",
+      "fromNodeId": "node-5170",
+      "fromPort": 0,
+      "toNodeId": "node-5172",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3414",
+      "fromNodeId": "node-5172",
+      "fromPort": 0,
+      "toNodeId": "node-5173",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3415",
+      "fromNodeId": "node-5171",
+      "fromPort": 0,
+      "toNodeId": "node-5174",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3416",
+      "fromNodeId": "node-5173",
+      "fromPort": 1,
+      "toNodeId": "node-5174",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3417",
+      "fromNodeId": "node-5174",
+      "fromPort": 0,
+      "toNodeId": "node-5175",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1350",
+   "data": {
+    "name": "Graph form step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-226",
+    "nodes": [
+     {
+      "id": "node-5158",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 420,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5159",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 420,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5160",
+      "typeKey": "hadamard",
+      "x": 150,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5161",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 260,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5162",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 260,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5163",
+      "typeKey": "hadamard",
+      "x": 250,
+      "y": 170,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3404",
+      "fromNodeId": "node-5158",
+      "fromPort": 0,
+      "toNodeId": "node-5160",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3405",
+      "fromNodeId": "node-5161",
+      "fromPort": 1,
+      "toNodeId": "node-5162",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3406",
+      "fromNodeId": "node-5160",
+      "fromPort": 0,
+      "toNodeId": "node-5161",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3407",
+      "fromNodeId": "node-5159",
+      "fromPort": 0,
+      "toNodeId": "node-5162",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3408",
+      "fromNodeId": "node-5162",
+      "fromPort": 0,
+      "toNodeId": "node-5163",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1352",
+   "data": {
+    "name": "Graph form step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-226",
+    "nodes": [
+     {
+      "id": "node-5167",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 260,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5168",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5169",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3411",
+      "fromNodeId": "node-5167",
+      "fromPort": 1,
+      "toNodeId": "node-5168",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3412",
+      "fromNodeId": "node-5168",
+      "fromPort": 0,
+      "toNodeId": "node-5169",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-226",
+   "data": {
+    "name": "Graph form",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1350",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1352",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 3,
+     "relation": "≈"
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-139"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-1348",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-226",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp09-ex10",
+  "chapter": 9,
+  "number": "9.10",
+  "title": "A Clifford circuit in graph form",
+  "level": 3,
+  "statement": "PQP Definition 9.103: a **Clifford diagram** is a ZX-diagram whose phases are multiples of π/2. Definition 9.120: a **graph state** is made of phase-free Z spiders, each with one output, and H boxes, each joining two of them. Proposition 9.122: the ZX-calculus turns any Clifford state into a graph state followed by local Clifford unitaries, its **graph form**; with local complementation (Def. 9.123, Prop. 9.124) this is how PQP proves the ZX-calculus complete for Clifford maps (Thm 9.128).\n\nThe circuit **H, CNOT, H** starts from |00⟩: H on the top wire, a CNOT, then H on the bottom wire.\n\n- (a) Prove **Graph form**: its ZX-diagram (in the proof, drawn from the circuit; an input |0⟩ is an X spider with one leg, up to a number) equals the two-vertex graph state, up to a number. Name the rule in every step. You will need one step by hand: a phase-free Z spider with one input and one output is a wire, read backwards.\n- (b) Answer the questions below.",
+  "done": "The proof is solved and the questions are answered.",
+  "book": "textbook/ch09.html#ex-9-10",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Graph form",
+    "label": "(a) Graph form: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) Local complementation",
+    "question": "Local complementation at v (Def. 9.123) toggles the edges between v’s neighbours. Take the path a — v — b and complement at v. What graph do you get?",
+    "options": [
+     "a — v — b again",
+     "The triangle: a, v and b all joined",
+     "a — b only",
+     "v alone, with a and b disconnected"
+    ],
+    "answer": 1,
+    "explain": "a and b are v’s neighbours and are not joined, so the edge a — b is added; the edges to v never change.",
+    "why": [
+     "The pair a, b of neighbours gets its edge toggled.",
+     null,
+     "The edges from v to its neighbours stay.",
+     "Only edges between neighbours change."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(b) What completeness buys",
+    "question": "PQP Theorem 9.128: the ZX-calculus is complete for Clifford maps. Two Clifford circuits have the same matrix up to a number in the Numbers Editor. What follows?",
+    "options": [
+     "Nothing: matrices and diagrams are unrelated",
+     "There is a proof that one diagram equals the other, up to a number, using only the ZX rules",
+     "The two diagrams are already the same picture",
+     "They differ by a swap"
+    ],
+    "answer": 1,
+    "explain": "Completeness: equal Clifford maps can always be rewritten into each other by the ZX rules (Def. 9.107) — no matrices needed.",
+    "why": [
+     "Completeness is exactly a bridge between the two.",
+     null,
+     "Different pictures can be equal; completeness says a rewrite exists.",
+     "Nothing says so."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

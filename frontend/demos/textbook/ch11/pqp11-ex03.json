@@ -1,0 +1,262 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.3 The overall parity is odd",
+ "description": "Fuse the four scenarios’ parity phases 0, π, π, π into one: π, odd (PQP p. 719).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1618",
+   "data": {
+    "name": "The overall parity is odd step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-286",
+    "nodes": [
+     {
+      "id": "node-6473",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 130,
+      "label": "",
+      "inputs": 4,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6474",
+      "typeKey": "x-spider",
+      "x": 95,
+      "y": 280,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6475",
+      "typeKey": "x-spider",
+      "x": 165,
+      "y": 280,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6476",
+      "typeKey": "x-spider",
+      "x": 235,
+      "y": 280,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6477",
+      "typeKey": "x-spider",
+      "x": 305,
+      "y": 280,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4411",
+      "fromNodeId": "node-6474",
+      "fromPort": 0,
+      "toNodeId": "node-6473",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4412",
+      "fromNodeId": "node-6475",
+      "fromPort": 0,
+      "toNodeId": "node-6473",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4413",
+      "fromNodeId": "node-6476",
+      "fromPort": 0,
+      "toNodeId": "node-6473",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4414",
+      "fromNodeId": "node-6477",
+      "fromPort": 0,
+      "toNodeId": "node-6473",
+      "toPort": 3,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1620",
+   "data": {
+    "name": "The overall parity is odd step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-286",
+    "nodes": [
+     {
+      "id": "node-6479",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 220,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-286",
+   "data": {
+    "name": "The overall parity is odd",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1618",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1620",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-286",
+     "selected": 0
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp11-ex03",
+  "chapter": 11,
+  "number": "11.3",
+  "title": "The overall parity is odd",
+  "level": 1,
+  "statement": "PQP §11.1.2: in the four scenarios ZZZ, ZYY, YZY and YYZ the outcomes have definite parity — even, odd, odd, odd — drawn as red phase states 0, π, π, π. Their **overall parity** is a red spider joining all four (p. 719).\n\n- (a) In the proof **The overall parity is odd**, fuse the four phase states into the spider, one at a time, until one red state is left.\n- (b) Answer the questions below.",
+  "done": "The proof is solved and both questions are answered.",
+  "book": "textbook/ch11.html#ex-11-3",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "The overall parity is odd",
+    "label": "(a) The phases add up: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(b) Reading the phase as a bit",
+    "question": "A red phase state with one leg and phase π is which bit, as a classical value?",
+    "options": [
+     "0, up to a number",
+     "1, up to a number",
+     "The uniform mixture of 0 and 1",
+     "It is not a basis state"
+    ],
+    "answer": 1,
+    "explain": "The red spider with phase π and one leg is |+⟩ − |−⟩ = √2 |1⟩: phases 0 and π are the classical subgroup (10.69), the even and odd values.",
+    "why": [
+     "That is the phase 0 state: |+⟩ + |−⟩ = √2 |0⟩.",
+     null,
+     "It is a pure state, and a basis state up to √2.",
+     "Phases 0 and π give basis states; it is phases like π/2 that do not."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(b) Another convention for Y",
+    "question": "Some books measure Y with the phase −π/2 instead of π/2. Is the overall parity still odd?",
+    "options": [
+     "No: it becomes even",
+     "Yes: the six Y phases add to −3π, which is π (mod 2π)",
+     "It depends on the GHZ state",
+     "The parities are no longer definite"
+    ],
+    "answer": 1,
+    "explain": "Each odd scenario has two Y phases, −π/2 − π/2 = −π ≡ π, still odd; the total over the four scenarios is 0 + π + π + π ≡ π.",
+    "why": [
+     "Add the phases: −π/2 twice is −π, and −π is π.",
+     null,
+     "The GHZ state is the same; only the measurement phases changed.",
+     "Two Y phases still add to a multiple of π."
+    ]
+   }
+  ]
+ }
+}

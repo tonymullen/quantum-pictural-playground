@@ -1,0 +1,507 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.9 Three CNOTs make a swap",
+ "description": "Strong complementarity removes the 4-cycle that complementarity cannot: three CNOTs are a SWAP (9.72).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-137",
+   "data": {
+    "name": "Three CNOTs",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1340",
+   "data": {
+    "name": "Three CNOTs · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-137",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5103",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5104",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1342",
+   "data": {
+    "name": "Three CNOTs = SWAP step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-224",
+    "nodes": [
+     {
+      "id": "node-5114",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 420,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5115",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 420,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5116",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5117",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 340,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5118",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 240,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5119",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5120",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5121",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 140,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5122",
+      "typeKey": "scalar",
+      "x": 350,
+      "y": 240,
+      "label": "2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3370",
+      "fromNodeId": "node-5116",
+      "fromPort": 1,
+      "toNodeId": "node-5117",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3371",
+      "fromNodeId": "node-5114",
+      "fromPort": 0,
+      "toNodeId": "node-5116",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3372",
+      "fromNodeId": "node-5115",
+      "fromPort": 0,
+      "toNodeId": "node-5117",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3373",
+      "fromNodeId": "node-5119",
+      "fromPort": 1,
+      "toNodeId": "node-5118",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3374",
+      "fromNodeId": "node-5116",
+      "fromPort": 0,
+      "toNodeId": "node-5118",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3375",
+      "fromNodeId": "node-5117",
+      "fromPort": 0,
+      "toNodeId": "node-5119",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3376",
+      "fromNodeId": "node-5120",
+      "fromPort": 1,
+      "toNodeId": "node-5121",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3377",
+      "fromNodeId": "node-5118",
+      "fromPort": 0,
+      "toNodeId": "node-5120",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3378",
+      "fromNodeId": "node-5119",
+      "fromPort": 0,
+      "toNodeId": "node-5121",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1344",
+   "data": {
+    "name": "Three CNOTs = SWAP step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-224",
+    "nodes": [
+     {
+      "id": "node-5126",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5127",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5128",
+      "typeKey": "swap",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3381",
+      "fromNodeId": "node-5126",
+      "fromPort": 0,
+      "toNodeId": "node-5128",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3382",
+      "fromNodeId": "node-5127",
+      "fromPort": 0,
+      "toNodeId": "node-5128",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-224",
+   "data": {
+    "name": "Three CNOTs = SWAP",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1342",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1344",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 3,
+     "relation": "≈"
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-137"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-137"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-224",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp09-ex09",
+  "chapter": 9,
+  "number": "9.9",
+  "title": "Three CNOTs make a swap",
+  "level": 3,
+  "statement": "PQP §9.3 starts from a diagram of complementary spiders that fusion and complementarity cannot simplify: it is stuck on a 4-cycle, a Z, X, Z, X loop (p. 611–612). The missing rule is **strong complementarity**, the bialgebra law (9.64): a 4-cycle of two Z and two X spiders (each Z joined to each X) is one X and one Z spider joined by a single wire, up to a number. PQP (9.72): three alternating CNOTs make a swap.\n\n- (a) In the circuit **Three CNOTs**, put CNOT, CNOT upside down (control on the bottom), CNOT, and check in the Numbers Editor that it is the swap.\n- (b) Prove **Three CNOTs = SWAP** (up to a number, ≈). The Playground has no rewrite for the bialgebra law, so that step is drawn by hand (＋ Step, then edit) and checked with numbers; name it in the rule box. The rest can be one-click rewrites.\n- (c) Answer the questions below.",
+  "done": "The circuit is the swap, the proof is solved, and the questions are answered.",
+  "book": "textbook/ch09.html#ex-9-9",
+  "checks": [
+   {
+    "kind": "circuit",
+    "doc": "Three CNOTs",
+    "minColumns": 3,
+    "label": "(a) “Three CNOTs” has three steps"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Three CNOTs",
+    "equals": "\\operatorname{SWAP}",
+    "label": "(a) “Three CNOTs” is the swap"
+   },
+   {
+    "kind": "goal",
+    "proof": "Three CNOTs = SWAP",
+    "label": "(b) Three CNOTs = SWAP: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) Why complementarity is not enough",
+    "question": "After fusing, why can’t fusion and complementarity alone finish the proof?",
+    "options": [
+     "Because the phases do not add up",
+     "Because complementarity only removes 2-cycles (two wires between a Z and an X); a 4-cycle has no such pair",
+     "Because the swap is not a ZX-diagram",
+     "Because the numbers would be wrong"
+    ],
+    "answer": 1,
+    "explain": "PQP p. 612: with only fusion and (9.32) a 4-cycle is a normal form — “you’re stuck”. Strong complementarity is exactly the rule for it.",
+    "why": [
+     "There are no phases here.",
+     null,
+     "Crossed wires are a perfectly good ZX-diagram.",
+     "Numbers can always be tracked, or set aside with ≈."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(c) How many strongly complementary partners",
+    "question": "PQP Theorem 9.65: how many spiders can be pairwise strongly complementary?",
+    "options": [
+     "Any number",
+     "At most two",
+     "At most three, like the Z, X and Y bases",
+     "Exactly D + 1"
+    ],
+    "answer": 1,
+    "explain": "Strong complementarity is monogamous. Z, X and Y are pairwise complementary (Example 9.44), but only one pair can be strongly complementary.",
+    "why": [
+     "See Theorem 9.65 (monogamy).",
+     null,
+     "Z, X and Y are pairwise complementary, not pairwise strongly complementary.",
+     "D + 1 is the size of a maximal set of mutually unbiased bases when D is a prime power (Example 9.44)."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

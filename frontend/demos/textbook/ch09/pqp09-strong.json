@@ -1,0 +1,409 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.4 Strong complementarity",
+ "description": "PQP §9.3: the bialgebra law (9.64) — a 4-cycle of Z and X spiders is a Z and an X spider joined by one wire — checked with numbers (the Playground has no rewrite for it); and the X spider with three inputs as a parity map (9.97): open it in the Numbers Editor.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1216",
+   "data": {
+    "name": "Strong complementarity: the bialgebra law (9.64) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-196",
+    "nodes": [
+     {
+      "id": "node-4593",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4594",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4595",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4596",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4597",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4598",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3019",
+      "fromNodeId": "node-4593",
+      "fromPort": 0,
+      "toNodeId": "node-4595",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3020",
+      "fromNodeId": "node-4594",
+      "fromPort": 0,
+      "toNodeId": "node-4596",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3021",
+      "fromNodeId": "node-4595",
+      "fromPort": 0,
+      "toNodeId": "node-4597",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3022",
+      "fromNodeId": "node-4595",
+      "fromPort": 1,
+      "toNodeId": "node-4598",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3023",
+      "fromNodeId": "node-4596",
+      "fromPort": 0,
+      "toNodeId": "node-4597",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3024",
+      "fromNodeId": "node-4596",
+      "fromPort": 1,
+      "toNodeId": "node-4598",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1217",
+   "data": {
+    "name": "Strong complementarity: the bialgebra law (9.64) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-196",
+    "nodes": [
+     {
+      "id": "node-4599",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4600",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4601",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4602",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 170,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4603",
+      "typeKey": "scalar",
+      "x": 320,
+      "y": 230,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3025",
+      "fromNodeId": "node-4599",
+      "fromPort": 0,
+      "toNodeId": "node-4601",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3026",
+      "fromNodeId": "node-4600",
+      "fromPort": 0,
+      "toNodeId": "node-4601",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3027",
+      "fromNodeId": "node-4601",
+      "fromPort": 0,
+      "toNodeId": "node-4602",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1218",
+   "data": {
+    "name": "Parity of three bits (9.97)",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4604",
+      "typeKey": "identity",
+      "x": 140,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4605",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4606",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4607",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3028",
+      "fromNodeId": "node-4604",
+      "fromPort": 0,
+      "toNodeId": "node-4607",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3029",
+      "fromNodeId": "node-4605",
+      "fromPort": 0,
+      "toNodeId": "node-4607",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3030",
+      "fromNodeId": "node-4606",
+      "fromPort": 0,
+      "toNodeId": "node-4607",
+      "toPort": 2,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-196",
+   "data": {
+    "name": "Strong complementarity: the bialgebra law (9.64)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1216",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1217",
+      "relation": "=",
+      "note": "strong complementarity (bialgebra, PQP (9.64)) — checked with numbers: no rewrite does it yet",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.6,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-196",
+     "selected": 1
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Numbers Editor",
+    "state": {
+     "docId": "doc-1216"
+    }
+   }
+  ]
+ }
+}

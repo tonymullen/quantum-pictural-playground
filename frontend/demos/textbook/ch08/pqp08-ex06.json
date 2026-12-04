@@ -1,0 +1,896 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "8.6 Teleportation with spiders",
+ "description": "Bob’s classically controlled corrections make teleportation a wire; without them he holds only noise (8.92).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-107",
+   "data": {
+    "name": "Teleportation",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "discard",
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1015",
+   "data": {
+    "name": "Teleportation · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-107",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3883",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3884",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3885",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3886",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3887",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3888",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3889",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3890",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3891",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3892",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3893",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-3894",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2523",
+      "fromNodeId": "node-3883",
+      "fromPort": 0,
+      "toNodeId": "node-3885",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2524",
+      "fromNodeId": "node-3885",
+      "fromPort": 0,
+      "toNodeId": "node-3886",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2525",
+      "fromNodeId": "node-3884",
+      "fromPort": 0,
+      "toNodeId": "node-3887",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2526",
+      "fromNodeId": "node-3886",
+      "fromPort": 1,
+      "toNodeId": "node-3887",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2527",
+      "fromNodeId": "node-3886",
+      "fromPort": 0,
+      "toNodeId": "node-3889",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2528",
+      "fromNodeId": "node-3888",
+      "fromPort": 1,
+      "toNodeId": "node-3889",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2529",
+      "fromNodeId": "node-3888",
+      "fromPort": 0,
+      "toNodeId": "node-3890",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2530",
+      "fromNodeId": "node-3890",
+      "fromPort": 0,
+      "toNodeId": "node-3891",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2531",
+      "fromNodeId": "node-3889",
+      "fromPort": 0,
+      "toNodeId": "node-3892",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2532",
+      "fromNodeId": "node-3891",
+      "fromPort": 0,
+      "toNodeId": "node-3893",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2533",
+      "fromNodeId": "node-3892",
+      "fromPort": 0,
+      "toNodeId": "node-3894",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1017",
+   "data": {
+    "name": "Without the correction (8.92) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-170",
+    "nodes": [
+     {
+      "id": "node-3903",
+      "typeKey": "state",
+      "x": 120,
+      "y": 390,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-3904",
+      "typeKey": "cup",
+      "x": 230,
+      "y": 390,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3905",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 290,
+      "label": "B",
+      "inputs": 2,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0
+        ],
+        [
+         -0.7071067811865475,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3906",
+      "typeKey": "dot",
+      "x": 130,
+      "y": 210,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3907",
+      "typeKey": "dot",
+      "x": 170,
+      "y": 210,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-3908",
+      "typeKey": "dot",
+      "x": 130,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-3909",
+      "typeKey": "dot",
+      "x": 170,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-3910",
+      "typeKey": "scalar",
+      "x": 330,
+      "y": 260,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2540",
+      "fromNodeId": "node-3903",
+      "fromPort": 0,
+      "toNodeId": "node-3905",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2541",
+      "fromNodeId": "node-3904",
+      "fromPort": 0,
+      "toNodeId": "node-3905",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2542",
+      "fromNodeId": "node-3905",
+      "fromPort": 0,
+      "toNodeId": "node-3906",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2543",
+      "fromNodeId": "node-3905",
+      "fromPort": 1,
+      "toNodeId": "node-3907",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2544",
+      "fromNodeId": "node-3906",
+      "fromPort": 0,
+      "toNodeId": "node-3908",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2545",
+      "fromNodeId": "node-3907",
+      "fromPort": 0,
+      "toNodeId": "node-3909",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1019",
+   "data": {
+    "name": "Without the correction (8.92) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-170",
+    "nodes": [
+     {
+      "id": "node-3916",
+      "typeKey": "state",
+      "x": 120,
+      "y": 300,
+      "label": "ρ",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true,
+      "process": true,
+      "legThick": {
+       "in": [],
+       "out": [
+        true
+       ]
+      }
+     },
+     {
+      "id": "node-3917",
+      "typeKey": "discard",
+      "x": 120,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3918",
+      "typeKey": "cup",
+      "x": 240,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3919",
+      "typeKey": "discard",
+      "x": 220,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3920",
+      "typeKey": "scalar",
+      "x": 330,
+      "y": 260,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2548",
+      "fromNodeId": "node-3916",
+      "fromPort": 0,
+      "toNodeId": "node-3917",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2549",
+      "fromNodeId": "node-3918",
+      "fromPort": 0,
+      "toNodeId": "node-3919",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-170",
+   "data": {
+    "name": "Without the correction (8.92)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1017",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1019",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.6,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-107"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-107"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-170",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp08-ex06",
+  "chapter": 8,
+  "number": "8.6",
+  "title": "Teleportation with spiders",
+  "level": 2,
+  "statement": "PQP §8.4.3 draws teleportation with spiders (8.88): Aleks measures his qubit and his half of a Bell pair in the Bell basis (a unitary, then measuring), and Bob applies a correction controlled by the two outcomes.\n\n- (a) The circuit **Teleportation** has Aleks’s part: the Bell pair on q1, q2, then CNOT and H, then the two measurements; his outcomes are deleted at the end. Add Bob’s two corrections on q2, each controlled by one of the measured wires, so that the whole circuit is the identity channel from q0 to q2.\n- (b) Without any correction, PQP (8.92) says Bob is left with noise. Prove it in **Without the correction (8.92)**: ρ is any state, B is the unitary CNOT-then-H, and the ½ normalises the cup. Use that measuring then deleting is discarding (8.60), and that a doubled unitary is causal.\n- (c) PQP (8.91) keeps a copy of Aleks’s outcomes. In your circuit from (a), set the outputs of q0 and q1 to open (keep the outcomes), look at their probabilities in the Numbers Editor, then answer the question below. Set them back to ⏚ before you Submit.",
+  "done": "Your circuit teleports, the proof of (b) is solved, and the question answered.",
+  "book": "textbook/ch08.html#ex-8-6",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Teleportation",
+    "equals": "\\rho \\mapsto \\rho",
+    "label": "(a) The circuit, outcomes deleted, is the identity channel"
+   },
+   {
+    "kind": "goal",
+    "proof": "Without the correction (8.92)",
+    "label": "(b) Without the correction, Bob’s qubit is maximally mixed"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(c) What the outcomes say",
+    "question": "Keeping Aleks’s two outcomes, what is their probability distribution, and what does it say about ρ?",
+    "options": [
+     "It depends on ρ, so the bits carry half the information about ρ.",
+     "Uniform, ¼ each, whatever ρ is: the bits alone say nothing about ρ.",
+     "Always 00: Aleks’s measurement is deterministic.",
+     "It cannot be read: the outcomes are entangled with Bob’s qubit."
+    ],
+    "answer": 1,
+    "explain": "Each outcome happens with probability ¼ for every ρ (try |0⟩ and |+⟩ on q0). Only together with Bob’s qubit do the bits recover ρ, as (8.91) shows.",
+    "why": [
+     "Try two different inputs on q0: the bars do not move.",
+     null,
+     "Look at the bars: all four outcomes happen.",
+     "Classical wires carry probabilities, which the Numbers Editor shows."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

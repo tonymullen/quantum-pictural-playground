@@ -1,0 +1,441 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.2 T twice is S",
+ "description": "Phase gates in a circuit and as Z spiders: T∘T = S, and S then S† is a wire (Def. 9.22, Prop. 9.23).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 2,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-123",
+   "data": {
+    "name": "T, then T",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1272",
+   "data": {
+    "name": "T, then T · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-123",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4796",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1274",
+   "data": {
+    "name": "T∘T = S step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-210",
+    "nodes": [
+     {
+      "id": "node-4800",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4801",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4802",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3154",
+      "fromNodeId": "node-4800",
+      "fromPort": 0,
+      "toNodeId": "node-4801",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3155",
+      "fromNodeId": "node-4801",
+      "fromPort": 0,
+      "toNodeId": "node-4802",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1276",
+   "data": {
+    "name": "T∘T = S step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-210",
+    "nodes": [
+     {
+      "id": "node-4805",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4806",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3157",
+      "fromNodeId": "node-4805",
+      "fromPort": 0,
+      "toNodeId": "node-4806",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1278",
+   "data": {
+    "name": "S then S† is a wire step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-211",
+    "nodes": [
+     {
+      "id": "node-4810",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4811",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4812",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "-π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3160",
+      "fromNodeId": "node-4810",
+      "fromPort": 0,
+      "toNodeId": "node-4811",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3161",
+      "fromNodeId": "node-4811",
+      "fromPort": 0,
+      "toNodeId": "node-4812",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1280",
+   "data": {
+    "name": "S then S† is a wire step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-211",
+    "nodes": [
+     {
+      "id": "node-4814",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 220,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-210",
+   "data": {
+    "name": "T∘T = S",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1274",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1276",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-211",
+   "data": {
+    "name": "S then S† is a wire",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1278",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1280",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 2,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-123"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-123"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-210",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp09-ex02",
+  "chapter": 9,
+  "number": "9.2",
+  "title": "T twice is S",
+  "level": 1,
+  "statement": "PQP Definition 9.22: a **phase gate** is a phase spider with one input and one output; on a qubit its matrix is $\\begin{pmatrix}1&0\\\\0&e^{i\\alpha}\\end{pmatrix}$ (p. 579). The circuit gates S, T and Z(θ) are the Z phase gates with α = π/2, π/4 and θ: the Circuit Editor’s ◇ Diagram shows each as a green spider.\n\n- (a) In the circuit **T, then T**, put two T gates one after the other. Check in the Numbers Editor that the circuit is the S gate.\n- (b) Prove **T∘T = S** with Z spiders.\n- (c) Prove **S then S† is a wire** (PQP Prop. 9.23: phase gates are unitary).\n- (d) Answer the question below.",
+  "done": "The circuit is S, both proofs are solved, and the question is answered.",
+  "book": "textbook/ch09.html#ex-9-2",
+  "checks": [
+   {
+    "kind": "circuit",
+    "doc": "T, then T",
+    "minColumns": 2,
+    "label": "(a) “T, then T” has two steps"
+   },
+   {
+    "kind": "diagram",
+    "doc": "T, then T",
+    "equals": "|0\\rangle\\langle 0| + i|1\\rangle\\langle 1|",
+    "label": "(a) “T, then T” is the S gate"
+   },
+   {
+    "kind": "goal",
+    "proof": "T∘T = S",
+    "label": "(b) T∘T = S: the proof is solved"
+   },
+   {
+    "kind": "goal",
+    "proof": "S then S† is a wire",
+    "label": "(c) S then S† is a wire: the proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(d) What a phase gate does on the Bloch sphere",
+    "question": "A Z(θ) gate sends the phase state α to α + θ (PQP p. 578). What does T do to |+⟩, a point on the equator of the Bloch sphere?",
+    "options": [
+     "It moves it to the north pole, |0⟩",
+     "It turns it a quarter of the way round the equator",
+     "It turns it an eighth of the way round the equator (by π/4), about the Z axis",
+     "Nothing: |+⟩ is a basis state"
+    ],
+    "answer": 2,
+    "explain": "Phase gates rotate about the axis through |0⟩ and |1⟩; T adds π/4 to the phase, and the full turn is 2π.",
+    "why": [
+     "A phase gate never changes the probabilities of 0 and 1, so it cannot move a state off the equator.",
+     "That is S, which adds π/2.",
+     null,
+     "|+⟩ is a basis state for X, not for Z; for Z it is a phase state (PQP Example 9.7)."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

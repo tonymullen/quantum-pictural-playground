@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 · Picturing classical-quantum processes — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css">
+  <script src="../config.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Chapter 8</p>
+    <h1>Picturing classical-quantum processes</h1>
+    <p class="chapter-pqp">Follows PQP Chapter 8, §8.1–8.4 (printed pages 448–539) <a class="cite" data-key="pqp" data-loc="Ch. 8"></a>.
+      The spectral and singular value decompositions with spiders (§8.2.5) are only mentioned, POVMs and Naimark
+      dilation (§8.4.7) are left to Chapter 7’s treatment, and the starred advanced material in §8.6 (Frobenius
+      algebras, hairy spiders) is not covered.</p>
+
+    <p class="lead">Up to now, measurement outcomes lived outside the pictures, as indices on branches. PQP Chapter 8
+      gives classical data wires of its own: thin wires beside the thick quantum ones. Measuring, encoding, copying and
+      deleting all turn out to be the same kind of thing, a <em>spider</em>, and spiders obey one rule: if two touch,
+      they fuse. With that rule, teleportation, dense coding, decoherence and mixing become short picture proofs. In the
+      Playground the spider is the white dot, and this chapter is mostly about learning to read it.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: classical wires and white dots</h2>
+    <p>Open the tour workbook beside this page:</p>
+    <p><a class="demo-link" data-demo="pqp08-tour">Open “8.0 Classical wires and white dots” ↗</a></p>
+    <ul>
+      <li><strong>The white dot.</strong> In the Diagram Editor’s toolbar, the white dot is PQP’s classical spider. Give
+        it any number of inputs and outputs (the inspector’s steppers, or drag its + handle), then select a leg and set it
+        <span class="ui">Thin</span> (classical) or <span class="ui">Thick</span> (quantum). Thick in and thin out is
+        <em>measure</em>; thin in and thick out is <em>encode</em>; thin legs only give copy, delete, match and the cup and
+        cap. The tour has each of them as a diagram.</li>
+      <li><strong>Thin and thick, strictly.</strong> As soon as a diagram has a thick wire, its thin wires are classical,
+        and the Playground will not join a thick wire to a thin port. A green or red spider or an H on a thin wire is then
+        shown in red: those are quantum, and belong on thick wires (see the diagram “Mistyped” in the tour).</li>
+      <li><strong>Discard and general processes.</strong> ⏚ discards a thick wire. A thick box can be a
+        <span class="ui">General process</span> (not necessarily pure), and then each of its legs can be thin or thick:
+        a cq-map.</li>
+      <li><strong>Numbers for processes.</strong> The Numbers Editor shows a doubled diagram’s process, whether it is
+        causal, a state’s density matrix and Bloch ball, and the probabilities of its classical outputs. Open
+        “Measuring |+⟩”: a fair coin.</li>
+      <li><strong>Proofs with dots.</strong> The one-click rewrites (fuse, remove identity, copy state) work on the green
+        and red spiders but not yet on white dots, so a step with white dots is drawn by hand: ＋ Step, change the copy,
+        name the rule. Pasting over a selection with the same legs replaces it, which is rewriting by copy and paste.
+        The checker works out both sides with numbers.</li>
+    </ul>
+    <figure class="qpp-figure" data-demo="pqp08-tour" data-proof="Measure, then encode = decoherence">
+      <figcaption>Measuring, then encoding, is one white dot with thick legs: decoherence (PQP Def. 8.61, (8.63)).</figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-8-1" data-nav="Classical wires">Classical systems as wires <small>(PQP §8.1)</small></h2>
+    <p>Quantum systems are already thick, doubled wires. PQP’s move is to put single wires back in and let them be
+      classical (§8.1.1): a classical value is a basis state of a fixed ONB on a thin wire, and the basis effect tests for
+      it; orthonormality, equation (8.3), then says that testing a value for itself is certain and for another value
+      impossible. Classical data uses self-conjugate bases, since conjugating a bit means nothing (Remark 8.1). A process
+      that branches now has a classical output saying which branch happened, and a controlled process a classical input
+      choosing one, equations (8.4) and (8.5); joined by a thin wire, the two indices are forced to agree by
+      orthonormality, with no indices left outside the picture.</p>
+    <p><strong>Measure and encode.</strong> The ONB measurement becomes one linear map from a thick wire to a thin one,
+      <em>measure</em>, and its adjoint is <em>encode</em> (§8.1.3). Measuring a state gives the probability distribution of
+      the Born rule; encoding a distribution gives the diagonal quantum state of Proposition 6.75; and on basis values the
+      two simply convert, equation (8.6).</p>
+    <figure class="qpp-figure" data-demo="pqp08-classical" data-proof="Encoding a classical value (8.6)">
+      <figcaption>Encoding the classical value i gives the doubled basis state i (PQP (8.6)), checked for i = 0 and 1.</figcaption>
+    </figure>
+    <p><strong>cq-maps.</strong> A classical-quantum map is anything built from quantum maps, measure and encode
+      (Def. 8.3); they admit string diagrams (Thm 8.4) and have a normal form (Prop. 8.5, Cor. 8.6). In the Playground a
+      cq-map is a general process box whose legs are some thin, some thick.</p>
+    <figure class="qpp-figure" data-demo="pqp08-classical" data-diagram="A cq-map Φ">
+      <figcaption>A cq-map Φ with a classical and a quantum input, and a quantum and a classical output.</figcaption>
+    </figure>
+    <p><strong>Deleting and causality.</strong> To say what “throwing away” a classical wire means, PQP adds
+      <em>delete</em>, the effect that sends every classical value to 1, so it is $\sum_i \langle i|$ (equations (8.13),
+      (8.14)). It is already in the theory: encoding then discarding is deleting (8.15). A cq-map is <em>causal</em> when
+      deleting and discarding all its outputs is the same as deleting and discarding its inputs (Def. 8.8), which agrees
+      with Chapter 6’s causality (Prop. 8.9), and <em>quantum processes</em> are the causal cq-maps (Def. 8.10). Measure and
+      encode are causal, and so is anything composed of causal pieces, by the same two-line proof as for quantum maps
+      (p. 466).</p>
+    <figure class="qpp-figure" data-demo="pqp08-classical" data-proof="Encode, then discard = delete (8.15)">
+      <figcaption>Encoding, then discarding, is deleting (PQP (8.15)), worked out with a sum, as PQP does.</figcaption>
+    </figure>
+    <p><strong>Dense coding</strong> (§8.1.2) is the first protocol with classical wires in and out: with a Bell pair
+      shared in advance, Aleks sends Bob two bits by sending one qubit. It is Exercise 8.4.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: classical wires</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>a thin wire carrying the value i</td><td>the diagonal $|i\rangle\langle i|$ (as a density matrix); the index $i$ (PQP)</td>
+            <td class="source">PQP §8.1.1. The Playground’s familiar form writes a classical leg as the diagonal $|i\rangle\langle i|$; its PQP form keeps it single.</td></tr>
+          <tr><td>measure: thick in, thin out</td><td>$\rho \mapsto \sum_i \langle i|\rho|i\rangle\, |i\rangle\langle i|$</td>
+            <td class="source">PQP §8.1.3; projective measurement <a class="cite" data-key="nc2010" data-loc="§2.2.5"></a></td></tr>
+          <tr><td>encode: thin in, thick out</td><td>$p \mapsto \sum_i p_i |i\rangle\langle i|$</td>
+            <td class="source">PQP §8.1.3, Prop. 6.75; ensembles <a class="cite" data-key="nc2010" data-loc="§2.4.1"></a></td></tr>
+          <tr><td>delete (a white dot with one thin leg)</td><td>$\sum_i \langle i|$: summing over the outcomes, the marginal</td>
+            <td class="source">PQP (8.14), §8.2.2.1</td></tr>
+          <tr><td>a classical and a quantum wire together</td><td>a cq-state $\sum_i p_i\, |i\rangle\langle i| \otimes \rho_i$</td>
+            <td class="source">PQP §8.1.4, (8.11); in the Mix &amp; Superpose Editor, a mix with “Record which term ran”</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-8-2" data-nav="Spiders">Classical maps from spiders <small>(PQP §8.2)</small></h2>
+    <p>A classical map has only thin legs; written out it is a matrix of non-negative numbers, and a causal one has
+      columns summing to 1, a stochastic matrix (Def. 8.11). The deterministic ones send basis values to basis values,
+      like functions (Def. 8.13).</p>
+    <p><strong>Copying.</strong> Classical data can be copied: <em>copy</em> is $\sum_i |ii\rangle\langle i|$ (Def. 8.17), and it
+      copies every basis state, equation (8.21). Theorem 8.18 says more: the non-zero states copy copies are exactly the
+      basis states, so copying fixes the basis. The proof uses that copy is an isometry (8.22) and Chapter 4’s theorem that an
+      isometry can clone only orthogonal states (Thm 4.85). Copying then deleting one copy does nothing (Prop. 8.21, (8.26)),
+      and <em>matching</em>, copy turned over, keeps a value if its two inputs agree and gives 0 otherwise (8.27). Purification,
+      PQP notes, has no classical counterpart (§8.2.2.1).</p>
+    <figure class="qpp-figure" data-demo="pqp08-spiders" data-proof="Copying a basis state (8.21)">
+      <figcaption>The copy spider copies the basis state i (PQP (8.21)), checked for every i.</figcaption>
+    </figure>
+    <p><strong>Spiders.</strong> Copy, delete, match, the uniform state and the cup and cap are all members of one family,
+      the <em>spiders</em> $\sum_i |i\cdots i\rangle\langle i\cdots i|$ with any number of legs (Def. 8.31, (8.37)): a big
+      Kronecker delta that forces all its legs to the same value. A spider with two legs is a wire (8.39), and its legs can
+      be swapped (Prop. 8.33). And every equation between them is an instance of one rule, <strong>spider fusion</strong>:
+      two spiders joined by at least one wire are one spider with all their other legs (Thm 8.34, (8.42)). So a connected
+      diagram of spiders is the spider with its number of inputs and outputs (Cor. 8.35); even yanking a snake is fusion
+      (8.36), since cups and caps are spiders.</p>
+    <figure class="qpp-figure" data-demo="pqp08-spiders" data-proof="Two spiders fuse (8.42)">
+      <figcaption>Two white dots joined by a wire fuse into one, keeping all their other legs (PQP Thm 8.34).</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp08-spiders" data-proof="Copying is an isometry (8.22)">
+      <figcaption>Copy followed by match is the wire: copying is an isometry (PQP (8.22)).</figcaption>
+    </figure>
+    <p><strong>Spiders are bases.</strong> The converse is the deep part: any family of maps satisfying the spider
+      equations is the family of spiders of some ONB (Thm 8.41, proved with representation theory beyond the book), so
+      ONBs can be defined by diagram equations alone (Cor. 8.43). The states such a family copies are always orthonormal
+      (Exercise 8.44). Exercise 8.10 tests a would-be copy for a basis that is not orthogonal. PQP then puts spiders
+      inside the spectral theorem and the singular value decomposition (Thms 8.46, 8.48), and shows that diagrams with
+      spiders are still complete for linear maps (Thm 8.54), as string diagrams were in Chapter 5.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: spiders and bases</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>a white dot, m in, n out</td><td>$\sum_i |i\rangle^{\otimes n}\langle i|^{\otimes m}$, the delta $\delta^{j_1\dots j_n}_{i_1\dots i_m}$</td>
+            <td class="source">PQP Def. 8.31; the spiders of an orthonormal basis, characterised by their equations <a class="cite" data-key="coecke2013" data-loc="whole paper"></a></td></tr>
+          <tr><td>copy; match</td><td>$|i\rangle \mapsto |ii\rangle$; $|i\rangle|j\rangle \mapsto \delta_{ij}|i\rangle$</td>
+            <td class="source">PQP Def. 8.17, (8.21), (8.27)</td></tr>
+          <tr><td>a white dot with one output</td><td>$\sum_i |i\rangle$, the unnormalised uniform distribution</td>
+            <td class="source">PQP Def. 8.16</td></tr>
+          <tr><td>two spiders joined by a wire = one spider</td><td>$\sum_j \delta_{\dots j}\,\delta_{j\dots} = \delta_{\dots}$</td>
+            <td class="source">PQP Thm 8.34, proof on p. 486</td></tr>
+          <tr><td>only basis states are copied</td><td>no-cloning: only orthogonal states can be cloned</td>
+            <td class="source">PQP Thm 8.18, Thm 4.85; <a class="cite" data-key="wootters1982"></a>, <a class="cite" data-key="dieks1982"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-8-3" data-nav="Quantum maps from spiders">Quantum maps from spiders <small>(PQP §8.3)</small></h2>
+    <p>Read a pair of a spider’s thin legs together as one thick wire, and match becomes measure and copy becomes encode
+      (equation (8.56)). Measuring and encoding are spiders in disguise, and fusion does the work. Encoding then measuring is
+      nothing; encode turned round is measure; measuring then deleting is discarding; encoding then discarding is deleting
+      (Prop. 8.58, (8.58)–(8.61)). Every quantum state encodes a classical state, up to a unitary (Prop. 8.56).</p>
+    <figure class="qpp-figure" data-demo="pqp08-quantum" data-proof="Measure, then delete = discard (8.60)">
+      <figcaption>Measuring, then deleting, fuses to a white dot with one thick leg, which is the discard (PQP (8.60), (8.70)).</figcaption>
+    </figure>
+    <p><strong>Decoherence.</strong> In the other order, measuring then encoding is not nothing: it is
+      <em>decoherence</em> (Def. 8.61), one white dot with a thick input and a thick output (8.63). It is not pure
+      (Prop. 8.62): squeezed through a single thin wire, the two halves of the doubled system lose touch. It is a projector
+      (Lemma 8.63), and it fixes exactly the encoded probability distributions (Thm 8.64): it keeps a density matrix’s
+      diagonal and removes the rest, and on the Bloch ball it drops every state onto the axis through the basis states
+      (8.65). Real systems decohere partially, which is why quantum computers are hard to build (p. 509).</p>
+    <figure class="qpp-figure" data-demo="pqp08-quantum" data-diagram="Decoherence of |+⟩">
+      <figcaption>|+⟩ through decoherence. In the demo, the Numbers Editor shows the maximally mixed state, at the centre of the Bloch ball.</figcaption>
+    </figure>
+    <p><strong>Three species.</strong> A <em>classical spider</em> has thin legs only (Def. 8.67). A <em>quantum spider</em>
+      is a classical spider doubled (Def. 8.68), and quantum spiders fuse among themselves (Cor. 8.69); the GHZ state is
+      the quantum spider with three outputs (Example 8.70). A <em>bastard spider</em> is a single dot with some pairs of legs
+      read as thick wires (Def. 8.71): decoherence and the discard are bastard spiders ((8.69), (8.70)). Any fusion
+      involving a single dot gives a single dot (Thm 8.72, Cor. 8.73): classicality is infectious. The Playground draws
+      the quantum spider as a thick green spider with phase 0, and the bastard spider as a white dot with thick legs.</p>
+    <figure class="qpp-figure" data-demo="pqp08-quantum" data-proof="A quantum spider with two legs is a wire">
+      <figcaption>The quantum spider with two legs is the thick wire; the bastard one, decoherence, is not.</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqp08-quantum" data-proof="Measuring all of a GHZ state (Example 8.75)">
+      <figcaption>Measuring all three legs of the GHZ state leaves one classical spider: the three outcomes always agree (PQP Example 8.75).</figcaption>
+    </figure>
+    <p><strong>Mixing</strong> (§8.3.4) needs no sums any more: a mixture is a probability distribution, a classical state,
+      fed into the classical input of a process. That every causal state is a mixture of pure ones (Thm 6.73) is now
+      Proposition 8.56, and a mixture that is pure has all its components equal to it (Prop. 8.76). <strong>Entanglement
+      for impure states</strong> (§8.3.5): a state is disentangled when it is two processes joined only by a classical wire
+      (Def. 8.77, Prop. 8.78), which for pure states is the old ⊗-separability (Prop. 8.80). Decoherence on one half of an
+      entangled state disentangles it (Thm 8.82):</p>
+    <figure class="qpp-figure" data-demo="pqp08-quantum" data-proof="Decoherence destroys entanglement (Thm 8.82)">
+      <figcaption>Decoherence on one half of the Bell state fuses with the cup into one white dot: two quantum outputs joined only classically.</figcaption>
+    </figure>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: decoherence and mixing</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>a white dot, thick in and thick out</td><td>the completely dephasing channel $\rho \mapsto \sum_i |i\rangle\langle i|\rho|i\rangle\langle i|$</td>
+            <td class="source">PQP Def. 8.61, Thm 8.64. For a qubit it is the phase flip channel with flip probability ½ <a class="cite" data-key="nc2010" data-loc="§8.3.3"></a>; partial decoherence (PQP p. 509) is phase damping <a class="cite" data-key="nc2010" data-loc="§8.3.6"></a></td></tr>
+          <tr><td>the white dot with one thick output, times ½</td><td>the maximally mixed state $\tfrac12 I$</td>
+            <td class="source">PQP Def. 8.16 encoded; §8.3.4</td></tr>
+          <tr><td>a classical state p, encoded</td><td>$\sum_i p_i |i\rangle\langle i|$</td>
+            <td class="source">PQP §8.1.3, Prop. 6.75</td></tr>
+          <tr><td>p into the classical input of Φ</td><td>the mixture $\sum_i p_i \Phi_i$</td>
+            <td class="source">PQP §8.3.4; ensembles <a class="cite" data-key="nc2010" data-loc="§2.4.1"></a></td></tr>
+          <tr><td>the GHZ state: a thick spider with three outputs</td><td>$\tfrac{1}{\sqrt2}(|000\rangle + |111\rangle)$, doubled</td>
+            <td class="source">PQP Example 8.70 (the picture is unnormalised)</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <div class="box insight">
+      <p class="box-title">Why the picture helps: one rule instead of many</p>
+      <p>Measure-then-delete is discard, copy-then-delete is a wire, decoherence is idempotent, decoherence kills the
+        Bell state’s entanglement: in Dirac notation each is its own small calculation with sums and deltas. In the
+        picture they are all the same move: the dots touch, so they fuse, and you count what is left. The thick-or-thin
+        reading of the legs then says what the result means. PQP’s slogan for this (§8.2.6) is that reasoning with string
+        diagrams is a special case of reasoning with spiders.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-8-4" data-nav="Protocols with spiders">Measurements and protocols with spiders <small>(PQP §8.4)</small></h2>
+    <p><strong>ONB measurements.</strong> A demolition measurement in any ONB is a unitary followed by measure
+      (Cor. 8.83). The <em>non-demolition</em> version keeps the quantum system, in the basis state of the outcome: copy the
+      outcome, then encode one copy, equation (8.80). That is a single white dot with a thick input, a thick output and a
+      thin output. Discarding its quantum output gives the measurement back; deleting its outcome gives decoherence (8.81):
+      decoherence is a measurement whose outcome nobody gets to see (Remark 8.86).</p>
+    <figure class="qpp-figure" data-demo="pqp08-protocols" data-proof="Non-demolition, outcome deleted = decoherence (8.81)">
+      <figcaption>The non-demolition measurement with its outcome deleted is decoherence (PQP (8.81)).</figcaption>
+    </figure>
+    <p><strong>Controlled unitaries.</strong> A classically controlled unitary is one cq-map Û with a thin control and a
+      thick quantum wire. Being a controlled isometry or unitary means Ûᵢ† Ûᵢ = 1 (and Ûᵢ Ûᵢ† = 1) for each basis value i,
+      equations (8.82) and (8.83), and with spiders each family of equations is one equation, (8.84) and (8.85)
+      (Prop. 8.87). In the Circuit Editor, a control on a measured wire is a classical control, and the generated diagram
+      shows what it is in spiders: a white dot copies the bit and encodes it into a leg of a thick X spider.</p>
+    <figure class="qpp-figure" data-demo="pqp08-protocols" data-diagram="Measure, then a controlled X · diagram">
+      <figcaption>The circuit “measure q0, then X on q1 controlled by it”, as the Playground draws it: the measurement dot, the copy-and-encode dot, the thick X spider.</figcaption>
+    </figure>
+    <p><strong>Protocols.</strong> Teleportation is then a picture (8.88): Aleks’s Bell measurement is a controlled
+      unitary bent round, Bob’s correction the same map, and Proposition 8.89 cancels them. If the outcomes are deleted
+      without a correction, causality alone says Bob is left with noise (8.92). Dense coding uses the same pieces the
+      other way round, and relies on the Bell states being orthonormal rather than on the Bell maps being unitary
+      ((8.93), Remark 8.2). Entanglement swapping uses Dave’s non-demolition Bell measurement and corrections controlled
+      by its copied outcome (8.94). Exercises 8.4–8.8 build all of these for qubits.</p>
+    <p><strong>von Neumann measurements and POVMs.</strong> The collapse postulate becomes one equation: measuring twice
+      is measuring once and copying the outcome (Prop. 8.92, (8.97)), which the non-demolition ONB measurement satisfies by
+      fusion (Example 8.93). A POVM is any quantum process into a classical wire, and Naimark dilation becomes two readings
+      of one picture (§8.4.7); with Stinespring, every quantum process is an isometry followed by measuring and discarding
+      (Thm 8.96).</p>
+    <figure class="qpp-figure" data-demo="pqp08-protocols" data-proof="Measuring twice = measuring once and copying (Example 8.93)">
+      <figcaption>Measuring twice is measuring once and copying the outcome: the non-demolition measurement is a von Neumann measurement (PQP Example 8.93).</figcaption>
+    </figure>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: protocols</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th class="pqp">Picture (PQP)</th><th class="familiar">Familiar notation</th><th>Meaning, and source</th></tr></thead>
+        <tbody>
+          <tr><td>a control on a measured wire</td><td>$\sum_i |i\rangle\langle i| \otimes U_i$, with the control classical</td>
+            <td class="source">PQP §8.4.2, (8.82)–(8.85)</td></tr>
+          <tr><td>the non-demolition measurement (8.80)</td><td>$\rho \mapsto \sum_i |i\rangle\langle i|\rho|i\rangle\langle i| \otimes |i\rangle\langle i|$ (outcome kept)</td>
+            <td class="source">PQP (8.80); projective measurement <a class="cite" data-key="nc2010" data-loc="§2.2.5"></a></td></tr>
+          <tr><td>teleportation (8.88)</td><td>Bell measurement, then $Z^{m_1} X^{m_2}$ on Bob’s qubit</td>
+            <td class="source">PQP §8.4.3; <a class="cite" data-key="bennett1993"></a>, <a class="cite" data-key="nc2010" data-loc="§1.3.7"></a></td></tr>
+          <tr><td>dense coding (8.93)</td><td>superdense coding: two bits through one qubit</td>
+            <td class="source">PQP §8.1.2, §8.4.4; <a class="cite" data-key="bennettwiesner1992"></a>, <a class="cite" data-key="nc2010" data-loc="§2.3"></a></td></tr>
+          <tr><td>entanglement swapping (8.94)</td><td>a Bell measurement on the middle qubits of two Bell pairs</td>
+            <td class="source">PQP §8.4.5; <a class="cite" data-key="zukowski1993"></a></td></tr>
+          <tr><td>a quantum process into a thin wire</td><td>a POVM</td>
+            <td class="source">PQP §8.4.7; POVM measurements <a class="cite" data-key="nc2010" data-loc="§2.2.6"></a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 8 · Picturing classical-quantum processes ▸ Exercises</span>.
+      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it. In proofs with white dots, every
+      step is drawn by hand (＋ Step makes a copy to change) and checked with numbers; name the rule you used.</p>
+
+    <section class="exercise" data-exercise="pqp08-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The given ends already say it all; the step in between only needs to be the same claim, drawn so that the rule
+          is visible. Copy D₁ with ＋ Step and change it.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): a witness is two diagrams and the relation ≠ between them. The checker works out both sides exactly.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): copy is linear. What does it do to |0⟩ and to |1⟩ separately?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Pick two dots joined by a wire. Count the legs they have that do not go to each other: that is the new dot’s legs,
+          inputs and outputs kept apart.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): the white dot with no inputs and two outputs is a cup, and the one with two inputs and none a cap. A dot
+          with one input and one output is a wire (8.39).</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): fuse a cup-dot with a cap-dot along both legs. What diagram do you get, and what was its number in
+          Chapter 5?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a) and (b): two white dots joined by a wire fuse. Then read the legs of the result: thin or thick?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A thick wire piece is a Wire with <span class="ui">Thick</span> ticked.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (d): compare the density matrix of |+⟩ with that of the result. Which entries survived?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Bob’s part undoes the Bell pair: with no gates from Aleks he reads 00. Which Pauli on q2 makes him read 01, and which 10?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A control on a measured wire (drawn double) is a classical control. Put each controlled gate in a step of its own:
+          controls in the same step act together.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): count the Bell-type states of two D-dimensional systems.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): measure q0 in the first step, then in a later step put a control on q0 and an X on q1.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): with i fed in, the encode dot gives the doubled basis state i, and the X spider with that leg is X to the
+          power i (times a number). X twice is the wire.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): all the white dots are connected through thin and thick wires. Which ones can you fuse first?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): which measured wire tells Bob whether to apply X, and which Z? Try a known state on q0, such as |1⟩, and
+          compare q2 with it.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): first replace each measure-then-delete by a discard. What is a doubled unitary with both outputs discarded?</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): change q0’s input from |0⟩ to |+⟩ and watch the outcome bars.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): the discard is a white dot with one thick leg (8.70), and the cup is a spider too.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): what is encode on the basis value i? Then use that p is the sum of its entries times basis states.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c): add the circuits as terms with ＋, type ½ for each weight, and read the result’s purity.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): in the Amplitude Viewer, keep q0 and q3 and split by the measured wires.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): this is teleportation of q1 onto q3, with q2 and q3 as the shared pair. Exercise 8.6’s corrections, moved.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): start from the top. Ψ with its discard is one side of a hypothesis.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): each discard is a white dot with one thick leg; fuse them in.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (d): discard every output of a single dot and fuse. When is the dot that is left the same as one discard
+          or delete per input?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqp08-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): copy C from its diagram (⌘C, ⌘V) and wire a state into it. The Dirac editor reads $|+\rangle \otimes |+\rangle$.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c): if C† ∘ C were the wire, C would be an isometry. Is that possible for a map that copies two states that
+          are neither equal nor orthogonal?</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Classical systems are thin wires, quantum ones thick</td><td>§8.1.1</td><td>Thin / Thick legs; strict typing</td></tr>
+        <tr><td>Measure and encode; they convert values and doubled basis states</td><td>§8.1.3, (8.6)</td><td>White dot: thick in, thin out (and back)</td></tr>
+        <tr><td>cq-maps; deleting; causality</td><td>Defs 8.3, 8.8, 8.10; (8.14), (8.15)</td><td>General process boxes; ⏚; the causal badge</td></tr>
+        <tr><td>Copy copies exactly the basis states</td><td>(8.21), Thm 8.18</td><td>White dot, one thin in, two out</td></tr>
+        <tr><td>Spiders, and spider fusion</td><td>Def. 8.31, Thm 8.34, Cor. 8.35</td><td>White dots; steps drawn by hand, checked with numbers</td></tr>
+        <tr><td>The spider equations define ONBs</td><td>Thm 8.41, Cor. 8.43</td><td>Exercise 8.10</td></tr>
+        <tr><td>Measure, encode, discard as spiders</td><td>(8.56), Prop. 8.58, (8.70)</td><td>White dots with thick legs</td></tr>
+        <tr><td>Decoherence: a projector, not pure, keeps the diagonal</td><td>Def. 8.61, Prop. 8.62, Lemma 8.63, Thm 8.64</td><td>Numbers: density matrix, Bloch ball</td></tr>
+        <tr><td>Classical, quantum and bastard spiders</td><td>Defs 8.67, 8.68, 8.71; Thm 8.72</td><td>White dot; thick green spider (phase 0)</td></tr>
+        <tr><td>Mixing as a classical state fed in</td><td>§8.3.4, Prop. 8.76</td><td>Mix &amp; Superpose Editor (Record)</td></tr>
+        <tr><td>Decoherence destroys entanglement</td><td>Def. 8.77, Thm 8.82</td><td>A dot on a thick cup</td></tr>
+        <tr><td>Non-demolition measurement; deleting its outcome is decoherence</td><td>(8.80), (8.81)</td><td>White dot: thick in, thick and thin out</td></tr>
+        <tr><td>Controlled unitaries as one cq-map</td><td>Prop. 8.87</td><td>Circuit Editor: a control on a measured wire</td></tr>
+        <tr><td>Teleportation, dense coding, swapping</td><td>(8.88), (8.93), (8.94)</td><td>Circuits with measurement and classical control</td></tr>
+        <tr><td>von Neumann measurement: measure twice = measure once and copy</td><td>Prop. 8.92, Example 8.93</td><td>Bastard-spider fusion</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,985 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.3 Which law is it?",
+ "description": "Five one-step proofs from PQP §10.1–10.3: name the law each one uses.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 5,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1462",
+   "data": {
+    "name": "Proof 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-258",
+    "nodes": [
+     {
+      "id": "node-5666",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5667",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 260,
+      "label": "\\alpha",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5668",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3774",
+      "fromNodeId": "node-5666",
+      "fromPort": 0,
+      "toNodeId": "node-5667",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3775",
+      "fromNodeId": "node-5667",
+      "fromPort": 0,
+      "toNodeId": "node-5668",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1463",
+   "data": {
+    "name": "Proof 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-258",
+    "nodes": [
+     {
+      "id": "node-5669",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5670",
+      "typeKey": "dot",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3776",
+      "fromNodeId": "node-5669",
+      "fromPort": 0,
+      "toNodeId": "node-5670",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1464",
+   "data": {
+    "name": "Proof 2 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-259",
+    "nodes": [
+     {
+      "id": "node-5671",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5672",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5673",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3777",
+      "fromNodeId": "node-5671",
+      "fromPort": 0,
+      "toNodeId": "node-5672",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3778",
+      "fromNodeId": "node-5672",
+      "fromPort": 0,
+      "toNodeId": "node-5673",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3779",
+      "fromNodeId": "node-5672",
+      "fromPort": 1,
+      "toNodeId": "node-5673",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1465",
+   "data": {
+    "name": "Proof 2 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-259",
+    "nodes": [
+     {
+      "id": "node-5674",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5675",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5676",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5677",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 220,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3780",
+      "fromNodeId": "node-5674",
+      "fromPort": 0,
+      "toNodeId": "node-5675",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1466",
+   "data": {
+    "name": "Proof 3 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-260",
+    "nodes": [
+     {
+      "id": "node-5678",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 300,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5679",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3781",
+      "fromNodeId": "node-5678",
+      "fromPort": 0,
+      "toNodeId": "node-5679",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1467",
+   "data": {
+    "name": "Proof 3 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-260",
+    "nodes": [
+     {
+      "id": "node-5680",
+      "typeKey": "x-spider",
+      "x": 170,
+      "y": 200,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5681",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 200,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5682",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 200,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1468",
+   "data": {
+    "name": "Proof 4 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-261",
+    "nodes": [
+     {
+      "id": "node-5683",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5684",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 280,
+      "label": "\\pi/4",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5685",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 180,
+      "label": "\\pi/4",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3782",
+      "fromNodeId": "node-5683",
+      "fromPort": 0,
+      "toNodeId": "node-5684",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3783",
+      "fromNodeId": "node-5684",
+      "fromPort": 0,
+      "toNodeId": "node-5685",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1469",
+   "data": {
+    "name": "Proof 4 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-261",
+    "nodes": [
+     {
+      "id": "node-5686",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 340,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5687",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 240,
+      "label": "\\pi/2",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3784",
+      "fromNodeId": "node-5686",
+      "fromPort": 0,
+      "toNodeId": "node-5687",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1470",
+   "data": {
+    "name": "Proof 5 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-262",
+    "nodes": [
+     {
+      "id": "node-5688",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 320,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5689",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5690",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3785",
+      "fromNodeId": "node-5688",
+      "fromPort": 0,
+      "toNodeId": "node-5689",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3786",
+      "fromNodeId": "node-5689",
+      "fromPort": 0,
+      "toNodeId": "node-5690",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1471",
+   "data": {
+    "name": "Proof 5 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-262",
+    "nodes": [
+     {
+      "id": "node-5691",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5692",
+      "typeKey": "discard",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3787",
+      "fromNodeId": "node-5691",
+      "fromPort": 0,
+      "toNodeId": "node-5692",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-258",
+   "data": {
+    "name": "Proof 1",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1462",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1463",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-259",
+   "data": {
+    "name": "Proof 2",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1464",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1465",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-260",
+   "data": {
+    "name": "Proof 3",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1466",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1467",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-261",
+   "data": {
+    "name": "Proof 4",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1468",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1469",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-262",
+   "data": {
+    "name": "Proof 5",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1470",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1471",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-258",
+       "selected": 1
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Rule Reference",
+      "state": {}
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex03",
+  "chapter": 10,
+  "number": "10.3",
+  "title": "Which law is it?",
+  "level": 1,
+  "statement": "PQP Chapter 10 lists the laws of the whole book in one place. The starter has five proofs, **Proof 1** to **Proof 5** (the Proof Editor’s menu), each one checked step with no rule named.\n\n- (a) For each, answer the question below: which law is it?\n- (b) Then name it in the proof: write the law (with its equation number) in the step’s **rule…** box, or pick it from the Rule Reference (📖) where it is there.",
+  "done": "All five are named, in the questions and in the proofs.",
+  "book": "textbook/ch10.html#ex-10-3",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "p1",
+    "label": "(a) Proof 1",
+    "question": "Which law is the step of **Proof 1**?",
+    "options": [
+     "Spider fusion, phases adding (10.14), (10.29)",
+     "Complementarity (10.48)",
+     "The κ-copy rule (10.56)",
+     "Causality (10.31)",
+     "A phase does not survive measurement (10.28)",
+     "Yanking (10.3)"
+    ],
+    "answer": 4,
+    "explain": "A Z phase meets a Z (white-dot) measurement and is gone: (10.28).",
+    "why": [
+     "Nothing fuses into one spider here: the measurement is still there, the phase is not.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Causality is about discarding; here the output is measured.",
+     null,
+     "Look at which pieces meet in the first diagram, and what is left in the second."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p2",
+    "label": "(a) Proof 2",
+    "question": "Which law is the step of **Proof 2**?",
+    "options": [
+     "Spider fusion, phases adding (10.14), (10.29)",
+     "Complementarity (10.48)",
+     "The κ-copy rule (10.56)",
+     "Causality (10.31)",
+     "A phase does not survive measurement (10.28)",
+     "Yanking (10.3)"
+    ],
+    "answer": 1,
+    "explain": "A Z spider and an X spider joined by two wires come apart (times ½ in the Playground’s numbers): (10.48).",
+    "why": [
+     "Fusion needs spiders of the same colour.",
+     null,
+     "There is no state being copied.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p3",
+    "label": "(a) Proof 3",
+    "question": "Which law is the step of **Proof 3**?",
+    "options": [
+     "Spider fusion, phases adding (10.14), (10.29)",
+     "Complementarity (10.48)",
+     "The κ-copy rule (10.56)",
+     "Causality (10.31)",
+     "A phase does not survive measurement (10.28)",
+     "Yanking (10.3)"
+    ],
+    "answer": 2,
+    "explain": "An X state with phase π goes into a Z spider and comes out as two copies: (10.56).",
+    "why": [
+     "The X state does not fuse with the Z spider: they have different colours.",
+     "Complementarity has two wires between the spiders; here there is one.",
+     null,
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p4",
+    "label": "(a) Proof 4",
+    "question": "Which law is the step of **Proof 4**?",
+    "options": [
+     "Spider fusion, phases adding (10.14), (10.29)",
+     "Complementarity (10.48)",
+     "The κ-copy rule (10.56)",
+     "Causality (10.31)",
+     "A phase does not survive measurement (10.28)",
+     "Yanking (10.3)"
+    ],
+    "answer": 0,
+    "explain": "Two Z spiders on one wire become one, and their phases add: (10.29).",
+    "why": [
+     null,
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Nothing is measured here.",
+     "Look at which pieces meet in the first diagram, and what is left in the second."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "p5",
+    "label": "(a) Proof 5",
+    "question": "Which law is the step of **Proof 5**?",
+    "options": [
+     "Spider fusion, phases adding (10.14), (10.29)",
+     "Complementarity (10.48)",
+     "The κ-copy rule (10.56)",
+     "Causality (10.31)",
+     "A phase does not survive measurement (10.28)",
+     "Yanking (10.3)"
+    ],
+    "answer": 3,
+    "explain": "A doubled unitary, then discarding, is just discarding: (10.31).",
+    "why": [
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     "Look at which pieces meet in the first diagram, and what is left in the second.",
+     null,
+     "Nothing is measured: ⏚ is discarding.",
+     "There is no cup or cap."
+    ]
+   },
+   {
+    "kind": "proof",
+    "proof": "Proof 1",
+    "status": "ok",
+    "notes": true,
+    "label": "(b) Proof 1 names its rule, and still checks"
+   },
+   {
+    "kind": "proof",
+    "proof": "Proof 2",
+    "status": "ok",
+    "notes": true,
+    "label": "(b) Proof 2 names its rule, and still checks"
+   },
+   {
+    "kind": "proof",
+    "proof": "Proof 3",
+    "status": "ok",
+    "notes": true,
+    "label": "(b) Proof 3 names its rule, and still checks"
+   },
+   {
+    "kind": "proof",
+    "proof": "Proof 4",
+    "status": "ok",
+    "notes": true,
+    "label": "(b) Proof 4 names its rule, and still checks"
+   },
+   {
+    "kind": "proof",
+    "proof": "Proof 5",
+    "status": "ok",
+    "notes": true,
+    "label": "(b) Proof 5 names its rule, and still checks"
+   }
+  ],
+  "ungraded": []
+ }
+}

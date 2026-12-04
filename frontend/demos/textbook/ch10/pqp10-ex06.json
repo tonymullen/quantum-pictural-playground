@@ -1,0 +1,798 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.6 Find the mistake",
+ "description": "A four-step ZX proof that an X error spreads through a CNOT; one step is wrong. Find it and fix it.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1499",
+   "data": {
+    "name": "An X error spreads through a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-268",
+    "nodes": [
+     {
+      "id": "node-5762",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5763",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5764",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 370,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5765",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5766",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5767",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5768",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3825",
+      "fromNodeId": "node-5762",
+      "fromPort": 0,
+      "toNodeId": "node-5764",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3826",
+      "fromNodeId": "node-5764",
+      "fromPort": 0,
+      "toNodeId": "node-5765",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3827",
+      "fromNodeId": "node-5765",
+      "fromPort": 0,
+      "toNodeId": "node-5767",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3828",
+      "fromNodeId": "node-5765",
+      "fromPort": 1,
+      "toNodeId": "node-5766",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3829",
+      "fromNodeId": "node-5763",
+      "fromPort": 0,
+      "toNodeId": "node-5766",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3830",
+      "fromNodeId": "node-5766",
+      "fromPort": 0,
+      "toNodeId": "node-5768",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1501",
+   "data": {
+    "name": "An X error spreads through a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-268",
+    "nodes": [
+     {
+      "id": "node-5777",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5778",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5779",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5780",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5781",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 190,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5782",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5783",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 160,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5784",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3838",
+      "fromNodeId": "node-5777",
+      "fromPort": 0,
+      "toNodeId": "node-5779",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3839",
+      "fromNodeId": "node-5779",
+      "fromPort": 0,
+      "toNodeId": "node-5781",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3840",
+      "fromNodeId": "node-5781",
+      "fromPort": 0,
+      "toNodeId": "node-5782",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3841",
+      "fromNodeId": "node-5779",
+      "fromPort": 1,
+      "toNodeId": "node-5780",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3842",
+      "fromNodeId": "node-5778",
+      "fromPort": 0,
+      "toNodeId": "node-5780",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3843",
+      "fromNodeId": "node-5780",
+      "fromPort": 0,
+      "toNodeId": "node-5783",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3844",
+      "fromNodeId": "node-5783",
+      "fromPort": 0,
+      "toNodeId": "node-5784",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1503",
+   "data": {
+    "name": "An X error spreads through a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-268",
+    "nodes": [
+     {
+      "id": "node-5793",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5794",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5795",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5796",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5797",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 190,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5798",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5799",
+      "typeKey": "x-spider",
+      "x": 205,
+      "y": 260,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5800",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3852",
+      "fromNodeId": "node-5793",
+      "fromPort": 0,
+      "toNodeId": "node-5795",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3853",
+      "fromNodeId": "node-5795",
+      "fromPort": 0,
+      "toNodeId": "node-5797",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3854",
+      "fromNodeId": "node-5797",
+      "fromPort": 0,
+      "toNodeId": "node-5798",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3855",
+      "fromNodeId": "node-5795",
+      "fromPort": 1,
+      "toNodeId": "node-5799",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3856",
+      "fromNodeId": "node-5799",
+      "fromPort": 0,
+      "toNodeId": "node-5796",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3857",
+      "fromNodeId": "node-5794",
+      "fromPort": 0,
+      "toNodeId": "node-5796",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3858",
+      "fromNodeId": "node-5796",
+      "fromPort": 0,
+      "toNodeId": "node-5800",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1505",
+   "data": {
+    "name": "An X error spreads through a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-268",
+    "nodes": [
+     {
+      "id": "node-5808",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5809",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 430,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5810",
+      "typeKey": "z-spider",
+      "x": 150,
+      "y": 300,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5811",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 220,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5812",
+      "typeKey": "x-spider",
+      "x": 150,
+      "y": 190,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5813",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5814",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 110,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-3865",
+      "fromNodeId": "node-5808",
+      "fromPort": 0,
+      "toNodeId": "node-5810",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3866",
+      "fromNodeId": "node-5810",
+      "fromPort": 0,
+      "toNodeId": "node-5812",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3867",
+      "fromNodeId": "node-5812",
+      "fromPort": 0,
+      "toNodeId": "node-5813",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3868",
+      "fromNodeId": "node-5810",
+      "fromPort": 1,
+      "toNodeId": "node-5811",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3869",
+      "fromNodeId": "node-5809",
+      "fromPort": 0,
+      "toNodeId": "node-5811",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3870",
+      "fromNodeId": "node-5811",
+      "fromPort": 0,
+      "toNodeId": "node-5814",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-268",
+   "data": {
+    "name": "An X error spreads through a CNOT",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1499",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-1503",
+      "relation": "=",
+      "note": "π-copy through the Z spider (10.68)",
+      "source": null
+     },
+     {
+      "diagram": "doc-1505",
+      "relation": "=",
+      "note": "spider fusion (10.29)",
+      "source": null
+     },
+     {
+      "diagram": "doc-1501",
+      "relation": "=",
+      "note": "spider fusion (10.29), read backwards",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 2,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-268",
+     "selected": 2
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp10-ex06",
+  "chapter": 10,
+  "number": "10.6",
+  "title": "Find the mistake",
+  "level": 2,
+  "statement": "In ZX, CNOT is a Z spider (the control) joined to an X spider (the target), PQP §9.4 and p. 702. The proof **An X error spreads through a CNOT** claims that an X (an X spider with phase π) on the control before the CNOT is the same as an X on **both** wires after it. Its four steps name their rules, but the checker marks two arrows red.\n\n- (a) Find the step that is drawn wrongly. Fix that diagram (click it in the step strip and edit it) so that every step checks, and its rule is right. The first and last diagrams are locked.\n- (b) Answer the question below: what was the mistake?",
+  "done": "The proof is solved, and you have answered the question.",
+  "book": "textbook/ch10.html#ex-10-6",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "An X error spreads through a CNOT",
+    "label": "(a) The proof is solved: every step checks"
+   },
+   {
+    "kind": "choice",
+    "id": "err",
+    "label": "(b) The mistake",
+    "question": "What was wrong with the red step?",
+    "options": [
+     "The π-copy at D₂ should have put only one X(π) on the Z spider’s outputs.",
+     "The final diagram is wrong: an X on the control does not reach the target.",
+     "At D₃ the X(π) was fused into the green Z spider. Spiders fuse only with spiders of their own colour (10.14), (10.29): the π belongs in the red X spider it touches.",
+     "At D₃ the phase should be −π, not π."
+    ],
+    "answer": 2,
+    "explain": "Fusion joins spiders of one colour, adding their phases. The X(π) on the middle leg touches both spiders, but only the red one can absorb it. A Z spider with phase π is a Z gate, a different error.",
+    "why": [
+     "π-copy puts a copy on every other leg of the Z spider: both outputs.",
+     "The claim is true: X errors on the control spread to the target (the proof is fixable).",
+     null,
+     "π and −π are the same phase (they differ by 2π)."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}
