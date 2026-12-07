@@ -60,8 +60,10 @@ export default class NumbersView {
     this.wholeBtn.className = 'numbers-btn'; this.wholeBtn.textContent = 'Whole diagram';
     this.wholeBtn.title = 'Show the whole circuit or diagram rather than the selection';
     this.wholeBtn.hidden = true;
+    // Whole diagram ↔ Selection: the selection is kept (it is still selected in its editor), so it can be shown again
     this.wholeBtn.addEventListener('click', () => {
-      this.selection = null;
+      if (this.selection && this.whole) { this.whole = false; this.render(); return; }
+      if (this.selection) this.whole = true;
       if (this.doc && this.doc.kind === 'circuit') this.doc.showBookmark(null);
       this.render();
     });
@@ -81,6 +83,7 @@ export default class NumbersView {
       if (!this.doc || e.detail.docId !== this.doc.id) return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [], cells = e.detail.cells || [];
       this.selection = nodeIds.length || wireIds.length || cells.length ? { nodeIds, wireIds, cells } : null;
+      this.whole = false;                  // a new selection is shown
       this._scheduleRender();
     };
     window.addEventListener('qpp:selection', this._onSelection);
@@ -112,7 +115,7 @@ export default class NumbersView {
   _link(id) {
     if (this.doc) this.doc.offChange(this._onDocChange);
     this.doc = id ? DocumentStore.get(id) : null;
-    this.selection = null;
+    this.selection = null; this.whole = false;
     if (this.doc) this.doc.onChange(this._onDocChange);
     this.selectEl.value = this.doc ? this.doc.id : '';
     this.render();
@@ -128,7 +131,7 @@ export default class NumbersView {
    * wires selected, what is on them (their past); otherwise the whole document.
    * @returns {{ ir, what: string, wires?: object }|{ none: string }}
    */
-  _subject() { return subjectOf(this.doc, this.selection); }
+  _subject() { return subjectOf(this.doc, this.whole ? null : this.selection); }
 
   /** A note saying which wires the selected gates' matrix acts on. */
   _gatesNote(g) {
@@ -153,7 +156,8 @@ export default class NumbersView {
     this.bodyEl.innerHTML = '';
     this.tipEl.hidden = true;
     this.wholeBtn.hidden = !this.selection && !(this.doc && this.doc.kind === 'circuit' && this.doc.shownBookmark !== null);
-    if (this.doc) this.wholeBtn.textContent = this.doc.kind === 'circuit' ? 'Whole circuit' : 'Whole diagram';
+    if (this.doc) this.wholeBtn.textContent = this.selection && this.whole ? 'Selection' : this.doc.kind === 'circuit' ? 'Whole circuit' : 'Whole diagram';
+    this.wholeBtn.title = this.selection && this.whole ? 'Show the selection again' : 'Show the whole circuit or diagram rather than the selection';
     if (!this.doc) { this._note('Link a circuit or diagram to see its numbers'); this.selNoteEl.textContent = ''; return; }
     let subj;
     try { subj = this._subject(); } catch (e) { this._note(`Could not read the diagram: ${e.message}`); return; }

@@ -86,8 +86,10 @@ export default class AmplitudeViewer {
     this.outBtn = document.createElement('button');
     this.outBtn.className = 'numbers-btn';
     this.outBtn.hidden = true;
+    // Whole diagram ↔ Selection: the selection is kept (it is still selected in its editor), so it can be shown again
     this.outBtn.addEventListener('click', () => {
-      this.selection = null;
+      if (this.selection && this.whole) { this.whole = false; this.render(); return; }
+      if (this.selection) this.whole = true;
       if (this.doc && this.doc.kind === 'circuit') this.doc.showBookmark(null);
       this.render();
     });
@@ -128,6 +130,7 @@ export default class AmplitudeViewer {
       if (!this.doc || e.detail.docId !== this.doc.id || this.doc.kind !== 'diagram') return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [];
       this.selection = nodeIds.length || wireIds.length ? { nodeIds, wireIds } : null;
+      this.whole = false;                  // a new selection is shown
       this._scheduleRender();
     };
     window.addEventListener('qpp:selection', this._onSelection);
@@ -174,7 +177,7 @@ export default class AmplitudeViewer {
     if (this.doc) this.doc.offChange(this._onDocChange);
     const was = this.doc;
     this.doc = id ? DocumentStore.get(id) : null;
-    this.selection = null;
+    this.selection = null; this.whole = false;
     if (was && was !== this.doc) this.show = null;
     if (this.doc) this.doc.onChange(this._onDocChange);
     this.selectEl.value = this.doc ? this.doc.id : '';
@@ -194,7 +197,7 @@ export default class AmplitudeViewer {
     const doc = this.doc;
     if (!doc) return { none: 'Link a circuit or diagram to see its state in circle notation' };
     let subj;
-    try { subj = subjectOf(doc, this.selection, { gates: false }); } catch (e) { return { none: `Could not read it: ${e.message}` }; }
+    try { subj = subjectOf(doc, this.whole ? null : this.selection, { gates: false }); } catch (e) { return { none: `Could not read it: ${e.message}` }; }
     if (subj.none) return subj;
     const ir = subj.ir;
     const circuit = doc.kind === 'circuit';
@@ -271,8 +274,10 @@ export default class AmplitudeViewer {
     const bookmarked = circuit && this.doc.shownBookmark !== null;
     this.whatEl.textContent = s.what || '';
     this.outBtn.hidden = !(bookmarked || this.selection);
-    this.outBtn.textContent = circuit ? 'Show the output' : 'Whole diagram';
-    this.outBtn.title = circuit ? `Show the circuit's output rather than ${bookmarked ? bookmarkName(this.doc.shownBookmark) : 'the selection'}` : 'Show the whole diagram rather than the selection';
+    const back = this.selection && this.whole;
+    this.outBtn.textContent = back ? 'Selection' : circuit ? 'Show the output' : 'Whole diagram';
+    this.outBtn.title = back ? 'Show the selection again'
+      : circuit ? `Show the circuit's output rather than ${bookmarked ? bookmarkName(this.doc.shownBookmark) : 'the selection'}` : 'Show the whole diagram rather than the selection';
     this._renderWires(s);
     if (s.none) {
       this.legendEl.textContent = circuit && !bookmarked ? 'Tip: drag a π bookmark between two steps of the circuit to see the state there' : '';
