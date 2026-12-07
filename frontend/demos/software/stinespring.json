@@ -1,0 +1,466 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "Stinespring dilation: channels as diagrams",
+ "description": "A channel as Stinespring drew it: bring in an environment in a pure state, act with a unitary on system and environment together, then discard the environment (⏚). In the Circuit Editor that is an ancilla wire with a fixed input and a ⏚ output; its PQP diagram is the doubled picture of that dilation (PQP §6.2–6.4). Bit flip (Stinespring): an ancilla in |+⟩ controls an X on the system — the channel ρ ↦ ½ρ + ½XρX. Bit flip (Kraus) is the same channel written as a mixture of doubled unitaries, ½ Î + ½ X̂ (Diagram Editor, bottom right); the Dirac editor verifies the Kraus formula against the dilation. Dephasing (Stinespring), in the circuit menu: a CNOT copies the system's basis value into an ancilla in |0⟩, which is discarded — ρ ↦ |0⟩⟨0|ρ|0⟩⟨0| + |1⟩⟨1|ρ|1⟩⟨1|, which also verifies as ½ρ + ½ZρZ: one channel, two sets of Kraus operators.",
+ "summary": {
+  "circuits": 4,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 1
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-0",
+   "data": {
+    "name": "Dephasing (Stinespring)",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Bit flip (Stinespring)",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "+"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-2",
+   "data": {
+    "name": "Do nothing",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-3",
+   "data": {
+    "name": "Flip",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-0",
+   "data": {
+    "name": "Dephasing (Stinespring) · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-0",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-15",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-16",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-17",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-18",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-15",
+      "fromPort": 0,
+      "toNodeId": "node-17",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-16",
+      "fromPort": 1,
+      "toNodeId": "node-17",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-17",
+      "fromPort": 0,
+      "toNodeId": "node-18",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Bit flip (Stinespring) · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-19",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-20",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-21",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-22",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-19",
+      "fromPort": 0,
+      "toNodeId": "node-20",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-20",
+      "fromPort": 1,
+      "toNodeId": "node-21",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-20",
+      "fromPort": 0,
+      "toNodeId": "node-22",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Do nothing · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-2",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-23",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "Flip · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-3",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-24",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "sum",
+   "id": "sum-0",
+   "data": {
+    "name": "Bit flip (Kraus)",
+    "mode": "mix",
+    "terms": [
+     {
+      "ref": "circ-2",
+      "weight": "1/2"
+     },
+     {
+      "ref": "circ-3",
+      "weight": "1/2"
+     }
+    ],
+    "params": {},
+    "record": false
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "vertical",
+  "ratio": 0.55,
+  "children": [
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Dirac Formula Editor",
+      "state": {
+       "docId": "circ-1",
+       "text": "\\rho \\mapsto \\tfrac{1}{2}\\,\\rho + \\tfrac{1}{2}\\,X\\rho X",
+       "notation": "familiar",
+       "authored": true,
+       "formulas": [
+        {
+         "docId": "circ-1",
+         "text": "\\rho \\mapsto \\tfrac{1}{2}\\,\\rho + \\tfrac{1}{2}\\,X\\rho X"
+        },
+        {
+         "docId": "circ-0",
+         "text": "\\rho \\mapsto |0\\rangle\\langle 0|\\,\\rho\\,|0\\rangle\\langle 0| + |1\\rangle\\langle 1|\\,\\rho\\,|1\\rangle\\langle 1|"
+        },
+        {
+         "docId": "circ-0",
+         "text": "\\rho \\mapsto \\tfrac{1}{2}\\,\\rho + \\tfrac{1}{2}\\,Z\\rho Z"
+        }
+       ]
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "sum-0",
+       "orientation": "pqp",
+       "view": {
+        "fitted": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

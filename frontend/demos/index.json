@@ -3474,6 +3474,21 @@
    "file": "software/teleportation.json"
   },
   {
+   "id": "stinespring",
+   "name": "Stinespring dilation: channels as diagrams",
+   "description": "A channel as Stinespring drew it: bring in an environment in a pure state, act with a unitary on system and environment together, then discard the environment (⏚). In the Circuit Editor that is an ancilla wire with a fixed input and a ⏚ output; its PQP diagram is the doubled picture of that dilation (PQP §6.2–6.4). Bit flip (Stinespring): an ancilla in |+⟩ controls an X on the system — the channel ρ ↦ ½ρ + ½XρX. Bit flip (Kraus) is the same channel written as a mixture of doubled unitaries, ½ Î + ½ X̂ (Diagram Editor, bottom right); the Dirac editor verifies the Kraus formula against the dilation. Dephasing (Stinespring), in the circuit menu: a CNOT copies the system's basis value into an ancilla in |0⟩, which is discarded — ρ ↦ |0⟩⟨0|ρ|0⟩⟨0| + |1⟩⟨1|ρ|1⟩⟨1|, which also verifies as ½ρ + ½ZρZ: one channel, two sets of Kraus operators.",
+   "summary": {
+    "circuits": 4,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 1
+   },
+   "folder": [
+    "Software tour"
+   ],
+   "file": "software/stinespring.json"
+  },
+  {
    "id": "kinds-of-proof",
    "name": "Kinds of proof",
    "description": "Finished proofs, one of each kind the Proof Editor checks: the contradiction is open, and the rest are in its Proof menu. “g†∘g is self-adjoint” is a strict proof: it holds in every process theory, and each step is the step before with a rule applied, checked picture for picture rather than with numbers. “The cup is not separable” is a proof by contradiction: it supposes cup = ψ₁ ⊗ ψ₂ (H₁) and reaches an equation that cannot hold (P₁). “If f ≈ 0 then f = 0” has lines: L₂ uses its hypothesis, and L₃ follows from L₂ by no zero-divisors. “(V∘U)∘(V∘U)† = 1” draws no step at all: it is “(V∘U)†∘(V∘U) = 1” with its boxes renamed. “H H |i⟩ = |i⟩” is split into cases, i = 0 and i = 1; “⟨i|i⟩ = 1” is checked for every value of i at once; and “X and Z do not commute” is a witness, a counterexample worked out exactly. Hover a step’s ✓ to see how it was checked, and open the Rule Reference (📖) to look up the rules they use.",

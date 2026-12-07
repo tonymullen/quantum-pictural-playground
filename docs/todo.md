@@ -14,6 +14,22 @@ Software the textbook chapters need is planned separately, in [curriculum-outlin
   The textbook's figures should follow whatever the app does. *Picturing Quantum Software* has a black-and-white
   edition, `pqs-bw.pdf`, for the same reason.
 
+## Channels in the doubled picture
+
+Raised 2026-12-07, with the *Stinespring dilation* demo (`frontend/demos/software/stinespring.json`). Today a
+channel is drawn as a circuit with an ancilla that has a fixed input and a ⏚ output. The Dirac editor checks its
+Kraus form by computing it.
+
+- **Controlled rotations with a settable angle.** Channels such as amplitude damping with a chosen γ need a
+  controlled R_y(θ), or a controlled X(α) without the relative phase a controlled phase spider brings. Today the
+  palette has only fixed angles (X(π/4), Z(π/4)). A rotation gate with its angle in the inspector, controllable
+  like any gate and symbolic or numeric, would let the demo show amplitude damping and depolarising channels.
+- **Proofs of the channel equations.** Prove in the Proof Editor, rule by rule, that a dilation equals its Kraus
+  form, for example that the dephasing dilation (a CNOT onto |0⟩, then ⏚) is the decoherence white dot (PQP
+  §6.2, Cor. 6.63; §8.3). The equations are checked numerically today. A proof needs the strict doubled rewrites
+  (doubled spider fusion, ⏚ on a doubled copy) worked out as steps. It could become a textbook exercise for
+  Chapter 6 or 8.
+
 ## Possible extensions from *Picturing Quantum Software*
 
 *Picturing Quantum Software* (PQS) is Kissinger and van de Wetering's ZX-calculus book: github.com/zxcalc/book,
