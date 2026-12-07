@@ -462,7 +462,7 @@ Two independent settings:
 | Setting | Where | Options | Changes the maths? |
 |---|---|---|---|
 | **View** — which way time flows | each Diagram Editor panel | PQP (↑), Top-down (↓), Circuit (→), Algebraic (←, as in Wood, Biamonte & Cory: reads like the formula) | No — drawing only |
-| **⊗ order** — which wire is the first tensor factor | each document (diagram or circuit) | Top wire first (Nielsen & Chuang, PQP) · Top wire last (Qiskit, Quirk); a Diagram Editor in a PQP view says *Left wire*. A new circuit starts as Top wire last (Qiskit); a new diagram as Left wire first | Yes — Dirac output and verification follow it |
+| **⊗ order** — which wire is the first tensor factor | each document (diagram or circuit) | Top wire first (Nielsen & Chuang, PQP) · Top wire last (Qiskit, Quirk); a Diagram Editor in a PQP view says *Left wire*. New circuits and diagrams start top (left) wire first, as in PQP | Yes — Dirac output and verification follow it |
 
 Documents are stored in the PQP frame; a view is a rotation/reflection of
 it, so changing the view can never change a diagram's meaning. The first wire

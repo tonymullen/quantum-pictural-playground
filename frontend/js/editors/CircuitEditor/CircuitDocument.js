@@ -617,11 +617,11 @@ export default class CircuitDocument {
   }
 
   /**
-   * The ⊗ order a circuit made in the editor (＋ New) starts with: Qiskit's,
-   * top wire last. A saved circuit keeps its own order; one saved before
-   * circuits recorded an order is N&C (big-endian), as it was made.
+   * The ⊗ order a circuit made in the editor (＋ New) starts with: PQP's
+   * (and Nielsen & Chuang's), top wire first, as in PQP equation (5.29).
+   * A saved circuit keeps its own order.
    */
-  static NEW_ORDER = 'little-endian';
+  static NEW_ORDER = 'big-endian';
 
   /** A new, empty circuit as the editor makes one (in NEW_ORDER). */
   static fresh(name, nQubits = 2) {
