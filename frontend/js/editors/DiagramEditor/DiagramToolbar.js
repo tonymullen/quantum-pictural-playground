@@ -108,10 +108,10 @@ export default class DiagramToolbar {
   }
 
   /** A view-only diagram (generated from a circuit): the buttons that edit are off. */
-  setReadOnly(on) {
+  setReadOnly(on, why = 'this diagram is generated from its circuit') {
     for (const [b, title] of this._editTitles) {
       b.disabled = on;
-      b.title = on ? `${title} — off: this diagram is generated from its circuit` : title;
+      b.title = on ? `${title} — off: ${why}` : title;
     }
   }
 }

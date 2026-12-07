@@ -13,6 +13,8 @@ import { rulesFor } from './Rewrites.js';
 import { isFolded } from './Fold.js';
 import { NODE_TYPES } from './DiagramNode.js';
 import DocumentStore from '../DocumentStore.js';
+import DiagramDocument from './DiagramDocument.js';
+import { renderSumPicture } from './SumPicture.js';
 import { ORIENTATIONS, firstWireSide, tensorOrderLabels } from '../../core/FlowDirection.js';
 import { TENSOR_ORDERS } from '../../core/IR.js';
 import { exportButton } from '../../export/ExportHub.js';
@@ -81,6 +83,8 @@ export default class DiagramEditor {
     const st = options.state || {};
     let doc = options.doc || (st.docId && DocumentStore.get(st.docId))
       || DocumentStore.list('diagram').find(d => !d.ownerProof);
+    let sumToShow = null;                  // a saved panel showing a mix: the canvas waits behind it
+    if (doc && doc.kind === 'sum') { sumToShow = doc; doc = DocumentStore.list('diagram').find(d => !d.ownerProof); }
     if (!doc) doc = DocumentStore.createDiagram(`Diagram ${DocumentStore.list('diagram').filter(d => !d.ownerProof).length + 1}`);
     this.currentDocId = doc.id;
 
@@ -105,6 +109,7 @@ export default class DiagramEditor {
       this.canvas._fitted = true;
     }
 
+    if (sumToShow && !this.embedded) this._showSum(sumToShow);
     this._refreshDocSelect();
     this._refreshInspector();
     if (this.embedded) {
@@ -117,6 +122,7 @@ export default class DiagramEditor {
       e.detail.diagramHandled = true;
       const doc = DocumentStore.get(e.detail.diagramId);
       if (!doc) return;
+      this._leaveSum();
       this.currentDocId = doc.id;
       this._refreshDocSelect();
       // Match the circuit editor's view (Circuit → or Algebraic ←)
@@ -177,7 +183,7 @@ export default class DiagramEditor {
     };
     this.viewSelectEl = mkSelect('View', Object.values(ORIENTATIONS).map(o => [o.id, o.label]),
       'Which way time flows in this panel (drawing only — does not change the maths)',
-      id => { this.canvas.setOrientation(id); this._refreshOrderLabels(); });
+      id => { this.canvas.setOrientation(id); this._refreshOrderLabels(); this._renderSum(); });
     this.orderSelectEl = mkSelect('⊗ order', [
         ['big-endian', 'Left wire first (N&C)'], ['little-endian', 'Left wire last (Qiskit)']],
       'Which wire is the first tensor factor / leftmost ket digit (a setting of this diagram)',
@@ -198,6 +204,7 @@ export default class DiagramEditor {
     this.sumInputEl.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') this.sumInputEl.blur(); });
     sumLab.appendChild(this.sumInputEl);
     this.docBarEl.appendChild(sumLab);
+    this._sumLabEl = sumLab;
 
     // The ∘/⊗ structure: layers in sequence, pieces side by side (a view option)
     const structLab = document.createElement('label');
@@ -208,9 +215,11 @@ export default class DiagramEditor {
     this.structureBox.addEventListener('change', () => { this.canvas.showStructure = this.structureBox.checked; this.canvas.draw(); });
     structLab.append(this.structureBox, '∘⊗');
     this.docBarEl.appendChild(structLab);
+    this._structLabEl = structLab;
 
-    this.docBarEl.appendChild(exportButton(() => diagramSource(this.canvas.doc, this.canvas.orientation, this),
-      { title: 'Export this diagram — PNG, JPEG, PDF or TikZ (opens Export Options)' }));
+    this._exportBtnEl = exportButton(() => diagramSource(this.canvas.doc, this.canvas.orientation, this),
+      { title: 'Export this diagram — PNG, JPEG, PDF or TikZ (opens Export Options)' });
+    this.docBarEl.appendChild(this._exportBtnEl);
 
     this.derivedNoteEl = document.createElement('span');
     this.derivedNoteEl.className = 'diagram-derived-note';
@@ -230,8 +239,21 @@ export default class DiagramEditor {
   /** Panel state for workbooks. */
   getState() {
     const c = this.canvas;
-    return { docId: this.currentDocId, orientation: c.orientation.id, structure: !!c.showStructure,
+    return { docId: this._sum ? this._sum.id : this.currentDocId, orientation: c.orientation.id, structure: !!c.showStructure,
       view: { panX: c.panX, panY: c.panY, zoom: c.zoom, fitted: !!c._fitted } };
+  }
+
+  /** Show a document picked elsewhere (the Mix & Superpose Editor's Diagram button): a diagram, or a mix as its picture. */
+  _link(id) {
+    const doc = DocumentStore.get(id);
+    if (!doc || this.embedded) return;
+    if (doc.kind === 'sum') { this._showSum(doc); this._refreshDocSelect(); return; }
+    if (doc.kind !== 'diagram') return;
+    this._leaveSum();
+    this.currentDocId = doc.id;
+    this.canvas.setDocument(doc);
+    this._refreshDocSelect();
+    this._refreshInspector();
   }
 
   /** Show and edit another document (used when embedded). */
@@ -519,19 +541,38 @@ export default class DiagramEditor {
     // Proof steps are edited in the equation editor; listing them here would
     // let two panels edit one step at once (so they are left out)
     const docs = DocumentStore.list('diagram').filter(d => !d.ownerProof || d.id === this.currentDocId);
+    const sums = this.embedded ? [] : DocumentStore.list('sum');
+    // a mix shown here that was deleted: back to the diagram behind it
+    if (this._sum && !sums.includes(this._sum)) this._leaveSum();
     this.docSelectEl.innerHTML = '';
-    for (const d of docs) {
-      const opt = document.createElement('option');
-      opt.value = d.id;
-      opt.textContent = DocumentStore.displayName(d);
-      this.docSelectEl.appendChild(opt);
+    const fill = (parent, list) => {
+      for (const d of list) {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = DocumentStore.displayName(d);
+        parent.appendChild(opt);
+      }
+    };
+    if (!sums.length) fill(this.docSelectEl, docs);
+    else {
+      // mixes and superpositions are listed too: drawn as PQP writes them (Σ pᵢ D̂ᵢ), read-only
+      for (const [label, list] of [['Diagrams', docs], ['Mixes & superpositions', sums]]) {
+        const g = document.createElement('optgroup'); g.label = label; fill(g, list); this.docSelectEl.appendChild(g);
+      }
     }
-    this.docSelectEl.value = this.currentDocId;
+    this.docSelectEl.value = this._sum ? this._sum.id : this.currentDocId;
     this._refreshRenameBtn();
     this._refreshDerivedNote();
   }
 
   _refreshDerivedNote() {
+    if (this._sum) {
+      if (this.toolbar && this.toolbar.setReadOnly) this.toolbar.setReadOnly(true, 'a mix is edited in the Mix & Superpose Editor');
+      if (this.paletteEl) this.paletteEl.classList.remove('open');
+      this.derivedNoteEl.textContent = `“${this._sum.name}” — view only: edit it in the Mix & Superpose Editor`;
+      this.derivedNoteEl.hidden = false;
+      return;
+    }
     const doc = DocumentStore.get(this.currentDocId);
     const src = doc && doc.derivedFrom ? DocumentStore.get(doc.derivedFrom) : null;
     if (doc) this.orderSelectEl.value = doc.tensorOrder || 'big-endian';
@@ -545,9 +586,12 @@ export default class DiagramEditor {
 
   _onDocSelectChange() {
     const id = this.docSelectEl.value;
-    if (id === this.currentDocId) return;
     const doc = DocumentStore.get(id);
     if (!doc) return;
+    if (doc.kind === 'sum') { this._showSum(doc); this._refreshDocSelect(); return; }
+    const wasSum = !!this._sum;
+    this._leaveSum();
+    if (id === this.currentDocId) { if (wasSum) { this._refreshInspector(); this._refreshDerivedNote(); } return; }
     this.currentDocId = id;
     this.canvas.setDocument(doc);
     this._refreshDerivedNote();
@@ -555,6 +599,7 @@ export default class DiagramEditor {
 
   /** Why this diagram cannot be renamed here, or null. */
   _renameBlocked(doc) {
+    if (this._sum) return 'Rename a mix in the Mix & Superpose Editor';
     if (!doc) return 'No diagram';
     if (doc.derivedFrom) return 'This diagram is named after its circuit: rename the circuit';
     return renameBlockedBy(Session.current.exercise, doc.name, namesUsedBy);
@@ -575,6 +620,7 @@ export default class DiagramEditor {
     while (DocumentStore.list('diagram').some(d => d.name === `Diagram ${k}`)) k++;
     const name = `Diagram ${k}`;
     const doc = DocumentStore.createDiagram(name);
+    this._leaveSum();
     this.currentDocId = doc.id;
     this.canvas.setDocument(doc);
     this._refreshDocSelect();
@@ -698,11 +744,66 @@ export default class DiagramEditor {
     this.paletteEl.classList.toggle('open');
   }
 
+  /* ---- A mix or superposition, drawn as PQP writes it (read-only; js/editors/DiagramEditor/SumPicture.js) ----
+     The canvas keeps its diagram behind the picture (currentDocId is unchanged), but takes
+     no input while the picture covers it, and the panel saves the mix's id. */
+
+  /** Show the sum `sum` in place of the canvas. */
+  _showSum(sum) {
+    if (this._sum === sum) { this._renderSum(); return; }
+    this._leaveSum(true);
+    this._sum = sum;
+    this._onSumChange = () => {           // its terms' diagrams update on the same change: draw after them
+      if (this._sumFrame) return;
+      this._sumFrame = requestAnimationFrame(() => { this._sumFrame = 0; this._renderSum(); this._refreshDerivedNote(); });
+    };
+    sum.onChange(this._onSumChange);
+    if (!this.sumViewEl) {
+      this.sumViewEl = document.createElement('div');
+      this.sumViewEl.className = 'sum-picture';
+      this.canvasWrap.appendChild(this.sumViewEl);
+    }
+    this.sumViewEl.hidden = false;
+    this.canvasWrap.classList.add('showing-sum');
+    if (this.canvasWrap.contains(document.activeElement)) document.activeElement.blur();   // no keys reach the diagram behind it
+    for (const e of this._diagramOnlyFields()) e.hidden = true;
+    this._renderSum();
+    this._refreshRenameBtn();
+    this._refreshDerivedNote();
+  }
+
+  /** The bar's fields that belong to a diagram (hidden while a mix is shown). */
+  _diagramOnlyFields() {
+    return [this._sumLabEl, this._structLabEl, this._exportBtnEl, this.orderSelectEl && this.orderSelectEl.parentElement].filter(Boolean);
+  }
+
+  /** Back to the canvas. */
+  _leaveSum(quiet = false) {
+    if (!this._sum) return;
+    this._sum.offChange(this._onSumChange);
+    if (this._sumFrame) cancelAnimationFrame(this._sumFrame);
+    this._sumFrame = 0;
+    this._sum = null;
+    if (this.sumViewEl) { this.sumViewEl.hidden = true; this.sumViewEl.innerHTML = ''; }
+    this.canvasWrap.classList.remove('showing-sum');
+    for (const e of this._diagramOnlyFields()) e.hidden = false;
+    if (!quiet) { this._refreshRenameBtn(); this._refreshDerivedNote(); }
+  }
+
+  _renderSum() {
+    if (!this._sum || !this.sumViewEl) return;
+    const h = this.canvasWrap.clientHeight || 300, w = this.canvasWrap.clientWidth || 400;
+    // a term fits the panel's height, and in a narrow panel its width (with room for the weight)
+    renderSumPicture(this.sumViewEl, this._sum, { orientation: this.canvas.orientation, height: Math.round(Math.min(h * 0.6, (w - 90) / 0.85)) });
+  }
+
   onResize() {
     if (this.canvas) this.canvas.resize();
+    if (this._sum) this._renderSum();
   }
 
   destroy() {
+    this._leaveSum(true);
     DocumentStore.offListChange(this._onStoreChange);
     Session.offChange(this._onSessionRename);
     window.removeEventListener('qpp:show-circuit', this._onShowCircuit);

@@ -63,7 +63,7 @@ export default class SumEditor {
     this.undoBtn.addEventListener('click', () => this.doc && this.doc.undo());
     this.redoBtn.addEventListener('click', () => this.doc && this.doc.redo());
     const views = this.viewsEl = el('span', 'sum-views');
-    for (const [type, label, tip] of [['Numbers Editor', 'Numbers', 'Show ρ, its rank and purity, the Bloch ball'], ['Amplitude Viewer', 'Amplitudes', 'Show it in circle notation (a mixed state: probabilities)']]) {
+    for (const [type, label, tip] of [['Diagram Editor', 'Diagram', 'Draw it as PQP writes it: each term’s diagram with its weight (doubled, in a mix)'], ['Numbers Editor', 'Numbers', 'Show ρ, its rank and purity, the Bloch ball'], ['Amplitude Viewer', 'Amplitudes', 'Show it in circle notation (a mixed state: probabilities)']]) {
       const b = el('button', 'numbers-btn', label); b.title = tip;
       b.addEventListener('click', () => this.doc && window.dispatchEvent(new CustomEvent('qpp:open-view', { detail: { type, docId: this.doc.id, owner: this } })));
       views.appendChild(b);
