@@ -665,9 +665,12 @@ export default class EquationEditor {
     }
     if (p.premises.length || p.form === 'contradiction') {
       const cl = document.createElement('span'); cl.className = 'circuit-dim'; cl.textContent = 'Cannot hold:';
-      el.appendChild(cl);
-      for (const q of p.premises) el.appendChild(this._equationChip({ id: q.id, lhs: q.lhs, rhs: q.rhs, relation: '=', name: q.name, text: q.text, given: q.given }, false));
-      el.appendChild(this._addEquationMenu('premise'));
+      const items = p.premises.map(q => this._equationChip({ id: q.id, lhs: q.lhs, rhs: q.rhs, relation: '=', name: q.name, text: q.text, given: q.given }, false));
+      items.push(this._addEquationMenu('premise'));
+      // the label and the first premise wrap as one: "Cannot hold:" never ends a line on its own
+      const lead = document.createElement('span'); lead.className = 'equation-keep';
+      lead.append(cl, items.shift());
+      el.append(lead, ...items);
     }
   }
 
