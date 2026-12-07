@@ -106,7 +106,7 @@ export default class CircuitEditor {
     this._offHighlight = Highlight.on(h => this._onHighlight(h));
 
     let doc = (st.docId && DocumentStore.get(st.docId)) || DocumentStore.list('circuit')[0];
-    if (!doc) doc = DocumentStore.add(new CircuitDocument('Circuit 1', 2));
+    if (!doc) doc = DocumentStore.add(CircuitDocument.fresh('Circuit 1', 2));
     this._onDocChange = () => this.render();
     this._setDoc(doc);
 
@@ -154,7 +154,7 @@ export default class CircuitEditor {
 
   _newCircuit() {
     const n = DocumentStore.list('circuit').length + 1;
-    const c = DocumentStore.add(new CircuitDocument(`Circuit ${n}`, 2));
+    const c = DocumentStore.add(CircuitDocument.fresh(`Circuit ${n}`, 2));
     this._setDoc(c);
     this._rename(true);
   }
@@ -254,7 +254,7 @@ export default class CircuitEditor {
     this.docSelectEl = select([], 'Circuit', id => { const d = DocumentStore.get(id); if (d) this._setDoc(d); });
     this.viewSelectEl = select([['circuit', 'Circuit (time →)'], ['algebraic', 'Algebraic (time ←)']],
       'Which way time flows (drawing only)', v => { this.orientation = v; this.render(); });
-    this.orderSelectEl = select([['big-endian', 'Top wire first (N&C)'], ['little-endian', 'Top wire last (Qiskit)']],
+    this.orderSelectEl = select([['little-endian', 'Top wire last (Qiskit)'], ['big-endian', 'Top wire first (N&C)']],
       'Which qubit is the first tensor factor / leftmost ket digit', v => this.doc.setTensorOrder(v));
 
     const viewLab = span('View', 'diagram-bar-field'); viewLab.appendChild(this.viewSelectEl);

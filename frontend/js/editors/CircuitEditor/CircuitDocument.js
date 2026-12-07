@@ -616,6 +616,20 @@ export default class CircuitDocument {
     return this.group(id);
   }
 
+  /**
+   * The ⊗ order a circuit made in the editor (＋ New) starts with: Qiskit's,
+   * top wire last. A saved circuit keeps its own order; one saved before
+   * circuits recorded an order is N&C (big-endian), as it was made.
+   */
+  static NEW_ORDER = 'little-endian';
+
+  /** A new, empty circuit as the editor makes one (in NEW_ORDER). */
+  static fresh(name, nQubits = 2) {
+    const c = new CircuitDocument(name, nQubits);
+    c.tensorOrder = CircuitDocument.NEW_ORDER;
+    return c;
+  }
+
   /** A new circuit from toJSON() data. */
   static fromJSON(data) {
     const c = new CircuitDocument(data.name, data.nQubits);
