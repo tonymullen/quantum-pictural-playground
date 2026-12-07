@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "6.3 Kraus, Stinespring and mixing",
- "description": "PQP §6.2.6–6.2.7: the dephasing channel ρ ↦ ½ρ + ½ZρZ two ways — as a mix of “do nothing” and Z in the Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), and as a unitary on the qubit and an environment qubit that is then discarded (Stinespring, Cor. 6.63). The Numbers Editor and the Dirac editor show they agree.",
+ "description": "PQP §6.2.6–6.2.7: the dephasing channel ρ ↦ ½ρ + ½ZρZ two ways — as a mix of “do nothing” and Z in the Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), drawn as PQP draws it, ½ Î + ½ Ẑ, in the Diagram Editor beside it; and as a unitary on the qubit and an environment qubit that is then discarded (Stinespring, Cor. 6.63), with its doubled diagram. The Numbers Editor and the Dirac editor show they agree.",
  "summary": {
   "circuits": 3,
   "diagrams": 0,
@@ -291,7 +291,7 @@
    {
     "type": "split",
     "direction": "vertical",
-    "ratio": 0.5,
+    "ratio": 0.36,
     "children": [
      {
       "type": "leaf",
@@ -301,18 +301,36 @@
       }
      },
      {
-      "type": "leaf",
-      "editorType": "Numbers Editor",
-      "state": {
-       "docId": "sum-0"
-      }
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.55,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "sum-0",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "sum-0"
+        }
+       }
+      ]
      }
     ]
    },
    {
     "type": "split",
     "direction": "vertical",
-    "ratio": 0.45,
+    "ratio": 0.42,
     "children": [
      {
       "type": "leaf",
@@ -322,11 +340,29 @@
       }
      },
      {
-      "type": "leaf",
-      "editorType": "Dirac Formula Editor",
-      "state": {
-       "docId": "circ-19"
-      }
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.45,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-474",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-19"
+        }
+       }
+      ]
      }
     ]
    }

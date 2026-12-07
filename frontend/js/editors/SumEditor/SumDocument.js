@@ -506,7 +506,7 @@ export default class SumDocument {
 
 /* ---- LaTeX helpers ---- */
 
-function latexText(s) { return String(s).replace(/([#$%&_{}])/g, '\\$1'); }
+function latexText(s) { return String(s).replace(/([#$%&_{}])/g, '\\$1').replace(/ /g, '\\ '); }   // a space would vanish in \mathrm
 
 /** The top-level positions of a character (outside (), {}, [] — and outside kets and bras). */
 function topLevel(L, chars) {
