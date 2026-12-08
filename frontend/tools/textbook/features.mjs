@@ -247,6 +247,7 @@ const RAW = [
   ['numbers', 'numbers-schmidt', 'Schmidt coefficients', 'Entanglement across each cut'],
   ['numbers', 'numbers-bloch', 'Bloch ball', '3D, turnable; colour and circle by |r|'],
   ['numbers', 'numbers-process', 'Process: doubled matrix, causality', 'A quantum process’s doubled matrix and causal / not causal badge'],
+  ['numbers', 'numbers-choi', 'Process: Choi matrix', 'A quantum process’s Choi matrix Λ, whether it is completely positive (Λ ≥ 0), and its Choi rank (the fewest Kraus operators)'],
   ['numbers', 'numbers-purity', 'Rank and purity of ρ', 'Mixed-state rank and tr ρ²'],
   ['numbers', 'numbers-outcomes', 'Classical outcome probabilities', 'Probability bars for the classical wires'],
   ['numbers', 'numbers-export', 'Export a matrix', 'amsmath pmatrix, TikZ or an image'],

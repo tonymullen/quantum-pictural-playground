@@ -222,7 +222,7 @@ demos.push({
     + 'Circuit Editor’s inspector and the Numbers Editor follows.',
   features: ['proof-check', 'proof-rule-note', 'rule-fuse', 'rule-identity', 'rule-discard-sum', 'rule-copy', 'diagram-sum-over',
     'diagram-thick', 'node-discard', 'link-circuit-diagram', 'circuit-inputs', 'circuit-control', 'circuit-outputs', 'gate-ry',
-    'numbers-process', 'dirac-familiar-pqp', 'dirac-verify'],
+    'numbers-process', 'numbers-choi', 'dirac-familiar-pqp', 'dirac-verify'],
   build() {
     const deph = dephasingDilation('Dephasing, as a dilation');
     const p = rewriteProof('The dephasing dilation is a Kraus form', derivedDiagram(deph), [

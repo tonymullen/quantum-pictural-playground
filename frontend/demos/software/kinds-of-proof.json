@@ -946,7 +946,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6020",
+   "id": "doc-6026",
    "data": {
     "name": "If f ≈ 0 then f = 0 step",
     "tensorOrder": "big-endian",
@@ -955,7 +955,7 @@
     "ownerProof": "proof-382",
     "nodes": [
      {
-      "id": "node-17813",
+      "id": "node-17821",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -971,7 +971,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6021",
+   "id": "doc-6027",
    "data": {
     "name": "If f ≈ 0 then f = 0 step",
     "tensorOrder": "big-endian",
@@ -980,7 +980,7 @@
     "ownerProof": "proof-382",
     "nodes": [
      {
-      "id": "node-17814",
+      "id": "node-17822",
       "typeKey": "scalar",
       "x": 143.33333333333334,
       "y": 220,
@@ -991,7 +991,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17815",
+      "id": "node-17823",
       "typeKey": "identity",
       "x": 213.33333333333334,
       "y": 220,
@@ -1007,7 +1007,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6023",
+   "id": "doc-6029",
    "data": {
     "name": "(V∘U)†∘(V∘U) = 1 step",
     "tensorOrder": "big-endian",
@@ -1016,7 +1016,7 @@
     "ownerProof": "proof-383",
     "nodes": [
      {
-      "id": "node-17821",
+      "id": "node-17829",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
@@ -1027,7 +1027,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17822",
+      "id": "node-17830",
       "typeKey": "morphism",
       "x": 200,
       "y": 300,
@@ -1038,7 +1038,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17823",
+      "id": "node-17831",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -1049,7 +1049,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17824",
+      "id": "node-17832",
       "typeKey": "morphism",
       "x": 200,
       "y": 140,
@@ -1064,7 +1064,7 @@
       }
      },
      {
-      "id": "node-17825",
+      "id": "node-17833",
       "typeKey": "morphism",
       "x": 200,
       "y": 60,
@@ -1082,101 +1082,33 @@
     "wires": [
      {
       "id": "wire-6683",
-      "fromNodeId": "node-17821",
+      "fromNodeId": "node-17829",
       "fromPort": 0,
-      "toNodeId": "node-17822",
+      "toNodeId": "node-17830",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6684",
-      "fromNodeId": "node-17822",
+      "fromNodeId": "node-17830",
       "fromPort": 0,
-      "toNodeId": "node-17823",
+      "toNodeId": "node-17831",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6685",
-      "fromNodeId": "node-17823",
+      "fromNodeId": "node-17831",
       "fromPort": 0,
-      "toNodeId": "node-17824",
+      "toNodeId": "node-17832",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6686",
-      "fromNodeId": "node-17824",
+      "fromNodeId": "node-17832",
       "fromPort": 0,
-      "toNodeId": "node-17825",
-      "toPort": 0,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-6024",
-   "data": {
-    "name": "(V∘U)†∘(V∘U) = 1 step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-383",
-    "nodes": [
-     {
-      "id": "node-17826",
-      "typeKey": "identity",
-      "x": 200,
-      "y": 380,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-17827",
-      "typeKey": "morphism",
-      "x": 200,
-      "y": 300,
-      "label": "U",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-17830",
-      "typeKey": "morphism",
-      "x": 200,
-      "y": 60,
-      "label": "U",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null,
-      "flip": {
-       "v": true,
-       "h": false
-      }
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-6687",
-      "fromNodeId": "node-17826",
-      "fromPort": 0,
-      "toNodeId": "node-17827",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-6698",
-      "fromNodeId": "node-17827",
-      "fromPort": 0,
-      "toNodeId": "node-17830",
+      "toNodeId": "node-17833",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1194,7 +1126,7 @@
     "ownerProof": "proof-383",
     "nodes": [
      {
-      "id": "node-17840",
+      "id": "node-17834",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
@@ -1205,7 +1137,75 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17850",
+      "id": "node-17835",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 300,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17838",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 60,
+      "label": "U",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "flip": {
+       "v": true,
+       "h": false
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6687",
+      "fromNodeId": "node-17834",
+      "fromPort": 0,
+      "toNodeId": "node-17835",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6698",
+      "fromNodeId": "node-17835",
+      "fromPort": 0,
+      "toNodeId": "node-17838",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-6036",
+   "data": {
+    "name": "(V∘U)†∘(V∘U) = 1 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-383",
+    "nodes": [
+     {
+      "id": "node-17848",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17858",
       "typeKey": "identity",
       "x": 200,
       "y": 180,
@@ -1219,9 +1219,9 @@
     "wires": [
      {
       "id": "wire-6705",
-      "fromNodeId": "node-17840",
+      "fromNodeId": "node-17848",
       "fromPort": 0,
-      "toNodeId": "node-17850",
+      "toNodeId": "node-17858",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1230,7 +1230,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6037",
+   "id": "doc-6043",
    "data": {
     "name": "(V∘U)∘(V∘U)† = 1 step",
     "tensorOrder": "big-endian",
@@ -1239,7 +1239,7 @@
     "ownerProof": "proof-384",
     "nodes": [
      {
-      "id": "node-17856",
+      "id": "node-17864",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
@@ -1250,7 +1250,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17857",
+      "id": "node-17865",
       "typeKey": "morphism",
       "x": 200,
       "y": 300,
@@ -1265,7 +1265,7 @@
       }
      },
      {
-      "id": "node-17858",
+      "id": "node-17866",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -1280,7 +1280,7 @@
       }
      },
      {
-      "id": "node-17859",
+      "id": "node-17867",
       "typeKey": "morphism",
       "x": 200,
       "y": 140,
@@ -1291,7 +1291,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17860",
+      "id": "node-17868",
       "typeKey": "morphism",
       "x": 200,
       "y": 60,
@@ -1305,33 +1305,33 @@
     "wires": [
      {
       "id": "wire-6710",
-      "fromNodeId": "node-17856",
+      "fromNodeId": "node-17864",
       "fromPort": 0,
-      "toNodeId": "node-17857",
+      "toNodeId": "node-17865",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6711",
-      "fromNodeId": "node-17857",
+      "fromNodeId": "node-17865",
       "fromPort": 0,
-      "toNodeId": "node-17858",
+      "toNodeId": "node-17866",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6712",
-      "fromNodeId": "node-17858",
+      "fromNodeId": "node-17866",
       "fromPort": 0,
-      "toNodeId": "node-17859",
+      "toNodeId": "node-17867",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6713",
-      "fromNodeId": "node-17859",
+      "fromNodeId": "node-17867",
       "fromPort": 0,
-      "toNodeId": "node-17860",
+      "toNodeId": "node-17868",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1340,7 +1340,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6039",
+   "id": "doc-6045",
    "data": {
     "name": "(V∘U)∘(V∘U)† = 1 step",
     "tensorOrder": "big-endian",
@@ -1349,7 +1349,7 @@
     "ownerProof": "proof-384",
     "nodes": [
      {
-      "id": "node-17862",
+      "id": "node-17870",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -1365,7 +1365,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6078",
+   "id": "doc-6084",
    "data": {
     "name": "(V∘U)∘(V∘U)† = 1 step",
     "tensorOrder": "big-endian",
@@ -1374,7 +1374,7 @@
     "ownerProof": "proof-384",
     "nodes": [
      {
-      "id": "node-17945",
+      "id": "node-17953",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
@@ -1385,7 +1385,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17946",
+      "id": "node-17954",
       "typeKey": "morphism",
       "x": 200,
       "y": 300,
@@ -1400,7 +1400,7 @@
       }
      },
      {
-      "id": "node-17947",
+      "id": "node-17955",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -1415,7 +1415,7 @@
       }
      },
      {
-      "id": "node-17948",
+      "id": "node-17956",
       "typeKey": "morphism",
       "x": 200,
       "y": 140,
@@ -1426,7 +1426,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17949",
+      "id": "node-17957",
       "typeKey": "morphism",
       "x": 200,
       "y": 60,
@@ -1440,33 +1440,33 @@
     "wires": [
      {
       "id": "wire-6776",
-      "fromNodeId": "node-17945",
+      "fromNodeId": "node-17953",
       "fromPort": 0,
-      "toNodeId": "node-17946",
+      "toNodeId": "node-17954",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6777",
-      "fromNodeId": "node-17946",
+      "fromNodeId": "node-17954",
       "fromPort": 0,
-      "toNodeId": "node-17947",
+      "toNodeId": "node-17955",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6778",
-      "fromNodeId": "node-17947",
+      "fromNodeId": "node-17955",
       "fromPort": 0,
-      "toNodeId": "node-17948",
+      "toNodeId": "node-17956",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6779",
-      "fromNodeId": "node-17948",
+      "fromNodeId": "node-17956",
       "fromPort": 0,
-      "toNodeId": "node-17949",
+      "toNodeId": "node-17957",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1475,7 +1475,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6079",
+   "id": "doc-6085",
    "data": {
     "name": "(V∘U)∘(V∘U)† = 1 step",
     "tensorOrder": "big-endian",
@@ -1484,7 +1484,7 @@
     "ownerProof": "proof-384",
     "nodes": [
      {
-      "id": "node-17950",
+      "id": "node-17958",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
@@ -1495,7 +1495,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17951",
+      "id": "node-17959",
       "typeKey": "identity",
       "x": 200,
       "y": 180,
@@ -1509,162 +1509,9 @@
     "wires": [
      {
       "id": "wire-6780",
-      "fromNodeId": "node-17950",
+      "fromNodeId": "node-17958",
       "fromPort": 0,
-      "toNodeId": "node-17951",
-      "toPort": 0,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-6081",
-   "data": {
-    "name": "H H |i⟩ = |i⟩ step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-385",
-    "nodes": [
-     {
-      "id": "node-17955",
-      "typeKey": "state",
-      "x": 200,
-      "y": 320,
-      "label": "i",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-17956",
-      "typeKey": "hadamard",
-      "x": 200,
-      "y": 230,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-17957",
-      "typeKey": "hadamard",
-      "x": 200,
-      "y": 150,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-6783",
-      "fromNodeId": "node-17955",
-      "fromPort": 0,
-      "toNodeId": "node-17956",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-6784",
-      "fromNodeId": "node-17956",
-      "fromPort": 0,
-      "toNodeId": "node-17957",
-      "toPort": 0,
-      "wireType": "qubit"
-     }
-    ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-6083",
-   "data": {
-    "name": "H H |i⟩ = |i⟩ step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-385",
-    "nodes": [
-     {
-      "id": "node-17959",
-      "typeKey": "state",
-      "x": 200,
-      "y": 320,
-      "label": "i",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": []
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-6086",
-   "data": {
-    "name": "H H |i⟩ = |i⟩ step",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": null,
-    "ownerProof": "proof-385",
-    "nodes": [
-     {
-      "id": "node-17964",
-      "typeKey": "state",
-      "x": 200,
-      "y": 320,
-      "label": "0",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-17965",
-      "typeKey": "hadamard",
-      "x": 200,
-      "y": 230,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-17966",
-      "typeKey": "hadamard",
-      "x": 200,
-      "y": 150,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": [
-     {
-      "id": "wire-6787",
-      "fromNodeId": "node-17964",
-      "fromPort": 0,
-      "toNodeId": "node-17965",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-6788",
-      "fromNodeId": "node-17965",
-      "fromPort": 0,
-      "toNodeId": "node-17966",
+      "toNodeId": "node-17959",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1682,11 +1529,75 @@
     "ownerProof": "proof-385",
     "nodes": [
      {
+      "id": "node-17963",
+      "typeKey": "state",
+      "x": 200,
+      "y": 320,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17964",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17965",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6783",
+      "fromNodeId": "node-17963",
+      "fromPort": 0,
+      "toNodeId": "node-17964",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6784",
+      "fromNodeId": "node-17964",
+      "fromPort": 0,
+      "toNodeId": "node-17965",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-6089",
+   "data": {
+    "name": "H H |i⟩ = |i⟩ step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-385",
+    "nodes": [
+     {
       "id": "node-17967",
       "typeKey": "state",
       "x": 200,
       "y": 320,
-      "label": "0",
+      "label": "i",
       "inputs": 0,
       "outputs": 1,
       "tensor": null,
@@ -1698,7 +1609,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6090",
+   "id": "doc-6092",
    "data": {
     "name": "H H |i⟩ = |i⟩ step",
     "tensorOrder": "big-endian",
@@ -1711,7 +1622,7 @@
       "typeKey": "state",
       "x": 200,
       "y": 320,
-      "label": "1",
+      "label": "0",
       "inputs": 0,
       "outputs": 1,
       "tensor": null,
@@ -1742,7 +1653,7 @@
     ],
     "wires": [
      {
-      "id": "wire-6791",
+      "id": "wire-6787",
       "fromNodeId": "node-17972",
       "fromPort": 0,
       "toNodeId": "node-17973",
@@ -1750,7 +1661,7 @@
       "wireType": "qubit"
      },
      {
-      "id": "wire-6792",
+      "id": "wire-6788",
       "fromNodeId": "node-17973",
       "fromPort": 0,
       "toNodeId": "node-17974",
@@ -1762,7 +1673,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6091",
+   "id": "doc-6093",
    "data": {
     "name": "H H |i⟩ = |i⟩ step",
     "tensorOrder": "big-endian",
@@ -1775,7 +1686,7 @@
       "typeKey": "state",
       "x": 200,
       "y": 320,
-      "label": "1",
+      "label": "0",
       "inputs": 0,
       "outputs": 1,
       "tensor": null,
@@ -1787,7 +1698,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6092",
+   "id": "doc-6096",
    "data": {
     "name": "H H |i⟩ = |i⟩ step",
     "tensorOrder": "big-endian",
@@ -1796,21 +1707,32 @@
     "ownerProof": "proof-385",
     "nodes": [
      {
-      "id": "node-17976",
+      "id": "node-17980",
       "typeKey": "state",
       "x": 200,
       "y": 320,
-      "label": "0",
+      "label": "1",
       "inputs": 0,
       "outputs": 1,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-17985",
-      "typeKey": "identity",
+      "id": "node-17981",
+      "typeKey": "hadamard",
       "x": 200,
-      "y": 190,
+      "y": 230,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17982",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 150,
       "label": "",
       "inputs": 1,
       "outputs": 1,
@@ -1820,10 +1742,18 @@
     ],
     "wires": [
      {
-      "id": "wire-6798",
-      "fromNodeId": "node-17976",
+      "id": "wire-6791",
+      "fromNodeId": "node-17980",
       "fromPort": 0,
-      "toNodeId": "node-17985",
+      "toNodeId": "node-17981",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6792",
+      "fromNodeId": "node-17981",
+      "fromPort": 0,
+      "toNodeId": "node-17982",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1841,7 +1771,77 @@
     "ownerProof": "proof-385",
     "nodes": [
      {
-      "id": "node-17986",
+      "id": "node-17983",
+      "typeKey": "state",
+      "x": 200,
+      "y": 320,
+      "label": "1",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-6098",
+   "data": {
+    "name": "H H |i⟩ = |i⟩ step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-385",
+    "nodes": [
+     {
+      "id": "node-17984",
+      "typeKey": "state",
+      "x": 200,
+      "y": 320,
+      "label": "0",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17993",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 190,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6798",
+      "fromNodeId": "node-17984",
+      "fromPort": 0,
+      "toNodeId": "node-17993",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-6103",
+   "data": {
+    "name": "H H |i⟩ = |i⟩ step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-385",
+    "nodes": [
+     {
+      "id": "node-17994",
       "typeKey": "state",
       "x": 200,
       "y": 320,
@@ -1852,7 +1852,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17995",
+      "id": "node-18003",
       "typeKey": "identity",
       "x": 200,
       "y": 190,
@@ -1866,9 +1866,9 @@
     "wires": [
      {
       "id": "wire-6804",
-      "fromNodeId": "node-17986",
+      "fromNodeId": "node-17994",
       "fromPort": 0,
-      "toNodeId": "node-17995",
+      "toNodeId": "node-18003",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1877,7 +1877,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6103",
+   "id": "doc-6109",
    "data": {
     "name": "⟨i|i⟩ = 1 step",
     "tensorOrder": "big-endian",
@@ -1886,7 +1886,7 @@
     "ownerProof": "proof-386",
     "nodes": [
      {
-      "id": "node-17998",
+      "id": "node-18006",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -1897,7 +1897,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-17999",
+      "id": "node-18007",
       "typeKey": "effect",
       "x": 200,
       "y": 180,
@@ -1911,9 +1911,9 @@
     "wires": [
      {
       "id": "wire-6806",
-      "fromNodeId": "node-17998",
+      "fromNodeId": "node-18006",
       "fromPort": 0,
-      "toNodeId": "node-17999",
+      "toNodeId": "node-18007",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1922,7 +1922,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6105",
+   "id": "doc-6111",
    "data": {
     "name": "⟨i|i⟩ = 1 step",
     "tensorOrder": "big-endian",
@@ -1931,7 +1931,7 @@
     "ownerProof": "proof-386",
     "nodes": [
      {
-      "id": "node-18001",
+      "id": "node-18009",
       "typeKey": "scalar",
       "x": 200,
       "y": 240,
@@ -1947,7 +1947,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6107",
+   "id": "doc-6113",
    "data": {
     "name": "X and Z do not commute step",
     "tensorOrder": "big-endian",
@@ -1956,7 +1956,7 @@
     "ownerProof": "proof-387",
     "nodes": [
      {
-      "id": "node-18005",
+      "id": "node-18013",
       "typeKey": "state",
       "x": 200,
       "y": 320,
@@ -1967,7 +1967,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-18006",
+      "id": "node-18014",
       "typeKey": "x-spider",
       "x": 200,
       "y": 230,
@@ -1978,7 +1978,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-18007",
+      "id": "node-18015",
       "typeKey": "z-spider",
       "x": 200,
       "y": 150,
@@ -1992,17 +1992,17 @@
     "wires": [
      {
       "id": "wire-6809",
-      "fromNodeId": "node-18005",
+      "fromNodeId": "node-18013",
       "fromPort": 0,
-      "toNodeId": "node-18006",
+      "toNodeId": "node-18014",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6810",
-      "fromNodeId": "node-18006",
+      "fromNodeId": "node-18014",
       "fromPort": 0,
-      "toNodeId": "node-18007",
+      "toNodeId": "node-18015",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -2011,7 +2011,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-6109",
+   "id": "doc-6115",
    "data": {
     "name": "X and Z do not commute step",
     "tensorOrder": "big-endian",
@@ -2020,7 +2020,7 @@
     "ownerProof": "proof-387",
     "nodes": [
      {
-      "id": "node-18011",
+      "id": "node-18019",
       "typeKey": "state",
       "x": 200,
       "y": 320,
@@ -2031,7 +2031,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-18012",
+      "id": "node-18020",
       "typeKey": "z-spider",
       "x": 200,
       "y": 230,
@@ -2042,7 +2042,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-18013",
+      "id": "node-18021",
       "typeKey": "x-spider",
       "x": 200,
       "y": 150,
@@ -2056,17 +2056,17 @@
     "wires": [
      {
       "id": "wire-6813",
-      "fromNodeId": "node-18011",
+      "fromNodeId": "node-18019",
       "fromPort": 0,
-      "toNodeId": "node-18012",
+      "toNodeId": "node-18020",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-6814",
-      "fromNodeId": "node-18012",
+      "fromNodeId": "node-18020",
       "fromPort": 0,
-      "toNodeId": "node-18013",
+      "toNodeId": "node-18021",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -2371,13 +2371,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-6020",
+        "diagram": "doc-6026",
         "relation": "=",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-6021",
+        "diagram": "doc-6027",
         "relation": "=",
         "note": "No zero-divisors",
         "source": null
@@ -2414,13 +2414,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-6023",
+      "diagram": "doc-6029",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-6024",
+      "diagram": "doc-6030",
       "relation": "=",
       "note": "Remove identity (V unitary)",
       "source": null,
@@ -2436,7 +2436,7 @@
       ]
      },
      {
-      "diagram": "doc-6030",
+      "diagram": "doc-6036",
       "relation": "=",
       "note": "Remove identity (U unitary)",
       "source": null,
@@ -2469,13 +2469,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-6037",
+      "diagram": "doc-6043",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-6039",
+      "diagram": "doc-6045",
       "relation": "=",
       "note": "",
       "source": null
@@ -2491,13 +2491,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-6037",
+        "diagram": "doc-6043",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-6039",
+        "diagram": "doc-6045",
         "relation": "=",
         "note": "",
         "source": null
@@ -2509,13 +2509,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-6078",
+        "diagram": "doc-6084",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-6079",
+        "diagram": "doc-6085",
         "relation": "=",
         "note": "Another proof, renamed",
         "source": null
@@ -2543,13 +2543,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-6081",
+      "diagram": "doc-6087",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-6083",
+      "diagram": "doc-6089",
       "relation": "=",
       "note": "",
       "source": null
@@ -2565,13 +2565,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-6081",
+        "diagram": "doc-6087",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-6083",
+        "diagram": "doc-6089",
         "relation": "=",
         "note": "",
         "source": null
@@ -2583,13 +2583,13 @@
       "label": "i = 0",
       "steps": [
        {
-        "diagram": "doc-6086",
+        "diagram": "doc-6092",
         "relation": "=",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-6092",
+        "diagram": "doc-6098",
         "relation": "=",
         "note": "Cancel H·H",
         "source": null,
@@ -2605,7 +2605,7 @@
         ]
        },
        {
-        "diagram": "doc-6087",
+        "diagram": "doc-6093",
         "relation": "=",
         "note": "Only connectivity matters",
         "source": null
@@ -2618,13 +2618,13 @@
       "label": "i = 1",
       "steps": [
        {
-        "diagram": "doc-6090",
+        "diagram": "doc-6096",
         "relation": "=",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-6097",
+        "diagram": "doc-6103",
         "relation": "=",
         "note": "Cancel H·H",
         "source": null,
@@ -2640,7 +2640,7 @@
         ]
        },
        {
-        "diagram": "doc-6091",
+        "diagram": "doc-6097",
         "relation": "=",
         "note": "Only connectivity matters",
         "source": null
@@ -2667,13 +2667,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-6103",
+      "diagram": "doc-6109",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-6105",
+      "diagram": "doc-6111",
       "relation": "=",
       "note": "Orthonormal basis (Def. 5.5)",
       "source": null
@@ -2685,13 +2685,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-6103",
+        "diagram": "doc-6109",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-6105",
+        "diagram": "doc-6111",
         "relation": "=",
         "note": "Orthonormal basis (Def. 5.5)",
         "source": null
@@ -2713,13 +2713,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-6107",
+      "diagram": "doc-6113",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-6109",
+      "diagram": "doc-6115",
       "relation": "≠",
       "note": "",
       "source": null
@@ -2734,13 +2734,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-6107",
+        "diagram": "doc-6113",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-6109",
+        "diagram": "doc-6115",
         "relation": "≠",
         "note": "",
         "source": null

@@ -49,7 +49,8 @@ import { diagramSource, matrixSource, quantikz, niceToLatex, THEMES } from '../j
 import { jpegToPdf } from '../js/export/Pdf.js';
 import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../js/workbooks/ShareLink.js';
 import SumDocument, { liftPure, reverseWires, weightValue, weightSymbols, weightLatex } from '../js/editors/SumEditor/SumDocument.js';
-import { densityOf } from '../js/core/DensityMatrix.js';
+import { densityOf, choiOf } from '../js/core/DensityMatrix.js';
+import { rank as matRank } from '../js/core/LinAlg.js';
 import { WORKSPACES, workspaceSpec, currentDocs, applyWorkspace, specHas } from '../js/layout/Workspaces.js';
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 
@@ -1734,6 +1735,43 @@ log('\n=== M1b: Rotations R_y(θ) and channels of chosen strength ===');
     assert(same(circuitChannel(c), M), `Amplitude damping with θ = ${param}: the dilation is the Kraus form, γ = ${g.toFixed(4)}`);
     assert(same(contractIR(c.toIR()).tensor, M), `…and so is its doubled diagram (θ = ${param})`);
   }
+}
+
+log('\n=== M1d: The Choi matrix of a process ===');
+{
+  const R = rows => Tensor.fromRows(rows.map(r => r.map(v => [v, 0])));
+  const same = (A, B) => A && B && A.rows === B.rows && A.cols === B.cols && Tensor.equal(A, B, 1e-9);
+  const one = { in: ['q'], out: ['q'] };
+  const chan = c => contractIR(c.toIR()).tensor;
+  // the identity channel: Λ = |Φ⁺⟩⟨Φ⁺| (unnormalised), rank 1
+  const id = choiOf(Tensor.identity(4), one);
+  assert(same(id, R([[1, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 1]])), 'The identity channel’s Choi matrix is |Φ⁺⟩⟨Φ⁺| = Σᵢⱼ |ii⟩⟨jj|');
+  assert(matRank(id) === 1, '…of rank 1: one Kraus operator');
+  // amplitude damping with γ = ¼, from its dilation (a controlled R_y(π/3), then a CNOT back)
+  const ad = new CircuitDocument('ad', 2);
+  ad.setInput(1, '0');
+  ad.setCell(0, 0, { gate: 'ctrl' }); ad.setCell(0, 1, { gate: 'RY', param: 'π/3' });
+  ad.setCell(1, 1, { gate: 'ctrl' }); ad.setCell(1, 0, { gate: 'X' }); ad.setOutput(1, 'discard');
+  const g = 1 / 4, Lad = choiOf(chan(ad), one);
+  assert(same(Lad, R([[1, 0, 0, Math.sqrt(1 - g)], [0, 0, 0, 0], [0, 0, g, 0], [Math.sqrt(1 - g), 0, 0, 1 - g]])),
+    'Amplitude damping (γ = ¼): Λ = [[1, 0, 0, √(1−γ)], [0, 0, 0, 0], [0, 0, γ, 0], [√(1−γ), 0, 0, 1−γ]] in |i r⟩ order');
+  assert(matRank(Lad) === 2 && hermitianEigenvalues(Lad).every(x => x > -1e-9), '…positive, of rank 2: two Kraus operators');
+  // the trace over the output is the identity on the input exactly when the process is causal
+  const trOut = L => R([0, 1].map(i => [0, 1].map(j => L.get(2 * i, 2 * j)[0] + L.get(2 * i + 1, 2 * j + 1)[0])));
+  assert(same(trOut(Lad), Tensor.identity(2)), 'Tr over the output of Λ is 1 on the input: causal (trace-preserving)');
+  // full dephasing (the white dot): Λ = |00⟩⟨00| + |11⟩⟨11|
+  const deph = new CircuitDocument('deph', 2);
+  deph.setInput(1, '0'); deph.setCell(0, 0, { gate: 'ctrl' }); deph.setCell(0, 1, { gate: 'X' }); deph.setOutput(1, 'discard');
+  assert(same(choiOf(chan(deph), one), R([[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1]])), 'Decoherence: Λ = |00⟩⟨00| + |11⟩⟨11|');
+  // the transpose map ρ ↦ ρᵀ is not completely positive: its Choi matrix is the swap, eigenvalue −1
+  const S = Tensor.zeros(4, 4);
+  for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) S.set(b * 2 + a, a * 2 + b, [1, 0]);   // |b⟩⟨a| ↦ |a⟩⟨b|
+  const Lt = choiOf(S, one);
+  assert(same(Lt, R([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])) && hermitianEigenvalues(Lt).some(x => x < -0.5),
+    'The transpose map’s Choi matrix is the swap, with eigenvalue −1: not completely positive');
+  // two wires in, one out: Λ is 8 × 8, input bits first
+  const two = choiOf(Tensor.zeros(4, 16), { in: ['q', 'q'], out: ['q'] });
+  assert(two.rows === 8 && two.cols === 8, 'Two qubits in, one out: Λ is 8 × 8');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
