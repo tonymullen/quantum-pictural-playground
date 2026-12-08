@@ -6,14 +6,14 @@
  * Preprint Version 1.4.0 (13 October 2026). Bits and kets are written qubit by
  * qubit, q0 first (the circuits' ⊗ order is top wire first).
  *
- * Open question (2026-12-08), for a check against the PDF: as printed in the
- * HTML edition, Algorithm 1 appends each CNOT and returns the list as it is,
- * and the proof of Theorem 4.1.7 says that list is in circuit order. Computed
- * here (BooleanCircuit.js, y = A x), the CNOTs in that order make A⁻¹, and in
- * reverse they make A. PQS (4.4), which would settle it, is an image the HTML
- * text leaves out. The book does not say which: Exercise S4.2 checks the
- * circuit against Given exactly, and its Hint 2 has the student check the order
- * in the Boolean View.
+ * The order of Algorithm 1's CNOTs (checked 2026-12-08 against both editions):
+ * the October 2024 PDF (v1.1.0, ir.cwi.nl/pub/34646) eliminates by columns,
+ * A E₁⋯E_k = 1, so its CNOTs come out in circuit order. The online edition
+ * (v1.4.0) eliminates by rows but keeps that order (it writes E₁⋯E_k A = 1 where
+ * the row operations give E_k⋯E₁ A = 1), so its CNOTs, in the order returned,
+ * make A⁻¹. Computed here (BooleanCircuit.js, y = A x, row operations) they are
+ * reversed to make A. The book's box "Which way round the gates go" says so;
+ * Exercise S4.2 checks the circuit against Given exactly.
  */
 import { add, NT, circuit, goalProof, rewriteProof, leaf, split, withExercise, derivedDiagram } from '../demo-kit.mjs';
 import CircuitDocument from '../../js/editors/CircuitEditor/CircuitDocument.js';
