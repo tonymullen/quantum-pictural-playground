@@ -93,7 +93,7 @@ export class LocalWorkbookStore {
 }
 
 /**
- * My Workbooks on the server (server/, MongoDB). Keeps the revision of each
+ * My Workbooks on the server (backend/, MongoDB). Keeps the revision of each
  * workbook it has listed or loaded, so a save from a stale tab is refused
  * (the server answers 409) instead of overwriting newer work.
  */

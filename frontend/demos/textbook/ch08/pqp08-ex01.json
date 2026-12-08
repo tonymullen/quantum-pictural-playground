@@ -12,39 +12,33 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-925",
+   "id": "doc-1037",
    "data": {
     "name": "i is copied step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-152",
+    "ownerProof": "proof-156",
     "nodes": [
      {
-      "id": "node-3503",
+      "id": "node-3835",
       "typeKey": "state",
       "x": 200,
       "y": 300,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3504",
+      "id": "node-3836",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -60,10 +54,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2282",
-      "fromNodeId": "node-3503",
+      "id": "wire-2500",
+      "fromNodeId": "node-3835",
       "fromPort": 0,
-      "toNodeId": "node-3504",
+      "toNodeId": "node-3836",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -72,39 +66,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-927",
+   "id": "doc-1039",
    "data": {
     "name": "i is copied step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-152",
+    "ownerProof": "proof-156",
     "nodes": [
      {
-      "id": "node-3507",
+      "id": "node-3839",
       "typeKey": "state",
       "x": 170,
       "y": 250,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3508",
+      "id": "node-3840",
       "typeKey": "state",
       "x": 230,
       "y": 250,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -114,39 +102,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-933",
+   "id": "doc-1045",
    "data": {
     "name": "Is + copied? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-153",
+    "ownerProof": "proof-157",
     "nodes": [
      {
-      "id": "node-3519",
+      "id": "node-3851",
       "typeKey": "state",
       "x": 200,
       "y": 300,
       "label": "+",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3520",
+      "id": "node-3852",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -162,10 +144,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2286",
-      "fromNodeId": "node-3519",
+      "id": "wire-2504",
+      "fromNodeId": "node-3851",
       "fromPort": 0,
-      "toNodeId": "node-3520",
+      "toNodeId": "node-3852",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -174,19 +156,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-152",
+   "id": "proof-156",
    "data": {
     "name": "i is copied",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-925",
+      "diagram": "doc-1037",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-927",
+      "diagram": "doc-1039",
       "relation": "=",
       "note": "",
       "source": null
@@ -202,13 +184,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-925",
+        "diagram": "doc-1037",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-927",
+        "diagram": "doc-1039",
         "relation": "=",
         "note": "",
         "source": null
@@ -224,13 +206,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-153",
+   "id": "proof-157",
    "data": {
     "name": "Is + copied?",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-933",
+      "diagram": "doc-1045",
       "relation": "≈",
       "note": "",
       "source": null
@@ -246,7 +228,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-933",
+        "diagram": "doc-1045",
         "relation": "≈",
         "note": "",
         "source": null
@@ -277,7 +259,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-152",
+       "proofId": "proof-156",
        "selected": 0
       }
      },

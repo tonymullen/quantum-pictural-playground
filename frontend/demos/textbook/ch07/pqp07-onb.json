@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-51",
+   "id": "circ-57",
    "data": {
     "name": "H, then H",
     "nQubits": 1,
@@ -47,7 +47,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-52",
+   "id": "circ-58",
    "data": {
     "name": "H, which path, H",
     "nQubits": 2,
@@ -95,7 +95,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-586",
+   "id": "doc-655",
    "data": {
     "name": "Demolition ONB measurement: branch i",
     "tensorOrder": "big-endian",
@@ -104,16 +104,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2118",
+      "id": "node-2325",
       "typeKey": "effect",
       "x": 200,
       "y": 220,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -124,7 +121,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-587",
+   "id": "doc-656",
    "data": {
     "name": "Non-demolition ONB measurement: branch i",
     "tensorOrder": "big-endian",
@@ -133,31 +130,25 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2119",
+      "id": "node-2326",
       "typeKey": "effect",
       "x": 200,
       "y": 290,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2120",
+      "id": "node-2327",
       "typeKey": "state",
       "x": 200,
       "y": 170,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -168,65 +159,56 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-588",
+   "id": "doc-657",
    "data": {
     "name": "(7.6) Discarding the outcome state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-94",
+    "ownerProof": "proof-96",
     "nodes": [
      {
-      "id": "node-2121",
+      "id": "node-2328",
       "typeKey": "effect",
       "x": 200,
       "y": 290,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2122",
+      "id": "node-2329",
       "typeKey": "state",
       "x": 200,
       "y": 170,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2123",
+      "id": "node-2330",
       "typeKey": "discard",
       "x": 200,
       "y": 90,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-1397",
-      "fromNodeId": "node-2122",
+      "id": "wire-1528",
+      "fromNodeId": "node-2329",
       "fromPort": 0,
-      "toNodeId": "node-2123",
+      "toNodeId": "node-2330",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -235,25 +217,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-589",
+   "id": "doc-658",
    "data": {
     "name": "(7.6) Discarding the outcome state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-94",
+    "ownerProof": "proof-96",
     "nodes": [
      {
-      "id": "node-2124",
+      "id": "node-2331",
       "typeKey": "effect",
       "x": 200,
       "y": 220,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -264,40 +243,34 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-594",
+   "id": "doc-663",
    "data": {
     "name": "The Born rule: P(0 | +) = ½ step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-95",
+    "ownerProof": "proof-97",
     "nodes": [
      {
-      "id": "node-2133",
+      "id": "node-2340",
       "typeKey": "state",
       "x": 200,
       "y": 290,
       "label": "+",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2134",
+      "id": "node-2341",
       "typeKey": "effect",
       "x": 200,
       "y": 170,
       "label": "0",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -305,10 +278,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1400",
-      "fromNodeId": "node-2133",
+      "id": "wire-1531",
+      "fromNodeId": "node-2340",
       "fromPort": 0,
-      "toNodeId": "node-2134",
+      "toNodeId": "node-2341",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -317,25 +290,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-595",
+   "id": "doc-664",
    "data": {
     "name": "The Born rule: P(0 | +) = ½ step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-95",
+    "ownerProof": "proof-97",
     "nodes": [
      {
-      "id": "node-2135",
+      "id": "node-2342",
       "typeKey": "scalar",
       "x": 200,
       "y": 230,
       "label": "1/2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -345,55 +315,46 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-596",
+   "id": "doc-665",
    "data": {
     "name": "Prop. 7.4: the X basis is Ĥ then the Z basis step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-96",
+    "ownerProof": "proof-98",
     "nodes": [
      {
-      "id": "node-2136",
+      "id": "node-2343",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2137",
+      "id": "node-2344",
       "typeKey": "hadamard",
       "x": 200,
       "y": 240,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2138",
+      "id": "node-2345",
       "typeKey": "effect",
       "x": 200,
       "y": 150,
       "label": "0",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -401,18 +362,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1401",
-      "fromNodeId": "node-2136",
+      "id": "wire-1532",
+      "fromNodeId": "node-2343",
       "fromPort": 0,
-      "toNodeId": "node-2137",
+      "toNodeId": "node-2344",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1402",
-      "fromNodeId": "node-2137",
+      "id": "wire-1533",
+      "fromNodeId": "node-2344",
       "fromPort": 0,
-      "toNodeId": "node-2138",
+      "toNodeId": "node-2345",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -421,40 +382,34 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-597",
+   "id": "doc-666",
    "data": {
     "name": "Prop. 7.4: the X basis is Ĥ then the Z basis step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-96",
+    "ownerProof": "proof-98",
     "nodes": [
      {
-      "id": "node-2139",
+      "id": "node-2346",
       "typeKey": "identity",
       "x": 200,
       "y": 300,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2140",
+      "id": "node-2347",
       "typeKey": "effect",
       "x": 200,
       "y": 190,
       "label": "+",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -462,10 +417,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1403",
-      "fromNodeId": "node-2139",
+      "id": "wire-1534",
+      "fromNodeId": "node-2346",
       "fromPort": 0,
-      "toNodeId": "node-2140",
+      "toNodeId": "node-2347",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -474,70 +429,58 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-598",
+   "id": "doc-667",
    "data": {
     "name": "H, then H · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-51",
+    "derivedFrom": "circ-57",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2141",
+      "id": "node-2348",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2142",
+      "id": "node-2349",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2143",
+      "id": "node-2350",
       "typeKey": "hadamard",
       "x": 120,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2144",
+      "id": "node-2351",
       "typeKey": "dot",
       "x": 120,
       "y": 280,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -550,16 +493,13 @@
       }
      },
      {
-      "id": "node-2145",
+      "id": "node-2352",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -576,26 +516,26 @@
     ],
     "wires": [
      {
-      "id": "wire-1404",
-      "fromNodeId": "node-2141",
+      "id": "wire-1535",
+      "fromNodeId": "node-2348",
       "fromPort": 0,
-      "toNodeId": "node-2142",
+      "toNodeId": "node-2349",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1405",
-      "fromNodeId": "node-2142",
+      "id": "wire-1536",
+      "fromNodeId": "node-2349",
       "fromPort": 0,
-      "toNodeId": "node-2143",
+      "toNodeId": "node-2350",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1406",
-      "fromNodeId": "node-2143",
+      "id": "wire-1537",
+      "fromNodeId": "node-2350",
       "fromPort": 0,
-      "toNodeId": "node-2144",
+      "toNodeId": "node-2351",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -604,115 +544,94 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-599",
+   "id": "doc-668",
    "data": {
     "name": "H, which path, H · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-52",
+    "derivedFrom": "circ-58",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2154",
+      "id": "node-2361",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2155",
+      "id": "node-2362",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2156",
+      "id": "node-2363",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2157",
+      "id": "node-2364",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2158",
+      "id": "node-2365",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2159",
+      "id": "node-2366",
       "typeKey": "hadamard",
       "x": 120,
       "y": 280,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2160",
+      "id": "node-2367",
       "typeKey": "dot",
       "x": 120,
       "y": 200,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -725,31 +644,25 @@
       }
      },
      {
-      "id": "node-2161",
+      "id": "node-2368",
       "typeKey": "discard",
       "x": 230,
       "y": 120,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2162",
+      "id": "node-2369",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -766,58 +679,58 @@
     ],
     "wires": [
      {
-      "id": "wire-1413",
-      "fromNodeId": "node-2154",
+      "id": "wire-1544",
+      "fromNodeId": "node-2361",
       "fromPort": 0,
-      "toNodeId": "node-2156",
+      "toNodeId": "node-2363",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1414",
-      "fromNodeId": "node-2156",
+      "id": "wire-1545",
+      "fromNodeId": "node-2363",
       "fromPort": 0,
-      "toNodeId": "node-2157",
+      "toNodeId": "node-2364",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1415",
-      "fromNodeId": "node-2155",
+      "id": "wire-1546",
+      "fromNodeId": "node-2362",
       "fromPort": 0,
-      "toNodeId": "node-2158",
+      "toNodeId": "node-2365",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1416",
-      "fromNodeId": "node-2157",
+      "id": "wire-1547",
+      "fromNodeId": "node-2364",
       "fromPort": 1,
-      "toNodeId": "node-2158",
+      "toNodeId": "node-2365",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1417",
-      "fromNodeId": "node-2157",
+      "id": "wire-1548",
+      "fromNodeId": "node-2364",
       "fromPort": 0,
-      "toNodeId": "node-2159",
+      "toNodeId": "node-2366",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1418",
-      "fromNodeId": "node-2159",
+      "id": "wire-1549",
+      "fromNodeId": "node-2366",
       "fromPort": 0,
-      "toNodeId": "node-2160",
+      "toNodeId": "node-2367",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1419",
-      "fromNodeId": "node-2158",
+      "id": "wire-1550",
+      "fromNodeId": "node-2365",
       "fromPort": 0,
-      "toNodeId": "node-2161",
+      "toNodeId": "node-2368",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -826,19 +739,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-94",
+   "id": "proof-96",
    "data": {
     "name": "(7.6) Discarding the outcome state",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-588",
+      "diagram": "doc-657",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-589",
+      "diagram": "doc-658",
       "relation": "=",
       "note": "a doubled normalised state, discarded, is 1 (causality)",
       "source": null
@@ -850,13 +763,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-588",
+        "diagram": "doc-657",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-589",
+        "diagram": "doc-658",
         "relation": "=",
         "note": "a doubled normalised state, discarded, is 1 (causality)",
         "source": null
@@ -872,19 +785,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-95",
+   "id": "proof-97",
    "data": {
     "name": "The Born rule: P(0 | +) = ½",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-594",
+      "diagram": "doc-663",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-595",
+      "diagram": "doc-664",
       "relation": "=",
       "note": "|⟨0|+⟩|² = ½",
       "source": null
@@ -894,19 +807,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-96",
+   "id": "proof-98",
    "data": {
     "name": "Prop. 7.4: the X basis is Ĥ then the Z basis",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-596",
+      "diagram": "doc-665",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-597",
+      "diagram": "doc-666",
       "relation": "=",
       "note": "⟨0|H = ⟨+|, doubled",
       "source": null
@@ -924,7 +837,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-94",
+     "proofId": "proof-96",
      "selected": 1
     }
    },
@@ -942,14 +855,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-51"
+         "docId": "circ-57"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-51"
+         "docId": "circ-57"
         }
        }
       ]
@@ -963,14 +876,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-52"
+         "docId": "circ-58"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-52"
+         "docId": "circ-58"
         }
        }
       ]

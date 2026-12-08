@@ -12,115 +12,100 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1671",
+   "id": "doc-1783",
    "data": {
     "name": "Four quarter turns step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-300",
     "nodes": [
      {
-      "id": "node-6754",
+      "id": "node-7086",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6755",
+      "id": "node-7087",
       "typeKey": "x-spider",
       "x": 200,
       "y": 310,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6756",
+      "id": "node-7088",
       "typeKey": "x-spider",
       "x": 200,
       "y": 245,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6757",
+      "id": "node-7089",
       "typeKey": "x-spider",
       "x": 200,
       "y": 180,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6758",
+      "id": "node-7090",
       "typeKey": "x-spider",
       "x": 200,
       "y": 115,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-4646",
-      "fromNodeId": "node-6754",
+      "id": "wire-4864",
+      "fromNodeId": "node-7086",
       "fromPort": 0,
-      "toNodeId": "node-6755",
+      "toNodeId": "node-7087",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4647",
-      "fromNodeId": "node-6755",
+      "id": "wire-4865",
+      "fromNodeId": "node-7087",
       "fromPort": 0,
-      "toNodeId": "node-6756",
+      "toNodeId": "node-7088",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4648",
-      "fromNodeId": "node-6756",
+      "id": "wire-4866",
+      "fromNodeId": "node-7088",
       "fromPort": 0,
-      "toNodeId": "node-6757",
+      "toNodeId": "node-7089",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4649",
-      "fromNodeId": "node-6757",
+      "id": "wire-4867",
+      "fromNodeId": "node-7089",
       "fromPort": 0,
-      "toNodeId": "node-6758",
+      "toNodeId": "node-7090",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -129,25 +114,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1673",
+   "id": "doc-1785",
    "data": {
     "name": "Four quarter turns step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-300",
     "nodes": [
      {
-      "id": "node-6760",
+      "id": "node-7092",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -157,71 +139,62 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1675",
+   "id": "doc-1787",
    "data": {
     "name": "Not order 2 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-297",
+    "ownerProof": "proof-301",
     "nodes": [
      {
-      "id": "node-6764",
+      "id": "node-7096",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6765",
+      "id": "node-7097",
       "typeKey": "x-spider",
       "x": 200,
       "y": 310,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6766",
+      "id": "node-7098",
       "typeKey": "x-spider",
       "x": 200,
       "y": 245,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-4652",
-      "fromNodeId": "node-6764",
+      "id": "wire-4870",
+      "fromNodeId": "node-7096",
       "fromPort": 0,
-      "toNodeId": "node-6765",
+      "toNodeId": "node-7097",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4653",
-      "fromNodeId": "node-6765",
+      "id": "wire-4871",
+      "fromNodeId": "node-7097",
       "fromPort": 0,
-      "toNodeId": "node-6766",
+      "toNodeId": "node-7098",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -230,19 +203,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-296",
+   "id": "proof-300",
    "data": {
     "name": "Four quarter turns",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1671",
+      "diagram": "doc-1783",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1673",
+      "diagram": "doc-1785",
       "relation": "=",
       "note": "",
       "source": null
@@ -256,13 +229,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-297",
+   "id": "proof-301",
    "data": {
     "name": "Not order 2",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1675",
+      "diagram": "doc-1787",
       "relation": "≈",
       "note": "",
       "source": null
@@ -278,7 +251,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1675",
+        "diagram": "doc-1787",
         "relation": "≈",
         "note": "",
         "source": null
@@ -309,7 +282,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-296",
+       "proofId": "proof-300",
        "selected": 0
       }
      },
@@ -317,7 +290,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-297",
+       "proofId": "proof-301",
        "selected": 0
       }
      }

@@ -99,18 +99,6 @@ export default class EditorArea {
     // Focus handling
     this.el.addEventListener('pointerdown', () => this.layoutManager.setFocus(this.id));
 
-    // Tucked headers (app bar ▭, body.headers-tucked): a tap on the thin strip
-    // that is left brings the header out until the next tap elsewhere
-    this.headerEl.addEventListener('pointerdown', () => {
-      if (!document.body.classList.contains('headers-tucked') || this.headerEl.classList.contains('peek')) return;
-      this.headerEl.classList.add('peek');
-      const away = ev => {
-        if (this.headerEl.contains(ev.target)) return;
-        this.headerEl.classList.remove('peek');
-        window.removeEventListener('pointerdown', away, true);
-      };
-      setTimeout(() => window.addEventListener('pointerdown', away, true), 0);
-    });
     this._watchSize();
 
     // Create editor

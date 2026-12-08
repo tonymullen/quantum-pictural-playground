@@ -1,7 +1,7 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.5 Non-deterministic processes",
+ "name": "6.6 Non-deterministic processes",
  "description": "PQP §6.4: the doubled basis effects, summed, are the discard, so they form a quantum process — an ONB measurement (Prop. 6.93); and a circuit that measures one half of a Bell pair, whose two branches the Numbers Editor shows with their probabilities (6.65).",
  "summary": {
   "circuits": 1,
@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-25",
+   "id": "circ-29",
    "data": {
     "name": "Measure half a Bell pair",
     "nQubits": 2,
@@ -54,7 +54,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-482",
+   "id": "doc-548",
    "data": {
     "name": "The ONB effects form a quantum process (6.68) step",
     "tensorOrder": "big-endian",
@@ -62,34 +62,28 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-80",
+    "ownerProof": "proof-82",
     "nodes": [
      {
-      "id": "node-1592",
+      "id": "node-1780",
       "typeKey": "effect",
       "x": 200,
       "y": 200,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1593",
+      "id": "node-1781",
       "typeKey": "identity",
       "x": 200,
       "y": 300,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -97,10 +91,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1054",
-      "fromNodeId": "node-1593",
+      "id": "wire-1181",
+      "fromNodeId": "node-1781",
       "fromPort": 0,
-      "toNodeId": "node-1592",
+      "toNodeId": "node-1780",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -109,50 +103,44 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-483",
+   "id": "doc-549",
    "data": {
     "name": "The ONB effects form a quantum process (6.68) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-80",
+    "ownerProof": "proof-82",
     "nodes": [
      {
-      "id": "node-1594",
+      "id": "node-1782",
       "typeKey": "identity",
       "x": 200,
       "y": 290,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1595",
+      "id": "node-1783",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-1055",
-      "fromNodeId": "node-1594",
+      "id": "wire-1182",
+      "fromNodeId": "node-1782",
       "fromPort": 0,
-      "toNodeId": "node-1595",
+      "toNodeId": "node-1783",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -161,100 +149,82 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-484",
+   "id": "doc-550",
    "data": {
     "name": "Measure half a Bell pair · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-25",
+    "derivedFrom": "circ-29",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1596",
+      "id": "node-1784",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1597",
+      "id": "node-1785",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1598",
+      "id": "node-1786",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1599",
+      "id": "node-1787",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1600",
+      "id": "node-1788",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1601",
+      "id": "node-1789",
       "typeKey": "dot",
       "x": 120,
       "y": 280,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -267,16 +237,13 @@
       }
      },
      {
-      "id": "node-1602",
+      "id": "node-1790",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -293,42 +260,42 @@
     ],
     "wires": [
      {
-      "id": "wire-1056",
-      "fromNodeId": "node-1596",
+      "id": "wire-1183",
+      "fromNodeId": "node-1784",
       "fromPort": 0,
-      "toNodeId": "node-1598",
+      "toNodeId": "node-1786",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1057",
-      "fromNodeId": "node-1598",
+      "id": "wire-1184",
+      "fromNodeId": "node-1786",
       "fromPort": 0,
-      "toNodeId": "node-1599",
+      "toNodeId": "node-1787",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1058",
-      "fromNodeId": "node-1597",
+      "id": "wire-1185",
+      "fromNodeId": "node-1785",
       "fromPort": 0,
-      "toNodeId": "node-1600",
+      "toNodeId": "node-1788",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1059",
-      "fromNodeId": "node-1599",
+      "id": "wire-1186",
+      "fromNodeId": "node-1787",
       "fromPort": 1,
-      "toNodeId": "node-1600",
+      "toNodeId": "node-1788",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1060",
-      "fromNodeId": "node-1599",
+      "id": "wire-1187",
+      "fromNodeId": "node-1787",
       "fromPort": 0,
-      "toNodeId": "node-1601",
+      "toNodeId": "node-1789",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -337,19 +304,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-80",
+   "id": "proof-82",
    "data": {
     "name": "The ONB effects form a quantum process (6.68)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-482",
+      "diagram": "doc-548",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-483",
+      "diagram": "doc-549",
       "relation": "=",
       "note": "Σᵢ doubled ⟨i| is ⏚ (the cap decomposed, (6.37))",
       "source": null
@@ -367,7 +334,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-80",
+     "proofId": "proof-82",
      "selected": 1
     }
    },
@@ -380,7 +347,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-25"
+       "docId": "circ-29"
       }
      },
      {
@@ -392,14 +359,14 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-25"
+         "docId": "circ-29"
         }
        },
        {
         "type": "leaf",
         "editorType": "Amplitude Viewer",
         "state": {
-         "docId": "circ-25"
+         "docId": "circ-29"
         }
        }
       ]

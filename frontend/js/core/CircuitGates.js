@@ -33,7 +33,10 @@ const diag = z => Tensor.fromRows([[C.ONE, C.ZERO], [C.ZERO, z]]);
  *   label  — short text drawn on the circuit
  *   latex  — Dirac form (a function of the phase LaTeX for parametrised gates)
  *   zx     — ZX translation: { spider: 'z'|'x', phase } | { h: true } | { y: true }
- *   param  — true if the gate takes a phase parameter (a Phase.parse string)
+ *   param  — true if the gate takes a phase parameter (a Phase.parse string);
+ *            'angle' if it takes a rotation angle: a multiple of π, a decimal
+ *            number of radians, or a symbol (cellAngle)
+ *   zx: { box: true } — drawn as one box with the gate's matrix (no spider form)
  */
 export const GATES = {
   H:   { id: 'H',   label: 'H',  latex: () => 'H',              zx: { h: true },                     matrix: () => K.H },
@@ -54,6 +57,14 @@ export const GATES = {
          latex: t => `(|+\\rangle\\langle +| + e^{i ${t}}|-\\rangle\\langle -|)`,
          zx: { spider: 'x', phase: 'param' },
          matrix: ph => ph ? Tensor.mul(K.H, Tensor.mul(diag(ph.toComplex()), K.H)) : null },
+  // Rotation about the Y axis, R_y(θ) = cos(θ/2) I − i sin(θ/2) Y: real, so it picks up no phase when
+  // it is controlled (a controlled X(θ) puts e^{iθ/2} on the control). On an ancilla in |0⟩ it gives the
+  // probabilities cos²(θ/2), sin²(θ/2): the gate a channel of chosen strength needs.
+  RY:  { id: 'RY',  label: 'Ry(θ)', param: 'angle',
+         latex: t => `R_y(${t})`,
+         zx: { box: true },
+         matrix: a => a === null ? null
+           : Tensor.fromRows([[[Math.cos(a / 2), 0], [-Math.sin(a / 2), 0]], [[Math.sin(a / 2), 0], [Math.cos(a / 2), 0]]]) },
 };
 
 /** Non-gate cells. */
@@ -86,10 +97,24 @@ export function cellPhase(cell) {
   return Phase.parse(cell.param ?? '');
 }
 
+/** A decimal number, e.g. "0.927" (an angle in radians). */
+export const isDecimal = s => /^[+-]?(\d+\.?\d*|\.\d+)$/.test(String(s ?? '').trim());
+
+/**
+ * Angle of a rotation cell in radians: a multiple of π ("π/3", "2π/3"), or a
+ * decimal number of radians ("0.927"); null if symbolic (e.g. "θ").
+ */
+export function cellAngle(cell) {
+  const ph = Phase.parse(cell.param ?? '');
+  if (ph) return ph.toRadians();
+  return isDecimal(cell.param) ? parseFloat(cell.param) : null;
+}
+
 /** 2×2 matrix of a gate cell, or null if symbolic. */
 export function cellMatrix(cell) {
   const g = GATES[cell.gate];
   if (!g) return null;
+  if (g.param === 'angle') return g.matrix(cellAngle(cell));
   return g.param ? g.matrix(cellPhase(cell)) : g.matrix();
 }
 

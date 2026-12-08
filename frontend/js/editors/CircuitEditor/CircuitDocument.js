@@ -5,9 +5,9 @@
  *   inputs[q]  'open' | '0' | '1' | '+' | '-'
  *   outputs[q] 'open' | '0' | '1' | '+' | '-' | 'discard'   (fixed = post-selected effect; ⏚)
  *   columns[t][q]  Cell | null,  Cell = { gate, param? }
- *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP')
+ *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP','RY')
  *              or 'ctrl' (•), 'actrl' (∘), 'swap' (×), 'measure' (after it the wire is classical)
- *       param: phase string for 'P' / 'XP', e.g. "π/8" or a symbol "α"
+ *       param: phase string for 'P' / 'XP', e.g. "π/8" or a symbol "α"; the angle for 'RY' (also radians, "0.927")
  *
  *   bookmarks  step boundaries [0 … columns.length] marked π_n: the state after
  *              the first n steps (0: the inputs). A bookmark keeps its place
@@ -400,14 +400,6 @@ export default class CircuitDocument {
   }
 
   /** Insert an empty step before t (useful before setCell to place a gate between steps). */
-  insertColumn(t) {
-    this._edit(() => {
-      this.columns.splice(t, 0, Array(this.nQubits).fill(null));
-    }, { keepEmpty: t });
-  }
-
-  removeColumn(t) { this._edit(() => { this.columns.splice(t, 1); }); }
-
   /**
    * Paste a fragment from copyCells as new steps before step `at`, its top
    * row on qubit `top` (one undo step). One that would hang off the bottom
@@ -616,6 +608,20 @@ export default class CircuitDocument {
     return this.group(id);
   }
 
+  /**
+   * The ⊗ order a circuit made in the editor (＋ New) starts with: PQP's
+   * (and Nielsen & Chuang's), top wire first, as in PQP equation (5.29).
+   * A saved circuit keeps its own order.
+   */
+  static NEW_ORDER = 'big-endian';
+
+  /** A new, empty circuit as the editor makes one (in NEW_ORDER). */
+  static fresh(name, nQubits = 2) {
+    const c = new CircuitDocument(name, nQubits);
+    c.tensorOrder = CircuitDocument.NEW_ORDER;
+    return c;
+  }
+
   /** A new circuit from toJSON() data. */
   static fromJSON(data) {
     const c = new CircuitDocument(data.name, data.nQubits);
@@ -672,7 +678,7 @@ export default class CircuitDocument {
   }
 
   /* ---- Internals ---- */
-  _edit(fn, { keepEmpty = -1 } = {}) {
+  _edit(fn) {
     this.pushUndo();
     // a bookmark stays just after the step it follows (π_0 stays at the inputs)
     const anchor = b => (b > 0 ? this.columns[b - 1] : null);
@@ -683,7 +689,7 @@ export default class CircuitDocument {
     fn();
     const kept = this.bookmarks;                       // fn may have set bookmarks itself
     // Drop empty steps (except one just inserted on purpose)
-    this.columns = this.columns.filter((c, t) => t === keepEmpty || c.some(Boolean));
+    this.columns = this.columns.filter(c => c.some(Boolean));
     const at = (b, after) => {
       if (b === 0) return 0;
       const i = this.columns.indexOf(after);

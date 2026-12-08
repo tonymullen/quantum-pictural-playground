@@ -141,3 +141,6 @@ export function nicePhase(z) {
 
 /** The degrees, anticlockwise from 0 ≤ θ < 360, of a phase (circle notation's dial). */
 export const phaseDegrees = z => ((C.arg(z) * 180 / Math.PI) % 360 + 360) % 360;
+
+/** A probability as a percentage: 0, 0.42%, 37.5%, 100%. */
+export const percent = p => (p < 1e-12 ? '0' : p > 1 - 1e-12 ? '100%' : `${(100 * p).toFixed(p < 0.01 ? 2 : 1)}%`);

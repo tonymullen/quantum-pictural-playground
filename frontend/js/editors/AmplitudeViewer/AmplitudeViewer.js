@@ -29,13 +29,14 @@
  * just it), and the panel says so, naming the wires it is entangled with.
  */
 import DocumentStore from '../DocumentStore.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, bookmarkName, sumNote } from '../Subject.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { stateFromDoubled, basisLabels } from '../../core/DensityMatrix.js';
 import { stateParts, outer } from '../../core/StateParts.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
-import { niceComplex, nicePhase, phaseDegrees } from '../../core/NiceNumbers.js';
+import { niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
 import { exportButton } from '../../export/ExportHub.js';
 import { circlesSource, ampListSource, stackedSource } from '../../export/Sources.js';
 
@@ -86,8 +87,10 @@ export default class AmplitudeViewer {
     this.outBtn = document.createElement('button');
     this.outBtn.className = 'numbers-btn';
     this.outBtn.hidden = true;
+    // Whole diagram ↔ Selection: the selection is kept (it is still selected in its editor), so it can be shown again
     this.outBtn.addEventListener('click', () => {
-      this.selection = null;
+      if (this.selection && this.whole) { this.whole = false; this.render(); return; }
+      if (this.selection) this.whole = true;
       if (this.doc && this.doc.kind === 'circuit') this.doc.showBookmark(null);
       this.render();
     });
@@ -128,6 +131,7 @@ export default class AmplitudeViewer {
       if (!this.doc || e.detail.docId !== this.doc.id || this.doc.kind !== 'diagram') return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [];
       this.selection = nodeIds.length || wireIds.length ? { nodeIds, wireIds } : null;
+      this.whole = false;                  // a new selection is shown
       this._scheduleRender();
     };
     window.addEventListener('qpp:selection', this._onSelection);
@@ -156,25 +160,13 @@ export default class AmplitudeViewer {
       `${this.view === 'list' ? 'Amplitudes' : 'Circle notation'} · ${what}`, this.view === 'list' ? 'amplist' : 'circles', this);
   }
 
-  _refreshSelect() {
-    const cur = this.doc ? this.doc.id : '';
-    this.selectEl.innerHTML = '';
-    const none = document.createElement('option'); none.value = ''; none.textContent = '(none)'; this.selectEl.appendChild(none);
-    for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
-      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)], ['Mixes & superpositions', DocumentStore.list('sum')]]) {
-      if (!docs.length) continue;
-      const g = document.createElement('optgroup'); g.label = label;
-      for (const d of docs) { const o = document.createElement('option'); o.value = d.id; o.textContent = DocumentStore.displayName(d); g.appendChild(o); }
-      this.selectEl.appendChild(g);
-    }
-    this.selectEl.value = cur;
-  }
+  _refreshSelect() { fillDocSelect(this.selectEl, this.doc ? this.doc.id : ''); }
 
   _link(id) {
     if (this.doc) this.doc.offChange(this._onDocChange);
     const was = this.doc;
     this.doc = id ? DocumentStore.get(id) : null;
-    this.selection = null;
+    this.selection = null; this.whole = false;
     if (was && was !== this.doc) this.show = null;
     if (this.doc) this.doc.onChange(this._onDocChange);
     this.selectEl.value = this.doc ? this.doc.id : '';
@@ -194,7 +186,7 @@ export default class AmplitudeViewer {
     const doc = this.doc;
     if (!doc) return { none: 'Link a circuit or diagram to see its state in circle notation' };
     let subj;
-    try { subj = subjectOf(doc, this.selection, { gates: false }); } catch (e) { return { none: `Could not read it: ${e.message}` }; }
+    try { subj = subjectOf(doc, this.whole ? null : this.selection, { gates: false }); } catch (e) { return { none: `Could not read it: ${e.message}` }; }
     if (subj.none) return subj;
     const ir = subj.ir;
     const circuit = doc.kind === 'circuit';
@@ -271,8 +263,10 @@ export default class AmplitudeViewer {
     const bookmarked = circuit && this.doc.shownBookmark !== null;
     this.whatEl.textContent = s.what || '';
     this.outBtn.hidden = !(bookmarked || this.selection);
-    this.outBtn.textContent = circuit ? 'Show the output' : 'Whole diagram';
-    this.outBtn.title = circuit ? `Show the circuit's output rather than ${bookmarked ? bookmarkName(this.doc.shownBookmark) : 'the selection'}` : 'Show the whole diagram rather than the selection';
+    const back = this.selection && this.whole;
+    this.outBtn.textContent = back ? 'Selection' : circuit ? 'Show the output' : 'Whole diagram';
+    this.outBtn.title = back ? 'Show the selection again'
+      : circuit ? `Show the circuit's output rather than ${bookmarked ? bookmarkName(this.doc.shownBookmark) : 'the selection'}` : 'Show the whole diagram rather than the selection';
     this._renderWires(s);
     if (s.none) {
       this.legendEl.textContent = circuit && !bookmarked ? 'Tip: drag a π bookmark between two steps of the circuit to see the state there' : '';
@@ -474,7 +468,5 @@ export default class AmplitudeViewer {
 
 /** The colour map's hue for a phase, at full strength. */
 function phaseColour(z) {
-  const hue = ((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360;
-  return `hsl(${hue.toFixed(0)}, 80%, 55%)`;
+  return `hsl(${phaseDegrees(z).toFixed(0)}, 80%, 55%)`;
 }
-const pct = p => (p < 1e-12 ? '0' : p > 1 - 1e-12 ? '100%' : `${(100 * p).toFixed(p < 0.01 ? 2 : 1)}%`);

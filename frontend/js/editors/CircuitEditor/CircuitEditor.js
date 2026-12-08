@@ -14,7 +14,7 @@
  *     from its top qubit — or, with nothing selected, at the end on the
  *     qubits they came from. The clipboard is shared, so they can go into
  *     another circuit.
- *   - The inspector shows the selection; Z(θ) and X(θ) take a phase.
+ *   - The inspector shows the selection; Z(θ) and X(θ) take a phase, Ry(θ) an angle.
  *   - Each wire end has a picker for its input state / output effect (or ⏚).
  *   - M measures a qubit: from there on its wire is classical (drawn double),
  *     and only controls may sit on it — they make their step classically
@@ -56,18 +56,20 @@ import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, wireKinds } from '../../co
 import Highlight from '../../core/Highlight.js';
 import { bookmarkName } from '../Subject.js';
 import { exportButton } from '../../export/ExportHub.js';
+import { toast } from '../../ui/Toast.js';
 import { circuitSource } from '../../export/Sources.js';
 
 const PALETTE = [
   { gate: 'H' }, { gate: 'X' }, { gate: 'Y' }, { gate: 'Z' },
   { gate: 'S' }, { gate: 'Sdg' }, { gate: 'T' }, { gate: 'Tdg' },
-  { gate: 'P', param: 'π/4' }, { gate: 'XP', param: 'π/4' },
+  { gate: 'P', param: 'π/4' }, { gate: 'XP', param: 'π/4' }, { gate: 'RY', param: 'π/3' },
   { gate: CONTROL }, { gate: ANTI_CONTROL }, { gate: SWAP }, { gate: MEASURE },
 ];
 const TITLES = {
   H: 'Hadamard', X: 'Pauli X (X spider, phase π)', Y: 'Pauli Y', Z: 'Pauli Z (Z spider, phase π)',
   S: 'S = Z(π/2)', Sdg: 'S† = Z(−π/2)', T: 'T = Z(π/4)', Tdg: 'T† = Z(−π/4)',
   P: 'Z-phase gate diag(1, e^{iθ}) — a Z spider', XP: 'X-phase gate — an X spider',
+  RY: 'Y rotation R_y(θ) = [[cos θ/2, −sin θ/2], [sin θ/2, cos θ/2]] — real; controlled, onto a qubit in |0⟩, it sets a probability sin²(θ/2) (a channel of any strength)',
   [CONTROL]: 'Control: conditions every gate in its step on |1⟩',
   [ANTI_CONTROL]: 'Anti-control: conditions every gate in its step on |0⟩',
   [SWAP]: 'Swap: put two in one step',
@@ -106,7 +108,7 @@ export default class CircuitEditor {
     this._offHighlight = Highlight.on(h => this._onHighlight(h));
 
     let doc = (st.docId && DocumentStore.get(st.docId)) || DocumentStore.list('circuit')[0];
-    if (!doc) doc = DocumentStore.add(new CircuitDocument('Circuit 1', 2));
+    if (!doc) doc = DocumentStore.add(CircuitDocument.fresh('Circuit 1', 2));
     this._onDocChange = () => this.render();
     this._setDoc(doc);
 
@@ -154,7 +156,7 @@ export default class CircuitEditor {
 
   _newCircuit() {
     const n = DocumentStore.list('circuit').length + 1;
-    const c = DocumentStore.add(new CircuitDocument(`Circuit ${n}`, 2));
+    const c = DocumentStore.add(CircuitDocument.fresh(`Circuit ${n}`, 2));
     this._setDoc(c);
     this._rename(true);
   }
@@ -272,7 +274,8 @@ export default class CircuitEditor {
     this.inspTextEl = span('', 'insp-type');
     this.inspParamWrap = document.createElement('label');
     this.inspParamWrap.className = 'insp-field';
-    this.inspParamWrap.append('Phase');
+    this._inspParamName = document.createTextNode('Phase');
+    this.inspParamWrap.append(this._inspParamName);
     this.inspParamEl = document.createElement('input');
     this.inspParamEl.type = 'text'; this.inspParamEl.spellcheck = false;
     this.inspParamEl.placeholder = 'π/4, \\pi/2, \\alpha, …';
@@ -822,6 +825,14 @@ export default class CircuitEditor {
     const cell = cells.length === 1 ? this.doc.cell(cells[0].t, cells[0].q) : null;
     const g = cell && GATES[cell.gate];
     this.inspParamWrap.hidden = !(g && g.param);
+    if (g && g.param) {
+      const angle = g.param === 'angle';
+      this._inspParamName.data = angle ? 'Angle' : 'Phase';
+      this.inspParamEl.placeholder = angle ? 'π/3, 0.927 (radians), \\theta, …' : 'π/4, \\pi/2, \\alpha, …';
+      this.inspParamEl.title = angle
+        ? 'Rotation angle θ: a multiple of π, a number of radians (0.927), or a symbol. Controlled on |1⟩, onto a qubit in |0⟩, it sets the probability sin²(θ/2): θ = π/3 gives 1/4, θ = π/2 gives 1/2'
+        : 'Phase. You can type LaTeX: \\pi/4 → π/4, \\alpha → α, \\frac{\\pi}{2} → π/2';
+    }
     if (!s) { this.inspTextEl.textContent = `Drag gates onto the wires · drag a box to select${clipboard ? ' · ⌘V pastes' : ''}`; return; }
     if (s.kind === 'qubit') { this.inspTextEl.textContent = `Qubit ${s.q} selected (🗑 to remove)`; return; }
     if (!cell) {
@@ -1270,13 +1281,7 @@ export default class CircuitEditor {
     else if ((e.key === 'z' && mod && e.shiftKey) || (e.key === 'y' && mod)) { e.preventDefault(); if (!this.doc.redo()) this._toast('Nothing to redo'); }
   }
 
-  _toast(msg) {
-    const el = document.createElement('div');
-    el.className = 'circuit-toast';
-    el.textContent = msg;
-    this.el.appendChild(el);
-    setTimeout(() => el.remove(), 1800);
-  }
+  _toast(msg) { toast(this.el, msg); }
 
   /** The circuit wraps to the panel's width: lay it out again when that changes. */
   onResize() {

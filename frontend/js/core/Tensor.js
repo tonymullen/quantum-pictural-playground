@@ -3,8 +3,8 @@
  * Representation: { rows, cols, d: Complex[] } — row-major flat array.
  * All entries are [re, im] pairs (see Complex.js).
  *
- * Covers: matMul, kron, trace, dagger, partialTrace, outer/inner,
- * equality up to global phase, Frobenius norm.
+ * Covers: matMul, kron, trace, dagger, equality up to global phase,
+ * Frobenius norm. (A partial trace over many wires is StateParts.partialTrace.)
  */
 import C from './Complex.js';
 
@@ -88,32 +88,6 @@ export default class Tensor {
     const n = Math.min(M.rows, M.cols);
     for (let i = 0; i < n; i++) s = C.add(s, M.get(i, i));
     return s;
-  }
-
-  /** Partial trace over subsystem.
-   *  M is (nA*nB)×(nA*nB). traceOver='A'|'B'. */
-  static partialTrace(M, nA, nB, traceOver) {
-    if (traceOver === 'B') {
-      const t = Tensor.zeros(nA, nA);
-      for (let i = 0; i < nA; i++)
-        for (let j = 0; j < nA; j++) {
-          let s = C.ZERO;
-          for (let k = 0; k < nB; k++)
-            s = C.add(s, M.get(i*nB+k, j*nB+k));
-          t.set(i, j, s);
-        }
-      return t;
-    } else {
-      const t = Tensor.zeros(nB, nB);
-      for (let i = 0; i < nB; i++)
-        for (let j = 0; j < nB; j++) {
-          let s = C.ZERO;
-          for (let k = 0; k < nA; k++)
-            s = C.add(s, M.get(k*nB+i, k*nB+j));
-          t.set(i, j, s);
-        }
-      return t;
-    }
   }
 
   /** Check equality up to global phase. Returns {equal, phase} or {equal:false}. */

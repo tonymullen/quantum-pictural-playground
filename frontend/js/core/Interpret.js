@@ -1,19 +1,14 @@
 /**
- * Interpret — Evaluate an IRGraph as a tensor network.
- *
- * Strategy: for each generator, produce its tensor (matrix), then
- * compose them according to the graph's wiring. This is the semantic
- * ground truth for both directions and for verification.
- *
- * Scope: target sizes ≤6 open wires, ≤30 generators. At these sizes
- * full contraction is sub-millisecond.
+ * Interpret — the tensor (matrix) of each IR generator: spiders, H, cups,
+ * caps, swaps, basis states and effects, numbers, and boxes that carry a
+ * matrix, in the orientation they are drawn. ContractIR.js composes them
+ * along the graph's wiring.
  */
 import C from './Complex.js';
 import Tensor from './Tensor.js';
 import Phase from './Phase.js';
-import { GenKind, WireType } from './IR.js';
+import { GenKind } from './IR.js';
 import { parseScalarLabel } from './ScalarLabel.js';
-import Config from './Config.js';
 
 /**
  * Get the tensor for a single IR generator node.
@@ -25,7 +20,6 @@ export function generatorTensor(node) {
   if (node.tensor) return orientTensor(node.tensor, node.flip);
 
   const nIn = node.totalIn, nOut = node.totalOut;
-  const dim = 2; // qubit dimension
 
   // Spider with a symbolic (non-numeric) phase has no concrete tensor
   if ((node.kind === GenKind.Z_SPIDER || node.kind === GenKind.X_SPIDER) && node.phaseSymbolic)
@@ -159,4 +153,3 @@ export function orientTensor(M, flip) {
   return new Tensor(M.rows, M.cols, M.d.map(C.conj));
 }
 
-export default { generatorTensor, orientTensor };

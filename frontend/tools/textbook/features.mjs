@@ -159,6 +159,7 @@ const RAW = [
   ['gate', 'gate-t', 'T and T† gates', 'T = Z(π/4) and its adjoint'],
   ['gate', 'gate-z-phase', 'Z(θ) gate', 'A Z phase gate with an editable (LaTeX) phase'],
   ['gate', 'gate-x-phase', 'X(θ) gate', 'An X phase gate with an editable phase'],
+  ['gate', 'gate-ry', 'Ry(θ) gate', 'A Y rotation with an editable angle (π-fraction, radians or a symbol); controlled, it gives a channel of any strength'],
   ['gate', 'gate-qft', 'QFT and QFT†', 'Resizable quantum Fourier transform blocks'],
 
   // ---- Dirac Formula Editor ----
@@ -223,6 +224,8 @@ const RAW = [
   ['rule', 'rule-picopy', 'Rule: π-copy', ''],
   ['rule', 'rule-copy', 'Rule: copy state', ''],
   ['rule', 'rule-hopf', 'Rule: disconnect (complementarity)', ''],
+  ['rule', 'rule-discard-leg', 'Rule: fuse ⏚ into a spider', '(8.70), Thm 8.72: a bastard spider'],
+  ['rule', 'rule-discard-sum', 'Rule: ⏚ as a sum over a basis', '(6.37)'],
   ['rule', 'rule-resolve', 'Rule: resolution of the identity', '(5.17)'],
   ['rule', 'rule-orthonormal', 'Rule: orthonormal basis', 'Def. 5.5'],
   ['rule', 'rule-evaluate', 'Rule: work out the numbers', ''],
@@ -269,6 +272,7 @@ const RAW = [
   ['mix', 'mix-result', 'Mix result in both notations', 'Familiar and PQP formulas, with rank, purity or normalisation'],
   ['mix', 'mix-live-terms', 'Live terms', 'Editing a term’s circuit updates the mix'],
   ['mix', 'mix-open-views', 'Open Numbers / Amplitudes', 'Buttons that open linked views beside it'],
+  ['mix', 'mix-picture', 'A mix drawn as PQP writes it', 'The Diagram Editor shows a mix or superposition: Σ pᵢ D̂ᵢ, each term doubled, with its weight'],
 
   // ---- Export ----
   ['export', 'export-image', 'Export images', 'PNG, JPEG, width presets, background'],

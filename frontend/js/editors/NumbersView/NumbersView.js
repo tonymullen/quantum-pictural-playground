@@ -21,12 +21,13 @@
  * panel keeps the numbers one glance away.
  */
 import DocumentStore from '../DocumentStore.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, sumNote } from '../Subject.js';
 import { densityOf, pureVector, basisLabels } from '../../core/DensityMatrix.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
-import { niceMatrix, niceComplex, nicePhase } from '../../core/NiceNumbers.js';
+import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
 import { matrixKinds, rank, singularValues, schmidtCoefficients } from '../../core/LinAlg.js';
 import { exportButton } from '../../export/ExportHub.js';
 import { matrixSource } from '../../export/Sources.js';
@@ -60,8 +61,10 @@ export default class NumbersView {
     this.wholeBtn.className = 'numbers-btn'; this.wholeBtn.textContent = 'Whole diagram';
     this.wholeBtn.title = 'Show the whole circuit or diagram rather than the selection';
     this.wholeBtn.hidden = true;
+    // Whole diagram ↔ Selection: the selection is kept (it is still selected in its editor), so it can be shown again
     this.wholeBtn.addEventListener('click', () => {
-      this.selection = null;
+      if (this.selection && this.whole) { this.whole = false; this.render(); return; }
+      if (this.selection) this.whole = true;
       if (this.doc && this.doc.kind === 'circuit') this.doc.showBookmark(null);
       this.render();
     });
@@ -81,6 +84,7 @@ export default class NumbersView {
       if (!this.doc || e.detail.docId !== this.doc.id) return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [], cells = e.detail.cells || [];
       this.selection = nodeIds.length || wireIds.length || cells.length ? { nodeIds, wireIds, cells } : null;
+      this.whole = false;                  // a new selection is shown
       this._scheduleRender();
     };
     window.addEventListener('qpp:selection', this._onSelection);
@@ -95,24 +99,12 @@ export default class NumbersView {
 
   getState() { return { docId: this.doc ? this.doc.id : null, matrixView: this.matrixView, stateView: this.stateView }; }
 
-  _refreshSelect() {
-    const cur = this.doc ? this.doc.id : '';
-    this.selectEl.innerHTML = '';
-    const none = document.createElement('option'); none.value = ''; none.textContent = '(none)'; this.selectEl.appendChild(none);
-    for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
-      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)], ['Mixes & superpositions', DocumentStore.list('sum')]]) {
-      if (!docs.length) continue;
-      const g = document.createElement('optgroup'); g.label = label;
-      for (const d of docs) { const o = document.createElement('option'); o.value = d.id; o.textContent = DocumentStore.displayName(d); g.appendChild(o); }
-      this.selectEl.appendChild(g);
-    }
-    this.selectEl.value = cur;
-  }
+  _refreshSelect() { fillDocSelect(this.selectEl, this.doc ? this.doc.id : ''); }
 
   _link(id) {
     if (this.doc) this.doc.offChange(this._onDocChange);
     this.doc = id ? DocumentStore.get(id) : null;
-    this.selection = null;
+    this.selection = null; this.whole = false;
     if (this.doc) this.doc.onChange(this._onDocChange);
     this.selectEl.value = this.doc ? this.doc.id : '';
     this.render();
@@ -128,7 +120,7 @@ export default class NumbersView {
    * wires selected, what is on them (their past); otherwise the whole document.
    * @returns {{ ir, what: string, wires?: object }|{ none: string }}
    */
-  _subject() { return subjectOf(this.doc, this.selection); }
+  _subject() { return subjectOf(this.doc, this.whole ? null : this.selection); }
 
   /** A note saying which wires the selected gates' matrix acts on. */
   _gatesNote(g) {
@@ -153,7 +145,8 @@ export default class NumbersView {
     this.bodyEl.innerHTML = '';
     this.tipEl.hidden = true;
     this.wholeBtn.hidden = !this.selection && !(this.doc && this.doc.kind === 'circuit' && this.doc.shownBookmark !== null);
-    if (this.doc) this.wholeBtn.textContent = this.doc.kind === 'circuit' ? 'Whole circuit' : 'Whole diagram';
+    if (this.doc) this.wholeBtn.textContent = this.selection && this.whole ? 'Selection' : this.doc.kind === 'circuit' ? 'Whole circuit' : 'Whole diagram';
+    this.wholeBtn.title = this.selection && this.whole ? 'Show the selection again' : 'Show the whole circuit or diagram rather than the selection';
     if (!this.doc) { this._note('Link a circuit or diagram to see its numbers'); this.selNoteEl.textContent = ''; return; }
     let subj;
     try { subj = this._subject(); } catch (e) { this._note(`Could not read the diagram: ${e.message}`); return; }
@@ -367,7 +360,26 @@ export default class NumbersView {
     const ex = exportButton(() => matrixSource(M, rowLabels, colLabels, { title: `${title}${this.doc ? ` · ${this.doc.name}` : ''}`, view: numbers ? 'numbers' : 'colour', owner: this }),
       { className: 'mini', text: '⤓', title: `Export this ${M.cols === 1 ? 'vector' : 'matrix'} — PNG, JPEG, PDF, LaTeX (opens Export Options)` });
     s.append(t, sw, ex, d); this.bodyEl.appendChild(s);
+    // the symbol the hover tip names an entry with: ⟨0|M|1⟩, ⟨0|ψ⟩, ⟨0|ρ|1⟩
+    this._entrySym = /ρ/.test(title) ? 'ρ' : /ψ/.test(title) ? 'ψ' : 'M';
     if (numbers) this._numbers(M, rowLabels, colLabels); else this._heatmap(M, rowLabels, colLabels);
+  }
+
+  /** An entry, named in Dirac notation where its labels are kets and bras: ⟨0|M|1⟩, ⟨0|ψ⟩, the entry for ⟨1|. */
+  _entryName(M, rowLabels, colLabels, i, j) {
+    const ket = l => /^\|.*⟩$/.test(l || ''), braL = l => /^⟨.*\|$/.test(l || '');
+    const r = rowLabels[i], c = colLabels[j], S = this._entrySym || 'M';
+    if (M.cols === 1 && ket(r)) return `⟨${r.slice(1, -1)}|${S}⟩`;
+    if (M.rows === 1 && braL(c)) return `the entry for ${c}`;
+    if (ket(r) && braL(c)) return `⟨${r.slice(1, -1)}|${S}|${c.slice(1, -1)}⟩`;
+    return M.cols === 1 ? `entry ${r}` : M.rows === 1 ? `entry ${c}` : `row ${r}, column ${c}`;
+  }
+
+  /** "⟨0|M|1⟩ = 2 · size 2, phase 0" */
+  _entryTip(M, rowLabels, colLabels, i, j, z) {
+    const named = this._entryName(M, rowLabels, colLabels, i, j);
+    const sep = named.startsWith('⟨') ? ' = ' : ': ';
+    return `${named}${sep}${niceComplex(z)}${C.abs(z) > 1e-9 ? ` · size ${niceComplex([C.abs(z), 0])}, phase ${nicePhase(z)}` : ''}`;
   }
 
   /** A matrix written out: rows labelled by kets, columns by bras, a common factor in front. */
@@ -395,7 +407,7 @@ export default class NumbersView {
         td.textContent = text;
         const z = M.get(i, j);
         if (C.abs(z) < 1e-9) td.classList.add('zero');
-        td.title = `${M.rows > 1 ? rowLabels[i] : ''}${M.cols > 1 ? colLabels[j] : ''}: ${niceComplex(z)}${C.abs(z) > 1e-9 ? ` · size ${niceComplex([C.abs(z), 0])}, phase ${nicePhase(z)} · ≈ ${fmt(z)}` : ''}`;
+        td.title = `${this._entryTip(M, rowLabels, colLabels, i, j, z)}${C.abs(z) > 1e-9 ? ` · ≈ ${fmt(z)}` : ''}`;
         tr.appendChild(td);
       });
       table.appendChild(tr);
@@ -431,7 +443,7 @@ export default class NumbersView {
       const j = Math.floor(x / cell), i = Math.floor(y / cell);
       if (i < 0 || j < 0 || i >= M.rows || j >= M.cols) { this.tipEl.hidden = true; return; }
       const z = M.get(i, j);
-      this.tipEl.textContent = `${rowLabels[i]}${M.cols > 1 ? colLabels[j] : ''} : ${fmt(z)}${C.abs(z) > 1e-9 ? `   (|·| ${round(C.abs(z))}, phase ${phaseText(z)})` : ''}`;
+      this.tipEl.textContent = this._entryTip(M, rowLabels, colLabels, i, j, z);
       const er = this.el.getBoundingClientRect();
       this.tipEl.style.left = (e.clientX - er.left + 12) + 'px'; this.tipEl.style.top = (e.clientY - er.top + 12) + 'px';
       this.tipEl.hidden = false;
@@ -620,21 +632,11 @@ function isCausal(T, kinds) {
 }
 
 function colourOf(z, m) {
-  const hue = ((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360;
-  return `hsl(${hue.toFixed(0)}, 80%, ${(12 + 48 * Math.sqrt(m)).toFixed(0)}%)`;
+  return `hsl(${phaseDegrees(z).toFixed(0)}, 80%, ${(12 + 48 * Math.sqrt(m)).toFixed(0)}%)`;
 }
 const round = x => (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(3).replace(/0+$/, '').replace(/\.$/, ''));
-const pct = p => (p < 1e-12 ? '0' : p > 1 - 1e-12 ? '100%' : `${(100 * p).toFixed(p < 0.01 ? 2 : 1)}%`);
 function fmt([a, b]) {
   if (Math.abs(b) < 1e-9) return round(a);
   if (Math.abs(a) < 1e-9) return `${round(b)}i`;
   return `${round(a)}${b < 0 ? ' − ' : ' + '}${round(Math.abs(b))}i`;
-}
-function phaseText(z) {
-  const t = C.arg(z) / Math.PI;
-  for (const den of [1, 2, 3, 4, 6, 8]) {
-    const num = Math.round(t * den);
-    if (Math.abs(t * den - num) < 1e-6) return num === 0 ? '0' : `${num === 1 ? '' : num === -1 ? '−' : num}π${den === 1 ? '' : '/' + den}`;
-  }
-  return `${(C.arg(z)).toFixed(3)} rad`;
 }

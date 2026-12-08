@@ -13,22 +13,16 @@
  * with numbers (see the chapter report, Gaps).
  */
 import {
-  add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT, Tensor,
+  add, wire, proof, richProof, rewriteProof, diagram, circuit, leaf, split, withExercise, NT, Tensor,
   DocumentStore, ProofDocument, derivedDiagram,
+  T, dot, num, R2,
 } from '../demo-kit.mjs';
+import { dephasingDilation, fuseEnvironment, nodesOf } from './ch06.mjs';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
 import * as KG from '../../js/core/KnownGates.js';
 
 /* ---------------- Pieces of the doubled picture ---------------- */
 
-/** A white dot; ins/outs list its legs, 'q' thick (quantum) or 'c' thin (classical). */
-const dot = (d, x, y, ins, outs) => {
-  const n = add(d, NT.DOT, x, y, { i: ins.length, o: outs.length });
-  n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
-  return n;
-};
-/** A doubled (thick) piece. */
-const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
 /** A general (not necessarily pure) quantum process box, legs thin or thick. */
 const proc = (d, type, x, y, label, ins, outs) => {
   const n = add(d, type, x, y, { label, i: ins.length, o: outs.length });
@@ -36,7 +30,6 @@ const proc = (d, type, x, y, label, ins, outs) => {
   n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
   return n;
 };
-const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
 const thin = (d, x, y) => add(d, NT.IDENTITY, x, y);
 const thick = (d, x, y) => T(d, NT.IDENTITY, x, y);
 const discard = (d, x, y) => add(d, NT.DISCARD, x, y);
@@ -212,11 +205,12 @@ demos.push({
   description: 'PQP §8.3: measuring then deleting is discarding (8.60), encoding then discarding is deleting (8.61); '
     + 'decoherence, a white dot with thick legs, sends |+⟩ to the maximally mixed state; the thick green spider with '
     + 'two legs (a quantum spider) is a plain wire, while the white one is decoherence (Def. 8.71); measuring all of '
-    + 'a GHZ state gives a classical spider (Example 8.75); and decoherence on half of a Bell state disentangles it '
-    + '(Thm 8.82).',
+    + 'a GHZ state gives a classical spider (Example 8.75); decoherence on half of a Bell state disentangles it '
+    + '(Thm 8.82); and the dephasing dilation, a CNOT onto an environment in |0⟩ that is discarded, is decoherence, '
+    + 'proved with the Playground’s rewrites: ⏚ fuses into the doubled copy spider (8.70), Thm 8.72.',
   features: ['node-white-dot', 'node-discard', 'node-z-spider', 'diagram-thick', 'diagram-leg-thin-thick',
     'numbers-linked', 'numbers-process', 'numbers-state-vector-density', 'numbers-bloch', 'proof-check', 'proof-rule-note',
-    'rule-fuse'],
+    'rule-fuse', 'rule-identity', 'rule-discard-leg', 'link-circuit-diagram', 'circuit-outputs'],
   build() {
     const dp = diagram('Decoherence of |+⟩', d => { const s = T(d, NT.STATE, 200, 300, { label: '+' }), x = dot(d, 200, 200, ['q'], ['q']); wire(d, s, 0, x, 0); });
     diagram('Decoherence', decoherence);
@@ -242,6 +236,12 @@ demos.push({
     proof('Decoherence destroys entanglement (Thm 8.82)', [
       { build: d => { const c = T(d, NT.CUP, 200, 300), x = dot(d, 220, 210, ['q'], ['q']); wire(d, c, 1, x, 0); } },
       { build: d => dot(d, 200, 250, [], ['q', 'q']), relation: '=', note: 'Fuse spiders: the cup is a spider too (8.39)' },
+    ]);
+    const deph = dephasingDilation('Dephasing, as a dilation');
+    rewriteProof('A dilation of decoherence', derivedDiagram(deph), [
+      ...fuseEnvironment,
+      { rule: 'discard-leg', pick: d => nodesOf(d, 'discard'),
+        note: 'fuse ⏚ into a spider: ⏚ is a white dot (8.70), so the doubled copy spider with an output discarded is one white dot (Thm 8.72): decoherence' },
     ]);
     return split('horizontal', 0.5,
       split('vertical', 0.5, leaf('Diagram Editor', { docId: dp.id, orientation: 'pqp', view: { fitted: true } }),
@@ -754,7 +754,6 @@ exercises.push({
 });
 
 // A "copy" for the basis {|0⟩, |+⟩}, which is not orthogonal: C|0⟩ = |00⟩, C|+⟩ = |++⟩ (so C|1⟩ = √2|++⟩ − |00⟩).
-const R2 = Math.SQRT1_2;
 const FAKE_COPY = Tensor.fromRows([[[1, 0], [R2 - 1, 0]], [[0, 0], [R2, 0]], [[0, 0], [R2, 0]], [[0, 0], [R2, 0]]]);
 const fakeCopy = (d, x, y) => add(d, NT.MORPHISM, x, y, { label: 'C', i: 1, o: 2, tensor: FAKE_COPY });
 

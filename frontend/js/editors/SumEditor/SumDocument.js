@@ -120,8 +120,28 @@ export const kindsText = k => {
     const q = list.filter(x => x === 'q').length, c = list.length - q;
     return [q ? `${q} qubit${q === 1 ? '' : 's'}` : null, c ? `${c} classical bit${c === 1 ? '' : 's'}` : null].filter(Boolean).join(' + ') || 'nothing';
   };
+  if (!k.in.length && !k.out.length) return 'a number (no wires left)';
   return k.in.length ? `${part(k.in)} in → ${part(k.out)} out` : part(k.out);
 };
+
+const EFFECT_NAMES = { discard: '⏚ (discarded)', 0: '⟨0| (post-selected)', 1: '⟨1| (post-selected)', '+': '⟨+| (post-selected)', '-': '⟨−| (post-selected)' };
+/**
+ * Why two terms have different outputs, in words: a circuit whose wire ends in ⏚ or
+ * an effect has no output there ("q0 ends in ⏚") — the usual cause.
+ */
+function widthHint(a, b) {
+  const [few, many] = a.type.out.length < b.type.out.length ? [a, b] : [b, a];
+  const n = t => t.type.out.length;
+  const outs = k => (k === 0 ? 'no outputs' : `${k} output${k === 1 ? '' : 's'}`);
+  const c = few.doc && few.doc.kind === 'circuit' ? few.doc : null;
+  const ended = c ? c.outputs.map((o, q) => (o === 'open' ? null : `q${q} ends in ${EFFECT_NAMES[o] || o}`)).filter(Boolean) : [];
+  if (ended.length && c.nQubits >= n(many)) {        // opening its ended wires could match
+    const left = n(few) === 0 ? 'so nothing is left: it is a number, not a state' : `so it has ${outs(n(few))} left`;
+    return `“${few.name}”: ${ended.join(', ')}, ${left}; “${many.name}” has ${outs(n(many))}. To keep a qubit, set its output to open in the Circuit Editor.`;
+  }
+  if (c) return `“${few.name}” has ${c.nQubits} wire${c.nQubits === 1 ? '' : 's'} (${outs(n(few))}${ended.length ? `: ${ended.join(', ')}` : ''}) and “${many.name}” has ${outs(n(many))}: every term must have the same outputs (＋ Qubit adds a wire).`;
+  return `“${few.name}” has ${outs(n(few))} and “${many.name}” has ${outs(n(many))}: every term must have the same outputs.`;
+}
 const fmt = x => (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : String(+x.toFixed(4)));
 
 /* ------------------------------------------------------------------ */
@@ -357,7 +377,7 @@ export default class SumDocument {
           const how = open.doc && open.doc.kind === 'circuit' ? 'set its input states in the Circuit Editor (|0⟩, |+⟩, …)' : 'put states on its open inputs';
           hints.push({ kind: 'open-inputs', text: `“${open.name}” has open inputs, so it is a process, not a state. To mix it with states, ${how}.` });
         } else if (good[i].type.out.length !== first.type.out.length) {
-          hints.push({ kind: 'width', text: `“${good[i].name}” and “${first.name}” have different numbers of wires: every term must act on the same qubits.` });
+          hints.push({ kind: 'width', text: widthHint(good[i], first) });
         }
       }
       res.order = first.order;
@@ -486,7 +506,7 @@ export default class SumDocument {
 
 /* ---- LaTeX helpers ---- */
 
-function latexText(s) { return String(s).replace(/([#$%&_{}])/g, '\\$1'); }
+function latexText(s) { return String(s).replace(/([#$%&_{}])/g, '\\$1').replace(/ /g, '\\ '); }   // a space would vanish in \mathrm
 
 /** The top-level positions of a character (outside (), {}, [] — and outside kets and bras). */
 function topLevel(L, chars) {

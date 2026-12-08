@@ -7,6 +7,7 @@ import Tensor from './Tensor.js';
 import Config from './Config.js';
 import { recognise } from './KnownGates.js';
 import { generatorTensor } from './Interpret.js';
+import { symbolNote } from './SymbolicPrint.js';
 
 /**
  * @typedef {'A'|'B'|'C'|'D'|'E'|'F'|'G'} Category
@@ -39,9 +40,7 @@ export default function classify(tensor, symbolic, ir, contractReason = '') {
       symNames.push(isSpider ? `phase ${n.label}` : (n.label || n.kind));
     }
     const names = [...new Set(symNames)].sort();
-    const desc = names.length
-      ? `${names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]} ${names.length === 1 ? 'is a symbol' : 'are symbols'} (checked with random values)`
-      : 'Contains symbolic generators';
+    const desc = symbolNote(names) || 'Contains symbolic generators';
     return { category: 'F', reason: desc };
   }
 

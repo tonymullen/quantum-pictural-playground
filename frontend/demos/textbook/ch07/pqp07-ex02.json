@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-678",
+   "id": "doc-747",
    "data": {
     "name": "Branch 0",
     "tensorOrder": "big-endian",
@@ -25,7 +25,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-679",
+   "id": "doc-748",
    "data": {
     "name": "Non-demolition measurement",
     "tensorOrder": "big-endian",
@@ -38,65 +38,56 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-681",
+   "id": "doc-750",
    "data": {
     "name": "(7.6) Forgetting the outcome state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-110",
+    "ownerProof": "proof-112",
     "nodes": [
      {
-      "id": "node-2762",
+      "id": "node-2969",
       "typeKey": "effect",
       "x": 200,
       "y": 300,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2763",
+      "id": "node-2970",
       "typeKey": "state",
       "x": 200,
       "y": 200,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2764",
+      "id": "node-2971",
       "typeKey": "discard",
       "x": 200,
       "y": 110,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-1889",
-      "fromNodeId": "node-2763",
+      "id": "wire-2020",
+      "fromNodeId": "node-2970",
       "fromPort": 0,
-      "toNodeId": "node-2764",
+      "toNodeId": "node-2971",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -105,25 +96,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-683",
+   "id": "doc-752",
    "data": {
     "name": "(7.6) Forgetting the outcome state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-110",
+    "ownerProof": "proof-112",
     "nodes": [
      {
-      "id": "node-2766",
+      "id": "node-2973",
       "typeKey": "effect",
       "x": 200,
       "y": 220,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -134,19 +122,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-110",
+   "id": "proof-112",
    "data": {
     "name": "(7.6) Forgetting the outcome state",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-681",
+      "diagram": "doc-750",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-683",
+      "diagram": "doc-752",
       "relation": "=",
       "note": "",
       "source": null
@@ -162,13 +150,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-681",
+        "diagram": "doc-750",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-683",
+        "diagram": "doc-752",
         "relation": "=",
         "note": "",
         "source": null
@@ -207,7 +195,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-678",
+         "docId": "doc-747",
          "orientation": "pqp"
         }
        },
@@ -215,7 +203,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-678",
+         "docId": "doc-747",
          "autoGenerate": false
         }
        }
@@ -225,7 +213,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-110",
+       "proofId": "proof-112",
        "selected": 0
       }
      }

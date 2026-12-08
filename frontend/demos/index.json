@@ -897,7 +897,7 @@
   {
    "id": "pqp06-kraus",
    "name": "6.3 Kraus, Stinespring and mixing",
-   "description": "PQP §6.2.6–6.2.7: the dephasing channel ρ ↦ ½ρ + ½ZρZ two ways — as a mix of “do nothing” and Z in the Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), and as a unitary on the qubit and an environment qubit that is then discarded (Stinespring, Cor. 6.63). The Numbers Editor and the Dirac editor show they agree.",
+   "description": "PQP §6.2.6–6.2.7: the dephasing channel ρ ↦ ½ρ + ½ZρZ two ways — as a mix of “do nothing” and Z in the Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), drawn as PQP draws it, ½ Î + ½ Ẑ, in the Diagram Editor beside it; and as a unitary on the qubit and an environment qubit that is then discarded (Stinespring, Cor. 6.63), with its doubled diagram. The Numbers Editor and the Dirac editor show they agree.",
    "summary": {
     "circuits": 3,
     "diagrams": 0,
@@ -913,8 +913,26 @@
    "book": "textbook/ch06.html#sec-6-2-7"
   },
   {
+   "id": "pqp06-dilation",
+   "name": "6.4 Dilations, proved, and of any strength",
+   "description": "PQP §6.2.6–6.2.7: the proof, rule by rule, that a dilation is a Kraus decomposition. The dephasing dilation (a CNOT onto an environment in |0⟩, discarded) becomes Σᵢ î ∘ î†: ⏚ is a sum of doubled basis effects (6.37), and each copies through the CNOT’s spider. Its Kraus operators are |0⟩⟨0| and |1⟩⟨1|, while demo 6.3 writes the same channel with I/√2 and Z/√2: a Kraus decomposition is not unique. Beside it, a channel of chosen strength: amplitude damping, where q0 controls R_y(θ) on the environment (γ = sin²(θ/2); θ = π/3 gives γ = ¼). Change the angle in the Circuit Editor’s inspector and the Numbers Editor follows.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 6 · Quantum processes",
+    "Demos"
+   ],
+   "file": "textbook/ch06/pqp06-dilation.json",
+   "book": "textbook/ch06.html#sec-6-2-7"
+  },
+  {
    "id": "pqp06-relativity",
-   "name": "6.4 Causal structure and non-signalling",
+   "name": "6.5 Causal structure and non-signalling",
    "description": "PQP §6.3.2: Dave’s shared state ρ, Aleks’ process Φ and Bob’s process Ψ on the V-shaped causal structure, with Aleks’ output discarded (6.61). Every box is a general quantum map.",
    "summary": {
     "circuits": 0,
@@ -932,7 +950,7 @@
   },
   {
    "id": "pqp06-processes",
-   "name": "6.5 Non-deterministic processes",
+   "name": "6.6 Non-deterministic processes",
    "description": "PQP §6.4: the doubled basis effects, summed, are the discard, so they form a quantum process — an ONB measurement (Prop. 6.93); and a circuit that measures one half of a Bell pair, whose two branches the Numbers Editor shows with their probabilities (6.65).",
    "summary": {
     "circuits": 1,
@@ -1165,6 +1183,28 @@
    "book": "textbook/ch06.html#ex-6-10",
    "exercise": {
     "number": "6.10",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqp06-ex11",
+   "name": "6.11 Amplitude damping",
+   "description": "Build the amplitude-damping channel with γ = ¼ from an environment qubit and a controlled R_y(θ); find θ and its Kraus operators.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Chapter 6 · Quantum processes",
+    "Exercises"
+   ],
+   "file": "textbook/ch06/pqp06-ex11.json",
+   "book": "textbook/ch06.html#ex-6-11",
+   "exercise": {
+    "number": "6.11",
     "level": 3
    }
   },
@@ -1535,11 +1575,11 @@
   {
    "id": "pqp08-quantum",
    "name": "8.3 Measuring, encoding and decoherence as spiders",
-   "description": "PQP §8.3: measuring then deleting is discarding (8.60), encoding then discarding is deleting (8.61); decoherence, a white dot with thick legs, sends |+⟩ to the maximally mixed state; the thick green spider with two legs (a quantum spider) is a plain wire, while the white one is decoherence (Def. 8.71); measuring all of a GHZ state gives a classical spider (Example 8.75); and decoherence on half of a Bell state disentangles it (Thm 8.82).",
+   "description": "PQP §8.3: measuring then deleting is discarding (8.60), encoding then discarding is deleting (8.61); decoherence, a white dot with thick legs, sends |+⟩ to the maximally mixed state; the thick green spider with two legs (a quantum spider) is a plain wire, while the white one is decoherence (Def. 8.71); measuring all of a GHZ state gives a classical spider (Example 8.75); decoherence on half of a Bell state disentangles it (Thm 8.82); and the dephasing dilation, a CNOT onto an environment in |0⟩ that is discarded, is decoherence, proved with the Playground’s rewrites: ⏚ fuses into the doubled copy spider (8.70), Thm 8.72.",
    "summary": {
-    "circuits": 0,
+    "circuits": 1,
     "diagrams": 3,
-    "proofs": 5,
+    "proofs": 6,
     "sums": 0
    },
    "folder": [
@@ -3472,6 +3512,21 @@
     "Software tour"
    ],
    "file": "software/teleportation.json"
+  },
+  {
+   "id": "stinespring",
+   "name": "Stinespring dilation: channels as diagrams",
+   "description": "A channel as Stinespring drew it: bring in an environment in a pure state, act with a unitary on system and environment together, then discard the environment (⏚). In the Circuit Editor that is an ancilla wire with a fixed input and a ⏚ output; its PQP diagram is the doubled picture of that dilation (PQP §6.2–6.4). Bit flip (Stinespring): an ancilla in |+⟩ controls an X on the system — the channel ρ ↦ ½ρ + ½XρX. Bit flip (Kraus) is the same channel written as a mixture of doubled unitaries, ½ Î + ½ X̂ (Diagram Editor, bottom right); the Dirac editor verifies the Kraus formula against the dilation. Dephasing (Stinespring), in the circuit menu: a CNOT copies the system’s basis value into an ancilla in |0⟩, which is discarded — ρ ↦ |0⟩⟨0|ρ|0⟩⟨0| + |1⟩⟨1|ρ|1⟩⟨1|, which also verifies as ½ρ + ½ZρZ: one channel, two sets of Kraus operators. Amplitude damping (Stinespring), also in the menu: the system controls Ry(θ) on an ancilla in |0⟩, which hands the excitation back with a CNOT; γ = sin²(θ/2), so θ = π/3 decays with probability ¼. Change θ in the inspector (a multiple of π, radians, or a symbol).",
+   "summary": {
+    "circuits": 5,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 1
+   },
+   "folder": [
+    "Software tour"
+   ],
+   "file": "software/stinespring.json"
   },
   {
    "id": "kinds-of-proof",

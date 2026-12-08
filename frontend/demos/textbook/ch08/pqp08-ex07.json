@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-109",
+   "id": "circ-117",
    "data": {
     "name": "Heads",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-110",
+   "id": "circ-118",
    "data": {
     "name": "Tails",
     "nQubits": 1,
@@ -50,25 +50,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1025",
+   "id": "doc-1137",
    "data": {
     "name": "The maximally mixed state, two ways step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-172",
+    "ownerProof": "proof-176",
     "nodes": [
      {
-      "id": "node-3972",
+      "id": "node-4304",
       "typeKey": "dot",
       "x": 200,
       "y": 240,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -79,16 +76,13 @@
       }
      },
      {
-      "id": "node-3973",
+      "id": "node-4305",
       "typeKey": "scalar",
       "x": 300,
       "y": 240,
       "label": "1/2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -98,64 +92,55 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1027",
+   "id": "doc-1139",
    "data": {
     "name": "The maximally mixed state, two ways step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-172",
+    "ownerProof": "proof-176",
     "nodes": [
      {
-      "id": "node-3977",
+      "id": "node-4309",
       "typeKey": "cup",
       "x": 200,
       "y": 300,
       "label": "",
       "inputs": 0,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-3978",
+      "id": "node-4310",
       "typeKey": "discard",
       "x": 180,
       "y": 210,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3979",
+      "id": "node-4311",
       "typeKey": "scalar",
       "x": 300,
       "y": 260,
       "label": "1/2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-2592",
-      "fromNodeId": "node-3977",
+      "id": "wire-2810",
+      "fromNodeId": "node-4309",
       "fromPort": 0,
-      "toNodeId": "node-3978",
+      "toNodeId": "node-4310",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -164,7 +149,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1029",
+   "id": "doc-1141",
    "data": {
     "name": "A mixture is an encoded classical state step",
     "tensorOrder": "big-endian",
@@ -172,47 +157,38 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-173",
+    "ownerProof": "proof-177",
     "nodes": [
      {
-      "id": "node-3983",
+      "id": "node-4315",
       "typeKey": "state",
       "x": 150,
       "y": 300,
       "label": "p",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3984",
+      "id": "node-4316",
       "typeKey": "effect",
       "x": 150,
       "y": 200,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3985",
+      "id": "node-4317",
       "typeKey": "state",
       "x": 250,
       "y": 250,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -220,10 +196,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2594",
-      "fromNodeId": "node-3983",
+      "id": "wire-2812",
+      "fromNodeId": "node-4315",
       "fromPort": 0,
-      "toNodeId": "node-3984",
+      "toNodeId": "node-4316",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -232,39 +208,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1031",
+   "id": "doc-1143",
    "data": {
     "name": "A mixture is an encoded classical state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-173",
+    "ownerProof": "proof-177",
     "nodes": [
      {
-      "id": "node-3988",
+      "id": "node-4320",
       "typeKey": "state",
       "x": 200,
       "y": 300,
       "label": "p",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3989",
+      "id": "node-4321",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -279,10 +249,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2596",
-      "fromNodeId": "node-3988",
+      "id": "wire-2814",
+      "fromNodeId": "node-4320",
       "fromPort": 0,
-      "toNodeId": "node-3989",
+      "toNodeId": "node-4321",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -291,39 +261,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1032",
+   "id": "doc-1144",
    "data": {
     "name": "Heads · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-109",
+    "derivedFrom": "circ-117",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3990",
+      "id": "node-4322",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3991",
+      "id": "node-4323",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -342,39 +306,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1033",
+   "id": "doc-1145",
    "data": {
     "name": "Tails · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-110",
+    "derivedFrom": "circ-118",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3992",
+      "id": "node-4324",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "π",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3993",
+      "id": "node-4325",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -393,19 +351,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-172",
+   "id": "proof-176",
    "data": {
     "name": "The maximally mixed state, two ways",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1025",
+      "diagram": "doc-1137",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1027",
+      "diagram": "doc-1139",
       "relation": "=",
       "note": "",
       "source": null
@@ -419,19 +377,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-173",
+   "id": "proof-177",
    "data": {
     "name": "A mixture is an encoded classical state",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1029",
+      "diagram": "doc-1141",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1031",
+      "diagram": "doc-1143",
       "relation": "=",
       "note": "",
       "source": null
@@ -474,7 +432,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-172",
+       "proofId": "proof-176",
        "selected": 0
       }
      },

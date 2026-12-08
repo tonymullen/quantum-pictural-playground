@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "6.3 Kraus, Stinespring and mixing",
- "description": "PQP §6.2.6–6.2.7: the dephasing channel ρ ↦ ½ρ + ½ZρZ two ways — as a mix of “do nothing” and Z in the Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), and as a unitary on the qubit and an environment qubit that is then discarded (Stinespring, Cor. 6.63). The Numbers Editor and the Dirac editor show they agree.",
+ "description": "PQP §6.2.6–6.2.7: the dephasing channel ρ ↦ ½ρ + ½ZρZ two ways — as a mix of “do nothing” and Z in the Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), drawn as PQP draws it, ½ Î + ½ Ẑ, in the Diagram Editor beside it; and as a unitary on the qubit and an environment qubit that is then discarded (Stinespring, Cor. 6.63), with its doubled diagram. The Numbers Editor and the Dirac editor show they agree.",
  "summary": {
   "circuits": 3,
   "diagrams": 0,
@@ -95,76 +95,61 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1557",
+      "id": "node-1564",
       "typeKey": "z-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1558",
+      "id": "node-1565",
       "typeKey": "z-spider",
       "x": 230,
       "y": 440,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1559",
+      "id": "node-1566",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1560",
+      "id": "node-1567",
       "typeKey": "hadamard",
       "x": 175,
       "y": 440,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1561",
+      "id": "node-1568",
       "typeKey": "discard",
       "x": 230,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -172,34 +157,34 @@
     ],
     "wires": [
      {
-      "id": "wire-1030",
-      "fromNodeId": "node-1557",
+      "id": "wire-1034",
+      "fromNodeId": "node-1564",
       "fromPort": 0,
-      "toNodeId": "node-1558",
+      "toNodeId": "node-1565",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1031",
-      "fromNodeId": "node-1558",
+      "id": "wire-1035",
+      "fromNodeId": "node-1565",
       "fromPort": 1,
-      "toNodeId": "node-1560",
+      "toNodeId": "node-1567",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1032",
-      "fromNodeId": "node-1560",
+      "id": "wire-1036",
+      "fromNodeId": "node-1567",
       "fromPort": 0,
-      "toNodeId": "node-1559",
+      "toNodeId": "node-1566",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1033",
-      "fromNodeId": "node-1558",
+      "id": "wire-1037",
+      "fromNodeId": "node-1565",
       "fromPort": 0,
-      "toNodeId": "node-1561",
+      "toNodeId": "node-1568",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -224,9 +209,6 @@
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -252,9 +234,6 @@
       "label": "π",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -291,7 +270,7 @@
    {
     "type": "split",
     "direction": "vertical",
-    "ratio": 0.5,
+    "ratio": 0.36,
     "children": [
      {
       "type": "leaf",
@@ -301,18 +280,36 @@
       }
      },
      {
-      "type": "leaf",
-      "editorType": "Numbers Editor",
-      "state": {
-       "docId": "sum-0"
-      }
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.55,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "sum-0",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "sum-0"
+        }
+       }
+      ]
      }
     ]
    },
    {
     "type": "split",
     "direction": "vertical",
-    "ratio": 0.45,
+    "ratio": 0.42,
     "children": [
      {
       "type": "leaf",
@@ -322,11 +319,29 @@
       }
      },
      {
-      "type": "leaf",
-      "editorType": "Dirac Formula Editor",
-      "state": {
-       "docId": "circ-19"
-      }
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.45,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-474",
+         "orientation": "pqp",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-19"
+        }
+       }
+      ]
      }
     ]
    }

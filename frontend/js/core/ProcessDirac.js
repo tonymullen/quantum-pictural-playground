@@ -94,14 +94,13 @@ export function krausDiagram(doc) {
     if (onClassicalBoundary) classical.add(id);
     return id;
   };
-  const portPos = (n, dir, i) => (dir === 'in' ? n.getInputPort(i) : n.getOutputPort(i));
   if (typeof doc.refreshLegs === 'function') doc.refreshLegs();
   for (const w of data.wires) {
     const a = doc.nodes.get(w.fromNodeId), b = doc.nodes.get(w.toNodeId);
     if (isSum(a) && isSum(b)) continue;                      // inside a cluster of fused dots
     let from = w.fromNodeId, fp = w.fromPort, to = w.toNodeId, tp = w.toPort;
-    if (isSum(a)) { const p = portPos(a, 'out', w.fromPort); from = basis('state', indexOf.get(a.id), p.x, p.y + 14); fp = 0; }
-    if (isSum(b)) { const p = portPos(b, 'in', w.toPort); to = basis('effect', indexOf.get(b.id), p.x, p.y - 14); tp = 0; }
+    if (isSum(a)) { const p = a.port('out', w.fromPort); from = basis('state', indexOf.get(a.id), p.x, p.y + 14); fp = 0; }
+    if (isSum(b)) { const p = b.port('in', w.toPort); to = basis('effect', indexOf.get(b.id), p.x, p.y - 14); tp = 0; }
     out.wires.push({ fromNodeId: from, fromPort: fp, toNodeId: to, toPort: tp });
   }
   // Open legs of dots and discards: a basis vector with its leg left open
@@ -110,7 +109,7 @@ export function krausDiagram(doc) {
     for (const dir of ['in', 'out'])
       for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
         if (doc.wireOnPort(n.id, dir, i)) continue;
-        const p = portPos(n, dir, i), thin = !n.portIsThick(dir, i);
+        const p = n.port(dir, i), thin = !n.portIsThick(dir, i);
         if (dir === 'out') basis('state', indexOf.get(n.id), p.x, p.y + 14, thin);
         else basis('effect', indexOf.get(n.id), p.x, p.y - 14, thin);
       }
@@ -179,11 +178,10 @@ function groupTerms(terms) {
   return groups.map(g => ({ M: Tensor.scale([Math.sqrt(g.w), 0], g.N), extra: g.extra }));
 }
 
-/** Does `latex` evaluate (as a process on these wires) to T? */
 /**
  * For a diagram with symbols (no numbers to compare with): does the formula
  * agree with it when every symbol gets a random value, the same on both
- * sides? Two trials, as Verify does. If the diagram can't be evaluated even
+ * sides? Two trials. If the diagram can't be evaluated even
  * then, the formula is trusted.
  */
 function verifiesSymbolic(latex, kinds, ir) {
@@ -202,6 +200,7 @@ function verifiesSymbolic(latex, kinds, ir) {
   return true;
 }
 
+/** Does `latex` evaluate (as a process on these wires) to T? */
 function verifies(latex, kinds, T) {
   try {
     const r = evalProcess(parseDirac(latex), kinds);

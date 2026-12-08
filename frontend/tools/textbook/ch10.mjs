@@ -19,22 +19,14 @@
  */
 import {
   add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT, DocumentStore, DiagramDocument,
+  T, dot, disc, num,
 } from '../demo-kit.mjs';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
 
 /* ---------------- Little pieces ---------------- */
 
-const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
 /** A plain wire piece (thick: a quantum wire in the doubled picture). */
 const W = (d, x, y, thick = false) => { const n = add(d, NT.IDENTITY, x, y); if (thick) n.thick = true; return n; };
-/** A doubled (thick) piece. */
-const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
-/** A white dot (classical spider); legs 'q' thick (quantum) or 'c' thin (classical). */
-const dot = (d, x, y, ins, outs) => {
-  const n = add(d, NT.DOT, x, y, { i: ins.length, o: outs.length });
-  n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
-  return n;
-};
 /** A general (impure) process box, its legs thick or thin. */
 const proc = (d, x, y, label, ins, outs) => {
   const n = add(d, NT.MORPHISM, x, y, { label, i: ins.length, o: outs.length });
@@ -44,7 +36,6 @@ const proc = (d, x, y, label, ins, outs) => {
 };
 const Z = (d, x, y, i, o, label = '') => add(d, NT.Z_SPIDER, x, y, { i, o, label });
 const X = (d, x, y, i, o, label = '') => add(d, NT.X_SPIDER, x, y, { i, o, label });
-const disc = (d, x, y) => add(d, NT.DISCARD, x, y);
 
 /* ---- The five layers of §10.1 (one diagram each) ---- */
 
@@ -110,7 +101,6 @@ const bobsHalf = aleks => d => {
   const top = aleks ? aleks(d, c) : c;
   wire(d, top, 0, disc(d, 170, 120), 0);
 };
-const Xmeasure = d => { const i = W(d, 200, 340, true), h = T(d, NT.HADAMARD, 200, 260), m = dot(d, 200, 160, ['q'], ['c']); wire(d, i, 0, h, 0); wire(d, h, 0, m, 0); };
 const twoStates = (a, b) => d => { add(d, NT.STATE, 170, 240, { label: a }); add(d, NT.STATE, 230, 240, { label: b }); };
 const oneState = l => d => add(d, NT.STATE, 200, 240, { label: l });
 

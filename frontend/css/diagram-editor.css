@@ -75,15 +75,6 @@
   /* Size set exclusively by JS resize(); no CSS width/height here */
 }
 
-/* Selection rectangle */
-.selection-rect {
-  position: absolute;
-  border: 1px dashed var(--accent);
-  background: rgba(79, 193, 255, 0.08);
-  pointer-events: none;
-  z-index: 15;
-}
-
 /* Node palette / sidebar drawer */
 .diagram-palette {
   position: absolute;
@@ -131,43 +122,6 @@
   border: 2px solid currentColor;
   flex-shrink: 0;
 }
-.palette-item .swatch.box {
-  border-radius: 3px;
-}
-.palette-item .swatch.diamond {
-  border-radius: 2px;
-  transform: rotate(45deg);
-  width: 14px;
-  height: 14px;
-}
-
-/* Context menu */
-.diagram-context-menu {
-  position: absolute;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 4px 0;
-  min-width: 150px;
-  z-index: 50;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-}
-.diagram-context-menu .ctx-item {
-  padding: 5px 14px;
-  font-size: 12px;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-.diagram-context-menu .ctx-item:hover {
-  background: var(--accent-dim);
-  color: #fff;
-}
-.diagram-context-menu .ctx-sep {
-  height: 1px;
-  background: var(--border-color);
-  margin: 3px 0;
-}
-
 /* Selection inspector (in the document bar) */
 .diagram-inspector {
   display: flex;
@@ -331,3 +285,25 @@
 .diagram-inspector.locked > :not(.insp-type) { display: none !important; }
 .diagram-tool-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .diagram-inspector.given > :not(.insp-type):not(.insp-rules) { display: none !important; }
+
+/* ---- A mix or superposition shown in the Diagram Editor (SumPicture.js): Σ pᵢ D̂ᵢ as a row of diagrams ---- */
+.sum-picture {
+  position: absolute; inset: 0; z-index: 4; overflow: auto;
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 16px;
+  background: var(--bg-secondary); color: var(--text-primary);
+}
+.sum-picture[hidden] { display: none; }
+.diagram-editor .showing-sum > .diagram-palette, .diagram-editor .showing-sum > .diagram-inspector { display: none !important; }
+.sum-picture-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12px; }
+.sum-picture-name { font-weight: 600; color: var(--text-bright); }
+.sum-picture-kind { color: var(--text-secondary); }
+.sum-picture-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: auto 0; }
+.sum-picture-term { display: inline-flex; align-items: center; gap: 6px; }
+.sum-picture-op { font-size: 22px; color: var(--text-bright); padding: 0 2px; }
+.sum-picture-weight, .sum-picture-record { font-size: 18px; color: var(--text-bright); }
+.sum-picture-fig { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sum-picture-canvas { display: block; border-radius: var(--radius-sm); border: 1px solid var(--border-color); max-width: 100%; }
+.sum-picture-cap { font-size: 11px; color: var(--text-secondary); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum-picture-missing { padding: 30px 16px; font-size: 12px; color: #d16969; border: 1px dashed var(--border-color); border-radius: var(--radius-sm); }
+.sum-picture-empty { margin: auto; font-size: 12px; color: var(--text-secondary); }
+.sum-picture-problem { font-size: 12px; color: var(--warn, #d7ba7d); }

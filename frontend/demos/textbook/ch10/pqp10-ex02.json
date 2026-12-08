@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-145",
+   "id": "circ-153",
    "data": {
     "name": "Bell circuit",
     "nQubits": 2,
@@ -33,53 +33,44 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1452",
+   "id": "doc-1564",
    "data": {
     "name": "Bell circuit · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-145",
+    "derivedFrom": "circ-153",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5649",
+      "id": "node-5981",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-5650",
+      "id": "node-5982",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-5651",
+      "id": "node-5983",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
       "label": "1/2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -98,7 +89,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1453",
+   "id": "doc-1565",
    "data": {
     "name": "Bell as spiders",
     "tensorOrder": "big-endian",
@@ -111,7 +102,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1454",
+   "id": "doc-1566",
    "data": {
     "name": "Bell, doubled",
     "tensorOrder": "big-endian",
@@ -124,7 +115,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1455",
+   "id": "doc-1567",
    "data": {
     "name": "|00⟩",
     "tensorOrder": "big-endian",
@@ -133,30 +124,24 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5652",
+      "id": "node-5984",
       "typeKey": "state",
       "x": 170,
       "y": 240,
       "label": "0",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-5653",
+      "id": "node-5985",
       "typeKey": "state",
       "x": 230,
       "y": 240,
       "label": "0",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -166,7 +151,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1456",
+   "id": "doc-1568",
    "data": {
     "name": "|11⟩",
     "tensorOrder": "big-endian",
@@ -175,30 +160,24 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5654",
+      "id": "node-5986",
       "typeKey": "state",
       "x": 170,
       "y": 240,
       "label": "1",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-5655",
+      "id": "node-5987",
       "typeKey": "state",
       "x": 230,
       "y": 240,
       "label": "1",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -214,11 +193,11 @@
     "mode": "superpose",
     "terms": [
      {
-      "ref": "doc-1455",
+      "ref": "doc-1567",
       "weight": "1"
      },
      {
-      "ref": "doc-1456",
+      "ref": "doc-1568",
       "weight": "1"
      }
     ],
@@ -251,14 +230,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-145"
+         "docId": "circ-153"
         }
        },
        {
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "circ-145",
+         "docId": "circ-153",
          "autoGenerate": false
         }
        }

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-115",
+   "id": "circ-123",
    "data": {
     "name": "S, T and Z(θ)",
     "nQubits": 1,
@@ -48,7 +48,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1085",
+   "id": "doc-1197",
    "data": {
     "name": "Two phase spiders",
     "tensorOrder": "big-endian",
@@ -57,62 +57,53 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-4196",
+      "id": "node-4528",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4197",
+      "id": "node-4529",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
       "label": "α",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4198",
+      "id": "node-4530",
       "typeKey": "x-spider",
       "x": 260,
       "y": 160,
       "label": "β",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-2740",
-      "fromNodeId": "node-4196",
+      "id": "wire-2958",
+      "fromNodeId": "node-4528",
       "fromPort": 0,
-      "toNodeId": "node-4197",
+      "toNodeId": "node-4529",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2741",
-      "fromNodeId": "node-4197",
+      "id": "wire-2959",
+      "fromNodeId": "node-4529",
       "fromPort": 1,
-      "toNodeId": "node-4198",
+      "toNodeId": "node-4530",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -121,71 +112,62 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1087",
+   "id": "doc-1199",
    "data": {
     "name": "Phase spiders fuse (9.19) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-186",
+    "ownerProof": "proof-190",
     "nodes": [
      {
-      "id": "node-4202",
+      "id": "node-4534",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4203",
+      "id": "node-4535",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
       "label": "α",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4204",
+      "id": "node-4536",
       "typeKey": "z-spider",
       "x": 250,
       "y": 160,
       "label": "β",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-2744",
-      "fromNodeId": "node-4202",
+      "id": "wire-2962",
+      "fromNodeId": "node-4534",
       "fromPort": 0,
-      "toNodeId": "node-4203",
+      "toNodeId": "node-4535",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2745",
-      "fromNodeId": "node-4203",
+      "id": "wire-2963",
+      "fromNodeId": "node-4535",
       "fromPort": 1,
-      "toNodeId": "node-4204",
+      "toNodeId": "node-4536",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -194,49 +176,43 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1088",
+   "id": "doc-1200",
    "data": {
     "name": "Phase spiders fuse (9.19) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-186",
+    "ownerProof": "proof-190",
     "nodes": [
      {
-      "id": "node-4205",
+      "id": "node-4537",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4211",
+      "id": "node-4543",
       "typeKey": "z-spider",
       "x": 225,
       "y": 210,
       "label": "α+β",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-2750",
-      "fromNodeId": "node-4205",
+      "id": "wire-2968",
+      "fromNodeId": "node-4537",
       "fromPort": 0,
-      "toNodeId": "node-4211",
+      "toNodeId": "node-4543",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -245,71 +221,62 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1092",
+   "id": "doc-1204",
    "data": {
     "name": "S, T and Z(θ) · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-115",
+    "derivedFrom": "circ-123",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-4222",
+      "id": "node-4554",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4223",
+      "id": "node-4555",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
       "label": "π/4",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4224",
+      "id": "node-4556",
       "typeKey": "z-spider",
       "x": 120,
       "y": 280,
       "label": "θ",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-2758",
-      "fromNodeId": "node-4222",
+      "id": "wire-2976",
+      "fromNodeId": "node-4554",
       "fromPort": 0,
-      "toNodeId": "node-4223",
+      "toNodeId": "node-4555",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2759",
-      "fromNodeId": "node-4223",
+      "id": "wire-2977",
+      "fromNodeId": "node-4555",
       "fromPort": 0,
-      "toNodeId": "node-4224",
+      "toNodeId": "node-4556",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -318,19 +285,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-186",
+   "id": "proof-190",
    "data": {
     "name": "Phase spiders fuse (9.19)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1087",
+      "diagram": "doc-1199",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1088",
+      "diagram": "doc-1200",
       "relation": "=",
       "note": "Fuse spiders: the phases add (PQP Thm 9.15)",
       "source": null,
@@ -363,7 +330,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-1085",
+       "docId": "doc-1197",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -374,7 +341,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-186",
+       "proofId": "proof-190",
        "selected": 1
       }
      }
@@ -389,14 +356,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-115"
+       "docId": "circ-123"
       }
      },
      {
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-1092",
+       "docId": "doc-1204",
        "orientation": "pqp",
        "view": {
         "fitted": true

@@ -206,8 +206,6 @@ export default class DiagramDocument {
         x: n.x, y: n.y, label: n.label,
         inputs: n.inputs, outputs: n.outputs,
         selected: n.selected,
-        phase: n.phase, symbolicForm: n.symbolicForm,
-        provenance: n.provenance,
         tensor: n.tensor ? { rows: n.tensor.rows, cols: n.tensor.cols, d: n.tensor.d } : null,
         portXOffsets: n.portXOffsets,
         flip: n.flip && (n.flip.v || n.flip.h) ? { v: !!n.flip.v, h: !!n.flip.h } : undefined,
@@ -235,9 +233,6 @@ export default class DiagramDocument {
       node.id = nd.id; node.label = nd.label;
       node.inputs = nd.inputs; node.outputs = nd.outputs;
       node.selected = nd.selected;
-      node.phase = nd.phase || null;
-      node.symbolicForm = nd.symbolicForm || null;
-      node.provenance = nd.provenance || null;
       node.tensor = nd.tensor ? new Tensor(nd.tensor.rows, nd.tensor.cols, nd.tensor.d) : null;
       node.portXOffsets = nd.portXOffsets || null;
       node.flip = nd.flip ? { v: !!nd.flip.v, h: !!nd.flip.h } : { v: false, h: false };

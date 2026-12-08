@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-836",
+   "id": "doc-905",
    "data": {
     "name": "Copy",
     "tensorOrder": "big-endian",
@@ -21,16 +21,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3341",
+      "id": "node-3548",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -49,7 +46,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-837",
+   "id": "doc-906",
    "data": {
     "name": "Delete",
     "tensorOrder": "big-endian",
@@ -58,16 +55,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3342",
+      "id": "node-3549",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -83,7 +77,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-838",
+   "id": "doc-907",
    "data": {
     "name": "Match",
     "tensorOrder": "big-endian",
@@ -92,16 +86,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3343",
+      "id": "node-3550",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -120,7 +111,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-839",
+   "id": "doc-908",
    "data": {
     "name": "The uniform state (unnormalised)",
     "tensorOrder": "big-endian",
@@ -129,16 +120,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3344",
+      "id": "node-3551",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -154,7 +142,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-840",
+   "id": "doc-909",
    "data": {
     "name": "Correlate: the cup as a spider",
     "tensorOrder": "big-endian",
@@ -163,16 +151,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3345",
+      "id": "node-3552",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
       "label": "",
       "inputs": 0,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -189,7 +174,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-841",
+   "id": "doc-910",
    "data": {
     "name": "A spider with two inputs and three outputs",
     "tensorOrder": "big-endian",
@@ -198,16 +183,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3346",
+      "id": "node-3553",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
       "label": "",
       "inputs": 2,
       "outputs": 3,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -228,39 +210,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-842",
+   "id": "doc-911",
    "data": {
     "name": "Copying a basis state (8.21) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-128",
+    "ownerProof": "proof-130",
     "nodes": [
      {
-      "id": "node-3347",
+      "id": "node-3554",
       "typeKey": "state",
       "x": 200,
       "y": 300,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3348",
+      "id": "node-3555",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -276,10 +252,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2223",
-      "fromNodeId": "node-3347",
+      "id": "wire-2354",
+      "fromNodeId": "node-3554",
       "fromPort": 0,
-      "toNodeId": "node-3348",
+      "toNodeId": "node-3555",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -288,39 +264,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-843",
+   "id": "doc-912",
    "data": {
     "name": "Copying a basis state (8.21) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-128",
+    "ownerProof": "proof-130",
     "nodes": [
      {
-      "id": "node-3349",
+      "id": "node-3556",
       "typeKey": "state",
       "x": 170,
       "y": 250,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3350",
+      "id": "node-3557",
       "typeKey": "state",
       "x": 230,
       "y": 250,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -330,39 +300,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-848",
+   "id": "doc-917",
    "data": {
     "name": "Copying is an isometry (8.22) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-129",
+    "ownerProof": "proof-131",
     "nodes": [
      {
-      "id": "node-3359",
+      "id": "node-3566",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3360",
+      "id": "node-3567",
       "typeKey": "dot",
       "x": 200,
       "y": 280,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -376,16 +340,13 @@
       }
      },
      {
-      "id": "node-3361",
+      "id": "node-3568",
       "typeKey": "dot",
       "x": 200,
       "y": 160,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -401,26 +362,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2226",
-      "fromNodeId": "node-3359",
+      "id": "wire-2357",
+      "fromNodeId": "node-3566",
       "fromPort": 0,
-      "toNodeId": "node-3360",
+      "toNodeId": "node-3567",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2227",
-      "fromNodeId": "node-3360",
+      "id": "wire-2358",
+      "fromNodeId": "node-3567",
       "fromPort": 0,
-      "toNodeId": "node-3361",
+      "toNodeId": "node-3568",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2228",
-      "fromNodeId": "node-3360",
+      "id": "wire-2359",
+      "fromNodeId": "node-3567",
       "fromPort": 1,
-      "toNodeId": "node-3361",
+      "toNodeId": "node-3568",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -429,25 +390,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-849",
+   "id": "doc-918",
    "data": {
     "name": "Copying is an isometry (8.22) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-129",
+    "ownerProof": "proof-131",
     "nodes": [
      {
-      "id": "node-3362",
+      "id": "node-3569",
       "typeKey": "identity",
       "x": 200,
       "y": 250,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -457,39 +415,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-850",
+   "id": "doc-919",
    "data": {
     "name": "Copy, then delete a copy = a wire (8.26) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-130",
+    "ownerProof": "proof-132",
     "nodes": [
      {
-      "id": "node-3363",
+      "id": "node-3570",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3364",
+      "id": "node-3571",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -503,16 +455,13 @@
       }
      },
      {
-      "id": "node-3365",
+      "id": "node-3572",
       "typeKey": "dot",
       "x": 240,
       "y": 170,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -525,18 +474,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2229",
-      "fromNodeId": "node-3363",
+      "id": "wire-2360",
+      "fromNodeId": "node-3570",
       "fromPort": 0,
-      "toNodeId": "node-3364",
+      "toNodeId": "node-3571",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2230",
-      "fromNodeId": "node-3364",
+      "id": "wire-2361",
+      "fromNodeId": "node-3571",
       "fromPort": 1,
-      "toNodeId": "node-3365",
+      "toNodeId": "node-3572",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -545,25 +494,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-851",
+   "id": "doc-920",
    "data": {
     "name": "Copy, then delete a copy = a wire (8.26) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-130",
+    "ownerProof": "proof-132",
     "nodes": [
      {
-      "id": "node-3366",
+      "id": "node-3573",
       "typeKey": "identity",
       "x": 200,
       "y": 250,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -573,25 +519,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-852",
+   "id": "doc-921",
    "data": {
     "name": "Two spiders fuse (8.42) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-131",
+    "ownerProof": "proof-133",
     "nodes": [
      {
-      "id": "node-3367",
+      "id": "node-3574",
       "typeKey": "dot",
       "x": 200,
       "y": 300,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -605,16 +548,13 @@
       }
      },
      {
-      "id": "node-3368",
+      "id": "node-3575",
       "typeKey": "dot",
       "x": 240,
       "y": 200,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -630,10 +570,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2231",
-      "fromNodeId": "node-3367",
+      "id": "wire-2362",
+      "fromNodeId": "node-3574",
       "fromPort": 1,
-      "toNodeId": "node-3368",
+      "toNodeId": "node-3575",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -642,25 +582,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-853",
+   "id": "doc-922",
    "data": {
     "name": "Two spiders fuse (8.42) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-131",
+    "ownerProof": "proof-133",
     "nodes": [
      {
-      "id": "node-3369",
+      "id": "node-3576",
       "typeKey": "dot",
       "x": 200,
       "y": 250,
       "label": "",
       "inputs": 1,
       "outputs": 3,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -680,19 +617,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-128",
+   "id": "proof-130",
    "data": {
     "name": "Copying a basis state (8.21)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-842",
+      "diagram": "doc-911",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-843",
+      "diagram": "doc-912",
       "relation": "=",
       "note": "copy: Σⱼ |jj⟩⟨j| applied to |i⟩ (8.21)",
       "source": null
@@ -704,13 +641,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-842",
+        "diagram": "doc-911",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-843",
+        "diagram": "doc-912",
         "relation": "=",
         "note": "copy: Σⱼ |jj⟩⟨j| applied to |i⟩ (8.21)",
         "source": null
@@ -726,19 +663,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-129",
+   "id": "proof-131",
    "data": {
     "name": "Copying is an isometry (8.22)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-848",
+      "diagram": "doc-917",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-849",
+      "diagram": "doc-918",
       "relation": "=",
       "note": "Fuse spiders: one spider with one input and one output is a wire (8.39)",
       "source": null
@@ -748,19 +685,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-130",
+   "id": "proof-132",
    "data": {
     "name": "Copy, then delete a copy = a wire (8.26)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-850",
+      "diagram": "doc-919",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-851",
+      "diagram": "doc-920",
       "relation": "=",
       "note": "Fuse spiders (8.42), then (8.39)",
       "source": null
@@ -770,19 +707,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-131",
+   "id": "proof-133",
    "data": {
     "name": "Two spiders fuse (8.42)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-852",
+      "diagram": "doc-921",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-853",
+      "diagram": "doc-922",
       "relation": "=",
       "note": "Fuse spiders (Thm 8.34)",
       "source": null
@@ -805,7 +742,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-836",
+       "docId": "doc-905",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -816,7 +753,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-836"
+       "docId": "doc-905"
       }
      }
     ]
@@ -825,7 +762,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-128",
+     "proofId": "proof-130",
      "selected": 1
     }
    }

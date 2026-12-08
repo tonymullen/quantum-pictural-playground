@@ -1,7 +1,7 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.4 Causal structure and non-signalling",
+ "name": "6.5 Causal structure and non-signalling",
  "description": "PQP §6.3.2: Dave’s shared state ρ, Aleks’ process Φ and Bob’s process Ψ on the V-shaped causal structure, with Aleks’ output discarded (6.61). Every box is a general quantum map.",
  "summary": {
   "circuits": 0,
@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-480",
+   "id": "doc-546",
    "data": {
     "name": "Bob’s view (6.61)",
     "tensorOrder": "big-endian",
@@ -21,16 +21,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1578",
+      "id": "node-1766",
       "typeKey": "state",
       "x": 200,
       "y": 370,
       "label": "ρ",
       "inputs": 0,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true,
@@ -44,46 +41,37 @@
       }
      },
      {
-      "id": "node-1579",
+      "id": "node-1767",
       "typeKey": "identity",
       "x": 90,
       "y": 330,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1580",
+      "id": "node-1768",
       "typeKey": "identity",
       "x": 310,
       "y": 330,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-1581",
+      "id": "node-1769",
       "typeKey": "morphism",
       "x": 130,
       "y": 240,
       "label": "Φ",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true,
@@ -99,16 +87,13 @@
       }
      },
      {
-      "id": "node-1582",
+      "id": "node-1770",
       "typeKey": "morphism",
       "x": 270,
       "y": 240,
       "label": "Ψ",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true,
@@ -124,30 +109,24 @@
       }
      },
      {
-      "id": "node-1583",
+      "id": "node-1771",
       "typeKey": "discard",
       "x": 130,
       "y": 150,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-1584",
+      "id": "node-1772",
       "typeKey": "identity",
       "x": 270,
       "y": 150,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -155,50 +134,50 @@
     ],
     "wires": [
      {
-      "id": "wire-1042",
-      "fromNodeId": "node-1579",
+      "id": "wire-1169",
+      "fromNodeId": "node-1767",
       "fromPort": 0,
-      "toNodeId": "node-1581",
+      "toNodeId": "node-1769",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1043",
-      "fromNodeId": "node-1578",
+      "id": "wire-1170",
+      "fromNodeId": "node-1766",
       "fromPort": 0,
-      "toNodeId": "node-1581",
+      "toNodeId": "node-1769",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1044",
-      "fromNodeId": "node-1578",
+      "id": "wire-1171",
+      "fromNodeId": "node-1766",
       "fromPort": 1,
-      "toNodeId": "node-1582",
+      "toNodeId": "node-1770",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1045",
-      "fromNodeId": "node-1580",
+      "id": "wire-1172",
+      "fromNodeId": "node-1768",
       "fromPort": 0,
-      "toNodeId": "node-1582",
+      "toNodeId": "node-1770",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1046",
-      "fromNodeId": "node-1581",
+      "id": "wire-1173",
+      "fromNodeId": "node-1769",
       "fromPort": 0,
-      "toNodeId": "node-1583",
+      "toNodeId": "node-1771",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1047",
-      "fromNodeId": "node-1582",
+      "id": "wire-1174",
+      "fromNodeId": "node-1770",
       "fromPort": 0,
-      "toNodeId": "node-1584",
+      "toNodeId": "node-1772",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -210,7 +189,7 @@
   "type": "leaf",
   "editorType": "Diagram Editor",
   "state": {
-   "docId": "doc-480",
+   "docId": "doc-546",
    "orientation": "pqp",
    "view": {
     "fitted": true

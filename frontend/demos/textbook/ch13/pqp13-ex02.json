@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-217",
+   "id": "circ-225",
    "data": {
     "name": "Half a Bell pair",
     "nQubits": 2,
@@ -33,7 +33,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-218",
+   "id": "circ-226",
    "data": {
     "name": "|0⟩",
     "nQubits": 1,
@@ -52,7 +52,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-219",
+   "id": "circ-227",
    "data": {
     "name": "|1⟩",
     "nQubits": 1,
@@ -71,53 +71,44 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1825",
+   "id": "doc-1937",
    "data": {
     "name": "Half a Bell pair · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-217",
+    "derivedFrom": "circ-225",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8227",
+      "id": "node-8559",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8228",
+      "id": "node-8560",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8229",
+      "id": "node-8561",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
       "label": "1/2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -136,39 +127,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1826",
+   "id": "doc-1938",
    "data": {
     "name": "|0⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-218",
+    "derivedFrom": "circ-226",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8230",
+      "id": "node-8562",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8231",
+      "id": "node-8563",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -187,39 +172,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1827",
+   "id": "doc-1939",
    "data": {
     "name": "|1⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-219",
+    "derivedFrom": "circ-227",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8232",
+      "id": "node-8564",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "π",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8233",
+      "id": "node-8565",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -256,14 +235,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-217"
+       "docId": "circ-225"
       }
      },
      {
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "circ-217",
+       "docId": "circ-225",
        "stateView": "density"
       }
      }

@@ -158,4 +158,6 @@
 .equation-premise-input + .equation-premise-input { width: 150px; }
 .equation-add-eq { max-width: 130px; }
 .equation-hyp-by { font-size: 11px; font-style: italic; margin: 0 4px; }
+.equation-keep { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 8px; max-width: 100%; min-width: 0; }
+.equation-keep > .circuit-dim { flex: none; white-space: nowrap; }
 .equation-so { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-basis: 100%; }

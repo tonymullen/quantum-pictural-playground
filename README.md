@@ -21,8 +21,8 @@ A live demo (front end only, no login) can be found
 ## Features
 
 ### The textbook
-- **Learning Quantum Picturalism** (`frontend/textbook/`, linked from the app bar as 📖 Textbook): a tutorial course following PQP chapter by chapter from Chapter 3, written for the Playground. Chapter 3 is done; the curriculum for the rest is in `docs/curriculum-outline.md`
-- **Chapters written**: 3 (Processes as diagrams), 4 (String diagrams) and 5 (Hilbert space from diagrams), each with demos, ten exercise starters with Submit checks, and hints. PQP citations were checked against the PDF, and every exercise was checked against what PQP actually states
+- **Learning Quantum Picturalism** (`frontend/textbook/`, linked from the app bar as 📖 Textbook): a tutorial course following PQP chapter by chapter, Chapters 3–13, written for the Playground. The plan it was built from is `docs/curriculum-outline.md`; what the later chapters still want from the app is `docs/textbook-gaps.md`
+- **Chapters written**: 3 (Processes as diagrams) to 13 (Quantum resources), each with demos, exercise starters with Submit checks, and hints. PQP citations were checked against the PDF, and every exercise was checked against what PQP actually states
 - **Figures are live**: drawn from the demo workbooks by the app's own drawing code. **Exercise statements** come from their starter workbooks, so the book and the app always agree; the book adds graded hints (no solutions)
 - **Two notations** boxes connect the pictures to Dirac notation (and later density matrices) term by term, each correspondence cited; every citation was checked against its source (`textbook/js/bib.js`, `textbook/references.html`)
 - **Exercise starters**: one workbook per exercise (Demos ▸ Textbook ▸ Chapter N ▸ Exercises), with an **Exercise Area** showing the task. A proof can be an exercise **goal**: its given first and last steps are locked, and it is solved when every step checks, the chain proves the goal's relation (= is not met by ≈), there are enough steps in between, and each step names its rule (a step that only redraws the one before — the same pieces, the same way up — needs none). An exercise asked two ways gets a goal proof for each, and a goal can ask for the method too: one of the student's own steps must contain given pieces (4.3 (a) has to go through the snake)
@@ -77,6 +77,7 @@ A live demo (front end only, no login) can be found
 - **Groups** — collapse a run of steps (a Grover diffusion, an oracle) into one labelled box to save space; expand it to edit it; put a control beside it to make it a controlled operation
 - **Copy and paste** gates (⌘C / ⌘X / ⌘V), within a circuit or into another
 - **Select gates, see their matrix** — click a gate, Shift-click more, or drag a box over several: the Numbers Editor shows the matrix of just those gates, on the qubits they touch
+- **Rotations of any angle** — **Ry(θ)** rotates about the Y axis by an angle set in the inspector: a multiple of π, a number of radians, or a symbol. It is real, so controlled it brings no phase: onto an environment in |0⟩ that is discarded, it gives a channel of chosen strength, such as amplitude damping with γ = sin²(θ/2)
 - **Measurement** — the meter measures a qubit; from then on its wire is classical (a double line), and only controls may sit on it, making their step classically controlled. Outputs can be discarded (⏚). A measuring circuit is a quantum process, so its PQP diagram is **doubled**: thick quantum wires, thin classical ones, white dots for measurements and classical controls — enough for teleportation, which the checker confirms is exactly a wire
 
 ![The GHZ circuit, its generated PQP diagram, and the Dirac expression, verified as equivalent](docs/images/ghz.png)
@@ -91,7 +92,7 @@ A live demo (front end only, no login) can be found
 - **Symbolic diagrams** (boxes f, states ψ, phases α, α+β, 2α−π/2 …) checked by random substitution — a pass is overwhelming evidence, a fail is a definite counterexample
 - **Assumptions** — "for causal Φ", "U unitary", "V an isometry": the checker samples values satisfying them (causality is linear, so a random causal map is a random point of exactly that set)
 - **Sums** Σᵢ over a basis, drawn as in PQP
-- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider — or **any selection that equals plain wires on its legs**, checked under the proof's assumptions: select V and V† with *V unitary* and one click cancels them, noted *remove identity (V unitary)*), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state**, **complementarity**. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
+- **One-click rewrites** — select spiders (or Hadamards) and the inspector offers the rules that apply: **spider fusion**, **remove identity** (a phase-free two-legged spider — or **any selection that equals plain wires on its legs**, checked under the proof's assumptions: select V and V† with *V unitary* and one click cancels them, noted *remove identity (V unitary)*), **remove identity box** (a Wire node joined to other boxes, PQP (3.4)), **H·H**, **colour change** (and back), **π-copy**, **copy a basis state** (an X-basis spider state through a Z spider, or a computational basis state or effect, 0, 1 or a summed index i, through a Z spider), **complementarity**; and in the doubled picture **fuse ⏚ into a spider** (⏚ on a leg of a quantum spider or a white dot leaves a white dot without that leg, PQP (8.70), Thm 8.72: a CNOT onto |0⟩, then ⏚, is decoherence) and **⏚ as a sum over a basis** (⏚ = Σᵢ doubled ⟨i|, (6.37), and back), enough to rewrite a Stinespring dilation into its Kraus form. In a proof the result becomes the next step, noted with the rule. Each is checked before it is kept; scalars are exact (added as a scalar node, so the step is `=`) when the diagram is numeric, and `≈` when symbols make the scalar unknown
 - **Rewrite by copy and paste** — ＋ Step, select the region to rewrite, Cmd+V the replacement (from any diagram or step): wires reconnect in order, and the step is checked
 - **Forms of proof** — besides a chain of equations, a proof can be:
   - **by contradiction**: suppose an equation (H₁), and reach one that cannot hold, a *premise* such as "the plain wire is not an effect followed by a state" (its symbols stand for any boxes), or two different numbers;
@@ -162,6 +163,7 @@ A live demo (front end only, no login) can be found
 ### Numbers
 - **A Numbers Editor** (any panel's editor menu) shows what a circuit, diagram — or the gates selected in a circuit, its shown bookmark π_n, the nodes selected in a diagram, or with a wire selected what is on that wire (everything that flows into it) — is in numbers: its matrix written out, exactly where it can be (H = 1/√2 · [[1, 1], [1, −1]]), or switched to a colour map (brightness = size, colour = phase; hover a cell for its value); a state as its **state vector or its density matrix** ρ = |ψ⟩⟨ψ| (a **State as** switch picks which; a mixed state has only ρ, unless ρ is pure — rank 1 — when its state vector is offered too), whether it is unitary or causal, its **density matrix** in the doubled picture (and the probabilities of its classical outcomes), and a **Bloch sphere** for one qubit (pure on the surface, mixed inside)
 
+- **A mix or superposition as a picture** — the Diagram Editor's menu also lists the Mix & Superpose documents (under *Mixes & superpositions*). Choosing one shows it as PQP writes it, read-only: each term's diagram with its weight, joined by + (or −). In a mixture, Σ pᵢ D̂ᵢ, every term is doubled: a pure term is drawn with its generators thick (f̄ ⊗ f), and one already in the doubled picture as it is. In a superposition, Σ cᵢ Dᵢ, the diagrams are added as they are. With *Record which term ran*, each term carries its classical label (⊗ 0, ⊗ 1, …). It follows its terms as they are edited
 - **An Amplitude Viewer** (its own editor) shows a state's amplitudes, switched between **Circles** and **List**. Circles is circle notation as in *Programming Quantum Computers*: a circle per basis state, filled area = probability, the line in it = phase (to the right for 0, anticlockwise) and its colour the phase, as in the colour map. The circles always form a full rectangle — 2ᵃ wide and 2ᵇ high — the one that best fits the panel, re-chosen as you resize it (8 in a wide panel are 8 × 1, in a tall one 2 × 4; 16 in a square one 4 × 4). List is a row per basis state — the Born-rule probabilities of measuring every qubit — the amplitude written out exactly (1/√2, i/2, …), a probability bar coloured by its phase, the probability and the phase (past 32 states the zero amplitudes are left out). A mixed state (after a measurement or a discard) has no phases, so it shows only the probabilities, in grey
 - **Part of a state, and measured branches** — in the Amplitude Viewer, the **Wires** chips pick which wires to show (shift-click: just that one). A part that is a state of its own is shown with its amplitudes (phases relative: a part has no global phase). A part entangled with the wires left out has no amplitudes of its own: it is drawn in grey, the probabilities of measuring just it, under an **Entangled with q1: …** note naming the fewest wires it is entangled with. With measured wires, **Split by outcome** (on by default) shows one panel per outcome, headed with its probability: each outcome leaves the other wires in a state of their own, with amplitudes again. Unsplit, the panel says it is mixed because of the measurement. Export stacks the panels under their headings
 - **Bookmarks π_n** — drag the **π** from the Circuit Editor's palette between two steps to mark the state there (π_n: after n steps; π₀ is the inputs). Click its tab to show that state in the Amplitude Viewer and the Numbers Editor, click again for the output; drag the tab to move it, off the circuit to remove it. A bookmark stays after the step it follows as steps are inserted or removed, and is saved with the circuit
@@ -385,6 +387,7 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 | Bookmark a state | Drag **π** from the palette between two steps: π_n is the state after n steps. Click its tab to show it in the Amplitude Viewer and the Numbers Editor (again: the output); drag the tab to move it, off the circuit to remove it |
 | Matrix of some gates | Select them with a Numbers Editor open: it shows the matrix of just those gates, on just the qubits they touch (a control or swap brings the rest of its step) |
 | Phase of Z(θ), X(θ) | Select the gate, type in the inspector's **Phase** field (π/8, −π/2, α, …; LaTeX such as `\pi/8` works too) |
+| Angle of Ry(θ) | Select the gate, type in the inspector's **Angle** field: π/3, 0.927 (radians), or a symbol such as θ |
 | Inputs / outputs | Pickers at each end of a wire: open, \|0⟩, \|1⟩, \|+⟩, \|−⟩ (outputs: post-selected effects, or ⏚ discard) |
 | Qubits | **＋ Qubit**; select a qubit label + 🗑 to remove |
 | View | Circuit (time →) or Algebraic (time ←) |
@@ -451,9 +454,9 @@ Symbols are matched by label and shape: the same `f` on both sides of a step is 
 
 The app bar shows the open workbook, where it is from, and **●** when it has unsaved changes. Closing the tab with unsaved changes asks first.
 
-**Demos:** *Getting started: the Bell state* (the same state as a circuit, its PQP diagram, a proof that it is a cup, and in Dirac notation), *Spider rules*, *Snake equations*, *Sliding round bends* (PQP Prop. 4.30 and the necklace), *Measurement and discarding* (the doubled picture), *Causality* (assumptions and Σᵢ: composing causal maps, measuring is causal), *GHZ state*, *Quantum teleportation* (measurement and classical control; the proof that it is a wire), *Pulling wires taut* (snakes, a box through a snake, the necklace in one pull, crossings that undo, and a tangle to pull yourself).
+**Demos:** *Getting started: the Bell state* (the same state as a circuit, its PQP diagram, a proof that it is a cup, and in Dirac notation), *Spider rules*, *Snake equations*, *Sliding round bends* (PQP Prop. 4.30 and the necklace), *Measurement and discarding* (the doubled picture), *Causality* (assumptions and Σᵢ: composing causal maps, measuring is causal), *GHZ state*, *Quantum teleportation* (measurement and classical control; the proof that it is a wire), *Stinespring dilation* (a channel as an ancilla, a unitary and ⏚: bit flip and dephasing, the bit flip also as a mixture of doubled unitaries, ½ Î + ½ X̂, its Kraus form verified against the dilation), *Pulling wires taut* (snakes, a box through a snake, the necklace in one pull, crossings that undo, and a tangle to pull yourself), *Kinds of proof* (one finished proof of each kind the Proof Editor checks).
 
-**Opening a workbook from a link:** `index.html?demo=spider-rules` opens a demo directly; `index.html?open=path/to/workbook.json` opens a workbook file served with the app (the browser tests use `tests/fixtures/classic-workbook.json`).
+**Opening a workbook from a link:** `index.html?demo=spider-rules` opens a demo directly; `index.html?open=path/to/workbook.json` opens a workbook file served with the app (for example `tests/fixtures/classic-workbook.json`, a workbook in an older format, for checking by hand that it still opens).
 
 ---
 
@@ -464,7 +467,7 @@ Two independent settings:
 | Setting | Where | Options | Changes the maths? |
 |---|---|---|---|
 | **View** — which way time flows | each Diagram Editor panel | PQP (↑), Top-down (↓), Circuit (→), Algebraic (←, as in Wood, Biamonte & Cory: reads like the formula) | No — drawing only |
-| **⊗ order** — which wire is the first tensor factor | each document (diagram or circuit) | Top wire first (Nielsen & Chuang, PQP) · Top wire last (Qiskit, Quirk); a Diagram Editor in a PQP view says *Left wire* | Yes — Dirac output and verification follow it |
+| **⊗ order** — which wire is the first tensor factor | each document (diagram or circuit) | Top wire first (Nielsen & Chuang, PQP) · Top wire last (Qiskit, Quirk); a Diagram Editor in a PQP view says *Left wire*. New circuits and diagrams start top (left) wire first, as in PQP | Yes — Dirac output and verification follow it |
 
 Documents are stored in the PQP frame; a view is a rotation/reflection of
 it, so changing the view can never change a diagram's meaning. The first wire
@@ -498,13 +501,12 @@ by port positioning, drawing, interpretation, and boundary ordering.
 
 | Document | Path |
 |---|---|
-| Architecture analysis | `docs/existing-architecture.md` |
 | Compute-location decision | `docs/decision-compute.md` |
 | Demo workbooks | `frontend/demos/` — regenerate with `node frontend/tools/build-demos.mjs` (every demo proof must check; every exercise goal must be true) |
-| Textbook curriculum | `docs/curriculum-outline.md` |
+| Textbook plan | `docs/curriculum-outline.md` (the plan the book was built from) |
+| What the textbook still wants from the app | `docs/textbook-gaps.md` |
+| Which app features the textbook uses | `docs/feature-coverage.md` (generated: `node frontend/tools/feature-coverage.mjs`) |
 | Tentative to-do list | `docs/todo.md` |
-| Component-decomposition fix | `docs/fix-disconnected-components.md` |
-| Shape/scalar/direction fix | `docs/fix-bra-ket-shape-scalar.md` |
 
 ---
 

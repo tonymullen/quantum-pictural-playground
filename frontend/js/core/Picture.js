@@ -47,7 +47,7 @@ function boundary(doc) {
     for (const dir of ['in', 'out']) {
       for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
         if (wired.has(`${n.id}:${dir}:${i}`)) continue;
-        const pos = dir === 'in' ? n.getInputPort(i) : n.getOutputPort(i);
+        const pos = n.port(dir, i);
         open[dir].push({ id: n.id, dir, i, x: pos.x, y: pos.y, k: order.indexOf(n.id) });
       }
     }

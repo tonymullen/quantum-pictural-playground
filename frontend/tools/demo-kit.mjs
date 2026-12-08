@@ -14,6 +14,7 @@ import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import Tensor from '../js/core/Tensor.js';
 import { pullTautChecked } from '../js/editors/DiagramEditor/PullTaut.js';
+import { rulesFor, applyRewrite } from '../js/editors/DiagramEditor/Rewrites.js';
 
 /* ---------------- Helpers ---------------- */
 
@@ -30,6 +31,24 @@ export const wire = (doc, a, ap, b, bp) => doc.wires.push(new DiagramWire(a.id, 
 export const scalar = (doc, value, label, x = 340, y = 520) =>
   add(doc, NT.SCALAR, x, y, { label, tensor: new Tensor(1, 1, [[value, 0]]) });
 export const R2 = Math.SQRT1_2;
+
+/* Little pieces the chapters draw with */
+/** A doubled (thick) node: PQP's f̂ = f̄ ⊗ f. */
+export const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
+/** A white dot whose legs are each quantum ('q', thick) or classical ('c', thin). */
+export const dot = (d, x, y, ins, outs) => {
+  const n = add(d, NT.DOT, x, y, { i: ins.length, o: outs.length });
+  n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
+  return n;
+};
+/** ⏚ */
+export const disc = (d, x, y) => add(d, NT.DISCARD, x, y);
+/** A plain wire piece (an input or output leg). */
+export const inWire = (d, x, y) => add(d, NT.IDENTITY, x, y);
+/** A number. */
+export const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
+/** A matrix from rows of numbers or [re, im] pairs. */
+export const mat = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
 
 export function circuit(name, n, cells, inputs) {
   const c = DocumentStore.add(new CircuitDocument(name, n));
@@ -67,6 +86,36 @@ export function proof(name, steps, assumptions = {}, { mayFail = false } = {}) {
   if (r.status !== 'ok' && r.status !== 'empty' && !mayFail) {
     throw new Error(`Demo proof "${name}" does not check at step ${r.firstBad}: ${r.results[r.firstBad].hint}`);
   }
+  return p;
+}
+
+/**
+ * A proof made the way a student makes one in the Proof Editor: each step is
+ * the step before, copied, with one of the Playground's rewrites applied
+ * (recorded as its ops, so the step says what made it).
+ *   start: a diagram document (copied in) or a builder d => …
+ *   moves: [{ rule, pick: d => nodes the rewrite is applied to, note? }]
+ */
+export function rewriteProof(name, start, moves, assumptions = {}) {
+  const p = DocumentStore.add(new ProofDocument(name));
+  p.assumptions = { ...assumptions };
+  if (typeof start === 'function') { p.addEmptyStep(); start(p.steps[0].diagram); } else p.insertDiagram(start);
+  for (const mv of moves) {
+    const at = p.duplicateStep(p.steps.length - 1), d = p.steps[at].diagram, keys = [...d.nodes.keys()];
+    const ids = mv.pick(d).map(n => n.id);
+    const rule = rulesFor(d, ids).find(r => r.id === mv.rule);
+    if (!rule) throw new Error(`Demo proof "${name}": ${mv.rule} does not apply at step ${at + 1}`);
+    const res = applyRewrite(d, rule);
+    if (!res.ok) throw new Error(`Demo proof "${name}": ${mv.rule} at step ${at + 1}: ${res.why}`);
+    p.steps[at].relation = res.relation;
+    p.steps[at].ops = [{ op: 'rewrite', rule: mv.rule, sel: ids.map(id => keys.indexOf(id)) }];
+    p.steps[at].note = mv.note || (rule.name[0].toLowerCase() + rule.name.slice(1) + (res.scalar ? ` (× ${res.scalar})` : ''));
+    for (const n of d.nodes.values()) n.selected = false;
+    d._undoStack = [];
+  }
+  p._undoStack = [];
+  const r = p.checkAll();
+  if (r.status !== 'ok') throw new Error(`Demo proof "${name}" does not check at step ${r.firstBad}: ${r.results[r.firstBad].hint}`);
   return p;
 }
 

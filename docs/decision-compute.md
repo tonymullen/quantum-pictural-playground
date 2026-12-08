@@ -109,11 +109,8 @@ via pure JS.
 
 ---
 
-## Spike file locations
+## Spike files
 
-| Artifact | Path |
-|---|---|
-| This decision record | `docs/decision-compute.md` |
-| Spike A1: math.js | `spikes/phase0/spike-a-pure-js.html` |
-| Spike A2: custom tensor | `spikes/phase0/spike-a-custom-tensor.html` |
-| Spike B: Pyodide+PyZX | `spikes/phase0/spike-b-pyodide.html` |
+The three spikes (A1: math.js, A2: a custom tensor, B: Pyodide + PyZX) were in `spikes/phase0/`. The decision is
+settled (the app computes in pure JS with its own `frontend/js/core/Tensor.js`), so they were removed on 2026-12-07;
+they are in the git history.

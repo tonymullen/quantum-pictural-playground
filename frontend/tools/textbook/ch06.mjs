@@ -9,15 +9,14 @@
  * is doubled (|λ|²).
  */
 import {
-  add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, DocumentStore, NT, Tensor,
+  add, wire, proof, richProof, rewriteProof, diagram, circuit, leaf, split, withExercise, DocumentStore, NT, Tensor, derivedDiagram,
+  T, mat, disc,
 } from '../demo-kit.mjs';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
 import * as KG from '../../js/core/KnownGates.js';
 
 /* ---------------- Little diagrams ---------------- */
 
-/** A doubled (thick) node. */
-const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
 /** A general quantum map Φ: a thick box whose legs are each quantum ('q') or classical ('c'). */
 const proc = (d, x, y, label, ins, outs) => {
   const n = add(d, NT.MORPHISM, x, y, { label, i: ins.length, o: outs.length });
@@ -31,9 +30,7 @@ const procState = (d, x, y, label, n = 1) => {
   s.thick = true; s.process = true; s.legThick = { in: [], out: Array(n).fill(true) };
   return s;
 };
-const disc = (d, x, y) => add(d, NT.DISCARD, x, y);
 const thickWire = (d, x = 200, y = 220) => T(d, NT.IDENTITY, x, y);
-const mat = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
 
 /** Û with its output discarded, on an input wire (Thm 6.56, 1). */
 const discardedBox = (label, tensor) => d => {
@@ -91,6 +88,11 @@ const teleportStart = name => {
 /* ---------------- Demos ---------------- */
 
 const demos = [];
+
+/** Amplitude damping with γ = ¼, in Dirac notation: K₀ = |0⟩⟨0| + (√3/2)|1⟩⟨1|, K₁ = ½|0⟩⟨1|. */
+const AD_K0 = '(|0\\rangle\\langle 0| + \\frac{\\sqrt{3}}{2}|1\\rangle\\langle 1|)';
+const AD_K1 = '(\\frac{1}{2}|0\\rangle\\langle 1|)';
+const AD_FORMULA = `\\rho \\mapsto ${AD_K0} \\rho ${AD_K0} + ${AD_K1} \\rho (\\frac{1}{2}|1\\rangle\\langle 0|)`;
 
 demos.push({
   id: 'pqp06-tour',
@@ -167,10 +169,11 @@ demos.push({
   anchor: 'sec-6-2-7',
   name: '6.3 Kraus, Stinespring and mixing',
   description: 'PQP §6.2.6–6.2.7: the dephasing channel ρ ↦ ½ρ + ½ZρZ two ways — as a mix of “do nothing” and Z in the '
-    + 'Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), and as a unitary on the qubit and an environment '
-    + 'qubit that is then discarded (Stinespring, Cor. 6.63). The Numbers Editor and the Dirac editor show they agree.',
-  features: ['mix-editor', 'mix-mode-mix', 'mix-live-terms', 'mix-result', 'mix-open-views', 'circuit-inputs', 'circuit-control',
-    'circuit-outputs', 'gate-z', 'numbers-process', 'dirac-familiar-pqp'],
+    + 'Mix & Superpose Editor (a Kraus decomposition, Thm 6.66), drawn as PQP draws it, ½ Î + ½ Ẑ, in the Diagram Editor '
+    + 'beside it; and as a unitary on the qubit and an environment qubit that is then discarded (Stinespring, Cor. 6.63), '
+    + 'with its doubled diagram. The Numbers Editor and the Dirac editor show they agree.',
+  features: ['mix-editor', 'mix-mode-mix', 'mix-live-terms', 'mix-result', 'mix-open-views', 'mix-picture', 'circuit-inputs', 'circuit-control',
+    'circuit-outputs', 'gate-z', 'numbers-process', 'dirac-familiar-pqp', 'link-circuit-diagram'],
   build() {
     const st = circuit('Dephasing, as Stinespring', 2, [[0, 1, 'ctrl'], [0, 0, 'Z']], ['open', '+']);
     st.setOutput(1, 'discard'); st._undoStack = [];
@@ -179,15 +182,68 @@ demos.push({
     const s = DocumentStore.add(new SumDocument('Dephasing, as a mix'));
     s.mode = 'mix'; s.addTerm(id.id, '1/2'); s.addTerm(z.id, '1/2'); s._undoStack = [];
     return split('horizontal', 0.5,
-      split('vertical', 0.5, leaf('Mix & Superpose Editor', { docId: s.id }), leaf('Numbers Editor', { docId: s.id })),
-      split('vertical', 0.45, leaf('Circuit Editor', { docId: st.id }), leaf('Dirac Formula Editor', { docId: st.id })));
+      split('vertical', 0.36, leaf('Mix & Superpose Editor', { docId: s.id }),
+        split('vertical', 0.55, leaf('Diagram Editor', { docId: s.id, orientation: 'pqp', view: { fitted: true } }), leaf('Numbers Editor', { docId: s.id }))),
+      split('vertical', 0.42, leaf('Circuit Editor', { docId: st.id }),
+        split('vertical', 0.45, leaf('Diagram Editor', { docId: derivedDiagram(st).id, orientation: 'pqp', view: { fitted: true } }),
+          leaf('Dirac Formula Editor', { docId: st.id }))));
+  },
+});
+
+/** The dephasing dilation: a CNOT copies the qubit's basis value onto an environment in |0⟩, which is discarded. */
+const dephasingDilation = name => {
+  const c = circuit(name, 2, [[0, 0, 'ctrl'], [0, 1, 'X']], ['open', '0']);
+  c.setOutput(1, 'discard'); c._undoStack = [];
+  return c;
+};
+/** Amplitude damping with γ = sin²(θ/2): q0 controls R_y(θ) on an environment in |0⟩, which hands the excitation back. */
+const dampingCircuit = (name, theta) => {
+  const c = circuit(name, 2, [[0, 0, 'ctrl'], [0, 1, 'RY', theta], [1, 1, 'ctrl'], [1, 0, 'X']], ['open', '0']);
+  c.setOutput(1, 'discard'); c._undoStack = [];
+  return c;
+};
+const nodesOf = (d, key) => [...d.nodes.values()].filter(n => n.type.key === key);
+/** The first two steps of every proof about the dephasing dilation: |0⟩ fuses into the CNOT's X spider, which is then a wire. */
+const fuseEnvironment = [
+  { rule: 'fuse', pick: d => nodesOf(d, 'x-spider'), note: 'fuse spiders: the environment’s |0⟩ joins the CNOT’s X spider' },
+  { rule: 'identity', pick: d => nodesOf(d, 'x-spider'), note: 'remove identity: a phase-free X spider with two legs is a wire' },
+];
+export { dephasingDilation, fuseEnvironment, nodesOf };
+
+demos.push({
+  id: 'pqp06-dilation',
+  anchor: 'sec-6-2-7',
+  name: '6.4 Dilations, proved, and of any strength',
+  description: 'PQP §6.2.6–6.2.7: the proof, rule by rule, that a dilation is a Kraus decomposition. The dephasing '
+    + 'dilation (a CNOT onto an environment in |0⟩, discarded) becomes Σᵢ î ∘ î†: ⏚ is a sum of doubled basis effects (6.37), '
+    + 'and each copies through the CNOT’s spider. Its Kraus operators are |0⟩⟨0| and |1⟩⟨1|, while demo 6.3 writes the same '
+    + 'channel with I/√2 and Z/√2: a Kraus decomposition is not unique. Beside it, a channel of chosen strength: amplitude '
+    + 'damping, where q0 controls R_y(θ) on the environment (γ = sin²(θ/2); θ = π/3 gives γ = ¼). Change the angle in the '
+    + 'Circuit Editor’s inspector and the Numbers Editor follows.',
+  features: ['proof-check', 'proof-rule-note', 'rule-fuse', 'rule-identity', 'rule-discard-sum', 'rule-copy', 'diagram-sum-over',
+    'diagram-thick', 'node-discard', 'link-circuit-diagram', 'circuit-inputs', 'circuit-control', 'circuit-outputs', 'gate-ry',
+    'numbers-process', 'dirac-familiar-pqp', 'dirac-verify'],
+  build() {
+    const deph = dephasingDilation('Dephasing, as a dilation');
+    const p = rewriteProof('The dephasing dilation is a Kraus form', derivedDiagram(deph), [
+      ...fuseEnvironment,
+      { rule: 'discard-sum', pick: d => nodesOf(d, 'discard') },
+      { rule: 'copy', pick: d => [...nodesOf(d, 'z-spider'), ...nodesOf(d, 'effect')],
+        note: 'copy state: doubled ⟨i| copies through the Z spider, giving Σᵢ î ∘ î†, the Kraus form with Kᵢ = |i⟩⟨i|' },
+    ]);
+    const ad = dampingCircuit('Amplitude damping', 'π/3');
+    return split('horizontal', 0.5,
+      leaf('Proof Editor', { proofId: p.id, selected: 4 }),
+      split('vertical', 0.4, leaf('Circuit Editor', { docId: ad.id }),
+        split('vertical', 0.5, leaf('Numbers Editor', { docId: ad.id }),
+          leaf('Dirac Formula Editor', { docId: ad.id, notation: 'familiar', text: AD_FORMULA, authored: true }))));
   },
 });
 
 demos.push({
   id: 'pqp06-relativity',
   anchor: 'sec-6-3',
-  name: '6.4 Causal structure and non-signalling',
+  name: '6.5 Causal structure and non-signalling',
   description: 'PQP §6.3.2: Dave’s shared state ρ, Aleks’ process Φ and Bob’s process Ψ on the V-shaped causal '
     + 'structure, with Aleks’ output discarded (6.61). Every box is a general quantum map.',
   features: ['diagram-thick', 'diagram-process-kind', 'node-discard'],
@@ -200,7 +256,7 @@ demos.push({
 demos.push({
   id: 'pqp06-processes',
   anchor: 'sec-6-4',
-  name: '6.5 Non-deterministic processes',
+  name: '6.6 Non-deterministic processes',
   description: 'PQP §6.4: the doubled basis effects, summed, are the discard, so they form a quantum process — an ONB '
     + 'measurement (Prop. 6.93); and a circuit that measures one half of a Bell pair, whose two branches the Numbers '
     + 'Editor shows with their probabilities (6.65).',
@@ -666,6 +722,54 @@ exercises.push({
     return withExercise(split('vertical', 0.5,
       leaf('Circuit Editor', { docId: t.id }),
       split('horizontal', 0.5, leaf('Dirac Formula Editor', { docId: t.id, autoGenerate: false }), leaf('Numbers Editor', { docId: t.id }))));
+  },
+});
+
+exercises.push({
+  title: 'Amplitude damping',
+  level: 3,
+  summary: 'Build the amplitude-damping channel with γ = ¼ from an environment qubit and a controlled R_y(θ); find θ and its Kraus operators.',
+  statement: 'An excited atom (|1⟩) can drop to its ground state (|0⟩) by giving its energy to the environment. With probability γ '
+    + 'it decays, and |0⟩ stays |0⟩. This is the **amplitude-damping channel**, a standard example in the familiar notation '
+    + '(Nielsen and Chuang §8.3.5). Its Stinespring dilation (PQP Cor. 6.63) starts the environment in |0⟩: if the qubit is |1⟩, '
+    + 'the environment is rotated so that it holds the excitation with probability γ, and then it hands it back.\n\n'
+    + '- (a) In the circuit **Amplitude damping**, q0 is the atom and q1 the environment, which starts in |0⟩ and is discarded. '
+    + 'Add a controlled **Ry(θ)** (q0 controls, q1 is the target) and choose θ so that γ = ¼. Then add a CNOT from q1 to q0: '
+    + 'when the environment took the excitation, the atom gives it up. Set the angle in the inspector.\n'
+    + '- (b) In the Dirac Formula Editor, write the channel in the Familiar form $\\rho \\mapsto K_0 \\rho K_0^\\dagger + K_1 \\rho K_1^\\dagger$ '
+    + 'with the two Kraus operators written out, and Verify it.\n'
+    + '- (c) Answer the questions below.',
+  done: 'The circuit is amplitude damping with γ = ¼, your formula verifies, and the questions are answered.',
+  features: ['circuit-place-gates', 'circuit-control', 'circuit-outputs', 'circuit-inputs', 'gate-ry', 'gate-x', 'dirac-input', 'dirac-verify',
+    'dirac-familiar-pqp', 'numbers-process', 'exercise-choice'],
+  checks: [
+    { kind: 'diagram', doc: 'Amplitude damping', equals: AD_FORMULA, label: '(a) “Amplitude damping” is the channel with γ = ¼' },
+    { kind: 'formula', doc: 'Amplitude damping', label: '(b) A formula of yours for “Amplitude damping” verifies' },
+    { kind: 'choice', id: 'theta', label: '(c) The angle',
+      question: 'Which θ gives γ = ¼?',
+      options: ['θ = π/4', 'θ = π/3', 'θ = π/6', 'θ = π/2'],
+      answer: 1,
+      explain: 'R_y(θ)|0⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩, so the excitation moves with probability γ = sin²(θ/2); sin²(π/6) = ¼.',
+      why: ['sin²(π/8) ≈ 0.15, not ¼.', null, 'sin²(π/12) ≈ 0.07: the angle in R_y(θ) is halved.', 'sin²(π/4) = ½: that is γ = ½.'] },
+    { kind: 'choice', id: 'why-ry', label: '(c) Why R_y and not X(θ)',
+      question: 'Why does the dilation use a controlled R_y(θ) rather than a controlled X(θ)?',
+      options: [
+        'X(θ) cannot be controlled',
+        'X(θ) = e^{iθ/2}R_x(θ): controlled, the phase e^{iθ/2} lands on the atom’s |1⟩, so the channel would also turn its phase',
+        'They give the same channel',
+        'R_y(θ) is unitary and X(θ) is not',
+      ],
+      answer: 1,
+      explain: 'An uncontrolled X(θ) on the environment only changes a phase that is discarded with it. Controlled, that phase becomes a relative phase between the atom’s |0⟩ and |1⟩: the channel would be amplitude damping followed by a Z rotation. R_y(θ) is real, so it brings no phase.',
+      why: ['Any gate can be controlled in the Circuit Editor: try it.', null, 'Try it: the Numbers Editor shows complex entries off the diagonal.', 'Both are unitary.'] },
+  ],
+  ungraded: [],
+  build() {
+    const c = circuit('Amplitude damping', 2, [], ['open', '0']);
+    c.setOutput(1, 'discard'); c._undoStack = [];
+    return withExercise(split('vertical', 0.45,
+      leaf('Circuit Editor', { docId: c.id }),
+      split('horizontal', 0.5, leaf('Dirac Formula Editor', { docId: c.id, autoGenerate: false }), leaf('Numbers Editor', { docId: c.id }))));
   },
 });
 

@@ -18,6 +18,7 @@
 import {
   add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT,
   DocumentStore, DiagramDocument, derivedDiagram,
+  dot, inWire,
 } from '../demo-kit.mjs';
 import ProofDocument from '../../js/editors/EquationEditor/ProofDocument.js';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
@@ -29,15 +30,8 @@ const sp = (d, type, x, y, label = '', i = 1, o = 1) => add(d, type, x, y, { lab
 const Z = (d, x, y, label, i, o) => sp(d, NT.Z_SPIDER, x, y, label, i, o);
 const X = (d, x, y, label, i, o) => sp(d, NT.X_SPIDER, x, y, label, i, o);
 const H = (d, x, y) => add(d, NT.HADAMARD, x, y);
-const inWire = (d, x, y) => add(d, NT.IDENTITY, x, y);
 const num = (d, label, x = 340, y = 230) => add(d, NT.SCALAR, x, y, { label });
 const thick = n => { n.thick = true; return n; };
-/** A white dot (classical spider) with thick (quantum) or thin (classical) legs: 'q' / 'c'. */
-const dot = (d, x, y, ins, outs) => {
-  const n = add(d, NT.DOT, x, y, { i: ins.length, o: outs.length });
-  n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
-  return n;
-};
 /** A column of one-in one-out pieces on one wire, from the bottom; makers are (d, x, y) => node. */
 const column = (makers, x = 200, y0 = 360, dy = 80) => d => {
   let prev = inWire(d, x, y0);

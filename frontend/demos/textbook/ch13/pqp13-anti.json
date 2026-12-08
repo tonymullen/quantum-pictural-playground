@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1803",
+   "id": "doc-1915",
    "data": {
     "name": "Anti-spiders",
     "tensorOrder": "big-endian",
@@ -21,16 +21,13 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8170",
+      "id": "node-8502",
       "typeKey": "state",
       "x": 80,
       "y": 300,
       "label": "A",
       "inputs": 0,
       "outputs": 3,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 8,
        "cols": 1,
@@ -72,16 +69,13 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8171",
+      "id": "node-8503",
       "typeKey": "morphism",
       "x": 180,
       "y": 300,
       "label": "A",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 4,
        "cols": 2,
@@ -123,16 +117,13 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8172",
+      "id": "node-8504",
       "typeKey": "morphism",
       "x": 280,
       "y": 300,
       "label": "A",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 2,
        "cols": 4,
@@ -174,16 +165,13 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8173",
+      "id": "node-8505",
       "typeKey": "state",
       "x": 380,
       "y": 300,
       "label": "A",
       "inputs": 0,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 4,
        "cols": 1,
@@ -214,79 +202,70 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1804",
+   "id": "doc-1916",
    "data": {
     "name": "A spider loop is a wire (13.41) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-314",
+    "ownerProof": "proof-318",
     "nodes": [
      {
-      "id": "node-8174",
+      "id": "node-8506",
       "typeKey": "identity",
       "x": 200,
       "y": 400,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8175",
+      "id": "node-8507",
       "typeKey": "z-spider",
       "x": 200,
       "y": 310,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8176",
+      "id": "node-8508",
       "typeKey": "z-spider",
       "x": 200,
       "y": 170,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-5799",
-      "fromNodeId": "node-8174",
+      "id": "wire-6017",
+      "fromNodeId": "node-8506",
       "fromPort": 0,
-      "toNodeId": "node-8175",
+      "toNodeId": "node-8507",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5800",
-      "fromNodeId": "node-8175",
+      "id": "wire-6018",
+      "fromNodeId": "node-8507",
       "fromPort": 0,
-      "toNodeId": "node-8176",
+      "toNodeId": "node-8508",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5801",
-      "fromNodeId": "node-8175",
+      "id": "wire-6019",
+      "fromNodeId": "node-8507",
       "fromPort": 1,
-      "toNodeId": "node-8176",
+      "toNodeId": "node-8508",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -295,25 +274,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1805",
+   "id": "doc-1917",
    "data": {
     "name": "A spider loop is a wire (13.41) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-314",
+    "ownerProof": "proof-318",
     "nodes": [
      {
-      "id": "node-8177",
+      "id": "node-8509",
       "typeKey": "identity",
       "x": 200,
       "y": 260,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -323,39 +299,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1806",
+   "id": "doc-1918",
    "data": {
     "name": "Anti-spiders fuse (13.38) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-315",
+    "ownerProof": "proof-319",
     "nodes": [
      {
-      "id": "node-8178",
+      "id": "node-8510",
       "typeKey": "identity",
       "x": 200,
       "y": 400,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8179",
+      "id": "node-8511",
       "typeKey": "morphism",
       "x": 200,
       "y": 310,
       "label": "A",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 4,
        "cols": 2,
@@ -397,16 +367,13 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8180",
+      "id": "node-8512",
       "typeKey": "morphism",
       "x": 250,
       "y": 190,
       "label": "A",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 4,
        "cols": 2,
@@ -450,18 +417,18 @@
     ],
     "wires": [
      {
-      "id": "wire-5802",
-      "fromNodeId": "node-8178",
+      "id": "wire-6020",
+      "fromNodeId": "node-8510",
       "fromPort": 0,
-      "toNodeId": "node-8179",
+      "toNodeId": "node-8511",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5803",
-      "fromNodeId": "node-8179",
+      "id": "wire-6021",
+      "fromNodeId": "node-8511",
       "fromPort": 1,
-      "toNodeId": "node-8180",
+      "toNodeId": "node-8512",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -470,39 +437,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1807",
+   "id": "doc-1919",
    "data": {
     "name": "Anti-spiders fuse (13.38) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-315",
+    "ownerProof": "proof-319",
     "nodes": [
      {
-      "id": "node-8181",
+      "id": "node-8513",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8182",
+      "id": "node-8514",
       "typeKey": "morphism",
       "x": 200,
       "y": 250,
       "label": "A",
       "inputs": 1,
       "outputs": 3,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 8,
        "cols": 2,
@@ -578,10 +539,10 @@
     ],
     "wires": [
      {
-      "id": "wire-5804",
-      "fromNodeId": "node-8181",
+      "id": "wire-6022",
+      "fromNodeId": "node-8513",
       "fromPort": 0,
-      "toNodeId": "node-8182",
+      "toNodeId": "node-8514",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -590,39 +551,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1808",
+   "id": "doc-1920",
    "data": {
     "name": "The anti-spider snake (13.39) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-316",
+    "ownerProof": "proof-320",
     "nodes": [
      {
-      "id": "node-8183",
+      "id": "node-8515",
       "typeKey": "identity",
       "x": 140,
       "y": 400,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-8184",
+      "id": "node-8516",
       "typeKey": "state",
       "x": 240,
       "y": 320,
       "label": "A",
       "inputs": 0,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 4,
        "cols": 1,
@@ -648,16 +603,13 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8185",
+      "id": "node-8517",
       "typeKey": "effect",
       "x": 170,
       "y": 160,
       "label": "A",
       "inputs": 2,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 4,
@@ -685,18 +637,18 @@
     ],
     "wires": [
      {
-      "id": "wire-5805",
-      "fromNodeId": "node-8183",
+      "id": "wire-6023",
+      "fromNodeId": "node-8515",
       "fromPort": 0,
-      "toNodeId": "node-8185",
+      "toNodeId": "node-8517",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5806",
-      "fromNodeId": "node-8184",
+      "id": "wire-6024",
+      "fromNodeId": "node-8516",
       "fromPort": 0,
-      "toNodeId": "node-8185",
+      "toNodeId": "node-8517",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -705,25 +657,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1809",
+   "id": "doc-1921",
    "data": {
     "name": "The anti-spider snake (13.39) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-316",
+    "ownerProof": "proof-320",
     "nodes": [
      {
-      "id": "node-8186",
+      "id": "node-8518",
       "typeKey": "identity",
       "x": 200,
       "y": 260,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -733,19 +682,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-314",
+   "id": "proof-318",
    "data": {
     "name": "A spider loop is a wire (13.41)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1804",
+      "diagram": "doc-1916",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1805",
+      "diagram": "doc-1917",
       "relation": "=",
       "note": "spider fusion, then a phase-free spider with one leg in and one out is a wire",
       "source": null
@@ -755,19 +704,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-315",
+   "id": "proof-319",
    "data": {
     "name": "Anti-spiders fuse (13.38)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1806",
+      "diagram": "doc-1918",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1807",
+      "diagram": "doc-1919",
       "relation": "=",
       "note": "fusion along one wire (PQP (13.38))",
       "source": null
@@ -777,19 +726,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-316",
+   "id": "proof-320",
    "data": {
     "name": "The anti-spider snake (13.39)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1808",
+      "diagram": "doc-1920",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1809",
+      "diagram": "doc-1921",
       "relation": "=",
       "note": "the anti-spider cup and cap are a snake: yanking (PQP (13.39))",
       "source": null
@@ -812,7 +761,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-1803",
+       "docId": "doc-1915",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -823,7 +772,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-1803"
+       "docId": "doc-1915"
       }
      }
     ]
@@ -832,7 +781,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-315",
+     "proofId": "proof-319",
      "selected": 1
     }
    }

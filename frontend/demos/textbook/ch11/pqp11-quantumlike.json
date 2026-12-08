@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1596",
+   "id": "doc-1708",
    "data": {
     "name": "A red spider, 1 in, 2 out",
     "tensorOrder": "big-endian",
@@ -21,40 +21,34 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-6304",
+      "id": "node-6636",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6305",
+      "id": "node-6637",
       "typeKey": "x-spider",
       "x": 200,
       "y": 220,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-4287",
-      "fromNodeId": "node-6304",
+      "id": "wire-4505",
+      "fromNodeId": "node-6636",
       "fromPort": 0,
-      "toNodeId": "node-6305",
+      "toNodeId": "node-6637",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -63,71 +57,62 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1597",
+   "id": "doc-1709",
    "data": {
     "name": "π/2 + π/2 = π step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-282",
+    "ownerProof": "proof-286",
     "nodes": [
      {
-      "id": "node-6306",
+      "id": "node-6638",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6307",
+      "id": "node-6639",
       "typeKey": "x-spider",
       "x": 200,
       "y": 310,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6308",
+      "id": "node-6640",
       "typeKey": "x-spider",
       "x": 200,
       "y": 245,
       "label": "π/2",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-4288",
-      "fromNodeId": "node-6306",
+      "id": "wire-4506",
+      "fromNodeId": "node-6638",
       "fromPort": 0,
-      "toNodeId": "node-6307",
+      "toNodeId": "node-6639",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4289",
-      "fromNodeId": "node-6307",
+      "id": "wire-4507",
+      "fromNodeId": "node-6639",
       "fromPort": 0,
-      "toNodeId": "node-6308",
+      "toNodeId": "node-6640",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -136,49 +121,43 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1598",
+   "id": "doc-1710",
    "data": {
     "name": "π/2 + π/2 = π step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-282",
+    "ownerProof": "proof-286",
     "nodes": [
      {
-      "id": "node-6309",
+      "id": "node-6641",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6310",
+      "id": "node-6642",
       "typeKey": "x-spider",
       "x": 200,
       "y": 310,
       "label": "π",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-4290",
-      "fromNodeId": "node-6309",
+      "id": "wire-4508",
+      "fromNodeId": "node-6641",
       "fromPort": 0,
-      "toNodeId": "node-6310",
+      "toNodeId": "node-6642",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -187,19 +166,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-282",
+   "id": "proof-286",
    "data": {
     "name": "π/2 + π/2 = π",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1597",
+      "diagram": "doc-1709",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1598",
+      "diagram": "doc-1710",
       "relation": "=",
       "note": "Fuse spiders",
       "source": null
@@ -217,7 +196,7 @@
     "type": "leaf",
     "editorType": "Diagram Editor",
     "state": {
-     "docId": "doc-1596",
+     "docId": "doc-1708",
      "orientation": "pqp",
      "view": {
       "fitted": true
@@ -228,7 +207,7 @@
     "type": "leaf",
     "editorType": "Numbers Editor",
     "state": {
-     "docId": "doc-1596"
+     "docId": "doc-1708"
     }
    }
   ]

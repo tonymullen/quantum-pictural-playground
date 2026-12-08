@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-179",
+   "id": "circ-187",
    "data": {
     "name": "H from phases",
     "nQubits": 2,
@@ -33,70 +33,58 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1735",
+   "id": "doc-1847",
    "data": {
     "name": "H from phases · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-179",
+    "derivedFrom": "circ-187",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-7628",
+      "id": "node-7960",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7629",
+      "id": "node-7961",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7630",
+      "id": "node-7962",
       "typeKey": "discard",
       "x": 230,
       "y": 440,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7631",
+      "id": "node-7963",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -113,10 +101,10 @@
     ],
     "wires": [
      {
-      "id": "wire-5455",
-      "fromNodeId": "node-7629",
+      "id": "wire-5673",
+      "fromNodeId": "node-7961",
       "fromPort": 0,
-      "toNodeId": "node-7630",
+      "toNodeId": "node-7962",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -143,14 +131,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-179"
+       "docId": "circ-187"
       }
      },
      {
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "circ-179",
+       "docId": "circ-187",
        "autoGenerate": false
       }
      }

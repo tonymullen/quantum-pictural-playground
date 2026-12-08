@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-77",
+   "id": "circ-83",
    "data": {
     "name": "H, then H",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-78",
+   "id": "circ-84",
    "data": {
     "name": "Which path?",
     "nQubits": 2,
@@ -52,39 +52,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-704",
+   "id": "doc-773",
    "data": {
     "name": "H, then H · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-77",
+    "derivedFrom": "circ-83",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2803",
+      "id": "node-3010",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-2804",
+      "id": "node-3011",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -103,53 +97,44 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-705",
+   "id": "doc-774",
    "data": {
     "name": "Which path? · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-78",
+    "derivedFrom": "circ-84",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2805",
+      "id": "node-3012",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-2806",
+      "id": "node-3013",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-2807",
+      "id": "node-3014",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
       "label": "1/2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -168,7 +153,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-706",
+   "id": "doc-775",
    "data": {
     "name": "Decohered |+⟩",
     "tensorOrder": "big-endian",
@@ -181,40 +166,34 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-708",
+   "id": "doc-777",
    "data": {
     "name": "(7.18) Decoherence as a sum step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-112",
+    "ownerProof": "proof-114",
     "nodes": [
      {
-      "id": "node-2810",
+      "id": "node-3017",
       "typeKey": "identity",
       "x": 200,
       "y": 310,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2811",
+      "id": "node-3018",
       "typeKey": "dot",
       "x": 200,
       "y": 210,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -229,10 +208,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1900",
-      "fromNodeId": "node-2810",
+      "id": "wire-2031",
+      "fromNodeId": "node-3017",
       "fromPort": 0,
-      "toNodeId": "node-2811",
+      "toNodeId": "node-3018",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -241,7 +220,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-710",
+   "id": "doc-779",
    "data": {
     "name": "(7.18) Decoherence as a sum step",
     "tensorOrder": "big-endian",
@@ -249,34 +228,28 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-112",
+    "ownerProof": "proof-114",
     "nodes": [
      {
-      "id": "node-2814",
+      "id": "node-3021",
       "typeKey": "effect",
       "x": 200,
       "y": 290,
       "label": "i",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-2815",
+      "id": "node-3022",
       "typeKey": "state",
       "x": 200,
       "y": 170,
       "label": "i",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -287,19 +260,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-112",
+   "id": "proof-114",
    "data": {
     "name": "(7.18) Decoherence as a sum",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-708",
+      "diagram": "doc-777",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-710",
+      "diagram": "doc-779",
       "relation": "=",
       "note": "",
       "source": null
@@ -336,14 +309,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-77"
+         "docId": "circ-83"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-77"
+         "docId": "circ-83"
         }
        }
       ]
@@ -362,7 +335,7 @@
           "type": "leaf",
           "editorType": "Diagram Editor",
           "state": {
-           "docId": "doc-706",
+           "docId": "doc-775",
            "orientation": "pqp"
           }
          },
@@ -370,7 +343,7 @@
           "type": "leaf",
           "editorType": "Numbers Editor",
           "state": {
-           "docId": "doc-706",
+           "docId": "doc-775",
            "stateView": "density"
           }
          }
@@ -380,7 +353,7 @@
         "type": "leaf",
         "editorType": "Proof Editor",
         "state": {
-         "proofId": "proof-112",
+         "proofId": "proof-114",
          "selected": 0
         }
        }

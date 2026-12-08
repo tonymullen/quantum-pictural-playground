@@ -12,39 +12,33 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-950",
+   "id": "doc-1062",
    "data": {
     "name": "A tangle is one spider step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-156",
+    "ownerProof": "proof-160",
     "nodes": [
      {
-      "id": "node-3555",
+      "id": "node-3887",
       "typeKey": "identity",
       "x": 200,
       "y": 420,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3556",
+      "id": "node-3888",
       "typeKey": "dot",
       "x": 200,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -58,16 +52,13 @@
       }
      },
      {
-      "id": "node-3557",
+      "id": "node-3889",
       "typeKey": "dot",
       "x": 160,
       "y": 260,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -81,16 +72,13 @@
       }
      },
      {
-      "id": "node-3558",
+      "id": "node-3890",
       "typeKey": "dot",
       "x": 240,
       "y": 180,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -106,34 +94,34 @@
     ],
     "wires": [
      {
-      "id": "wire-2299",
-      "fromNodeId": "node-3555",
+      "id": "wire-2517",
+      "fromNodeId": "node-3887",
       "fromPort": 0,
-      "toNodeId": "node-3556",
+      "toNodeId": "node-3888",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2300",
-      "fromNodeId": "node-3556",
+      "id": "wire-2518",
+      "fromNodeId": "node-3888",
       "fromPort": 0,
-      "toNodeId": "node-3557",
+      "toNodeId": "node-3889",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2301",
-      "fromNodeId": "node-3556",
+      "id": "wire-2519",
+      "fromNodeId": "node-3888",
       "fromPort": 1,
-      "toNodeId": "node-3558",
+      "toNodeId": "node-3890",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2302",
-      "fromNodeId": "node-3557",
+      "id": "wire-2520",
+      "fromNodeId": "node-3889",
       "fromPort": 1,
-      "toNodeId": "node-3558",
+      "toNodeId": "node-3890",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -142,39 +130,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-952",
+   "id": "doc-1064",
    "data": {
     "name": "A tangle is one spider step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-156",
+    "ownerProof": "proof-160",
     "nodes": [
      {
-      "id": "node-3561",
+      "id": "node-3893",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3562",
+      "id": "node-3894",
       "typeKey": "dot",
       "x": 200,
       "y": 230,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -190,10 +172,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2304",
-      "fromNodeId": "node-3561",
+      "id": "wire-2522",
+      "fromNodeId": "node-3893",
       "fromPort": 0,
-      "toNodeId": "node-3562",
+      "toNodeId": "node-3894",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -202,39 +184,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-954",
+   "id": "doc-1066",
    "data": {
     "name": "Yanking is spider fusion step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-157",
+    "ownerProof": "proof-161",
     "nodes": [
      {
-      "id": "node-3566",
+      "id": "node-3898",
       "typeKey": "identity",
       "x": 140,
       "y": 340,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-3567",
+      "id": "node-3899",
       "typeKey": "dot",
       "x": 170,
       "y": 200,
       "label": "",
       "inputs": 2,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -246,16 +222,13 @@
       }
      },
      {
-      "id": "node-3568",
+      "id": "node-3900",
       "typeKey": "dot",
       "x": 230,
       "y": 290,
       "label": "",
       "inputs": 0,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -269,18 +242,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2307",
-      "fromNodeId": "node-3566",
+      "id": "wire-2525",
+      "fromNodeId": "node-3898",
       "fromPort": 0,
-      "toNodeId": "node-3567",
+      "toNodeId": "node-3899",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2308",
-      "fromNodeId": "node-3568",
+      "id": "wire-2526",
+      "fromNodeId": "node-3900",
       "fromPort": 0,
-      "toNodeId": "node-3567",
+      "toNodeId": "node-3899",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -289,25 +262,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-956",
+   "id": "doc-1068",
    "data": {
     "name": "Yanking is spider fusion step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-157",
+    "ownerProof": "proof-161",
     "nodes": [
      {
-      "id": "node-3570",
+      "id": "node-3902",
       "typeKey": "identity",
       "x": 200,
       "y": 250,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -317,7 +287,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-957",
+   "id": "doc-1069",
    "data": {
     "name": "The spider with no legs",
     "tensorOrder": "big-endian",
@@ -330,19 +300,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-156",
+   "id": "proof-160",
    "data": {
     "name": "A tangle is one spider",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-950",
+      "diagram": "doc-1062",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-952",
+      "diagram": "doc-1064",
       "relation": "=",
       "note": "",
       "source": null
@@ -356,19 +326,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-157",
+   "id": "proof-161",
    "data": {
     "name": "Yanking is spider fusion",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-954",
+      "diagram": "doc-1066",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-956",
+      "diagram": "doc-1068",
       "relation": "=",
       "note": "",
       "source": null
@@ -395,7 +365,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-156",
+     "proofId": "proof-160",
      "selected": 0
     }
    }

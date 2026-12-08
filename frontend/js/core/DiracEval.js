@@ -180,7 +180,7 @@ function _eval(node) {
     }
     case 'sqrt': {
       const v = _evalScalar(node.operand, '\\sqrt argument');
-      return v && _scalarToTensor(_csqrt(v));
+      return v && _scalarToTensor(C.sqrt(v));
     }
     case 'exp': {
       const v = _evalScalar(node.operand, 'exponent');
@@ -270,11 +270,6 @@ function _inv(z) {
 }
 
 /** Principal complex square root. */
-function _csqrt([a, b]) {
-  const r = Math.hypot(a, b);
-  return [Math.sqrt((r + a) / 2), (b < 0 ? -1 : 1) * Math.sqrt(Math.max(0, (r - a) / 2))];
-}
-
 function _evalFrac(numNode, denNode) {
   const num = _eval(numNode);
   const den = _evalScalar(denNode, 'denominator of \\frac');

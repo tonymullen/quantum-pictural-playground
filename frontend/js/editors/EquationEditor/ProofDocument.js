@@ -42,7 +42,7 @@ import { checkStep } from '../../core/ProofCheck.js';
 import contractIR from '../../core/ContractIR.js';
 import { samePicture } from '../../core/Picture.js';
 import { ruleById, ruleNamed, strictAllows } from '../../core/RuleBook.js';
-import { verifyOps, deriveEnds, matchesPremise } from './ProofLogic.js';
+import { verifyOps, deriveEnds, matchesPremise, SUB } from './ProofLogic.js';
 
 let _proofId = 0;
 
@@ -62,7 +62,6 @@ export const FORMS = {
   witness: 'Witness: concrete diagrams that show a claim (an example, or a counterexample)',
 };
 
-const SUB = k => String(k).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
 /** Relabel basis variables in a copy of a diagram: a state or effect labelled with them gets their values ("ij" → "01"). */
 function instantiate(doc, assign) {
   const vars = Object.keys(assign);
@@ -92,7 +91,7 @@ function assignments(vars, values = ['0', '1']) {
 export function samePictureStep(a, b, result) {
   if (!a || !b || !result || result.status !== 'ok' || b.relation !== '=' || (result.relation && result.relation !== '=')) return false;
   const sig = d => [...d.diagram.nodes.values()].filter(n => n.type.key !== 'identity')
-    .map(n => [n.type.key, n.label || '', n.flip ? `${!!n.flip.v}${!!n.flip.h}` : '', !!n.thick, n.inputs, n.outputs, n.phase ?? ''].join('|')).sort().join(';');
+    .map(n => [n.type.key, n.label || '', n.flip ? `${!!n.flip.v}${!!n.flip.h}` : '', !!n.thick, n.inputs, n.outputs].join('|')).sort().join(';');
   return sig(a) === sig(b);
 }
 

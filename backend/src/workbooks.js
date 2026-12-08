@@ -18,14 +18,11 @@
  * later class progress) is kept in fields of its own.
  */
 import express from 'express';
-import { ObjectId } from 'mongodb';
+import { HttpError, objectId, wrap } from './http.js';
 import { FORMAT, VERSION, summarize } from './workbookFormat.js';
 
-const KINDS = new Set(['circuit', 'diagram', 'proof']);
+const KINDS = new Set(['circuit', 'diagram', 'proof', 'sum']);
 
-class HttpError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
-}
 
 /** Check a workbook's shape (the app checks the meaning when it opens one). */
 export function validateWorkbook(wb) {
@@ -49,10 +46,7 @@ export function validateWorkbook(wb) {
   }
 }
 
-const oid = id => {
-  if (!ObjectId.isValid(id) || String(new ObjectId(id)) !== id) throw new HttpError(404, 'No such workbook');
-  return new ObjectId(id);
-};
+const oid = id => objectId(id, 'workbook');
 
 const listing = w => ({ id: String(w._id), name: w.name, description: w.description, summary: w.summary,
   exerciseId: w.exerciseId || null, savedAt: w.updatedAt.toISOString(), revision: w.revision });
@@ -67,7 +61,6 @@ export function workbooksRouter({ db }) {
   const col = db.collection('workbooks');
   const r = express.Router();
   const mine = (req, id) => ({ _id: oid(id), ownerId: req.user._id, deletedAt: null });
-  const wrap = fn => (req, res, next) => fn(req, res).catch(next);
 
   r.get('/', wrap(async (req, res) => {
     const rows = await col.find({ ownerId: req.user._id, deletedAt: null },
@@ -116,5 +109,3 @@ export function workbooksRouter({ db }) {
 
   return r;
 }
-
-export { HttpError };

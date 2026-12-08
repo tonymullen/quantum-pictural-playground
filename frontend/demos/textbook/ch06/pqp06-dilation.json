@@ -1,0 +1,781 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.4 Dilations, proved, and of any strength",
+ "description": "PQP §6.2.6–6.2.7: the proof, rule by rule, that a dilation is a Kraus decomposition. The dephasing dilation (a CNOT onto an environment in |0⟩, discarded) becomes Σᵢ î ∘ î†: ⏚ is a sum of doubled basis effects (6.37), and each copies through the CNOT’s spider. Its Kraus operators are |0⟩⟨0| and |1⟩⟨1|, while demo 6.3 writes the same channel with I/√2 and Z/√2: a Kraus decomposition is not unique. Beside it, a channel of chosen strength: amplitude damping, where q0 controls R_y(θ) on the environment (γ = sin²(θ/2); θ = π/3 gives γ = ¼). Change the angle in the Circuit Editor’s inspector and the Numbers Editor follows.",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-25",
+   "data": {
+    "name": "Dephasing, as a dilation",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-26",
+   "data": {
+    "name": "Amplitude damping",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "RY",
+       "param": "π/3"
+      }
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-480",
+   "data": {
+    "name": "Dephasing, as a dilation · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-25",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1590",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1591",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1592",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1593",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1051",
+      "fromNodeId": "node-1590",
+      "fromPort": 0,
+      "toNodeId": "node-1592",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1052",
+      "fromNodeId": "node-1591",
+      "fromPort": 1,
+      "toNodeId": "node-1592",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1053",
+      "fromNodeId": "node-1592",
+      "fromPort": 0,
+      "toNodeId": "node-1593",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-481",
+   "data": {
+    "name": "The dephasing dilation is a Kraus form step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-80",
+    "nodes": [
+     {
+      "id": "node-1594",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1595",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1596",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1597",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1054",
+      "fromNodeId": "node-1594",
+      "fromPort": 0,
+      "toNodeId": "node-1596",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1055",
+      "fromNodeId": "node-1595",
+      "fromPort": 1,
+      "toNodeId": "node-1596",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1056",
+      "fromNodeId": "node-1596",
+      "fromPort": 0,
+      "toNodeId": "node-1597",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-482",
+   "data": {
+    "name": "The dephasing dilation is a Kraus form step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-80",
+    "nodes": [
+     {
+      "id": "node-1599",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1601",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1609",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 480,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1064",
+      "fromNodeId": "node-1599",
+      "fromPort": 1,
+      "toNodeId": "node-1609",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1065",
+      "fromNodeId": "node-1609",
+      "fromPort": 0,
+      "toNodeId": "node-1601",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-487",
+   "data": {
+    "name": "The dephasing dilation is a Kraus form step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-80",
+    "nodes": [
+     {
+      "id": "node-1610",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1611",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1070",
+      "fromNodeId": "node-1610",
+      "fromPort": 1,
+      "toNodeId": "node-1611",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-489",
+   "data": {
+    "name": "The dephasing dilation is a Kraus form step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [
+     "i"
+    ],
+    "derivedFrom": null,
+    "ownerProof": "proof-80",
+    "nodes": [
+     {
+      "id": "node-1616",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1620",
+      "typeKey": "effect",
+      "x": 230,
+      "y": 360,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1073",
+      "fromNodeId": "node-1616",
+      "fromPort": 1,
+      "toNodeId": "node-1620",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-491",
+   "data": {
+    "name": "The dephasing dilation is a Kraus form step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [
+     "i"
+    ],
+    "derivedFrom": null,
+    "ownerProof": "proof-80",
+    "nodes": [
+     {
+      "id": "node-1628",
+      "typeKey": "effect",
+      "x": 120,
+      "y": 492,
+      "label": "i",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1629",
+      "typeKey": "state",
+      "x": 108,
+      "y": 388,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-510",
+   "data": {
+    "name": "Amplitude damping · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-26",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1666",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1667",
+      "typeKey": "morphism",
+      "x": 175,
+      "y": 440,
+      "label": "CRy(π/3)",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.8660254037844387,
+         0
+        ],
+        [
+         -0.49999999999999994,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.49999999999999994,
+         0
+        ],
+        [
+         0.8660254037844387,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -55,
+       55
+      ],
+      "thick": true
+     },
+     {
+      "id": "node-1668",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1669",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-1670",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1101",
+      "fromNodeId": "node-1666",
+      "fromPort": 0,
+      "toNodeId": "node-1667",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1102",
+      "fromNodeId": "node-1667",
+      "fromPort": 1,
+      "toNodeId": "node-1668",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1103",
+      "fromNodeId": "node-1667",
+      "fromPort": 0,
+      "toNodeId": "node-1669",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1104",
+      "fromNodeId": "node-1668",
+      "fromPort": 1,
+      "toNodeId": "node-1669",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-1105",
+      "fromNodeId": "node-1668",
+      "fromPort": 0,
+      "toNodeId": "node-1670",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-80",
+   "data": {
+    "name": "The dephasing dilation is a Kraus form",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-481",
+      "relation": "≈",
+      "note": "",
+      "source": {
+       "id": "doc-480",
+       "name": "Dephasing, as a dilation · diagram"
+      }
+     },
+     {
+      "diagram": "doc-482",
+      "relation": "=",
+      "note": "fuse spiders: the environment’s |0⟩ joins the CNOT’s X spider",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         0,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-487",
+      "relation": "=",
+      "note": "remove identity: a phase-free X spider with two legs is a wire",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "identity",
+        "sel": [
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-489",
+      "relation": "=",
+      "note": "discard as a sum over a basis (6.37)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "discard-sum",
+        "sel": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-491",
+      "relation": "=",
+      "note": "copy state: doubled ⟨i| copies through the Z spider, giving Σᵢ î ∘ î†, the Kraus form with Kᵢ = |i⟩⟨i|",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "copy",
+        "sel": [
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-80",
+     "selected": 4
+    }
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-26"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-26"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-26",
+         "notation": "familiar",
+         "text": "\\rho \\mapsto (|0\\rangle\\langle 0| + \\frac{\\sqrt{3}}{2}|1\\rangle\\langle 1|) \\rho (|0\\rangle\\langle 0| + \\frac{\\sqrt{3}}{2}|1\\rangle\\langle 1|) + (\\frac{1}{2}|0\\rangle\\langle 1|) \\rho (\\frac{1}{2}|1\\rangle\\langle 0|)",
+         "authored": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

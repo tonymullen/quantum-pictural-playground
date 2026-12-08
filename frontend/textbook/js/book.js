@@ -51,7 +51,12 @@ function buildNav() {
   const nav = document.getElementById('book-nav');
   if (!nav) return;
   const sections = [...document.querySelectorAll('main h2[id]')];
+  const hereCh = CHAPTERS.find(ch => ch.page === page);
+  const hereName = hereCh ? `${hereCh.n} · ${hereCh.title}` : page === 'references.html' ? 'References' : 'Learning Quantum Picturalism';
   const items = [
+    // a narrow screen (a tablet held upright, a phone): the list folds into a bar at the top
+    `<div class="nav-bar"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-list">☰ Contents</button><span class="nav-here">${hereName}</span></div>`,
+    '<div class="nav-list" id="nav-list">',
     `<a class="nav-home${page === 'index.html' ? ' current' : ''}" href="index.html">Learning Quantum Picturalism</a>`,
     '<ol class="nav-chapters">',
   ];
@@ -67,7 +72,16 @@ function buildNav() {
   items.push('</ol>');
   items.push(`<a class="nav-extra${page === 'references.html' ? ' current' : ''}" href="references.html">References</a>`);
   items.push(`<a class="nav-extra" href="${APP}" target="_blank" rel="noopener">Open the Playground ↗</a>`);
+  items.push('</div>');
   nav.innerHTML = items.join('');
+
+  // The folded list (narrow screens): ☰ opens it over the page; a choice, a tap outside or Escape closes it
+  const toggle = nav.querySelector('.nav-toggle');
+  const setOpen = on => { nav.classList.toggle('open', on); toggle.setAttribute('aria-expanded', String(on)); };
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.querySelector('.nav-list').addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('pointerdown', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); toggle.focus(); } });
 
   // The introduction's chapter list, from the same registry (written chapters are links)
   const toc = document.querySelector('ol.toc-chapters[data-chapters]');

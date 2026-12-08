@@ -8,6 +8,7 @@
  */
 import {
   add, wire, proof, goalProof, richProof, diagram, leaf, split, withExercise, NT, Tensor,
+  mat, inWire,
 } from '../demo-kit.mjs';
 import { foldRegion } from '../../js/editors/DiagramEditor/Fold.js';
 
@@ -35,9 +36,6 @@ const box = (d, label, x, y, how = null, tensor = undefined) => {
   const n = add(d, NT.MORPHISM, x, y, { label, tensor });
   return how ? flip(d, n, how) : n;
 };
-const inWire = (d, x, y) => add(d, NT.IDENTITY, x, y);
-/** A complex 2×2 matrix from rows of [re, im] (or reals). */
-const mat = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
 
 /** The snake (∩ ⊗ 1)(1 ⊗ ∪): in at the bottom left, out at the top right (PQP (4.8)). */
 const snake = d => {
@@ -53,13 +51,6 @@ const curl = d => {
 };
 /** f on a wire. */
 const fOnWire = (label = 'f', how = null) => d => { const i = inWire(d, 200, 320), f = box(d, label, 200, 220, how); wire(d, i, 0, f, 0); };
-/** f's input bent down and round to the left with a cup: a state of two wires (PQP (4.5), Thm 4.8). */
-const fAsState = d => { const c = add(d, NT.CUP, 200, 320), f = box(d, 'f', 230, 220); wire(d, c, 1, f, 0); };
-/** ...and bent back with a cap: f again. */
-const fBentBack = d => {
-  const i = inWire(d, 100, 360), c = add(d, NT.CUP, 200, 360), f = box(d, 'f', 230, 240), k = add(d, NT.CAP, 135, 170);
-  wire(d, c, 1, f, 0); wire(d, i, 0, k, 0); wire(d, c, 0, k, 1);
-};
 /** A cap with f on its left or right leg (two open inputs below). */
 const capWith = (onLeft, how = null) => d => {
   const a = inWire(d, 150, 330), b = inWire(d, 250, 330), k = add(d, NT.CAP, 200, 150);

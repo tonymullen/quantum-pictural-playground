@@ -13,7 +13,7 @@
  *   white dot (legs thin or thick)  →  one phase-free spider; a thick leg gives two legs
  *   discard ⏚                   →  a cap on the pair (the trace)
  */
-import { IRGraph, IRNode, IREdge, IRPort, WireType, GenKind, applyTensorOrder } from './IR.js';
+import { IRGraph, IRNode, IREdge, IRPort, WireType, GenKind } from './IR.js';
 import Phase from './Phase.js';
 
 /** Thin generators that are quantum: not allowed on (classical) thin wires of a doubled diagram. */
@@ -185,7 +185,7 @@ export default function diagramToIR(doc) {
       for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++)
         if (!portConnections.has(pk(n.id, dir, i))) open[dir].push({ node: n, dir, i });
   }
-  const pos = p => (p.dir === 'in' ? p.node.getInputPort(p.i) : p.node.getOutputPort(p.i));
+  const pos = p => p.node.port(p.dir, p.i);
   const planar = (a, b) => {
     const pa = pos(a), pb = pos(b);
     return (pa.x - pb.x) || (pa.y - pb.y)
@@ -213,6 +213,3 @@ export default function diagramToIR(doc) {
   graph.sumIndices = Array.isArray(doc.sumIndices) ? [...doc.sumIndices] : [];
   return graph;
 }
-
-// Kept for callers that apply an order to a graph built elsewhere
-export { applyTensorOrder };

@@ -11,6 +11,11 @@
  *   π-copy               X(π) through Z(α): Z(−α) with X(π) on every other leg  (PQP Prop. 9.116)
  *   state copy           a basis state through a phase-free spider: copied      (PQP (8.21), Prop. 9.68)
  *   complementarity      a Z and an X spider joined by two wires: disconnected  (PQP (9.30), Hopf)
+ *   basis copy           a computational basis state or effect (0, 1, or a summed index i) through a
+ *                        phase-free Z spider: copied                            (PQP (8.21))
+ *   ⏚ into a spider      ⏚ on a leg of a quantum spider (a thick Z spider) or a white dot: one white
+ *                        dot, without that leg — a bastard spider               (PQP (8.70), Thm 8.72)
+ *   ⏚ as a sum           ⏚ = Σᵢ doubled ⟨i| over a basis, and back              (PQP (6.37))
  *
  * Every rewrite is checked with the proof checker before it is kept, so a
  * rule can only ever give an equal diagram. Scalars are exact where they can
@@ -43,6 +48,12 @@ export function setProofLookup(fn) { proofLookup = fn; }
 const assumptionsOf = doc => { const p = doc && doc.ownerProof ? proofLookup(doc.ownerProof) : null; return (p && p.assumptions) || {}; };
 
 const SPIDERS = new Set(['z-spider', 'x-spider']);
+const proofOf = doc => (doc && doc.ownerProof ? proofLookup(doc.ownerProof) : null);
+/** The basis variables of a diagram: its summed indices, and its proof's "for all" variables. */
+const basisVars = doc => new Set([...(doc.sumIndices || []), ...((proofOf(doc) || {}).forAll || [])]);
+/** A computational basis state or effect on one leg: labelled 0, 1, or a basis variable (not a general process). */
+const isBasisEnd = (doc, n) => n && (n.type.key === 'state' || n.type.key === 'effect') && !n.process && !n.tensor
+  && n.inputs + n.outputs === 1 && (['0', '1'].includes((n.label || '').trim()) || basisVars(doc).has((n.label || '').trim()));
 const isSpider = n => SPIDERS.has(n.type.key);
 const other = key => (key === 'z-spider' ? NODE_TYPES.X_SPIDER : NODE_TYPES.Z_SPIDER);
 
@@ -95,7 +106,6 @@ function legs(doc, n) {
 const wireBetween = (doc, a, b) => doc.wires.filter(w => (w.fromNodeId === a.id && w.toNodeId === b.id) || (w.fromNodeId === b.id && w.toNodeId === a.id));
 const add = (doc, type, x, y, props = {}) => { const n = new DiagramNode(type, x, y); Object.assign(n, props); doc.nodes.set(n.id, n); return n; };
 const connect = (doc, from, fp, to, tp) => doc.wires.push(new DiagramWire(from.id, fp, to.id, tp));
-const portPos = (n, dir, i) => (dir === 'in' ? n.getInputPort(i) : n.getOutputPort(i));
 const drop = (doc, ws) => { const s = new Set(ws); doc.wires = doc.wires.filter(w => !s.has(w)); };
 
 /**
@@ -104,9 +114,9 @@ const drop = (doc, ws) => { const s = new Set(ws); doc.wires = doc.wires.filter(
  */
 function insertOnLeg(doc, s, dir, port, type, props) {
   const w = doc.wireOnPort(s.id, dir, port);
-  const p = portPos(s, dir, port);
+  const p = s.port(dir, port);
   let q;
-  if (w) { const o = dir === 'out' ? doc.nodes.get(w.toNodeId) : doc.nodes.get(w.fromNodeId); q = portPos(o, dir === 'out' ? 'in' : 'out', dir === 'out' ? w.toPort : w.fromPort); }
+  if (w) { const o = dir === 'out' ? doc.nodes.get(w.toNodeId) : doc.nodes.get(w.fromNodeId); q = o.port(dir === 'out' ? 'in' : 'out', dir === 'out' ? w.toPort : w.fromPort); }
   else q = { x: p.x + (p.x - s.x) * 0.6, y: p.y + (dir === 'out' ? -45 : 45) };
   const m = add(doc, type, (p.x + q.x) / 2, (p.y + q.y) / 2, props);
   if (w) drop(doc, [w]);
@@ -416,9 +426,12 @@ const RULES = [
     id: 'copy', name: 'Copy state', ref: 'a basis state copies through a phase-free spider (PQP (8.21), Prop. 9.68)',
     match(doc, sel) {
       // k: an other-colour spider with one leg, phase 0 or π, wired to the spider s
-      const basis = (k, s) => k && isSpider(k) && k.type !== s.type && k.inputs + k.outputs === 1 && !!k.thick === !!s.thick
+      const isOther = (k, s) => k && isSpider(k) && k.type !== s.type && k.inputs + k.outputs === 1 && !!k.thick === !!s.thick
         && (isZeroPhase(phaseOf(k.label)) || isPiPhase(phaseOf(k.label)));
       const ok = s => isSpider(s) && isZeroPhase(phaseOf(s.label));
+      // …or a computational basis state/effect (0, 1, a summed index) on a Z spider: the Z spider copies that basis
+      const zBasis = (k, s) => s.type === NODE_TYPES.Z_SPIDER && isBasisEnd(doc, k) && !!k.thick === !!s.thick;
+      const basis = (k, s) => isOther(k, s) || zBasis(k, s);
       if (sel.length === 2) for (const [s, k] of [[sel[0], sel[1]], [sel[1], sel[0]]])
         if (ok(s) && basis(k, s) && wireBetween(doc, s, k).length === 1) return { s, k };
       if (sel.length === 1 && ok(sel[0])) {
@@ -434,21 +447,91 @@ const RULES = [
         if (l.w === link) continue;
         drop(doc, [l.w]);
         // the copy points the way the leg went: a state feeding what s fed, an effect taking what fed s
-        const p = portPos(s, l.dir, l.port), q = portPos(l.other, l.otherDir, l.otherPort);
+        const p = s.port(l.dir, l.port), q = l.other.port(l.otherDir, l.otherPort);
         const at = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
-        const c = add(doc, k.type, at.x, at.y, { label: k.label, thick: !!k.thick, inputs: l.dir === 'out' ? 0 : 1, outputs: l.dir === 'out' ? 1 : 0 });
+        const c = add(doc, copyType(k, l.dir), at.x, at.y, { label: k.label, thick: !!k.thick, inputs: l.dir === 'out' ? 0 : 1, outputs: l.dir === 'out' ? 1 : 0 });
         if (l.dir === 'out') connect(doc, c, 0, l.other, l.otherPort); else connect(doc, l.other, l.otherPort, c, 0);
         added.push(c);
       }
       // open legs of s get a copy each, too
       for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? s.inputs : s.outputs); i++) {
         if (doc.wireOnPort(s.id, dir, i)) continue;
-        const p = portPos(s, dir, i);
-        added.push(add(doc, k.type, p.x, p.y + (dir === 'out' ? -30 : 30), { label: k.label, thick: !!k.thick, inputs: dir === 'out' ? 0 : 1, outputs: dir === 'out' ? 1 : 0 }));
+        const p = s.port(dir, i);
+        added.push(add(doc, copyType(k, dir), p.x, p.y + (dir === 'out' ? -30 : 30), { label: k.label, thick: !!k.thick, inputs: dir === 'out' ? 0 : 1, outputs: dir === 'out' ? 1 : 0 }));
       }
       drop(doc, [link]);
       doc.nodes.delete(s.id); doc.nodes.delete(k.id);
       return { nodes: added };
+    },
+  },
+  {
+    // PQP (8.70): ⏚ is a white dot with one thick leg; Thm 8.72: fusing anything with a white dot gives a white dot.
+    // So ⏚ on a leg of a quantum spider (a doubled Z spider) leaves a white dot with the other legs, thick: a
+    // bastard spider (Def. 8.71). One output of the doubled copy spider discarded is decoherence (8.63).
+    id: 'discard-leg', name: 'Fuse ⏚ into a spider (Thm 8.72)', ref: '⏚ is a white dot (PQP (8.70)); fused with a quantum spider or a white dot it gives a white dot without that leg (Thm 8.72)',
+    match(doc, sel) {
+      const spiderOk = n => n && ((n.type === NODE_TYPES.Z_SPIDER && n.thick) || n.type.key === 'dot');
+      const groundOn = n => legs(doc, n).filter(l => l.dir === 'out' && l.other && l.other.type.key === 'discard').map(l => l.other);
+      const feeder = g => { const w = doc.wireOnPort(g.id, 'in', 0); return w ? doc.nodes.get(w.fromNodeId) : null; };
+      if (sel.length === 2) for (const [n, g] of [[sel[0], sel[1]], [sel[1], sel[0]]])
+        if (spiderOk(n) && g.type.key === 'discard' && feeder(g) === n) return { n, g };
+      if (sel.length === 1 && sel[0].type.key === 'discard' && spiderOk(feeder(sel[0]))) return { n: feeder(sel[0]), g: sel[0] };
+      if (sel.length === 1 && spiderOk(sel[0])) { const gs = groundOn(sel[0]); if (gs.length >= 1) return { n: sel[0], g: gs[0] }; }
+      return null;
+    },
+    apply(doc, { n, g }) {
+      const link = doc.wireOnPort(g.id, 'in', 0);
+      const thickOf = (dir, i) => (n.type.key === 'dot' ? n.portIsThick(dir, i) : true);
+      const dot = add(doc, NODE_TYPES.DOT, n.x, n.y, { thick: false });
+      const lt = { in: [], out: [] }, moves = [];
+      for (const dir of ['in', 'out']) {
+        for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
+          const w = doc.wireOnPort(n.id, dir, i);
+          if (w === link) continue;
+          const port = lt[dir].length;
+          lt[dir].push(thickOf(dir, i));
+          if (w) moves.push({ w, dir, port });
+        }
+      }
+      dot.inputs = lt.in.length; dot.outputs = lt.out.length; dot.legThick = lt;
+      drop(doc, [link, ...moves.map(m => m.w)]);
+      for (const { w, dir, port } of moves) {
+        if (dir === 'in') connect(doc, doc.nodes.get(w.fromNodeId), w.fromPort, dot, port);
+        else connect(doc, dot, port, doc.nodes.get(w.toNodeId), w.toPort);
+      }
+      doc.nodes.delete(n.id); doc.nodes.delete(g.id);
+      return { nodes: [dot] };
+    },
+  },
+  {
+    // PQP (6.37): the discard is the sum of the doubled basis effects, ⏚ = Σᵢ ⟨i|^ (the cap, decomposed)
+    id: 'discard-sum', name: 'Discard as a sum over a basis (6.37)', ref: '⏚ = Σᵢ doubled ⟨i|: discarding is the doubled basis effects added up (PQP (6.37))',
+    match(doc, sel) {
+      const n = sel.length === 1 && sel[0];
+      if (!n) return null;
+      if (n.type.key === 'discard') return { n, expand: true };
+      // back: a thick effect labelled with a summed index that nothing else uses
+      const t = (n.label || '').trim();
+      if (n.type.key === 'effect' && n.thick && !n.process && n.inputs === 1 && (doc.sumIndices || []).includes(t)
+        && [...doc.nodes.values()].filter(m => (m.label || '').includes(t)).length === 1) return { n, expand: false, index: t };
+      return null;
+    },
+    apply(doc, { n, expand, index }) {
+      const w = doc.wireOnPort(n.id, 'in', 0);
+      doc.nodes.delete(n.id);
+      if (w) drop(doc, [w]);
+      let m;
+      if (expand) {
+        const used = new Set([...(doc.sumIndices || []), ...[...doc.nodes.values()].map(x => (x.label || '').trim())]);
+        const i = ['i', 'j', 'k', 'l', 'm'].find(x => !used.has(x)) || `i${doc.sumIndices.length}`;
+        m = add(doc, NODE_TYPES.EFFECT, n.x, n.y, { label: i, thick: true });
+        doc.sumIndices = [...(doc.sumIndices || []), i];
+      } else {
+        m = add(doc, NODE_TYPES.DISCARD, n.x, n.y);
+        doc.sumIndices = doc.sumIndices.filter(x => x !== index);
+      }
+      if (w) connect(doc, doc.nodes.get(w.fromNodeId), w.fromPort, m, 0);
+      return { nodes: [m] };
     },
   },
   {
@@ -466,6 +549,12 @@ const RULES = [
     },
   },
 ];
+
+/** A copy of a one-leg node k, pointing the way leg `dir` of the spider went (a spider copies as itself). */
+function copyType(k, dir) {
+  if (isSpider(k)) return k.type;
+  return dir === 'out' ? NODE_TYPES.STATE : NODE_TYPES.EFFECT;
+}
 
 function countOpen(doc, n, dir) {
   let k = 0;
@@ -561,4 +650,3 @@ function ratio(B, A) {
   return lam;
 }
 
-export const REWRITE_RULES = RULES.map(r => ({ id: r.id, name: r.name, ref: r.ref }));

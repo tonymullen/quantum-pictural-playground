@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-187",
+   "id": "circ-195",
    "data": {
     "name": "Grover",
     "nQubits": 3,
@@ -57,70 +57,58 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1747",
+   "id": "doc-1859",
    "data": {
     "name": "Grover · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-187",
+    "derivedFrom": "circ-195",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-7784",
+      "id": "node-8116",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7785",
+      "id": "node-8117",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7786",
+      "id": "node-8118",
       "typeKey": "z-spider",
       "x": 340,
       "y": 520,
       "label": "π",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7787",
+      "id": "node-8119",
       "typeKey": "morphism",
       "x": 230,
       "y": 440,
       "label": "CC̄X",
       "inputs": 3,
       "outputs": 3,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 8,
        "cols": 8,
@@ -391,31 +379,25 @@
       "thick": true
      },
      {
-      "id": "node-7788",
+      "id": "node-8120",
       "typeKey": "discard",
       "x": 340,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7789",
+      "id": "node-8121",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
       "label": "1/2√2",
       "inputs": 0,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 1,
        "cols": 1,
@@ -432,34 +414,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5541",
-      "fromNodeId": "node-7784",
+      "id": "wire-5759",
+      "fromNodeId": "node-8116",
       "fromPort": 0,
-      "toNodeId": "node-7787",
+      "toNodeId": "node-8119",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5542",
-      "fromNodeId": "node-7785",
+      "id": "wire-5760",
+      "fromNodeId": "node-8117",
       "fromPort": 0,
-      "toNodeId": "node-7787",
+      "toNodeId": "node-8119",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5543",
-      "fromNodeId": "node-7786",
+      "id": "wire-5761",
+      "fromNodeId": "node-8118",
       "fromPort": 0,
-      "toNodeId": "node-7787",
+      "toNodeId": "node-8119",
       "toPort": 2,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5544",
-      "fromNodeId": "node-7787",
+      "id": "wire-5762",
+      "fromNodeId": "node-8119",
       "fromPort": 2,
-      "toNodeId": "node-7788",
+      "toNodeId": "node-8120",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -486,7 +468,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-187"
+       "docId": "circ-195"
       }
      },
      {
@@ -498,14 +480,14 @@
         "type": "leaf",
         "editorType": "Amplitude Viewer",
         "state": {
-         "docId": "circ-187"
+         "docId": "circ-195"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-187"
+         "docId": "circ-195"
         }
        }
       ]

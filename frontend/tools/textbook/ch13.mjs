@@ -18,13 +18,13 @@
  */
 import {
   add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT, Tensor, DocumentStore,
+  T, mat, dot, inWire,
 } from '../demo-kit.mjs';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
 import * as KG from '../../js/core/KnownGates.js';
 
 /* ---------------- Matrices ---------------- */
 
-const mat = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
 const col = xs => Tensor.fromRows(xs.map(x => [Array.isArray(x) ? x : [x, 0]]));
 
 /**
@@ -55,16 +55,7 @@ const Q = mat([[s3 / 2 / s2, 0.5 / s2], [s3 / 2 / s2, -0.5 / s2]]);
 
 /* ---------------- Little diagrams ---------------- */
 
-const inWire = (d, x, y) => add(d, NT.IDENTITY, x, y);
 const boxOnWire = (label, tensor) => d => { const i = inWire(d, 200, 320), b = add(d, NT.MORPHISM, 200, 220, { label, tensor }); wire(d, i, 0, b, 0); };
-/** A thick (doubled) piece. */
-const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
-/** A white dot with thin/thick legs ('c' classical, 'q' quantum). */
-const dot = (d, x, y, ins, outs) => {
-  const n = add(d, NT.DOT, x, y, { i: ins.length, o: outs.length });
-  n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
-  return n;
-};
 /** The maximally mixed state, unnormalised: a white dot with one thick leg (PQP draws ⏚ turned over; the app cannot turn ⏚ into a state). */
 const mixed = (d, x, y) => dot(d, x, y, [], ['q']);
 /** A general (process) box with thin and thick legs. */
@@ -76,14 +67,6 @@ const procBox = (d, label, x, y, ins, outs) => {
 };
 /** The 3-legged Z spider state: GHZ, unnormalised (PQP's white spider). */
 const ghz = (thick = false) => d => { const z = add(d, NT.Z_SPIDER, 200, 300, { i: 0, o: 3 }); if (thick) z.thick = true; return z; };
-/** PQP Exercise 13.45: grey (X) spiders at the corners, white (Z) π/3 phases on the edges. */
-const wTriangle = d => {
-  const a = add(d, NT.X_SPIDER, 110, 300, { i: 0, o: 3 }), b = add(d, NT.X_SPIDER, 290, 300, { i: 0, o: 3 });
-  const t = add(d, NT.X_SPIDER, 200, 150, { i: 2, o: 1 });
-  const z1 = add(d, NT.Z_SPIDER, 200, 330, { i: 2, o: 0, label: 'π/3' });
-  const z2 = add(d, NT.Z_SPIDER, 150, 225, { i: 1, o: 1, label: 'π/3' }), z3 = add(d, NT.Z_SPIDER, 250, 225, { i: 1, o: 1, label: 'π/3' });
-  wire(d, a, 1, z1, 0); wire(d, b, 1, z1, 1); wire(d, a, 2, z2, 0); wire(d, z2, 0, t, 0); wire(d, b, 2, z3, 0); wire(d, z3, 0, t, 1);
-};
 const wState = (d, x = 200, y = 300, thick = false) => { const s = add(d, NT.STATE, x, y, { o: 3, label: 'W', tensor: W }); if (thick) s.thick = true; return s; };
 /** Anti-spider boxes. */
 const anti = (d, m, n, tensor, x, y) => (m === 0 ? add(d, NT.STATE, x, y, { o: n, label: 'A', tensor })

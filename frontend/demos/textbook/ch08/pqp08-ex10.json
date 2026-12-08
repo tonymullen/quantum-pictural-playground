@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1070",
+   "id": "doc-1182",
    "data": {
     "name": "The candidate C",
     "tensorOrder": "big-endian",
@@ -21,30 +21,24 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-4171",
+      "id": "node-4503",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4172",
+      "id": "node-4504",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
       "label": "C",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 4,
        "cols": 2,
@@ -88,10 +82,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2720",
-      "fromNodeId": "node-4171",
+      "id": "wire-2938",
+      "fromNodeId": "node-4503",
       "fromPort": 0,
-      "toNodeId": "node-4172",
+      "toNodeId": "node-4504",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -100,7 +94,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1071",
+   "id": "doc-1183",
    "data": {
     "name": "C on |0⟩",
     "tensorOrder": "big-endian",
@@ -113,7 +107,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1072",
+   "id": "doc-1184",
    "data": {
     "name": "C on |+⟩",
     "tensorOrder": "big-endian",
@@ -126,39 +120,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1074",
+   "id": "doc-1186",
    "data": {
     "name": "Copy, then match step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-182",
+    "ownerProof": "proof-186",
     "nodes": [
      {
-      "id": "node-4176",
+      "id": "node-4508",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4177",
+      "id": "node-4509",
       "typeKey": "dot",
       "x": 200,
       "y": 280,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -172,16 +160,13 @@
       }
      },
      {
-      "id": "node-4178",
+      "id": "node-4510",
       "typeKey": "dot",
       "x": 200,
       "y": 160,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "legThick": {
@@ -197,26 +182,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2724",
-      "fromNodeId": "node-4176",
+      "id": "wire-2942",
+      "fromNodeId": "node-4508",
       "fromPort": 0,
-      "toNodeId": "node-4177",
+      "toNodeId": "node-4509",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2725",
-      "fromNodeId": "node-4177",
+      "id": "wire-2943",
+      "fromNodeId": "node-4509",
       "fromPort": 0,
-      "toNodeId": "node-4178",
+      "toNodeId": "node-4510",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2726",
-      "fromNodeId": "node-4177",
+      "id": "wire-2944",
+      "fromNodeId": "node-4509",
       "fromPort": 1,
-      "toNodeId": "node-4178",
+      "toNodeId": "node-4510",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -225,25 +210,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1076",
+   "id": "doc-1188",
    "data": {
     "name": "Copy, then match step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-182",
+    "ownerProof": "proof-186",
     "nodes": [
      {
-      "id": "node-4180",
+      "id": "node-4512",
       "typeKey": "identity",
       "x": 200,
       "y": 250,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -253,39 +235,33 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1078",
+   "id": "doc-1190",
    "data": {
     "name": "C fails step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-183",
+    "ownerProof": "proof-187",
     "nodes": [
      {
-      "id": "node-4184",
+      "id": "node-4516",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4185",
+      "id": "node-4517",
       "typeKey": "morphism",
       "x": 200,
       "y": 300,
       "label": "C",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 4,
        "cols": 2,
@@ -327,16 +303,13 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4186",
+      "id": "node-4518",
       "typeKey": "morphism",
       "x": 200,
       "y": 180,
       "label": "C",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": {
        "rows": 4,
        "cols": 2,
@@ -384,26 +357,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2730",
-      "fromNodeId": "node-4184",
+      "id": "wire-2948",
+      "fromNodeId": "node-4516",
       "fromPort": 0,
-      "toNodeId": "node-4185",
+      "toNodeId": "node-4517",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2731",
-      "fromNodeId": "node-4185",
+      "id": "wire-2949",
+      "fromNodeId": "node-4517",
       "fromPort": 0,
-      "toNodeId": "node-4186",
+      "toNodeId": "node-4518",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2732",
-      "fromNodeId": "node-4185",
+      "id": "wire-2950",
+      "fromNodeId": "node-4517",
       "fromPort": 1,
-      "toNodeId": "node-4186",
+      "toNodeId": "node-4518",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -412,19 +385,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-182",
+   "id": "proof-186",
    "data": {
     "name": "Copy, then match",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1074",
+      "diagram": "doc-1186",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1076",
+      "diagram": "doc-1188",
       "relation": "=",
       "note": "",
       "source": null
@@ -438,13 +411,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-183",
+   "id": "proof-187",
    "data": {
     "name": "C fails",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1078",
+      "diagram": "doc-1190",
       "relation": "≈",
       "note": "",
       "source": null
@@ -460,7 +433,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1078",
+        "diagram": "doc-1190",
         "relation": "≈",
         "note": "",
         "source": null
@@ -496,7 +469,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1070",
+         "docId": "doc-1182",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -507,7 +480,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-1070",
+         "docId": "doc-1182",
          "autoGenerate": false
         }
        }
@@ -517,7 +490,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-182",
+       "proofId": "proof-186",
        "selected": 0
       }
      }

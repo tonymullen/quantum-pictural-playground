@@ -12,115 +12,100 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1618",
+   "id": "doc-1730",
    "data": {
     "name": "The overall parity is odd step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-286",
+    "ownerProof": "proof-290",
     "nodes": [
      {
-      "id": "node-6473",
+      "id": "node-6805",
       "typeKey": "x-spider",
       "x": 200,
       "y": 130,
       "label": "",
       "inputs": 4,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6474",
+      "id": "node-6806",
       "typeKey": "x-spider",
       "x": 95,
       "y": 280,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6475",
+      "id": "node-6807",
       "typeKey": "x-spider",
       "x": 165,
       "y": 280,
       "label": "π",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6476",
+      "id": "node-6808",
       "typeKey": "x-spider",
       "x": 235,
       "y": 280,
       "label": "π",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6477",
+      "id": "node-6809",
       "typeKey": "x-spider",
       "x": 305,
       "y": 280,
       "label": "π",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-4411",
-      "fromNodeId": "node-6474",
+      "id": "wire-4629",
+      "fromNodeId": "node-6806",
       "fromPort": 0,
-      "toNodeId": "node-6473",
+      "toNodeId": "node-6805",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4412",
-      "fromNodeId": "node-6475",
+      "id": "wire-4630",
+      "fromNodeId": "node-6807",
       "fromPort": 0,
-      "toNodeId": "node-6473",
+      "toNodeId": "node-6805",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4413",
-      "fromNodeId": "node-6476",
+      "id": "wire-4631",
+      "fromNodeId": "node-6808",
       "fromPort": 0,
-      "toNodeId": "node-6473",
+      "toNodeId": "node-6805",
       "toPort": 2,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4414",
-      "fromNodeId": "node-6477",
+      "id": "wire-4632",
+      "fromNodeId": "node-6809",
       "fromPort": 0,
-      "toNodeId": "node-6473",
+      "toNodeId": "node-6805",
       "toPort": 3,
       "wireType": "qubit"
      }
@@ -129,25 +114,22 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1620",
+   "id": "doc-1732",
    "data": {
     "name": "The overall parity is odd step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-286",
+    "ownerProof": "proof-290",
     "nodes": [
      {
-      "id": "node-6479",
+      "id": "node-6811",
       "typeKey": "x-spider",
       "x": 200,
       "y": 220,
       "label": "π",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null
      }
@@ -157,19 +139,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-286",
+   "id": "proof-290",
    "data": {
     "name": "The overall parity is odd",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1618",
+      "diagram": "doc-1730",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1620",
+      "diagram": "doc-1732",
       "relation": "=",
       "note": "",
       "source": null
@@ -196,7 +178,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-286",
+     "proofId": "proof-290",
      "selected": 0
     }
    }

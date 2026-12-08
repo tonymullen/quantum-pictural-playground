@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-193",
+   "id": "circ-201",
    "data": {
     "name": "One step",
     "nQubits": 2,
@@ -42,85 +42,70 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1757",
+   "id": "doc-1869",
    "data": {
     "name": "One step · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-193",
+    "derivedFrom": "circ-201",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-7862",
+      "id": "node-8194",
       "typeKey": "z-spider",
       "x": 230,
       "y": 520,
       "label": "",
       "inputs": 0,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7863",
+      "id": "node-8195",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
       "label": "",
       "inputs": 1,
       "outputs": 2,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7864",
+      "id": "node-8196",
       "typeKey": "z-spider",
       "x": 230,
       "y": 440,
       "label": "",
       "inputs": 2,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7865",
+      "id": "node-8197",
       "typeKey": "hadamard",
       "x": 175,
       "y": 440,
       "label": "",
       "inputs": 1,
       "outputs": 1,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
      },
      {
-      "id": "node-7866",
+      "id": "node-8198",
       "typeKey": "discard",
       "x": 120,
       "y": 360,
       "label": "",
       "inputs": 1,
       "outputs": 0,
-      "phase": null,
-      "symbolicForm": null,
-      "provenance": null,
       "tensor": null,
       "portXOffsets": null,
       "thick": true
@@ -128,34 +113,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5583",
-      "fromNodeId": "node-7862",
+      "id": "wire-5801",
+      "fromNodeId": "node-8194",
       "fromPort": 0,
-      "toNodeId": "node-7864",
+      "toNodeId": "node-8196",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5584",
-      "fromNodeId": "node-7863",
+      "id": "wire-5802",
+      "fromNodeId": "node-8195",
       "fromPort": 1,
-      "toNodeId": "node-7865",
+      "toNodeId": "node-8197",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5585",
-      "fromNodeId": "node-7865",
+      "id": "wire-5803",
+      "fromNodeId": "node-8197",
       "fromPort": 0,
-      "toNodeId": "node-7864",
+      "toNodeId": "node-8196",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5586",
-      "fromNodeId": "node-7863",
+      "id": "wire-5804",
+      "fromNodeId": "node-8195",
       "fromPort": 0,
-      "toNodeId": "node-7866",
+      "toNodeId": "node-8198",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -182,7 +167,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-193"
+       "docId": "circ-201"
       }
      },
      {
@@ -194,14 +179,14 @@
         "type": "leaf",
         "editorType": "Amplitude Viewer",
         "state": {
-         "docId": "circ-193"
+         "docId": "circ-201"
         }
        },
        {
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "circ-193",
+         "docId": "circ-201",
          "autoGenerate": false
         }
        }
