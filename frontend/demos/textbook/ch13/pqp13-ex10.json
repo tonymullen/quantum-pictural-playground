@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1882",
+   "id": "doc-1994",
    "data": {
     "name": "Pieces",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8413",
+      "id": "node-8745",
       "typeKey": "state",
       "x": 100,
       "y": 300,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8414",
+      "id": "node-8746",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -75,7 +75,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8415",
+      "id": "node-8747",
       "typeKey": "morphism",
       "x": 320,
       "y": 280,
@@ -131,7 +131,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1883",
+   "id": "doc-1995",
    "data": {
     "name": "Multiply",
     "tensorOrder": "big-endian",
@@ -144,7 +144,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1884",
+   "id": "doc-1996",
    "data": {
     "name": "Add",
     "tensorOrder": "big-endian",
@@ -157,16 +157,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1886",
+   "id": "doc-1998",
    "data": {
     "name": "Times distributes over plus step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-322",
+    "ownerProof": "proof-326",
     "nodes": [
      {
-      "id": "node-8420",
+      "id": "node-8752",
       "typeKey": "identity",
       "x": 150,
       "y": 380,
@@ -180,7 +180,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8421",
+      "id": "node-8753",
       "typeKey": "identity",
       "x": 250,
       "y": 380,
@@ -194,7 +194,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8422",
+      "id": "node-8754",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -245,7 +245,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8423",
+      "id": "node-8755",
       "typeKey": "z-spider",
       "x": 200,
       "y": 170,
@@ -261,26 +261,26 @@
     ],
     "wires": [
      {
-      "id": "wire-5907",
-      "fromNodeId": "node-8420",
+      "id": "wire-6125",
+      "fromNodeId": "node-8752",
       "fromPort": 0,
-      "toNodeId": "node-8422",
+      "toNodeId": "node-8754",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5908",
-      "fromNodeId": "node-8421",
+      "id": "wire-6126",
+      "fromNodeId": "node-8753",
       "fromPort": 0,
-      "toNodeId": "node-8422",
+      "toNodeId": "node-8754",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5909",
-      "fromNodeId": "node-8422",
+      "id": "wire-6127",
+      "fromNodeId": "node-8754",
       "fromPort": 0,
-      "toNodeId": "node-8423",
+      "toNodeId": "node-8755",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -289,16 +289,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1888",
+   "id": "doc-2000",
    "data": {
     "name": "Times distributes over plus step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-322",
+    "ownerProof": "proof-326",
     "nodes": [
      {
-      "id": "node-8429",
+      "id": "node-8761",
       "typeKey": "identity",
       "x": 150,
       "y": 380,
@@ -312,7 +312,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8430",
+      "id": "node-8762",
       "typeKey": "identity",
       "x": 250,
       "y": 380,
@@ -326,7 +326,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8431",
+      "id": "node-8763",
       "typeKey": "z-spider",
       "x": 150,
       "y": 290,
@@ -340,7 +340,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8432",
+      "id": "node-8764",
       "typeKey": "z-spider",
       "x": 250,
       "y": 290,
@@ -354,7 +354,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8433",
+      "id": "node-8765",
       "typeKey": "morphism",
       "x": 200,
       "y": 170,
@@ -407,34 +407,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5914",
-      "fromNodeId": "node-8429",
+      "id": "wire-6132",
+      "fromNodeId": "node-8761",
       "fromPort": 0,
-      "toNodeId": "node-8431",
+      "toNodeId": "node-8763",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5915",
-      "fromNodeId": "node-8430",
+      "id": "wire-6133",
+      "fromNodeId": "node-8762",
       "fromPort": 0,
-      "toNodeId": "node-8432",
+      "toNodeId": "node-8764",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5916",
-      "fromNodeId": "node-8431",
+      "id": "wire-6134",
+      "fromNodeId": "node-8763",
       "fromPort": 0,
-      "toNodeId": "node-8433",
+      "toNodeId": "node-8765",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5917",
-      "fromNodeId": "node-8432",
+      "id": "wire-6135",
+      "fromNodeId": "node-8764",
       "fromPort": 0,
-      "toNodeId": "node-8433",
+      "toNodeId": "node-8765",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -443,19 +443,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-322",
+   "id": "proof-326",
    "data": {
     "name": "Times distributes over plus",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1886",
+      "diagram": "doc-1998",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1888",
+      "diagram": "doc-2000",
       "relation": "=",
       "note": "",
       "source": null
@@ -492,7 +492,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1882",
+         "docId": "doc-1994",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -503,7 +503,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-1882"
+         "docId": "doc-1994"
         }
        }
       ]
@@ -512,7 +512,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-322",
+       "proofId": "proof-326",
        "selected": 0
       }
      }

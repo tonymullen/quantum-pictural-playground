@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-509",
+   "id": "doc-575",
    "data": {
     "name": "Û is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-84",
+    "ownerProof": "proof-86",
     "nodes": [
      {
-      "id": "node-1657",
+      "id": "node-1845",
       "typeKey": "identity",
       "x": 200,
       "y": 330,
@@ -36,7 +36,7 @@
       "thick": true
      },
      {
-      "id": "node-1658",
+      "id": "node-1846",
       "typeKey": "morphism",
       "x": 200,
       "y": 240,
@@ -51,7 +51,7 @@
       "thick": true
      },
      {
-      "id": "node-1659",
+      "id": "node-1847",
       "typeKey": "discard",
       "x": 200,
       "y": 150,
@@ -67,18 +67,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1081",
-      "fromNodeId": "node-1657",
+      "id": "wire-1208",
+      "fromNodeId": "node-1845",
       "fromPort": 0,
-      "toNodeId": "node-1658",
+      "toNodeId": "node-1846",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1082",
-      "fromNodeId": "node-1658",
+      "id": "wire-1209",
+      "fromNodeId": "node-1846",
       "fromPort": 0,
-      "toNodeId": "node-1659",
+      "toNodeId": "node-1847",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -87,16 +87,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-511",
+   "id": "doc-577",
    "data": {
     "name": "Û is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-84",
+    "ownerProof": "proof-86",
     "nodes": [
      {
-      "id": "node-1662",
+      "id": "node-1850",
       "typeKey": "identity",
       "x": 200,
       "y": 290,
@@ -111,7 +111,7 @@
       "thick": true
      },
      {
-      "id": "node-1663",
+      "id": "node-1851",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -127,10 +127,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1084",
-      "fromNodeId": "node-1662",
+      "id": "wire-1211",
+      "fromNodeId": "node-1850",
       "fromPort": 0,
-      "toNodeId": "node-1663",
+      "toNodeId": "node-1851",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -139,7 +139,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-512",
+   "id": "doc-578",
    "data": {
     "name": "M̂",
     "tensorOrder": "big-endian",
@@ -148,7 +148,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1664",
+      "id": "node-1852",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -163,7 +163,7 @@
       "thick": true
      },
      {
-      "id": "node-1665",
+      "id": "node-1853",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -201,10 +201,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1085",
-      "fromNodeId": "node-1664",
+      "id": "wire-1212",
+      "fromNodeId": "node-1852",
       "fromPort": 0,
-      "toNodeId": "node-1665",
+      "toNodeId": "node-1853",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -213,7 +213,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-84",
+   "id": "proof-86",
    "data": {
     "name": "Û is causal",
     "assumptions": {
@@ -221,13 +221,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-509",
+      "diagram": "doc-575",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-511",
+      "diagram": "doc-577",
       "relation": "=",
       "note": "",
       "source": null
@@ -259,7 +259,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-84",
+       "proofId": "proof-86",
        "selected": 0
       }
      },
@@ -272,7 +272,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-512",
+         "docId": "doc-578",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -283,7 +283,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-512"
+         "docId": "doc-578"
         }
        }
       ]

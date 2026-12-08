@@ -1699,6 +1699,80 @@ log('\n=== M1: Measurement in circuits (the doubled picture) ===');
   }
 }
 
+log('\n=== M1b: Rotations R_y(θ) and channels of chosen strength ===');
+{
+  const same = (A, B) => A && B && A.rows === B.rows && A.cols === B.cols && Tensor.equal(A, B, 1e-9);
+  const ry = new CircuitDocument('ry', 1);
+  ry.setCell(0, 0, { gate: 'RY', param: 'π/2' });
+  const s = Math.SQRT1_2;
+  assert(same(circuitTensor(ry), Tensor.fromRows([[s, -s], [s, s]])), 'R_y(π/2) = [[1, −1], [1, 1]]/√2');
+  assert(same(contractIR(ry.toIR()).tensor, circuitTensor(ry)), 'R_y(θ) is drawn as one box with its matrix');
+  ry.setCell(0, 0, { gate: 'RY', param: '1.2' });
+  assert(Math.abs(circuitTensor(ry).get(1, 0)[0] - Math.sin(0.6)) < 1e-12, 'A decimal angle is in radians: R_y(1.2) has sin 0.6 below the diagonal');
+  assert(/R_y\(1\.2\)/.test(circuitToDirac(ry).latex || ''), 'The Dirac form writes R_y(1.2)');
+  ry.setCell(0, 0, { gate: 'RY', param: 'θ' });
+  assert(circuitTensor(ry) === null, 'A symbolic angle has no numbers');
+  // Amplitude damping (γ = sin²(θ/2)): the system controls R_y(θ) on an environment in |0⟩, which hands the
+  // excitation back with a CNOT, and is discarded. Its Kraus form: K₀ = diag(1, √(1−γ)), K₁ = √γ |0⟩⟨1|.
+  for (const [param, g] of [['π/3', 1 / 4], ['π/2', 1 / 2], ['1.2', Math.sin(0.6) ** 2]]) {
+    const c = new CircuitDocument('ad', 2);
+    c.setInput(1, '0');
+    c.setCell(0, 0, { gate: 'ctrl' }); c.setCell(0, 1, { gate: 'RY', param });
+    c.setCell(1, 1, { gate: 'ctrl' }); c.setCell(1, 0, { gate: 'X' });
+    c.setOutput(1, 'discard');
+    const K = [[[1, 0], [0, Math.sqrt(1 - g)]], [[0, Math.sqrt(g)], [0, 0]]];
+    const M = Tensor.zeros(4, 4);
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let r = 0; r < 2; r++) for (let cc = 0; cc < 2; cc++) {
+      let v = 0; for (const k of K) v += k[r][b] * k[cc][a];
+      M.set(cc * 2 + r, a * 2 + b, [v, 0]);
+    }
+    assert(same(circuitChannel(c), M), `Amplitude damping with θ = ${param}: the dilation is the Kraus form, γ = ${g.toFixed(4)}`);
+    assert(same(contractIR(c.toIR()).tensor, M), `…and so is its doubled diagram (θ = ${param})`);
+  }
+}
+
+log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
+{
+  // The dephasing dilation: a CNOT onto an environment in |0⟩, which is discarded
+  const dil = () => { const c = new CircuitDocument('deph', 2);
+    c.setInput(1, '0'); c.setCell(0, 0, { gate: 'ctrl' }); c.setCell(0, 1, { gate: 'X' }); c.setOutput(1, 'discard'); return c.doubledDiagram(); };
+  const of = (d, k) => [...d.nodes.values()].filter(n => n.type.key === k);
+  const apply = (d, nodes, id) => { const r = rulesFor(d, nodes.map(n => n.id)).find(x => x.id === id); return r ? applyRewrite(d, r) : { ok: false, why: `${id} does not apply` }; };
+  const start = () => { const d = dil(); apply(d, of(d, 'x-spider'), 'fuse'); apply(d, of(d, 'x-spider'), 'identity'); return d; };
+  let d = start();
+  assert(of(d, 'z-spider').length === 1 && of(d, 'discard').length === 1 && d.nodes.size === 2, 'Fusing |0⟩ into the CNOT’s X spider leaves the doubled copy spider, one output discarded');
+  let r = apply(d, of(d, 'discard'), 'discard-leg');
+  const dot = of(d, 'dot')[0];
+  assert(r.ok && r.relation === '=' && d.nodes.size === 1 && dot && dot.inputs === 1 && dot.outputs === 1
+    && dot.portIsThick('in', 0) && dot.portIsThick('out', 0), '⏚ fused into the quantum spider: one white dot, thick in and out — decoherence (PQP (8.63), Thm 8.72)');
+  d = start();
+  r = apply(d, of(d, 'discard'), 'discard-sum');
+  assert(r.ok && d.sumIndices.join() === 'i' && of(d, 'effect')[0].label === 'i' && of(d, 'effect')[0].thick, '⏚ = Σᵢ doubled ⟨i| (PQP (6.37))');
+  r = apply(d, [...of(d, 'z-spider'), ...of(d, 'effect')], 'copy');
+  assert(r.ok && r.relation === '=' && of(d, 'state').length === 1 && of(d, 'effect').length === 1 && of(d, 'z-spider').length === 0,
+    'Doubled ⟨i| copies through the Z spider: Σᵢ |i⟩⟨i| doubled, the Kraus form with K_i = |i⟩⟨i|');
+  const back = apply(d, of(d, 'effect'), 'discard-sum');
+  assert(!back.ok, 'A summed effect is not folded back into ⏚ while the index is used elsewhere');
+  const e = new DiagramDocument('e'); e.sumIndices = ['i'];
+  const ew = new DiagramNode(NT.IDENTITY, 200, 300); ew.thick = true; e.nodes.set(ew.id, ew);
+  const ef = new DiagramNode(NT.EFFECT, 200, 200); ef.thick = true; ef.label = 'i'; e.nodes.set(ef.id, ef);
+  e.wires.push(new DiagramWire(ew.id, 0, ef.id, 0));
+  r = apply(e, [ef], 'discard-sum');
+  assert(r.ok && of(e, 'discard').length === 1 && !e.sumIndices.length, 'And back: Σᵢ doubled ⟨i| is ⏚');
+  // A thin Z spider copies a thin |1⟩
+  const t = new DiagramDocument('t');
+  const z = new DiagramNode(NT.Z_SPIDER, 200, 250); z.inputs = 1; z.outputs = 2; t.nodes.set(z.id, z);
+  const one = new DiagramNode(NT.STATE, 200, 330); one.label = '1'; t.nodes.set(one.id, one);
+  t.wires.push(new DiagramWire(one.id, 0, z.id, 0));
+  r = apply(t, [z, one], 'copy');
+  assert(r.ok && r.relation === '=' && of(t, 'state').length === 2 && of(t, 'state').every(n => n.label === '1'), 'A Z spider copies |1⟩: |1⟩ ⊗ |1⟩');
+  const plus = new DiagramDocument('p');
+  const z2 = new DiagramNode(NT.Z_SPIDER, 200, 250); z2.inputs = 1; z2.outputs = 2; plus.nodes.set(z2.id, z2);
+  const ps = new DiagramNode(NT.STATE, 200, 330); ps.label = '+'; plus.nodes.set(ps.id, ps);
+  plus.wires.push(new DiagramWire(ps.id, 0, z2.id, 0));
+  assert(!rulesFor(plus, [z2.id, ps.id]).some(x => x.id === 'copy'), '…but not |+⟩ (the Z spider copies only its own basis)');
+}
+
 log('\n=== M2: Teleportation ===');
 {
   const c = new CircuitDocument('teleport', 3);

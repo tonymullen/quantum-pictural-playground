@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-780",
+   "id": "doc-849",
    "data": {
     "name": "Measuring |+⟩",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3251",
+      "id": "node-3458",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -36,7 +36,7 @@
       "thick": true
      },
      {
-      "id": "node-3252",
+      "id": "node-3459",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
@@ -60,10 +60,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2189",
-      "fromNodeId": "node-3251",
+      "id": "wire-2320",
+      "fromNodeId": "node-3458",
       "fromPort": 0,
-      "toNodeId": "node-3252",
+      "toNodeId": "node-3459",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -72,7 +72,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-781",
+   "id": "doc-850",
    "data": {
     "name": "Measure",
     "tensorOrder": "big-endian",
@@ -81,7 +81,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3253",
+      "id": "node-3460",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -108,7 +108,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-782",
+   "id": "doc-851",
    "data": {
     "name": "Encode",
     "tensorOrder": "big-endian",
@@ -117,7 +117,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3254",
+      "id": "node-3461",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -144,7 +144,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-783",
+   "id": "doc-852",
    "data": {
     "name": "Copy",
     "tensorOrder": "big-endian",
@@ -153,7 +153,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3255",
+      "id": "node-3462",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -181,7 +181,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-784",
+   "id": "doc-853",
    "data": {
     "name": "Delete",
     "tensorOrder": "big-endian",
@@ -190,7 +190,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3256",
+      "id": "node-3463",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -215,7 +215,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-785",
+   "id": "doc-854",
    "data": {
     "name": "Decoherence",
     "tensorOrder": "big-endian",
@@ -224,7 +224,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3257",
+      "id": "node-3464",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -251,7 +251,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-786",
+   "id": "doc-855",
    "data": {
     "name": "Mistyped: a green spider on a classical wire",
     "tensorOrder": "big-endian",
@@ -260,7 +260,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3258",
+      "id": "node-3465",
       "typeKey": "dot",
       "x": 200,
       "y": 300,
@@ -282,7 +282,7 @@
       }
      },
      {
-      "id": "node-3259",
+      "id": "node-3466",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -298,10 +298,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2190",
-      "fromNodeId": "node-3258",
+      "id": "wire-2321",
+      "fromNodeId": "node-3465",
       "fromPort": 0,
-      "toNodeId": "node-3259",
+      "toNodeId": "node-3466",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -310,16 +310,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-787",
+   "id": "doc-856",
    "data": {
     "name": "Measure, then encode = decoherence step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-118",
+    "ownerProof": "proof-120",
     "nodes": [
      {
-      "id": "node-3260",
+      "id": "node-3467",
       "typeKey": "dot",
       "x": 200,
       "y": 270,
@@ -341,7 +341,7 @@
       }
      },
      {
-      "id": "node-3261",
+      "id": "node-3468",
       "typeKey": "dot",
       "x": 200,
       "y": 170,
@@ -365,10 +365,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2191",
-      "fromNodeId": "node-3260",
+      "id": "wire-2322",
+      "fromNodeId": "node-3467",
       "fromPort": 0,
-      "toNodeId": "node-3261",
+      "toNodeId": "node-3468",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -377,16 +377,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-788",
+   "id": "doc-857",
    "data": {
     "name": "Measure, then encode = decoherence step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-118",
+    "ownerProof": "proof-120",
     "nodes": [
      {
-      "id": "node-3262",
+      "id": "node-3469",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -413,19 +413,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-118",
+   "id": "proof-120",
    "data": {
     "name": "Measure, then encode = decoherence",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-787",
+      "diagram": "doc-856",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-788",
+      "diagram": "doc-857",
       "relation": "=",
       "note": "Fuse spiders: the two white dots are one (PQP (8.63))",
       "source": null
@@ -448,7 +448,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-780",
+       "docId": "doc-849",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -459,7 +459,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-780"
+       "docId": "doc-849"
       }
      }
     ]
@@ -468,7 +468,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-118",
+     "proofId": "proof-120",
      "selected": 1
     }
    }

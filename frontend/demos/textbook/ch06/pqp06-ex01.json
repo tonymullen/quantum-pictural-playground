@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-489",
+   "id": "doc-555",
    "data": {
     "name": "Doubling kills a global phase step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-82",
+    "ownerProof": "proof-84",
     "nodes": [
      {
-      "id": "node-1623",
+      "id": "node-1811",
       "typeKey": "scalar",
       "x": 120,
       "y": 220,
@@ -36,7 +36,7 @@
       "thick": true
      },
      {
-      "id": "node-1624",
+      "id": "node-1812",
       "typeKey": "state",
       "x": 200,
       "y": 220,
@@ -56,16 +56,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-491",
+   "id": "doc-557",
    "data": {
     "name": "Doubling kills a global phase step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-82",
+    "ownerProof": "proof-84",
     "nodes": [
      {
-      "id": "node-1626",
+      "id": "node-1814",
       "typeKey": "state",
       "x": 200,
       "y": 220,
@@ -85,7 +85,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-492",
+   "id": "doc-558",
    "data": {
     "name": "Doubled |0⟩ + i|1⟩",
     "tensorOrder": "big-endian",
@@ -98,19 +98,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-82",
+   "id": "proof-84",
    "data": {
     "name": "Doubling kills a global phase",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-489",
+      "diagram": "doc-555",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-491",
+      "diagram": "doc-557",
       "relation": "=",
       "note": "",
       "source": null
@@ -142,7 +142,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-82",
+       "proofId": "proof-84",
        "selected": 0
       }
      },
@@ -155,7 +155,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-492",
+         "docId": "doc-558",
          "orientation": "pqp"
         }
        },
@@ -163,7 +163,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-492"
+         "docId": "doc-558"
         }
        }
       ]

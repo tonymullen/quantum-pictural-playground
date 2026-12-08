@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1510",
+   "id": "doc-1622",
    "data": {
     "name": "A",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5845",
+      "id": "node-6177",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -36,7 +36,7 @@
       "thick": true
      },
      {
-      "id": "node-5846",
+      "id": "node-6178",
       "typeKey": "hadamard",
       "x": 200,
       "y": 230,
@@ -51,7 +51,7 @@
       "thick": true
      },
      {
-      "id": "node-5847",
+      "id": "node-6179",
       "typeKey": "identity",
       "x": 200,
       "y": 140,
@@ -68,18 +68,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3897",
-      "fromNodeId": "node-5845",
+      "id": "wire-4115",
+      "fromNodeId": "node-6177",
       "fromPort": 0,
-      "toNodeId": "node-5846",
+      "toNodeId": "node-6178",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3898",
-      "fromNodeId": "node-5846",
+      "id": "wire-4116",
+      "fromNodeId": "node-6178",
       "fromPort": 0,
-      "toNodeId": "node-5847",
+      "toNodeId": "node-6179",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -88,7 +88,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1511",
+   "id": "doc-1623",
    "data": {
     "name": "B",
     "tensorOrder": "big-endian",
@@ -97,7 +97,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5848",
+      "id": "node-6180",
       "typeKey": "identity",
       "x": 200,
       "y": 300,
@@ -112,7 +112,7 @@
       "thick": true
      },
      {
-      "id": "node-5849",
+      "id": "node-6181",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
@@ -136,10 +136,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3899",
-      "fromNodeId": "node-5848",
+      "id": "wire-4117",
+      "fromNodeId": "node-6180",
       "fromPort": 0,
-      "toNodeId": "node-5849",
+      "toNodeId": "node-6181",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -148,7 +148,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1512",
+   "id": "doc-1624",
    "data": {
     "name": "C",
     "tensorOrder": "big-endian",
@@ -157,7 +157,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5850",
+      "id": "node-6182",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -172,7 +172,7 @@
       "thick": true
      },
      {
-      "id": "node-5851",
+      "id": "node-6183",
       "typeKey": "effect",
       "x": 200,
       "y": 260,
@@ -187,7 +187,7 @@
       "thick": true
      },
      {
-      "id": "node-5852",
+      "id": "node-6184",
       "typeKey": "state",
       "x": 200,
       "y": 160,
@@ -204,10 +204,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3900",
-      "fromNodeId": "node-5850",
+      "id": "wire-4118",
+      "fromNodeId": "node-6182",
       "fromPort": 0,
-      "toNodeId": "node-5851",
+      "toNodeId": "node-6183",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -216,7 +216,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1513",
+   "id": "doc-1625",
    "data": {
     "name": "D",
     "tensorOrder": "big-endian",
@@ -225,7 +225,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5853",
+      "id": "node-6185",
       "typeKey": "identity",
       "x": 200,
       "y": 300,
@@ -240,7 +240,7 @@
       "thick": true
      },
      {
-      "id": "node-5854",
+      "id": "node-6186",
       "typeKey": "effect",
       "x": 200,
       "y": 200,
@@ -257,10 +257,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3901",
-      "fromNodeId": "node-5853",
+      "id": "wire-4119",
+      "fromNodeId": "node-6185",
       "fromPort": 0,
-      "toNodeId": "node-5854",
+      "toNodeId": "node-6186",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -269,7 +269,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1514",
+   "id": "doc-1626",
    "data": {
     "name": "E",
     "tensorOrder": "big-endian",
@@ -278,7 +278,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5855",
+      "id": "node-6187",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -293,7 +293,7 @@
       "thick": true
      },
      {
-      "id": "node-5856",
+      "id": "node-6188",
       "typeKey": "discard",
       "x": 200,
       "y": 250,
@@ -307,7 +307,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5857",
+      "id": "node-6189",
       "typeKey": "dot",
       "x": 200,
       "y": 160,
@@ -327,7 +327,7 @@
       }
      },
      {
-      "id": "node-5858",
+      "id": "node-6190",
       "typeKey": "scalar",
       "x": 300,
       "y": 200,
@@ -343,10 +343,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3902",
-      "fromNodeId": "node-5855",
+      "id": "wire-4120",
+      "fromNodeId": "node-6187",
       "fromPort": 0,
-      "toNodeId": "node-5856",
+      "toNodeId": "node-6188",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -355,16 +355,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1516",
+   "id": "doc-1628",
    "data": {
     "name": "Measure, then encode, is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-270",
+    "ownerProof": "proof-274",
     "nodes": [
      {
-      "id": "node-5863",
+      "id": "node-6195",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
@@ -379,7 +379,7 @@
       "thick": true
      },
      {
-      "id": "node-5864",
+      "id": "node-6196",
       "typeKey": "dot",
       "x": 200,
       "y": 300,
@@ -401,7 +401,7 @@
       }
      },
      {
-      "id": "node-5865",
+      "id": "node-6197",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -423,7 +423,7 @@
       }
      },
      {
-      "id": "node-5866",
+      "id": "node-6198",
       "typeKey": "discard",
       "x": 200,
       "y": 140,
@@ -439,26 +439,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3906",
-      "fromNodeId": "node-5863",
+      "id": "wire-4124",
+      "fromNodeId": "node-6195",
       "fromPort": 0,
-      "toNodeId": "node-5864",
+      "toNodeId": "node-6196",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3907",
-      "fromNodeId": "node-5864",
+      "id": "wire-4125",
+      "fromNodeId": "node-6196",
       "fromPort": 0,
-      "toNodeId": "node-5865",
+      "toNodeId": "node-6197",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3908",
-      "fromNodeId": "node-5865",
+      "id": "wire-4126",
+      "fromNodeId": "node-6197",
       "fromPort": 0,
-      "toNodeId": "node-5866",
+      "toNodeId": "node-6198",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -467,16 +467,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1518",
+   "id": "doc-1630",
    "data": {
     "name": "Measure, then encode, is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-270",
+    "ownerProof": "proof-274",
     "nodes": [
      {
-      "id": "node-5869",
+      "id": "node-6201",
       "typeKey": "identity",
       "x": 200,
       "y": 300,
@@ -491,7 +491,7 @@
       "thick": true
      },
      {
-      "id": "node-5870",
+      "id": "node-6202",
       "typeKey": "discard",
       "x": 200,
       "y": 200,
@@ -507,10 +507,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3910",
-      "fromNodeId": "node-5869",
+      "id": "wire-4128",
+      "fromNodeId": "node-6201",
       "fromPort": 0,
-      "toNodeId": "node-5870",
+      "toNodeId": "node-6202",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -519,19 +519,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-270",
+   "id": "proof-274",
    "data": {
     "name": "Measure, then encode, is causal",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1516",
+      "diagram": "doc-1628",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1518",
+      "diagram": "doc-1630",
       "relation": "=",
       "note": "",
       "source": null
@@ -568,7 +568,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1510",
+         "docId": "doc-1622",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -579,7 +579,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-1510"
+         "docId": "doc-1622"
         }
        }
       ]
@@ -588,7 +588,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-270",
+       "proofId": "proof-274",
        "selected": 0
       }
      }

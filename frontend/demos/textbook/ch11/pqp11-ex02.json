@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-157",
+   "id": "circ-165",
    "data": {
     "name": "XYY",
     "nQubits": 3,
@@ -61,7 +61,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-158",
+   "id": "circ-166",
    "data": {
     "name": "XXX",
     "nQubits": 3,
@@ -110,7 +110,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-159",
+   "id": "circ-167",
    "data": {
     "name": "Measure X, Y, Y",
     "nQubits": 3,
@@ -159,16 +159,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1611",
+   "id": "doc-1723",
    "data": {
     "name": "XYY · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-157",
+    "derivedFrom": "circ-165",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-6387",
+      "id": "node-6719",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -182,7 +182,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6388",
+      "id": "node-6720",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -196,7 +196,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6389",
+      "id": "node-6721",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -210,7 +210,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6390",
+      "id": "node-6722",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -224,7 +224,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6391",
+      "id": "node-6723",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -238,7 +238,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6392",
+      "id": "node-6724",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -252,7 +252,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6393",
+      "id": "node-6725",
       "typeKey": "z-spider",
       "x": 230,
       "y": 280,
@@ -266,7 +266,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6394",
+      "id": "node-6726",
       "typeKey": "x-spider",
       "x": 340,
       "y": 280,
@@ -280,7 +280,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6395",
+      "id": "node-6727",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -305,58 +305,58 @@
     ],
     "wires": [
      {
-      "id": "wire-4344",
-      "fromNodeId": "node-6387",
+      "id": "wire-4562",
+      "fromNodeId": "node-6719",
       "fromPort": 0,
-      "toNodeId": "node-6390",
+      "toNodeId": "node-6722",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4345",
-      "fromNodeId": "node-6390",
+      "id": "wire-4563",
+      "fromNodeId": "node-6722",
       "fromPort": 0,
-      "toNodeId": "node-6391",
+      "toNodeId": "node-6723",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4346",
-      "fromNodeId": "node-6388",
+      "id": "wire-4564",
+      "fromNodeId": "node-6720",
       "fromPort": 0,
-      "toNodeId": "node-6392",
+      "toNodeId": "node-6724",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4347",
-      "fromNodeId": "node-6391",
+      "id": "wire-4565",
+      "fromNodeId": "node-6723",
       "fromPort": 1,
-      "toNodeId": "node-6392",
+      "toNodeId": "node-6724",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4348",
-      "fromNodeId": "node-6392",
+      "id": "wire-4566",
+      "fromNodeId": "node-6724",
       "fromPort": 0,
-      "toNodeId": "node-6393",
+      "toNodeId": "node-6725",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4349",
-      "fromNodeId": "node-6389",
+      "id": "wire-4567",
+      "fromNodeId": "node-6721",
       "fromPort": 0,
-      "toNodeId": "node-6394",
+      "toNodeId": "node-6726",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4350",
-      "fromNodeId": "node-6393",
+      "id": "wire-4568",
+      "fromNodeId": "node-6725",
       "fromPort": 1,
-      "toNodeId": "node-6394",
+      "toNodeId": "node-6726",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -365,16 +365,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1612",
+   "id": "doc-1724",
    "data": {
     "name": "XXX · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-158",
+    "derivedFrom": "circ-166",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-6396",
+      "id": "node-6728",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -388,7 +388,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6397",
+      "id": "node-6729",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -402,7 +402,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6398",
+      "id": "node-6730",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -416,7 +416,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6399",
+      "id": "node-6731",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -430,7 +430,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6400",
+      "id": "node-6732",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -444,7 +444,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6401",
+      "id": "node-6733",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -458,7 +458,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6402",
+      "id": "node-6734",
       "typeKey": "z-spider",
       "x": 230,
       "y": 280,
@@ -472,7 +472,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6403",
+      "id": "node-6735",
       "typeKey": "x-spider",
       "x": 340,
       "y": 280,
@@ -486,7 +486,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6404",
+      "id": "node-6736",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -511,58 +511,58 @@
     ],
     "wires": [
      {
-      "id": "wire-4351",
-      "fromNodeId": "node-6396",
+      "id": "wire-4569",
+      "fromNodeId": "node-6728",
       "fromPort": 0,
-      "toNodeId": "node-6399",
+      "toNodeId": "node-6731",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4352",
-      "fromNodeId": "node-6399",
+      "id": "wire-4570",
+      "fromNodeId": "node-6731",
       "fromPort": 0,
-      "toNodeId": "node-6400",
+      "toNodeId": "node-6732",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4353",
-      "fromNodeId": "node-6397",
+      "id": "wire-4571",
+      "fromNodeId": "node-6729",
       "fromPort": 0,
-      "toNodeId": "node-6401",
+      "toNodeId": "node-6733",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4354",
-      "fromNodeId": "node-6400",
+      "id": "wire-4572",
+      "fromNodeId": "node-6732",
       "fromPort": 1,
-      "toNodeId": "node-6401",
+      "toNodeId": "node-6733",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4355",
-      "fromNodeId": "node-6401",
+      "id": "wire-4573",
+      "fromNodeId": "node-6733",
       "fromPort": 0,
-      "toNodeId": "node-6402",
+      "toNodeId": "node-6734",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4356",
-      "fromNodeId": "node-6398",
+      "id": "wire-4574",
+      "fromNodeId": "node-6730",
       "fromPort": 0,
-      "toNodeId": "node-6403",
+      "toNodeId": "node-6735",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4357",
-      "fromNodeId": "node-6402",
+      "id": "wire-4575",
+      "fromNodeId": "node-6734",
       "fromPort": 1,
-      "toNodeId": "node-6403",
+      "toNodeId": "node-6735",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -571,16 +571,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1613",
+   "id": "doc-1725",
    "data": {
     "name": "Measure X, Y, Y · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-159",
+    "derivedFrom": "circ-167",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-6405",
+      "id": "node-6737",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -594,7 +594,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6406",
+      "id": "node-6738",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -608,7 +608,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6407",
+      "id": "node-6739",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -622,7 +622,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6408",
+      "id": "node-6740",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -636,7 +636,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6409",
+      "id": "node-6741",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -650,7 +650,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6410",
+      "id": "node-6742",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -664,7 +664,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6411",
+      "id": "node-6743",
       "typeKey": "z-spider",
       "x": 230,
       "y": 280,
@@ -678,7 +678,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6412",
+      "id": "node-6744",
       "typeKey": "x-spider",
       "x": 340,
       "y": 280,
@@ -692,7 +692,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6413",
+      "id": "node-6745",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -717,58 +717,58 @@
     ],
     "wires": [
      {
-      "id": "wire-4358",
-      "fromNodeId": "node-6405",
+      "id": "wire-4576",
+      "fromNodeId": "node-6737",
       "fromPort": 0,
-      "toNodeId": "node-6408",
+      "toNodeId": "node-6740",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4359",
-      "fromNodeId": "node-6408",
+      "id": "wire-4577",
+      "fromNodeId": "node-6740",
       "fromPort": 0,
-      "toNodeId": "node-6409",
+      "toNodeId": "node-6741",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4360",
-      "fromNodeId": "node-6406",
+      "id": "wire-4578",
+      "fromNodeId": "node-6738",
       "fromPort": 0,
-      "toNodeId": "node-6410",
+      "toNodeId": "node-6742",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4361",
-      "fromNodeId": "node-6409",
+      "id": "wire-4579",
+      "fromNodeId": "node-6741",
       "fromPort": 1,
-      "toNodeId": "node-6410",
+      "toNodeId": "node-6742",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4362",
-      "fromNodeId": "node-6410",
+      "id": "wire-4580",
+      "fromNodeId": "node-6742",
       "fromPort": 0,
-      "toNodeId": "node-6411",
+      "toNodeId": "node-6743",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4363",
-      "fromNodeId": "node-6407",
+      "id": "wire-4581",
+      "fromNodeId": "node-6739",
       "fromPort": 0,
-      "toNodeId": "node-6412",
+      "toNodeId": "node-6744",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4364",
-      "fromNodeId": "node-6411",
+      "id": "wire-4582",
+      "fromNodeId": "node-6743",
       "fromPort": 1,
-      "toNodeId": "node-6412",
+      "toNodeId": "node-6744",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -795,7 +795,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-157"
+       "docId": "circ-165"
       }
      },
      {
@@ -807,14 +807,14 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-157"
+         "docId": "circ-165"
         }
        },
        {
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "circ-157",
+         "docId": "circ-165",
          "autoGenerate": false
         }
        }

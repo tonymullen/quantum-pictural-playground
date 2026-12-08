@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-29",
+   "id": "circ-33",
    "data": {
     "name": "State A",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-30",
+   "id": "circ-34",
    "data": {
     "name": "State B",
     "nQubits": 1,
@@ -50,16 +50,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-504",
+   "id": "doc-570",
    "data": {
     "name": "State A · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-29",
+    "derivedFrom": "circ-33",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1642",
+      "id": "node-1830",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -73,7 +73,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1643",
+      "id": "node-1831",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
@@ -101,16 +101,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-505",
+   "id": "doc-571",
    "data": {
     "name": "State B · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-30",
+    "derivedFrom": "circ-34",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1644",
+      "id": "node-1832",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -124,7 +124,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1645",
+      "id": "node-1833",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
@@ -158,11 +158,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-29",
+      "ref": "circ-33",
       "weight": "p"
      },
      {
-      "ref": "circ-30",
+      "ref": "circ-34",
       "weight": "1-p"
      }
     ],
@@ -204,7 +204,7 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-30"
+         "docId": "circ-34"
         }
        }
       ]

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1793",
+   "id": "doc-1905",
    "data": {
     "name": "GHZ",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8156",
+      "id": "node-8488",
       "typeKey": "z-spider",
       "x": 200,
       "y": 300,
@@ -40,7 +40,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1794",
+   "id": "doc-1906",
    "data": {
     "name": "W",
     "tensorOrder": "big-endian",
@@ -49,7 +49,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8157",
+      "id": "node-8489",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -105,7 +105,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1795",
+   "id": "doc-1907",
    "data": {
     "name": "W, one discarded",
     "tensorOrder": "big-endian",
@@ -114,7 +114,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8158",
+      "id": "node-8490",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -166,7 +166,7 @@
       "thick": true
      },
      {
-      "id": "node-8159",
+      "id": "node-8491",
       "typeKey": "discard",
       "x": 250,
       "y": 200,
@@ -182,10 +182,10 @@
     ],
     "wires": [
      {
-      "id": "wire-5795",
-      "fromNodeId": "node-8158",
+      "id": "wire-6013",
+      "fromNodeId": "node-8490",
       "fromPort": 2,
-      "toNodeId": "node-8159",
+      "toNodeId": "node-8491",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -194,16 +194,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1796",
+   "id": "doc-1908",
    "data": {
     "name": "GHZ, one discarded step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-312",
+    "ownerProof": "proof-316",
     "nodes": [
      {
-      "id": "node-8160",
+      "id": "node-8492",
       "typeKey": "z-spider",
       "x": 200,
       "y": 300,
@@ -218,7 +218,7 @@
       "thick": true
      },
      {
-      "id": "node-8161",
+      "id": "node-8493",
       "typeKey": "discard",
       "x": 250,
       "y": 200,
@@ -234,10 +234,10 @@
     ],
     "wires": [
      {
-      "id": "wire-5796",
-      "fromNodeId": "node-8160",
+      "id": "wire-6014",
+      "fromNodeId": "node-8492",
       "fromPort": 2,
-      "toNodeId": "node-8161",
+      "toNodeId": "node-8493",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -246,16 +246,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1797",
+   "id": "doc-1909",
    "data": {
     "name": "GHZ, one discarded step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-312",
+    "ownerProof": "proof-316",
     "nodes": [
      {
-      "id": "node-8162",
+      "id": "node-8494",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -281,19 +281,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-312",
+   "id": "proof-316",
    "data": {
     "name": "GHZ, one discarded",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1796",
+      "diagram": "doc-1908",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1797",
+      "diagram": "doc-1909",
       "relation": "=",
       "note": "what is left is a perfect classical correlation, Σᵢ |ii⟩⟨ii|: separable",
       "source": null
@@ -316,7 +316,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-1793",
+       "docId": "doc-1905",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -327,7 +327,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-312",
+       "proofId": "proof-316",
        "selected": 1
       }
      }
@@ -337,7 +337,7 @@
     "type": "leaf",
     "editorType": "Numbers Editor",
     "state": {
-     "docId": "doc-1793"
+     "docId": "doc-1905"
     }
    }
   ]

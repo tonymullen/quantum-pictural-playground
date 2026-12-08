@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1817",
+   "id": "doc-1929",
    "data": {
     "name": "2: and 3: into a Z spider",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8204",
+      "id": "node-8536",
       "typeKey": "state",
       "x": 150,
       "y": 320,
@@ -48,7 +48,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8205",
+      "id": "node-8537",
       "typeKey": "state",
       "x": 250,
       "y": 320,
@@ -75,7 +75,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8206",
+      "id": "node-8538",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -91,18 +91,18 @@
     ],
     "wires": [
      {
-      "id": "wire-5815",
-      "fromNodeId": "node-8204",
+      "id": "wire-6033",
+      "fromNodeId": "node-8536",
       "fromPort": 0,
-      "toNodeId": "node-8206",
+      "toNodeId": "node-8538",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5816",
-      "fromNodeId": "node-8205",
+      "id": "wire-6034",
+      "fromNodeId": "node-8537",
       "fromPort": 0,
-      "toNodeId": "node-8206",
+      "toNodeId": "node-8538",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -111,16 +111,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1818",
+   "id": "doc-1930",
    "data": {
     "name": "Spiders multiply step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-320",
+    "ownerProof": "proof-324",
     "nodes": [
      {
-      "id": "node-8207",
+      "id": "node-8539",
       "typeKey": "state",
       "x": 150,
       "y": 320,
@@ -147,7 +147,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8208",
+      "id": "node-8540",
       "typeKey": "state",
       "x": 250,
       "y": 320,
@@ -174,7 +174,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8209",
+      "id": "node-8541",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -190,18 +190,18 @@
     ],
     "wires": [
      {
-      "id": "wire-5817",
-      "fromNodeId": "node-8207",
+      "id": "wire-6035",
+      "fromNodeId": "node-8539",
       "fromPort": 0,
-      "toNodeId": "node-8209",
+      "toNodeId": "node-8541",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5818",
-      "fromNodeId": "node-8208",
+      "id": "wire-6036",
+      "fromNodeId": "node-8540",
       "fromPort": 0,
-      "toNodeId": "node-8209",
+      "toNodeId": "node-8541",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -210,16 +210,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1819",
+   "id": "doc-1931",
    "data": {
     "name": "Spiders multiply step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-320",
+    "ownerProof": "proof-324",
     "nodes": [
      {
-      "id": "node-8210",
+      "id": "node-8542",
       "typeKey": "state",
       "x": 200,
       "y": 260,
@@ -251,19 +251,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-320",
+   "id": "proof-324",
    "data": {
     "name": "Spiders multiply",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1818",
+      "diagram": "doc-1930",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1819",
+      "diagram": "doc-1931",
       "relation": "=",
       "note": "a Z spider multiplies generalised phases: 2 · 3 = 6 (PQP p. 853)",
       "source": null
@@ -286,7 +286,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-1817",
+       "docId": "doc-1929",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -297,7 +297,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "doc-1817"
+       "docId": "doc-1929"
       }
      }
     ]
@@ -306,7 +306,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-320",
+     "proofId": "proof-324",
      "selected": 1
     }
    }

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-101",
+   "id": "circ-109",
    "data": {
     "name": "Measure, then a controlled X",
     "nQubits": 2,
@@ -48,16 +48,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-906",
+   "id": "doc-1018",
    "data": {
     "name": "Measure, then a controlled X · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-101",
+    "derivedFrom": "circ-109",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3457",
+      "id": "node-3789",
       "typeKey": "dot",
       "x": 120,
       "y": 440,
@@ -79,7 +79,7 @@
       }
      },
      {
-      "id": "node-3458",
+      "id": "node-3790",
       "typeKey": "dot",
       "x": 120,
       "y": 360,
@@ -102,7 +102,7 @@
       }
      },
      {
-      "id": "node-3459",
+      "id": "node-3791",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -117,7 +117,7 @@
       "thick": true
      },
      {
-      "id": "node-3460",
+      "id": "node-3792",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -143,18 +143,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2261",
-      "fromNodeId": "node-3457",
+      "id": "wire-2479",
+      "fromNodeId": "node-3789",
       "fromPort": 0,
-      "toNodeId": "node-3458",
+      "toNodeId": "node-3790",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2262",
-      "fromNodeId": "node-3458",
+      "id": "wire-2480",
+      "fromNodeId": "node-3790",
       "fromPort": 1,
-      "toNodeId": "node-3459",
+      "toNodeId": "node-3791",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -163,7 +163,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-907",
+   "id": "doc-1019",
    "data": {
     "name": "The non-demolition measurement (8.80)",
     "tensorOrder": "big-endian",
@@ -172,7 +172,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3461",
+      "id": "node-3793",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -200,7 +200,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-908",
+   "id": "doc-1020",
    "data": {
     "name": "Û: a controlled X from spiders",
     "tensorOrder": "big-endian",
@@ -209,7 +209,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3462",
+      "id": "node-3794",
       "typeKey": "identity",
       "x": 140,
       "y": 360,
@@ -223,7 +223,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3463",
+      "id": "node-3795",
       "typeKey": "identity",
       "x": 220,
       "y": 360,
@@ -238,7 +238,7 @@
       "thick": true
      },
      {
-      "id": "node-3464",
+      "id": "node-3796",
       "typeKey": "dot",
       "x": 175,
       "y": 295,
@@ -260,7 +260,7 @@
       }
      },
      {
-      "id": "node-3465",
+      "id": "node-3797",
       "typeKey": "x-spider",
       "x": 220,
       "y": 240,
@@ -275,7 +275,7 @@
       "thick": true
      },
      {
-      "id": "node-3466",
+      "id": "node-3798",
       "typeKey": "scalar",
       "x": 280,
       "y": 240,
@@ -291,26 +291,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2263",
-      "fromNodeId": "node-3464",
+      "id": "wire-2481",
+      "fromNodeId": "node-3796",
       "fromPort": 0,
-      "toNodeId": "node-3465",
+      "toNodeId": "node-3797",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2264",
-      "fromNodeId": "node-3462",
+      "id": "wire-2482",
+      "fromNodeId": "node-3794",
       "fromPort": 0,
-      "toNodeId": "node-3464",
+      "toNodeId": "node-3796",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2265",
-      "fromNodeId": "node-3463",
+      "id": "wire-2483",
+      "fromNodeId": "node-3795",
       "fromPort": 0,
-      "toNodeId": "node-3465",
+      "toNodeId": "node-3797",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -319,16 +319,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-909",
+   "id": "doc-1021",
    "data": {
     "name": "Non-demolition, quantum output discarded = measure step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-146",
+    "ownerProof": "proof-150",
     "nodes": [
      {
-      "id": "node-3467",
+      "id": "node-3799",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -351,7 +351,7 @@
       }
      },
      {
-      "id": "node-3468",
+      "id": "node-3800",
       "typeKey": "discard",
       "x": 180,
       "y": 170,
@@ -367,10 +367,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2266",
-      "fromNodeId": "node-3467",
+      "id": "wire-2484",
+      "fromNodeId": "node-3799",
       "fromPort": 0,
-      "toNodeId": "node-3468",
+      "toNodeId": "node-3800",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -379,16 +379,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-910",
+   "id": "doc-1022",
    "data": {
     "name": "Non-demolition, quantum output discarded = measure step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-146",
+    "ownerProof": "proof-150",
     "nodes": [
      {
-      "id": "node-3469",
+      "id": "node-3801",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -415,16 +415,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-911",
+   "id": "doc-1023",
    "data": {
     "name": "Non-demolition, outcome deleted = decoherence (8.81) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-147",
+    "ownerProof": "proof-151",
     "nodes": [
      {
-      "id": "node-3470",
+      "id": "node-3802",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -447,7 +447,7 @@
       }
      },
      {
-      "id": "node-3471",
+      "id": "node-3803",
       "typeKey": "dot",
       "x": 230,
       "y": 170,
@@ -469,10 +469,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2267",
-      "fromNodeId": "node-3470",
+      "id": "wire-2485",
+      "fromNodeId": "node-3802",
       "fromPort": 1,
-      "toNodeId": "node-3471",
+      "toNodeId": "node-3803",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -481,16 +481,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-912",
+   "id": "doc-1024",
    "data": {
     "name": "Non-demolition, outcome deleted = decoherence (8.81) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-147",
+    "ownerProof": "proof-151",
     "nodes": [
      {
-      "id": "node-3472",
+      "id": "node-3804",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -517,16 +517,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-913",
+   "id": "doc-1025",
    "data": {
     "name": "Measuring twice = measuring once and copying (Example 8.93) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-148",
+    "ownerProof": "proof-152",
     "nodes": [
      {
-      "id": "node-3473",
+      "id": "node-3805",
       "typeKey": "dot",
       "x": 200,
       "y": 300,
@@ -549,7 +549,7 @@
       }
      },
      {
-      "id": "node-3474",
+      "id": "node-3806",
       "typeKey": "dot",
       "x": 190,
       "y": 200,
@@ -574,10 +574,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2268",
-      "fromNodeId": "node-3473",
+      "id": "wire-2486",
+      "fromNodeId": "node-3805",
       "fromPort": 0,
-      "toNodeId": "node-3474",
+      "toNodeId": "node-3806",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -586,16 +586,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-914",
+   "id": "doc-1026",
    "data": {
     "name": "Measuring twice = measuring once and copying (Example 8.93) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-148",
+    "ownerProof": "proof-152",
     "nodes": [
      {
-      "id": "node-3475",
+      "id": "node-3807",
       "typeKey": "dot",
       "x": 200,
       "y": 300,
@@ -618,7 +618,7 @@
       }
      },
      {
-      "id": "node-3476",
+      "id": "node-3808",
       "typeKey": "dot",
       "x": 240,
       "y": 200,
@@ -643,10 +643,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2269",
-      "fromNodeId": "node-3475",
+      "id": "wire-2487",
+      "fromNodeId": "node-3807",
       "fromPort": 1,
-      "toNodeId": "node-3476",
+      "toNodeId": "node-3808",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -655,19 +655,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-146",
+   "id": "proof-150",
    "data": {
     "name": "Non-demolition, quantum output discarded = measure",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-909",
+      "diagram": "doc-1021",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-910",
+      "diagram": "doc-1022",
       "relation": "=",
       "note": "Fuse spiders: the discard is a white dot (8.70)",
       "source": null
@@ -677,19 +677,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-147",
+   "id": "proof-151",
    "data": {
     "name": "Non-demolition, outcome deleted = decoherence (8.81)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-911",
+      "diagram": "doc-1023",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-912",
+      "diagram": "doc-1024",
       "relation": "=",
       "note": "Fuse spiders",
       "source": null
@@ -699,19 +699,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-148",
+   "id": "proof-152",
    "data": {
     "name": "Measuring twice = measuring once and copying (Example 8.93)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-913",
+      "diagram": "doc-1025",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-914",
+      "diagram": "doc-1026",
       "relation": "=",
       "note": "Fuse spiders (bastard-spider fusion, Thm 8.72)",
       "source": null
@@ -734,14 +734,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-101"
+       "docId": "circ-109"
       }
      },
      {
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-906",
+       "docId": "doc-1018",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -754,7 +754,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-146",
+     "proofId": "proof-150",
      "selected": 1
     }
    }

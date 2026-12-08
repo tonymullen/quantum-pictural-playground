@@ -6,6 +6,7 @@ import {
   add, wire, scalar, R2, circuit, proof, leaf, split,
   DocumentStore, DiagramDocument, NT, derivedDiagram, pullTautChecked,
 } from '../demo-kit.mjs';
+import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
 
 export const DEMOS = [];
 
@@ -414,6 +415,45 @@ import { applyEquation, equationsOf } from '../../js/editors/EquationEditor/Proo
 import { foldRegion, unfoldBox, isFolded } from '../../js/editors/DiagramEditor/Fold.js';
 import { insertSnake } from '../../js/editors/DiagramEditor/PullTaut.js';
 import DiagramWire from '../../js/editors/DiagramEditor/DiagramWire.js';
+
+DEMOS.push({
+  id: 'stinespring',
+  name: 'Stinespring dilation: channels as diagrams',
+  description: 'A channel as Stinespring drew it: bring in an environment in a pure state, act with a unitary on system and '
+    + 'environment together, then discard the environment (⏚). In the Circuit Editor that is an ancilla wire with a fixed '
+    + 'input and a ⏚ output; its PQP diagram is the doubled picture of that dilation (PQP §6.2–6.4). Bit flip (Stinespring): '
+    + 'an ancilla in |+⟩ controls an X on the system — the channel ρ ↦ ½ρ + ½XρX. Bit flip (Kraus) is the same channel '
+    + 'written as a mixture of doubled unitaries, ½ Î + ½ X̂ (Diagram Editor, bottom right); the Dirac editor verifies the '
+    + 'Kraus formula against the dilation. Dephasing (Stinespring), in the circuit menu: a CNOT copies the system’s basis '
+    + 'value into an ancilla in |0⟩, which is discarded — ρ ↦ |0⟩⟨0|ρ|0⟩⟨0| + |1⟩⟨1|ρ|1⟩⟨1|, which also verifies as '
+    + '½ρ + ½ZρZ: one channel, two sets of Kraus operators. Amplitude damping (Stinespring), also in the menu: the system '
+    + 'controls Ry(θ) on an ancilla in |0⟩, which hands the excitation back with a CNOT; γ = sin²(θ/2), so θ = π/3 decays '
+    + 'with probability ¼. Change θ in the inspector (a multiple of π, radians, or a symbol).',
+  features: ['circuit-inputs', 'circuit-control', 'circuit-outputs', 'gate-x', 'gate-ry', 'link-circuit-diagram', 'mix-editor',
+    'mix-mode-mix', 'mix-picture', 'dirac-familiar-pqp', 'dirac-verify', 'dirac-saved-formulas'],
+  build() {
+    const deph = circuit('Dephasing (Stinespring)', 2, [[0, 0, 'ctrl'], [0, 1, 'X']], ['open', '0']);
+    const flip = circuit('Bit flip (Stinespring)', 2, [[0, 0, 'X'], [0, 1, 'ctrl']], ['open', '+']);
+    const damp = circuit('Amplitude damping (Stinespring)', 2, [[0, 0, 'ctrl'], [0, 1, 'RY', 'π/3'], [1, 1, 'ctrl'], [1, 0, 'X']], ['open', '0']);
+    for (const c of [deph, flip, damp]) { c.setOutput(1, 'discard'); c._undoStack = []; }
+    const none = circuit('Do nothing', 1, [], ['open']), x = circuit('Flip', 1, [[0, 0, 'X']], ['open']);
+    const s = DocumentStore.add(new SumDocument('Bit flip (Kraus)'));
+    s.mode = 'mix'; s.addTerm(none.id, '1/2'); s.addTerm(x.id, '1/2'); s._undoStack = [];
+    const half = (P) => `\\rho \\mapsto \\tfrac{1}{2}\\,\\rho + \\tfrac{1}{2}\\,${P}\\rho ${P}`;
+    const formulas = [
+      { docId: flip.id, text: half('X') },
+      { docId: deph.id, text: '\\rho \\mapsto |0\\rangle\\langle 0|\\,\\rho\\,|0\\rangle\\langle 0| + |1\\rangle\\langle 1|\\,\\rho\\,|1\\rangle\\langle 1|' },
+      { docId: deph.id, text: half('Z') },
+      { docId: damp.id, text: '\\rho \\mapsto (|0\\rangle\\langle 0| + \\tfrac{\\sqrt{3}}{2}|1\\rangle\\langle 1|)\\,\\rho\\,(|0\\rangle\\langle 0| + \\tfrac{\\sqrt{3}}{2}|1\\rangle\\langle 1|) + \\tfrac{1}{4}|0\\rangle\\langle 1|\\,\\rho\\,|1\\rangle\\langle 0|' },
+    ];
+    return split('vertical', 0.55,
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: flip.id }),
+        leaf('Diagram Editor', { docId: derivedDiagram(flip).id, orientation: 'pqp', view: { fitted: true } })),
+      split('horizontal', 0.5,
+        leaf('Dirac Formula Editor', { docId: flip.id, text: half('X'), notation: 'familiar', authored: true, formulas }),
+        leaf('Diagram Editor', { docId: s.id, orientation: 'pqp', view: { fitted: true } })));
+  },
+});
 
 DEMOS.push({
   id: 'kinds-of-proof',

@@ -11,7 +11,7 @@
  * a bra likewise. Every expression parses with DiracParser and evaluates to
  * exactly the circuit's tensor (CircuitGates.circuitTensor).
  */
-import { GATES, analyzeColumn, cellPhase, isIdleColumn, isMixedCircuit } from './CircuitGates.js';
+import { GATES, analyzeColumn, cellPhase, isDecimal, isIdleColumn, isMixedCircuit } from './CircuitGates.js';
 
 /**
  * @param {{ nQubits:number, inputs:string[], outputs:string[], columns:any[][] }} circ
@@ -72,6 +72,7 @@ const _gateLatex = cell => {
   const g = GATES[cell.gate];
   if (!g.param) return g.latex();
   const ph = cellPhase(cell);
+  if (!ph && g.param === 'angle' && isDecimal(cell.param)) return g.latex(String(cell.param).trim());
   return g.latex(ph ? ph.toLatex() : _symbolicPhase(cell.param));
 };
 const _symbolicPhase = s => s.replace(/α/g, '\\alpha ').replace(/β/g, '\\beta ').replace(/γ/g, '\\gamma ')

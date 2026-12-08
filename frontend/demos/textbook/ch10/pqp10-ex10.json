@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1557",
+   "id": "doc-1669",
    "data": {
     "name": "Aleks cannot signal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-274",
+    "ownerProof": "proof-278",
     "nodes": [
      {
-      "id": "node-6024",
+      "id": "node-6356",
       "typeKey": "morphism",
       "x": 200,
       "y": 380,
@@ -44,7 +44,7 @@
       }
      },
      {
-      "id": "node-6025",
+      "id": "node-6357",
       "typeKey": "morphism",
       "x": 170,
       "y": 290,
@@ -68,7 +68,7 @@
       }
      },
      {
-      "id": "node-6026",
+      "id": "node-6358",
       "typeKey": "morphism",
       "x": 170,
       "y": 200,
@@ -92,7 +92,7 @@
       }
      },
      {
-      "id": "node-6027",
+      "id": "node-6359",
       "typeKey": "discard",
       "x": 170,
       "y": 110,
@@ -108,26 +108,26 @@
     ],
     "wires": [
      {
-      "id": "wire-4002",
-      "fromNodeId": "node-6024",
+      "id": "wire-4220",
+      "fromNodeId": "node-6356",
       "fromPort": 0,
-      "toNodeId": "node-6025",
+      "toNodeId": "node-6357",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4003",
-      "fromNodeId": "node-6025",
+      "id": "wire-4221",
+      "fromNodeId": "node-6357",
       "fromPort": 0,
-      "toNodeId": "node-6026",
+      "toNodeId": "node-6358",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4004",
-      "fromNodeId": "node-6026",
+      "id": "wire-4222",
+      "fromNodeId": "node-6358",
       "fromPort": 0,
-      "toNodeId": "node-6027",
+      "toNodeId": "node-6359",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -136,16 +136,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1559",
+   "id": "doc-1671",
    "data": {
     "name": "Aleks cannot signal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-274",
+    "ownerProof": "proof-278",
     "nodes": [
      {
-      "id": "node-6030",
+      "id": "node-6362",
       "typeKey": "morphism",
       "x": 200,
       "y": 340,
@@ -168,7 +168,7 @@
       }
      },
      {
-      "id": "node-6031",
+      "id": "node-6363",
       "typeKey": "discard",
       "x": 170,
       "y": 250,
@@ -184,10 +184,10 @@
     ],
     "wires": [
      {
-      "id": "wire-4006",
-      "fromNodeId": "node-6030",
+      "id": "wire-4224",
+      "fromNodeId": "node-6362",
       "fromPort": 0,
-      "toNodeId": "node-6031",
+      "toNodeId": "node-6363",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -196,7 +196,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1560",
+   "id": "doc-1672",
    "data": {
     "name": "Bob, when Aleks measures",
     "tensorOrder": "big-endian",
@@ -209,7 +209,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1561",
+   "id": "doc-1673",
    "data": {
     "name": "Bob, when Aleks applies H",
     "tensorOrder": "big-endian",
@@ -222,7 +222,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1562",
+   "id": "doc-1674",
    "data": {
     "name": "Bob’s half, nothing done",
     "tensorOrder": "big-endian",
@@ -231,7 +231,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-6032",
+      "id": "node-6364",
       "typeKey": "cup",
       "x": 200,
       "y": 340,
@@ -246,7 +246,7 @@
       "thick": true
      },
      {
-      "id": "node-6033",
+      "id": "node-6365",
       "typeKey": "scalar",
       "x": 330,
       "y": 300,
@@ -260,7 +260,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6034",
+      "id": "node-6366",
       "typeKey": "discard",
       "x": 170,
       "y": 120,
@@ -276,10 +276,10 @@
     ],
     "wires": [
      {
-      "id": "wire-4007",
-      "fromNodeId": "node-6032",
+      "id": "wire-4225",
+      "fromNodeId": "node-6364",
       "fromPort": 0,
-      "toNodeId": "node-6034",
+      "toNodeId": "node-6366",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -288,20 +288,20 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1563",
+   "id": "doc-1675",
    "data": {
     "name": "Post-selection signals step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-275",
+    "ownerProof": "proof-279",
     "nodes": [],
     "wires": []
    }
   },
   {
    "kind": "proof",
-   "id": "proof-274",
+   "id": "proof-278",
    "data": {
     "name": "Aleks cannot signal",
     "assumptions": {
@@ -310,13 +310,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-1557",
+      "diagram": "doc-1669",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1559",
+      "diagram": "doc-1671",
       "relation": "=",
       "note": "",
       "source": null
@@ -330,13 +330,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-275",
+   "id": "proof-279",
    "data": {
     "name": "Post-selection signals",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1563",
+      "diagram": "doc-1675",
       "relation": "≈",
       "note": "",
       "source": null
@@ -352,7 +352,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1563",
+        "diagram": "doc-1675",
         "relation": "≈",
         "note": "",
         "source": null
@@ -383,7 +383,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-274",
+       "proofId": "proof-278",
        "selected": 0
       }
      },
@@ -396,7 +396,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1562",
+         "docId": "doc-1674",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -407,7 +407,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-1562",
+         "docId": "doc-1674",
          "stateView": "density"
         }
        }

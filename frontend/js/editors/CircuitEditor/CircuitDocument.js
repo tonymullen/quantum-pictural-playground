@@ -5,9 +5,9 @@
  *   inputs[q]  'open' | '0' | '1' | '+' | '-'
  *   outputs[q] 'open' | '0' | '1' | '+' | '-' | 'discard'   (fixed = post-selected effect; ⏚)
  *   columns[t][q]  Cell | null,  Cell = { gate, param? }
- *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP')
+ *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP','RY')
  *              or 'ctrl' (•), 'actrl' (∘), 'swap' (×), 'measure' (after it the wire is classical)
- *       param: phase string for 'P' / 'XP', e.g. "π/8" or a symbol "α"
+ *       param: phase string for 'P' / 'XP', e.g. "π/8" or a symbol "α"; the angle for 'RY' (also radians, "0.927")
  *
  *   bookmarks  step boundaries [0 … columns.length] marked π_n: the state after
  *              the first n steps (0: the inputs). A bookmark keeps its place

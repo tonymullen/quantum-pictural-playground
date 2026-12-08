@@ -1,0 +1,239 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.11 Amplitude damping",
+ "description": "Build the amplitude-damping channel with γ = ¼ from an environment qubit and a controlled R_y(θ); find θ and its Kraus operators.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-51",
+   "data": {
+    "name": "Amplitude damping",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-644",
+   "data": {
+    "name": "Amplitude damping · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-51",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2271",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2272",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2273",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2274",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "phase": null,
+      "symbolicForm": null,
+      "provenance": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1502",
+      "fromNodeId": "node-2272",
+      "fromPort": 0,
+      "toNodeId": "node-2273",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-51"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Dirac Formula Editor",
+        "state": {
+         "docId": "circ-51",
+         "autoGenerate": false
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-51"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqp06-ex11",
+  "chapter": 6,
+  "number": "6.11",
+  "title": "Amplitude damping",
+  "level": 3,
+  "statement": "An excited atom (|1⟩) can drop to its ground state (|0⟩) by giving its energy to the environment. With probability γ it decays, and |0⟩ stays |0⟩. This is the **amplitude-damping channel**, a standard example in the familiar notation (Nielsen and Chuang §8.3.5). Its Stinespring dilation (PQP Cor. 6.63) starts the environment in |0⟩: if the qubit is |1⟩, the environment is rotated so that it holds the excitation with probability γ, and then it hands it back.\n\n- (a) In the circuit **Amplitude damping**, q0 is the atom and q1 the environment, which starts in |0⟩ and is discarded. Add a controlled **Ry(θ)** (q0 controls, q1 is the target) and choose θ so that γ = ¼. Then add a CNOT from q1 to q0: when the environment took the excitation, the atom gives it up. Set the angle in the inspector.\n- (b) In the Dirac Formula Editor, write the channel in the Familiar form $\\rho \\mapsto K_0 \\rho K_0^\\dagger + K_1 \\rho K_1^\\dagger$ with the two Kraus operators written out, and Verify it.\n- (c) Answer the questions below.",
+  "done": "The circuit is amplitude damping with γ = ¼, your formula verifies, and the questions are answered.",
+  "book": "textbook/ch06.html#ex-6-11",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Amplitude damping",
+    "equals": "\\rho \\mapsto (|0\\rangle\\langle 0| + \\frac{\\sqrt{3}}{2}|1\\rangle\\langle 1|) \\rho (|0\\rangle\\langle 0| + \\frac{\\sqrt{3}}{2}|1\\rangle\\langle 1|) + (\\frac{1}{2}|0\\rangle\\langle 1|) \\rho (\\frac{1}{2}|1\\rangle\\langle 0|)",
+    "label": "(a) “Amplitude damping” is the channel with γ = ¼"
+   },
+   {
+    "kind": "formula",
+    "doc": "Amplitude damping",
+    "label": "(b) A formula of yours for “Amplitude damping” verifies"
+   },
+   {
+    "kind": "choice",
+    "id": "theta",
+    "label": "(c) The angle",
+    "question": "Which θ gives γ = ¼?",
+    "options": [
+     "θ = π/4",
+     "θ = π/3",
+     "θ = π/6",
+     "θ = π/2"
+    ],
+    "answer": 1,
+    "explain": "R_y(θ)|0⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩, so the excitation moves with probability γ = sin²(θ/2); sin²(π/6) = ¼.",
+    "why": [
+     "sin²(π/8) ≈ 0.15, not ¼.",
+     null,
+     "sin²(π/12) ≈ 0.07: the angle in R_y(θ) is halved.",
+     "sin²(π/4) = ½: that is γ = ½."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "why-ry",
+    "label": "(c) Why R_y and not X(θ)",
+    "question": "Why does the dilation use a controlled R_y(θ) rather than a controlled X(θ)?",
+    "options": [
+     "X(θ) cannot be controlled",
+     "X(θ) = e^{iθ/2}R_x(θ): controlled, the phase e^{iθ/2} lands on the atom’s |1⟩, so the channel would also turn its phase",
+     "They give the same channel",
+     "R_y(θ) is unitary and X(θ) is not"
+    ],
+    "answer": 1,
+    "explain": "An uncontrolled X(θ) on the environment only changes a phase that is discarded with it. Controlled, that phase becomes a relative phase between the atom’s |0⟩ and |1⟩: the channel would be amplitude damping followed by a Z rotation. R_y(θ) is real, so it brings no phase.",
+    "why": [
+     "Any gate can be controlled in the Circuit Editor: try it.",
+     null,
+     "Try it: the Numbers Editor shows complex entries off the diagonal.",
+     "Both are unitary."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

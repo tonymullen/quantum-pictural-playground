@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1255",
+   "id": "doc-1367",
    "data": {
     "name": "α and β fuse step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-204",
+    "ownerProof": "proof-208",
     "nodes": [
      {
-      "id": "node-4754",
+      "id": "node-5086",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -35,7 +35,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4755",
+      "id": "node-5087",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
@@ -49,7 +49,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4756",
+      "id": "node-5088",
       "typeKey": "z-spider",
       "x": 250,
       "y": 160,
@@ -65,18 +65,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3127",
-      "fromNodeId": "node-4754",
+      "id": "wire-3345",
+      "fromNodeId": "node-5086",
       "fromPort": 0,
-      "toNodeId": "node-4755",
+      "toNodeId": "node-5087",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3128",
-      "fromNodeId": "node-4755",
+      "id": "wire-3346",
+      "fromNodeId": "node-5087",
       "fromPort": 1,
-      "toNodeId": "node-4756",
+      "toNodeId": "node-5088",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -85,16 +85,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1257",
+   "id": "doc-1369",
    "data": {
     "name": "α and β fuse step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-204",
+    "ownerProof": "proof-208",
     "nodes": [
      {
-      "id": "node-4759",
+      "id": "node-5091",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -108,7 +108,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4760",
+      "id": "node-5092",
       "typeKey": "z-spider",
       "x": 200,
       "y": 230,
@@ -124,10 +124,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3130",
-      "fromNodeId": "node-4759",
+      "id": "wire-3348",
+      "fromNodeId": "node-5091",
       "fromPort": 0,
-      "toNodeId": "node-4760",
+      "toNodeId": "node-5092",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -136,16 +136,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1259",
+   "id": "doc-1371",
    "data": {
     "name": "α, β and −α make β step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-205",
+    "ownerProof": "proof-209",
     "nodes": [
      {
-      "id": "node-4765",
+      "id": "node-5097",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -159,7 +159,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4766",
+      "id": "node-5098",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -173,7 +173,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4767",
+      "id": "node-5099",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -187,7 +187,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4768",
+      "id": "node-5100",
       "typeKey": "z-spider",
       "x": 200,
       "y": 120,
@@ -203,26 +203,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3134",
-      "fromNodeId": "node-4765",
+      "id": "wire-3352",
+      "fromNodeId": "node-5097",
       "fromPort": 0,
-      "toNodeId": "node-4766",
+      "toNodeId": "node-5098",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3135",
-      "fromNodeId": "node-4766",
+      "id": "wire-3353",
+      "fromNodeId": "node-5098",
       "fromPort": 0,
-      "toNodeId": "node-4767",
+      "toNodeId": "node-5099",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3136",
-      "fromNodeId": "node-4767",
+      "id": "wire-3354",
+      "fromNodeId": "node-5099",
       "fromPort": 0,
-      "toNodeId": "node-4768",
+      "toNodeId": "node-5100",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -231,16 +231,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1261",
+   "id": "doc-1373",
    "data": {
     "name": "α, β and −α make β step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-205",
+    "ownerProof": "proof-209",
     "nodes": [
      {
-      "id": "node-4771",
+      "id": "node-5103",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -254,7 +254,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4772",
+      "id": "node-5104",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -270,10 +270,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3138",
-      "fromNodeId": "node-4771",
+      "id": "wire-3356",
+      "fromNodeId": "node-5103",
       "fromPort": 0,
-      "toNodeId": "node-4772",
+      "toNodeId": "node-5104",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -282,16 +282,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1263",
+   "id": "doc-1375",
    "data": {
     "name": "Measuring kills the phase step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-206",
+    "ownerProof": "proof-210",
     "nodes": [
      {
-      "id": "node-4776",
+      "id": "node-5108",
       "typeKey": "z-spider",
       "x": 200,
       "y": 340,
@@ -306,7 +306,7 @@
       "thick": true
      },
      {
-      "id": "node-4777",
+      "id": "node-5109",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
@@ -321,7 +321,7 @@
       "thick": true
      },
      {
-      "id": "node-4778",
+      "id": "node-5110",
       "typeKey": "dot",
       "x": 200,
       "y": 170,
@@ -345,18 +345,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3141",
-      "fromNodeId": "node-4776",
+      "id": "wire-3359",
+      "fromNodeId": "node-5108",
       "fromPort": 0,
-      "toNodeId": "node-4777",
+      "toNodeId": "node-5109",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3142",
-      "fromNodeId": "node-4777",
+      "id": "wire-3360",
+      "fromNodeId": "node-5109",
       "fromPort": 0,
-      "toNodeId": "node-4778",
+      "toNodeId": "node-5110",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -365,16 +365,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1265",
+   "id": "doc-1377",
    "data": {
     "name": "Measuring kills the phase step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-206",
+    "ownerProof": "proof-210",
     "nodes": [
      {
-      "id": "node-4780",
+      "id": "node-5112",
       "typeKey": "dot",
       "x": 200,
       "y": 240,
@@ -399,19 +399,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-204",
+   "id": "proof-208",
    "data": {
     "name": "α and β fuse",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1255",
+      "diagram": "doc-1367",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1257",
+      "diagram": "doc-1369",
       "relation": "=",
       "note": "",
       "source": null
@@ -425,19 +425,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-205",
+   "id": "proof-209",
    "data": {
     "name": "α, β and −α make β",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1259",
+      "diagram": "doc-1371",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1261",
+      "diagram": "doc-1373",
       "relation": "=",
       "note": "",
       "source": null
@@ -451,19 +451,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-206",
+   "id": "proof-210",
    "data": {
     "name": "Measuring kills the phase",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1263",
+      "diagram": "doc-1375",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1265",
+      "diagram": "doc-1377",
       "relation": "=",
       "note": "",
       "source": null
@@ -490,7 +490,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-204",
+     "proofId": "proof-208",
      "selected": 0
     }
    }

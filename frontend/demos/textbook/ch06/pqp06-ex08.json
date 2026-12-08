@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-527",
+   "id": "doc-593",
    "data": {
     "name": "Bob cannot learn Aleks’ input step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-86",
+    "ownerProof": "proof-88",
     "nodes": [
      {
-      "id": "node-1730",
+      "id": "node-1918",
       "typeKey": "state",
       "x": 200,
       "y": 370,
@@ -44,7 +44,7 @@
       }
      },
      {
-      "id": "node-1731",
+      "id": "node-1919",
       "typeKey": "identity",
       "x": 90,
       "y": 330,
@@ -59,7 +59,7 @@
       "thick": true
      },
      {
-      "id": "node-1732",
+      "id": "node-1920",
       "typeKey": "identity",
       "x": 310,
       "y": 330,
@@ -74,7 +74,7 @@
       "thick": true
      },
      {
-      "id": "node-1733",
+      "id": "node-1921",
       "typeKey": "morphism",
       "x": 130,
       "y": 240,
@@ -99,7 +99,7 @@
       }
      },
      {
-      "id": "node-1734",
+      "id": "node-1922",
       "typeKey": "morphism",
       "x": 270,
       "y": 240,
@@ -124,7 +124,7 @@
       }
      },
      {
-      "id": "node-1735",
+      "id": "node-1923",
       "typeKey": "discard",
       "x": 130,
       "y": 150,
@@ -138,7 +138,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1736",
+      "id": "node-1924",
       "typeKey": "identity",
       "x": 270,
       "y": 150,
@@ -155,50 +155,50 @@
     ],
     "wires": [
      {
-      "id": "wire-1104",
-      "fromNodeId": "node-1731",
+      "id": "wire-1231",
+      "fromNodeId": "node-1919",
       "fromPort": 0,
-      "toNodeId": "node-1733",
+      "toNodeId": "node-1921",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1105",
-      "fromNodeId": "node-1730",
+      "id": "wire-1232",
+      "fromNodeId": "node-1918",
       "fromPort": 0,
-      "toNodeId": "node-1733",
+      "toNodeId": "node-1921",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1106",
-      "fromNodeId": "node-1730",
+      "id": "wire-1233",
+      "fromNodeId": "node-1918",
       "fromPort": 1,
-      "toNodeId": "node-1734",
+      "toNodeId": "node-1922",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1107",
-      "fromNodeId": "node-1732",
+      "id": "wire-1234",
+      "fromNodeId": "node-1920",
       "fromPort": 0,
-      "toNodeId": "node-1734",
+      "toNodeId": "node-1922",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1108",
-      "fromNodeId": "node-1733",
+      "id": "wire-1235",
+      "fromNodeId": "node-1921",
       "fromPort": 0,
-      "toNodeId": "node-1735",
+      "toNodeId": "node-1923",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1109",
-      "fromNodeId": "node-1734",
+      "id": "wire-1236",
+      "fromNodeId": "node-1922",
       "fromPort": 0,
-      "toNodeId": "node-1736",
+      "toNodeId": "node-1924",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -207,16 +207,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-529",
+   "id": "doc-595",
    "data": {
     "name": "Bob cannot learn Aleks’ input step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-86",
+    "ownerProof": "proof-88",
     "nodes": [
      {
-      "id": "node-1744",
+      "id": "node-1932",
       "typeKey": "state",
       "x": 200,
       "y": 370,
@@ -239,7 +239,7 @@
       }
      },
      {
-      "id": "node-1745",
+      "id": "node-1933",
       "typeKey": "identity",
       "x": 90,
       "y": 330,
@@ -254,7 +254,7 @@
       "thick": true
      },
      {
-      "id": "node-1746",
+      "id": "node-1934",
       "typeKey": "identity",
       "x": 310,
       "y": 330,
@@ -269,7 +269,7 @@
       "thick": true
      },
      {
-      "id": "node-1747",
+      "id": "node-1935",
       "typeKey": "morphism",
       "x": 270,
       "y": 240,
@@ -294,7 +294,7 @@
       }
      },
      {
-      "id": "node-1748",
+      "id": "node-1936",
       "typeKey": "identity",
       "x": 270,
       "y": 150,
@@ -309,7 +309,7 @@
       "thick": true
      },
      {
-      "id": "node-1749",
+      "id": "node-1937",
       "typeKey": "discard",
       "x": 90,
       "y": 250,
@@ -323,7 +323,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1750",
+      "id": "node-1938",
       "typeKey": "discard",
       "x": 170,
       "y": 280,
@@ -339,42 +339,42 @@
     ],
     "wires": [
      {
-      "id": "wire-1115",
-      "fromNodeId": "node-1745",
+      "id": "wire-1242",
+      "fromNodeId": "node-1933",
       "fromPort": 0,
-      "toNodeId": "node-1749",
+      "toNodeId": "node-1937",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1116",
-      "fromNodeId": "node-1744",
+      "id": "wire-1243",
+      "fromNodeId": "node-1932",
       "fromPort": 0,
-      "toNodeId": "node-1750",
+      "toNodeId": "node-1938",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1117",
-      "fromNodeId": "node-1744",
+      "id": "wire-1244",
+      "fromNodeId": "node-1932",
       "fromPort": 1,
-      "toNodeId": "node-1747",
+      "toNodeId": "node-1935",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1118",
-      "fromNodeId": "node-1746",
+      "id": "wire-1245",
+      "fromNodeId": "node-1934",
       "fromPort": 0,
-      "toNodeId": "node-1747",
+      "toNodeId": "node-1935",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1119",
-      "fromNodeId": "node-1747",
+      "id": "wire-1246",
+      "fromNodeId": "node-1935",
       "fromPort": 0,
-      "toNodeId": "node-1748",
+      "toNodeId": "node-1936",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -383,16 +383,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-531",
+   "id": "doc-597",
    "data": {
     "name": "Aleks cannot learn Bob’s input step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-87",
+    "ownerProof": "proof-89",
     "nodes": [
      {
-      "id": "node-1758",
+      "id": "node-1946",
       "typeKey": "state",
       "x": 200,
       "y": 370,
@@ -415,7 +415,7 @@
       }
      },
      {
-      "id": "node-1759",
+      "id": "node-1947",
       "typeKey": "identity",
       "x": 90,
       "y": 330,
@@ -430,7 +430,7 @@
       "thick": true
      },
      {
-      "id": "node-1760",
+      "id": "node-1948",
       "typeKey": "identity",
       "x": 310,
       "y": 330,
@@ -445,7 +445,7 @@
       "thick": true
      },
      {
-      "id": "node-1761",
+      "id": "node-1949",
       "typeKey": "morphism",
       "x": 130,
       "y": 240,
@@ -470,7 +470,7 @@
       }
      },
      {
-      "id": "node-1762",
+      "id": "node-1950",
       "typeKey": "morphism",
       "x": 270,
       "y": 240,
@@ -495,7 +495,7 @@
       }
      },
      {
-      "id": "node-1763",
+      "id": "node-1951",
       "typeKey": "discard",
       "x": 270,
       "y": 150,
@@ -509,7 +509,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1764",
+      "id": "node-1952",
       "typeKey": "identity",
       "x": 130,
       "y": 150,
@@ -526,50 +526,50 @@
     ],
     "wires": [
      {
-      "id": "wire-1126",
-      "fromNodeId": "node-1759",
+      "id": "wire-1253",
+      "fromNodeId": "node-1947",
       "fromPort": 0,
-      "toNodeId": "node-1761",
+      "toNodeId": "node-1949",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1127",
-      "fromNodeId": "node-1758",
+      "id": "wire-1254",
+      "fromNodeId": "node-1946",
       "fromPort": 0,
-      "toNodeId": "node-1761",
+      "toNodeId": "node-1949",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1128",
-      "fromNodeId": "node-1758",
+      "id": "wire-1255",
+      "fromNodeId": "node-1946",
       "fromPort": 1,
-      "toNodeId": "node-1762",
+      "toNodeId": "node-1950",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1129",
-      "fromNodeId": "node-1760",
+      "id": "wire-1256",
+      "fromNodeId": "node-1948",
       "fromPort": 0,
-      "toNodeId": "node-1762",
+      "toNodeId": "node-1950",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1130",
-      "fromNodeId": "node-1762",
+      "id": "wire-1257",
+      "fromNodeId": "node-1950",
       "fromPort": 0,
-      "toNodeId": "node-1763",
+      "toNodeId": "node-1951",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1131",
-      "fromNodeId": "node-1761",
+      "id": "wire-1258",
+      "fromNodeId": "node-1949",
       "fromPort": 0,
-      "toNodeId": "node-1764",
+      "toNodeId": "node-1952",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -578,16 +578,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-533",
+   "id": "doc-599",
    "data": {
     "name": "Aleks cannot learn Bob’s input step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-87",
+    "ownerProof": "proof-89",
     "nodes": [
      {
-      "id": "node-1772",
+      "id": "node-1960",
       "typeKey": "state",
       "x": 200,
       "y": 370,
@@ -610,7 +610,7 @@
       }
      },
      {
-      "id": "node-1773",
+      "id": "node-1961",
       "typeKey": "identity",
       "x": 90,
       "y": 330,
@@ -625,7 +625,7 @@
       "thick": true
      },
      {
-      "id": "node-1774",
+      "id": "node-1962",
       "typeKey": "identity",
       "x": 310,
       "y": 330,
@@ -640,7 +640,7 @@
       "thick": true
      },
      {
-      "id": "node-1775",
+      "id": "node-1963",
       "typeKey": "morphism",
       "x": 130,
       "y": 240,
@@ -665,7 +665,7 @@
       }
      },
      {
-      "id": "node-1776",
+      "id": "node-1964",
       "typeKey": "identity",
       "x": 130,
       "y": 150,
@@ -680,7 +680,7 @@
       "thick": true
      },
      {
-      "id": "node-1777",
+      "id": "node-1965",
       "typeKey": "discard",
       "x": 230,
       "y": 280,
@@ -694,7 +694,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1778",
+      "id": "node-1966",
       "typeKey": "discard",
       "x": 310,
       "y": 250,
@@ -710,42 +710,42 @@
     ],
     "wires": [
      {
-      "id": "wire-1137",
-      "fromNodeId": "node-1773",
+      "id": "wire-1264",
+      "fromNodeId": "node-1961",
       "fromPort": 0,
-      "toNodeId": "node-1775",
+      "toNodeId": "node-1963",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1138",
-      "fromNodeId": "node-1772",
+      "id": "wire-1265",
+      "fromNodeId": "node-1960",
       "fromPort": 0,
-      "toNodeId": "node-1775",
+      "toNodeId": "node-1963",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1139",
-      "fromNodeId": "node-1775",
+      "id": "wire-1266",
+      "fromNodeId": "node-1963",
       "fromPort": 0,
-      "toNodeId": "node-1776",
+      "toNodeId": "node-1964",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1140",
-      "fromNodeId": "node-1772",
+      "id": "wire-1267",
+      "fromNodeId": "node-1960",
       "fromPort": 1,
-      "toNodeId": "node-1777",
+      "toNodeId": "node-1965",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1141",
-      "fromNodeId": "node-1774",
+      "id": "wire-1268",
+      "fromNodeId": "node-1962",
       "fromPort": 0,
-      "toNodeId": "node-1778",
+      "toNodeId": "node-1966",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -754,7 +754,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-86",
+   "id": "proof-88",
    "data": {
     "name": "Bob cannot learn Aleks’ input",
     "assumptions": {
@@ -762,13 +762,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-527",
+      "diagram": "doc-593",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-529",
+      "diagram": "doc-595",
       "relation": "=",
       "note": "",
       "source": null
@@ -782,7 +782,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-87",
+   "id": "proof-89",
    "data": {
     "name": "Aleks cannot learn Bob’s input",
     "assumptions": {
@@ -790,13 +790,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-531",
+      "diagram": "doc-597",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-533",
+      "diagram": "doc-599",
       "relation": "=",
       "note": "",
       "source": null
@@ -823,7 +823,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-86",
+     "proofId": "proof-88",
      "selected": 0
     }
    }

@@ -37,7 +37,7 @@ import C from './Complex.js';
 import Tensor from './Tensor.js';
 import Phase from './Phase.js';
 import { IRGraph, IRNode, IREdge, IRPort, GenKind, applyTensorOrder } from './IR.js';
-import { GATES, MEASURE, analyzeColumn, columnOperator, cellPhase, isMixedCircuit, wireKinds } from './CircuitGates.js';
+import { GATES, MEASURE, analyzeColumn, columnOperator, cellPhase, cellMatrix, isMixedCircuit, wireKinds } from './CircuitGates.js';
 
 const SQRT2 = Math.SQRT2;
 
@@ -261,6 +261,10 @@ function _singleQubit(q, t, cell, cur, mk, spider, feed, lay) {
   const zx = GATES[cell.gate].zx;
   const append = node => { feed(q, node, 0); cur[q] = { nodeId: node.id, port: 0 }; };
   if (zx.h) { append(mk(GenKind.HADAMARD, 1, 1, lay(q, t, [q], [q]))); return C.ONE; }
+  if (zx.box) {      // a rotation: one box with its matrix (symbolic if its angle is)
+    append(mk(GenKind.MORPHISM, 1, 1, lay(q, t, [q], [q]), { label: _boxLabel([], [{ q, cell }], []), tensor: cellMatrix(cell) }));
+    return C.ONE;
+  }
   if (zx.y) {
     append(spider('z', Phase.PI, 1, 1, lay(q, t - 0.3, [q], [q])));
     append(spider('x', Phase.PI, 1, 1, lay(q, t + 0.3, [q], [q])));
