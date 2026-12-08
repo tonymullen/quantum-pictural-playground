@@ -176,6 +176,9 @@ A live demo (front end only, no login) can be found
 ### Boolean View
 - **A Boolean View** (any panel's editor menu) reads a circuit — or the gates selected in it — that acts classically on basis states, as *Picturing Quantum Software* does: X gates with any controls (NOT, CNOT, Toffoli), swaps, and diagonal phase gates (Z, S, T, Z(θ), with any controls), so that U|x⟩ = e^(iφ(x)) |f(x)⟩. It shows the **parity matrix** A over 𝔽₂, with f(x) = A x ⊕ b written out (PQS §4.1); the **phase polynomial** φ(x) as a sum of parities of the inputs, a controlled phase expanded with x·y = ½(x + y − x⊕y) (PQS §7.1); and the **truth table** with each phase, Toffolis included (PQS §10.3). **Synthesise as CNOTs** builds a new circuit with the same parity matrix by Gaussian elimination (PQS §4.1.3). Any other gate (H, a rotation, a measurement) is named, and nothing is shown
 
+### Optimiser
+- **An Optimiser** (any panel's editor menu) simplifies a circuit as a ZX-diagram and extracts a new one, as *Picturing Quantum Software* does (§3.4, ch. 5). It reads the circuit's gates (a Toffoli as Clifford+T with seven T gates, a controlled phase as CNOTs and phases), makes them a graph-like diagram (Z spiders joined by Hadamard edges), simplifies it — spider fusion, and at the Clifford level identity removal, local complementation and pivoting — and extracts a circuit: phases on the frontier as Z(α) gates, Hadamard edges as CZs, Gaussian elimination over 𝔽₂ as CNOTs, and swaps for what is left; H·CZ·H is written as a CNOT. It shows the counts before and after (gates, two-qubit gates, T gates, non-Clifford phases, H), what the simplification did, and that the new circuit is the same map (up to a global phase, which it drops). **Open as a new circuit** adds it to the workbook. Measurements, symbolic phases and gates with more than two controls are refused, with a reason
+
 ### Export
 - **⤓ Export** in the Diagram Editor, the proof editor (the whole proof, steps side by side), the Circuit Editor, the Amplitude Viewer (circles or list) and on every matrix and vector in the Numbers Editor opens an **Export Options** editor beside it
 - **Images** — PNG, JPEG or PDF at a width in pixels (the height follows), on white (dark lines — for papers), transparent (PNG) or dark (as on screen)
@@ -328,6 +331,8 @@ js/
 │   │   ├── CircuitDocument.js        # Circuit model (Quirk-style columns) + undo/redo
 │   │   ├── IRToDiagram.js            # Lay out a circuit's IR as a PQP diagram
 │   │   └── CircuitDiagramLink.js     # Keep a generated diagram in sync with a circuit
+│   ├── Optimiser/
+│   │   └── Optimiser.js              # Simplify a circuit as a ZX-diagram, extract a new one; counts (PQS)
 │   ├── BooleanView/
 │   │   └── BooleanView.js            # A classical circuit: parity matrix, phase polynomial, truth table (PQS)
 │   ├── NumbersView/

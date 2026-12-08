@@ -32,6 +32,7 @@ import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
 import { ruleById } from '../js/core/RuleBook.js';
 import { analyse as booleanOf, synthesise as synthCNOT } from '../js/core/BooleanCircuit.js';
+import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import DocumentStore from '../js/editors/DocumentStore.js';
@@ -1873,6 +1874,46 @@ log('\n=== M1f: Boolean View — parity matrices, phase polynomials, truth table
   assert(agree, 'On 40 random circuits: A x ⊕ b and e^{iφ(x)} agree with the truth table, for every x');
   assert(synthOk, '…and Gaussian elimination gives back a CNOT circuit with the same parity matrix (and X gates for b)');
   assert(synthCNOT([[1, 1], [1, 1]]).why, 'A parity matrix that is not invertible has no circuit');
+}
+
+log('\n=== M1g: Optimiser — simplify as a ZX-diagram, extract a circuit (PQS §3.4, ch. 5) ===');
+{
+  const C2 = (n, cols) => ({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols });
+  const g = (gate, param) => (param ? { gate, param } : { gate });
+  const sameMap = (a, b) => { const A = circuitTensor(a), B = circuitTensor(b); return A && B && Tensor.equalUpToPhase(A, B, 1e-8).equal; };
+  // random Clifford+T circuits with CNOTs, CZs and Toffolis: the extracted circuit is the same map, up to a global phase
+  let seed = 11; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const G1 = ['H', 'S', 'T', 'Tdg', 'Z', 'X', 'Sdg', 'Y'];
+  let all = 0, same = 0, before = 0, after = 0, tb = 0, ta = 0;
+  for (let trial = 0; trial < 40; trial++) {
+    const n = 2 + rnd(3), cols = [];
+    for (let t = 0; t < 4 + rnd(14); t++) {
+      const c = Array(n).fill(null), k = rnd(6), q = rnd(n), r = (q + 1 + rnd(n - 1)) % n;
+      if (k < 3) c[q] = g(G1[rnd(G1.length)]);
+      else if (k === 3) { c[r] = g(rnd(4) ? 'ctrl' : 'actrl'); c[q] = g('X'); }
+      else if (k === 4) { c[r] = g('ctrl'); c[q] = g(rnd(2) ? 'Z' : 'T'); }
+      else { const s = [0, 1, 2, 3].slice(0, n).find(x => x !== q && x !== r); if (s !== undefined) { c[r] = g('ctrl'); c[s] = g('ctrl'); c[q] = g('X'); } else c[q] = g('H'); }
+      cols.push(c);
+    }
+    const circ = C2(n, cols), res = zxOptimise(circ);
+    all++;
+    if (!res.why && sameMap(circ, C2(n, gatesToColumns(res.gates, n)))) same++;
+    if (!res.why) { before += res.before.total; after += res.after.total; tb += res.before.nonClifford; ta += res.after.nonClifford; }
+  }
+  assert(same === all, `40 random Clifford+T circuits (with CNOT, CZ, controlled T, Toffoli): every extracted circuit is the same map up to a global phase (${same}/${all})`);
+  assert(after < before && ta <= tb, `…and smaller: ${before} gates → ${after}; non-Clifford phases ${tb} → ${ta} (never more)`);
+  // what it reads
+  const tof = zxOptimise(C2(3, [[g('ctrl'), g('ctrl'), g('X')]]));
+  assert(tof.before.t === 7, 'A Toffoli is read as Clifford+T with seven T gates');
+  const swap3 = zxOptimise(C2(2, [[g('ctrl'), g('X')], [g('X'), g('ctrl')], [g('ctrl'), g('X')]]));
+  assert(swap3.gates.every(x => x.g === 'CNOT' || x.g === 'SWAP') && sameMap(C2(2, [[g('swap'), g('swap')]]), C2(2, gatesToColumns(swap3.gates, 2))), 'Three CNOTs come back as CNOTs (or a swap): the same map as a swap');
+  const tt = zxOptimise(C2(1, [[g('T')], [g('T')]]));
+  assert(tt.gates.length === 1 && tt.gates[0].phase.equals(new Phase(1, 2)) && tt.after.t === 0, 'T·T fuses into one Z(π/2) = S: T-count 2 → 0');
+  assert(/measures/.test(zxOptimise(C2(1, [[g('measure')]])).why), 'A measurement is refused, with a reason');
+  assert(/symbol/.test(zxOptimise(C2(1, [[g('P', 'α')]])).why), '…and so is a symbolic phase');
+  assert(/controls/.test(zxOptimise(C2(4, [[g('ctrl'), g('ctrl'), g('ctrl'), g('X')]])).why), '…and a gate with three controls');
+  const lc = zxOptimise(C2(2, [[g('H'), g('H')], [g('ctrl'), g('Z')], [g('S'), g('S')], [g('ctrl'), g('Z')], [g('H'), g('H')]]), { level: 'clifford' });
+  assert(!lc.why && sameMap(C2(2, [[g('H'), g('H')], [g('ctrl'), g('Z')], [g('S'), g('S')], [g('ctrl'), g('Z')], [g('H'), g('H')]]), C2(2, gatesToColumns(lc.gates, 2))), 'Clifford simplification (local complementation, pivoting) keeps the map');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
