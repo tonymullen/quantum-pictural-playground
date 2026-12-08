@@ -33,6 +33,7 @@ import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
 import { ruleById } from '../js/core/RuleBook.js';
 import { analyse as booleanOf, synthesise as synthCNOT } from '../js/core/BooleanCircuit.js';
 import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
+import * as Stab from '../js/core/Stabiliser.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import DocumentStore from '../js/editors/DocumentStore.js';
@@ -1914,6 +1915,40 @@ log('\n=== M1g: Optimiser — simplify as a ZX-diagram, extract a circuit (PQS �
   assert(/controls/.test(zxOptimise(C2(4, [[g('ctrl'), g('ctrl'), g('ctrl'), g('X')]])).why), '…and a gate with three controls');
   const lc = zxOptimise(C2(2, [[g('H'), g('H')], [g('ctrl'), g('Z')], [g('S'), g('S')], [g('ctrl'), g('Z')], [g('H'), g('H')]]), { level: 'clifford' });
   assert(!lc.why && sameMap(C2(2, [[g('H'), g('H')], [g('ctrl'), g('Z')], [g('S'), g('S')], [g('ctrl'), g('Z')], [g('H'), g('H')]]), C2(2, gatesToColumns(lc.gates, 2))), 'Clifford simplification (local complementation, pivoting) keeps the map');
+}
+
+log('\n=== M1h: Stabiliser View — tableaux and stabiliser states (PQS ch. 6) ===');
+{
+  const pauliMatrix = P => {
+    const X = Tensor.fromRows([[0, 1], [1, 0]]), Zm = Tensor.fromRows([[1, 0], [0, -1]]);
+    let M = null;
+    P.x.forEach((x, q) => { let m = Tensor.identity(2); if (x) m = X; if (P.z[q]) m = Tensor.mul(m, Zm); M = M ? Tensor.kron(M, m) : m; });
+    return Tensor.scale([[1, 0], [0, 1], [-1, 0], [0, -1]][P.e], M);
+  };
+  let seed = 5; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const G1 = ['H', 'S', 'Sdg', 'X', 'Y', 'Z'];
+  let ok = 0;
+  for (let trial = 0; trial < 40; trial++) {
+    const n = 1 + rnd(3), cols = [];
+    for (let t = 0; t < 2 + rnd(10); t++) {
+      const c = Array(n).fill(null), q = rnd(n);
+      if (rnd(5) < 3 || n === 1) c[q] = { gate: G1[rnd(6)] };
+      else { const r = (q + 1 + rnd(n - 1)) % n; c[r] = { gate: rnd(3) ? 'ctrl' : 'actrl' }; c[q] = { gate: ['X', 'Z', 'Y'][rnd(3)] }; }
+      cols.push(c);
+    }
+    const circ = { nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols };
+    const tab = Stab.tableauOf(circ), U = circuitTensor(circ);
+    const P = { x: Array.from({ length: n }, () => rnd(2)), z: Array.from({ length: n }, () => rnd(2)), e: rnd(4) };
+    if (Tensor.equal(Tensor.mul(U, Tensor.mul(pauliMatrix(P), Tensor.dagger(U))), pauliMatrix(Stab.push(tab, P)), 1e-9)) ok++;
+  }
+  assert(ok === 40, `40 random Clifford circuits (H, S, S†, Paulis, CNOT, CZ, CY, anti-controls): U P U† from the tableau is U P U† in matrices (${ok}/40)`);
+  const ghz = Stab.stabilisersOf({ nQubits: 3, inputs: ['0', '0', '0'], columns: [[{ gate: 'H' }, null, null], [{ gate: 'ctrl' }, { gate: 'X' }, null], [null, { gate: 'ctrl' }, { gate: 'X' }]] });
+  assert(ghz.generators.map(Stab.pauliText).join() === '+XXX,+ZZI,+IZZ', 'GHZ (H, then two CNOTs, on |000⟩) is stabilised by +XXX, +ZZI, +IZZ');
+  const minus = Stab.stabilisersOf({ nQubits: 1, inputs: ['1'], columns: [[{ gate: 'H' }]] });
+  assert(Stab.pauliText(minus.generators[0]) === '−X', 'H|1⟩ = |−⟩ is stabilised by −X');
+  assert(Stab.pauliText(Stab.parsePauli('-iZY', 2)) === '−iZY' && Stab.pauliText(Stab.parsePauli('Y', 1)) === '+Y', 'Pauli strings read and write back, phases and Y included');
+  assert(/not a Clifford gate/.test(Stab.tableauOf({ nQubits: 1, columns: [[{ gate: 'T' }]] }).why), 'T is not Clifford, and is named');
+  assert(/open input/.test(Stab.stabilisersOf({ nQubits: 1, inputs: ['open'], columns: [] }).why), 'An open input: a map, not a state');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');

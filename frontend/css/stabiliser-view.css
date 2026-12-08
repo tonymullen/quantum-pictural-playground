@@ -1,0 +1,18 @@
+/* Stabiliser View — a Clifford circuit's tableau, or a stabiliser state's generators (PQS ch. 6) */
+.stabiliser-view { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text-primary); font-size: 12px; }
+.stabiliser-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+.stabiliser-dim { color: var(--text-secondary); font-size: 11px; font-weight: normal; }
+.stabiliser-btn { background: none; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 7px; font-size: 11px; cursor: pointer; }
+.stabiliser-body { flex: 1; overflow: auto; padding: 8px 12px 16px; }
+.stabiliser-note { color: var(--text-secondary); padding: 10px 0; line-height: 1.45; max-width: 72ch; }
+.stabiliser-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; margin-bottom: 6px; }
+.stabiliser-section { display: flex; gap: 8px; align-items: baseline; margin: 14px 0 4px; font-weight: 600; flex-wrap: wrap; }
+.stabiliser-view .mono { font-family: var(--font-mono, monospace); }
+.stabiliser-paulis { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px; font-size: 13px; }
+.stabiliser-scroll { overflow-x: auto; }
+.stabiliser-table { border-collapse: collapse; font-size: 13px; }
+.stabiliser-table th { color: var(--text-secondary); font-weight: normal; padding: 1px 6px 1px 0; text-align: right; font-family: var(--font-mono, monospace); }
+.stabiliser-table td { padding: 1px 6px; }
+.stabiliser-table td.arrow { color: var(--text-secondary); }
+.stabiliser-push { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 2px 0; }
+.stabiliser-input { font-family: var(--font-mono, monospace); background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 2px 6px; width: 12ch; }
