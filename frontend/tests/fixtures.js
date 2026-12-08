@@ -30,6 +30,7 @@ import { subjectOf, bookmarkName } from '../js/editors/Subject.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
+import { ruleById } from '../js/core/RuleBook.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import DocumentStore from '../js/editors/DocumentStore.js';
@@ -1772,6 +1773,53 @@ log('\n=== M1d: The Choi matrix of a process ===');
   // two wires in, one out: Λ is 8 × 8, input bits first
   const two = choiOf(Tensor.zeros(4, 16), { in: ['q', 'q'], out: ['q'] });
   assert(two.rows === 8 && two.cols === 8, 'Two qubits in, one out: Λ is 8 × 8');
+}
+
+log('\n=== M1e: Strong complementarity (sc) and Euler decomposition (eu) ===');
+{
+  const of = (d, k) => [...d.nodes.values()].filter(n => n.type.key === k);
+  const apply = (d, nodes, id) => { const r = rulesFor(d, nodes.map(n => n.id)).find(x => x.id === id); return r ? applyRewrite(d, r) : { ok: false, why: `${id} does not apply` }; };
+  const tensorOf = d => contractIR(diagramToIR(d)).tensor;
+  // a CNOT: a Z spider (control) joined by one wire to an X spider (target), with open legs
+  const cnot = (zBelow = true) => {
+    const d = new DiagramDocument('cnot');
+    const z = addN(d, NT.Z_SPIDER, 150, 250, { inputs: 1, outputs: 2 }), x = addN(d, NT.X_SPIDER, 250, 250, { inputs: 2, outputs: 1 });
+    if (zBelow) w(d, z, 1, x, 1); else { z.inputs = 2; z.outputs = 1; x.inputs = 1; x.outputs = 2; w(d, x, 1, z, 1); }
+    return { d, z, x };
+  };
+  for (const zBelow of [true, false]) {
+    const { d, z, x } = cnot(zBelow), before = tensorOf(d);
+    const r = apply(d, [z, x], 'bialgebra');
+    assert(r.ok, `(sc) applies to a phase-free Z and X spider joined by one wire (${zBelow ? 'Z → X' : 'X → Z'})`);
+    assert(of(d, 'x-spider').length === 2 && of(d, 'z-spider').length === 2 && d.wires.length === 4,
+      '…giving two X spiders and two Z spiders, each X joined to each Z (a 2 × 2 complete bipartite graph)');
+    const after = tensorOf(d);
+    // the same map up to a non-zero number (the check that made the step kept it)
+    const k = before.d.findIndex(z => C.abs(z) > 1e-9), lam = C.div(after.d[k], before.d[k]);
+    assert(!C.isZero(lam) && Tensor.equal(after, Tensor.scale(lam, before), 1e-9), `…the same map up to the number ${C.str(lam)}`);
+  }
+  // GHZ-like: a Z state with three legs, one into an X spider with two more outputs — the bipartite graph is 2 × 2 again
+  const d2 = new DiagramDocument('sc2');
+  const z2 = addN(d2, NT.Z_SPIDER, 200, 300, { inputs: 0, outputs: 3 }), x2 = addN(d2, NT.X_SPIDER, 260, 220, { inputs: 1, outputs: 2 });
+  w(d2, z2, 2, x2, 0);
+  assert(apply(d2, [z2, x2], 'bialgebra').ok, '(sc) with open legs only (a state into a spider)');
+  const ph = new DiagramDocument('sc3');
+  const z3 = addN(ph, NT.Z_SPIDER, 150, 250, { inputs: 1, outputs: 2, label: 'π/2' }), x3 = addN(ph, NT.X_SPIDER, 250, 250, { inputs: 2, outputs: 1 });
+  w(ph, z3, 1, x3, 1);
+  assert(!rulesFor(ph, [z3.id, x3.id]).some(r => r.id === 'bialgebra'), '…but not with a phase on a spider');
+  // Euler: H → Z(π/2) X(π/2) Z(π/2), then back to H
+  const e = new DiagramDocument('eu');
+  const i0 = addN(e, NT.IDENTITY, 200, 330), h = addN(e, NT.HADAMARD, 200, 250), o0 = addN(e, NT.IDENTITY, 200, 170);
+  w(e, i0, 0, h, 0); w(e, h, 0, o0, 0);
+  const H = tensorOf(e);
+  let r = apply(e, [h], 'euler');
+  const sp = [...of(e, 'z-spider'), ...of(e, 'x-spider')];
+  assert(r.ok && r.relation === '=' && sp.length === 3 && sp.every(n => n.label === 'π/2') && of(e, 'hadamard').length === 0,
+    '(eu) H becomes Z(π/2) X(π/2) Z(π/2), with the number that makes it exact');
+  assert(Tensor.equal(tensorOf(e), H, 1e-9), '…the same matrix as H');
+  r = apply(e, sp, 'euler');
+  assert(r.ok && of(e, 'hadamard').length === 1 && of(e, 'z-spider').length === 0, '…and the three spiders back into H');
+  assert(ruleById('bialgebra').pqs === 'sc' && ruleById('euler').pqs === 'eu' && ruleById('fuse').pqs === 'sp', 'PQS’s rule names: (sc), (eu), (sp)…');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');

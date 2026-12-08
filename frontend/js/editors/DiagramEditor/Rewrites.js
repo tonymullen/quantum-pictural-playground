@@ -16,6 +16,10 @@
  *   ⏚ into a spider      ⏚ on a leg of a quantum spider (a thick Z spider) or a white dot: one white
  *                        dot, without that leg — a bastard spider               (PQP (8.70), Thm 8.72)
  *   ⏚ as a sum           ⏚ = Σᵢ doubled ⟨i| over a basis, and back              (PQP (6.37))
+ *   strong complementarity  a phase-free Z and X spider joined by one wire: a complete
+ *                        bipartite graph of X and Z spiders, one for each of their other legs
+ *                                                     (PQP Thm 9.70, (9.74); PQS (sc), §3.2.4)
+ *   Euler decomposition  H = Z(π/2) X(π/2) Z(π/2) up to a number, and back   (PQP (9.120); PQS (eu), §3.2.5)
  *
  * Every rewrite is checked with the proof checker before it is kept, so a
  * rule can only ever give an equal diagram. Scalars are exact where they can
@@ -532,6 +536,100 @@ const RULES = [
       }
       if (w) connect(doc, doc.nodes.get(w.fromNodeId), w.fromPort, m, 0);
       return { nodes: [m] };
+    },
+  },
+  {
+    // PQP Thm 9.70, (9.74) (PQS (sc)): phase-free spiders of the two colours, joined by one wire, are a
+    // complete bipartite graph: an X spider for each of the Z spider's other legs, a Z spider for each of the
+    // X spider's, every new X joined to every new Z. It holds up to a non-zero number (the check adds it).
+    id: 'bialgebra', name: 'Strong complementarity (bialgebra)', ref: 'a Z and an X spider joined by one wire become a complete bipartite graph of X and Z spiders (PQP Thm 9.70, (9.74))',
+    match(doc, sel) {
+      if (sel.length !== 2) return null;
+      const [a, b] = sel;
+      if (!isSpider(a) || !isSpider(b) || a.type === b.type || !!a.thick !== !!b.thick) return null;
+      if (!isZeroPhase(phaseOf(a.label)) || !isZeroPhase(phaseOf(b.label))) return null;
+      const between = wireBetween(doc, a, b);
+      if (between.length !== 1) return null;
+      const z = a.type === NODE_TYPES.Z_SPIDER ? a : b, x = z === a ? b : a;
+      return { z, x, link: between[0] };
+    },
+    apply(doc, { z, x, link }) {
+      // every leg of a spider but `link`, wired or open, in port order
+      const others = n => {
+        const out = [];
+        for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
+          const w = doc.wireOnPort(n.id, dir, i);
+          if (w === link) continue;
+          const other = w ? doc.nodes.get(dir === 'in' ? w.fromNodeId : w.toNodeId) : null;
+          out.push({ dir, w, other, otherPort: w ? (dir === 'in' ? w.fromPort : w.toPort) : null });
+        }
+        return out;
+      };
+      const zl = others(z), xl = others(x);
+      const zFirst = link.fromNodeId === z.id;              // the link runs z → x: the new X spiders feed the new Z spiders
+      const spread = (n, k, i) => n.x + (i - (k - 1) / 2) * 48;
+      const make = (type, leg, at, k, i, nBip, bipIn) => {
+        const legIn = leg.dir === 'in' ? 1 : 0, legOut = leg.dir === 'out' ? 1 : 0;
+        return add(doc, type, spread(at, k, i), at.y, { thick: !!z.thick, label: '',
+          inputs: legIn + (bipIn ? nBip : 0), outputs: legOut + (bipIn ? 0 : nBip) });
+      };
+      const xs = zl.map((leg, i) => make(NODE_TYPES.X_SPIDER, leg, z, zl.length, i, xl.length, !zFirst));
+      const zs = xl.map((leg, j) => make(NODE_TYPES.Z_SPIDER, leg, x, xl.length, j, zl.length, zFirst));
+      drop(doc, [link, ...zl.map(l => l.w), ...xl.map(l => l.w)].filter(Boolean));
+      doc.nodes.delete(z.id); doc.nodes.delete(x.id);
+      const reattach = (n, leg) => {
+        if (!leg.w) return;
+        if (leg.dir === 'in') connect(doc, leg.other, leg.otherPort, n, 0); else connect(doc, n, 0, leg.other, leg.otherPort);
+      };
+      zl.forEach((leg, i) => reattach(xs[i], leg));
+      xl.forEach((leg, j) => reattach(zs[j], leg));
+      // the bipartite wires: port 0 is a spider's own leg (in its direction), the rest come after it
+      xs.forEach((a, i) => zs.forEach((b, j) => {
+        const aLeg = zl[i].dir, bLeg = xl[j].dir;
+        if (zFirst) connect(doc, a, (aLeg === 'out' ? 1 : 0) + j, b, (bLeg === 'in' ? 1 : 0) + i);
+        else connect(doc, b, (bLeg === 'out' ? 1 : 0) + i, a, (aLeg === 'in' ? 1 : 0) + j);
+      }));
+      return { nodes: [...xs, ...zs] };
+    },
+  },
+  {
+    // PQP (9.120), PQS (eu): the Hadamard is Z(π/2) X(π/2) Z(π/2), up to a number; and back
+    id: 'euler', name: 'Euler decomposition of H', ref: 'H = Z(π/2) X(π/2) Z(π/2) up to a number (PQP (9.120)); and three such spiders back into H',
+    match(doc, sel) {
+      if (sel.length === 1 && sel[0].type === NODE_TYPES.HADAMARD && sel[0].inputs === 1 && sel[0].outputs === 1) return { h: sel[0] };
+      if (sel.length !== 3) return null;
+      // three spiders in a row, each one wire in and one out, phase π/2, colours alternating
+      const half = n => isSpider(n) && n.inputs === 1 && n.outputs === 1 && phaseOf(n.label) && !Object.keys(phaseOf(n.label).symbols).length
+        && phaseOf(n.label).constant.mod2().equals(new Phase(1, 2));
+      if (!sel.every(half)) return null;
+      const next = n => { const w = doc.wireOnPort(n.id, 'out', 0); return w ? doc.nodes.get(w.toNodeId) : null; };
+      const first = sel.find(n => !sel.includes((() => { const w = doc.wireOnPort(n.id, 'in', 0); return w ? doc.nodes.get(w.fromNodeId) : null; })()));
+      if (!first) return null;
+      const chain = [first, next(first)]; chain.push(chain[1] && next(chain[1]));
+      if (!chain.every(n => n && sel.includes(n)) || new Set(chain).size !== 3) return null;
+      if (chain[0].type !== chain[2].type || chain[0].type === chain[1].type || !!chain[0].thick !== !!chain[1].thick || !!chain[1].thick !== !!chain[2].thick) return null;
+      return { chain };
+    },
+    apply(doc, { h, chain }) {
+      if (h) {
+        const wi = doc.wireOnPort(h.id, 'in', 0), wo = doc.wireOnPort(h.id, 'out', 0);
+        drop(doc, [wi, wo].filter(Boolean));
+        doc.nodes.delete(h.id);
+        const s = [NODE_TYPES.Z_SPIDER, NODE_TYPES.X_SPIDER, NODE_TYPES.Z_SPIDER]
+          .map((t, k) => add(doc, t, h.x, h.y + 24 - 24 * k, { label: 'π/2', thick: !!h.thick, inputs: 1, outputs: 1 }));
+        connect(doc, s[0], 0, s[1], 0); connect(doc, s[1], 0, s[2], 0);
+        if (wi) connect(doc, doc.nodes.get(wi.fromNodeId), wi.fromPort, s[0], 0);
+        if (wo) connect(doc, s[2], 0, doc.nodes.get(wo.toNodeId), wo.toPort);
+        return { nodes: s };
+      }
+      const [a, b, c] = chain;
+      const wi = doc.wireOnPort(a.id, 'in', 0), wo = doc.wireOnPort(c.id, 'out', 0);
+      drop(doc, [wi, wo, doc.wireOnPort(a.id, 'out', 0), doc.wireOnPort(b.id, 'out', 0)].filter(Boolean));
+      for (const n of chain) doc.nodes.delete(n.id);
+      const hh = add(doc, NODE_TYPES.HADAMARD, b.x, b.y, { thick: !!b.thick });
+      if (wi) connect(doc, doc.nodes.get(wi.fromNodeId), wi.fromPort, hh, 0);
+      if (wo) connect(doc, hh, 0, doc.nodes.get(wo.toNodeId), wo.toPort);
+      return { nodes: [hh] };
     },
   },
   {

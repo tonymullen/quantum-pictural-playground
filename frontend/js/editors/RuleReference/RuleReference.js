@@ -72,6 +72,11 @@ export default class RuleReference {
     const top = document.createElement('div'); top.className = 'rule-card-top';
     const name = document.createElement('b'); name.textContent = r.name;
     const ref = document.createElement('span'); ref.className = 'rule-ref-pqp'; ref.textContent = r.ref;
+    if (r.pqs) {   // its name in Picturing Quantum Software, beside PQP's
+      const q = document.createElement('span'); q.className = 'rule-ref-pqs'; q.textContent = `PQS (${r.pqs})`;
+      q.title = `Picturing Quantum Software (Kissinger and van de Wetering) calls this rule (${r.pqs})`;
+      ref.append(' · ', q);
+    }
     const th = document.createElement('span');
     th.className = 'rule-theory ' + (strictAllows(r) ? 'any' : r.kind === 'inference' ? 'any' : 'linear');
     th.textContent = r.kind === 'inference' ? 'from an equation' : strictAllows(r) ? 'every theory' : 'linear maps';

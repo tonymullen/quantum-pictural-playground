@@ -224,6 +224,8 @@ const RAW = [
   ['rule', 'rule-picopy', 'Rule: π-copy', ''],
   ['rule', 'rule-copy', 'Rule: copy state', ''],
   ['rule', 'rule-hopf', 'Rule: disconnect (complementarity)', ''],
+  ['rule', 'rule-bialgebra', 'Rule: strong complementarity (bialgebra)', 'PQP Thm 9.70, (9.74); PQS (sc)'],
+  ['rule', 'rule-euler', 'Rule: Euler decomposition of H', 'PQP (9.120); PQS (eu)'],
   ['rule', 'rule-discard-leg', 'Rule: fuse ⏚ into a spider', '(8.70), Thm 8.72: a bastard spider'],
   ['rule', 'rule-discard-sum', 'Rule: ⏚ as a sum over a basis', '(6.37)'],
   ['rule', 'rule-resolve', 'Rule: resolution of the identity', '(5.17)'],

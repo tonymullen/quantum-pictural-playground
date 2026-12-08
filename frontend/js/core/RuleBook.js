@@ -12,6 +12,8 @@
  *     'numeric'   checked with numbers (random values for symbols): it holds
  *                 for linear maps, so a strict proof cannot use it
  *   theory: 'any' (every process theory) | 'linear' (linear maps, PQP ch. 5)
+ *   pqs: the rule's name in Picturing Quantum Software (Kissinger and van de
+ *        Wetering), e.g. 'sp' for spider fusion — shown beside PQP's
  *
  * Inference rules (kind: 'inference') turn whole equations into equations —
  * a line of a proof that follows from another line, or from another proof.
@@ -64,7 +66,7 @@ export const RULES = [
   { id: 'identity-region', family: 'boxes', name: 'Remove identity (assumption)', ref: 'PQP Def. 4.56 (unitary), 4.53 (isometry)', chapter: 4, theory: 'any', check: 'op',
     statement: 'A part that is the identity by an assumption — V† ∘ V for V unitary or an isometry, V ∘ V† for V unitary — is a plain wire.',
     how: 'Assume the property (Assume: at the top), select the part, then the rewrite.' },
-  { id: 'hh', family: 'boxes', name: 'Cancel H·H', ref: 'PQP (3.7 exercise), Def. 5.91', chapter: 3, theory: 'linear', check: 'op',
+  { id: 'hh', pqs: 'hh', family: 'boxes', name: 'Cancel H·H', ref: 'PQP (3.7 exercise), Def. 5.91', chapter: 3, theory: 'linear', check: 'op',
     statement: 'Two Hadamards in a row are a plain wire: H ∘ H = 1.',
     how: 'Select the two H boxes, then the rewrite.' },
   // ---- numbers ----
@@ -94,19 +96,25 @@ export const RULES = [
     statement: 'If f = g then f† = g†: reflect both sides top to bottom.',
     how: '＋ Line ▾ → From a line, by taking the adjoint.' },
   // ---- spiders ----
-  { id: 'fuse', family: 'spiders', name: 'Fuse spiders', ref: 'PQP Thm 8.34 (8.42); with phases Thm 9.15 (9.19)', chapter: 8, theory: 'linear', check: 'op',
+  { id: 'fuse', pqs: 'sp', family: 'spiders', name: 'Fuse spiders', ref: 'PQP Thm 8.34 (8.42); with phases Thm 9.15 (9.19)', chapter: 8, theory: 'linear', check: 'op',
     statement: 'Two spiders of the same colour joined by a wire are one spider; their phases add.', how: 'Select the spiders, then the rewrite.' },
-  { id: 'identity', family: 'spiders', name: 'Remove identity (spider)', ref: 'PQP (8.39)', chapter: 8, theory: 'linear', check: 'op',
+  { id: 'identity', pqs: 'id', family: 'spiders', name: 'Remove identity (spider)', ref: 'PQP (8.39)', chapter: 8, theory: 'linear', check: 'op',
     statement: 'A phase-free spider with one leg in and one out is a plain wire.', how: 'Select it, then the rewrite.' },
-  { id: 'colour', family: 'spiders', name: 'Colour change', ref: 'PQP (9.125)', chapter: 9, theory: 'linear', check: 'op',
+  { id: 'colour', pqs: 'cc', family: 'spiders', name: 'Colour change', ref: 'PQP (9.125)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Z(α) = H X(α) H on every leg.', how: 'Select the spider, then the rewrite.' },
-  { id: 'picopy', family: 'spiders', name: 'π-copy', ref: 'PQP Prop. 9.116, (9.119)', chapter: 9, theory: 'linear', check: 'op',
+  { id: 'picopy', pqs: 'π', family: 'spiders', name: 'π-copy', ref: 'PQP Prop. 9.116, (9.119)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'X(π) passes through Z(α), which becomes Z(−α).', how: 'Select the X(π) and the spider, then the rewrite.' },
   { id: 'copy', family: 'spiders', name: 'Copy state', ref: 'PQP (8.21); Prop. 9.68 (9.73)', chapter: 8, theory: 'linear', check: 'op',
     statement: 'A basis state copies through a phase-free spider: an X-spider basis state through a Z spider (and the other way round), and a computational basis state or effect — 0, 1, or a summed index i — through a Z spider, thin or doubled.', how: 'Select the state, then the rewrite.' },
   { id: 'discard-leg', family: 'spiders', name: 'Fuse ⏚ into a spider (Thm 8.72)', ref: 'PQP (8.70), Def. 8.71, Thm 8.72; (8.63)', chapter: 8, theory: 'linear', check: 'op',
     statement: '⏚ is a white dot with one thick leg (8.70), and anything fused with a white dot is a white dot (Thm 8.72): ⏚ on a leg of a quantum spider (a doubled Z spider) or of a white dot leaves one white dot without that leg. The doubled copy spider with one output discarded is decoherence.',
     how: 'Select the ⏚ (or the spider and its ⏚), then the rewrite.' },
+  { id: 'bialgebra', pqs: 'sc', family: 'spiders', name: 'Strong complementarity (bialgebra)', ref: 'PQP Thm 9.70, (9.74); Remark* 9.71', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A phase-free Z spider and a phase-free X spider joined by one wire are a complete bipartite graph: an X spider for each of the Z spider’s other legs and a Z spider for each of the X spider’s, every new X joined to every new Z (up to a non-zero number).',
+    how: 'Select the two spiders, then the rewrite.' },
+  { id: 'euler', pqs: 'eu', family: 'spiders', name: 'Euler decomposition of H', ref: 'PQP (9.120), Prop. 9.117', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'The Hadamard is three phase spiders in a row, Z(π/2), X(π/2), Z(π/2), up to a non-zero number (PQP’s colour changer); and three such spiders are H.',
+    how: 'Select the H (or the three spiders), then the rewrite.' },
   { id: 'hopf', family: 'spiders', name: 'Disconnect (complementarity)', ref: 'PQP (9.30)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Two wires between a Z and an X spider disconnect.', how: 'Select the two spiders, then the rewrite.' },
   // ---- linear maps ----
@@ -144,7 +152,7 @@ export function searchRules(q) {
   const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
   const fam = new Map(FAMILIES);
   return RULES.filter(r => {
-    const text = `${r.name} ${r.statement} ${r.ref} ${fam.get(r.family)} ${r.theory === 'any' ? 'any theory strict' : 'linear maps'}`.toLowerCase();
+    const text = `${r.name} ${r.statement} ${r.ref} ${r.pqs ? `pqs (${r.pqs})` : ''} ${fam.get(r.family)} ${r.theory === 'any' ? 'any theory strict' : 'linear maps'}`.toLowerCase();
     return words.every(w => text.includes(w));
   });
 }
