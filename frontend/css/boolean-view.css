@@ -1,0 +1,26 @@
+/* Boolean View — a classical circuit's parity matrix, phase polynomial and truth table (PQS) */
+.boolean-view { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text-primary); font-size: 12px; }
+.boolean-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+.boolean-dim { color: var(--text-secondary); font-size: 11px; font-weight: normal; }
+.boolean-btn { background: none; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 7px; font-size: 11px; cursor: pointer; }
+.boolean-btn:hover { border-color: var(--accent); }
+.boolean-body { flex: 1; overflow: auto; padding: 8px 12px 16px; }
+.boolean-note { color: var(--text-secondary); padding: 10px 0; line-height: 1.45; max-width: 70ch; }
+.boolean-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; margin-bottom: 6px; }
+.boolean-badge { display: inline-block; margin: 2px 0 6px; padding: 1px 8px; border-radius: 10px; font-size: 11px;
+  background: rgba(106, 153, 85, 0.18); color: #8fcf74; border: 1px solid rgba(106, 153, 85, 0.5); }
+.boolean-section { display: flex; gap: 8px; align-items: baseline; margin: 14px 0 4px; font-weight: 600; flex-wrap: wrap; }
+.boolean-scroll { overflow-x: auto; }
+.boolean-table { border-collapse: collapse; font-family: var(--font-mono, monospace); }
+.boolean-table th { color: var(--text-secondary); font-weight: normal; padding: 1px 8px; text-align: center; }
+.boolean-table td { padding: 1px 8px; text-align: center; }
+.boolean-table td.one { color: var(--text-bright, #fff); }
+.boolean-table td.zero { color: var(--text-secondary); opacity: 0.6; }
+.boolean-table .boolean-b { border-left: 1px solid var(--border-color); }
+.boolean-truth td.mono { text-align: left; }
+.boolean-truth tr.moved td:nth-child(2) { color: #4fc1ff; }
+.boolean-formulas { white-space: pre; font-family: var(--font-mono, monospace); margin: 6px 0; line-height: 1.5; }
+.boolean-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 2px; }
+.boolean-tex { margin: 2px 0; overflow-x: auto; }
+.boolean-tex .katex-display { margin: 4px 0; text-align: left; }
+.boolean-tex .katex-display > .katex { text-align: left; }

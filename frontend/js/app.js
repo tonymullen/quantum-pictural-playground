@@ -18,6 +18,7 @@ import CircuitEditor from './editors/CircuitEditor/CircuitEditor.js';
 import EquationEditor from './editors/EquationEditor/EquationEditor.js';
 import NumbersView from './editors/NumbersView/NumbersView.js';
 import AmplitudeViewer from './editors/AmplitudeViewer/AmplitudeViewer.js';
+import BooleanView from './editors/BooleanView/BooleanView.js';
 import ExportEditor from './editors/ExportEditor/ExportEditor.js';
 import RuleReference from './editors/RuleReference/RuleReference.js';
 import SumEditor from './editors/SumEditor/SumEditor.js';
@@ -40,6 +41,7 @@ EditorRegistry.register(DiracEditor);
 EditorRegistry.register(EquationEditor);
 EditorRegistry.register(NumbersView);
 EditorRegistry.register(AmplitudeViewer);
+EditorRegistry.register(BooleanView);
 EditorRegistry.register(ExportEditor);
 EditorRegistry.register(RuleReference);
 EditorRegistry.register(SumEditor);
@@ -263,8 +265,15 @@ window.addEventListener('qpp:open-view', e => {
   const { type, docId, owner } = e.detail || {};
   if (!type || !docId) return;
   const areas = [...layout.areas.values()];
-  const open = areas.find(a => a.editorType === type && a.editorInstance && typeof a.editorInstance._link === 'function');
-  if (open) { open.editorInstance._link(docId); return; }
+  // an open panel of that type shows it (a view links to it; the Circuit Editor switches to it)
+  const open = areas.find(a => a.editorType === type && a.editorInstance
+    && (typeof a.editorInstance._link === 'function' || typeof a.editorInstance._setDoc === 'function'));
+  if (open) {
+    const doc = DocumentStore.get(docId);
+    if (typeof open.editorInstance._link === 'function') open.editorInstance._link(docId);
+    else if (doc) open.editorInstance._setDoc(doc);
+    return;
+  }
   const from = areas.find(a => owner && a.editorInstance === owner) || layout.focusedArea();
   if (!from) return;
   const before = new Set(layout.areas.keys());

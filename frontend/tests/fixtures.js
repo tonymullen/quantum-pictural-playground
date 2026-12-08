@@ -31,6 +31,7 @@ import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.j
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
 import { ruleById } from '../js/core/RuleBook.js';
+import { analyse as booleanOf, synthesise as synthCNOT } from '../js/core/BooleanCircuit.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import DocumentStore from '../js/editors/DocumentStore.js';
@@ -1820,6 +1821,58 @@ log('\n=== M1e: Strong complementarity (sc) and Euler decomposition (eu) ===');
   r = apply(e, sp, 'euler');
   assert(r.ok && of(e, 'hadamard').length === 1 && of(e, 'z-spider').length === 0, '…and the three spiders back into H');
   assert(ruleById('bialgebra').pqs === 'sc' && ruleById('euler').pqs === 'eu' && ruleById('fuse').pqs === 'sp', 'PQS’s rule names: (sc), (eu), (sp)…');
+}
+
+log('\n=== M1f: Boolean View — parity matrices, phase polynomials, truth tables (PQS §4.1, §7.1) ===');
+{
+  const circ = (n, cells) => { const c = new CircuitDocument('b', n); c._edit(() => { for (const [t, q, gate, param] of cells) { while (c.columns.length <= t) c.columns.push(Array(n).fill(null)); c.columns[t][q] = param ? { gate, param } : { gate }; } }); return c; };
+  const eqM = (A, B) => JSON.stringify(A) === JSON.stringify(B);
+  let a = booleanOf(circ(2, [[0, 0, 'ctrl'], [0, 1, 'X']]));
+  assert(eqM(a.affine.A, [[1, 0], [1, 1]]) && a.affine.isCNOT && a.phase.terms.length === 0, 'CNOT (control q0): parity matrix [[1,0],[1,1]] — y₁ = x₀ ⊕ x₁');
+  a = booleanOf(circ(2, [[0, 0, 'ctrl'], [0, 1, 'X'], [1, 1, 'ctrl'], [1, 0, 'X'], [2, 0, 'ctrl'], [2, 1, 'X']]));
+  assert(eqM(a.affine.A, [[0, 1], [1, 0]]), 'Three CNOTs: the parity matrix of a swap');
+  assert(eqM(booleanOf(circ(2, [[0, 0, 'swap'], [0, 1, 'swap']])).affine.A, [[0, 1], [1, 0]]), '…the same as the swap gate’s');
+  a = booleanOf(circ(2, [[0, 0, 'X']]));
+  assert(eqM(a.affine.b, [1, 0]) && !a.affine.isCNOT, 'X on q0: affine, b = (1, 0)');
+  a = booleanOf(circ(1, [[0, 0, 'T']]));
+  assert(a.phase.terms.length === 1 && a.phase.terms[0].phase.equals(new Phase(1, 4)), 'T: φ(x) = π/4 · x₀');
+  a = booleanOf(circ(2, [[0, 0, 'ctrl'], [0, 1, 'Z']]));
+  const byMask = new Map(a.phase.terms.map(t => [t.mask, t.phase]));
+  assert(byMask.get(1).equals(new Phase(1, 2)) && byMask.get(2).equals(new Phase(1, 2)) && byMask.get(3).equals(new Phase(3, 2)),
+    'CZ: φ = π/2 x₀ + π/2 x₁ − π/2 (x₀ ⊕ x₁), as x·y = ½(x + y − x⊕y) (PQS (10.4))');
+  a = booleanOf(circ(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'X']]));
+  assert(!a.affine && a.table.find(r => r.x === 3).y === 7 && a.table.find(r => r.x === 7).y === 3 && a.table.filter(r => r.x !== r.y).length === 2,
+    'Toffoli: not affine; its truth table swaps 110 and 111 (x₀ = x₁ = 1)');
+  assert(/H on qubit 0/.test(booleanOf(circ(1, [[0, 0, 'H']])).why), 'H is not classical, and is named');
+  assert(booleanOf(circ(1, [[0, 0, 'P', 'α']])).symbolic, 'A symbolic phase: the phase polynomial is not written out');
+  // property: on random circuits of X, CNOT, swaps and (controlled) phases, A x ⊕ b and φ(x) agree with the truth table
+  let seed = 7; const rnd = k => (seed = (seed * 1103515245 + 12345) % 2147483648) % k;
+  const PH = ['Z', 'S', 'Sdg', 'T', 'Tdg'];
+  let agree = true, synthOk = true;
+  for (let trial = 0; trial < 40; trial++) {
+    const n = 2 + rnd(3), cells = [];
+    for (let t = 0; t < 8; t++) {
+      const kind = rnd(4), q = rnd(n), c = (q + 1 + rnd(n - 1)) % n;
+      if (kind === 0) cells.push([t, q, 'X']);
+      else if (kind === 1) cells.push([t, c, rnd(2) ? 'ctrl' : 'actrl'], [t, q, 'X']);
+      else if (kind === 2) cells.push([t, q, 'swap'], [t, c, 'swap']);
+      else { if (rnd(2)) cells.push([t, c, rnd(2) ? 'ctrl' : 'actrl']); cells.push([t, q, PH[rnd(PH.length)]]); }
+    }
+    const r = booleanOf(circ(n, cells));
+    for (const row of r.table) {
+      let y = 0;
+      r.affine.A.forEach((Ar, i) => { let v = r.affine.b[i]; Ar.forEach((x, j) => { v ^= x & ((row.x >> j) & 1); }); y |= v << i; });
+      let ph = r.phase.constant;
+      for (const t of r.phase.terms) { let p = 0, m = t.mask & row.x; while (m) { p ^= m & 1; m >>= 1; } if (p) ph = ph.add(t.phase); }
+      if (y !== row.y || !ph.mod2().equals(row.phase)) agree = false;
+    }
+    const s2 = synthCNOT(r.affine.A, r.affine.b);
+    const back = booleanOf(circ(n, s2.columns.flatMap((col, t) => col.map((c, q) => c && [t, q, c.gate]).filter(Boolean))));
+    if (!eqM(back.affine.A, r.affine.A) || !eqM(back.affine.b, r.affine.b)) synthOk = false;
+  }
+  assert(agree, 'On 40 random circuits: A x ⊕ b and e^{iφ(x)} agree with the truth table, for every x');
+  assert(synthOk, '…and Gaussian elimination gives back a CNOT circuit with the same parity matrix (and X gates for b)');
+  assert(synthCNOT([[1, 1], [1, 1]]).why, 'A parity matrix that is not invertible has no circuit');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
