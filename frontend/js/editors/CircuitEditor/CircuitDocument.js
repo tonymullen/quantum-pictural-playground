@@ -400,14 +400,6 @@ export default class CircuitDocument {
   }
 
   /** Insert an empty step before t (useful before setCell to place a gate between steps). */
-  insertColumn(t) {
-    this._edit(() => {
-      this.columns.splice(t, 0, Array(this.nQubits).fill(null));
-    }, { keepEmpty: t });
-  }
-
-  removeColumn(t) { this._edit(() => { this.columns.splice(t, 1); }); }
-
   /**
    * Paste a fragment from copyCells as new steps before step `at`, its top
    * row on qubit `top` (one undo step). One that would hang off the bottom
@@ -686,7 +678,7 @@ export default class CircuitDocument {
   }
 
   /* ---- Internals ---- */
-  _edit(fn, { keepEmpty = -1 } = {}) {
+  _edit(fn) {
     this.pushUndo();
     // a bookmark stays just after the step it follows (π_0 stays at the inputs)
     const anchor = b => (b > 0 ? this.columns[b - 1] : null);
@@ -697,7 +689,7 @@ export default class CircuitDocument {
     fn();
     const kept = this.bookmarks;                       // fn may have set bookmarks itself
     // Drop empty steps (except one just inserted on purpose)
-    this.columns = this.columns.filter((c, t) => t === keepEmpty || c.some(Boolean));
+    this.columns = this.columns.filter(c => c.some(Boolean));
     const at = (b, after) => {
       if (b === 0) return 0;
       const i = this.columns.indexOf(after);

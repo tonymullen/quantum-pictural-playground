@@ -36,8 +36,8 @@
  */
 import crypto from 'node:crypto';
 import express from 'express';
-import { ObjectId } from 'mongodb';
-import { normalEmail, HttpError, isInstructor } from './auth.js';
+import { normalEmail, isInstructor } from './auth.js';
+import { HttpError, objectId, wrap } from './http.js';
 import { publicEntry } from './progress.js';
 import { classAssignments, assignmentOfExercise } from './assignments.js';
 
@@ -47,10 +47,7 @@ const MAX_EMAILS = 500;
 
 export const newJoinCode = () => Array.from(crypto.randomBytes(6), b => CODE_CHARS[b % CODE_CHARS.length]).join('');
 
-const oid = id => {
-  if (!ObjectId.isValid(id) || String(new ObjectId(id)) !== id) throw new HttpError(404, 'No such class');
-  return new ObjectId(id);
-};
+const oid = id => objectId(id, 'class');
 const className = n => {
   const s = typeof n === 'string' ? n.trim() : '';
   if (!s || s.length > 120) throw new HttpError(400, 'A class needs a name (up to 120 characters)');
@@ -62,7 +59,6 @@ export function classesRouter({ db }) {
   const classes = db.collection('classes'), members = db.collection('memberships');
   const users = db.collection('users'), invites = db.collection('invites');
   const r = express.Router();
-  const wrap = fn => (req, res, next) => fn(req, res).catch(next);
 
   /** The class and my role in it; 404 if I am not in it, 403 if `role` is required and I lack it. */
   async function mine(req, role = null) {
@@ -178,8 +174,7 @@ export function classesRouter({ db }) {
 
   r.delete('/:id/members/:userId', wrap(async (req, res) => {
     const { c } = await mine(req, 'instructor');
-    if (!ObjectId.isValid(req.params.userId)) throw new HttpError(404, 'No such student');
-    const { deletedCount } = await members.deleteOne({ classId: c._id, userId: new ObjectId(req.params.userId), role: 'student' });
+    const { deletedCount } = await members.deleteOne({ classId: c._id, userId: objectId(req.params.userId, 'student'), role: 'student' });
     if (!deletedCount) throw new HttpError(404, 'No such student in this class');
     res.status(204).end();
   }));
@@ -212,8 +207,7 @@ export function classesRouter({ db }) {
   /** A student of this class (instructors only): their user record, or 404. */
   async function studentOf(req) {
     const { c } = await mine(req, 'instructor');
-    if (!ObjectId.isValid(req.params.userId) || String(new ObjectId(req.params.userId)) !== req.params.userId) throw new HttpError(404, 'No such student');
-    const userId = new ObjectId(req.params.userId);
+    const userId = objectId(req.params.userId, 'student');
     const m = await members.findOne({ classId: c._id, userId, role: 'student' });
     const u = m && await users.findOne({ _id: userId }, { projection: { displayName: 1, email: 1, progress: 1, lastSeenAt: 1 } });
     if (!u) throw new HttpError(404, 'No such student in this class');
@@ -240,8 +234,7 @@ export function classesRouter({ db }) {
     const { c, u } = await studentOf(req);
     const visible = await visibleIn(c);
     const wid = req.params.workbookId;
-    if (!ObjectId.isValid(wid) || String(new ObjectId(wid)) !== wid) throw new HttpError(404, 'No such work');
-    const w = await db.collection('workbooks').findOne({ _id: new ObjectId(wid), ownerId: u._id, deletedAt: null, exerciseId: { $type: 'string' } });
+    const w = await db.collection('workbooks').findOne({ _id: objectId(wid, 'work'), ownerId: u._id, deletedAt: null, exerciseId: { $type: 'string' } });
     if (!w || !visible(w.exerciseId)) throw new HttpError(404, 'No such work');
     res.json({ workbook: JSON.parse(w.content), savedAt: w.updatedAt.toISOString() });
   }));

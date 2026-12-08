@@ -8,6 +8,7 @@
 import {
   add, wire, proof, goalProof, richProof, diagram, circuit, leaf, split, withExercise,
   DiagramDocument, NT, derivedDiagram,
+  num,
 } from '../demo-kit.mjs';
 import * as K from '../../js/core/KnownGates.js';
 
@@ -19,8 +20,6 @@ const statBoxEffect = d => {
   const e = add(d, NT.EFFECT, 200, 120, { label: 'π' });
   wire(d, s, 0, f, 0); wire(d, f, 0, e, 0);
 };
-/** A number node: a label that reads as a number (2, 0, 1/√2) is that number. */
-const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
 /** A box with a concrete matrix (e.g. X), drawn as a PQP box. */
 const gate = (d, label, tensor, x, y) => add(d, NT.MORPHISM, x, y, { label, tensor });
 /** Two boxes on two wires; `lift` raises the right-hand column. */

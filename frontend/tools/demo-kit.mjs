@@ -32,6 +32,24 @@ export const scalar = (doc, value, label, x = 340, y = 520) =>
   add(doc, NT.SCALAR, x, y, { label, tensor: new Tensor(1, 1, [[value, 0]]) });
 export const R2 = Math.SQRT1_2;
 
+/* Little pieces the chapters draw with */
+/** A doubled (thick) node: PQP's f̂ = f̄ ⊗ f. */
+export const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
+/** A white dot whose legs are each quantum ('q', thick) or classical ('c', thin). */
+export const dot = (d, x, y, ins, outs) => {
+  const n = add(d, NT.DOT, x, y, { i: ins.length, o: outs.length });
+  n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
+  return n;
+};
+/** ⏚ */
+export const disc = (d, x, y) => add(d, NT.DISCARD, x, y);
+/** A plain wire piece (an input or output leg). */
+export const inWire = (d, x, y) => add(d, NT.IDENTITY, x, y);
+/** A number. */
+export const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
+/** A matrix from rows of numbers or [re, im] pairs. */
+export const mat = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
+
 export function circuit(name, n, cells, inputs) {
   const c = DocumentStore.add(new CircuitDocument(name, n));
   // All the cells in one edit: the editor drops empty steps after every edit, so cells placed one by one

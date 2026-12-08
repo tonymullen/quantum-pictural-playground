@@ -14,7 +14,7 @@ import { withInk, LIGHT_INK, DARK_INK } from '../editors/DiagramEditor/Ink.js';
 import { drawSigma } from '../editors/DiagramEditor/DiagramCanvas.js';
 import { orient } from '../core/FlowDirection.js';
 import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, wireKinds } from '../core/CircuitGates.js';
-import { niceMatrix, niceComplex, nicePhase, phaseDegrees } from '../core/NiceNumbers.js';
+import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../core/NiceNumbers.js';
 import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
 import { textToLatex } from './TikzContext.js';
@@ -28,8 +28,7 @@ export const THEMES = {
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 const sub = n => String(n).split('').map(d => SUB[+d]).join('');
 const slug = s => (String(s || 'export').normalize('NFKD').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'export').toLowerCase();
-const phaseColour = z => `hsl(${(((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360).toFixed(0)}, 80%, 50%)`;
-const pct = p => (p < 1e-12 ? '0' : p > 1 - 1e-12 ? '100%' : `${(100 * p).toFixed(p < 0.01 ? 2 : 1)}%`);
+const phaseColour = z => `hsl(${phaseDegrees(z).toFixed(0)}, 80%, 50%)`;
 
 /* ------------------------------------------------------------------ */
 /* Diagrams                                                            */
@@ -498,7 +497,7 @@ export function matrixSource(M, rowLabels, colLabels, { title = 'Matrix', view =
         const z = M.get(i, j), cx = x0 + j * cellW + cellW / 2, cy = y0 + i * cellH + cellH / 2;
         if (colour) {
           const m = C.abs(z) / max;
-          const hue = (((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360).toFixed(0);
+          const hue = phaseDegrees(z).toFixed(0);
           ctx.fillStyle = m < 1e-9 ? theme.track : `hsl(${hue}, 80%, ${(theme.key === 'dark' ? 12 + 48 * Math.sqrt(m) : 92 - 47 * Math.sqrt(m)).toFixed(0)}%)`;
           ctx.fillRect(x0 + j * cellW + 1, y0 + i * cellH + 1, cellW - 2, cellH - 2);
         } else {

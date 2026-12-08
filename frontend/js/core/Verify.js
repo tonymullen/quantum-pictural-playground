@@ -82,21 +82,14 @@ function _scalarStr(s) {
  * Build a pedagogical hint about why two tensors differ.
  */
 function _buildHint(a, b, tol) {
-  // Size mismatch
-  if (a.rows !== b.rows || a.cols !== b.cols) {
-    return `Dimension mismatch: ${a.rows}×${a.cols} vs ${b.rows}×${b.cols}. `
-         + `Check that both sides have the same number of open wires.`;
-  }
-
-  // Find first disagreeing entry
+  // (verify() has already returned on a shape mismatch.) Find the first disagreeing entry
   for (let i = 0; i < a.rows; i++) {
     for (let j = 0; j < a.cols; j++) {
       const va = a.get(i, j), vb = b.get(i, j);
       if (!C.eq(va, vb, tol)) {
-        // Express in computational basis
-        const bra = a.cols > 1 ? _basisLabel(j, Math.log2(a.cols)) : '';
-        const ket = _basisLabel(i, Math.log2(a.rows));
-        const braket = a.cols > 1 ? `⟨${bra}|M|${ket}⟩` : `⟨${ket}|ψ⟩`;
+        // In the computational basis: entry (i, j) is ⟨i|M|j⟩ (row i, column j)
+        const row = _basisLabel(i, Math.log2(a.rows)), col = _basisLabel(j, Math.log2(a.cols));
+        const braket = a.cols === 1 ? `⟨${row}|ψ⟩` : a.rows === 1 ? `⟨φ|${col}⟩` : `⟨${row}|M|${col}⟩`;
         return `Disagreement at ${braket}: `
              + `diagram gives ${C.str(va)}, expression gives ${C.str(vb)}.`;
       }
@@ -131,4 +124,3 @@ export function verifyStatusDisplay(result) {
   }
 }
 
-export default { verify, verifyStatusDisplay };

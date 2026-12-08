@@ -255,7 +255,7 @@ function _pull(doc, align) {
   if (!plan.changed) return report;
   const pos = e => {
     const n = doc.nodes.get(e.nodeId);
-    return e.dir === 'in' ? n.getInputPort(e.port) : n.getOutputPort(e.port);
+    return n.port(e.dir, e.port);
   };
   // Remember where every end and thickness is before anything is removed
   const work = plan.strings.map(st => ({
@@ -475,7 +475,7 @@ function _paths(doc) {
   const out = [];
   for (const st of strings(doc)) {
     const pts = [], beads = [], wiring = [], wires = [];
-    const portPt = (id, dir, port) => { const n = doc.nodes.get(id); return dir === 'in' ? n.getInputPort(port) : n.getOutputPort(port); };
+    const portPt = (id, dir, port) => doc.nodes.get(id).port(dir, port);
     const e0 = st.ends[0], e1 = st.ends[1];
     pts.push(portPt(e0.nodeId, e0.dir, e0.port));
     // An open end on a wiring node (a diagram input/output on a cup, cap or plain wire):

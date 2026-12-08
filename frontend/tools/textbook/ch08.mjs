@@ -15,6 +15,7 @@
 import {
   add, wire, proof, richProof, rewriteProof, diagram, circuit, leaf, split, withExercise, NT, Tensor,
   DocumentStore, ProofDocument, derivedDiagram,
+  T, dot, num, R2,
 } from '../demo-kit.mjs';
 import { dephasingDilation, fuseEnvironment, nodesOf } from './ch06.mjs';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
@@ -22,14 +23,6 @@ import * as KG from '../../js/core/KnownGates.js';
 
 /* ---------------- Pieces of the doubled picture ---------------- */
 
-/** A white dot; ins/outs list its legs, 'q' thick (quantum) or 'c' thin (classical). */
-const dot = (d, x, y, ins, outs) => {
-  const n = add(d, NT.DOT, x, y, { i: ins.length, o: outs.length });
-  n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
-  return n;
-};
-/** A doubled (thick) piece. */
-const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
 /** A general (not necessarily pure) quantum process box, legs thin or thick. */
 const proc = (d, type, x, y, label, ins, outs) => {
   const n = add(d, type, x, y, { label, i: ins.length, o: outs.length });
@@ -37,7 +30,6 @@ const proc = (d, type, x, y, label, ins, outs) => {
   n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
   return n;
 };
-const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
 const thin = (d, x, y) => add(d, NT.IDENTITY, x, y);
 const thick = (d, x, y) => T(d, NT.IDENTITY, x, y);
 const discard = (d, x, y) => add(d, NT.DISCARD, x, y);
@@ -762,7 +754,6 @@ exercises.push({
 });
 
 // A "copy" for the basis {|0⟩, |+⟩}, which is not orthogonal: C|0⟩ = |00⟩, C|+⟩ = |++⟩ (so C|1⟩ = √2|++⟩ − |00⟩).
-const R2 = Math.SQRT1_2;
 const FAKE_COPY = Tensor.fromRows([[[1, 0], [R2 - 1, 0]], [[0, 0], [R2, 0]], [[0, 0], [R2, 0]], [[0, 0], [R2, 0]]]);
 const fakeCopy = (d, x, y) => add(d, NT.MORPHISM, x, y, { label: 'C', i: 1, o: 2, tensor: FAKE_COPY });
 

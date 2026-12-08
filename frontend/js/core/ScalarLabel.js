@@ -68,7 +68,7 @@ export function parseScalarLabel(label) {
     if (ch === 'i') { i++; return C.I; }
     if (ch === 'π') { i++; return C.real(Math.PI); }
     if (ch === 'e') { i++; return C.real(Math.E); }
-    if (ch === '√') { i++; return csqrt(atom()); }
+    if (ch === '√') { i++; return C.sqrt(atom()); }
     if (ch === '(' || ch === '{') {
       const close = ch === '(' ? ')' : '}';
       i++;
@@ -92,11 +92,6 @@ export function parseScalarLabel(label) {
 
 /** Round off floating-point dust (so e^(iπ) is −1, not −1 + 1.2e−16 i). */
 const clean = x => (Math.abs(x) < 1e-12 ? 0 : Math.abs(x - Math.round(x)) < 1e-12 ? Math.round(x) : x);
-
-function csqrt(z) {
-  const r = C.abs(z), t = C.arg(z) / 2;
-  return [Math.sqrt(r) * Math.cos(t), Math.sqrt(r) * Math.sin(t)];
-}
 
 function cpow(z, w) {
   if (C.isZero(z)) return C.isZero(w) ? C.ONE : C.ZERO;

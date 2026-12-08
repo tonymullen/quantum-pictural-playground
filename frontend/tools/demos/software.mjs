@@ -3,9 +3,13 @@
  * The textbook's own demos and exercises are in ../textbook/.
  */
 import {
-  add, wire, scalar, R2, circuit, proof, leaf, split,
-  DocumentStore, DiagramDocument, NT, derivedDiagram, pullTautChecked,
+  add, wire, scalar, R2, circuit, proof, leaf, split, copyInto,
+  DocumentStore, DiagramDocument, ProofDocument, NT, derivedDiagram, pullTautChecked,
 } from '../demo-kit.mjs';
+import { rulesFor, applyRewrite, setProofLookup } from '../../js/editors/DiagramEditor/Rewrites.js';
+import { applyEquation, equationsOf } from '../../js/editors/EquationEditor/ProofLogic.js';
+import { foldRegion, unfoldBox, isFolded } from '../../js/editors/DiagramEditor/Fold.js';
+import { insertSnake } from '../../js/editors/DiagramEditor/PullTaut.js';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
 
 export const DEMOS = [];
@@ -133,14 +137,14 @@ DEMOS.push({
     const cup1 = new DiagramDocument('cup');
     { const cup = add(cup1, NT.CUP, 180, 260), f = add(cup1, NT.MORPHISM, 168, 160, { label: 'f' }); wire(cup1, cup, 0, f, 0); }
     const pCup = proof('A box round a cup', [
-      { build: d => { const c = DiagramDocument.copyOf(cup1); d.nodes = c.nodes; d.wires = c.wires; } },
+      { build: copyInto(cup1) },
       { build: slidThen(cup1, lbl('f')), relation: '=', note: 'slide (Prop. 4.30)' },
     ]);
 
     const cap1 = new DiagramDocument('cap');
     { const cap = add(cap1, NT.CAP, 180, 120), f = add(cap1, NT.MORPHISM, 168, 220, { label: 'f' }); wire(cap1, f, 0, cap, 0); }
     proof('A box round a cap', [
-      { build: d => { const c = DiagramDocument.copyOf(cap1); d.nodes = c.nodes; d.wires = c.wires; } },
+      { build: copyInto(cap1) },
       { build: slidThen(cap1, lbl('f')), relation: '=', note: 'slide (Prop. 4.30)' },
     ]);
 
@@ -157,9 +161,9 @@ DEMOS.push({
     const n1 = DiagramDocument.copyOf(n0); slidThen(n0, lbl('a'))(n1);
     const n2 = DiagramDocument.copyOf(n1); slidThen(n1, lbl('c'))(n2);
     proof('The necklace', [
-      { build: d => { const c = DiagramDocument.copyOf(n0); d.nodes = c.nodes; d.wires = c.wires; } },
-      { build: d => { const c = DiagramDocument.copyOf(n1); d.nodes = c.nodes; d.wires = c.wires; }, relation: '=', note: 'slide a round the cap' },
-      { build: d => { const c = DiagramDocument.copyOf(n2); d.nodes = c.nodes; d.wires = c.wires; }, relation: '=', note: 'slide c round the cup' },
+      { build: copyInto(n0) },
+      { build: copyInto(n1), relation: '=', note: 'slide a round the cap' },
+      { build: copyInto(n2), relation: '=', note: 'slide c round the cup' },
       // The strand runs backwards through aᵀ b cᵀ, so the straight wire is (aᵀ b cᵀ)ᵀ = c bᵀ a:
       // a first (bottom), then bᵀ, then c
       { relation: '=', note: 'yank the snake straight: (aᵀ b cᵀ)ᵀ = c bᵀ a', build: d => {
@@ -191,7 +195,6 @@ DEMOS.push({
       if (!r.ok) throw new Error(`pull taut failed: ${r.why}`);
       d.nodes = c.nodes; d.wires = c.wires;
     };
-    const copyInto = src => d => { const c = DiagramDocument.copyOf(src); d.nodes = c.nodes; d.wires = c.wires; };
     const pull = (name, src, note = 'pull taut (yanking)') =>
       proof(name, [{ build: copyInto(src) }, { build: taut(src), relation: '=', note }]);
 
@@ -407,14 +410,7 @@ DEMOS.push({
   },
 });
 
-/* ---------------- Kinds of proof ---------------- */
-
-import ProofDocument from '../../js/editors/EquationEditor/ProofDocument.js';
-import { rulesFor, applyRewrite, setProofLookup } from '../../js/editors/DiagramEditor/Rewrites.js';
-import { applyEquation, equationsOf } from '../../js/editors/EquationEditor/ProofLogic.js';
-import { foldRegion, unfoldBox, isFolded } from '../../js/editors/DiagramEditor/Fold.js';
-import { insertSnake } from '../../js/editors/DiagramEditor/PullTaut.js';
-import DiagramWire from '../../js/editors/DiagramEditor/DiagramWire.js';
+/* ---------------- Channels ---------------- */
 
 DEMOS.push({
   id: 'stinespring',
@@ -454,6 +450,8 @@ DEMOS.push({
         leaf('Diagram Editor', { docId: s.id, orientation: 'pqp', view: { fitted: true } })));
   },
 });
+
+/* ---------------- Kinds of proof ---------------- */
 
 DEMOS.push({
   id: 'kinds-of-proof',

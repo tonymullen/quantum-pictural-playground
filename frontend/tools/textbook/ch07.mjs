@@ -11,20 +11,12 @@
  */
 import {
   add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT, DocumentStore, derivedDiagram,
+  T, dot, num,
 } from '../demo-kit.mjs';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
 
 /* ---------------- Little diagrams ---------------- */
 
-/** A thick (doubled) node. */
-const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
-/** A white dot; legs 'q' (thick, quantum) or 'c' (thin, classical). */
-const dot = (d, x, y, ins, outs) => {
-  const n = add(d, NT.DOT, x, y, { i: ins.length, o: outs.length });
-  n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
-  return n;
-};
-const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
 const qWire = (d, x, y) => T(d, NT.IDENTITY, x, y);
 /** A demo proof checked for every basis value of `vars` (demo-kit's proof() has no forAll). */
 const proofForAll = (name, vars, steps) => {

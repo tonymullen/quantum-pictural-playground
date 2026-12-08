@@ -151,6 +151,11 @@ log('\n=== F3: Shape mismatch (cup formula vs cap diagram) ===');
       'Hint mentions shape mismatch');
     log(`  hint: ${v.hint}`, 'info');
   }
+  // The first disagreeing entry is named as Dirac writes it: row i, column j is ⟨i|M|j⟩
+  const m = r => Tensor.fromRows(r);
+  assert(/⟨0\|M\|1⟩/.test(verify(m([[1, 0], [0, 1]]), m([[1, 5], [0, 1]])).hint), 'A mismatch in row 0, column 1 is at ⟨0|M|1⟩ (not its transpose)');
+  assert(/⟨1\|ψ⟩/.test(verify(m([[1], [0]]), m([[1], [3]])).hint), '…in a state, at ⟨1|ψ⟩');
+  assert(/⟨φ\|1⟩/.test(verify(m([[1, 0]]), m([[1, 3]])).hint), '…in an effect, at ⟨φ|1⟩');
 }
 
 // --- F4: Example generates exactly, no scalar ---

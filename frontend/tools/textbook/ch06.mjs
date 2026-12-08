@@ -10,14 +10,13 @@
  */
 import {
   add, wire, proof, richProof, rewriteProof, diagram, circuit, leaf, split, withExercise, DocumentStore, NT, Tensor, derivedDiagram,
+  T, mat, disc,
 } from '../demo-kit.mjs';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
 import * as KG from '../../js/core/KnownGates.js';
 
 /* ---------------- Little diagrams ---------------- */
 
-/** A doubled (thick) node. */
-const T = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
 /** A general quantum map Φ: a thick box whose legs are each quantum ('q') or classical ('c'). */
 const proc = (d, x, y, label, ins, outs) => {
   const n = add(d, NT.MORPHISM, x, y, { label, i: ins.length, o: outs.length });
@@ -31,9 +30,7 @@ const procState = (d, x, y, label, n = 1) => {
   s.thick = true; s.process = true; s.legThick = { in: [], out: Array(n).fill(true) };
   return s;
 };
-const disc = (d, x, y) => add(d, NT.DISCARD, x, y);
 const thickWire = (d, x = 200, y = 220) => T(d, NT.IDENTITY, x, y);
-const mat = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
 
 /** Û with its output discarded, on an input wire (Thm 6.56, 1). */
 const discardedBox = (label, tensor) => d => {

@@ -84,12 +84,18 @@ test('save, list, load, overwrite, delete', async () => {
   const list = await alice('GET', '/api/workbooks');
   assert.equal(list.body.length, 1);
   assert.equal(list.body[0].name, demo.name);
-  assert.deepEqual(list.body[0].summary, { circuits: 1, diagrams: 0, proofs: 1 }, 'summary recomputed by the server');
+  assert.deepEqual(list.body[0].summary, { circuits: 1, diagrams: 0, proofs: 1, sums: 0 }, 'summary recomputed by the server');
   assert.equal(list.body[0].content, undefined, 'listings carry no content');
   assert.equal(list.body[0].exerciseId, null, 'not an exercise');
   const ex = await alice('POST', '/api/workbooks', { workbook: { ...demo, name: '3.5 (my work)', exercise: { id: 'pqp03-ex05', number: '3.5' } } });
   assert.equal((await alice('GET', '/api/workbooks')).body.find(w => w.id === ex.body.id).exerciseId, 'pqp03-ex05', 'an exercise copy says which exercise it is');
   await alice('DELETE', `/api/workbooks/${ex.body.id}`);
+  // a workbook with a mix (a sum document, from the Mix & Superpose Editor) saves too, and is counted
+  const mix = { kind: 'sum', id: 'sum-0', data: { name: 'Mix', mode: 'mix', terms: [], params: {}, record: false } };
+  const withMix = await alice('POST', '/api/workbooks', { workbook: { ...demo, name: 'With a mix', documents: [...demo.documents, mix] } });
+  assert.equal(withMix.status, 201, 'a workbook with a mix is a workbook');
+  assert.equal((await alice('GET', '/api/workbooks')).body.find(w => w.id === withMix.body.id).summary.sums, 1, 'its mix is counted');
+  await alice('DELETE', `/api/workbooks/${withMix.body.id}`);
 
   const loaded = await alice('GET', `/api/workbooks/${id}`);
   assert.deepEqual(loaded.body.workbook, demo, 'the workbook comes back exactly as saved');

@@ -12,7 +12,6 @@
  */
 import Config from './Config.js';
 import diagramToIR from './DiagramToIR.js';
-import contractIR from './ContractIR.js';
 import diagramToDirac from './DiagramToDirac.js';
 import { verify, verifyStatusDisplay } from './Verify.js';
 import parseDirac, { ParseError } from './DiracParser.js';
@@ -40,7 +39,6 @@ export default class SyncController {
     this.diracGenerated = false;  // true if current text was auto-generated
     this.state = 'unavailable';
     this.lastVerifyResult = null;
-    this.lastIR = null;
 
     /** @type {Set<Function>} */
     this._listeners = new Set();
@@ -72,16 +70,6 @@ export default class SyncController {
   onStateChange(fn) { this._listeners.add(fn); }
   offStateChange(fn) { this._listeners.delete(fn); }
   _notify() { for (const fn of this._listeners) fn(this); }
-
-  /** Switch to a different diagram document. */
-  setDocument(doc) {
-    this.doc.offChange(this._onDocChange);
-    this.doc = doc;
-    this.doc.onChange(this._onDocChange);
-    this.state = 'unavailable';
-    this.lastVerifyResult = null;
-    this._notify();
-  }
 
   /** Called when the diagram side changes. */
   _onDiagramChanged() {
@@ -121,7 +109,6 @@ export default class SyncController {
 
     // Build IR from diagram
     const ir = docToIR(this.doc);
-    this.lastIR = ir;
 
     if (!ir.isValid) {
       this.state = 'unavailable';
@@ -149,8 +136,6 @@ export default class SyncController {
       this._notify();
       return;
     }
-
-    this.lastDiagramTensor = diagTensor;
 
     if (!this.diracLatex) {
       this.state = 'unavailable';
@@ -226,7 +211,6 @@ export default class SyncController {
       this.state = state;
       this.lastVerifyResult = { status: state === 'synced' ? 'equivalent' : state, hint, ...extra };
     };
-    this.lastDiagramTensor = null;
     if (!this.diracLatex) {
       set('unavailable', 'Enter a Dirac expression to verify against the diagram, or click Generate');
       return;
@@ -293,9 +277,6 @@ export default class SyncController {
   generateDirac() {
     const result = typeof this.doc.generateDirac === 'function'
       ? this.doc.generateDirac() : diagramToDirac(this.doc);
-    this.lastGenerateResult = result;
-    if (result.tensor) this.lastDiagramTensor = result.tensor;
-    this.lastIR = result.ir;
     return result;
   }
 

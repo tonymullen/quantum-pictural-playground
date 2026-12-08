@@ -26,7 +26,7 @@
  */
 import express from 'express';
 import { ObjectId } from 'mongodb';
-import { HttpError } from './auth.js';
+import { HttpError, objectId, wrap } from './http.js';
 import { validateWorkbook } from './workbooks.js';
 
 /** The exercise id of an assignment: what progress and saved work are keyed by. */
@@ -38,10 +38,7 @@ export const assignmentOfExercise = id => { const m = ASSIGNMENT_EXERCISE.exec(i
 /** Fields of the author's exercise that a student's copy does not carry. */
 const AUTHOR_ONLY = ['draft', 'starter', 'assigned', 'book', 'chapter'];
 
-const oid = (id, what = 'assignment') => {
-  if (typeof id !== 'string' || !ObjectId.isValid(id) || String(new ObjectId(id)) !== id) throw new HttpError(404, `No such ${what}`);
-  return new ObjectId(id);
-};
+const oid = (id, what = 'assignment') => objectId(id, what);
 
 export const assignmentSummary = a => ({
   id: String(a._id), classId: String(a.classId), exerciseId: exerciseIdOf(a._id), number: a.number,
@@ -72,7 +69,6 @@ function starterOf(wb, { id, number, className }) {
 export function assignmentsRouter({ db }) {
   const col = db.collection('assignments'), classes = db.collection('classes'), members = db.collection('memberships');
   const r = express.Router();
-  const wrap = fn => (req, res, next) => fn(req, res).catch(next);
 
   /** The class and my role in it (404 if I am not in it; 403 if I must be its instructor and am not). */
   async function classFor(req, classId, instructor) {

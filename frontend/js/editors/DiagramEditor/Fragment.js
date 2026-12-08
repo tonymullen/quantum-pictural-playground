@@ -20,13 +20,11 @@ let _clipboard = null;
 export const Clipboard = {
   get() { return _clipboard; },
   set(frag) { _clipboard = frag; },
-  clear() { _clipboard = null; },
 };
 
 /** Spiders: legs interchangeable, so a lone spider can take any leg counts. */
 const RESIZABLE = new Set(['z-spider', 'x-spider', 'dot']);
 
-const portPos = (n, dir, i) => (dir === 'in' ? n.getInputPort(i) : n.getOutputPort(i));
 const planar = (a, b) => (a.x - b.x) || (a.y - b.y) || (a.order - b.order) || (a.port - b.port);
 
 /**
@@ -48,7 +46,7 @@ export function regionBoundary(doc, ids) {
         const wire = doc.wireOnPort(id, dir, i);
         const other = wire && (dir === 'in' ? wire.fromNodeId : wire.toNodeId);
         if (wire && set.has(other)) continue;            // internal
-        const p = portPos(n, dir, i);
+        const p = n.port(dir, i);
         legs[dir].push({ nodeId: id, dir, port: i, thick: n.portIsThick(dir, i), wire: wire || null,
           x: p.x, y: p.y, order: order.get(id) });
       }
@@ -191,7 +189,7 @@ export function plugCandidates(doc, movingIds, radius) {
   for (const n of doc.nodes.values())
     for (const dir of ['in', 'out'])
       for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++)
-        if (!doc.wireOnPort(n.id, dir, i)) free.push({ n, dir, port: i, p: portPos(n, dir, i), thick: n.portIsThick(dir, i) });
+        if (!doc.wireOnPort(n.id, dir, i)) free.push({ n, dir, port: i, p: n.port(dir, i), thick: n.portIsThick(dir, i) });
   const pairs = [];
   for (const a of free) {
     if (!moving.has(a.n.id)) continue;

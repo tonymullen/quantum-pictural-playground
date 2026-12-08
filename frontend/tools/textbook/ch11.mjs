@@ -18,11 +18,11 @@
  */
 import {
   add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT, DiagramDocument, derivedDiagram,
+  num,
 } from '../demo-kit.mjs';
 
 /* ---------------- Little diagrams ---------------- */
 
-const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
 const thick = (d, type, x, y, o = {}) => { const n = add(d, type, x, y, o); n.thick = true; return n; };
 /** A white dot that measures: a thick (quantum) leg in, a thin (classical) leg out. */
 const measure = (d, x, y) => { const n = add(d, NT.DOT, x, y, { i: 1, o: 1 }); n.legThick = { in: [true], out: [false] }; return n; };

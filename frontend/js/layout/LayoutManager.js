@@ -236,13 +236,6 @@ export default class LayoutManager {
     for (const a of this.areas.values()) a.closeTransient();
   }
 
-  _createLeaf(editorType) {
-    const a = new EditorArea(editorType, this);
-    this.areas.set(a.id, a);
-    this.tree = { type: 'leaf', areaId: a.id, area: a };
-    this.render();
-  }
-
   _findNode(n, id) {
     if (!n) return null;
     if (n.type === 'leaf') return n.areaId === id ? n : null;

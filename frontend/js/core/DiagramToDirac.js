@@ -10,7 +10,6 @@
  * Returns { latex (parseable), info (display-only), category, reason, tensor, ir }.
  */
 import C from './Complex.js';
-import Config from './Config.js';
 import diagramToIR from './DiagramToIR.js';
 import contractIR from './ContractIR.js';
 import classify from './Classify.js';

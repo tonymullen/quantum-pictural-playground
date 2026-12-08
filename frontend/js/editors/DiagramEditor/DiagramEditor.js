@@ -13,7 +13,6 @@ import { rulesFor } from './Rewrites.js';
 import { isFolded } from './Fold.js';
 import { NODE_TYPES } from './DiagramNode.js';
 import DocumentStore from '../DocumentStore.js';
-import DiagramDocument from './DiagramDocument.js';
 import { renderSumPicture } from './SumPicture.js';
 import { ORIENTATIONS, firstWireSide, tensorOrderLabels } from '../../core/FlowDirection.js';
 import { TENSOR_ORDERS } from '../../core/IR.js';
@@ -443,7 +442,7 @@ export default class DiagramEditor {
     }
     if (locked) {
       this.inspector.hidden = !sel.length;
-      const what = n ? `${n.type.label}${n.label ? ` ${n.label}` : ''}${n.phase && !n.phase.isZero() && !n.label ? ` (${n.phase})` : ''}` : `${sel.length} nodes selected`;
+      const what = n ? `${n.type.label}${n.label ? ` ${n.label}` : ''}` : `${sel.length} nodes selected`;
       this.inspType.textContent = `${what} · generated from the circuit: edit the circuit to change it`;
       return;
     }

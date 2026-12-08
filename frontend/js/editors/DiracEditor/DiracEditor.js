@@ -14,6 +14,7 @@
  * goes in the editor; either is checked against the diagram.
  */
 import DocumentStore from '../DocumentStore.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import SyncController from '../../core/SyncController.js';
 import Highlight from '../../core/Highlight.js';
 import { tensorOrderLabels } from '../../core/FlowDirection.js';
@@ -150,28 +151,7 @@ export default class DiracEditor {
 
   _refreshDocSelect() {
     const prev = this.docSelectEl.value;
-    this.docSelectEl.innerHTML = '';
-    const noneOpt = document.createElement('option');
-    noneOpt.value = ''; noneOpt.textContent = '(none)';
-    this.docSelectEl.appendChild(noneOpt);
-    // Grouped: circuits first, then diagrams (generated ones say so)
-    const groups = [
-      ['Circuits', DocumentStore.list('circuit')],
-      ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
-      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)],
-    ];
-    for (const [label, docs] of groups) {
-      if (!docs.length) continue;
-      const group = document.createElement('optgroup');
-      group.label = label;
-      for (const d of docs) {
-        const opt = document.createElement('option');
-        opt.value = d.id; opt.textContent = DocumentStore.displayName(d);
-        group.appendChild(opt);
-      }
-      this.docSelectEl.appendChild(group);
-    }
-    this.docSelectEl.value = this.linkedDocId || prev || '';
+    fillDocSelect(this.docSelectEl, this.linkedDocId || prev, { sums: false });
   }
 
   _onDocSelectChange() {

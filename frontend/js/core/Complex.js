@@ -10,7 +10,6 @@ const Complex = {
   // Construction
   of:   (re, im = 0) => [re, im],
   real: r => [r, 0],
-  imag: i => [0, i],
   phase: theta => [Math.cos(theta), Math.sin(theta)],
 
   // Constants
@@ -36,6 +35,8 @@ const Complex = {
   abs2: ([a, b]) => a * a + b * b,
   abs:  z => Math.sqrt(Complex.abs2(z)),
   arg:  ([a, b]) => Math.atan2(b, a),
+  /** The principal square root (exact for real squares: √4 = 2, √−4 = 2i). */
+  sqrt: ([a, b]) => { const r = Math.hypot(a, b); return [Math.sqrt((r + a) / 2), (b < 0 ? -1 : 1) * Math.sqrt(Math.max(0, (r - a) / 2))]; },
 
   // Comparison
   eq: (a, b, tol = 1e-10) => Math.abs(a[0] - b[0]) < tol &&

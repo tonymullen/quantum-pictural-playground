@@ -173,8 +173,6 @@ export default class DiagramCanvas {
     return node;
   }
 
-  clearAll() { this.doc.pushUndo(); this.nodes.clear(); this.wires = []; this._commit(); }
-
   deleteSelected() {
     if (this._locked()) return null;
     if (this.selectedPort) {
@@ -293,13 +291,13 @@ export default class DiagramCanvas {
     // a state or effect bent round its cup or cap is a rewrite (checked, and named in a proof)
     if (opt.bend) {
       this._deselectAll(); node.selected = true;
-      const before = this._copyOf(this.doc);
+      const before = this.doc.cloneKeepingIds();
       const res = this.rewrite('bend');
       if (res && res.ok) this._animateRide(before, node.id, opt);
       return res && res.ok ? node : null;
     }
     if (this._locked() || this._foldedLegs(node)) return null;
-    const before = this._copyOf(this.doc);
+    const before = this.doc.cloneKeepingIds();
     const op = { op: 'slide', node: this._posOf(node.id), opt: this.doc.slideOptions(node).findIndex(o => o.via === opt.via && o.side === opt.side) };
     this.doc.pushUndo();
     const moved = this.doc.slide(node, opt);
@@ -408,14 +406,6 @@ export default class DiagramCanvas {
     }
     if (mover) alpha(cross, () => mover.draw(ctx));
     for (const [n, q] of saved) { n.x = q.x; n.y = q.y; }
-  }
-
-  /** A copy of a diagram with the same ids (for animating from it). */
-  _copyOf(doc) {
-    const c = new DiagramDocument('copy');
-    c._restore(doc._snapshot());
-    c.tensorOrder = doc.tensorOrder; c.sumIndices = [...(doc.sumIndices || [])];
-    return c;
   }
 
   _stopAnimation() {
@@ -1019,7 +1009,7 @@ export default class DiagramCanvas {
     return { x: this.panX + p.x * this.zoom, y: this.panY + p.y * this.zoom };
   }
 
-  _portPos(node, dir, i) { return dir === 'in' ? node.getInputPort(i) : node.getOutputPort(i); }
+  _portPos(node, dir, i) { return node.port(dir, i); }
 
   /** A node whose inner core contains the point (that press means "the node"). */
   _nodeCoreAt(wx, wy) {
@@ -1089,11 +1079,7 @@ export default class DiagramCanvas {
   }
 
   /** The wire attached to a port, if any. */
-  _wireOnPort({ nodeId, dir, port }) {
-    return this.wires.find(w => dir === 'out'
-      ? (w.fromNodeId === nodeId && w.fromPort === port)
-      : (w.toNodeId === nodeId && w.toPort === port)) || null;
-  }
+  _wireOnPort({ nodeId, dir, port }) { return this.doc.wireOnPort(nodeId, dir, port); }
 
   /**
    * Where a wire being dragged from `anchor` would land at (wx, wy).

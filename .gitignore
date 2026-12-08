@@ -1,3 +1,5 @@
 node_modules/
 .env
 .DS_Store
+# a one-chapter demo build (build-demos.mjs --only N) leaves its own index
+frontend/demos/index-ch*.json

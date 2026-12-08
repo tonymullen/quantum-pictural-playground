@@ -56,6 +56,7 @@ import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, wireKinds } from '../../co
 import Highlight from '../../core/Highlight.js';
 import { bookmarkName } from '../Subject.js';
 import { exportButton } from '../../export/ExportHub.js';
+import { toast } from '../../ui/Toast.js';
 import { circuitSource } from '../../export/Sources.js';
 
 const PALETTE = [
@@ -1280,13 +1281,7 @@ export default class CircuitEditor {
     else if ((e.key === 'z' && mod && e.shiftKey) || (e.key === 'y' && mod)) { e.preventDefault(); if (!this.doc.redo()) this._toast('Nothing to redo'); }
   }
 
-  _toast(msg) {
-    const el = document.createElement('div');
-    el.className = 'circuit-toast';
-    el.textContent = msg;
-    this.el.appendChild(el);
-    setTimeout(() => el.remove(), 1800);
-  }
+  _toast(msg) { toast(this.el, msg); }
 
   /** The circuit wraps to the panel's width: lay it out again when that changes. */
   onResize() {

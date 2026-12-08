@@ -1,7 +1,7 @@
 # Tentative to-do list
 
 Ideas we've agreed are worth doing at some point but haven't scheduled. Nothing here is committed to.
-Software the textbook chapters need is planned separately, in [curriculum-outline.md](curriculum-outline.md) §5–9.
+Software the textbook chapters still need is listed separately, in [textbook-gaps.md](textbook-gaps.md).
 
 ## Accessibility
 

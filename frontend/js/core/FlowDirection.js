@@ -31,20 +31,6 @@ export function portOffsets(radius) {
   return { inputYOffset: -(radius + 2), outputYOffset: radius + 2 };
 }
 
-/**
- * Labels for boundary markers.
- * @returns {{ inputLabel: string, outputLabel: string,
- *             inputSide: string, outputSide: string }}
- */
-export function boundaryLabels() {
-  if (FLOW === 'up') {
-    return { inputLabel: 'in', outputLabel: 'out',
-             inputSide: 'bottom', outputSide: 'top' };
-  }
-  return { inputLabel: 'in', outputLabel: 'out',
-           inputSide: 'top', outputSide: 'bottom' };
-}
-
 /* ------------------------------------------------------------------ */
 /* View orientations.
  *

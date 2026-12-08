@@ -113,7 +113,6 @@ function _symbolsOf(ir) {
   return out;
 }
 
-/** Contract a graph with symbols replaced by values from `values` (filled on demand). */
 /** Thrown when an assumption cannot apply (e.g. "unitary" on a box that is not square). */
 class AssumptionError extends Error {}
 
@@ -134,6 +133,7 @@ function _evaluate(ir, values, rand, assumptions) {
   return { tensor: total };
 }
 
+/** Contract a graph with symbols replaced by values from `values` (filled on demand). */
 function _contract(ir, values, rand, assumptions = {}, subst = null) {
   const saved = [];
   for (const n of ir.nodes.values()) {

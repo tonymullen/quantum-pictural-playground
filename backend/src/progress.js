@@ -30,6 +30,7 @@
  * everything it logs.
  */
 import express from 'express';
+import { HttpError, wrap } from './http.js';
 
 /** Exercise ids become field names under `progress`, so they are restricted to safe characters. */
 const EXERCISE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -37,9 +38,6 @@ const MAX_EVENTS = 200;
 const str = (s, n) => (typeof s === 'string' ? s.slice(0, n) : '');
 const count = (n, max) => (Number.isInteger(n) && n >= 0 && n <= max ? n : null);
 
-class HttpError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
-}
 
 /**
  * The exercise an event is about, or null. A starter opened from the book
@@ -105,7 +103,6 @@ export function publicEntry(e) {
 export function progressRouter({ db }) {
   const users = db.collection('users');
   const r = express.Router();
-  const wrap = fn => (req, res, next) => fn(req, res).catch(next);
 
   r.get('/', wrap(async (req, res) => {
     const u = await users.findOne({ _id: req.user._id }, { projection: { progress: 1 } });

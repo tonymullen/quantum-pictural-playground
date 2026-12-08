@@ -1,6 +1,6 @@
 # Curriculum outline: *Learning Quantum Picturalism with the Quantum Pictural Playground*
 
-A draft for review. Nothing here is built yet.
+The plan the textbook was built from (Chapters 3–13 are now written, in `frontend/textbook/`). Kept for its citation policy (§6) and decisions (§8). For what the app still lacks, see [textbook-gaps.md](textbook-gaps.md); for which features the book uses, [feature-coverage.md](feature-coverage.md).
 
 **Source text.** B. Coecke and A. Kissinger, *Picturing Quantum Processes: A First Course in Quantum Theory and Diagrammatic Reasoning* (Cambridge University Press, 2017). Below it is called **PQP**. **Edition cited: the author's PDF** (cs.ox.ac.uk/people/aleks.kissinger/PQP.pdf, 921 pp.), chosen because it is freely available. Section numbers here come from its outline.
 

@@ -8,6 +8,7 @@
  */
 import {
   add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT, Tensor,
+  mat, inWire, num,
 } from '../demo-kit.mjs';
 import * as KG from '../../js/core/KnownGates.js';
 import { daggerOfGdg, gdg } from './ch04.mjs';
@@ -17,10 +18,7 @@ const BELL = Tensor.mul(KG.CNOT, Tensor.kron(KG.H, Tensor.fromRows([[[1, 0], [0,
 
 /* ---------------- Little diagrams ---------------- */
 
-const mat = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
-const inWire = (d, x, y) => add(d, NT.IDENTITY, x, y);
 const boxOnWire = (label, tensor) => d => { const i = inWire(d, 200, 320), b = add(d, NT.MORPHISM, 200, 220, { label, tensor }); wire(d, i, 0, b, 0); };
-const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
 
 const M = mat([[1, 2], [[0, 3], 4]]);          // rows are outputs: ⟨1|M|0⟩ = 3i, ⟨0|M|1⟩ = 2, tr M = 5
 const N = mat([[0, 1], [1, 1]]);

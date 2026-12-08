@@ -16,15 +16,13 @@
 import {
   add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, copyInto,
   NT, Tensor, derivedDiagram,
+  mat, inWire, num,
 } from '../demo-kit.mjs';
 
 /* ---------------- Little pieces ---------------- */
 
-const mat = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
 const NOT = mat([[0, 1], [1, 0]]);            // f(x) = 1 − x
 const ONE = mat([[0, 0], [1, 1]]);            // f(x) = 1 for both x (rows are outputs)
-const num = (d, label, x, y) => add(d, NT.SCALAR, x, y, { label });
-const inWire = (d, x, y) => add(d, NT.IDENTITY, x, y);
 
 /** Group steps start…end of a circuit into one collapsed, labelled box (a stable id, no undo step). */
 function group(c, start, end, label, id) {

@@ -74,11 +74,7 @@ export default class DiagramNode {
     this.outputs = type.defOut;
     this.selected = false;
     this.radius = this._defaultRadius();
-    // Sync-system fields (optional, null by default)
-    this.phase = null;         // Phase instance: { num, den } rational π-multiple
-    this.tensor = null;        // Tensor instance: concrete complex matrix
-    this.symbolicForm = null;  // string: symbolic expression for the IR
-    this.provenance = null;    // string: opaque cross-highlighting tag
+    this.tensor = null;        // Tensor instance: a concrete matrix (else the label is a symbol)
     // Orientation (PQP's asymmetric shapes): v = reflected top↔bottom (adjoint †),
     // h = reflected left↔right (conjugate); both = rotated 180° (transpose ᵀ).
     this.flip = { v: false, h: false };
@@ -148,15 +144,6 @@ export default class DiagramNode {
 
   /** Boxes, states and effects have an orientation (f, fᵀ, f†, f̄); spiders etc. are symmetric. */
   isOrientable() { return ORIENTABLE.has(this.type.key); }
-
-  /**
-   * The node's symbol is "label + canonical shape": an adjoint or transpose
-   * swaps inputs and outputs, so a state drawn as the adjoint of an effect φ
-   * is the same symbol as the effect φ.
-   */
-  canonicalArity() {
-    return this.flip && this.flip.v ? { inputs: this.outputs, outputs: this.inputs } : { inputs: this.inputs, outputs: this.outputs };
-  }
 
   /** The node's label, upright on screen. */
   drawLabel(ctx) {
@@ -234,6 +221,8 @@ export default class DiagramNode {
    */
   getInputPort(index) { return this._portPos('in', index); }
   getOutputPort(index) { return this._portPos('out', index); }
+  /** Where port `index` on side `dir` ('in' | 'out') is. */
+  port(dir, index) { return this._portPos(dir, index); }
 
   _portPos(dir, index) {
     const side = this._side ? this._side[dir] : null;
@@ -394,15 +383,6 @@ export default class DiagramNode {
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     });
     ctx.closePath(); ctx.fill(); ctx.stroke();
-  }
-
-  _roundRect(ctx, x, y, w, h, rad) {
-    ctx.beginPath();
-    ctx.moveTo(x+rad,y); ctx.lineTo(x+w-rad,y);
-    ctx.quadraticCurveTo(x+w,y,x+w,y+rad); ctx.lineTo(x+w,y+h-rad);
-    ctx.quadraticCurveTo(x+w,y+h,x+w-rad,y+h); ctx.lineTo(x+rad,y+h);
-    ctx.quadraticCurveTo(x,y+h,x,y+h-rad); ctx.lineTo(x,y+rad);
-    ctx.quadraticCurveTo(x,y,x+rad,y); ctx.closePath();
   }
 
   _drawCup(ctx, r) {

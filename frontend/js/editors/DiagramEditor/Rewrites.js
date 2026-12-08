@@ -106,7 +106,6 @@ function legs(doc, n) {
 const wireBetween = (doc, a, b) => doc.wires.filter(w => (w.fromNodeId === a.id && w.toNodeId === b.id) || (w.fromNodeId === b.id && w.toNodeId === a.id));
 const add = (doc, type, x, y, props = {}) => { const n = new DiagramNode(type, x, y); Object.assign(n, props); doc.nodes.set(n.id, n); return n; };
 const connect = (doc, from, fp, to, tp) => doc.wires.push(new DiagramWire(from.id, fp, to.id, tp));
-const portPos = (n, dir, i) => (dir === 'in' ? n.getInputPort(i) : n.getOutputPort(i));
 const drop = (doc, ws) => { const s = new Set(ws); doc.wires = doc.wires.filter(w => !s.has(w)); };
 
 /**
@@ -115,9 +114,9 @@ const drop = (doc, ws) => { const s = new Set(ws); doc.wires = doc.wires.filter(
  */
 function insertOnLeg(doc, s, dir, port, type, props) {
   const w = doc.wireOnPort(s.id, dir, port);
-  const p = portPos(s, dir, port);
+  const p = s.port(dir, port);
   let q;
-  if (w) { const o = dir === 'out' ? doc.nodes.get(w.toNodeId) : doc.nodes.get(w.fromNodeId); q = portPos(o, dir === 'out' ? 'in' : 'out', dir === 'out' ? w.toPort : w.fromPort); }
+  if (w) { const o = dir === 'out' ? doc.nodes.get(w.toNodeId) : doc.nodes.get(w.fromNodeId); q = o.port(dir === 'out' ? 'in' : 'out', dir === 'out' ? w.toPort : w.fromPort); }
   else q = { x: p.x + (p.x - s.x) * 0.6, y: p.y + (dir === 'out' ? -45 : 45) };
   const m = add(doc, type, (p.x + q.x) / 2, (p.y + q.y) / 2, props);
   if (w) drop(doc, [w]);
@@ -448,7 +447,7 @@ const RULES = [
         if (l.w === link) continue;
         drop(doc, [l.w]);
         // the copy points the way the leg went: a state feeding what s fed, an effect taking what fed s
-        const p = portPos(s, l.dir, l.port), q = portPos(l.other, l.otherDir, l.otherPort);
+        const p = s.port(l.dir, l.port), q = l.other.port(l.otherDir, l.otherPort);
         const at = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
         const c = add(doc, copyType(k, l.dir), at.x, at.y, { label: k.label, thick: !!k.thick, inputs: l.dir === 'out' ? 0 : 1, outputs: l.dir === 'out' ? 1 : 0 });
         if (l.dir === 'out') connect(doc, c, 0, l.other, l.otherPort); else connect(doc, l.other, l.otherPort, c, 0);
@@ -457,7 +456,7 @@ const RULES = [
       // open legs of s get a copy each, too
       for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? s.inputs : s.outputs); i++) {
         if (doc.wireOnPort(s.id, dir, i)) continue;
-        const p = portPos(s, dir, i);
+        const p = s.port(dir, i);
         added.push(add(doc, copyType(k, dir), p.x, p.y + (dir === 'out' ? -30 : 30), { label: k.label, thick: !!k.thick, inputs: dir === 'out' ? 0 : 1, outputs: dir === 'out' ? 1 : 0 }));
       }
       drop(doc, [link]);
@@ -651,4 +650,3 @@ function ratio(B, A) {
   return lam;
 }
 
-export const REWRITE_RULES = RULES.map(r => ({ id: r.id, name: r.name, ref: r.ref }));

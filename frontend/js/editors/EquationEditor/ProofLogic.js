@@ -24,7 +24,8 @@ import { unfoldBox, foldRegion, adjointFragment, isFolded } from '../DiagramEdit
 import { pullTautChecked } from '../DiagramEditor/PullTaut.js';
 import { samePicture, matchPicture, pictureKey } from '../../core/Picture.js';
 
-const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
+/** A number as subscript digits: 12 → ₁₂ (D₁₂, H₂, L₃). */
+export const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
 
 /** A fragment as a diagram of its own (for comparing it with a hypothesis's side). */
 export function docOfFragment(frag, tensorOrder = 'big-endian') {
@@ -94,7 +95,7 @@ export function replayOps(prev, ops, proof) {
         if (!rule) return { why: `the rewrite “${op.rule}” no longer applies to the pieces it was used on` };
         const res = applyRewrite(doc, rule);
         if (!res.ok) return { why: res.why };
-        uses.add(op.rule === 'identity-region' ? 'identity-region' : op.rule);
+        uses.add(op.rule);
       } else if (op.op === 'slide') {
         const n = at(op.node), opts = n ? doc.slideOptions(n) : [];
         const o = opts[op.opt || 0];
@@ -229,6 +230,7 @@ export function matchesPremise(lhs, rhs, premise) {
   return m ? m.bindings : null;
 }
 
+/** Step i's name, counting from 1: D₁, D₂, … */
 export const stepName = i => `D${SUB(i + 1)}`;
 
 /** What an equation says, as a key: a step that uses it records this, so a later edit to it is noticed. */

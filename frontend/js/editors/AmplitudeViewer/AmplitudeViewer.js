@@ -29,13 +29,14 @@
  * just it), and the panel says so, naming the wires it is entangled with.
  */
 import DocumentStore from '../DocumentStore.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, bookmarkName, sumNote } from '../Subject.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { stateFromDoubled, basisLabels } from '../../core/DensityMatrix.js';
 import { stateParts, outer } from '../../core/StateParts.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
-import { niceComplex, nicePhase, phaseDegrees } from '../../core/NiceNumbers.js';
+import { niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
 import { exportButton } from '../../export/ExportHub.js';
 import { circlesSource, ampListSource, stackedSource } from '../../export/Sources.js';
 
@@ -159,19 +160,7 @@ export default class AmplitudeViewer {
       `${this.view === 'list' ? 'Amplitudes' : 'Circle notation'} · ${what}`, this.view === 'list' ? 'amplist' : 'circles', this);
   }
 
-  _refreshSelect() {
-    const cur = this.doc ? this.doc.id : '';
-    this.selectEl.innerHTML = '';
-    const none = document.createElement('option'); none.value = ''; none.textContent = '(none)'; this.selectEl.appendChild(none);
-    for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
-      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)], ['Mixes & superpositions', DocumentStore.list('sum')]]) {
-      if (!docs.length) continue;
-      const g = document.createElement('optgroup'); g.label = label;
-      for (const d of docs) { const o = document.createElement('option'); o.value = d.id; o.textContent = DocumentStore.displayName(d); g.appendChild(o); }
-      this.selectEl.appendChild(g);
-    }
-    this.selectEl.value = cur;
-  }
+  _refreshSelect() { fillDocSelect(this.selectEl, this.doc ? this.doc.id : ''); }
 
   _link(id) {
     if (this.doc) this.doc.offChange(this._onDocChange);
@@ -479,7 +468,5 @@ export default class AmplitudeViewer {
 
 /** The colour map's hue for a phase, at full strength. */
 function phaseColour(z) {
-  const hue = ((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360;
-  return `hsl(${hue.toFixed(0)}, 80%, 55%)`;
+  return `hsl(${phaseDegrees(z).toFixed(0)}, 80%, 55%)`;
 }
-const pct = p => (p < 1e-12 ? '0' : p > 1 - 1e-12 ? '100%' : `${(100 * p).toFixed(p < 0.01 ? 2 : 1)}%`);

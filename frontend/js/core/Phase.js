@@ -16,8 +16,6 @@ export default class Phase {
 
   static ZERO = new Phase(0);
   static PI   = new Phase(1);
-  static HALF = new Phase(1, 2);
-  static QUARTER = new Phase(1, 4);
 
   /**
    * Parse a spider label into a Phase, or return null if it is not a
@@ -55,7 +53,6 @@ export default class Phase {
   add(other) { return new Phase(this.num * other.den + other.num * this.den, this.den * other.den); }
   neg() { return new Phase(-this.num, this.den); }
   sub(other) { return this.add(other.neg()); }
-  mul(n) { return new Phase(this.num * n, this.den); }
   isZero() { return this.num === 0; }
   isPI() { return this.num === 1 && this.den === 1; }
   equals(other) { return this.num === other.num && this.den === other.den; }

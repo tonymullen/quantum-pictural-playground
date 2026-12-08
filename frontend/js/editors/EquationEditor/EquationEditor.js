@@ -26,12 +26,11 @@ import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRen
 import { namesUsedBy } from '../../core/ExerciseGrader.js';
 import Session from '../../workbooks/WorkbookSession.js';
 import ProofDocument, { ASSUMPTIONS, FORMS } from './ProofDocument.js';
-import { RULES, ruleById, strictAllows } from '../../core/RuleBook.js';
-import { applyEquation, equationsOf, equationKey } from './ProofLogic.js';
+import { RULES, ruleById } from '../../core/RuleBook.js';
+import { applyEquation, equationsOf, equationKey, SUB, stepName } from './ProofLogic.js';
 import DocumentStore from '../DocumentStore.js';
+import { toast } from '../../ui/Toast.js';
 import DiagramEditor from '../DiagramEditor/DiagramEditor.js';
-import DiagramNode, { NODE_TYPES, uprightText } from '../DiagramEditor/DiagramNode.js';
-import DiagramWire from '../DiagramEditor/DiagramWire.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import { drawSigma } from '../DiagramEditor/DiagramCanvas.js';
 import { derivedDiagram } from '../CircuitEditor/CircuitDiagramLink.js';
@@ -40,7 +39,6 @@ import { rulesFor, applyRewrite, setProofLookup } from '../DiagramEditor/Rewrite
 import { exportButton } from '../../export/ExportHub.js';
 import { proofSource } from '../../export/Sources.js';
 
-const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
 const THUMB_W = 112, THUMB_H = 78;
 
 // a step's rewrites are checked under its proof's assumptions ("V unitary")
@@ -111,7 +109,7 @@ export default class EquationEditor {
   _announceStep() {
     const p = this.proof, i = this.selected;
     window.dispatchEvent(new CustomEvent('qpp:proof-step', { detail: p ? {
-      proofName: p.name, step: `D${SUB(i + 1)}`, editable: i >= 1 && !!p.steps[i] && !p.isLocked(i) } : null }));
+      proofName: p.name, step: stepName(i), editable: i >= 1 && !!p.steps[i] && !p.isLocked(i) } : null }));
   }
 
   /* ---------------- Documents ---------------- */
@@ -408,10 +406,8 @@ export default class EquationEditor {
     const mod = e.metaKey || e.ctrlKey;
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); this._deleteStep(); }
     else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.altKey) {
-      // move the selected step one place along
       e.preventDefault();
-      const to = this.selected + (e.key === 'ArrowLeft' ? -1 : 1);
-      if (to >= 0 && to < this.proof.steps.length) this._moveStepTo(this.selected, to);
+      this._nudgeStep(e.key === 'ArrowLeft' ? -1 : 1);     // move the selected step one place along
     }
     else if (e.key === 'ArrowLeft') { this.selected = Math.max(0, this.selected - 1); this.render(); }
     else if (e.key === 'ArrowRight') { this.selected = Math.min(this.proof.steps.length - 1, this.selected + 1); this.render(); }
@@ -461,7 +457,7 @@ export default class EquationEditor {
       const cap = document.createElement('div');
       cap.className = 'equation-card-caption';
       const src = p.sourceOf(i);
-      cap.textContent = `D${SUB(i + 1)}` + (p.isLocked(i) ? ' · given' : '');
+      cap.textContent = stepName(i) + (p.isLocked(i) ? ' · given' : '');
       if (p.isLocked(i)) card.classList.add('locked');
       if (src) card.title = `Copy of “${DocumentStore.displayName(src)}” — click to edit this step`;
       card.appendChild(cap);
@@ -492,7 +488,7 @@ export default class EquationEditor {
       const card = this.stripEl.querySelectorAll('.equation-card')[d.from];
       d.ghost = document.createElement('div');
       d.ghost.className = 'equation-drag-ghost';
-      d.ghost.textContent = `D${SUB(d.from + 1)}`;
+      d.ghost.textContent = stepName(d.from);
       if (card) card.classList.add('dragging');
       document.body.appendChild(d.ghost);
       d.marker = document.createElement('div');
@@ -956,13 +952,7 @@ export default class EquationEditor {
     if (locked && this.stepEditor) requestAnimationFrame(() => this.stepEditor && this.stepEditor.canvas.fitToContent());
   }
 
-  _toast(msg) {
-    const el = document.createElement('div');
-    el.className = 'circuit-toast';
-    el.textContent = msg;
-    this.el.appendChild(el);
-    setTimeout(() => el.remove(), 1800);
-  }
+  _toast(msg) { toast(this.el, msg); }
 
   onResize() { if (this.stepEditor) this.stepEditor.onResize(); }
 
@@ -994,17 +984,16 @@ function ensureRuleList() {
  * Draw a diagram, fitted, into a small canvas (in the given view orientation).
  * opts: { width, height, maxZoom } — the textbook's figures draw larger.
  */
-export function drawThumbnail(cv, doc, orientation, { width = THUMB_W, height = THUMB_H, maxZoom = 1 } = {}) {
-  const THUMB_W = width, THUMB_H = height;
+export function drawThumbnail(cv, doc, orientation, { width: W = THUMB_W, height: H = THUMB_H, maxZoom = 1 } = {}) {
   const dpr = window.devicePixelRatio || 1;
-  cv.width = THUMB_W * dpr; cv.height = THUMB_H * dpr;
-  cv.style.width = THUMB_W + 'px'; cv.style.height = THUMB_H + 'px';
+  cv.width = W * dpr; cv.height = H * dpr;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
   const ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#1e1e1e'; ctx.fillRect(0, 0, THUMB_W, THUMB_H);
+  ctx.fillStyle = '#1e1e1e'; ctx.fillRect(0, 0, W, H);
   if (!doc.nodes.size) {
     ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('empty', THUMB_W / 2, THUMB_H / 2);
+    ctx.fillText('empty', W / 2, H / 2);
     return;
   }
   doc.refreshLegs();
@@ -1015,11 +1004,11 @@ export function drawThumbnail(cv, doc, orientation, { width = THUMB_W, height = 
     x0 = Math.min(x0, p.x - pad); x1 = Math.max(x1, p.x + pad);
     y0 = Math.min(y0, p.y - pad); y1 = Math.max(y1, p.y + pad);
   }
-  const z = Math.min(maxZoom, (THUMB_W - 8) / (x1 - x0), (THUMB_H - 8) / (y1 - y0));
+  const z = Math.min(maxZoom, (W - 8) / (x1 - x0), (H - 8) / (y1 - y0));
   const sums = doc.sumIndices || [];
   const shift = sums.length ? 10 : 0;          // room for Σᵢ on the left
   ctx.save();
-  ctx.translate(THUMB_W / 2 + shift - ((x0 + x1) / 2) * z, THUMB_H / 2 - ((y0 + y1) / 2) * z);
+  ctx.translate(W / 2 + shift - ((x0 + x1) / 2) * z, H / 2 - ((y0 + y1) / 2) * z);
   ctx.scale(z, z);
   ctx.transform(o.a, o.b, o.c, o.d, 0, 0);
   ctx.__orient = o;
@@ -1030,5 +1019,5 @@ export function drawThumbnail(cv, doc, orientation, { width = THUMB_W, height = 
     n.selected = sel;
   }
   ctx.restore();
-  if (sums.length) drawSigma(ctx, THUMB_W / 2 + shift - ((x1 - x0) / 2) * z - 2, THUMB_H / 2, sums, 18);
+  if (sums.length) drawSigma(ctx, W / 2 + shift - ((x1 - x0) / 2) * z - 2, H / 2, sums, 18);
 }

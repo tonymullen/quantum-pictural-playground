@@ -21,12 +21,13 @@
  * panel keeps the numbers one glance away.
  */
 import DocumentStore from '../DocumentStore.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, sumNote } from '../Subject.js';
 import { densityOf, pureVector, basisLabels } from '../../core/DensityMatrix.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
-import { niceMatrix, niceComplex, nicePhase } from '../../core/NiceNumbers.js';
+import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
 import { matrixKinds, rank, singularValues, schmidtCoefficients } from '../../core/LinAlg.js';
 import { exportButton } from '../../export/ExportHub.js';
 import { matrixSource } from '../../export/Sources.js';
@@ -98,19 +99,7 @@ export default class NumbersView {
 
   getState() { return { docId: this.doc ? this.doc.id : null, matrixView: this.matrixView, stateView: this.stateView }; }
 
-  _refreshSelect() {
-    const cur = this.doc ? this.doc.id : '';
-    this.selectEl.innerHTML = '';
-    const none = document.createElement('option'); none.value = ''; none.textContent = '(none)'; this.selectEl.appendChild(none);
-    for (const [label, docs] of [['Circuits', DocumentStore.list('circuit')], ['Diagrams', DocumentStore.list('diagram').filter(d => !d.ownerProof)],
-      ['Proof steps', DocumentStore.list('diagram').filter(d => d.ownerProof)], ['Mixes & superpositions', DocumentStore.list('sum')]]) {
-      if (!docs.length) continue;
-      const g = document.createElement('optgroup'); g.label = label;
-      for (const d of docs) { const o = document.createElement('option'); o.value = d.id; o.textContent = DocumentStore.displayName(d); g.appendChild(o); }
-      this.selectEl.appendChild(g);
-    }
-    this.selectEl.value = cur;
-  }
+  _refreshSelect() { fillDocSelect(this.selectEl, this.doc ? this.doc.id : ''); }
 
   _link(id) {
     if (this.doc) this.doc.offChange(this._onDocChange);
@@ -643,21 +632,11 @@ function isCausal(T, kinds) {
 }
 
 function colourOf(z, m) {
-  const hue = ((C.arg(z) / (2 * Math.PI)) * 360 + 360) % 360;
-  return `hsl(${hue.toFixed(0)}, 80%, ${(12 + 48 * Math.sqrt(m)).toFixed(0)}%)`;
+  return `hsl(${phaseDegrees(z).toFixed(0)}, 80%, ${(12 + 48 * Math.sqrt(m)).toFixed(0)}%)`;
 }
 const round = x => (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(3).replace(/0+$/, '').replace(/\.$/, ''));
-const pct = p => (p < 1e-12 ? '0' : p > 1 - 1e-12 ? '100%' : `${(100 * p).toFixed(p < 0.01 ? 2 : 1)}%`);
 function fmt([a, b]) {
   if (Math.abs(b) < 1e-9) return round(a);
   if (Math.abs(a) < 1e-9) return `${round(b)}i`;
   return `${round(a)}${b < 0 ? ' − ' : ' + '}${round(Math.abs(b))}i`;
-}
-function phaseText(z) {
-  const t = C.arg(z) / Math.PI;
-  for (const den of [1, 2, 3, 4, 6, 8]) {
-    const num = Math.round(t * den);
-    if (Math.abs(t * den - num) < 1e-6) return num === 0 ? '0' : `${num === 1 ? '' : num === -1 ? '−' : num}π${den === 1 ? '' : '/' + den}`;
-  }
-  return `${(C.arg(z)).toFixed(3)} rad`;
 }

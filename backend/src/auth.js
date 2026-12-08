@@ -19,14 +19,12 @@
  */
 import crypto from 'node:crypto';
 import express from 'express';
+import { HttpError, wrap } from './http.js';
 
 export const COOKIE = 'qpp_session';
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{1,60}$/;
 const hash = token => crypto.createHash('sha256').update(token).digest('hex');
 
-class HttpError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
-}
 
 /** An email address as stored: trimmed and lower-cased; null if it is not one. */
 export function normalEmail(s) {
@@ -109,7 +107,6 @@ export function requireUser(req, res, next) {
 export function authRouter({ db, config }) {
   if (config.authMode !== 'password') throw new Error(`AUTH_MODE "${config.authMode}" is not implemented yet`);
   const r = express.Router();
-  const wrap = fn => (req, res, next) => fn(req, res).catch(next);
 
   r.post('/login', wrap(async (req, res) => {
     const { email: raw, password } = req.body || {};
@@ -141,4 +138,3 @@ export function publicUser(u) {
     providers: u.identities.map(i => i.provider) };
 }
 
-export { HttpError };

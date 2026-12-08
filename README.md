@@ -18,8 +18,8 @@ can be split, merged, resized, and assigned an arbitrary editor type.
 ## Features
 
 ### The textbook
-- **Learning Quantum Picturalism** (`frontend/textbook/`, linked from the app bar as 📖 Textbook): a tutorial course following PQP chapter by chapter from Chapter 3, written for the Playground. Chapter 3 is done; the curriculum for the rest is in `docs/curriculum-outline.md`
-- **Chapters written**: 3 (Processes as diagrams), 4 (String diagrams) and 5 (Hilbert space from diagrams), each with demos, ten exercise starters with Submit checks, and hints. PQP citations were checked against the PDF, and every exercise was checked against what PQP actually states
+- **Learning Quantum Picturalism** (`frontend/textbook/`, linked from the app bar as 📖 Textbook): a tutorial course following PQP chapter by chapter, Chapters 3–13, written for the Playground. The plan it was built from is `docs/curriculum-outline.md`; what the later chapters still want from the app is `docs/textbook-gaps.md`
+- **Chapters written**: 3 (Processes as diagrams) to 13 (Quantum resources), each with demos, exercise starters with Submit checks, and hints. PQP citations were checked against the PDF, and every exercise was checked against what PQP actually states
 - **Figures are live**: drawn from the demo workbooks by the app's own drawing code. **Exercise statements** come from their starter workbooks, so the book and the app always agree; the book adds graded hints (no solutions)
 - **Two notations** boxes connect the pictures to Dirac notation (and later density matrices) term by term, each correspondence cited; every citation was checked against its source (`textbook/js/bib.js`, `textbook/references.html`)
 - **Exercise starters**: one workbook per exercise (Demos ▸ Textbook ▸ Chapter N ▸ Exercises), with an **Exercise Area** showing the task. A proof can be an exercise **goal**: its given first and last steps are locked, and it is solved when every step checks, the chain proves the goal's relation (= is not met by ≈), there are enough steps in between, and each step names its rule (a step that only redraws the one before — the same pieces, the same way up — needs none). An exercise asked two ways gets a goal proof for each, and a goal can ask for the method too: one of the student's own steps must contain given pieces (4.3 (a) has to go through the snake)
@@ -451,9 +451,9 @@ Symbols are matched by label and shape: the same `f` on both sides of a step is 
 
 The app bar shows the open workbook, where it is from, and **●** when it has unsaved changes. Closing the tab with unsaved changes asks first.
 
-**Demos:** *Getting started: the Bell state* (the same state as a circuit, its PQP diagram, a proof that it is a cup, and in Dirac notation), *Spider rules*, *Snake equations*, *Sliding round bends* (PQP Prop. 4.30 and the necklace), *Measurement and discarding* (the doubled picture), *Causality* (assumptions and Σᵢ: composing causal maps, measuring is causal), *GHZ state*, *Quantum teleportation* (measurement and classical control; the proof that it is a wire), *Stinespring dilation* (a channel as an ancilla, a unitary and ⏚: bit flip and dephasing, the bit flip also as a mixture of doubled unitaries, ½ Î + ½ X̂, its Kraus form verified against the dilation), *Pulling wires taut* (snakes, a box through a snake, the necklace in one pull, crossings that undo, and a tangle to pull yourself).
+**Demos:** *Getting started: the Bell state* (the same state as a circuit, its PQP diagram, a proof that it is a cup, and in Dirac notation), *Spider rules*, *Snake equations*, *Sliding round bends* (PQP Prop. 4.30 and the necklace), *Measurement and discarding* (the doubled picture), *Causality* (assumptions and Σᵢ: composing causal maps, measuring is causal), *GHZ state*, *Quantum teleportation* (measurement and classical control; the proof that it is a wire), *Stinespring dilation* (a channel as an ancilla, a unitary and ⏚: bit flip and dephasing, the bit flip also as a mixture of doubled unitaries, ½ Î + ½ X̂, its Kraus form verified against the dilation), *Pulling wires taut* (snakes, a box through a snake, the necklace in one pull, crossings that undo, and a tangle to pull yourself), *Kinds of proof* (one finished proof of each kind the Proof Editor checks).
 
-**Opening a workbook from a link:** `index.html?demo=spider-rules` opens a demo directly; `index.html?open=path/to/workbook.json` opens a workbook file served with the app (the browser tests use `tests/fixtures/classic-workbook.json`).
+**Opening a workbook from a link:** `index.html?demo=spider-rules` opens a demo directly; `index.html?open=path/to/workbook.json` opens a workbook file served with the app (for example `tests/fixtures/classic-workbook.json`, a workbook in an older format, for checking by hand that it still opens).
 
 ---
 
@@ -498,13 +498,12 @@ by port positioning, drawing, interpretation, and boundary ordering.
 
 | Document | Path |
 |---|---|
-| Architecture analysis | `docs/existing-architecture.md` |
 | Compute-location decision | `docs/decision-compute.md` |
 | Demo workbooks | `frontend/demos/` — regenerate with `node frontend/tools/build-demos.mjs` (every demo proof must check; every exercise goal must be true) |
-| Textbook curriculum | `docs/curriculum-outline.md` |
+| Textbook plan | `docs/curriculum-outline.md` (the plan the book was built from) |
+| What the textbook still wants from the app | `docs/textbook-gaps.md` |
+| Which app features the textbook uses | `docs/feature-coverage.md` (generated: `node frontend/tools/feature-coverage.mjs`) |
 | Tentative to-do list | `docs/todo.md` |
-| Component-decomposition fix | `docs/fix-disconnected-components.md` |
-| Shape/scalar/direction fix | `docs/fix-bra-ket-shape-scalar.md` |
 
 ---
 
