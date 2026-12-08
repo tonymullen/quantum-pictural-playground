@@ -6,6 +6,14 @@ import EditorRegistry from '../editors/EditorRegistry.js';
 
 let _areaIdCounter = 0;
 
+/** The editor menu's groups (an editor type not listed here goes under Other). */
+const EDITOR_GROUPS = [
+  ['Make', ['Circuit Editor', 'Diagram Editor', 'Proof Editor', 'Mix & Superpose Editor']],
+  ['See', ['Dirac Formula Editor', 'Numbers Editor', 'Amplitude Viewer', 'Rule Reference']],
+  ['Compilation (PQS)', ['Optimiser', 'Boolean View', 'Stabiliser View', 'Pattern Editor']],
+  ['Workbook', ['Exercise Area', 'Export Options', 'Workbook Browser', 'Classes']],
+];
+
 export default class EditorArea {
   /** A panel smaller than this folds its tools away by itself (until someone unfolds it). */
   static AUTO_FOLD = { width: 330, height: 250 };
@@ -158,12 +166,27 @@ export default class EditorArea {
 
   _populateSelect() {
     this.selectEl.innerHTML = '';
-    for (const name of EditorRegistry.list()) {
-      const opt = document.createElement('option');
-      opt.value = name;
-      opt.textContent = name;
-      this.selectEl.appendChild(opt);
+    // grouped, so the compilation editors (from Picturing Quantum Software) keep out of the way
+    const all = EditorRegistry.list(), used = new Set();
+    for (const [label, names] of EDITOR_GROUPS) {
+      const here = names.filter(n => all.includes(n));
+      if (!here.length) continue;
+      const g = document.createElement('optgroup'); g.label = label;
+      for (const name of here) { g.appendChild(this._option(name)); used.add(name); }
+      this.selectEl.appendChild(g);
     }
+    const rest = all.filter(n => !used.has(n));
+    if (rest.length) {
+      const g = document.createElement('optgroup'); g.label = 'Other';
+      for (const name of rest) g.appendChild(this._option(name));
+      this.selectEl.appendChild(g);
+    }
+  }
+
+  _option(name) {
+    const opt = document.createElement('option');
+    opt.value = name; opt.textContent = name;
+    return opt;
   }
 
   _onTypeChange() {

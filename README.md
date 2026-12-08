@@ -173,6 +173,9 @@ A live demo (front end only, no login) can be found
 ![The Amplitude Viewer on a measured circuit: split by the outcome of the measured q0, each outcome (probability 50%) leaves q1, q2 in a state of their own, with phases; below, q0 alone is greyed out under a note that it is entangled with q1](docs/images/amplitudes.png)
 <p align="center"><em>Split by outcome: each result of measuring q0 leaves q1, q2 a state with amplitudes again. Below, q0 alone: entangled with q1, so only probabilities, and the viewer says so</em></p>
 
+### Compilation editors (from *Picturing Quantum Software*)
+The editor menu groups the editor types: **Make** (Circuit, Diagram, Proof, Mix & Superpose), **See** (Dirac, Numbers, Amplitudes, Rule Reference), **Compilation (PQS)** (Optimiser, Boolean View, Stabiliser View, Pattern Editor) and **Workbook**. The **⚙ Compilation** workspace opens a circuit with the Optimiser beside it and its Boolean and stabiliser readings below.
+
 ### Boolean View
 - **A Boolean View** (any panel's editor menu) reads a circuit — or the gates selected in it — that acts classically on basis states, as *Picturing Quantum Software* does: X gates with any controls (NOT, CNOT, Toffoli), swaps, and diagonal phase gates (Z, S, T, Z(θ), with any controls), so that U|x⟩ = e^(iφ(x)) |f(x)⟩. It shows the **parity matrix** A over 𝔽₂, with f(x) = A x ⊕ b written out (PQS §4.1); the **phase polynomial** φ(x) as a sum of parities of the inputs, a controlled phase expanded with x·y = ½(x + y − x⊕y) (PQS §7.1); and the **truth table** with each phase, Toffolis included (PQS §10.3). **Synthesise as CNOTs** builds a new circuit with the same parity matrix by Gaussian elimination (PQS §4.1.3). Any other gate (H, a rotation, a measurement) is named, and nothing is shown
 
