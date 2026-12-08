@@ -1,0 +1,19 @@
+/* Pattern Editor — measurement patterns: an open graph, measured in the XY plane (PQS ch. 9) */
+.pattern-editor { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text-primary); font-size: 12px; outline: none; }
+.pattern-bar, .pattern-insp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+.pattern-dim { color: var(--text-secondary); font-size: 11px; }
+.pattern-btn { background: none; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 7px; font-size: 11px; cursor: pointer; }
+.pattern-btn:hover:not(:disabled) { border-color: var(--accent); }
+.pattern-btn:disabled { opacity: 0.4; cursor: default; }
+.pattern-input { font-family: var(--font-mono, monospace); background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 5px; width: 8ch; }
+.pattern-canvas { flex: 1; min-height: 120px; width: 100%; background: #1e1e1e; touch-action: none; }
+.pattern-edge { stroke: #b0b0b0; stroke-width: 2; }
+.pattern-edge.drafting { stroke: var(--accent, #4fc1ff); stroke-dasharray: 4 3; }
+.pattern-io { stroke: #b0b0b0; stroke-width: 2; }
+.pattern-vertex circle.meas { fill: #6a9955; stroke: #2d4424; stroke-width: 3; cursor: grab; }
+.pattern-vertex circle.out { fill: #2a2a2a; stroke: #6a9955; stroke-width: 3; cursor: grab; }
+.pattern-vertex.sel circle { filter: drop-shadow(0 0 4px rgba(79, 193, 255, 0.9)); }
+.pattern-label { fill: #fff; font-size: 10px; text-anchor: middle; pointer-events: none; }
+.pattern-layer { fill: var(--text-secondary); font-size: 10px; pointer-events: none; }
+.pattern-handle { fill: var(--accent, #4fc1ff); cursor: crosshair; }
+.pattern-status { padding: 4px 8px; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-size: 11px; line-height: 1.4; }

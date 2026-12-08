@@ -34,6 +34,8 @@ import { ruleById } from '../js/core/RuleBook.js';
 import { analyse as booleanOf, synthesise as synthCNOT } from '../js/core/BooleanCircuit.js';
 import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
 import * as Stab from '../js/core/Stabiliser.js';
+import { gflow, asGraph } from '../js/core/Pattern.js';
+import { circuitFromGraph } from '../js/core/ZXOptimise.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import DocumentStore from '../js/editors/DocumentStore.js';
@@ -1949,6 +1951,24 @@ log('\n=== M1h: Stabiliser View — tableaux and stabiliser states (PQS ch. 6) =
   assert(Stab.pauliText(Stab.parsePauli('-iZY', 2)) === '−iZY' && Stab.pauliText(Stab.parsePauli('Y', 1)) === '+Y', 'Pauli strings read and write back, phases and Y included');
   assert(/not a Clifford gate/.test(Stab.tableauOf({ nQubits: 1, columns: [[{ gate: 'T' }]] }).why), 'T is not Clifford, and is named');
   assert(/open input/.test(Stab.stabilisersOf({ nQubits: 1, inputs: ['open'], columns: [] }).why), 'An open input: a map, not a state');
+}
+
+log('\n=== M1i: Pattern Editor — gflow and circuits from measurement patterns (PQS ch. 9) ===');
+{
+  const prop = (A, B) => { const k = A.d.findIndex(z => C.abs(z) > 1e-9); if (k < 0) return false; return Tensor.equal(B, Tensor.scale(C.div(B.d[k], A.d[k]), A), 1e-8); };
+  const asCirc = (gates, n) => circuitTensor({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: gatesToColumns(gates, n) });
+  const line = { vertices: [{ input: true, angle: 'π/4' }, { angle: 'π/2' }, { output: true }], edges: [[0, 1], [1, 2]] };
+  const f = gflow(line);
+  assert(!f.why && JSON.stringify(f.layers) === '[[2],[1],[0]]' && JSON.stringify([...f.g]) === '[[1,[2]],[0,[1]]]', 'A line of three: a gflow, g(v₁) = {v₂}, g(v₀) = {v₁}, measured v₀ then v₁');
+  const ex = circuitFromGraph(asGraph(line));
+  const want = circuitTensor({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: [[{ gate: 'P', param: '-π/4' }], [{ gate: 'H' }], [{ gate: 'P', param: '-π/2' }], [{ gate: 'H' }]] });
+  assert(!ex.why && prop(want, asCirc(ex.gates, 1)), '…and it computes J(−π/2) J(−π/4), J(θ) = H Z(θ) (up to a number)');
+  const two = { vertices: [{ input: true, angle: '0' }, { output: true }, { input: true, angle: '0' }, { output: true }], edges: [[0, 1], [2, 3], [1, 3]] };
+  const e2 = circuitFromGraph(asGraph(two));
+  const cz = circuitTensor({ nQubits: 2, inputs: ['open', 'open'], outputs: ['open', 'open'], columns: [[{ gate: 'H' }, { gate: 'H' }], [{ gate: 'ctrl' }, { gate: 'Z' }]] });
+  assert(!gflow(two).why && !e2.why && prop(cz, asCirc(e2.gates, 2)), 'Two lines and a rung: (H ⊗ H) then CZ');
+  assert(/no gflow/.test(gflow({ vertices: [{ input: true, angle: '0' }, { angle: '0' }, { output: true }], edges: [[0, 2], [1, 2]] }).why), 'A pattern whose outcomes cannot all be corrected has no gflow');
+  assert(/as many/.test(circuitFromGraph(asGraph({ vertices: [{ input: true, angle: '0' }, { output: true }, { output: true }], edges: [[0, 1], [0, 2]] })).why), 'One input and two outputs: no circuit (as many of each are needed)');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');

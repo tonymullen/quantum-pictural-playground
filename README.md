@@ -179,6 +179,9 @@ A live demo (front end only, no login) can be found
 ### Stabiliser View
 - **A Stabiliser View** (any panel's editor menu) reads a Clifford circuit — H, S, S†, Paulis, CNOT, CZ, CY and swaps, with anti-controls — with a stabiliser tableau, as *Picturing Quantum Software* does (ch. 6). With every input fixed (|0⟩, |1⟩, |+⟩, |−⟩) it shows the **stabilisers** of the state the circuit makes, as the tableau gives them and row-reduced (GHZ: +XXX, +ZZI, +IZZ); otherwise the circuit's **tableau**, where it sends each X_q and Z_q (U X_q U†, U Z_q U†), and a box to **push a Pauli string through** it. A gate that is not Clifford (T, a rotation, a Toffoli, a measurement) is named
 
+### Pattern Editor
+- **A Pattern Editor** (any panel's editor menu) draws measurement patterns, as *Picturing Quantum Software* does (ch. 9): an open graph whose non-output vertices are measured in the XY plane. Double-click for a vertex, drag one to move it, drag from a selected vertex's handle to another to join them (or unjoin them), 🗑 to delete; the inspector sets a vertex's role (input, output, measured) and angle. It shows whether the pattern is **deterministic** — a **gflow**, found by Gaussian elimination over 𝔽₂, with the rounds it measures in and each vertex's correction set (PQS §9.2) — and makes it a **ZX-diagram** (the graph state, each measured vertex with phase −α) or, with a gflow, a **circuit** (extracted as the Optimiser does, PQS §9.4). The pattern is saved with the workbook, in the panel. The XZ and YZ planes (PQS §9.5) are not drawn yet
+
 ### Optimiser
 - **An Optimiser** (any panel's editor menu) simplifies a circuit as a ZX-diagram and extracts a new one, as *Picturing Quantum Software* does (§3.4, ch. 5). It reads the circuit's gates (a Toffoli as Clifford+T with seven T gates, a controlled phase as CNOTs and phases), makes them a graph-like diagram (Z spiders joined by Hadamard edges), simplifies it — spider fusion, and at the Clifford level identity removal, local complementation and pivoting — and extracts a circuit: phases on the frontier as Z(α) gates, Hadamard edges as CZs, Gaussian elimination over 𝔽₂ as CNOTs, and swaps for what is left; H·CZ·H is written as a CNOT. It shows the counts before and after (gates, two-qubit gates, T gates, non-Clifford phases, H), what the simplification did, and that the new circuit is the same map (up to a global phase, which it drops). **Open as a new circuit** adds it to the workbook. Measurements, symbolic phases and gates with more than two controls are refused, with a reason
 
@@ -336,6 +339,8 @@ js/
 │   │   └── CircuitDiagramLink.js     # Keep a generated diagram in sync with a circuit
 │   ├── StabiliserView/
 │   │   └── StabiliserView.js         # A Clifford circuit's tableau, or a stabiliser state's generators (PQS)
+│   ├── PatternEditor/
+│   │   └── PatternEditor.js          # Measurement patterns: gflow, as a diagram, as a circuit (PQS)
 │   ├── Optimiser/
 │   │   └── Optimiser.js              # Simplify a circuit as a ZX-diagram, extract a new one; counts (PQS)
 │   ├── BooleanView/

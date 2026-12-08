@@ -345,6 +345,25 @@ function czToCnot(gates) {
   return out.filter(Boolean);
 }
 
+/**
+ * A circuit from an open graph: Z spiders (with phases) joined by Hadamard
+ * edges, input k and output k on plain wires to their spiders (a measurement
+ * pattern's ZX-diagram, PQS §9.1). Extracted as above, which works when the
+ * graph has a gflow (PQS §9.4).
+ * @param {{ phases: Phase[], edges: [number, number][], inputs: number[], outputs: number[] }} spec
+ * @returns {{ gates }|{ why }}
+ */
+export function circuitFromGraph({ phases, edges, inputs, outputs }) {
+  if (inputs.length !== outputs.length) return { why: `it has ${inputs.length} input${inputs.length === 1 ? '' : 's'} and ${outputs.length} output${outputs.length === 1 ? '' : 's'}: a circuit needs as many of each` };
+  const g = new Graph();
+  const vs = phases.map(p => g.add('Z', p.mod2()));
+  for (const [a, b] of edges) g.toggle(vs[a], vs[b]);
+  const ins = inputs.map((v, q) => { const b = g.add('B', ZERO, { io: 'in', q }); g.setEdge(b, vs[v], 'S'); return b; });
+  const outs = outputs.map((v, q) => { const b = g.add('B', ZERO, { io: 'out', q }); g.connect(vs[v], b, 'S'); return b; });
+  const ex = extract(g, ins, outs);
+  return ex.why ? ex : { gates: tidy(ex.gates) };
+}
+
 /** Merge neighbouring Z phases on a wire, and cancel H·H; then H·CZ·H into CNOTs, until nothing changes. */
 function tidy(gates) {
   let cur = gates, size = -1;
