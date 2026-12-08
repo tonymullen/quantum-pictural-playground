@@ -371,7 +371,26 @@ export default class NumbersView {
     const ex = exportButton(() => matrixSource(M, rowLabels, colLabels, { title: `${title}${this.doc ? ` · ${this.doc.name}` : ''}`, view: numbers ? 'numbers' : 'colour', owner: this }),
       { className: 'mini', text: '⤓', title: `Export this ${M.cols === 1 ? 'vector' : 'matrix'} — PNG, JPEG, PDF, LaTeX (opens Export Options)` });
     s.append(t, sw, ex, d); this.bodyEl.appendChild(s);
+    // the symbol the hover tip names an entry with: ⟨0|M|1⟩, ⟨0|ψ⟩, ⟨0|ρ|1⟩
+    this._entrySym = /ρ/.test(title) ? 'ρ' : /ψ/.test(title) ? 'ψ' : 'M';
     if (numbers) this._numbers(M, rowLabels, colLabels); else this._heatmap(M, rowLabels, colLabels);
+  }
+
+  /** An entry, named in Dirac notation where its labels are kets and bras: ⟨0|M|1⟩, ⟨0|ψ⟩, the entry for ⟨1|. */
+  _entryName(M, rowLabels, colLabels, i, j) {
+    const ket = l => /^\|.*⟩$/.test(l || ''), braL = l => /^⟨.*\|$/.test(l || '');
+    const r = rowLabels[i], c = colLabels[j], S = this._entrySym || 'M';
+    if (M.cols === 1 && ket(r)) return `⟨${r.slice(1, -1)}|${S}⟩`;
+    if (M.rows === 1 && braL(c)) return `the entry for ${c}`;
+    if (ket(r) && braL(c)) return `⟨${r.slice(1, -1)}|${S}|${c.slice(1, -1)}⟩`;
+    return M.cols === 1 ? `entry ${r}` : M.rows === 1 ? `entry ${c}` : `row ${r}, column ${c}`;
+  }
+
+  /** "⟨0|M|1⟩ = 2 · size 2, phase 0" */
+  _entryTip(M, rowLabels, colLabels, i, j, z) {
+    const named = this._entryName(M, rowLabels, colLabels, i, j);
+    const sep = named.startsWith('⟨') ? ' = ' : ': ';
+    return `${named}${sep}${niceComplex(z)}${C.abs(z) > 1e-9 ? ` · size ${niceComplex([C.abs(z), 0])}, phase ${nicePhase(z)}` : ''}`;
   }
 
   /** A matrix written out: rows labelled by kets, columns by bras, a common factor in front. */
@@ -399,7 +418,7 @@ export default class NumbersView {
         td.textContent = text;
         const z = M.get(i, j);
         if (C.abs(z) < 1e-9) td.classList.add('zero');
-        td.title = `${M.rows > 1 ? rowLabels[i] : ''}${M.cols > 1 ? colLabels[j] : ''}: ${niceComplex(z)}${C.abs(z) > 1e-9 ? ` · size ${niceComplex([C.abs(z), 0])}, phase ${nicePhase(z)} · ≈ ${fmt(z)}` : ''}`;
+        td.title = `${this._entryTip(M, rowLabels, colLabels, i, j, z)}${C.abs(z) > 1e-9 ? ` · ≈ ${fmt(z)}` : ''}`;
         tr.appendChild(td);
       });
       table.appendChild(tr);
@@ -435,7 +454,7 @@ export default class NumbersView {
       const j = Math.floor(x / cell), i = Math.floor(y / cell);
       if (i < 0 || j < 0 || i >= M.rows || j >= M.cols) { this.tipEl.hidden = true; return; }
       const z = M.get(i, j);
-      this.tipEl.textContent = `${rowLabels[i]}${M.cols > 1 ? colLabels[j] : ''} : ${fmt(z)}${C.abs(z) > 1e-9 ? `   (|·| ${round(C.abs(z))}, phase ${phaseText(z)})` : ''}`;
+      this.tipEl.textContent = this._entryTip(M, rowLabels, colLabels, i, j, z);
       const er = this.el.getBoundingClientRect();
       this.tipEl.style.left = (e.clientX - er.left + 12) + 'px'; this.tipEl.style.top = (e.clientY - er.top + 12) + 'px';
       this.tipEl.hidden = false;
