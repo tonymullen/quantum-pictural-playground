@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-245",
+   "id": "circ-249",
    "data": {
     "name": "LOCC protocol",
     "nQubits": 3,
@@ -52,16 +52,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1966",
+   "id": "doc-1985",
    "data": {
     "name": "LOCC protocol · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-245",
+    "derivedFrom": "circ-249",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8712",
+      "id": "node-8801",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -72,7 +72,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8713",
+      "id": "node-8802",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -83,7 +83,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8714",
+      "id": "node-8803",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -94,7 +94,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8715",
+      "id": "node-8804",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -105,7 +105,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8716",
+      "id": "node-8805",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -116,7 +116,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8717",
+      "id": "node-8806",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -127,7 +127,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8718",
+      "id": "node-8807",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -149,34 +149,34 @@
     ],
     "wires": [
      {
-      "id": "wire-6110",
-      "fromNodeId": "node-8712",
+      "id": "wire-6193",
+      "fromNodeId": "node-8801",
       "fromPort": 0,
-      "toNodeId": "node-8715",
+      "toNodeId": "node-8804",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6111",
-      "fromNodeId": "node-8715",
+      "id": "wire-6194",
+      "fromNodeId": "node-8804",
       "fromPort": 0,
-      "toNodeId": "node-8716",
+      "toNodeId": "node-8805",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6112",
-      "fromNodeId": "node-8713",
+      "id": "wire-6195",
+      "fromNodeId": "node-8802",
       "fromPort": 0,
-      "toNodeId": "node-8717",
+      "toNodeId": "node-8806",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6113",
-      "fromNodeId": "node-8716",
+      "id": "wire-6196",
+      "fromNodeId": "node-8805",
       "fromPort": 1,
-      "toNodeId": "node-8717",
+      "toNodeId": "node-8806",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -203,14 +203,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-245"
+       "docId": "circ-249"
       }
      },
      {
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "circ-245",
+       "docId": "circ-249",
        "stateView": "density"
       }
      }
@@ -220,7 +220,7 @@
  },
  "exercise": {
   "id": "pqp13-ex06",
-  "chapter": 13,
+  "chapter": "13",
   "number": "13.6",
   "title": "An LOCC conversion",
   "level": 2,

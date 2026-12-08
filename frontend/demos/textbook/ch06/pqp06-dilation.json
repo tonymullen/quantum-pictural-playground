@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-25",
+   "id": "circ-29",
    "data": {
     "name": "Dephasing, as a dilation",
     "nQubits": 2,
@@ -42,7 +42,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-26",
+   "id": "circ-30",
    "data": {
     "name": "Amplitude damping",
     "nQubits": 2,
@@ -86,7 +86,7 @@
     "name": "Dephasing, as a dilation · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-25",
+    "derivedFrom": "circ-29",
     "ownerProof": null,
     "nodes": [
      {
@@ -463,7 +463,7 @@
     "name": "Amplitude damping · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-26",
+    "derivedFrom": "circ-30",
     "ownerProof": null,
     "nodes": [
      {
@@ -747,7 +747,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-26"
+       "docId": "circ-30"
       }
      },
      {
@@ -759,14 +759,14 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-26"
+         "docId": "circ-30"
         }
        },
        {
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "circ-26",
+         "docId": "circ-30",
          "notation": "familiar",
          "text": "\\rho \\mapsto (|0\\rangle\\langle 0| + \\frac{\\sqrt{3}}{2}|1\\rangle\\langle 1|) \\rho (|0\\rangle\\langle 0| + \\frac{\\sqrt{3}}{2}|1\\rangle\\langle 1|) + (\\frac{1}{2}|0\\rangle\\langle 1|) \\rho (\\frac{1}{2}|1\\rangle\\langle 0|)",
          "authored": true

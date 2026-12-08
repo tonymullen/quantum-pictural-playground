@@ -544,6 +544,7 @@ const RULES = [
     // X spider's, every new X joined to every new Z. It holds up to a non-zero number (the check adds it).
     id: 'bialgebra', name: 'Strong complementarity (bialgebra)', ref: 'a Z and an X spider joined by one wire become a complete bipartite graph of X and Z spiders (PQP Thm 9.70, (9.74))',
     match(doc, sel) {
+      if (sel.length >= 3) return bipartiteOf(doc, sel);       // and back: a complete bipartite graph into two spiders
       if (sel.length !== 2) return null;
       const [a, b] = sel;
       if (!isSpider(a) || !isSpider(b) || a.type === b.type || !!a.thick !== !!b.thick) return null;
@@ -553,7 +554,9 @@ const RULES = [
       const z = a.type === NODE_TYPES.Z_SPIDER ? a : b, x = z === a ? b : a;
       return { z, x, link: between[0] };
     },
-    apply(doc, { z, x, link }) {
+    apply(doc, ctx) {
+      if (ctx.back) return bipartiteBack(doc, ctx);
+      const { z, x, link } = ctx;
       // every leg of a spider but `link`, wired or open, in port order
       const others = n => {
         const out = [];
@@ -561,16 +564,17 @@ const RULES = [
           const w = doc.wireOnPort(n.id, dir, i);
           if (w === link) continue;
           const other = w ? doc.nodes.get(dir === 'in' ? w.fromNodeId : w.toNodeId) : null;
-          out.push({ dir, w, other, otherPort: w ? (dir === 'in' ? w.fromPort : w.toPort) : null });
+          out.push({ dir, w, other, otherPort: w ? (dir === 'in' ? w.fromPort : w.toPort) : null, at: n.port(dir, i) });
         }
         return out;
       };
       const zl = others(z), xl = others(x);
       const zFirst = link.fromNodeId === z.id;              // the link runs z → x: the new X spiders feed the new Z spiders
-      const spread = (n, k, i) => n.x + (i - (k - 1) / 2) * 48;
+      // each new layer spread across the line from z to x, so the bipartite graph is drawn as a grid
+      const dx = x.x - z.x, dy = x.y - z.y, len = Math.hypot(dx, dy) || 1, px = -dy / len, py = dx / len;
       const make = (type, leg, at, k, i, nBip, bipIn) => {
-        const legIn = leg.dir === 'in' ? 1 : 0, legOut = leg.dir === 'out' ? 1 : 0;
-        return add(doc, type, spread(at, k, i), at.y, { thick: !!z.thick, label: '',
+        const legIn = leg.dir === 'in' ? 1 : 0, legOut = leg.dir === 'out' ? 1 : 0, off = (i - (k - 1) / 2) * 48;
+        return add(doc, type, at.x + px * off, at.y + py * off, { thick: !!z.thick, label: '',
           inputs: legIn + (bipIn ? nBip : 0), outputs: legOut + (bipIn ? 0 : nBip) });
       };
       const xs = zl.map((leg, i) => make(NODE_TYPES.X_SPIDER, leg, z, zl.length, i, xl.length, !zFirst));
@@ -578,7 +582,11 @@ const RULES = [
       drop(doc, [link, ...zl.map(l => l.w), ...xl.map(l => l.w)].filter(Boolean));
       doc.nodes.delete(z.id); doc.nodes.delete(x.id);
       const reattach = (n, leg) => {
-        if (!leg.w) return;
+        if (!leg.w) {   // an open leg: a wire piece where it was keeps the diagram's boundary in its order
+          const id = add(doc, NODE_TYPES.IDENTITY, leg.at.x, leg.at.y + (leg.dir === 'in' ? 20 : -20), { thick: !!z.thick });
+          if (leg.dir === 'in') connect(doc, id, 0, n, 0); else connect(doc, n, 0, id, 0);
+          return;
+        }
         if (leg.dir === 'in') connect(doc, leg.other, leg.otherPort, n, 0); else connect(doc, n, 0, leg.other, leg.otherPort);
       };
       zl.forEach((leg, i) => reattach(xs[i], leg));
@@ -648,6 +656,63 @@ const RULES = [
   },
 ];
 
+/**
+ * Strong complementarity read backwards: phase-free X spiders and Z spiders (the same thickness), each X
+ * joined to each Z by exactly one wire, none joined to its own colour, each with exactly one other leg.
+ * @returns {{ back: true, xs, zs }|null}
+ */
+function bipartiteOf(doc, sel) {
+  if (!sel.every(n => isSpider(n) && isZeroPhase(phaseOf(n.label)) && !!n.thick === !!sel[0].thick)) return null;
+  const xs = sel.filter(n => n.type === NODE_TYPES.X_SPIDER), zs = sel.filter(n => n.type === NODE_TYPES.Z_SPIDER);
+  if (!xs.length || !zs.length) return null;
+  for (const a of xs) for (const b of zs) if (wireBetween(doc, a, b).length !== 1) return null;
+  for (const group of [xs, zs]) for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) if (wireBetween(doc, group[i], group[j]).length) return null;
+  const others = n => (n.inputs + n.outputs) - (n.type === NODE_TYPES.X_SPIDER ? zs.length : xs.length);
+  if (!sel.every(n => others(n) === 1)) return null;
+  return { back: true, xs, zs };
+}
+
+/** The bipartite graph back into a Z spider (on the X spiders' other legs) and an X spider (on the Z spiders'), one wire between. */
+function bipartiteBack(doc, { xs, zs }) {
+  const sel = new Set([...xs, ...zs].map(n => n.id));
+  // each spider's one other leg: its direction, and what it is wired to (or open)
+  const leg = n => {
+    for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
+      const w = doc.wireOnPort(n.id, dir, i);
+      const other = w && (dir === 'in' ? w.fromNodeId : w.toNodeId);
+      if (w && sel.has(other)) continue;
+      return { dir, w, other: w ? doc.nodes.get(other) : null, otherPort: w ? (dir === 'in' ? w.fromPort : w.toPort) : null, at: n.port(dir, i) };
+    }
+    return null;
+  };
+  const xl = xs.map(leg), zl = zs.map(leg);
+  const mean = (ns, k) => ns.reduce((t, n) => t + n[k], 0) / ns.length;
+  const zFirst = mean(xs, 'y') >= mean(zs, 'y');                  // the new Z goes where the X spiders were: the link runs up from it
+  const make = (type, legs, at) => add(doc, type, mean(at, 'x'), mean(at, 'y'), { thick: !!xs[0].thick, label: '',
+    inputs: legs.filter(l => l.dir === 'in').length + (type === NODE_TYPES.Z_SPIDER ? (zFirst ? 0 : 1) : (zFirst ? 1 : 0)),
+    outputs: legs.filter(l => l.dir === 'out').length + (type === NODE_TYPES.Z_SPIDER ? (zFirst ? 1 : 0) : (zFirst ? 0 : 1)) });
+  const z = make(NODE_TYPES.Z_SPIDER, xl, xs), x = make(NODE_TYPES.X_SPIDER, zl, zs);
+  // drop the old spiders and every wire on them; reattach each other leg
+  doc.wires = doc.wires.filter(w => !sel.has(w.fromNodeId) && !sel.has(w.toNodeId));
+  for (const n of [...xs, ...zs]) doc.nodes.delete(n.id);
+  const attach = (n, legs) => {
+    let i = 0, o = 0;
+    for (const l of legs) {
+      const port = l.dir === 'in' ? i++ : o++;
+      if (!l.w) {   // an open leg: a wire piece where it was keeps the diagram's boundary in its order
+        const id = add(doc, NODE_TYPES.IDENTITY, l.at.x, l.at.y + (l.dir === 'in' ? 20 : -20), { thick: !!n.thick });
+        if (l.dir === 'in') connect(doc, id, 0, n, port); else connect(doc, n, port, id, 0);
+        continue;
+      }
+      if (l.dir === 'in') connect(doc, l.other, l.otherPort, n, port); else connect(doc, n, port, l.other, l.otherPort);
+    }
+    return { i, o };
+  };
+  const zp = attach(z, xl), xp = attach(x, zl);
+  if (zFirst) connect(doc, z, zp.o, x, xp.i); else connect(doc, x, xp.o, z, zp.i);
+  return { nodes: [z, x] };
+}
+
 /** A copy of a one-leg node k, pointing the way leg `dir` of the spider went (a spider copies as itself). */
 function copyType(k, dir) {
   if (isSpider(k)) return k.type;
@@ -671,7 +736,8 @@ export function rulesFor(doc, ids) {
     if (!ctx) continue;
     const name = r.id === 'colour' && ctx.back ? 'Colour change (remove the H’s)'
       : r.id === 'bend' && ctx.opt.via.type.key === 'cup' ? 'Bend round a cup (transpose)'
-      : r.id === 'identity-region' && ctx.because.length ? `${r.name} (${ctx.because.join(', ')})` : r.name;
+      : r.id === 'identity-region' && ctx.because.length ? `${r.name} (${ctx.because.join(', ')})`
+      : r.id === 'bialgebra' && ctx.back ? 'Strong complementarity (back to two spiders)' : r.name;
     out.push({ id: r.id, name, ref: r.ref, ctx });
   }
   return out;

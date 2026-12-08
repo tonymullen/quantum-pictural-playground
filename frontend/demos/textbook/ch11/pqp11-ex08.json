@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1772",
+   "id": "doc-1791",
    "data": {
     "name": "XOR",
     "tensorOrder": "big-endian",
@@ -25,7 +25,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1773",
+   "id": "doc-1792",
    "data": {
     "name": "Parity state",
     "tensorOrder": "big-endian",
@@ -38,7 +38,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1775",
+   "id": "doc-1794",
    "data": {
     "name": "Complementarity step",
     "tensorOrder": "big-endian",
@@ -47,7 +47,7 @@
     "ownerProof": "proof-298",
     "nodes": [
      {
-      "id": "node-7063",
+      "id": "node-7152",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -58,7 +58,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7064",
+      "id": "node-7153",
       "typeKey": "z-spider",
       "x": 200,
       "y": 270,
@@ -69,7 +69,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7065",
+      "id": "node-7154",
       "typeKey": "x-spider",
       "x": 200,
       "y": 160,
@@ -82,26 +82,26 @@
     ],
     "wires": [
      {
-      "id": "wire-4851",
-      "fromNodeId": "node-7063",
+      "id": "wire-4934",
+      "fromNodeId": "node-7152",
       "fromPort": 0,
-      "toNodeId": "node-7064",
+      "toNodeId": "node-7153",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4852",
-      "fromNodeId": "node-7064",
+      "id": "wire-4935",
+      "fromNodeId": "node-7153",
       "fromPort": 0,
-      "toNodeId": "node-7065",
+      "toNodeId": "node-7154",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4853",
-      "fromNodeId": "node-7064",
+      "id": "wire-4936",
+      "fromNodeId": "node-7153",
       "fromPort": 1,
-      "toNodeId": "node-7065",
+      "toNodeId": "node-7154",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -110,7 +110,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1777",
+   "id": "doc-1796",
    "data": {
     "name": "Complementarity step",
     "tensorOrder": "big-endian",
@@ -119,7 +119,7 @@
     "ownerProof": "proof-298",
     "nodes": [
      {
-      "id": "node-7070",
+      "id": "node-7159",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -130,7 +130,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7071",
+      "id": "node-7160",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -141,7 +141,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7072",
+      "id": "node-7161",
       "typeKey": "x-spider",
       "x": 200,
       "y": 150,
@@ -152,7 +152,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7073",
+      "id": "node-7162",
       "typeKey": "scalar",
       "x": 300,
       "y": 220,
@@ -165,10 +165,10 @@
     ],
     "wires": [
      {
-      "id": "wire-4855",
-      "fromNodeId": "node-7070",
+      "id": "wire-4938",
+      "fromNodeId": "node-7159",
       "fromPort": 0,
-      "toNodeId": "node-7071",
+      "toNodeId": "node-7160",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -183,13 +183,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1775",
+      "diagram": "doc-1794",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1777",
+      "diagram": "doc-1796",
       "relation": "=",
       "note": "",
       "source": null
@@ -226,7 +226,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1772",
+         "docId": "doc-1791",
          "orientation": "pqp"
         }
        },
@@ -234,7 +234,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-1772"
+         "docId": "doc-1791"
         }
        }
       ]
@@ -253,7 +253,7 @@
  },
  "exercise": {
   "id": "pqp11-ex08",
-  "chapter": 11,
+  "chapter": "11",
   "number": "11.8",
   "title": "Spiders in relations",
   "level": 1,

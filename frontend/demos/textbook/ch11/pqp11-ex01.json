@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-163",
+   "id": "circ-167",
    "data": {
     "name": "GHZ",
     "nQubits": 3,
@@ -61,16 +61,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1714",
+   "id": "doc-1733",
    "data": {
     "name": "GHZ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-163",
+    "derivedFrom": "circ-167",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-6659",
+      "id": "node-6748",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -81,7 +81,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6660",
+      "id": "node-6749",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -92,7 +92,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6661",
+      "id": "node-6750",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -103,7 +103,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6662",
+      "id": "node-6751",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -114,7 +114,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6663",
+      "id": "node-6752",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -125,7 +125,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6664",
+      "id": "node-6753",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -136,7 +136,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6665",
+      "id": "node-6754",
       "typeKey": "z-spider",
       "x": 230,
       "y": 280,
@@ -147,7 +147,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6666",
+      "id": "node-6755",
       "typeKey": "x-spider",
       "x": 340,
       "y": 280,
@@ -158,7 +158,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6667",
+      "id": "node-6756",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -180,58 +180,58 @@
     ],
     "wires": [
      {
-      "id": "wire-4520",
-      "fromNodeId": "node-6659",
+      "id": "wire-4603",
+      "fromNodeId": "node-6748",
       "fromPort": 0,
-      "toNodeId": "node-6662",
+      "toNodeId": "node-6751",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4521",
-      "fromNodeId": "node-6662",
+      "id": "wire-4604",
+      "fromNodeId": "node-6751",
       "fromPort": 0,
-      "toNodeId": "node-6663",
+      "toNodeId": "node-6752",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4522",
-      "fromNodeId": "node-6660",
+      "id": "wire-4605",
+      "fromNodeId": "node-6749",
       "fromPort": 0,
-      "toNodeId": "node-6664",
+      "toNodeId": "node-6753",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4523",
-      "fromNodeId": "node-6663",
+      "id": "wire-4606",
+      "fromNodeId": "node-6752",
       "fromPort": 1,
-      "toNodeId": "node-6664",
+      "toNodeId": "node-6753",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4524",
-      "fromNodeId": "node-6664",
+      "id": "wire-4607",
+      "fromNodeId": "node-6753",
       "fromPort": 0,
-      "toNodeId": "node-6665",
+      "toNodeId": "node-6754",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4525",
-      "fromNodeId": "node-6661",
+      "id": "wire-4608",
+      "fromNodeId": "node-6750",
       "fromPort": 0,
-      "toNodeId": "node-6666",
+      "toNodeId": "node-6755",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4526",
-      "fromNodeId": "node-6665",
+      "id": "wire-4609",
+      "fromNodeId": "node-6754",
       "fromPort": 1,
-      "toNodeId": "node-6666",
+      "toNodeId": "node-6755",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -240,7 +240,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1717",
+   "id": "doc-1736",
    "data": {
     "name": "GHZ is a spider step",
     "tensorOrder": "big-endian",
@@ -249,7 +249,7 @@
     "ownerProof": "proof-288",
     "nodes": [
      {
-      "id": "node-6677",
+      "id": "node-6766",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -260,7 +260,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6678",
+      "id": "node-6767",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -271,7 +271,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6679",
+      "id": "node-6768",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -282,7 +282,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6680",
+      "id": "node-6769",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -293,7 +293,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6681",
+      "id": "node-6770",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -304,7 +304,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6682",
+      "id": "node-6771",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -315,7 +315,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6683",
+      "id": "node-6772",
       "typeKey": "z-spider",
       "x": 230,
       "y": 280,
@@ -326,7 +326,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6684",
+      "id": "node-6773",
       "typeKey": "x-spider",
       "x": 340,
       "y": 280,
@@ -337,7 +337,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6685",
+      "id": "node-6774",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -359,58 +359,58 @@
     ],
     "wires": [
      {
-      "id": "wire-4534",
-      "fromNodeId": "node-6677",
+      "id": "wire-4617",
+      "fromNodeId": "node-6766",
       "fromPort": 0,
-      "toNodeId": "node-6680",
+      "toNodeId": "node-6769",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4535",
-      "fromNodeId": "node-6680",
+      "id": "wire-4618",
+      "fromNodeId": "node-6769",
       "fromPort": 0,
-      "toNodeId": "node-6681",
+      "toNodeId": "node-6770",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4536",
-      "fromNodeId": "node-6678",
+      "id": "wire-4619",
+      "fromNodeId": "node-6767",
       "fromPort": 0,
-      "toNodeId": "node-6682",
+      "toNodeId": "node-6771",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4537",
-      "fromNodeId": "node-6681",
+      "id": "wire-4620",
+      "fromNodeId": "node-6770",
       "fromPort": 1,
-      "toNodeId": "node-6682",
+      "toNodeId": "node-6771",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4538",
-      "fromNodeId": "node-6682",
+      "id": "wire-4621",
+      "fromNodeId": "node-6771",
       "fromPort": 0,
-      "toNodeId": "node-6683",
+      "toNodeId": "node-6772",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4539",
-      "fromNodeId": "node-6679",
+      "id": "wire-4622",
+      "fromNodeId": "node-6768",
       "fromPort": 0,
-      "toNodeId": "node-6684",
+      "toNodeId": "node-6773",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4540",
-      "fromNodeId": "node-6683",
+      "id": "wire-4623",
+      "fromNodeId": "node-6772",
       "fromPort": 1,
-      "toNodeId": "node-6684",
+      "toNodeId": "node-6773",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -419,7 +419,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1719",
+   "id": "doc-1738",
    "data": {
     "name": "GHZ is a spider step",
     "tensorOrder": "big-endian",
@@ -428,7 +428,7 @@
     "ownerProof": "proof-288",
     "nodes": [
      {
-      "id": "node-6688",
+      "id": "node-6777",
       "typeKey": "z-spider",
       "x": 200,
       "y": 220,
@@ -439,7 +439,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6689",
+      "id": "node-6778",
       "typeKey": "scalar",
       "x": 320,
       "y": 220,
@@ -461,13 +461,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1717",
+      "diagram": "doc-1736",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1719",
+      "diagram": "doc-1738",
       "relation": "=",
       "note": "",
       "source": null
@@ -499,7 +499,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-163"
+       "docId": "circ-167"
       }
      },
      {
@@ -516,7 +516,7 @@
  },
  "exercise": {
   "id": "pqp11-ex01",
-  "chapter": 11,
+  "chapter": "11",
   "number": "11.1",
   "title": "GHZ is one spider",
   "level": 1,

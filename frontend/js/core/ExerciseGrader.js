@@ -6,7 +6,7 @@
  * the parts it cannot (`ungraded`: explanations, proofs on paper). Each check
  * is one of:
  *
- *   { kind: 'diagram', doc?, equals, nodes?, gates?, label }
+ *   { kind: 'diagram', doc?, equals, nodes?, gates?, only?, maxGates?, adjacent?, label }
  *       The diagram named `doc` (or, without `doc`, some diagram) is exactly
  *       the Dirac formula `equals`. `nodes` ({ state: ['0'], effect: ['0'] })
  *       also fixes the labels on nodes of those types, so a diagram that
@@ -15,6 +15,9 @@
  *       come from the gates asked for (a check that the untouched starter
  *       already passes can insist on them). A measured circuit can be checked
  *       against its outcome distribution: `equals` ½|00⟩ + ½|11⟩ (as in Ch. 12).
+ *       For a circuit, `only` (gate ids, e.g. ['ctrl', 'X']), `maxGates` and
+ *       `adjacent` (two-qubit gates on neighbouring wires) say what it may be
+ *       built from (PQS ch. 4: CNOT circuits, on a line).
  *   { kind: 'formula', doc, tensor?, orderMatters?, label }
  *       A formula the student wrote (in a Dirac Formula Editor linked to the
  *       document, or saved in any editor's list) is exactly the document.
@@ -104,6 +107,35 @@ function gatesMatch(doc, spec) {
   return Object.entries(spec).every(([g, n]) => count(g) >= n);
 }
 
+/**
+ * What a circuit may be built from (a check's `only`, `maxGates`, `adjacent`):
+ *   only      the gate ids its cells may use (e.g. ['ctrl', 'X'] — CNOTs and NOTs)
+ *   maxGates  at most this many gates (a control is part of its gate, not one of its own)
+ *   adjacent  every gate on two or more qubits acts on neighbouring wires only
+ * @returns {string|null} what is wrong, or null
+ */
+const GATE_NAME = { ctrl: 'a control', actrl: 'an anti-control', swap: 'a swap', measure: 'a measurement' };
+function circuitRule(doc, c) {
+  if (doc.kind !== 'circuit' || !(c.only || c.maxGates || c.adjacent)) return null;
+  const cells = doc.columns.flatMap(col => col.map((cell, q) => cell && { ...cell, q })).filter(Boolean);
+  if (c.only) {
+    const bad = cells.find(x => !c.only.includes(x.gate));
+    if (bad) return `it uses ${GATE_NAME[bad.gate] || `a ${bad.gate} gate`}, which this exercise does not allow`;
+  }
+  if (c.maxGates) {
+    const n = doc.columns.reduce((k, col) => k + col.filter(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl').length - (col.filter(x => x && x.gate === 'swap').length === 2 ? 1 : 0), 0);
+    if (n > c.maxGates) return `it has ${n} gates, and this can be done with ${c.maxGates}`;
+  }
+  if (c.adjacent) {
+    for (const [t, col] of doc.columns.entries()) {
+      const qs = col.map((x, q) => (x ? q : -1)).filter(q => q >= 0);
+      if (qs.length > 1 && Math.max(...qs) - Math.min(...qs) > qs.length - 1) return `step ${t + 1} acts on wires that are not next to each other`;
+      if (qs.length > 2) return `step ${t + 1} acts on more than two wires`;
+    }
+  }
+  return null;
+}
+
 /** Labels on the nodes of each type in `spec` match it exactly (as multisets). */
 function nodesMatch(doc, spec) {
   if (!spec || !doc.nodes) return true;
@@ -140,7 +172,11 @@ const GRADERS = {
     for (const d of docs) {
       if (d.nodes && !d.nodes.size) continue;
       const r = SyncController.check(d, c.equals);
-      if (r.exact && nodesMatch(d, c.nodes) && gatesMatch(d, c.gates)) return { ok: true, detail: c.doc ? '' : `“${d.name}”` };
+      if (r.exact && nodesMatch(d, c.nodes) && gatesMatch(d, c.gates)) {
+        const wrong = circuitRule(d, c);
+        if (wrong) return { detail: `“${d.name}” is the right map, but ${wrong}` };
+        return { ok: true, detail: c.doc ? '' : `“${d.name}”` };
+      }
       if (r.exact) near = d;   // the right value, built from other pieces
     }
     if (c.doc && docs[0].nodes && !docs[0].nodes.size) return { detail: `“${c.doc}” is still empty` };

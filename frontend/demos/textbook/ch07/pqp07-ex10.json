@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-99",
+   "id": "circ-103",
    "data": {
     "name": "Measure Z",
     "nQubits": 2,
@@ -65,7 +65,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-100",
+   "id": "circ-104",
    "data": {
     "name": "Measure X",
     "nQubits": 2,
@@ -118,7 +118,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-101",
+   "id": "circ-105",
    "data": {
     "name": "Measure Y",
     "nQubits": 2,
@@ -171,7 +171,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-102",
+   "id": "circ-106",
    "data": {
     "name": "Mystery",
     "nQubits": 2,
@@ -229,7 +229,7 @@
     "name": "Measure Z · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-99",
+    "derivedFrom": "circ-103",
     "ownerProof": null,
     "nodes": [
      {
@@ -449,7 +449,7 @@
     "name": "Measure X · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-100",
+    "derivedFrom": "circ-104",
     "ownerProof": null,
     "nodes": [
      {
@@ -669,7 +669,7 @@
     "name": "Measure Y · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-101",
+    "derivedFrom": "circ-105",
     "ownerProof": null,
     "nodes": [
      {
@@ -889,7 +889,7 @@
     "name": "Mystery · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-102",
+    "derivedFrom": "circ-106",
     "ownerProof": null,
     "nodes": [
      {
@@ -1127,14 +1127,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-99"
+         "docId": "circ-103"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-99"
+         "docId": "circ-103"
         }
        }
       ]
@@ -1148,7 +1148,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "circ-102",
+         "docId": "circ-106",
          "autoGenerate": false
         }
        },
@@ -1156,7 +1156,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-102",
+         "docId": "circ-106",
          "stateView": "density"
         }
        }
@@ -1168,7 +1168,7 @@
  },
  "exercise": {
   "id": "pqp07-ex10",
-  "chapter": 7,
+  "chapter": "7",
   "number": "7.10",
   "title": "State tomography",
   "level": 3,

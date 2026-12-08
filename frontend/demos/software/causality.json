@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-2144",
+   "id": "doc-2212",
    "data": {
     "name": "Composing causal processes step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-368",
+    "ownerProof": "proof-372",
     "nodes": [
      {
-      "id": "node-9178",
+      "id": "node-9591",
       "typeKey": "morphism",
       "x": 200,
       "y": 330,
@@ -43,7 +43,7 @@
       }
      },
      {
-      "id": "node-9179",
+      "id": "node-9592",
       "typeKey": "morphism",
       "x": 188,
       "y": 220,
@@ -64,7 +64,7 @@
       }
      },
      {
-      "id": "node-9180",
+      "id": "node-9593",
       "typeKey": "discard",
       "x": 188,
       "y": 130,
@@ -75,7 +75,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9181",
+      "id": "node-9594",
       "typeKey": "dot",
       "x": 250,
       "y": 230,
@@ -94,26 +94,26 @@
     ],
     "wires": [
      {
-      "id": "wire-6416",
-      "fromNodeId": "node-9178",
+      "id": "wire-6737",
+      "fromNodeId": "node-9591",
       "fromPort": 0,
-      "toNodeId": "node-9179",
+      "toNodeId": "node-9592",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6417",
-      "fromNodeId": "node-9179",
+      "id": "wire-6738",
+      "fromNodeId": "node-9592",
       "fromPort": 0,
-      "toNodeId": "node-9180",
+      "toNodeId": "node-9593",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6418",
-      "fromNodeId": "node-9178",
+      "id": "wire-6739",
+      "fromNodeId": "node-9591",
       "fromPort": 1,
-      "toNodeId": "node-9181",
+      "toNodeId": "node-9594",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -122,16 +122,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2145",
+   "id": "doc-2213",
    "data": {
     "name": "Composing causal processes step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-368",
+    "ownerProof": "proof-372",
     "nodes": [
      {
-      "id": "node-9182",
+      "id": "node-9595",
       "typeKey": "morphism",
       "x": 200,
       "y": 330,
@@ -153,7 +153,7 @@
       }
      },
      {
-      "id": "node-9183",
+      "id": "node-9596",
       "typeKey": "discard",
       "x": 188,
       "y": 230,
@@ -164,7 +164,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9184",
+      "id": "node-9597",
       "typeKey": "dot",
       "x": 250,
       "y": 230,
@@ -183,18 +183,18 @@
     ],
     "wires": [
      {
-      "id": "wire-6419",
-      "fromNodeId": "node-9182",
+      "id": "wire-6740",
+      "fromNodeId": "node-9595",
       "fromPort": 0,
-      "toNodeId": "node-9183",
+      "toNodeId": "node-9596",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6420",
-      "fromNodeId": "node-9182",
+      "id": "wire-6741",
+      "fromNodeId": "node-9595",
       "fromPort": 1,
-      "toNodeId": "node-9184",
+      "toNodeId": "node-9597",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -203,16 +203,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2146",
+   "id": "doc-2214",
    "data": {
     "name": "Composing causal processes step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-368",
+    "ownerProof": "proof-372",
     "nodes": [
      {
-      "id": "node-9185",
+      "id": "node-9598",
       "typeKey": "discard",
       "x": 200,
       "y": 280,
@@ -228,16 +228,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2147",
+   "id": "doc-2215",
    "data": {
     "name": "Measuring is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-369",
+    "ownerProof": "proof-373",
     "nodes": [
      {
-      "id": "node-9186",
+      "id": "node-9599",
       "typeKey": "dot",
       "x": 200,
       "y": 240,
@@ -256,7 +256,7 @@
       }
      },
      {
-      "id": "node-9187",
+      "id": "node-9600",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -275,10 +275,10 @@
     ],
     "wires": [
      {
-      "id": "wire-6421",
-      "fromNodeId": "node-9186",
+      "id": "wire-6742",
+      "fromNodeId": "node-9599",
       "fromPort": 0,
-      "toNodeId": "node-9187",
+      "toNodeId": "node-9600",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -287,7 +287,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2148",
+   "id": "doc-2216",
    "data": {
     "name": "Measuring is causal step",
     "tensorOrder": "big-endian",
@@ -295,10 +295,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-369",
+    "ownerProof": "proof-373",
     "nodes": [
      {
-      "id": "node-9188",
+      "id": "node-9601",
       "typeKey": "dot",
       "x": 200,
       "y": 240,
@@ -317,7 +317,7 @@
       }
      },
      {
-      "id": "node-9189",
+      "id": "node-9602",
       "typeKey": "effect",
       "x": 200,
       "y": 150,
@@ -330,10 +330,10 @@
     ],
     "wires": [
      {
-      "id": "wire-6422",
-      "fromNodeId": "node-9188",
+      "id": "wire-6743",
+      "fromNodeId": "node-9601",
       "fromPort": 0,
-      "toNodeId": "node-9189",
+      "toNodeId": "node-9602",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -342,7 +342,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2149",
+   "id": "doc-2217",
    "data": {
     "name": "Measuring is causal step",
     "tensorOrder": "big-endian",
@@ -350,10 +350,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-369",
+    "ownerProof": "proof-373",
     "nodes": [
      {
-      "id": "node-9190",
+      "id": "node-9603",
       "typeKey": "effect",
       "x": 200,
       "y": 190,
@@ -370,16 +370,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2150",
+   "id": "doc-2218",
    "data": {
     "name": "Measuring is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-369",
+    "ownerProof": "proof-373",
     "nodes": [
      {
-      "id": "node-9191",
+      "id": "node-9604",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -395,16 +395,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2151",
+   "id": "doc-2219",
    "data": {
     "name": "A unitary undoes itself step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-370",
+    "ownerProof": "proof-374",
     "nodes": [
      {
-      "id": "node-9192",
+      "id": "node-9605",
       "typeKey": "morphism",
       "x": 200,
       "y": 240,
@@ -415,7 +415,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9193",
+      "id": "node-9606",
       "typeKey": "morphism",
       "x": 200,
       "y": 140,
@@ -432,10 +432,10 @@
     ],
     "wires": [
      {
-      "id": "wire-6423",
-      "fromNodeId": "node-9192",
+      "id": "wire-6744",
+      "fromNodeId": "node-9605",
       "fromPort": 0,
-      "toNodeId": "node-9193",
+      "toNodeId": "node-9606",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -444,16 +444,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2152",
+   "id": "doc-2220",
    "data": {
     "name": "A unitary undoes itself step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-370",
+    "ownerProof": "proof-374",
     "nodes": [
      {
-      "id": "node-9194",
+      "id": "node-9607",
       "typeKey": "identity",
       "x": 200,
       "y": 190,
@@ -469,16 +469,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2153",
+   "id": "doc-2221",
    "data": {
     "name": "A doubled isometry is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-371",
+    "ownerProof": "proof-375",
     "nodes": [
      {
-      "id": "node-9195",
+      "id": "node-9608",
       "typeKey": "morphism",
       "x": 200,
       "y": 240,
@@ -490,7 +490,7 @@
       "thick": true
      },
      {
-      "id": "node-9196",
+      "id": "node-9609",
       "typeKey": "discard",
       "x": 188,
       "y": 140,
@@ -501,7 +501,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9197",
+      "id": "node-9610",
       "typeKey": "discard",
       "x": 212,
       "y": 140,
@@ -514,18 +514,18 @@
     ],
     "wires": [
      {
-      "id": "wire-6424",
-      "fromNodeId": "node-9195",
+      "id": "wire-6745",
+      "fromNodeId": "node-9608",
       "fromPort": 0,
-      "toNodeId": "node-9196",
+      "toNodeId": "node-9609",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6425",
-      "fromNodeId": "node-9195",
+      "id": "wire-6746",
+      "fromNodeId": "node-9608",
       "fromPort": 1,
-      "toNodeId": "node-9197",
+      "toNodeId": "node-9610",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -534,16 +534,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2154",
+   "id": "doc-2222",
    "data": {
     "name": "A doubled isometry is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-371",
+    "ownerProof": "proof-375",
     "nodes": [
      {
-      "id": "node-9198",
+      "id": "node-9611",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -559,7 +559,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2155",
+   "id": "doc-2223",
    "data": {
     "name": "Resolution of the identity step",
     "tensorOrder": "big-endian",
@@ -567,10 +567,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-372",
+    "ownerProof": "proof-376",
     "nodes": [
      {
-      "id": "node-9199",
+      "id": "node-9612",
       "typeKey": "effect",
       "x": 200,
       "y": 240,
@@ -581,7 +581,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9200",
+      "id": "node-9613",
       "typeKey": "state",
       "x": 200,
       "y": 140,
@@ -597,16 +597,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2156",
+   "id": "doc-2224",
    "data": {
     "name": "Resolution of the identity step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-372",
+    "ownerProof": "proof-376",
     "nodes": [
      {
-      "id": "node-9201",
+      "id": "node-9614",
       "typeKey": "identity",
       "x": 200,
       "y": 190,
@@ -622,7 +622,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-368",
+   "id": "proof-372",
    "data": {
     "name": "Composing causal processes",
     "assumptions": {
@@ -631,19 +631,19 @@
     },
     "steps": [
      {
-      "diagram": "doc-2144",
+      "diagram": "doc-2212",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2145",
+      "diagram": "doc-2213",
       "relation": "=",
       "note": "Ψ is causal",
       "source": null
      },
      {
-      "diagram": "doc-2146",
+      "diagram": "doc-2214",
       "relation": "=",
       "note": "Φ is causal",
       "source": null
@@ -653,31 +653,31 @@
   },
   {
    "kind": "proof",
-   "id": "proof-369",
+   "id": "proof-373",
    "data": {
     "name": "Measuring is causal",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2147",
+      "diagram": "doc-2215",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2148",
+      "diagram": "doc-2216",
       "relation": "=",
       "note": "delete = Σᵢ ⟨i|  (8.14)",
       "source": null
      },
      {
-      "diagram": "doc-2149",
+      "diagram": "doc-2217",
       "relation": "=",
       "note": "measuring then ⟨i| = doubled ⟨i|  (8.6)",
       "source": null
      },
      {
-      "diagram": "doc-2150",
+      "diagram": "doc-2218",
       "relation": "=",
       "note": "Σᵢ doubled ⟨i| = ⏚  (5.37)",
       "source": null
@@ -687,7 +687,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-370",
+   "id": "proof-374",
    "data": {
     "name": "A unitary undoes itself",
     "assumptions": {
@@ -695,13 +695,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-2151",
+      "diagram": "doc-2219",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2152",
+      "diagram": "doc-2220",
       "relation": "=",
       "note": "U†U = 1",
       "source": null
@@ -711,7 +711,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-371",
+   "id": "proof-375",
    "data": {
     "name": "A doubled isometry is causal",
     "assumptions": {
@@ -719,13 +719,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-2153",
+      "diagram": "doc-2221",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2154",
+      "diagram": "doc-2222",
       "relation": "=",
       "note": "V̂ is causal since V†V = 1",
       "source": null
@@ -735,19 +735,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-372",
+   "id": "proof-376",
    "data": {
     "name": "Resolution of the identity",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2155",
+      "diagram": "doc-2223",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2156",
+      "diagram": "doc-2224",
       "relation": "=",
       "note": "Σᵢ |i⟩⟨i| = 1",
       "source": null
@@ -760,7 +760,7 @@
   "type": "leaf",
   "editorType": "Proof Editor",
   "state": {
-   "proofId": "proof-368",
+   "proofId": "proof-372",
    "selected": 0
   }
  }

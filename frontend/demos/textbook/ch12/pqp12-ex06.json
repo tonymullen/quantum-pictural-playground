@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-195",
+   "id": "circ-199",
    "data": {
     "name": "Grover",
     "nQubits": 3,
@@ -57,16 +57,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1859",
+   "id": "doc-1878",
    "data": {
     "name": "Grover · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-195",
+    "derivedFrom": "circ-199",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8116",
+      "id": "node-8205",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -78,7 +78,7 @@
       "thick": true
      },
      {
-      "id": "node-8117",
+      "id": "node-8206",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -90,7 +90,7 @@
       "thick": true
      },
      {
-      "id": "node-8118",
+      "id": "node-8207",
       "typeKey": "z-spider",
       "x": 340,
       "y": 520,
@@ -102,7 +102,7 @@
       "thick": true
      },
      {
-      "id": "node-8119",
+      "id": "node-8208",
       "typeKey": "morphism",
       "x": 230,
       "y": 440,
@@ -379,7 +379,7 @@
       "thick": true
      },
      {
-      "id": "node-8120",
+      "id": "node-8209",
       "typeKey": "discard",
       "x": 340,
       "y": 360,
@@ -391,7 +391,7 @@
       "thick": true
      },
      {
-      "id": "node-8121",
+      "id": "node-8210",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -414,34 +414,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5759",
-      "fromNodeId": "node-8116",
+      "id": "wire-5842",
+      "fromNodeId": "node-8205",
       "fromPort": 0,
-      "toNodeId": "node-8119",
+      "toNodeId": "node-8208",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5760",
-      "fromNodeId": "node-8117",
+      "id": "wire-5843",
+      "fromNodeId": "node-8206",
       "fromPort": 0,
-      "toNodeId": "node-8119",
+      "toNodeId": "node-8208",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5761",
-      "fromNodeId": "node-8118",
+      "id": "wire-5844",
+      "fromNodeId": "node-8207",
       "fromPort": 0,
-      "toNodeId": "node-8119",
+      "toNodeId": "node-8208",
       "toPort": 2,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5762",
-      "fromNodeId": "node-8119",
+      "id": "wire-5845",
+      "fromNodeId": "node-8208",
       "fromPort": 2,
-      "toNodeId": "node-8120",
+      "toNodeId": "node-8209",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -468,7 +468,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-195"
+       "docId": "circ-199"
       }
      },
      {
@@ -480,14 +480,14 @@
         "type": "leaf",
         "editorType": "Amplitude Viewer",
         "state": {
-         "docId": "circ-195"
+         "docId": "circ-199"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-195"
+         "docId": "circ-199"
         }
        }
       ]
@@ -498,7 +498,7 @@
  },
  "exercise": {
   "id": "pqp12-ex06",
-  "chapter": 12,
+  "chapter": "12",
   "number": "12.6",
   "title": "Grover’s search on two qubits",
   "level": 2,

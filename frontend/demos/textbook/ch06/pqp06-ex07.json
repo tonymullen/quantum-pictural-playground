@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-39",
+   "id": "circ-43",
    "data": {
     "name": "|0⟩",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-40",
+   "id": "circ-44",
    "data": {
     "name": "|1⟩",
     "nQubits": 1,
@@ -50,7 +50,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-41",
+   "id": "circ-45",
    "data": {
     "name": "Purification",
     "nQubits": 2,
@@ -76,7 +76,7 @@
     "name": "|0⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-39",
+    "derivedFrom": "circ-43",
     "ownerProof": null,
     "nodes": [
      {
@@ -121,7 +121,7 @@
     "name": "|1⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-40",
+    "derivedFrom": "circ-44",
     "ownerProof": null,
     "nodes": [
      {
@@ -166,7 +166,7 @@
     "name": "Purification · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-41",
+    "derivedFrom": "circ-45",
     "ownerProof": null,
     "nodes": [
      {
@@ -247,11 +247,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-39",
+      "ref": "circ-43",
       "weight": "3/4"
      },
      {
-      "ref": "circ-40",
+      "ref": "circ-44",
       "weight": "1/4"
      }
     ],
@@ -306,14 +306,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-41"
+         "docId": "circ-45"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-41"
+         "docId": "circ-45"
         }
        }
       ]
@@ -324,7 +324,7 @@
  },
  "exercise": {
   "id": "pqp06-ex07",
-  "chapter": 6,
+  "chapter": "6",
   "number": "6.7",
   "title": "Purifying a mixed state",
   "level": 2,

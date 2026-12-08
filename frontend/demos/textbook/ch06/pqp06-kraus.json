@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-19",
+   "id": "circ-23",
    "data": {
     "name": "Dephasing, as Stinespring",
     "nQubits": 2,
@@ -42,7 +42,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-20",
+   "id": "circ-24",
    "data": {
     "name": "Do nothing",
     "nQubits": 1,
@@ -61,7 +61,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-21",
+   "id": "circ-25",
    "data": {
     "name": "Z",
     "nQubits": 1,
@@ -91,7 +91,7 @@
     "name": "Dephasing, as Stinespring · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-19",
+    "derivedFrom": "circ-23",
     "ownerProof": null,
     "nodes": [
      {
@@ -198,7 +198,7 @@
     "name": "Do nothing · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-20",
+    "derivedFrom": "circ-24",
     "ownerProof": null,
     "nodes": [
      {
@@ -223,7 +223,7 @@
     "name": "Z · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-21",
+    "derivedFrom": "circ-25",
     "ownerProof": null,
     "nodes": [
      {
@@ -249,11 +249,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-20",
+      "ref": "circ-24",
       "weight": "1/2"
      },
      {
-      "ref": "circ-21",
+      "ref": "circ-25",
       "weight": "1/2"
      }
     ],
@@ -315,7 +315,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-19"
+       "docId": "circ-23"
       }
      },
      {
@@ -338,7 +338,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "circ-19"
+         "docId": "circ-23"
         }
        }
       ]

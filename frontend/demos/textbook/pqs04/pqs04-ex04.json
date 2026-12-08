@@ -1,0 +1,391 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "S4.4 Two CNOTs cancel, by rewriting",
+ "description": "Prove with the phase-free ZX rules that a CNOT followed by the same CNOT is the identity (PQS §4.2).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-269",
+   "data": {
+    "name": "Two CNOTs",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2066",
+   "data": {
+    "name": "Two CNOTs · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-269",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9153",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9154",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9155",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9156",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9157",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         2.0000000000000004,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6444",
+      "fromNodeId": "node-9153",
+      "fromPort": 1,
+      "toNodeId": "node-9154",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6445",
+      "fromNodeId": "node-9153",
+      "fromPort": 0,
+      "toNodeId": "node-9155",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6446",
+      "fromNodeId": "node-9154",
+      "fromPort": 0,
+      "toNodeId": "node-9156",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6447",
+      "fromNodeId": "node-9155",
+      "fromPort": 1,
+      "toNodeId": "node-9156",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2067",
+   "data": {
+    "name": "Two CNOTs cancel step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-330",
+    "nodes": [
+     {
+      "id": "node-9158",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9159",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9160",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9161",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9162",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         2.0000000000000004,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6448",
+      "fromNodeId": "node-9158",
+      "fromPort": 1,
+      "toNodeId": "node-9159",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6449",
+      "fromNodeId": "node-9158",
+      "fromPort": 0,
+      "toNodeId": "node-9160",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6450",
+      "fromNodeId": "node-9159",
+      "fromPort": 0,
+      "toNodeId": "node-9161",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6451",
+      "fromNodeId": "node-9160",
+      "fromPort": 1,
+      "toNodeId": "node-9161",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2068",
+   "data": {
+    "name": "Two CNOTs cancel step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-330",
+    "nodes": [
+     {
+      "id": "node-9163",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9164",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-330",
+   "data": {
+    "name": "Two CNOTs cancel",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-2067",
+      "relation": "≈",
+      "note": "",
+      "source": {
+       "id": "doc-2066",
+       "name": "Two CNOTs · diagram"
+      }
+     },
+     {
+      "diagram": "doc-2068",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 3,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-330",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Rule Reference",
+      "state": {
+       "q": "spider"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs04-ex04",
+  "chapter": "S4",
+  "number": "S4.4",
+  "title": "Two CNOTs cancel, by rewriting",
+  "level": 2,
+  "statement": "The phase-free ZX-calculus (PQS §4.2, Figure 4.1) is enough to prove every equation between CNOT circuits (Theorem 4.2.14). Here is a small one: a CNOT is its own inverse ($E_{ij}^2 = 1$, Example 4.1.6).\n\n- (a) In the Proof Editor, the first step is the diagram of two CNOTs, one after the other, and the last is two plain wires. Fill in the steps between, each one rewrite: fuse spiders, disconnect a Z and an X spider joined by two wires (complementarity), remove identities, and multiply the numbers.\n",
+  "done": "The proof is solved: every step checks, and each is one rule.",
+  "book": "textbook/pqs04.html#ex-S4-4",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Two CNOTs cancel",
+    "label": "(a) CNOT · CNOT = 1: the proof is solved"
+   }
+  ],
+  "ungraded": []
+ }
+}

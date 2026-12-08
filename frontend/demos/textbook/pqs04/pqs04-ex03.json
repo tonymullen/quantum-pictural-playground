@@ -1,0 +1,361 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "S4.3 Undoing a CNOT circuit",
+ "description": "Build the inverse of a CNOT circuit, and see that its parity matrix is the inverse, not the transpose (PQS Remark 4.1.5).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-265",
+   "data": {
+    "name": "Forward",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      null,
+      {
+       "gate": "ctrl"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-266",
+   "data": {
+    "name": "Backward",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2062",
+   "data": {
+    "name": "Forward · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-265",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9118",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9119",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9120",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9121",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9122",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9123",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9124",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         2.8284271247461907,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6422",
+      "fromNodeId": "node-9118",
+      "fromPort": 1,
+      "toNodeId": "node-9119",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6423",
+      "fromNodeId": "node-9118",
+      "fromPort": 0,
+      "toNodeId": "node-9121",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6424",
+      "fromNodeId": "node-9120",
+      "fromPort": 1,
+      "toNodeId": "node-9121",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6425",
+      "fromNodeId": "node-9119",
+      "fromPort": 0,
+      "toNodeId": "node-9122",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6426",
+      "fromNodeId": "node-9120",
+      "fromPort": 0,
+      "toNodeId": "node-9123",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6427",
+      "fromNodeId": "node-9122",
+      "fromPort": 1,
+      "toNodeId": "node-9123",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2063",
+   "data": {
+    "name": "Backward · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-266",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9125",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9126",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9127",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-266"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-265"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs04-ex03",
+  "chapter": "S4",
+  "number": "S4.3",
+  "title": "Undoing a CNOT circuit",
+  "level": 1,
+  "statement": "For a unitary, the inverse is the adjoint: transpose and conjugate. A parity matrix is different: its inverse need not be its transpose (PQS Remark 4.1.5). Each CNOT is its own inverse (Example 4.1.6), so a CNOT circuit is undone by its own gates in reverse order.\n\n- (a) The circuit **Forward** is the circuit of Exercise S4.1. In **Backward**, build a circuit of at most three CNOTs that undoes it: Forward followed by Backward is the identity.\n- (b) Compare the two parity matrices in the Boolean View, and answer the question below.",
+  "done": "“Backward” undoes “Forward” with at most three CNOTs, and the question is answered.",
+  "book": "textbook/pqs04.html#ex-S4-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Backward",
+    "equals": "|000\\rangle\\langle 000| + |110\\rangle\\langle 100| + |101\\rangle\\langle 010| + |011\\rangle\\langle 110| + |111\\rangle\\langle 001| + |001\\rangle\\langle 101| + |010\\rangle\\langle 011| + |100\\rangle\\langle 111|",
+    "only": [
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 3,
+    "label": "(a) “Backward” undoes “Forward”, with at most three CNOTs"
+   },
+   {
+    "kind": "choice",
+    "id": "transpose",
+    "label": "(b) Inverse or transpose",
+    "question": "Forward’s parity matrix is A = (1 0 1) (1 1 0) (1 1 1). Which is Backward’s?",
+    "options": [
+     "(1 1 1) (1 0 1) (0 1 1)",
+     "(1 1 1) (0 1 1) (1 0 1)",
+     "(1 0 1) (1 1 0) (1 1 1)",
+     "(0 1 0) (0 1 1) (1 0 1)"
+    ],
+    "answer": 0,
+    "explain": "Backward’s matrix is A⁻¹: A times it is the identity. It is not Aᵀ = (1 1 1) (0 1 1) (1 0 1), whose product with A is not the identity.",
+    "why": [
+     null,
+     "That is Aᵀ, the transpose: multiply it by A and see that you do not get the identity.",
+     "That is A itself: Forward twice is not the identity.",
+     "Check it in the Boolean View: link it to Backward."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

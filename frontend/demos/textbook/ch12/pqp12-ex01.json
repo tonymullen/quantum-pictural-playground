@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-181",
+   "id": "circ-185",
    "data": {
     "name": "CNOT, then CNOT",
     "nQubits": 2,
@@ -50,16 +50,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1821",
+   "id": "doc-1840",
    "data": {
     "name": "CNOT, then CNOT · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-181",
+    "derivedFrom": "circ-185",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-7837",
+      "id": "node-7926",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -70,7 +70,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7838",
+      "id": "node-7927",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -81,7 +81,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7839",
+      "id": "node-7928",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -92,7 +92,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7840",
+      "id": "node-7929",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -103,7 +103,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7841",
+      "id": "node-7930",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -125,34 +125,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5595",
-      "fromNodeId": "node-7837",
+      "id": "wire-5678",
+      "fromNodeId": "node-7926",
       "fromPort": 1,
-      "toNodeId": "node-7838",
+      "toNodeId": "node-7927",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5596",
-      "fromNodeId": "node-7837",
+      "id": "wire-5679",
+      "fromNodeId": "node-7926",
       "fromPort": 0,
-      "toNodeId": "node-7839",
+      "toNodeId": "node-7928",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5597",
-      "fromNodeId": "node-7838",
+      "id": "wire-5680",
+      "fromNodeId": "node-7927",
       "fromPort": 0,
-      "toNodeId": "node-7840",
+      "toNodeId": "node-7929",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5598",
-      "fromNodeId": "node-7839",
+      "id": "wire-5681",
+      "fromNodeId": "node-7928",
       "fromPort": 1,
-      "toNodeId": "node-7840",
+      "toNodeId": "node-7929",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -161,7 +161,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1824",
+   "id": "doc-1843",
    "data": {
     "name": "Two CNOTs are nothing step",
     "tensorOrder": "big-endian",
@@ -170,7 +170,7 @@
     "ownerProof": "proof-308",
     "nodes": [
      {
-      "id": "node-7847",
+      "id": "node-7936",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -181,7 +181,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7848",
+      "id": "node-7937",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -192,7 +192,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7849",
+      "id": "node-7938",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -203,7 +203,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7850",
+      "id": "node-7939",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -214,7 +214,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7851",
+      "id": "node-7940",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -236,34 +236,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5603",
-      "fromNodeId": "node-7847",
+      "id": "wire-5686",
+      "fromNodeId": "node-7936",
       "fromPort": 1,
-      "toNodeId": "node-7848",
+      "toNodeId": "node-7937",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5604",
-      "fromNodeId": "node-7847",
+      "id": "wire-5687",
+      "fromNodeId": "node-7936",
       "fromPort": 0,
-      "toNodeId": "node-7849",
+      "toNodeId": "node-7938",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5605",
-      "fromNodeId": "node-7848",
+      "id": "wire-5688",
+      "fromNodeId": "node-7937",
       "fromPort": 0,
-      "toNodeId": "node-7850",
+      "toNodeId": "node-7939",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5606",
-      "fromNodeId": "node-7849",
+      "id": "wire-5689",
+      "fromNodeId": "node-7938",
       "fromPort": 1,
-      "toNodeId": "node-7850",
+      "toNodeId": "node-7939",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -272,7 +272,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1826",
+   "id": "doc-1845",
    "data": {
     "name": "Two CNOTs are nothing step",
     "tensorOrder": "big-endian",
@@ -281,7 +281,7 @@
     "ownerProof": "proof-308",
     "nodes": [
      {
-      "id": "node-7854",
+      "id": "node-7943",
       "typeKey": "identity",
       "x": 140,
       "y": 220,
@@ -292,7 +292,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7855",
+      "id": "node-7944",
       "typeKey": "identity",
       "x": 260,
       "y": 220,
@@ -314,13 +314,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1824",
+      "diagram": "doc-1843",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1826",
+      "diagram": "doc-1845",
       "relation": "=",
       "note": "",
       "source": null
@@ -352,7 +352,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-181"
+       "docId": "circ-185"
       }
      },
      {
@@ -369,7 +369,7 @@
  },
  "exercise": {
   "id": "pqp12-ex01",
-  "chapter": 12,
+  "chapter": "12",
   "number": "12.1",
   "title": "A circuit as a ZX diagram",
   "level": 1,

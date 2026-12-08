@@ -9,6 +9,16 @@
  * was checked against. Nothing is cited from memory.
  */
 export const BIB = {
+  pqs: {
+    short: 'PQS',
+    authors: 'Aleks Kissinger and John van de Wetering',
+    title: 'Picturing Quantum Software: An Introduction to the ZX-Calculus and Quantum Compilation',
+    publisher: 'Preprint', year: 2024,
+    url: 'https://zxcalc.github.io/book/html/main_html.html',
+    note: 'Cited from the online HTML edition, Preprint Version 1.4.0 (13 October 2026), by section and by numbered result, '
+      + 'algorithm and exercise. The book is published under the Creative Commons Attribution-NonCommercial 4.0 licence (github.com/zxcalc/book).',
+    checked: 'The HTML edition’s title page and contents; Chapter 4’s sections and numbered items (read 2026-12-08); the citation and licence in the github.com/zxcalc/book README.',
+  },
   pqp: {
     short: 'PQP',
     authors: 'Bob Coecke and Aleks Kissinger',

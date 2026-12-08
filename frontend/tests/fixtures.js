@@ -1796,12 +1796,26 @@ log('\n=== M1e: Strong complementarity (sc) and Euler decomposition (eu) ===');
     const { d, z, x } = cnot(zBelow), before = tensorOf(d);
     const r = apply(d, [z, x], 'bialgebra');
     assert(r.ok, `(sc) applies to a phase-free Z and X spider joined by one wire (${zBelow ? 'Z → X' : 'X → Z'})`);
-    assert(of(d, 'x-spider').length === 2 && of(d, 'z-spider').length === 2 && d.wires.length === 4,
+    const kind = id => d.nodes.get(id).type.key, bip = d.wires.filter(w => new Set([kind(w.fromNodeId), kind(w.toNodeId)]).size === 2 && [kind(w.fromNodeId), kind(w.toNodeId)].every(k => /spider/.test(k)));
+    assert(of(d, 'x-spider').length === 2 && of(d, 'z-spider').length === 2 && bip.length === 4,
       '…giving two X spiders and two Z spiders, each X joined to each Z (a 2 × 2 complete bipartite graph)');
     const after = tensorOf(d);
     // the same map up to a non-zero number (the check that made the step kept it)
     const k = before.d.findIndex(z => C.abs(z) > 1e-9), lam = C.div(after.d[k], before.d[k]);
     assert(!C.isZero(lam) && Tensor.equal(after, Tensor.scale(lam, before), 1e-9), `…the same map up to the number ${C.str(lam)}`);
+  }
+  // and back: the 2 × 2 bipartite graph of a CNOT's (sc) into one Z and one X spider again
+  {
+    const { d, z, x } = cnot(true), before = tensorOf(d);
+    apply(d, [z, x], 'bialgebra');
+    const four = [...of(d, 'x-spider'), ...of(d, 'z-spider')];
+    const r = rulesFor(d, four.map(n => n.id)).find(q => q.id === 'bialgebra');
+    assert(r && r.name === 'Strong complementarity (back to two spiders)', '(sc) backwards is offered on the complete bipartite graph');
+    const res = applyRewrite(d, r);
+    const after = tensorOf(d), k = before.d.findIndex(v => C.abs(v) > 1e-9), lam = C.div(after.d[k], before.d[k]);
+    assert(res.ok && of(d, 'z-spider').length === 1 && of(d, 'x-spider').length === 1 && Tensor.equal(after, Tensor.scale(lam, before), 1e-9),
+      '…giving one Z and one X spider joined by one wire: the CNOT again (up to a number)');
+    assert(!rulesFor(d, [...of(d, 'x-spider'), ...of(d, 'z-spider'), ...of(d, 'scalar')].map(n => n.id)).some(q => q.id === 'bialgebra' && q.ctx.back), '…not offered when the selection is not a bipartite graph');
   }
   // GHZ-like: a Z state with three legs, one into an X spider with two more outputs — the bipartite graph is 2 × 2 again
   const d2 = new DiagramDocument('sc2');

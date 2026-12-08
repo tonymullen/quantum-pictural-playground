@@ -1,0 +1,583 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "S4.2 Synthesise it again",
+ "description": "A circuit of 7 CNOTs has a parity matrix that Gaussian elimination builds with 3: find it (PQS Exercise 4.1(b), Algorithm 1).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-261",
+   "data": {
+    "name": "Given",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      null,
+      {
+       "gate": "ctrl"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-262",
+   "data": {
+    "name": "Yours",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2058",
+   "data": {
+    "name": "Given · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-261",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9064",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9065",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9066",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9067",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9068",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9069",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9070",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9071",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9072",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9073",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9074",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9075",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 40,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9076",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": -40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9077",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": -40,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9078",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "8√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         11.313708498984763,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6368",
+      "fromNodeId": "node-9064",
+      "fromPort": 1,
+      "toNodeId": "node-9065",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6369",
+      "fromNodeId": "node-9064",
+      "fromPort": 0,
+      "toNodeId": "node-9066",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6370",
+      "fromNodeId": "node-9066",
+      "fromPort": 1,
+      "toNodeId": "node-9067",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6371",
+      "fromNodeId": "node-9065",
+      "fromPort": 0,
+      "toNodeId": "node-9068",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6372",
+      "fromNodeId": "node-9067",
+      "fromPort": 0,
+      "toNodeId": "node-9069",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6373",
+      "fromNodeId": "node-9068",
+      "fromPort": 1,
+      "toNodeId": "node-9069",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6374",
+      "fromNodeId": "node-9069",
+      "fromPort": 0,
+      "toNodeId": "node-9070",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6375",
+      "fromNodeId": "node-9066",
+      "fromPort": 0,
+      "toNodeId": "node-9071",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6376",
+      "fromNodeId": "node-9070",
+      "fromPort": 1,
+      "toNodeId": "node-9071",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6377",
+      "fromNodeId": "node-9071",
+      "fromPort": 0,
+      "toNodeId": "node-9072",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6378",
+      "fromNodeId": "node-9070",
+      "fromPort": 0,
+      "toNodeId": "node-9073",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6379",
+      "fromNodeId": "node-9072",
+      "fromPort": 1,
+      "toNodeId": "node-9073",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6380",
+      "fromNodeId": "node-9073",
+      "fromPort": 0,
+      "toNodeId": "node-9074",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6381",
+      "fromNodeId": "node-9072",
+      "fromPort": 0,
+      "toNodeId": "node-9075",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6382",
+      "fromNodeId": "node-9074",
+      "fromPort": 1,
+      "toNodeId": "node-9075",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6383",
+      "fromNodeId": "node-9068",
+      "fromPort": 0,
+      "toNodeId": "node-9076",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6384",
+      "fromNodeId": "node-9075",
+      "fromPort": 0,
+      "toNodeId": "node-9077",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6385",
+      "fromNodeId": "node-9076",
+      "fromPort": 1,
+      "toNodeId": "node-9077",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2059",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-262",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9079",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9080",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9081",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-262"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-261"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs04-ex02",
+  "chapter": "S4",
+  "number": "S4.2",
+  "title": "Synthesise it again",
+  "level": 2,
+  "statement": "The circuit **Given** has 7 CNOTs. Every invertible parity matrix is a CNOT circuit, and PQS Algorithm 1 (CNOT-SYNTH) finds one by Gauss–Jordan elimination: reduce A to the identity with row operations, and each operation “add row c to row t” is a CNOT with control c and target t (Theorem 4.1.7).\n\n- (a) Find the parity matrix of **Given** (the Boolean View will tell you).\n- (b) Run Algorithm 1 on it by hand, and build the CNOTs it gives in the circuit **Yours**: at most 3, with the same parity matrix as Given.\n- (c) Answer the question below.",
+  "done": "“Yours” has the same parity matrix as “Given”, with at most 3 CNOTs, and the question is answered.",
+  "book": "textbook/pqs04.html#ex-S4-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "|000\\rangle\\langle 000| + |010\\rangle\\langle 100| + |111\\rangle\\langle 010| + |101\\rangle\\langle 110| + |001\\rangle\\langle 001| + |011\\rangle\\langle 101| + |110\\rangle\\langle 011| + |100\\rangle\\langle 111|",
+    "only": [
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 3,
+    "label": "(b) “Yours” is the same CNOT circuit as Given, in at most 3 CNOTs"
+   },
+   {
+    "kind": "choice",
+    "id": "invertible",
+    "label": "(c) Why it can be done",
+    "question": "Algorithm 1 needs A to be invertible. Why is the parity matrix of a CNOT circuit always invertible?",
+    "options": [
+     "It is a product of the gates’ matrices E_ij, and each E_ij is its own inverse",
+     "A parity matrix is always symmetric",
+     "A parity matrix always has 1s on its diagonal",
+     "A CNOT circuit’s parity matrix is always the identity"
+    ],
+    "answer": 0,
+    "explain": "E_ij E_ij = 1 (PQS Example 4.1.6), so a product of them is invertible: undo the gates in reverse order.",
+    "why": [
+     null,
+     "The parity matrix of Three CNOTs (Exercise S4.1) is not symmetric.",
+     "A swap’s parity matrix has 0s on its diagonal (Part I, Exercise 9.9).",
+     "Then every CNOT circuit would do nothing."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(b) running Algorithm 1 by hand"
+  ]
+ }
+}

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-201",
+   "id": "circ-205",
    "data": {
     "name": "One step",
     "nQubits": 2,
@@ -42,16 +42,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1869",
+   "id": "doc-1888",
    "data": {
     "name": "One step · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-201",
+    "derivedFrom": "circ-205",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8194",
+      "id": "node-8283",
       "typeKey": "z-spider",
       "x": 230,
       "y": 520,
@@ -63,7 +63,7 @@
       "thick": true
      },
      {
-      "id": "node-8195",
+      "id": "node-8284",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -75,7 +75,7 @@
       "thick": true
      },
      {
-      "id": "node-8196",
+      "id": "node-8285",
       "typeKey": "z-spider",
       "x": 230,
       "y": 440,
@@ -87,7 +87,7 @@
       "thick": true
      },
      {
-      "id": "node-8197",
+      "id": "node-8286",
       "typeKey": "hadamard",
       "x": 175,
       "y": 440,
@@ -99,7 +99,7 @@
       "thick": true
      },
      {
-      "id": "node-8198",
+      "id": "node-8287",
       "typeKey": "discard",
       "x": 120,
       "y": 360,
@@ -113,34 +113,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5801",
-      "fromNodeId": "node-8194",
+      "id": "wire-5884",
+      "fromNodeId": "node-8283",
       "fromPort": 0,
-      "toNodeId": "node-8196",
+      "toNodeId": "node-8285",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5802",
-      "fromNodeId": "node-8195",
+      "id": "wire-5885",
+      "fromNodeId": "node-8284",
       "fromPort": 1,
-      "toNodeId": "node-8197",
+      "toNodeId": "node-8286",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5803",
-      "fromNodeId": "node-8197",
+      "id": "wire-5886",
+      "fromNodeId": "node-8286",
       "fromPort": 0,
-      "toNodeId": "node-8196",
+      "toNodeId": "node-8285",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5804",
-      "fromNodeId": "node-8195",
+      "id": "wire-5887",
+      "fromNodeId": "node-8284",
       "fromPort": 0,
-      "toNodeId": "node-8198",
+      "toNodeId": "node-8287",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -167,7 +167,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-201"
+       "docId": "circ-205"
       }
      },
      {
@@ -179,14 +179,14 @@
         "type": "leaf",
         "editorType": "Amplitude Viewer",
         "state": {
-         "docId": "circ-201"
+         "docId": "circ-205"
         }
        },
        {
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "circ-201",
+         "docId": "circ-205",
          "autoGenerate": false
         }
        }
@@ -198,7 +198,7 @@
  },
  "exercise": {
   "id": "pqp12-ex09",
-  "chapter": 12,
+  "chapter": "12",
   "number": "12.9",
   "title": "A gate by measurement",
   "level": 3,

@@ -31,17 +31,15 @@ import { captureWorkbook, openWorkbookDocuments } from '../js/workbooks/Workbook
 import { DEMOS as SOFTWARE } from './demos/software.mjs';
 import { withQuestions } from './textbook/questions.mjs';
 import { gradeExercise, namesUsedBy } from '../js/core/ExerciseGrader.js';
+import { loadChapters, chapterKey, chapterPrefix, chapterDir } from './textbook/chapters.mjs';
+import { PARTS } from '../textbook/js/chapters.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const pad = n => String(n).padStart(2, '0');
 const arg = name => { const k = process.argv.indexOf(name); return k > 0 ? process.argv[k + 1] : null; };
-const ONLY = arg('--only') ? arg('--only').split(',').map(Number) : null;
+const ONLY = arg('--only') ? arg('--only').split(',') : null;          // chapter keys: 6, S4
 const OUT = arg('--out') ? path.resolve(arg('--out')) : path.join(HERE, '..', 'demos');
-const CHAPTERS = [];
-for (let n = 3; n <= 13; n++) {
-  const f = path.join(HERE, 'textbook', `ch${pad(n)}.mjs`);
-  if (existsSync(f) && (!ONLY || ONLY.includes(n))) CHAPTERS.push((await import(pathToFileURL(f).href)).default);
-}
+const CHAPTERS = await loadChapters(key => !ONLY || ONLY.includes(key));
 const warnings = [];
 
 /** Build one workbook, check it, write it, and return its index entry. */
@@ -85,7 +83,7 @@ function build(item, { file, folder, exercise = null, book = null, mayFail = [] 
 }
 
 // Generated folders are rebuilt from scratch (so a removed demo disappears)
-if (ONLY) for (const ch of CHAPTERS) rmSync(path.join(OUT, 'textbook', `ch${pad(ch.number)}`), { recursive: true, force: true });
+if (ONLY) for (const ch of CHAPTERS) rmSync(path.join(OUT, 'textbook', chapterDir(ch)), { recursive: true, force: true });
 else for (const dir of ['textbook', 'software']) rmSync(path.join(OUT, dir), { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 if (!ONLY) for (const f of readdirSync(OUT)) if (f.endsWith('.json') && f !== 'index.json') rmSync(path.join(OUT, f));
@@ -99,22 +97,23 @@ const add = entry => {
 };
 
 for (const ch of CHAPTERS) {
-  const n = ch.number, dir = `textbook/ch${pad(n)}`, chapterFolder = `Chapter ${n} · ${ch.title}`;
+  const n = chapterKey(ch), dir = `textbook/${chapterDir(ch)}`, chapterFolder = `Chapter ${n} · ${ch.title}`;
+  const top = ch.part === 2 ? ['Textbook', PARTS[2], chapterFolder] : ['Textbook', chapterFolder];   // Part II has a folder of its own
   for (const demo of ch.demos) {
-    add(build(demo, { file: `${dir}/${demo.id}.json`, folder: ['Textbook', chapterFolder, 'Demos'],
+    add(build(demo, { file: `${dir}/${demo.id}.json`, folder: [...top, 'Demos'],
       book: `textbook/${ch.page}${demo.anchor ? '#' + demo.anchor : ''}` }));
   }
   ch.exercises.forEach((ex, k) => {
-    const number = `${n}.${k + 1}`, id = `pqp${pad(n)}-ex${pad(k + 1)}`;
+    const number = `${n}.${k + 1}`, id = `${chapterPrefix(ch)}-ex${pad(k + 1)}`;
     const book = `textbook/${ch.page}#ex-${n}-${k + 1}`;
     const exercise = withQuestions({ id, chapter: n, number, title: ex.title, level: ex.level, statement: ex.statement, done: ex.done, book,
       ...(ex.checks ? { checks: ex.checks } : {}), ...(ex.ungraded ? { ungraded: ex.ungraded } : {}) });
     add(build({ ...ex, id, name: `${number} ${ex.title}`, description: ex.summary }, {
-      file: `${dir}/${id}.json`, folder: ['Textbook', chapterFolder, 'Exercises'], exercise, book, mayFail: ex.mayFail || [] }));
+      file: `${dir}/${id}.json`, folder: [...top, 'Exercises'], exercise, book, mayFail: ex.mayFail || [] }));
   });
 }
 if (!ONLY) for (const demo of SOFTWARE) add(build(demo, { file: `software/${demo.id}.json`, folder: ['Software tour'] }));
 
-writeFileSync(path.join(OUT, ONLY ? `index-ch${ONLY.map(pad).join('-')}.json` : 'index.json'), JSON.stringify({ demos: index }, null, 1) + '\n');
+writeFileSync(path.join(OUT, ONLY ? `index-ch${ONLY.join('-')}.json` : 'index.json'), JSON.stringify({ demos: index }, null, 1) + '\n');
 for (const w of warnings) console.log(`  ⚠ ${w}`);
 console.log(`✓ ${ONLY ? 'chapter ' + ONLY.join(', ') : 'index.json'}  (${index.length} workbooks)`);

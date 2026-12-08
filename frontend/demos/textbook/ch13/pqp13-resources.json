@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1881",
+   "id": "doc-1900",
    "data": {
     "name": "A conversion (13.1)",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8334",
+      "id": "node-8423",
       "typeKey": "state",
       "x": 200,
       "y": 320,
@@ -34,7 +34,7 @@
       "process": true
      },
      {
-      "id": "node-8335",
+      "id": "node-8424",
       "typeKey": "morphism",
       "x": 200,
       "y": 210,
@@ -57,10 +57,10 @@
     ],
     "wires": [
      {
-      "id": "wire-5911",
-      "fromNodeId": "node-8334",
+      "id": "wire-5994",
+      "fromNodeId": "node-8423",
       "fromPort": 0,
-      "toNodeId": "node-8335",
+      "toNodeId": "node-8424",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -69,7 +69,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1882",
+   "id": "doc-1901",
    "data": {
     "name": "CNOT twice is free (Remark 13.2) step",
     "tensorOrder": "big-endian",
@@ -78,7 +78,7 @@
     "ownerProof": "proof-312",
     "nodes": [
      {
-      "id": "node-8336",
+      "id": "node-8425",
       "typeKey": "identity",
       "x": 170,
       "y": 380,
@@ -89,7 +89,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8337",
+      "id": "node-8426",
       "typeKey": "identity",
       "x": 230,
       "y": 380,
@@ -100,7 +100,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8338",
+      "id": "node-8427",
       "typeKey": "morphism",
       "x": 200,
       "y": 290,
@@ -180,7 +180,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8339",
+      "id": "node-8428",
       "typeKey": "morphism",
       "x": 200,
       "y": 170,
@@ -262,34 +262,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5912",
-      "fromNodeId": "node-8336",
+      "id": "wire-5995",
+      "fromNodeId": "node-8425",
       "fromPort": 0,
-      "toNodeId": "node-8338",
+      "toNodeId": "node-8427",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5913",
-      "fromNodeId": "node-8337",
+      "id": "wire-5996",
+      "fromNodeId": "node-8426",
       "fromPort": 0,
-      "toNodeId": "node-8338",
+      "toNodeId": "node-8427",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5914",
-      "fromNodeId": "node-8338",
+      "id": "wire-5997",
+      "fromNodeId": "node-8427",
       "fromPort": 0,
-      "toNodeId": "node-8339",
+      "toNodeId": "node-8428",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5915",
-      "fromNodeId": "node-8338",
+      "id": "wire-5998",
+      "fromNodeId": "node-8427",
       "fromPort": 1,
-      "toNodeId": "node-8339",
+      "toNodeId": "node-8428",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -298,7 +298,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1883",
+   "id": "doc-1902",
    "data": {
     "name": "CNOT twice is free (Remark 13.2) step",
     "tensorOrder": "big-endian",
@@ -307,7 +307,7 @@
     "ownerProof": "proof-312",
     "nodes": [
      {
-      "id": "node-8340",
+      "id": "node-8429",
       "typeKey": "identity",
       "x": 170,
       "y": 240,
@@ -318,7 +318,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8341",
+      "id": "node-8430",
       "typeKey": "identity",
       "x": 230,
       "y": 240,
@@ -340,13 +340,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1882",
+      "diagram": "doc-1901",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1883",
+      "diagram": "doc-1902",
       "relation": "=",
       "note": "CNOT ∘ CNOT = 1: doing nothing, which is free",
       "source": null
@@ -364,7 +364,7 @@
     "type": "leaf",
     "editorType": "Diagram Editor",
     "state": {
-     "docId": "doc-1881",
+     "docId": "doc-1900",
      "orientation": "pqp",
      "view": {
       "fitted": true

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1736",
+   "id": "doc-1755",
    "data": {
     "name": "The phases fuse step",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": "proof-292",
     "nodes": [
      {
-      "id": "node-6825",
+      "id": "node-6914",
       "typeKey": "x-spider",
       "x": 200,
       "y": 330,
@@ -33,7 +33,7 @@
       "thick": true
      },
      {
-      "id": "node-6826",
+      "id": "node-6915",
       "typeKey": "x-spider",
       "x": 125,
       "y": 240,
@@ -45,7 +45,7 @@
       "thick": true
      },
      {
-      "id": "node-6827",
+      "id": "node-6916",
       "typeKey": "dot",
       "x": 125,
       "y": 150,
@@ -64,7 +64,7 @@
       }
      },
      {
-      "id": "node-6828",
+      "id": "node-6917",
       "typeKey": "x-spider",
       "x": 200,
       "y": 240,
@@ -76,7 +76,7 @@
       "thick": true
      },
      {
-      "id": "node-6829",
+      "id": "node-6918",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -95,7 +95,7 @@
       }
      },
      {
-      "id": "node-6830",
+      "id": "node-6919",
       "typeKey": "x-spider",
       "x": 275,
       "y": 240,
@@ -107,7 +107,7 @@
       "thick": true
      },
      {
-      "id": "node-6831",
+      "id": "node-6920",
       "typeKey": "dot",
       "x": 275,
       "y": 150,
@@ -128,50 +128,50 @@
     ],
     "wires": [
      {
-      "id": "wire-4643",
-      "fromNodeId": "node-6825",
+      "id": "wire-4726",
+      "fromNodeId": "node-6914",
       "fromPort": 0,
-      "toNodeId": "node-6826",
+      "toNodeId": "node-6915",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4644",
-      "fromNodeId": "node-6826",
+      "id": "wire-4727",
+      "fromNodeId": "node-6915",
       "fromPort": 0,
-      "toNodeId": "node-6827",
+      "toNodeId": "node-6916",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4645",
-      "fromNodeId": "node-6825",
+      "id": "wire-4728",
+      "fromNodeId": "node-6914",
       "fromPort": 1,
-      "toNodeId": "node-6828",
+      "toNodeId": "node-6917",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4646",
-      "fromNodeId": "node-6828",
+      "id": "wire-4729",
+      "fromNodeId": "node-6917",
       "fromPort": 0,
-      "toNodeId": "node-6829",
+      "toNodeId": "node-6918",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4647",
-      "fromNodeId": "node-6825",
+      "id": "wire-4730",
+      "fromNodeId": "node-6914",
       "fromPort": 2,
-      "toNodeId": "node-6830",
+      "toNodeId": "node-6919",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4648",
-      "fromNodeId": "node-6830",
+      "id": "wire-4731",
+      "fromNodeId": "node-6919",
       "fromPort": 0,
-      "toNodeId": "node-6831",
+      "toNodeId": "node-6920",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -180,7 +180,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1738",
+   "id": "doc-1757",
    "data": {
     "name": "The phases fuse step",
     "tensorOrder": "big-endian",
@@ -189,7 +189,7 @@
     "ownerProof": "proof-292",
     "nodes": [
      {
-      "id": "node-6836",
+      "id": "node-6925",
       "typeKey": "x-spider",
       "x": 200,
       "y": 280,
@@ -201,7 +201,7 @@
       "thick": true
      },
      {
-      "id": "node-6837",
+      "id": "node-6926",
       "typeKey": "dot",
       "x": 125,
       "y": 150,
@@ -220,7 +220,7 @@
       }
      },
      {
-      "id": "node-6838",
+      "id": "node-6927",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -239,7 +239,7 @@
       }
      },
      {
-      "id": "node-6839",
+      "id": "node-6928",
       "typeKey": "dot",
       "x": 275,
       "y": 150,
@@ -260,26 +260,26 @@
     ],
     "wires": [
      {
-      "id": "wire-4652",
-      "fromNodeId": "node-6836",
+      "id": "wire-4735",
+      "fromNodeId": "node-6925",
       "fromPort": 0,
-      "toNodeId": "node-6837",
+      "toNodeId": "node-6926",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4653",
-      "fromNodeId": "node-6836",
+      "id": "wire-4736",
+      "fromNodeId": "node-6925",
       "fromPort": 1,
-      "toNodeId": "node-6838",
+      "toNodeId": "node-6927",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4654",
-      "fromNodeId": "node-6836",
+      "id": "wire-4737",
+      "fromNodeId": "node-6925",
       "fromPort": 2,
-      "toNodeId": "node-6839",
+      "toNodeId": "node-6928",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -288,7 +288,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1739",
+   "id": "doc-1758",
    "data": {
     "name": "Scenario ZYY",
     "tensorOrder": "big-endian",
@@ -297,7 +297,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-6840",
+      "id": "node-6929",
       "typeKey": "x-spider",
       "x": 200,
       "y": 330,
@@ -309,7 +309,7 @@
       "thick": true
      },
      {
-      "id": "node-6841",
+      "id": "node-6930",
       "typeKey": "x-spider",
       "x": 125,
       "y": 240,
@@ -321,7 +321,7 @@
       "thick": true
      },
      {
-      "id": "node-6842",
+      "id": "node-6931",
       "typeKey": "dot",
       "x": 125,
       "y": 150,
@@ -340,7 +340,7 @@
       }
      },
      {
-      "id": "node-6843",
+      "id": "node-6932",
       "typeKey": "x-spider",
       "x": 200,
       "y": 240,
@@ -352,7 +352,7 @@
       "thick": true
      },
      {
-      "id": "node-6844",
+      "id": "node-6933",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -371,7 +371,7 @@
       }
      },
      {
-      "id": "node-6845",
+      "id": "node-6934",
       "typeKey": "x-spider",
       "x": 275,
       "y": 240,
@@ -383,7 +383,7 @@
       "thick": true
      },
      {
-      "id": "node-6846",
+      "id": "node-6935",
       "typeKey": "dot",
       "x": 275,
       "y": 150,
@@ -404,50 +404,50 @@
     ],
     "wires": [
      {
-      "id": "wire-4655",
-      "fromNodeId": "node-6840",
+      "id": "wire-4738",
+      "fromNodeId": "node-6929",
       "fromPort": 0,
-      "toNodeId": "node-6841",
+      "toNodeId": "node-6930",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4656",
-      "fromNodeId": "node-6841",
+      "id": "wire-4739",
+      "fromNodeId": "node-6930",
       "fromPort": 0,
-      "toNodeId": "node-6842",
+      "toNodeId": "node-6931",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4657",
-      "fromNodeId": "node-6840",
+      "id": "wire-4740",
+      "fromNodeId": "node-6929",
       "fromPort": 1,
-      "toNodeId": "node-6843",
+      "toNodeId": "node-6932",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4658",
-      "fromNodeId": "node-6843",
+      "id": "wire-4741",
+      "fromNodeId": "node-6932",
       "fromPort": 0,
-      "toNodeId": "node-6844",
+      "toNodeId": "node-6933",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4659",
-      "fromNodeId": "node-6840",
+      "id": "wire-4742",
+      "fromNodeId": "node-6929",
       "fromPort": 2,
-      "toNodeId": "node-6845",
+      "toNodeId": "node-6934",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4660",
-      "fromNodeId": "node-6845",
+      "id": "wire-4743",
+      "fromNodeId": "node-6934",
       "fromPort": 0,
-      "toNodeId": "node-6846",
+      "toNodeId": "node-6935",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -462,13 +462,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1736",
+      "diagram": "doc-1755",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1738",
+      "diagram": "doc-1757",
       "relation": "=",
       "note": "",
       "source": null
@@ -513,7 +513,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1739",
+         "docId": "doc-1758",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -524,7 +524,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-1739",
+         "docId": "doc-1758",
          "autoGenerate": false
         }
        }
@@ -536,7 +536,7 @@
  },
  "exercise": {
   "id": "pqp11-ex04",
-  "chapter": 11,
+  "chapter": "11",
   "number": "11.4",
   "title": "Phases on the GHZ legs",
   "level": 2,

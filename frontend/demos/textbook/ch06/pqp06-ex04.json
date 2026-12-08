@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-33",
+   "id": "circ-37",
    "data": {
     "name": "State A",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-34",
+   "id": "circ-38",
    "data": {
     "name": "State B",
     "nQubits": 1,
@@ -55,7 +55,7 @@
     "name": "State A · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-33",
+    "derivedFrom": "circ-37",
     "ownerProof": null,
     "nodes": [
      {
@@ -100,7 +100,7 @@
     "name": "State B · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-34",
+    "derivedFrom": "circ-38",
     "ownerProof": null,
     "nodes": [
      {
@@ -146,11 +146,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-33",
+      "ref": "circ-37",
       "weight": "p"
      },
      {
-      "ref": "circ-34",
+      "ref": "circ-38",
       "weight": "1-p"
      }
     ],
@@ -192,7 +192,7 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-34"
+         "docId": "circ-38"
         }
        }
       ]
@@ -211,7 +211,7 @@
  },
  "exercise": {
   "id": "pqp06-ex04",
-  "chapter": 6,
+  "chapter": "6",
   "number": "6.4",
   "title": "Mixing two pure states",
   "level": 1,

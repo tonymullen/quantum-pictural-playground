@@ -1903,7 +1903,7 @@
   {
    "id": "pqp09-strong",
    "name": "9.4 Strong complementarity",
-   "description": "PQP §9.3: the bialgebra law (9.64) — a 4-cycle of Z and X spiders is a Z and an X spider joined by one wire — checked with numbers (the Playground has no rewrite for it); and the X spider with three inputs as a parity map (9.97): open it in the Numbers Editor.",
+   "description": "PQP §9.3: the bialgebra law (9.64) — a 4-cycle of Z and X spiders is a Z and an X spider joined by one wire — as the one-click rewrite Strong complementarity (select the four spiders); and the X spider with three inputs as a parity map (9.97): open it in the Numbers Editor.",
    "summary": {
     "circuits": 0,
     "diagrams": 1,
@@ -3375,6 +3375,178 @@
    "book": "textbook/ch13.html#ex-13-10",
    "exercise": {
     "number": "13.10",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs04-tour",
+   "name": "S4.0 Parity matrices",
+   "description": "PQS §4.1: a CNOT circuit sends each basis state to one basis state, |x⟩ ↦ |Ax⟩, with A a parity matrix over 𝔽₂ (Prop. 4.1.3). The Boolean View writes A out, with each output as the parity of some inputs; the Numbers Editor shows the same circuit as its 8 × 8 matrix, a permutation of the basis states (PQS Remark 4.1.5: two matrices for one circuit). Add a CNOT and watch both change; Synthesise as CNOTs builds a circuit back from A.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter S4 · CNOT circuits and parity matrices",
+    "Demos"
+   ],
+   "file": "textbook/pqs04/pqs04-tour.json",
+   "book": "textbook/pqs04.html#playground"
+  },
+  {
+   "id": "pqs04-phasefree",
+   "name": "S4.1 Strong complementarity",
+   "description": "PQS §4.2 and Figure 4.1: the phase-free ZX-calculus has spider fusion and strong complementarity (sc). A CNOT is a Z spider joined to an X spider by one wire; (sc) turns them into a complete bipartite graph, an X spider for each of the Z spider’s other legs and a Z spider for each of the X spider’s. The Rule Reference beside it gives each rule’s name in PQP and in PQS.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter S4 · CNOT circuits and parity matrices",
+    "Demos"
+   ],
+   "file": "textbook/pqs04/pqs04-phasefree.json",
+   "book": "textbook/pqs04.html#sec-4-2"
+  },
+  {
+   "id": "pqs04-line",
+   "name": "S4.2 CNOTs on a line",
+   "description": "PQS §4.4: on hardware where qubit 0 can only talk to qubit 1, and qubit 1 to qubit 2, a CNOT from q0 to q2 has to be built from CNOTs between neighbours. Swap insertion (PQS (4.20)) does it with seven: swap q1 and q2 (three CNOTs), a CNOT from q0 to q1, and swap back. The two Boolean Views show the same parity matrix. Exercise S4.5 asks for a cheaper way.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter S4 · CNOT circuits and parity matrices",
+    "Demos"
+   ],
+   "file": "textbook/pqs04/pqs04-line.json",
+   "book": "textbook/pqs04.html#sec-4-4"
+  },
+  {
+   "id": "pqs04-ex01",
+   "name": "S4.1 Reading a parity matrix",
+   "description": "Work out the parity matrix of a three-CNOT circuit by hand (PQS Exercise 4.1(a)), then check it in the Boolean View.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter S4 · CNOT circuits and parity matrices",
+    "Exercises"
+   ],
+   "file": "textbook/pqs04/pqs04-ex01.json",
+   "book": "textbook/pqs04.html#ex-S4-1",
+   "exercise": {
+    "number": "S4.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs04-ex02",
+   "name": "S4.2 Synthesise it again",
+   "description": "A circuit of 7 CNOTs has a parity matrix that Gaussian elimination builds with 3: find it (PQS Exercise 4.1(b), Algorithm 1).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter S4 · CNOT circuits and parity matrices",
+    "Exercises"
+   ],
+   "file": "textbook/pqs04/pqs04-ex02.json",
+   "book": "textbook/pqs04.html#ex-S4-2",
+   "exercise": {
+    "number": "S4.2",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs04-ex03",
+   "name": "S4.3 Undoing a CNOT circuit",
+   "description": "Build the inverse of a CNOT circuit, and see that its parity matrix is the inverse, not the transpose (PQS Remark 4.1.5).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter S4 · CNOT circuits and parity matrices",
+    "Exercises"
+   ],
+   "file": "textbook/pqs04/pqs04-ex03.json",
+   "book": "textbook/pqs04.html#ex-S4-3",
+   "exercise": {
+    "number": "S4.3",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs04-ex04",
+   "name": "S4.4 Two CNOTs cancel, by rewriting",
+   "description": "Prove with the phase-free ZX rules that a CNOT followed by the same CNOT is the identity (PQS §4.2).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter S4 · CNOT circuits and parity matrices",
+    "Exercises"
+   ],
+   "file": "textbook/pqs04/pqs04-ex04.json",
+   "book": "textbook/pqs04.html#ex-S4-4",
+   "exercise": {
+    "number": "S4.4",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs04-ex05",
+   "name": "S4.5 A CNOT across a line",
+   "description": "Build a CNOT from q0 to q2 out of CNOTs between neighbouring qubits only, with four of them (PQS §4.4).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter S4 · CNOT circuits and parity matrices",
+    "Exercises"
+   ],
+   "file": "textbook/pqs04/pqs04-ex05.json",
+   "book": "textbook/pqs04.html#ex-S4-5",
+   "exercise": {
+    "number": "S4.5",
     "level": 3
    }
   },

@@ -1,0 +1,438 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "S4.1 Strong complementarity",
+ "description": "PQS §4.2 and Figure 4.1: the phase-free ZX-calculus has spider fusion and strong complementarity (sc). A CNOT is a Z spider joined to an X spider by one wire; (sc) turns them into a complete bipartite graph, an X spider for each of the Z spider’s other legs and a Z spider for each of the X spider’s. The Rule Reference beside it gives each rule’s name in PQP and in PQS.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-253",
+   "data": {
+    "name": "A CNOT",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2027",
+   "data": {
+    "name": "A CNOT · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-253",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-8885",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8886",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8887",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6236",
+      "fromNodeId": "node-8885",
+      "fromPort": 1,
+      "toNodeId": "node-8886",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2028",
+   "data": {
+    "name": "Strong complementarity on a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-328",
+    "nodes": [
+     {
+      "id": "node-8888",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8889",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8890",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6237",
+      "fromNodeId": "node-8888",
+      "fromPort": 1,
+      "toNodeId": "node-8889",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2029",
+   "data": {
+    "name": "Strong complementarity on a CNOT step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-328",
+    "nodes": [
+     {
+      "id": "node-8893",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8901",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 416,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8902",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 464,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8903",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 416,
+      "label": "",
+      "inputs": 3,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8904",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 464,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8905",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 482,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8906",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 398,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8907",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 482,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8908",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 398,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8909",
+      "typeKey": "scalar",
+      "x": 290,
+      "y": 440,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730954,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6241",
+      "fromNodeId": "node-8905",
+      "fromPort": 0,
+      "toNodeId": "node-8901",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6242",
+      "fromNodeId": "node-8902",
+      "fromPort": 0,
+      "toNodeId": "node-8906",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6243",
+      "fromNodeId": "node-8907",
+      "fromPort": 0,
+      "toNodeId": "node-8903",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6244",
+      "fromNodeId": "node-8904",
+      "fromPort": 0,
+      "toNodeId": "node-8908",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6245",
+      "fromNodeId": "node-8901",
+      "fromPort": 0,
+      "toNodeId": "node-8903",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6246",
+      "fromNodeId": "node-8901",
+      "fromPort": 1,
+      "toNodeId": "node-8904",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6247",
+      "fromNodeId": "node-8902",
+      "fromPort": 1,
+      "toNodeId": "node-8903",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6248",
+      "fromNodeId": "node-8902",
+      "fromPort": 2,
+      "toNodeId": "node-8904",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-328",
+   "data": {
+    "name": "Strong complementarity on a CNOT",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-2028",
+      "relation": "≈",
+      "note": "",
+      "source": {
+       "id": "doc-2027",
+       "name": "A CNOT · diagram"
+      }
+     },
+     {
+      "diagram": "doc-2029",
+      "relation": "=",
+      "note": "strong complementarity (sc): the Z and the X spider, joined by one wire, become a 2 × 2 complete bipartite graph",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "bialgebra",
+        "sel": [
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.62,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-328",
+     "selected": 1
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Rule Reference",
+    "state": {
+     "q": "pqs"
+    }
+   }
+  ]
+ }
+}

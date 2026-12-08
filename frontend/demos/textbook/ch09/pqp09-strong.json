@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "9.4 Strong complementarity",
- "description": "PQP §9.3: the bialgebra law (9.64) — a 4-cycle of Z and X spiders is a Z and an X spider joined by one wire — checked with numbers (the Playground has no rewrite for it); and the X spider with three inputs as a parity map (9.97): open it in the Numbers Editor.",
+ "description": "PQP §9.3: the bialgebra law (9.64) — a 4-cycle of Z and X spiders is a Z and an X spider joined by one wire — as the one-click rewrite Strong complementarity (select the four spiders); and the X spider with three inputs as a parity map (9.97): open it in the Numbers Editor.",
  "summary": {
   "circuits": 0,
   "diagrams": 1,
@@ -172,7 +172,18 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4933",
+      "id": "node-4949",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4950",
       "typeKey": "x-spider",
       "x": 200,
       "y": 280,
@@ -183,50 +194,86 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4934",
-      "typeKey": "z-spider",
-      "x": 200,
-      "y": 170,
+      "id": "node-4951",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 118,
       "label": "",
       "inputs": 1,
-      "outputs": 2,
+      "outputs": 1,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-4935",
+      "id": "node-4952",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 118,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4953",
       "typeKey": "scalar",
-      "x": 320,
-      "y": 230,
+      "x": 260,
+      "y": 220,
       "label": "1/√2",
       "inputs": 0,
       "outputs": 0,
-      "tensor": null,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865474,
+         0
+        ]
+       ]
+      },
       "portXOffsets": null
      }
     ],
     "wires": [
      {
-      "id": "wire-3243",
-      "fromNodeId": "node-4931",
+      "id": "wire-3259",
+      "fromNodeId": "node-4949",
       "fromPort": 0,
-      "toNodeId": "node-4933",
+      "toNodeId": "node-4951",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3244",
+      "id": "wire-3260",
+      "fromNodeId": "node-4949",
+      "fromPort": 1,
+      "toNodeId": "node-4952",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3261",
+      "fromNodeId": "node-4931",
+      "fromPort": 0,
+      "toNodeId": "node-4950",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3262",
       "fromNodeId": "node-4932",
       "fromPort": 0,
-      "toNodeId": "node-4933",
+      "toNodeId": "node-4950",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3245",
-      "fromNodeId": "node-4933",
+      "id": "wire-3263",
+      "fromNodeId": "node-4950",
       "fromPort": 0,
-      "toNodeId": "node-4934",
+      "toNodeId": "node-4949",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -235,7 +282,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1330",
+   "id": "doc-1339",
    "data": {
     "name": "Parity of three bits (9.97)",
     "tensorOrder": "big-endian",
@@ -244,7 +291,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-4936",
+      "id": "node-4977",
       "typeKey": "identity",
       "x": 140,
       "y": 320,
@@ -255,7 +302,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4937",
+      "id": "node-4978",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -266,7 +313,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4938",
+      "id": "node-4979",
       "typeKey": "identity",
       "x": 260,
       "y": 320,
@@ -277,7 +324,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4939",
+      "id": "node-4980",
       "typeKey": "x-spider",
       "x": 200,
       "y": 200,
@@ -290,26 +337,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3246",
-      "fromNodeId": "node-4936",
+      "id": "wire-3285",
+      "fromNodeId": "node-4977",
       "fromPort": 0,
-      "toNodeId": "node-4939",
+      "toNodeId": "node-4980",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3247",
-      "fromNodeId": "node-4937",
+      "id": "wire-3286",
+      "fromNodeId": "node-4978",
       "fromPort": 0,
-      "toNodeId": "node-4939",
+      "toNodeId": "node-4980",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3248",
-      "fromNodeId": "node-4938",
+      "id": "wire-3287",
+      "fromNodeId": "node-4979",
       "fromPort": 0,
-      "toNodeId": "node-4939",
+      "toNodeId": "node-4980",
       "toPort": 2,
       "wireType": "qubit"
      }
@@ -332,8 +379,20 @@
      {
       "diagram": "doc-1329",
       "relation": "=",
-      "note": "strong complementarity (bialgebra, PQP (9.64)) — checked with numbers: no rewrite does it yet",
-      "source": null
+      "note": "strong complementarity (bialgebra, PQP (9.64)): the 4-cycle is an X and a Z spider joined by one wire, and a number",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "bialgebra",
+        "sel": [
+         2,
+         3,
+         4,
+         5
+        ]
+       }
+      ]
      }
     ]
    }

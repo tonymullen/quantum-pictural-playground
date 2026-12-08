@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-147",
+   "id": "circ-151",
    "data": {
     "name": "H, CNOT, H",
     "nQubits": 2,
@@ -54,16 +54,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1460",
+   "id": "doc-1479",
    "data": {
     "name": "H, CNOT, H · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-147",
+    "derivedFrom": "circ-151",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5502",
+      "id": "node-5591",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -74,7 +74,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5503",
+      "id": "node-5592",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -85,7 +85,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5504",
+      "id": "node-5593",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -96,7 +96,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5505",
+      "id": "node-5594",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -107,7 +107,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5506",
+      "id": "node-5595",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -118,7 +118,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5507",
+      "id": "node-5596",
       "typeKey": "hadamard",
       "x": 230,
       "y": 280,
@@ -129,7 +129,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5508",
+      "id": "node-5597",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -151,42 +151,42 @@
     ],
     "wires": [
      {
-      "id": "wire-3631",
-      "fromNodeId": "node-5502",
+      "id": "wire-3714",
+      "fromNodeId": "node-5591",
       "fromPort": 0,
-      "toNodeId": "node-5504",
+      "toNodeId": "node-5593",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3632",
-      "fromNodeId": "node-5504",
+      "id": "wire-3715",
+      "fromNodeId": "node-5593",
       "fromPort": 0,
-      "toNodeId": "node-5505",
+      "toNodeId": "node-5594",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3633",
-      "fromNodeId": "node-5503",
+      "id": "wire-3716",
+      "fromNodeId": "node-5592",
       "fromPort": 0,
-      "toNodeId": "node-5506",
+      "toNodeId": "node-5595",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3634",
-      "fromNodeId": "node-5505",
+      "id": "wire-3717",
+      "fromNodeId": "node-5594",
       "fromPort": 1,
-      "toNodeId": "node-5506",
+      "toNodeId": "node-5595",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3635",
-      "fromNodeId": "node-5506",
+      "id": "wire-3718",
+      "fromNodeId": "node-5595",
       "fromPort": 0,
-      "toNodeId": "node-5507",
+      "toNodeId": "node-5596",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -195,7 +195,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1462",
+   "id": "doc-1481",
    "data": {
     "name": "Graph form step",
     "tensorOrder": "big-endian",
@@ -204,7 +204,7 @@
     "ownerProof": "proof-230",
     "nodes": [
      {
-      "id": "node-5490",
+      "id": "node-5579",
       "typeKey": "x-spider",
       "x": 150,
       "y": 420,
@@ -215,7 +215,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5491",
+      "id": "node-5580",
       "typeKey": "x-spider",
       "x": 250,
       "y": 420,
@@ -226,7 +226,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5492",
+      "id": "node-5581",
       "typeKey": "hadamard",
       "x": 150,
       "y": 340,
@@ -237,7 +237,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5493",
+      "id": "node-5582",
       "typeKey": "z-spider",
       "x": 150,
       "y": 260,
@@ -248,7 +248,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5494",
+      "id": "node-5583",
       "typeKey": "x-spider",
       "x": 250,
       "y": 260,
@@ -259,7 +259,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5495",
+      "id": "node-5584",
       "typeKey": "hadamard",
       "x": 250,
       "y": 170,
@@ -272,42 +272,42 @@
     ],
     "wires": [
      {
-      "id": "wire-3622",
-      "fromNodeId": "node-5490",
+      "id": "wire-3705",
+      "fromNodeId": "node-5579",
       "fromPort": 0,
-      "toNodeId": "node-5492",
+      "toNodeId": "node-5581",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3623",
-      "fromNodeId": "node-5493",
+      "id": "wire-3706",
+      "fromNodeId": "node-5582",
       "fromPort": 1,
-      "toNodeId": "node-5494",
+      "toNodeId": "node-5583",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3624",
-      "fromNodeId": "node-5492",
+      "id": "wire-3707",
+      "fromNodeId": "node-5581",
       "fromPort": 0,
-      "toNodeId": "node-5493",
+      "toNodeId": "node-5582",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3625",
-      "fromNodeId": "node-5491",
+      "id": "wire-3708",
+      "fromNodeId": "node-5580",
       "fromPort": 0,
-      "toNodeId": "node-5494",
+      "toNodeId": "node-5583",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3626",
-      "fromNodeId": "node-5494",
+      "id": "wire-3709",
+      "fromNodeId": "node-5583",
       "fromPort": 0,
-      "toNodeId": "node-5495",
+      "toNodeId": "node-5584",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -316,7 +316,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1464",
+   "id": "doc-1483",
    "data": {
     "name": "Graph form step",
     "tensorOrder": "big-endian",
@@ -325,7 +325,7 @@
     "ownerProof": "proof-230",
     "nodes": [
      {
-      "id": "node-5499",
+      "id": "node-5588",
       "typeKey": "z-spider",
       "x": 150,
       "y": 260,
@@ -336,7 +336,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5500",
+      "id": "node-5589",
       "typeKey": "hadamard",
       "x": 200,
       "y": 230,
@@ -347,7 +347,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5501",
+      "id": "node-5590",
       "typeKey": "z-spider",
       "x": 250,
       "y": 200,
@@ -360,18 +360,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3629",
-      "fromNodeId": "node-5499",
+      "id": "wire-3712",
+      "fromNodeId": "node-5588",
       "fromPort": 1,
-      "toNodeId": "node-5500",
+      "toNodeId": "node-5589",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3630",
-      "fromNodeId": "node-5500",
+      "id": "wire-3713",
+      "fromNodeId": "node-5589",
       "fromPort": 0,
-      "toNodeId": "node-5501",
+      "toNodeId": "node-5590",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -386,13 +386,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1462",
+      "diagram": "doc-1481",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1464",
+      "diagram": "doc-1483",
       "relation": "≈",
       "note": "",
       "source": null
@@ -429,14 +429,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-147"
+         "docId": "circ-151"
         }
        },
        {
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1460",
+         "docId": "doc-1479",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -459,7 +459,7 @@
  },
  "exercise": {
   "id": "pqp09-ex10",
-  "chapter": 9,
+  "chapter": "9",
   "number": "9.10",
   "title": "A Clifford circuit in graph form",
   "level": 3,
