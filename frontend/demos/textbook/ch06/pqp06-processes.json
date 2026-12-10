@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-49",
+   "id": "circ-1",
    "data": {
     "name": "Measure half a Bell pair",
     "nQubits": 2,
@@ -54,7 +54,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-548",
+   "id": "doc-1",
    "data": {
     "name": "The ONB effects form a quantum process (6.68) step",
     "tensorOrder": "big-endian",
@@ -62,10 +62,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-82",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1780",
+      "id": "node-1",
       "typeKey": "effect",
       "x": 200,
       "y": 200,
@@ -77,7 +77,7 @@
       "thick": true
      },
      {
-      "id": "node-1781",
+      "id": "node-2",
       "typeKey": "identity",
       "x": 200,
       "y": 300,
@@ -91,10 +91,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1181",
-      "fromNodeId": "node-1781",
+      "id": "wire-1",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-1780",
+      "toNodeId": "node-1",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -103,16 +103,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-549",
+   "id": "doc-2",
    "data": {
     "name": "The ONB effects form a quantum process (6.68) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-82",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1782",
+      "id": "node-3",
       "typeKey": "identity",
       "x": 200,
       "y": 290,
@@ -124,7 +124,7 @@
       "thick": true
      },
      {
-      "id": "node-1783",
+      "id": "node-4",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -137,10 +137,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1182",
-      "fromNodeId": "node-1782",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-1783",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -149,16 +149,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-550",
+   "id": "doc-3",
    "data": {
     "name": "Measure half a Bell pair · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-49",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1784",
+      "id": "node-5",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -170,7 +170,7 @@
       "thick": true
      },
      {
-      "id": "node-1785",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -182,7 +182,7 @@
       "thick": true
      },
      {
-      "id": "node-1786",
+      "id": "node-7",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -194,7 +194,7 @@
       "thick": true
      },
      {
-      "id": "node-1787",
+      "id": "node-8",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -206,7 +206,7 @@
       "thick": true
      },
      {
-      "id": "node-1788",
+      "id": "node-9",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -218,7 +218,7 @@
       "thick": true
      },
      {
-      "id": "node-1789",
+      "id": "node-10",
       "typeKey": "dot",
       "x": 120,
       "y": 280,
@@ -237,7 +237,7 @@
       }
      },
      {
-      "id": "node-1790",
+      "id": "node-11",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -260,42 +260,42 @@
     ],
     "wires": [
      {
-      "id": "wire-1183",
-      "fromNodeId": "node-1784",
+      "id": "wire-3",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-1786",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1184",
-      "fromNodeId": "node-1786",
+      "id": "wire-4",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-1787",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1185",
-      "fromNodeId": "node-1785",
+      "id": "wire-5",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-1788",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1186",
-      "fromNodeId": "node-1787",
+      "id": "wire-6",
+      "fromNodeId": "node-8",
       "fromPort": 1,
-      "toNodeId": "node-1788",
+      "toNodeId": "node-9",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1187",
-      "fromNodeId": "node-1787",
+      "id": "wire-7",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-1789",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -304,19 +304,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-82",
+   "id": "proof-1",
    "data": {
     "name": "The ONB effects form a quantum process (6.68)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-548",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-549",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "Σᵢ doubled ⟨i| is ⏚ (the cap decomposed, (6.37))",
       "source": null
@@ -334,7 +334,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-82",
+     "proofId": "proof-1",
      "selected": 1
     }
    },
@@ -347,7 +347,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-49"
+       "docId": "circ-1"
       }
      },
      {
@@ -359,14 +359,14 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-49"
+         "docId": "circ-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Amplitude Viewer",
         "state": {
-         "docId": "circ-49"
+         "docId": "circ-1"
         }
        }
       ]

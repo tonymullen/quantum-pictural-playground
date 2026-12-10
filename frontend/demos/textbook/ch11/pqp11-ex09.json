@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1802",
+   "id": "doc-1",
    "data": {
     "name": "Four quarter turns step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-300",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7175",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7176",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 200,
       "y": 310,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7177",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 200,
       "y": 245,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7178",
+      "id": "node-4",
       "typeKey": "x-spider",
       "x": 200,
       "y": 180,
@@ -65,7 +65,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7179",
+      "id": "node-5",
       "typeKey": "x-spider",
       "x": 200,
       "y": 115,
@@ -78,34 +78,34 @@
     ],
     "wires": [
      {
-      "id": "wire-4947",
-      "fromNodeId": "node-7175",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-7176",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4948",
-      "fromNodeId": "node-7176",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-7177",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4949",
-      "fromNodeId": "node-7177",
+      "id": "wire-3",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-7178",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4950",
-      "fromNodeId": "node-7178",
+      "id": "wire-4",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-7179",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -114,16 +114,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1804",
+   "id": "doc-2",
    "data": {
     "name": "Four quarter turns step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-300",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7181",
+      "id": "node-6",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -139,16 +139,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1806",
+   "id": "doc-3",
    "data": {
     "name": "Not order 2 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-301",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-7185",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 200,
       "y": 380,
@@ -159,7 +159,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7186",
+      "id": "node-8",
       "typeKey": "x-spider",
       "x": 200,
       "y": 310,
@@ -170,7 +170,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7187",
+      "id": "node-9",
       "typeKey": "x-spider",
       "x": 200,
       "y": 245,
@@ -183,18 +183,18 @@
     ],
     "wires": [
      {
-      "id": "wire-4953",
-      "fromNodeId": "node-7185",
+      "id": "wire-5",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-7186",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4954",
-      "fromNodeId": "node-7186",
+      "id": "wire-6",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-7187",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -203,19 +203,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-300",
+   "id": "proof-1",
    "data": {
     "name": "Four quarter turns",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1802",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1804",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -229,13 +229,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-301",
+   "id": "proof-2",
    "data": {
     "name": "Not order 2",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1806",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
@@ -251,7 +251,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1806",
+        "diagram": "doc-3",
         "relation": "≈",
         "note": "",
         "source": null
@@ -282,7 +282,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-300",
+       "proofId": "proof-1",
        "selected": 0
       }
      },
@@ -290,7 +290,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-301",
+       "proofId": "proof-2",
        "selected": 0
       }
      }

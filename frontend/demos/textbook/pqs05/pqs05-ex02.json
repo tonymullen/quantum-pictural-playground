@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-2092",
+   "id": "doc-1",
    "data": {
     "name": "Two Hadamard edges cancel step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-332",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-9546",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 440,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9547",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 200,
       "y": 360,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9548",
+      "id": "node-3",
       "typeKey": "hadamard",
       "x": 150,
       "y": 270,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9549",
+      "id": "node-4",
       "typeKey": "hadamard",
       "x": 250,
       "y": 270,
@@ -65,7 +65,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9550",
+      "id": "node-5",
       "typeKey": "z-spider",
       "x": 200,
       "y": 180,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9551",
+      "id": "node-6",
       "typeKey": "identity",
       "x": 200,
       "y": 100,
@@ -89,50 +89,50 @@
     ],
     "wires": [
      {
-      "id": "wire-6769",
-      "fromNodeId": "node-9546",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-9547",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6770",
-      "fromNodeId": "node-9547",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-9548",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6771",
-      "fromNodeId": "node-9547",
+      "id": "wire-3",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-9549",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6772",
-      "fromNodeId": "node-9548",
+      "id": "wire-4",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-9550",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6773",
-      "fromNodeId": "node-9549",
+      "id": "wire-5",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-9550",
+      "toNodeId": "node-5",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6774",
-      "fromNodeId": "node-9550",
+      "id": "wire-6",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-9551",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -141,16 +141,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2093",
+   "id": "doc-2",
    "data": {
     "name": "Two Hadamard edges cancel step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-332",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-9552",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 200,
       "y": 440,
@@ -161,7 +161,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9553",
+      "id": "node-8",
       "typeKey": "z-spider",
       "x": 200,
       "y": 360,
@@ -172,7 +172,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9554",
+      "id": "node-9",
       "typeKey": "z-spider",
       "x": 200,
       "y": 180,
@@ -183,7 +183,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9555",
+      "id": "node-10",
       "typeKey": "identity",
       "x": 200,
       "y": 100,
@@ -194,7 +194,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9556",
+      "id": "node-11",
       "typeKey": "scalar",
       "x": 300,
       "y": 270,
@@ -207,18 +207,18 @@
     ],
     "wires": [
      {
-      "id": "wire-6775",
-      "fromNodeId": "node-9552",
+      "id": "wire-7",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-9553",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6776",
-      "fromNodeId": "node-9554",
+      "id": "wire-8",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-9555",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -227,19 +227,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-332",
+   "id": "proof-1",
    "data": {
     "name": "Two Hadamard edges cancel",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2092",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2093",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -271,7 +271,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-332",
+       "proofId": "proof-1",
        "selected": 0
       }
      },

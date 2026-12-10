@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-2013",
+   "id": "doc-1",
    "data": {
     "name": "Pieces",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8834",
+      "id": "node-1",
       "typeKey": "state",
       "x": 100,
       "y": 300,
@@ -45,7 +45,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8835",
+      "id": "node-2",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -69,7 +69,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8836",
+      "id": "node-3",
       "typeKey": "morphism",
       "x": 320,
       "y": 280,
@@ -122,7 +122,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2014",
+   "id": "doc-2",
    "data": {
     "name": "Multiply",
     "tensorOrder": "big-endian",
@@ -135,7 +135,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2015",
+   "id": "doc-3",
    "data": {
     "name": "Add",
     "tensorOrder": "big-endian",
@@ -148,16 +148,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2017",
+   "id": "doc-4",
    "data": {
     "name": "Times distributes over plus step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-326",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-8841",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 150,
       "y": 380,
@@ -168,7 +168,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8842",
+      "id": "node-5",
       "typeKey": "identity",
       "x": 250,
       "y": 380,
@@ -179,7 +179,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8843",
+      "id": "node-6",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -227,7 +227,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8844",
+      "id": "node-7",
       "typeKey": "z-spider",
       "x": 200,
       "y": 170,
@@ -240,26 +240,26 @@
     ],
     "wires": [
      {
-      "id": "wire-6208",
-      "fromNodeId": "node-8841",
+      "id": "wire-1",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-8843",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6209",
-      "fromNodeId": "node-8842",
+      "id": "wire-2",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-8843",
+      "toNodeId": "node-6",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6210",
-      "fromNodeId": "node-8843",
+      "id": "wire-3",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-8844",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -268,16 +268,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2019",
+   "id": "doc-5",
    "data": {
     "name": "Times distributes over plus step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-326",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-8850",
+      "id": "node-8",
       "typeKey": "identity",
       "x": 150,
       "y": 380,
@@ -288,7 +288,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8851",
+      "id": "node-9",
       "typeKey": "identity",
       "x": 250,
       "y": 380,
@@ -299,7 +299,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8852",
+      "id": "node-10",
       "typeKey": "z-spider",
       "x": 150,
       "y": 290,
@@ -310,7 +310,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8853",
+      "id": "node-11",
       "typeKey": "z-spider",
       "x": 250,
       "y": 290,
@@ -321,7 +321,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8854",
+      "id": "node-12",
       "typeKey": "morphism",
       "x": 200,
       "y": 170,
@@ -371,34 +371,34 @@
     ],
     "wires": [
      {
-      "id": "wire-6215",
-      "fromNodeId": "node-8850",
+      "id": "wire-4",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-8852",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6216",
-      "fromNodeId": "node-8851",
+      "id": "wire-5",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-8853",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6217",
-      "fromNodeId": "node-8852",
+      "id": "wire-6",
+      "fromNodeId": "node-10",
       "fromPort": 0,
-      "toNodeId": "node-8854",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6218",
-      "fromNodeId": "node-8853",
+      "id": "wire-7",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-8854",
+      "toNodeId": "node-12",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -407,19 +407,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-326",
+   "id": "proof-1",
    "data": {
     "name": "Times distributes over plus",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2017",
+      "diagram": "doc-4",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2019",
+      "diagram": "doc-5",
       "relation": "=",
       "note": "",
       "source": null
@@ -456,7 +456,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-2013",
+         "docId": "doc-1",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -467,7 +467,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-2013"
+         "docId": "doc-1"
         }
        }
       ]
@@ -476,7 +476,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-326",
+       "proofId": "proof-1",
        "selected": 0
       }
      }

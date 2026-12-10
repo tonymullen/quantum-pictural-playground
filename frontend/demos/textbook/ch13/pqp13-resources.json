@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1900",
+   "id": "doc-1",
    "data": {
     "name": "A conversion (13.1)",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8423",
+      "id": "node-1",
       "typeKey": "state",
       "x": 200,
       "y": 320,
@@ -34,7 +34,7 @@
       "process": true
      },
      {
-      "id": "node-8424",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 210,
@@ -57,10 +57,10 @@
     ],
     "wires": [
      {
-      "id": "wire-5994",
-      "fromNodeId": "node-8423",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-8424",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -69,16 +69,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1901",
+   "id": "doc-2",
    "data": {
     "name": "CNOT twice is free (Remark 13.2) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-312",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-8425",
+      "id": "node-3",
       "typeKey": "identity",
       "x": 170,
       "y": 380,
@@ -89,7 +89,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8426",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 230,
       "y": 380,
@@ -100,7 +100,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8427",
+      "id": "node-5",
       "typeKey": "morphism",
       "x": 200,
       "y": 290,
@@ -180,7 +180,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8428",
+      "id": "node-6",
       "typeKey": "morphism",
       "x": 200,
       "y": 170,
@@ -262,34 +262,34 @@
     ],
     "wires": [
      {
-      "id": "wire-5995",
-      "fromNodeId": "node-8425",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-8427",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5996",
-      "fromNodeId": "node-8426",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-8427",
+      "toNodeId": "node-5",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5997",
-      "fromNodeId": "node-8427",
+      "id": "wire-4",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-8428",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-5998",
-      "fromNodeId": "node-8427",
+      "id": "wire-5",
+      "fromNodeId": "node-5",
       "fromPort": 1,
-      "toNodeId": "node-8428",
+      "toNodeId": "node-6",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -298,16 +298,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1902",
+   "id": "doc-3",
    "data": {
     "name": "CNOT twice is free (Remark 13.2) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-312",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-8429",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 170,
       "y": 240,
@@ -318,7 +318,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8430",
+      "id": "node-8",
       "typeKey": "identity",
       "x": 230,
       "y": 240,
@@ -334,19 +334,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-312",
+   "id": "proof-1",
    "data": {
     "name": "CNOT twice is free (Remark 13.2)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1901",
+      "diagram": "doc-2",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1902",
+      "diagram": "doc-3",
       "relation": "=",
       "note": "CNOT ∘ CNOT = 1: doing nothing, which is free",
       "source": null
@@ -364,7 +364,7 @@
     "type": "leaf",
     "editorType": "Diagram Editor",
     "state": {
-     "docId": "doc-1900",
+     "docId": "doc-1",
      "orientation": "pqp",
      "view": {
       "fitted": true
@@ -375,7 +375,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-312",
+     "proofId": "proof-1",
      "selected": 1
     }
    }

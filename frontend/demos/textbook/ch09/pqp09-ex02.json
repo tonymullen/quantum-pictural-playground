@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-151",
+   "id": "circ-1",
    "data": {
     "name": "T, then T",
     "nQubits": 1,
@@ -31,16 +31,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1403",
+   "id": "doc-1",
    "data": {
     "name": "T, then T · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-151",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5217",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -56,16 +56,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1405",
+   "id": "doc-2",
    "data": {
     "name": "T∘T = S step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-214",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5221",
+      "id": "node-2",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5222",
+      "id": "node-3",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -87,7 +87,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5223",
+      "id": "node-4",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -100,18 +100,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3455",
-      "fromNodeId": "node-5221",
+      "id": "wire-1",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-5222",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3456",
-      "fromNodeId": "node-5222",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-5223",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -120,16 +120,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1407",
+   "id": "doc-3",
    "data": {
     "name": "T∘T = S step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-214",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5226",
+      "id": "node-5",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -140,7 +140,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5227",
+      "id": "node-6",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -153,10 +153,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3458",
-      "fromNodeId": "node-5226",
+      "id": "wire-3",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-5227",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -165,16 +165,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1409",
+   "id": "doc-4",
    "data": {
     "name": "S then S† is a wire step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-215",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-5231",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -185,7 +185,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5232",
+      "id": "node-8",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -196,7 +196,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5233",
+      "id": "node-9",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -209,18 +209,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3461",
-      "fromNodeId": "node-5231",
+      "id": "wire-4",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-5232",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3462",
-      "fromNodeId": "node-5232",
+      "id": "wire-5",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-5233",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -229,16 +229,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1411",
+   "id": "doc-5",
    "data": {
     "name": "S then S† is a wire step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-215",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-5235",
+      "id": "node-10",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -254,19 +254,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-214",
+   "id": "proof-1",
    "data": {
     "name": "T∘T = S",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1405",
+      "diagram": "doc-2",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1407",
+      "diagram": "doc-3",
       "relation": "=",
       "note": "",
       "source": null
@@ -280,19 +280,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-215",
+   "id": "proof-2",
    "data": {
     "name": "S then S† is a wire",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1409",
+      "diagram": "doc-4",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1411",
+      "diagram": "doc-5",
       "relation": "=",
       "note": "",
       "source": null
@@ -329,14 +329,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-151"
+         "docId": "circ-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-151"
+         "docId": "circ-1"
         }
        }
       ]
@@ -345,7 +345,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-214",
+       "proofId": "proof-1",
        "selected": 0
       }
      }

@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1503",
+   "id": "doc-1",
    "data": {
     "name": "Yanking (10.3) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-232",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5693",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 140,
       "y": 380,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5694",
+      "id": "node-2",
       "typeKey": "cap",
       "x": 170,
       "y": 280,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5695",
+      "id": "node-3",
       "typeKey": "cup",
       "x": 230,
       "y": 200,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5696",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 260,
       "y": 100,
@@ -67,26 +67,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3786",
-      "fromNodeId": "node-5693",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-5694",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3787",
-      "fromNodeId": "node-5695",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-5694",
+      "toNodeId": "node-2",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3788",
-      "fromNodeId": "node-5695",
+      "id": "wire-3",
+      "fromNodeId": "node-3",
       "fromPort": 1,
-      "toNodeId": "node-5696",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -95,16 +95,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1504",
+   "id": "doc-2",
    "data": {
     "name": "Yanking (10.3) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-232",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5697",
+      "id": "node-5",
       "typeKey": "identity",
       "x": 200,
       "y": 240,
@@ -120,16 +120,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1505",
+   "id": "doc-3",
    "data": {
     "name": "Discarding a normalised state (10.12) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-233",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-5698",
+      "id": "node-6",
       "typeKey": "state",
       "x": 200,
       "y": 280,
@@ -141,7 +141,7 @@
       "thick": true
      },
      {
-      "id": "node-5699",
+      "id": "node-7",
       "typeKey": "discard",
       "x": 200,
       "y": 180,
@@ -154,10 +154,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3789",
-      "fromNodeId": "node-5698",
+      "id": "wire-4",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-5699",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -166,16 +166,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1506",
+   "id": "doc-4",
    "data": {
     "name": "Discarding a normalised state (10.12) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-233",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-5700",
+      "id": "node-8",
       "typeKey": "scalar",
       "x": 200,
       "y": 230,
@@ -191,16 +191,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1507",
+   "id": "doc-5",
    "data": {
     "name": "Spider fusion (10.14) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-234",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-5701",
+      "id": "node-9",
       "typeKey": "identity",
       "x": 200,
       "y": 400,
@@ -211,7 +211,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5702",
+      "id": "node-10",
       "typeKey": "z-spider",
       "x": 200,
       "y": 320,
@@ -222,7 +222,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5703",
+      "id": "node-11",
       "typeKey": "z-spider",
       "x": 160,
       "y": 220,
@@ -233,7 +233,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5704",
+      "id": "node-12",
       "typeKey": "identity",
       "x": 120,
       "y": 120,
@@ -244,7 +244,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5705",
+      "id": "node-13",
       "typeKey": "identity",
       "x": 200,
       "y": 120,
@@ -255,7 +255,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5706",
+      "id": "node-14",
       "typeKey": "identity",
       "x": 260,
       "y": 160,
@@ -268,42 +268,42 @@
     ],
     "wires": [
      {
-      "id": "wire-3790",
-      "fromNodeId": "node-5701",
+      "id": "wire-5",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-5702",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3791",
-      "fromNodeId": "node-5702",
+      "id": "wire-6",
+      "fromNodeId": "node-10",
       "fromPort": 0,
-      "toNodeId": "node-5703",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3792",
-      "fromNodeId": "node-5703",
+      "id": "wire-7",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-5704",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3793",
-      "fromNodeId": "node-5703",
+      "id": "wire-8",
+      "fromNodeId": "node-11",
       "fromPort": 1,
-      "toNodeId": "node-5705",
+      "toNodeId": "node-13",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3794",
-      "fromNodeId": "node-5702",
+      "id": "wire-9",
+      "fromNodeId": "node-10",
       "fromPort": 1,
-      "toNodeId": "node-5706",
+      "toNodeId": "node-14",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -312,16 +312,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1508",
+   "id": "doc-6",
    "data": {
     "name": "Spider fusion (10.14) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-234",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-5707",
+      "id": "node-15",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -332,7 +332,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5708",
+      "id": "node-16",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
@@ -343,7 +343,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5709",
+      "id": "node-17",
       "typeKey": "identity",
       "x": 120,
       "y": 150,
@@ -354,7 +354,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5710",
+      "id": "node-18",
       "typeKey": "identity",
       "x": 200,
       "y": 150,
@@ -365,7 +365,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5711",
+      "id": "node-19",
       "typeKey": "identity",
       "x": 280,
       "y": 150,
@@ -378,34 +378,34 @@
     ],
     "wires": [
      {
-      "id": "wire-3795",
-      "fromNodeId": "node-5707",
+      "id": "wire-10",
+      "fromNodeId": "node-15",
       "fromPort": 0,
-      "toNodeId": "node-5708",
+      "toNodeId": "node-16",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3796",
-      "fromNodeId": "node-5708",
+      "id": "wire-11",
+      "fromNodeId": "node-16",
       "fromPort": 0,
-      "toNodeId": "node-5709",
+      "toNodeId": "node-17",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3797",
-      "fromNodeId": "node-5708",
+      "id": "wire-12",
+      "fromNodeId": "node-16",
       "fromPort": 1,
-      "toNodeId": "node-5710",
+      "toNodeId": "node-18",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3798",
-      "fromNodeId": "node-5708",
+      "id": "wire-13",
+      "fromNodeId": "node-16",
       "fromPort": 2,
-      "toNodeId": "node-5711",
+      "toNodeId": "node-19",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -414,16 +414,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1509",
+   "id": "doc-7",
    "data": {
     "name": "Phases add (10.29) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-235",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-5712",
+      "id": "node-20",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -434,7 +434,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5713",
+      "id": "node-21",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -445,7 +445,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5714",
+      "id": "node-22",
       "typeKey": "z-spider",
       "x": 200,
       "y": 180,
@@ -458,18 +458,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3799",
-      "fromNodeId": "node-5712",
+      "id": "wire-14",
+      "fromNodeId": "node-20",
       "fromPort": 0,
-      "toNodeId": "node-5713",
+      "toNodeId": "node-21",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3800",
-      "fromNodeId": "node-5713",
+      "id": "wire-15",
+      "fromNodeId": "node-21",
       "fromPort": 0,
-      "toNodeId": "node-5714",
+      "toNodeId": "node-22",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -478,16 +478,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1510",
+   "id": "doc-8",
    "data": {
     "name": "Phases add (10.29) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-235",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-5715",
+      "id": "node-23",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -498,7 +498,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5716",
+      "id": "node-24",
       "typeKey": "z-spider",
       "x": 200,
       "y": 240,
@@ -511,10 +511,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3801",
-      "fromNodeId": "node-5715",
+      "id": "wire-16",
+      "fromNodeId": "node-23",
       "fromPort": 0,
-      "toNodeId": "node-5716",
+      "toNodeId": "node-24",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -523,16 +523,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1511",
+   "id": "doc-9",
    "data": {
     "name": "A phase does not survive measurement (10.28) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-236",
+    "ownerProof": "proof-5",
     "nodes": [
      {
-      "id": "node-5717",
+      "id": "node-25",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -544,7 +544,7 @@
       "thick": true
      },
      {
-      "id": "node-5718",
+      "id": "node-26",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
@@ -556,7 +556,7 @@
       "thick": true
      },
      {
-      "id": "node-5719",
+      "id": "node-27",
       "typeKey": "dot",
       "x": 200,
       "y": 160,
@@ -577,18 +577,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3802",
-      "fromNodeId": "node-5717",
+      "id": "wire-17",
+      "fromNodeId": "node-25",
       "fromPort": 0,
-      "toNodeId": "node-5718",
+      "toNodeId": "node-26",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3803",
-      "fromNodeId": "node-5718",
+      "id": "wire-18",
+      "fromNodeId": "node-26",
       "fromPort": 0,
-      "toNodeId": "node-5719",
+      "toNodeId": "node-27",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -597,16 +597,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1512",
+   "id": "doc-10",
    "data": {
     "name": "A phase does not survive measurement (10.28) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-236",
+    "ownerProof": "proof-5",
     "nodes": [
      {
-      "id": "node-5720",
+      "id": "node-28",
       "typeKey": "identity",
       "x": 200,
       "y": 300,
@@ -618,7 +618,7 @@
       "thick": true
      },
      {
-      "id": "node-5721",
+      "id": "node-29",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
@@ -639,10 +639,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3804",
-      "fromNodeId": "node-5720",
+      "id": "wire-19",
+      "fromNodeId": "node-28",
       "fromPort": 0,
-      "toNodeId": "node-5721",
+      "toNodeId": "node-29",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -651,19 +651,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-232",
+   "id": "proof-1",
    "data": {
     "name": "Yanking (10.3)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1503",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1504",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "yanking (10.3)",
       "source": null
@@ -673,19 +673,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-233",
+   "id": "proof-2",
    "data": {
     "name": "Discarding a normalised state (10.12)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1505",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1506",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "ψ̂ discarded is ⟨ψ|ψ⟩ = 1 (10.12)",
       "source": null
@@ -695,19 +695,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-234",
+   "id": "proof-3",
    "data": {
     "name": "Spider fusion (10.14)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1507",
+      "diagram": "doc-5",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1508",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "spider fusion (10.14)",
       "source": null
@@ -717,19 +717,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-235",
+   "id": "proof-4",
    "data": {
     "name": "Phases add (10.29)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1509",
+      "diagram": "doc-7",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1510",
+      "diagram": "doc-8",
       "relation": "=",
       "note": "phase spider fusion (10.29)",
       "source": null
@@ -739,19 +739,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-236",
+   "id": "proof-5",
    "data": {
     "name": "A phase does not survive measurement (10.28)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1511",
+      "diagram": "doc-9",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1512",
+      "diagram": "doc-10",
       "relation": "=",
       "note": "a phase meeting a measurement of its colour is destroyed (10.28)",
       "source": null
@@ -769,7 +769,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-232",
+     "proofId": "proof-1",
      "selected": 1
     }
    },

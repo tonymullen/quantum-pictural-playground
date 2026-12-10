@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1328",
+   "id": "doc-1",
    "data": {
     "name": "Strong complementarity: the bialgebra law (9.64) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-200",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4925",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 150,
       "y": 360,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4926",
+      "id": "node-2",
       "typeKey": "identity",
       "x": 250,
       "y": 360,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4927",
+      "id": "node-3",
       "typeKey": "z-spider",
       "x": 150,
       "y": 280,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4928",
+      "id": "node-4",
       "typeKey": "z-spider",
       "x": 250,
       "y": 280,
@@ -65,7 +65,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4929",
+      "id": "node-5",
       "typeKey": "x-spider",
       "x": 150,
       "y": 160,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4930",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 250,
       "y": 160,
@@ -89,50 +89,50 @@
     ],
     "wires": [
      {
-      "id": "wire-3237",
-      "fromNodeId": "node-4925",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-4927",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3238",
-      "fromNodeId": "node-4926",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-4928",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3239",
-      "fromNodeId": "node-4927",
+      "id": "wire-3",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-4929",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3240",
-      "fromNodeId": "node-4927",
+      "id": "wire-4",
+      "fromNodeId": "node-3",
       "fromPort": 1,
-      "toNodeId": "node-4930",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3241",
-      "fromNodeId": "node-4928",
+      "id": "wire-5",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-4929",
+      "toNodeId": "node-5",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3242",
-      "fromNodeId": "node-4928",
+      "id": "wire-6",
+      "fromNodeId": "node-4",
       "fromPort": 1,
-      "toNodeId": "node-4930",
+      "toNodeId": "node-6",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -141,16 +141,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1329",
+   "id": "doc-2",
    "data": {
     "name": "Strong complementarity: the bialgebra law (9.64) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-200",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4931",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 150,
       "y": 360,
@@ -161,7 +161,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4932",
+      "id": "node-8",
       "typeKey": "identity",
       "x": 250,
       "y": 360,
@@ -172,7 +172,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4949",
+      "id": "node-9",
       "typeKey": "z-spider",
       "x": 200,
       "y": 160,
@@ -183,7 +183,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4950",
+      "id": "node-10",
       "typeKey": "x-spider",
       "x": 200,
       "y": 280,
@@ -194,7 +194,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4951",
+      "id": "node-11",
       "typeKey": "identity",
       "x": 150,
       "y": 118,
@@ -205,7 +205,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4952",
+      "id": "node-12",
       "typeKey": "identity",
       "x": 250,
       "y": 118,
@@ -216,7 +216,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4953",
+      "id": "node-13",
       "typeKey": "scalar",
       "x": 260,
       "y": 220,
@@ -238,42 +238,42 @@
     ],
     "wires": [
      {
-      "id": "wire-3259",
-      "fromNodeId": "node-4949",
+      "id": "wire-7",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-4951",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3260",
-      "fromNodeId": "node-4949",
+      "id": "wire-8",
+      "fromNodeId": "node-9",
       "fromPort": 1,
-      "toNodeId": "node-4952",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3261",
-      "fromNodeId": "node-4931",
+      "id": "wire-9",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-4950",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3262",
-      "fromNodeId": "node-4932",
+      "id": "wire-10",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-4950",
+      "toNodeId": "node-10",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3263",
-      "fromNodeId": "node-4950",
+      "id": "wire-11",
+      "fromNodeId": "node-10",
       "fromPort": 0,
-      "toNodeId": "node-4949",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -282,7 +282,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1339",
+   "id": "doc-3",
    "data": {
     "name": "Parity of three bits (9.97)",
     "tensorOrder": "big-endian",
@@ -291,7 +291,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-4977",
+      "id": "node-14",
       "typeKey": "identity",
       "x": 140,
       "y": 320,
@@ -302,7 +302,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4978",
+      "id": "node-15",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -313,7 +313,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4979",
+      "id": "node-16",
       "typeKey": "identity",
       "x": 260,
       "y": 320,
@@ -324,7 +324,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4980",
+      "id": "node-17",
       "typeKey": "x-spider",
       "x": 200,
       "y": 200,
@@ -337,26 +337,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3285",
-      "fromNodeId": "node-4977",
+      "id": "wire-12",
+      "fromNodeId": "node-14",
       "fromPort": 0,
-      "toNodeId": "node-4980",
+      "toNodeId": "node-17",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3286",
-      "fromNodeId": "node-4978",
+      "id": "wire-13",
+      "fromNodeId": "node-15",
       "fromPort": 0,
-      "toNodeId": "node-4980",
+      "toNodeId": "node-17",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3287",
-      "fromNodeId": "node-4979",
+      "id": "wire-14",
+      "fromNodeId": "node-16",
       "fromPort": 0,
-      "toNodeId": "node-4980",
+      "toNodeId": "node-17",
       "toPort": 2,
       "wireType": "qubit"
      }
@@ -365,19 +365,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-200",
+   "id": "proof-1",
    "data": {
     "name": "Strong complementarity: the bialgebra law (9.64)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1328",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1329",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "strong complementarity (bialgebra, PQP (9.64)): the 4-cycle is an X and a Z spider joined by one wire, and a number",
       "source": null,
@@ -407,7 +407,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-200",
+     "proofId": "proof-1",
      "selected": 1
     }
    },
@@ -415,7 +415,7 @@
     "type": "leaf",
     "editorType": "Numbers Editor",
     "state": {
-     "docId": "doc-1328"
+     "docId": "doc-1"
     }
    }
   ]

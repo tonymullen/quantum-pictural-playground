@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-329",
+   "id": "circ-1",
    "data": {
     "name": "Y eigenstates",
     "nQubits": 2,
@@ -33,7 +33,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-330",
+   "id": "circ-2",
    "data": {
     "name": "A magic state",
     "nQubits": 1,
@@ -52,16 +52,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2122",
+   "id": "doc-1",
    "data": {
     "name": "Y eigenstates · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-329",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9861",
+      "id": "node-1",
       "typeKey": "z-spider",
       "x": 120,
       "y": 520,
@@ -72,7 +72,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9862",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 230,
       "y": 520,
@@ -83,7 +83,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9863",
+      "id": "node-3",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -108,16 +108,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2123",
+   "id": "doc-2",
    "data": {
     "name": "A magic state · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-330",
+    "derivedFrom": "circ-2",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9864",
+      "id": "node-4",
       "typeKey": "z-spider",
       "x": 120,
       "y": 520,
@@ -128,7 +128,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9865",
+      "id": "node-5",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
@@ -166,14 +166,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-329"
+       "docId": "circ-1"
       }
      },
      {
       "type": "leaf",
       "editorType": "Stabiliser View",
       "state": {
-       "docId": "circ-329"
+       "docId": "circ-1"
       }
      }
     ]
@@ -187,7 +187,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-330"
+       "docId": "circ-2"
       }
      },
      {
@@ -199,14 +199,14 @@
         "type": "leaf",
         "editorType": "Stabiliser View",
         "state": {
-         "docId": "circ-330"
+         "docId": "circ-2"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-330"
+         "docId": "circ-2"
         }
        }
       ]

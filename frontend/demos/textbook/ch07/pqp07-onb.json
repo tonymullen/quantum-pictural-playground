@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-77",
+   "id": "circ-1",
    "data": {
     "name": "H, then H",
     "nQubits": 1,
@@ -47,7 +47,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-78",
+   "id": "circ-2",
    "data": {
     "name": "H, which path, H",
     "nQubits": 2,
@@ -95,7 +95,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-655",
+   "id": "doc-1",
    "data": {
     "name": "Demolition ONB measurement: branch i",
     "tensorOrder": "big-endian",
@@ -104,7 +104,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2325",
+      "id": "node-1",
       "typeKey": "effect",
       "x": 200,
       "y": 220,
@@ -121,7 +121,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-656",
+   "id": "doc-2",
    "data": {
     "name": "Non-demolition ONB measurement: branch i",
     "tensorOrder": "big-endian",
@@ -130,7 +130,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2326",
+      "id": "node-2",
       "typeKey": "effect",
       "x": 200,
       "y": 290,
@@ -142,7 +142,7 @@
       "thick": true
      },
      {
-      "id": "node-2327",
+      "id": "node-3",
       "typeKey": "state",
       "x": 200,
       "y": 170,
@@ -159,16 +159,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-657",
+   "id": "doc-3",
    "data": {
     "name": "(7.6) Discarding the outcome state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-96",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2328",
+      "id": "node-4",
       "typeKey": "effect",
       "x": 200,
       "y": 290,
@@ -180,7 +180,7 @@
       "thick": true
      },
      {
-      "id": "node-2329",
+      "id": "node-5",
       "typeKey": "state",
       "x": 200,
       "y": 170,
@@ -192,7 +192,7 @@
       "thick": true
      },
      {
-      "id": "node-2330",
+      "id": "node-6",
       "typeKey": "discard",
       "x": 200,
       "y": 90,
@@ -205,10 +205,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1528",
-      "fromNodeId": "node-2329",
+      "id": "wire-1",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-2330",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -217,16 +217,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-658",
+   "id": "doc-4",
    "data": {
     "name": "(7.6) Discarding the outcome state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-96",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2331",
+      "id": "node-7",
       "typeKey": "effect",
       "x": 200,
       "y": 220,
@@ -243,16 +243,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-663",
+   "id": "doc-5",
    "data": {
     "name": "The Born rule: P(0 | +) = ½ step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-97",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-2340",
+      "id": "node-8",
       "typeKey": "state",
       "x": 200,
       "y": 290,
@@ -264,7 +264,7 @@
       "thick": true
      },
      {
-      "id": "node-2341",
+      "id": "node-9",
       "typeKey": "effect",
       "x": 200,
       "y": 170,
@@ -278,10 +278,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1531",
-      "fromNodeId": "node-2340",
+      "id": "wire-2",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-2341",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -290,16 +290,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-664",
+   "id": "doc-6",
    "data": {
     "name": "The Born rule: P(0 | +) = ½ step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-97",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-2342",
+      "id": "node-10",
       "typeKey": "scalar",
       "x": 200,
       "y": 230,
@@ -315,16 +315,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-665",
+   "id": "doc-7",
    "data": {
     "name": "Prop. 7.4: the X basis is Ĥ then the Z basis step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-98",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-2343",
+      "id": "node-11",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -336,7 +336,7 @@
       "thick": true
      },
      {
-      "id": "node-2344",
+      "id": "node-12",
       "typeKey": "hadamard",
       "x": 200,
       "y": 240,
@@ -348,7 +348,7 @@
       "thick": true
      },
      {
-      "id": "node-2345",
+      "id": "node-13",
       "typeKey": "effect",
       "x": 200,
       "y": 150,
@@ -362,18 +362,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1532",
-      "fromNodeId": "node-2343",
+      "id": "wire-3",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-2344",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1533",
-      "fromNodeId": "node-2344",
+      "id": "wire-4",
+      "fromNodeId": "node-12",
       "fromPort": 0,
-      "toNodeId": "node-2345",
+      "toNodeId": "node-13",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -382,16 +382,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-666",
+   "id": "doc-8",
    "data": {
     "name": "Prop. 7.4: the X basis is Ĥ then the Z basis step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-98",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-2346",
+      "id": "node-14",
       "typeKey": "identity",
       "x": 200,
       "y": 300,
@@ -403,7 +403,7 @@
       "thick": true
      },
      {
-      "id": "node-2347",
+      "id": "node-15",
       "typeKey": "effect",
       "x": 200,
       "y": 190,
@@ -417,10 +417,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1534",
-      "fromNodeId": "node-2346",
+      "id": "wire-5",
+      "fromNodeId": "node-14",
       "fromPort": 0,
-      "toNodeId": "node-2347",
+      "toNodeId": "node-15",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -429,16 +429,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-667",
+   "id": "doc-9",
    "data": {
     "name": "H, then H · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-77",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2348",
+      "id": "node-16",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -450,7 +450,7 @@
       "thick": true
      },
      {
-      "id": "node-2349",
+      "id": "node-17",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -462,7 +462,7 @@
       "thick": true
      },
      {
-      "id": "node-2350",
+      "id": "node-18",
       "typeKey": "hadamard",
       "x": 120,
       "y": 360,
@@ -474,7 +474,7 @@
       "thick": true
      },
      {
-      "id": "node-2351",
+      "id": "node-19",
       "typeKey": "dot",
       "x": 120,
       "y": 280,
@@ -493,7 +493,7 @@
       }
      },
      {
-      "id": "node-2352",
+      "id": "node-20",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
@@ -516,26 +516,26 @@
     ],
     "wires": [
      {
-      "id": "wire-1535",
-      "fromNodeId": "node-2348",
+      "id": "wire-6",
+      "fromNodeId": "node-16",
       "fromPort": 0,
-      "toNodeId": "node-2349",
+      "toNodeId": "node-17",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1536",
-      "fromNodeId": "node-2349",
+      "id": "wire-7",
+      "fromNodeId": "node-17",
       "fromPort": 0,
-      "toNodeId": "node-2350",
+      "toNodeId": "node-18",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1537",
-      "fromNodeId": "node-2350",
+      "id": "wire-8",
+      "fromNodeId": "node-18",
       "fromPort": 0,
-      "toNodeId": "node-2351",
+      "toNodeId": "node-19",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -544,16 +544,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-668",
+   "id": "doc-10",
    "data": {
     "name": "H, which path, H · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-78",
+    "derivedFrom": "circ-2",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2361",
+      "id": "node-21",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -565,7 +565,7 @@
       "thick": true
      },
      {
-      "id": "node-2362",
+      "id": "node-22",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -577,7 +577,7 @@
       "thick": true
      },
      {
-      "id": "node-2363",
+      "id": "node-23",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -589,7 +589,7 @@
       "thick": true
      },
      {
-      "id": "node-2364",
+      "id": "node-24",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -601,7 +601,7 @@
       "thick": true
      },
      {
-      "id": "node-2365",
+      "id": "node-25",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -613,7 +613,7 @@
       "thick": true
      },
      {
-      "id": "node-2366",
+      "id": "node-26",
       "typeKey": "hadamard",
       "x": 120,
       "y": 280,
@@ -625,7 +625,7 @@
       "thick": true
      },
      {
-      "id": "node-2367",
+      "id": "node-27",
       "typeKey": "dot",
       "x": 120,
       "y": 200,
@@ -644,7 +644,7 @@
       }
      },
      {
-      "id": "node-2368",
+      "id": "node-28",
       "typeKey": "discard",
       "x": 230,
       "y": 120,
@@ -656,7 +656,7 @@
       "thick": true
      },
      {
-      "id": "node-2369",
+      "id": "node-29",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -679,58 +679,58 @@
     ],
     "wires": [
      {
-      "id": "wire-1544",
-      "fromNodeId": "node-2361",
+      "id": "wire-9",
+      "fromNodeId": "node-21",
       "fromPort": 0,
-      "toNodeId": "node-2363",
+      "toNodeId": "node-23",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1545",
-      "fromNodeId": "node-2363",
+      "id": "wire-10",
+      "fromNodeId": "node-23",
       "fromPort": 0,
-      "toNodeId": "node-2364",
+      "toNodeId": "node-24",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1546",
-      "fromNodeId": "node-2362",
+      "id": "wire-11",
+      "fromNodeId": "node-22",
       "fromPort": 0,
-      "toNodeId": "node-2365",
+      "toNodeId": "node-25",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1547",
-      "fromNodeId": "node-2364",
+      "id": "wire-12",
+      "fromNodeId": "node-24",
       "fromPort": 1,
-      "toNodeId": "node-2365",
+      "toNodeId": "node-25",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1548",
-      "fromNodeId": "node-2364",
+      "id": "wire-13",
+      "fromNodeId": "node-24",
       "fromPort": 0,
-      "toNodeId": "node-2366",
+      "toNodeId": "node-26",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1549",
-      "fromNodeId": "node-2366",
+      "id": "wire-14",
+      "fromNodeId": "node-26",
       "fromPort": 0,
-      "toNodeId": "node-2367",
+      "toNodeId": "node-27",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1550",
-      "fromNodeId": "node-2365",
+      "id": "wire-15",
+      "fromNodeId": "node-25",
       "fromPort": 0,
-      "toNodeId": "node-2368",
+      "toNodeId": "node-28",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -739,19 +739,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-96",
+   "id": "proof-1",
    "data": {
     "name": "(7.6) Discarding the outcome state",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-657",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-658",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "a doubled normalised state, discarded, is 1 (causality)",
       "source": null
@@ -763,13 +763,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-657",
+        "diagram": "doc-3",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-658",
+        "diagram": "doc-4",
         "relation": "=",
         "note": "a doubled normalised state, discarded, is 1 (causality)",
         "source": null
@@ -785,19 +785,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-97",
+   "id": "proof-2",
    "data": {
     "name": "The Born rule: P(0 | +) = ½",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-663",
+      "diagram": "doc-5",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-664",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "|⟨0|+⟩|² = ½",
       "source": null
@@ -807,19 +807,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-98",
+   "id": "proof-3",
    "data": {
     "name": "Prop. 7.4: the X basis is Ĥ then the Z basis",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-665",
+      "diagram": "doc-7",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-666",
+      "diagram": "doc-8",
       "relation": "=",
       "note": "⟨0|H = ⟨+|, doubled",
       "source": null
@@ -837,7 +837,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-96",
+     "proofId": "proof-1",
      "selected": 1
     }
    },
@@ -855,14 +855,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-77"
+         "docId": "circ-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-77"
+         "docId": "circ-1"
         }
        }
       ]
@@ -876,14 +876,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-78"
+         "docId": "circ-2"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-78"
+         "docId": "circ-2"
         }
        }
       ]

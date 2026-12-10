@@ -42,6 +42,32 @@ const OUT = arg('--out') ? path.resolve(arg('--out')) : path.join(HERE, '..', 'd
 const CHAPTERS = await loadChapters(key => !ONLY || ONLY.includes(key));
 const warnings = [];
 
+/**
+ * Give a workbook's generated ids (node-, wire-, doc-, proof-, circ-, sum- and
+ * circuit group ids) stable names, numbered in order of first appearance, so
+ * that rebuilding writes the same bytes. The app's counters run on across a
+ * build, and a circuit group's id comes from the clock; opening a workbook
+ * gives every document, node and wire a fresh id anyway (Workbook.js), so
+ * the names written here only have to be consistent within the workbook.
+ */
+const COUNTED = /^(node|wire|doc|proof|circ|sum)-\d+$/, GROUP = /^g[0-9a-z]{8,}$/, GROUP_KEYS = new Set(['id', 'shownBookmark']);
+function stableIds(wb) {
+  const names = new Map(), count = {};
+  const rename = (v, key) => {
+    if (typeof v !== 'string') return v;
+    const m = COUNTED.exec(v), prefix = m ? m[1] : (GROUP.test(v) && GROUP_KEYS.has(key) ? 'g' : null);
+    if (!prefix) return v;
+    if (!names.has(v)) { count[prefix] = (count[prefix] || 0) + 1; names.set(v, prefix === 'g' ? `g${count.g}` : `${prefix}-${count[prefix]}`); }
+    return names.get(v);
+  };
+  const walk = (x, key) => {
+    if (Array.isArray(x)) return x.map(y => walk(y, key));
+    if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, y]) => [rename(k, null), walk(y, k)]));
+    return rename(x, key);
+  };
+  return walk(wb, null);
+}
+
 /** Build one workbook, check it, write it, and return its index entry. */
 function build(item, { file, folder, exercise = null, book = null, mayFail = [] }) {
   DocumentStore.clear();
@@ -67,8 +93,9 @@ function build(item, { file, folder, exercise = null, book = null, mayFail = [] 
     const missing = [...namesUsedBy(exercise.checks)].filter(nm => !have.has(nm));
     if (missing.length) warnings.push(`${item.name}: its checks name ${missing.map(m => `“${m}”`).join(', ')}, not in the starter (fine if the student makes it)`);
   }
-  const wb = captureWorkbook({ name: item.name, description: item.description || '', exercise }, layout);
-  delete wb.savedAt;   // demos are versioned with the app, not timestamped
+  const captured = captureWorkbook({ name: item.name, description: item.description || '', exercise }, layout);
+  delete captured.savedAt;   // demos are versioned with the app, not timestamped
+  const wb = stableIds(captured);
   // Round trip: the written workbook must open, and its proofs must still check
   openWorkbookDocuments(JSON.parse(JSON.stringify(wb)));
   check('Reopening');

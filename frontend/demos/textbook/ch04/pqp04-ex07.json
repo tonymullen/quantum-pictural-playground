@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-163",
+   "id": "doc-1",
    "data": {
     "name": "g",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-475",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-476",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -66,10 +66,10 @@
     ],
     "wires": [
      {
-      "id": "wire-266",
-      "fromNodeId": "node-475",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-476",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -78,7 +78,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-164",
+   "id": "doc-2",
    "data": {
     "name": "g†∘g",
     "tensorOrder": "big-endian",
@@ -91,7 +91,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-165",
+   "id": "doc-3",
    "data": {
     "name": "A projector",
     "tensorOrder": "big-endian",
@@ -104,16 +104,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-168",
+   "id": "doc-4",
    "data": {
     "name": "g†∘g is self-adjoint step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-48",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-481",
+      "id": "node-3",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -124,7 +124,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-482",
+      "id": "node-4",
       "typeKey": "morphism",
       "x": 200,
       "y": 210,
@@ -140,7 +140,7 @@
       "definition": {
        "nodes": [
         {
-         "id": "node-478",
+         "id": "node-5",
          "typeKey": "morphism",
          "x": 0,
          "y": 50,
@@ -172,7 +172,7 @@
          "portXOffsets": null
         },
         {
-         "id": "node-479",
+         "id": "node-6",
          "typeKey": "morphism",
          "x": 0,
          "y": -50,
@@ -210,10 +210,10 @@
        ],
        "wires": [
         {
-         "id": "wire-268",
-         "fromNodeId": "node-478",
+         "id": "wire-2",
+         "fromNodeId": "node-5",
          "fromPort": 0,
-         "toNodeId": "node-479",
+         "toNodeId": "node-6",
          "toPort": 0,
          "wireType": "qubit"
         }
@@ -237,10 +237,10 @@
     ],
     "wires": [
      {
-      "id": "wire-270",
-      "fromNodeId": "node-481",
+      "id": "wire-3",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-482",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -249,16 +249,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-170",
+   "id": "doc-5",
    "data": {
     "name": "g†∘g is self-adjoint step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-48",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-486",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -269,7 +269,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-487",
+      "id": "node-8",
       "typeKey": "morphism",
       "x": 200,
       "y": 260,
@@ -301,7 +301,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-488",
+      "id": "node-9",
       "typeKey": "morphism",
       "x": 200,
       "y": 160,
@@ -339,18 +339,18 @@
     ],
     "wires": [
      {
-      "id": "wire-273",
-      "fromNodeId": "node-486",
+      "id": "wire-4",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-487",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-274",
-      "fromNodeId": "node-487",
+      "id": "wire-5",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-488",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -359,19 +359,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-48",
+   "id": "proof-1",
    "data": {
     "name": "g†∘g is self-adjoint",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-168",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-170",
+      "diagram": "doc-5",
       "relation": "=",
       "note": "",
       "source": null
@@ -388,13 +388,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-168",
+        "diagram": "doc-4",
         "relation": "=",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-170",
+        "diagram": "doc-5",
         "relation": "=",
         "note": "",
         "source": null
@@ -425,7 +425,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-48",
+       "proofId": "proof-1",
        "selected": 0
       }
      },
@@ -438,7 +438,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-163",
+         "docId": "doc-1",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -449,7 +449,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-163"
+         "docId": "doc-1"
         }
        }
       ]

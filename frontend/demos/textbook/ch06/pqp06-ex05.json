@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-575",
+   "id": "doc-1",
    "data": {
     "name": "Û is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-86",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1845",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 330,
@@ -33,7 +33,7 @@
       "thick": true
      },
      {
-      "id": "node-1846",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 240,
@@ -45,7 +45,7 @@
       "thick": true
      },
      {
-      "id": "node-1847",
+      "id": "node-3",
       "typeKey": "discard",
       "x": 200,
       "y": 150,
@@ -58,18 +58,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1208",
-      "fromNodeId": "node-1845",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-1846",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1209",
-      "fromNodeId": "node-1846",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-1847",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -78,16 +78,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-577",
+   "id": "doc-2",
    "data": {
     "name": "Û is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-86",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1850",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 200,
       "y": 290,
@@ -99,7 +99,7 @@
       "thick": true
      },
      {
-      "id": "node-1851",
+      "id": "node-5",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -112,10 +112,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1211",
-      "fromNodeId": "node-1850",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-1851",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -124,7 +124,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-578",
+   "id": "doc-3",
    "data": {
     "name": "M̂",
     "tensorOrder": "big-endian",
@@ -133,7 +133,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1852",
+      "id": "node-6",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -145,7 +145,7 @@
       "thick": true
      },
      {
-      "id": "node-1853",
+      "id": "node-7",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -180,10 +180,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1212",
-      "fromNodeId": "node-1852",
+      "id": "wire-4",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-1853",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -192,7 +192,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-86",
+   "id": "proof-1",
    "data": {
     "name": "Û is causal",
     "assumptions": {
@@ -200,13 +200,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-575",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-577",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -238,7 +238,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-86",
+       "proofId": "proof-1",
        "selected": 0
       }
      },
@@ -251,7 +251,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-578",
+         "docId": "doc-3",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -262,7 +262,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-578"
+         "docId": "doc-3"
         }
        }
       ]

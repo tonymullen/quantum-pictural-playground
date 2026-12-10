@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1755",
+   "id": "doc-1",
    "data": {
     "name": "The phases fuse step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-292",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-6914",
+      "id": "node-1",
       "typeKey": "x-spider",
       "x": 200,
       "y": 330,
@@ -33,7 +33,7 @@
       "thick": true
      },
      {
-      "id": "node-6915",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 125,
       "y": 240,
@@ -45,7 +45,7 @@
       "thick": true
      },
      {
-      "id": "node-6916",
+      "id": "node-3",
       "typeKey": "dot",
       "x": 125,
       "y": 150,
@@ -64,7 +64,7 @@
       }
      },
      {
-      "id": "node-6917",
+      "id": "node-4",
       "typeKey": "x-spider",
       "x": 200,
       "y": 240,
@@ -76,7 +76,7 @@
       "thick": true
      },
      {
-      "id": "node-6918",
+      "id": "node-5",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -95,7 +95,7 @@
       }
      },
      {
-      "id": "node-6919",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 275,
       "y": 240,
@@ -107,7 +107,7 @@
       "thick": true
      },
      {
-      "id": "node-6920",
+      "id": "node-7",
       "typeKey": "dot",
       "x": 275,
       "y": 150,
@@ -128,50 +128,50 @@
     ],
     "wires": [
      {
-      "id": "wire-4726",
-      "fromNodeId": "node-6914",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-6915",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4727",
-      "fromNodeId": "node-6915",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-6916",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4728",
-      "fromNodeId": "node-6914",
+      "id": "wire-3",
+      "fromNodeId": "node-1",
       "fromPort": 1,
-      "toNodeId": "node-6917",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4729",
-      "fromNodeId": "node-6917",
+      "id": "wire-4",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-6918",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4730",
-      "fromNodeId": "node-6914",
+      "id": "wire-5",
+      "fromNodeId": "node-1",
       "fromPort": 2,
-      "toNodeId": "node-6919",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4731",
-      "fromNodeId": "node-6919",
+      "id": "wire-6",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-6920",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -180,16 +180,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1757",
+   "id": "doc-2",
    "data": {
     "name": "The phases fuse step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-292",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-6925",
+      "id": "node-8",
       "typeKey": "x-spider",
       "x": 200,
       "y": 280,
@@ -201,7 +201,7 @@
       "thick": true
      },
      {
-      "id": "node-6926",
+      "id": "node-9",
       "typeKey": "dot",
       "x": 125,
       "y": 150,
@@ -220,7 +220,7 @@
       }
      },
      {
-      "id": "node-6927",
+      "id": "node-10",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -239,7 +239,7 @@
       }
      },
      {
-      "id": "node-6928",
+      "id": "node-11",
       "typeKey": "dot",
       "x": 275,
       "y": 150,
@@ -260,26 +260,26 @@
     ],
     "wires": [
      {
-      "id": "wire-4735",
-      "fromNodeId": "node-6925",
+      "id": "wire-7",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-6926",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4736",
-      "fromNodeId": "node-6925",
+      "id": "wire-8",
+      "fromNodeId": "node-8",
       "fromPort": 1,
-      "toNodeId": "node-6927",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4737",
-      "fromNodeId": "node-6925",
+      "id": "wire-9",
+      "fromNodeId": "node-8",
       "fromPort": 2,
-      "toNodeId": "node-6928",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -288,7 +288,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1758",
+   "id": "doc-3",
    "data": {
     "name": "Scenario ZYY",
     "tensorOrder": "big-endian",
@@ -297,7 +297,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-6929",
+      "id": "node-12",
       "typeKey": "x-spider",
       "x": 200,
       "y": 330,
@@ -309,7 +309,7 @@
       "thick": true
      },
      {
-      "id": "node-6930",
+      "id": "node-13",
       "typeKey": "x-spider",
       "x": 125,
       "y": 240,
@@ -321,7 +321,7 @@
       "thick": true
      },
      {
-      "id": "node-6931",
+      "id": "node-14",
       "typeKey": "dot",
       "x": 125,
       "y": 150,
@@ -340,7 +340,7 @@
       }
      },
      {
-      "id": "node-6932",
+      "id": "node-15",
       "typeKey": "x-spider",
       "x": 200,
       "y": 240,
@@ -352,7 +352,7 @@
       "thick": true
      },
      {
-      "id": "node-6933",
+      "id": "node-16",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -371,7 +371,7 @@
       }
      },
      {
-      "id": "node-6934",
+      "id": "node-17",
       "typeKey": "x-spider",
       "x": 275,
       "y": 240,
@@ -383,7 +383,7 @@
       "thick": true
      },
      {
-      "id": "node-6935",
+      "id": "node-18",
       "typeKey": "dot",
       "x": 275,
       "y": 150,
@@ -404,50 +404,50 @@
     ],
     "wires": [
      {
-      "id": "wire-4738",
-      "fromNodeId": "node-6929",
+      "id": "wire-10",
+      "fromNodeId": "node-12",
       "fromPort": 0,
-      "toNodeId": "node-6930",
+      "toNodeId": "node-13",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4739",
-      "fromNodeId": "node-6930",
+      "id": "wire-11",
+      "fromNodeId": "node-13",
       "fromPort": 0,
-      "toNodeId": "node-6931",
+      "toNodeId": "node-14",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4740",
-      "fromNodeId": "node-6929",
+      "id": "wire-12",
+      "fromNodeId": "node-12",
       "fromPort": 1,
-      "toNodeId": "node-6932",
+      "toNodeId": "node-15",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4741",
-      "fromNodeId": "node-6932",
+      "id": "wire-13",
+      "fromNodeId": "node-15",
       "fromPort": 0,
-      "toNodeId": "node-6933",
+      "toNodeId": "node-16",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4742",
-      "fromNodeId": "node-6929",
+      "id": "wire-14",
+      "fromNodeId": "node-12",
       "fromPort": 2,
-      "toNodeId": "node-6934",
+      "toNodeId": "node-17",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4743",
-      "fromNodeId": "node-6934",
+      "id": "wire-15",
+      "fromNodeId": "node-17",
       "fromPort": 0,
-      "toNodeId": "node-6935",
+      "toNodeId": "node-18",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -456,19 +456,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-292",
+   "id": "proof-1",
    "data": {
     "name": "The phases fuse",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1755",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1757",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -500,7 +500,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-292",
+       "proofId": "proof-1",
        "selected": 0
       }
      },
@@ -513,7 +513,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1758",
+         "docId": "doc-3",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -524,7 +524,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-1758",
+         "docId": "doc-3",
          "autoGenerate": false
         }
        }

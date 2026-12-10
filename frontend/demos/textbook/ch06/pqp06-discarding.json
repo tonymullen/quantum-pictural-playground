@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-462",
+   "id": "doc-1",
    "data": {
     "name": "Discarding a normalised pure state (6.15) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-76",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1519",
+      "id": "node-1",
       "typeKey": "state",
       "x": 200,
       "y": 280,
@@ -33,7 +33,7 @@
       "thick": true
      },
      {
-      "id": "node-1520",
+      "id": "node-2",
       "typeKey": "discard",
       "x": 200,
       "y": 180,
@@ -46,10 +46,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1007",
-      "fromNodeId": "node-1519",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-1520",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -58,16 +58,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-463",
+   "id": "doc-2",
    "data": {
     "name": "Discarding a normalised pure state (6.15) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-76",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1521",
+      "id": "node-3",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -78,7 +78,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1522",
+      "id": "node-4",
       "typeKey": "effect",
       "x": 200,
       "y": 170,
@@ -91,10 +91,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1008",
-      "fromNodeId": "node-1521",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-1522",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -103,16 +103,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-464",
+   "id": "doc-3",
    "data": {
     "name": "Discarding a normalised pure state (6.15) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-76",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1523",
+      "id": "node-5",
       "typeKey": "scalar",
       "x": 200,
       "y": 230,
@@ -128,7 +128,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-465",
+   "id": "doc-4",
    "data": {
     "name": "Doubled CNOT",
     "tensorOrder": "big-endian",
@@ -137,7 +137,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1524",
+      "id": "node-6",
       "typeKey": "identity",
       "x": 170,
       "y": 330,
@@ -149,7 +149,7 @@
       "thick": true
      },
      {
-      "id": "node-1525",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 230,
       "y": 330,
@@ -161,7 +161,7 @@
       "thick": true
      },
      {
-      "id": "node-1526",
+      "id": "node-8",
       "typeKey": "morphism",
       "x": 200,
       "y": 240,
@@ -244,18 +244,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1009",
-      "fromNodeId": "node-1524",
+      "id": "wire-3",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-1526",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1010",
-      "fromNodeId": "node-1525",
+      "id": "wire-4",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-1526",
+      "toNodeId": "node-8",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -264,16 +264,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-466",
+   "id": "doc-5",
    "data": {
     "name": "A doubled CNOT is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-77",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-1527",
+      "id": "node-9",
       "typeKey": "identity",
       "x": 170,
       "y": 330,
@@ -285,7 +285,7 @@
       "thick": true
      },
      {
-      "id": "node-1528",
+      "id": "node-10",
       "typeKey": "identity",
       "x": 230,
       "y": 330,
@@ -297,7 +297,7 @@
       "thick": true
      },
      {
-      "id": "node-1529",
+      "id": "node-11",
       "typeKey": "morphism",
       "x": 200,
       "y": 240,
@@ -378,7 +378,7 @@
       "thick": true
      },
      {
-      "id": "node-1530",
+      "id": "node-12",
       "typeKey": "discard",
       "x": 180,
       "y": 150,
@@ -389,7 +389,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1531",
+      "id": "node-13",
       "typeKey": "discard",
       "x": 220,
       "y": 150,
@@ -402,34 +402,34 @@
     ],
     "wires": [
      {
-      "id": "wire-1011",
-      "fromNodeId": "node-1527",
+      "id": "wire-5",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-1529",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1012",
-      "fromNodeId": "node-1528",
+      "id": "wire-6",
+      "fromNodeId": "node-10",
       "fromPort": 0,
-      "toNodeId": "node-1529",
+      "toNodeId": "node-11",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1013",
-      "fromNodeId": "node-1529",
+      "id": "wire-7",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-1530",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1014",
-      "fromNodeId": "node-1529",
+      "id": "wire-8",
+      "fromNodeId": "node-11",
       "fromPort": 1,
-      "toNodeId": "node-1531",
+      "toNodeId": "node-13",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -438,16 +438,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-467",
+   "id": "doc-6",
    "data": {
     "name": "A doubled CNOT is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-77",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-1532",
+      "id": "node-14",
       "typeKey": "identity",
       "x": 170,
       "y": 300,
@@ -459,7 +459,7 @@
       "thick": true
      },
      {
-      "id": "node-1533",
+      "id": "node-15",
       "typeKey": "identity",
       "x": 230,
       "y": 300,
@@ -471,7 +471,7 @@
       "thick": true
      },
      {
-      "id": "node-1534",
+      "id": "node-16",
       "typeKey": "discard",
       "x": 170,
       "y": 200,
@@ -482,7 +482,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1535",
+      "id": "node-17",
       "typeKey": "discard",
       "x": 230,
       "y": 200,
@@ -495,18 +495,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1015",
-      "fromNodeId": "node-1532",
+      "id": "wire-9",
+      "fromNodeId": "node-14",
       "fromPort": 0,
-      "toNodeId": "node-1534",
+      "toNodeId": "node-16",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1016",
-      "fromNodeId": "node-1533",
+      "id": "wire-10",
+      "fromNodeId": "node-15",
       "fromPort": 0,
-      "toNodeId": "node-1535",
+      "toNodeId": "node-17",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -515,25 +515,25 @@
   },
   {
    "kind": "proof",
-   "id": "proof-76",
+   "id": "proof-1",
    "data": {
     "name": "Discarding a normalised pure state (6.15)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-462",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-463",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "⏚ is the cap on the pair (Def. 6.29): ⟨+|+⟩",
       "source": null
      },
      {
-      "diagram": "doc-464",
+      "diagram": "doc-3",
       "relation": "=",
       "note": "|+⟩ is normalised",
       "source": null
@@ -543,19 +543,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-77",
+   "id": "proof-2",
    "data": {
     "name": "A doubled CNOT is causal",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-466",
+      "diagram": "doc-5",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-467",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "CNOT is unitary, so CNOT̂ is causal (Cor. 6.57)",
       "source": null
@@ -573,7 +573,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-77",
+     "proofId": "proof-2",
      "selected": 1
     }
    },
@@ -586,7 +586,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-465",
+       "docId": "doc-4",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -597,7 +597,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-465"
+       "docId": "doc-4"
       }
      }
     ]

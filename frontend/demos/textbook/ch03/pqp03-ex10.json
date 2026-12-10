@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-89",
+   "id": "doc-1",
    "data": {
     "name": "H twice is nothing step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-263",
+      "id": "node-1",
       "typeKey": "hadamard",
       "x": 200,
       "y": 260,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-264",
+      "id": "node-2",
       "typeKey": "hadamard",
       "x": 200,
       "y": 170,
@@ -45,10 +45,10 @@
     ],
     "wires": [
      {
-      "id": "wire-126",
-      "fromNodeId": "node-263",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-264",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -57,16 +57,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-90",
+   "id": "doc-2",
    "data": {
     "name": "H twice is nothing step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-24",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-265",
+      "id": "node-3",
       "typeKey": "identity",
       "x": 200,
       "y": 215,
@@ -82,16 +82,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-91",
+   "id": "doc-3",
    "data": {
     "name": "f twice is nothing? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-25",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-266",
+      "id": "node-4",
       "typeKey": "morphism",
       "x": 200,
       "y": 260,
@@ -102,7 +102,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-267",
+      "id": "node-5",
       "typeKey": "morphism",
       "x": 200,
       "y": 170,
@@ -115,10 +115,10 @@
     ],
     "wires": [
      {
-      "id": "wire-127",
-      "fromNodeId": "node-266",
+      "id": "wire-2",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-267",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -127,16 +127,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-92",
+   "id": "doc-4",
    "data": {
     "name": "f twice is nothing? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-25",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-268",
+      "id": "node-6",
       "typeKey": "identity",
       "x": 200,
       "y": 215,
@@ -152,19 +152,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-24",
+   "id": "proof-1",
    "data": {
     "name": "H twice is nothing",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-89",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-90",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -174,19 +174,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-25",
+   "id": "proof-2",
    "data": {
     "name": "f twice is nothing?",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-91",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-92",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "",
       "source": null
@@ -209,7 +209,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-24",
+     "proofId": "proof-1",
      "selected": 1
     }
    }

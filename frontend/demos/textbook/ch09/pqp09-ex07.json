@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-153",
+   "id": "circ-1",
    "data": {
     "name": "Same basis",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-154",
+   "id": "circ-2",
    "data": {
     "name": "Different bases",
     "nQubits": 1,
@@ -50,7 +50,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-155",
+   "id": "circ-3",
    "data": {
     "name": "Dave in the wrong basis",
     "nQubits": 2,
@@ -71,7 +71,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-156",
+   "id": "circ-4",
    "data": {
     "name": "Dave in the right basis",
     "nQubits": 2,
@@ -109,16 +109,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1457",
+   "id": "doc-1",
    "data": {
     "name": "Same basis · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-153",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5392",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -134,16 +134,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1458",
+   "id": "doc-2",
    "data": {
     "name": "Different bases · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-154",
+    "derivedFrom": "circ-2",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5393",
+      "id": "node-2",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -159,16 +159,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1459",
+   "id": "doc-3",
    "data": {
     "name": "Dave in the wrong basis · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-155",
+    "derivedFrom": "circ-3",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5394",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -179,7 +179,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5395",
+      "id": "node-4",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -190,7 +190,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5396",
+      "id": "node-5",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -215,16 +215,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1460",
+   "id": "doc-4",
    "data": {
     "name": "Dave in the right basis · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-156",
+    "derivedFrom": "circ-4",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5397",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -236,7 +236,7 @@
       "thick": true
      },
      {
-      "id": "node-5398",
+      "id": "node-7",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -248,7 +248,7 @@
       "thick": true
      },
      {
-      "id": "node-5399",
+      "id": "node-8",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -260,7 +260,7 @@
       "thick": true
      },
      {
-      "id": "node-5400",
+      "id": "node-9",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -272,7 +272,7 @@
       "thick": true
      },
      {
-      "id": "node-5401",
+      "id": "node-10",
       "typeKey": "dot",
       "x": 120,
       "y": 360,
@@ -291,7 +291,7 @@
       }
      },
      {
-      "id": "node-5402",
+      "id": "node-11",
       "typeKey": "dot",
       "x": 230,
       "y": 360,
@@ -310,7 +310,7 @@
       }
      },
      {
-      "id": "node-5403",
+      "id": "node-12",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -333,42 +333,42 @@
     ],
     "wires": [
      {
-      "id": "wire-3573",
-      "fromNodeId": "node-5397",
+      "id": "wire-1",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-5399",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3574",
-      "fromNodeId": "node-5398",
+      "id": "wire-2",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-5400",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3575",
-      "fromNodeId": "node-5399",
+      "id": "wire-3",
+      "fromNodeId": "node-8",
       "fromPort": 1,
-      "toNodeId": "node-5400",
+      "toNodeId": "node-9",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3576",
-      "fromNodeId": "node-5399",
+      "id": "wire-4",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-5401",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3577",
-      "fromNodeId": "node-5400",
+      "id": "wire-5",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-5402",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -377,13 +377,13 @@
   },
   {
    "kind": "sum",
-   "id": "sum-10",
+   "id": "sum-1",
    "data": {
     "name": "Dave guesses",
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-156",
+      "ref": "circ-4",
       "weight": "1/2"
      }
     ],
@@ -416,14 +416,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-153"
+         "docId": "circ-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-153"
+         "docId": "circ-1"
         }
        }
       ]
@@ -432,7 +432,7 @@
       "type": "leaf",
       "editorType": "Mix & Superpose Editor",
       "state": {
-       "docId": "sum-10"
+       "docId": "sum-1"
       }
      }
     ]

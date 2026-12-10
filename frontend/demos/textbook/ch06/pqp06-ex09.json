@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-606",
+   "id": "doc-1",
    "data": {
     "name": "No broadcasting H1 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2000",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -33,7 +33,7 @@
       "thick": true
      },
      {
-      "id": "node-2001",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 250,
@@ -55,7 +55,7 @@
       }
      },
      {
-      "id": "node-2002",
+      "id": "node-3",
       "typeKey": "discard",
       "x": 180,
       "y": 160,
@@ -66,7 +66,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-2003",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 220,
       "y": 160,
@@ -80,26 +80,26 @@
     ],
     "wires": [
      {
-      "id": "wire-1294",
-      "fromNodeId": "node-2000",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-2001",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1295",
-      "fromNodeId": "node-2001",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-2002",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1296",
-      "fromNodeId": "node-2001",
+      "id": "wire-3",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-2003",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -108,16 +108,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-607",
+   "id": "doc-2",
    "data": {
     "name": "No broadcasting H1 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2004",
+      "id": "node-5",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -134,16 +134,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-610",
+   "id": "doc-3",
    "data": {
     "name": "No broadcasting H2 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2010",
+      "id": "node-6",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -155,7 +155,7 @@
       "thick": true
      },
      {
-      "id": "node-2011",
+      "id": "node-7",
       "typeKey": "morphism",
       "x": 200,
       "y": 250,
@@ -177,7 +177,7 @@
       }
      },
      {
-      "id": "node-2012",
+      "id": "node-8",
       "typeKey": "discard",
       "x": 220,
       "y": 160,
@@ -188,7 +188,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-2013",
+      "id": "node-9",
       "typeKey": "identity",
       "x": 180,
       "y": 160,
@@ -202,26 +202,26 @@
     ],
     "wires": [
      {
-      "id": "wire-1300",
-      "fromNodeId": "node-2010",
+      "id": "wire-4",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-2011",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1301",
-      "fromNodeId": "node-2011",
+      "id": "wire-5",
+      "fromNodeId": "node-7",
       "fromPort": 1,
-      "toNodeId": "node-2012",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1302",
-      "fromNodeId": "node-2011",
+      "id": "wire-6",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-2013",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -230,16 +230,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-611",
+   "id": "doc-4",
    "data": {
     "name": "No broadcasting H2 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2014",
+      "id": "node-10",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -256,16 +256,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-614",
+   "id": "doc-5",
    "data": {
     "name": "No broadcasting H3 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2020",
+      "id": "node-11",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -277,7 +277,7 @@
       "thick": true
      },
      {
-      "id": "node-2021",
+      "id": "node-12",
       "typeKey": "morphism",
       "x": 200,
       "y": 250,
@@ -301,10 +301,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1305",
-      "fromNodeId": "node-2020",
+      "id": "wire-7",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-2021",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -313,16 +313,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-615",
+   "id": "doc-6",
    "data": {
     "name": "No broadcasting H3 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2022",
+      "id": "node-13",
       "typeKey": "state",
       "x": 160,
       "y": 220,
@@ -341,7 +341,7 @@
       }
      },
      {
-      "id": "node-2023",
+      "id": "node-14",
       "typeKey": "identity",
       "x": 240,
       "y": 280,
@@ -353,7 +353,7 @@
       "thick": true
      },
      {
-      "id": "node-2024",
+      "id": "node-15",
       "typeKey": "identity",
       "x": 240,
       "y": 160,
@@ -367,10 +367,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1306",
-      "fromNodeId": "node-2023",
+      "id": "wire-8",
+      "fromNodeId": "node-14",
       "fromPort": 0,
-      "toNodeId": "node-2024",
+      "toNodeId": "node-15",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -379,16 +379,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-618",
+   "id": "doc-7",
    "data": {
     "name": "No broadcasting P1 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2028",
+      "id": "node-16",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -405,16 +405,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-619",
+   "id": "doc-8",
    "data": {
     "name": "No broadcasting P1 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2029",
+      "id": "node-17",
       "typeKey": "discard",
       "x": 170,
       "y": 280,
@@ -425,7 +425,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-2030",
+      "id": "node-18",
       "typeKey": "state",
       "x": 230,
       "y": 160,
@@ -449,20 +449,20 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-620",
+   "id": "doc-9",
    "data": {
     "name": "No broadcasting step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-92",
+    "ownerProof": "proof-1",
     "nodes": [],
     "wires": []
    }
   },
   {
    "kind": "diagram",
-   "id": "doc-622",
+   "id": "doc-10",
    "data": {
     "name": "Copying basis states broadcasts them step",
     "tensorOrder": "big-endian",
@@ -470,10 +470,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-93",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-2036",
+      "id": "node-19",
       "typeKey": "effect",
       "x": 200,
       "y": 330,
@@ -485,7 +485,7 @@
       "thick": true
      },
      {
-      "id": "node-2037",
+      "id": "node-20",
       "typeKey": "state",
       "x": 170,
       "y": 210,
@@ -497,7 +497,7 @@
       "thick": true
      },
      {
-      "id": "node-2038",
+      "id": "node-21",
       "typeKey": "state",
       "x": 230,
       "y": 210,
@@ -509,7 +509,7 @@
       "thick": true
      },
      {
-      "id": "node-2039",
+      "id": "node-22",
       "typeKey": "discard",
       "x": 170,
       "y": 120,
@@ -520,7 +520,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-2040",
+      "id": "node-23",
       "typeKey": "identity",
       "x": 200,
       "y": 400,
@@ -534,18 +534,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1309",
-      "fromNodeId": "node-2037",
+      "id": "wire-9",
+      "fromNodeId": "node-20",
       "fromPort": 0,
-      "toNodeId": "node-2039",
+      "toNodeId": "node-22",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1310",
-      "fromNodeId": "node-2040",
+      "id": "wire-10",
+      "fromNodeId": "node-23",
       "fromPort": 0,
-      "toNodeId": "node-2036",
+      "toNodeId": "node-19",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -554,7 +554,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-624",
+   "id": "doc-11",
    "data": {
     "name": "Copying basis states broadcasts them step",
     "tensorOrder": "big-endian",
@@ -562,10 +562,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-93",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-2044",
+      "id": "node-24",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -577,7 +577,7 @@
       "thick": true
      },
      {
-      "id": "node-2045",
+      "id": "node-25",
       "typeKey": "effect",
       "x": 200,
       "y": 290,
@@ -589,7 +589,7 @@
       "thick": true
      },
      {
-      "id": "node-2046",
+      "id": "node-26",
       "typeKey": "state",
       "x": 200,
       "y": 160,
@@ -603,10 +603,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1312",
-      "fromNodeId": "node-2044",
+      "id": "wire-11",
+      "fromNodeId": "node-24",
       "fromPort": 0,
-      "toNodeId": "node-2045",
+      "toNodeId": "node-25",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -615,13 +615,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-92",
+   "id": "proof-1",
    "data": {
     "name": "No broadcasting",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-620",
+      "diagram": "doc-9",
       "relation": "=",
       "note": "",
       "source": null
@@ -638,7 +638,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-620",
+        "diagram": "doc-9",
         "relation": "=",
         "note": "",
         "source": null
@@ -650,22 +650,22 @@
     "hypotheses": [
      {
       "id": "H1",
-      "lhs": "doc-606",
-      "rhs": "doc-607",
+      "lhs": "doc-1",
+      "rhs": "doc-2",
       "relation": "=",
       "given": true
      },
      {
       "id": "H2",
-      "lhs": "doc-610",
-      "rhs": "doc-611",
+      "lhs": "doc-3",
+      "rhs": "doc-4",
       "relation": "=",
       "given": true
      },
      {
       "id": "H3",
-      "lhs": "doc-614",
-      "rhs": "doc-615",
+      "lhs": "doc-5",
+      "rhs": "doc-6",
       "relation": "=",
       "given": true,
       "by": "from H1, by PQP Prop. 6.80"
@@ -676,8 +676,8 @@
       "id": "P1",
       "name": "The wire is not separable",
       "text": "the plain wire of a non-trivial system is not a discard followed by a state (it would make every process separable)",
-      "lhs": "doc-618",
-      "rhs": "doc-619",
+      "lhs": "doc-7",
+      "rhs": "doc-8",
       "given": true
      }
     ]
@@ -685,19 +685,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-93",
+   "id": "proof-2",
    "data": {
     "name": "Copying basis states broadcasts them",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-622",
+      "diagram": "doc-10",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-624",
+      "diagram": "doc-11",
       "relation": "=",
       "note": "",
       "source": null
@@ -729,7 +729,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-92",
+       "proofId": "proof-1",
        "selected": 0
       }
      },

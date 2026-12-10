@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-159",
+   "id": "doc-1",
    "data": {
     "name": "Time reversed step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-46",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-457",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 110,
       "y": 380,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-458",
+      "id": "node-2",
       "typeKey": "cup",
       "x": 220,
       "y": 380,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-459",
+      "id": "node-3",
       "typeKey": "cap",
       "x": 150,
       "y": 90,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-460",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 270,
       "y": 120,
@@ -65,7 +65,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-461",
+      "id": "node-5",
       "typeKey": "morphism",
       "x": 190,
       "y": 290,
@@ -80,7 +80,7 @@
       }
      },
      {
-      "id": "node-462",
+      "id": "node-6",
       "typeKey": "morphism",
       "x": 190,
       "y": 190,
@@ -97,42 +97,42 @@
     ],
     "wires": [
      {
-      "id": "wire-252",
-      "fromNodeId": "node-457",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-459",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-253",
-      "fromNodeId": "node-458",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-461",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-254",
-      "fromNodeId": "node-461",
+      "id": "wire-3",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-462",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-255",
-      "fromNodeId": "node-462",
+      "id": "wire-4",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-459",
+      "toNodeId": "node-3",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-256",
-      "fromNodeId": "node-458",
+      "id": "wire-5",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-460",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -141,16 +141,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-160",
+   "id": "doc-2",
    "data": {
     "name": "Time reversed step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-46",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-463",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -161,7 +161,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-464",
+      "id": "node-8",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -172,7 +172,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-465",
+      "id": "node-9",
       "typeKey": "morphism",
       "x": 200,
       "y": 200,
@@ -185,18 +185,18 @@
     ],
     "wires": [
      {
-      "id": "wire-257",
-      "fromNodeId": "node-463",
+      "id": "wire-6",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-464",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-258",
-      "fromNodeId": "node-464",
+      "id": "wire-7",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-465",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -205,19 +205,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-46",
+   "id": "proof-1",
    "data": {
     "name": "Time reversed",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-159",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-160",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -244,7 +244,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-46",
+     "proofId": "proof-1",
      "selected": 0
     }
    }

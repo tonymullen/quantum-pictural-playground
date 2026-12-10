@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-73",
+   "id": "doc-1",
    "data": {
     "name": "Zero eats f step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-20",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-227",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 140,
       "y": 330,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-228",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 140,
       "y": 220,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-229",
+      "id": "node-3",
       "typeKey": "state",
       "x": 280,
       "y": 270,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-230",
+      "id": "node-4",
       "typeKey": "effect",
       "x": 280,
       "y": 180,
@@ -67,18 +67,18 @@
     ],
     "wires": [
      {
-      "id": "wire-122",
-      "fromNodeId": "node-227",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-228",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-123",
-      "fromNodeId": "node-229",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-230",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -87,16 +87,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-74",
+   "id": "doc-2",
    "data": {
     "name": "Zero eats f step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-20",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-231",
+      "id": "node-5",
       "typeKey": "identity",
       "x": 140,
       "y": 260,
@@ -107,7 +107,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-232",
+      "id": "node-6",
       "typeKey": "scalar",
       "x": 280,
       "y": 230,
@@ -123,16 +123,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-77",
+   "id": "doc-3",
    "data": {
     "name": "If f ≈ 0 then f = 0 H1 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-21",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-238",
+      "id": "node-7",
       "typeKey": "scalar",
       "x": 100,
       "y": 220,
@@ -143,7 +143,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-239",
+      "id": "node-8",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -159,16 +159,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-78",
+   "id": "doc-4",
    "data": {
     "name": "If f ≈ 0 then f = 0 H1 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-21",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-240",
+      "id": "node-9",
       "typeKey": "scalar",
       "x": 80,
       "y": 220,
@@ -179,7 +179,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-241",
+      "id": "node-10",
       "typeKey": "scalar",
       "x": 130,
       "y": 220,
@@ -190,7 +190,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-242",
+      "id": "node-11",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -206,16 +206,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-80",
+   "id": "doc-5",
    "data": {
     "name": "If f ≈ 0 then f = 0 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-21",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-244",
+      "id": "node-12",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -231,16 +231,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-82",
+   "id": "doc-6",
    "data": {
     "name": "If f ≈ 0 then f = 0 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-21",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-247",
+      "id": "node-13",
       "typeKey": "scalar",
       "x": 130,
       "y": 220,
@@ -251,7 +251,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-248",
+      "id": "node-14",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -267,19 +267,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-20",
+   "id": "proof-1",
    "data": {
     "name": "Zero eats f",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-73",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-74",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -293,7 +293,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-21",
+   "id": "proof-2",
    "data": {
     "name": "If f ≈ 0 then f = 0",
     "assumptions": {
@@ -302,13 +302,13 @@
     },
     "steps": [
      {
-      "diagram": "doc-80",
+      "diagram": "doc-5",
       "relation": "=",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-82",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "",
       "source": null
@@ -325,13 +325,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-80",
+        "diagram": "doc-5",
         "relation": "=",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-82",
+        "diagram": "doc-6",
         "relation": "=",
         "note": "",
         "source": null
@@ -343,8 +343,8 @@
     "hypotheses": [
      {
       "id": "H1",
-      "lhs": "doc-77",
-      "rhs": "doc-78",
+      "lhs": "doc-3",
+      "rhs": "doc-4",
       "relation": "=",
       "given": true
      }
@@ -366,7 +366,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-20",
+     "proofId": "proof-1",
      "selected": 0
     }
    }

@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1157",
+   "id": "doc-1",
    "data": {
     "name": "Causal cq-maps compose H1 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-180",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4453",
+      "id": "node-1",
       "typeKey": "morphism",
       "x": 200,
       "y": 300,
@@ -43,7 +43,7 @@
       }
      },
      {
-      "id": "node-4454",
+      "id": "node-2",
       "typeKey": "discard",
       "x": 188,
       "y": 200,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4455",
+      "id": "node-3",
       "typeKey": "dot",
       "x": 230,
       "y": 200,
@@ -73,18 +73,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2913",
-      "fromNodeId": "node-4453",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-4454",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2914",
-      "fromNodeId": "node-4453",
+      "id": "wire-2",
+      "fromNodeId": "node-1",
       "fromPort": 1,
-      "toNodeId": "node-4455",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -93,16 +93,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1158",
+   "id": "doc-2",
    "data": {
     "name": "Causal cq-maps compose H1 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-180",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4456",
+      "id": "node-4",
       "typeKey": "discard",
       "x": 200,
       "y": 250,
@@ -118,16 +118,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1161",
+   "id": "doc-3",
    "data": {
     "name": "Causal cq-maps compose H2 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-180",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4460",
+      "id": "node-5",
       "typeKey": "morphism",
       "x": 200,
       "y": 300,
@@ -148,7 +148,7 @@
       }
      },
      {
-      "id": "node-4461",
+      "id": "node-6",
       "typeKey": "discard",
       "x": 200,
       "y": 200,
@@ -161,10 +161,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2916",
-      "fromNodeId": "node-4460",
+      "id": "wire-3",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-4461",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -173,16 +173,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1162",
+   "id": "doc-4",
    "data": {
     "name": "Causal cq-maps compose H2 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-180",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4462",
+      "id": "node-7",
       "typeKey": "discard",
       "x": 200,
       "y": 250,
@@ -198,16 +198,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1164",
+   "id": "doc-5",
    "data": {
     "name": "Causal cq-maps compose step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-180",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4467",
+      "id": "node-8",
       "typeKey": "morphism",
       "x": 200,
       "y": 330,
@@ -229,7 +229,7 @@
       }
      },
      {
-      "id": "node-4468",
+      "id": "node-9",
       "typeKey": "morphism",
       "x": 188,
       "y": 220,
@@ -250,7 +250,7 @@
       }
      },
      {
-      "id": "node-4469",
+      "id": "node-10",
       "typeKey": "discard",
       "x": 188,
       "y": 130,
@@ -261,7 +261,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4470",
+      "id": "node-11",
       "typeKey": "dot",
       "x": 250,
       "y": 230,
@@ -280,26 +280,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2920",
-      "fromNodeId": "node-4467",
+      "id": "wire-4",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-4468",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2921",
-      "fromNodeId": "node-4468",
+      "id": "wire-5",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-4469",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2922",
-      "fromNodeId": "node-4467",
+      "id": "wire-6",
+      "fromNodeId": "node-8",
       "fromPort": 1,
-      "toNodeId": "node-4470",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -308,16 +308,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1166",
+   "id": "doc-6",
    "data": {
     "name": "Causal cq-maps compose step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-180",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4472",
+      "id": "node-12",
       "typeKey": "discard",
       "x": 200,
       "y": 280,
@@ -333,16 +333,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1168",
+   "id": "doc-7",
    "data": {
     "name": "A causal bastard spider step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-181",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-4476",
+      "id": "node-13",
       "typeKey": "dot",
       "x": 200,
       "y": 280,
@@ -362,7 +362,7 @@
       }
      },
      {
-      "id": "node-4477",
+      "id": "node-14",
       "typeKey": "discard",
       "x": 180,
       "y": 180,
@@ -373,7 +373,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4478",
+      "id": "node-15",
       "typeKey": "discard",
       "x": 220,
       "y": 180,
@@ -386,18 +386,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2925",
-      "fromNodeId": "node-4476",
+      "id": "wire-7",
+      "fromNodeId": "node-13",
       "fromPort": 0,
-      "toNodeId": "node-4477",
+      "toNodeId": "node-14",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2926",
-      "fromNodeId": "node-4476",
+      "id": "wire-8",
+      "fromNodeId": "node-13",
       "fromPort": 1,
-      "toNodeId": "node-4478",
+      "toNodeId": "node-15",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -406,16 +406,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1170",
+   "id": "doc-8",
    "data": {
     "name": "A causal bastard spider step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-181",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-4480",
+      "id": "node-16",
       "typeKey": "discard",
       "x": 200,
       "y": 230,
@@ -431,16 +431,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1172",
+   "id": "doc-9",
    "data": {
     "name": "A spider that is not causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-182",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-4483",
+      "id": "node-17",
       "typeKey": "dot",
       "x": 200,
       "y": 280,
@@ -460,7 +460,7 @@
       }
      },
      {
-      "id": "node-4484",
+      "id": "node-18",
       "typeKey": "discard",
       "x": 200,
       "y": 180,
@@ -473,10 +473,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2928",
-      "fromNodeId": "node-4483",
+      "id": "wire-9",
+      "fromNodeId": "node-17",
       "fromPort": 0,
-      "toNodeId": "node-4484",
+      "toNodeId": "node-18",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -485,19 +485,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-180",
+   "id": "proof-1",
    "data": {
     "name": "Causal cq-maps compose",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1164",
+      "diagram": "doc-5",
       "relation": "=",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1166",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "",
       "source": null
@@ -514,13 +514,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1164",
+        "diagram": "doc-5",
         "relation": "=",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-1166",
+        "diagram": "doc-6",
         "relation": "=",
         "note": "",
         "source": null
@@ -532,15 +532,15 @@
     "hypotheses": [
      {
       "id": "H1",
-      "lhs": "doc-1157",
-      "rhs": "doc-1158",
+      "lhs": "doc-1",
+      "rhs": "doc-2",
       "relation": "=",
       "given": true
      },
      {
       "id": "H2",
-      "lhs": "doc-1161",
-      "rhs": "doc-1162",
+      "lhs": "doc-3",
+      "rhs": "doc-4",
       "relation": "=",
       "given": true
      }
@@ -549,19 +549,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-181",
+   "id": "proof-2",
    "data": {
     "name": "A causal bastard spider",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1168",
+      "diagram": "doc-7",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1170",
+      "diagram": "doc-8",
       "relation": "=",
       "note": "",
       "source": null
@@ -575,13 +575,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-182",
+   "id": "proof-3",
    "data": {
     "name": "A spider that is not causal",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1172",
+      "diagram": "doc-9",
       "relation": "≈",
       "note": "",
       "source": null
@@ -597,7 +597,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1172",
+        "diagram": "doc-9",
         "relation": "≈",
         "note": "",
         "source": null
@@ -623,7 +623,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-180",
+     "proofId": "proof-1",
      "selected": 0
     }
    }

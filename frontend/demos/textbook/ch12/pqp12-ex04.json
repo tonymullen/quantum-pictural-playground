@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-207",
+   "id": "circ-1",
    "data": {
     "name": "H from phases",
     "nQubits": 2,
@@ -33,16 +33,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1866",
+   "id": "doc-1",
    "data": {
     "name": "H from phases · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-207",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8049",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -54,7 +54,7 @@
       "thick": true
      },
      {
-      "id": "node-8050",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -66,7 +66,7 @@
       "thick": true
      },
      {
-      "id": "node-8051",
+      "id": "node-3",
       "typeKey": "discard",
       "x": 230,
       "y": 440,
@@ -78,7 +78,7 @@
       "thick": true
      },
      {
-      "id": "node-8052",
+      "id": "node-4",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -101,10 +101,10 @@
     ],
     "wires": [
      {
-      "id": "wire-5756",
-      "fromNodeId": "node-8050",
+      "id": "wire-1",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-8051",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -131,14 +131,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-207"
+       "docId": "circ-1"
       }
      },
      {
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "circ-207",
+       "docId": "circ-1",
        "autoGenerate": false
       }
      }

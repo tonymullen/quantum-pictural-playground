@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-347",
+   "id": "circ-1",
    "data": {
     "name": "Injection",
     "nQubits": 2,
@@ -48,16 +48,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2146",
+   "id": "doc-1",
    "data": {
     "name": "Injection · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-347",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9970",
+      "id": "node-1",
       "typeKey": "z-spider",
       "x": 230,
       "y": 520,
@@ -69,7 +69,7 @@
       "thick": true
      },
      {
-      "id": "node-9971",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -81,7 +81,7 @@
       "thick": true
      },
      {
-      "id": "node-9972",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -93,7 +93,7 @@
       "thick": true
      },
      {
-      "id": "node-9973",
+      "id": "node-4",
       "typeKey": "dot",
       "x": 230,
       "y": 360,
@@ -112,7 +112,7 @@
       }
      },
      {
-      "id": "node-9974",
+      "id": "node-5",
       "typeKey": "dot",
       "x": 230,
       "y": 280,
@@ -131,34 +131,34 @@
     ],
     "wires": [
      {
-      "id": "wire-7042",
-      "fromNodeId": "node-9970",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-9972",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7043",
-      "fromNodeId": "node-9971",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-9972",
+      "toNodeId": "node-3",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7044",
-      "fromNodeId": "node-9972",
+      "id": "wire-3",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-9973",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7045",
-      "fromNodeId": "node-9973",
+      "id": "wire-4",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-9974",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -185,14 +185,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-347"
+       "docId": "circ-1"
       }
      },
      {
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "circ-347"
+       "docId": "circ-1"
       }
      }
     ]

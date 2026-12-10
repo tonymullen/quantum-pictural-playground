@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-99",
+   "id": "circ-1",
    "data": {
     "name": "Z measurement of |+⟩",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-100",
+   "id": "circ-2",
    "data": {
     "name": "X measurement of |+⟩",
     "nQubits": 1,
@@ -50,16 +50,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-741",
+   "id": "doc-1",
    "data": {
     "name": "Z measurement of |+⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-99",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2957",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -75,16 +75,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-742",
+   "id": "doc-2",
    "data": {
     "name": "X measurement of |+⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-100",
+    "derivedFrom": "circ-2",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-2958",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 120,
       "y": 520,
@@ -95,7 +95,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-2959",
+      "id": "node-3",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
@@ -120,7 +120,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-743",
+   "id": "doc-3",
    "data": {
     "name": "P(0 | +)",
     "tensorOrder": "big-endian",
@@ -156,14 +156,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-99"
+         "docId": "circ-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-99"
+         "docId": "circ-1"
         }
        }
       ]
@@ -177,7 +177,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-743",
+         "docId": "doc-3",
          "orientation": "pqp"
         }
        },
@@ -185,7 +185,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-743"
+         "docId": "doc-3"
         }
        }
       ]

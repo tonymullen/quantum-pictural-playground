@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-27",
+   "id": "circ-1",
    "data": {
     "name": "B₀",
     "nQubits": 2,
@@ -48,7 +48,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-28",
+   "id": "circ-2",
    "data": {
     "name": "B₁",
     "nQubits": 2,
@@ -84,7 +84,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-29",
+   "id": "circ-3",
    "data": {
     "name": "B₂",
     "nQubits": 2,
@@ -120,7 +120,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-30",
+   "id": "circ-4",
    "data": {
     "name": "B₃",
     "nQubits": 2,
@@ -156,16 +156,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-285",
+   "id": "doc-1",
    "data": {
     "name": "B₀ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-27",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-706",
+      "id": "node-1",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -176,7 +176,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-707",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -187,7 +187,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-708",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -198,7 +198,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-709",
+      "id": "node-4",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -220,18 +220,18 @@
     ],
     "wires": [
      {
-      "id": "wire-394",
-      "fromNodeId": "node-706",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-707",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-395",
-      "fromNodeId": "node-707",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-708",
+      "toNodeId": "node-3",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -240,16 +240,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-286",
+   "id": "doc-2",
    "data": {
     "name": "B₁ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-28",
+    "derivedFrom": "circ-2",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-710",
+      "id": "node-5",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -260,7 +260,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-711",
+      "id": "node-6",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -271,7 +271,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-712",
+      "id": "node-7",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -282,7 +282,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-713",
+      "id": "node-8",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -304,18 +304,18 @@
     ],
     "wires": [
      {
-      "id": "wire-396",
-      "fromNodeId": "node-710",
+      "id": "wire-3",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-711",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-397",
-      "fromNodeId": "node-711",
+      "id": "wire-4",
+      "fromNodeId": "node-6",
       "fromPort": 1,
-      "toNodeId": "node-712",
+      "toNodeId": "node-7",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -324,16 +324,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-287",
+   "id": "doc-3",
    "data": {
     "name": "B₂ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-29",
+    "derivedFrom": "circ-3",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-714",
+      "id": "node-9",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -344,7 +344,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-715",
+      "id": "node-10",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -355,7 +355,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-716",
+      "id": "node-11",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -366,7 +366,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-717",
+      "id": "node-12",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -388,18 +388,18 @@
     ],
     "wires": [
      {
-      "id": "wire-398",
-      "fromNodeId": "node-714",
+      "id": "wire-5",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-715",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-399",
-      "fromNodeId": "node-715",
+      "id": "wire-6",
+      "fromNodeId": "node-10",
       "fromPort": 1,
-      "toNodeId": "node-716",
+      "toNodeId": "node-11",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -408,16 +408,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-288",
+   "id": "doc-4",
    "data": {
     "name": "B₃ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-30",
+    "derivedFrom": "circ-4",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-718",
+      "id": "node-13",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -428,7 +428,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-719",
+      "id": "node-14",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -439,7 +439,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-720",
+      "id": "node-15",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -450,7 +450,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-721",
+      "id": "node-16",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -472,18 +472,18 @@
     ],
     "wires": [
      {
-      "id": "wire-400",
-      "fromNodeId": "node-718",
+      "id": "wire-7",
+      "fromNodeId": "node-13",
       "fromPort": 0,
-      "toNodeId": "node-719",
+      "toNodeId": "node-14",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-401",
-      "fromNodeId": "node-719",
+      "id": "wire-8",
+      "fromNodeId": "node-14",
       "fromPort": 1,
-      "toNodeId": "node-720",
+      "toNodeId": "node-15",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -492,16 +492,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-290",
+   "id": "doc-5",
    "data": {
     "name": "The Bell basis is orthonormal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-68",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-728",
+      "id": "node-17",
       "typeKey": "state",
       "x": 160,
       "y": 360,
@@ -512,7 +512,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-729",
+      "id": "node-18",
       "typeKey": "state",
       "x": 240,
       "y": 360,
@@ -523,7 +523,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-730",
+      "id": "node-19",
       "typeKey": "morphism",
       "x": 200,
       "y": 270,
@@ -603,7 +603,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-731",
+      "id": "node-20",
       "typeKey": "morphism",
       "x": 200,
       "y": 170,
@@ -687,7 +687,7 @@
       }
      },
      {
-      "id": "node-732",
+      "id": "node-21",
       "typeKey": "effect",
       "x": 160,
       "y": 80,
@@ -698,7 +698,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-733",
+      "id": "node-22",
       "typeKey": "effect",
       "x": 240,
       "y": 80,
@@ -711,50 +711,50 @@
     ],
     "wires": [
      {
-      "id": "wire-408",
-      "fromNodeId": "node-728",
+      "id": "wire-9",
+      "fromNodeId": "node-17",
       "fromPort": 0,
-      "toNodeId": "node-730",
+      "toNodeId": "node-19",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-409",
-      "fromNodeId": "node-729",
+      "id": "wire-10",
+      "fromNodeId": "node-18",
       "fromPort": 0,
-      "toNodeId": "node-730",
+      "toNodeId": "node-19",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-410",
-      "fromNodeId": "node-730",
+      "id": "wire-11",
+      "fromNodeId": "node-19",
       "fromPort": 0,
-      "toNodeId": "node-731",
+      "toNodeId": "node-20",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-411",
-      "fromNodeId": "node-730",
+      "id": "wire-12",
+      "fromNodeId": "node-19",
       "fromPort": 1,
-      "toNodeId": "node-731",
+      "toNodeId": "node-20",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-412",
-      "fromNodeId": "node-731",
+      "id": "wire-13",
+      "fromNodeId": "node-20",
       "fromPort": 0,
-      "toNodeId": "node-732",
+      "toNodeId": "node-21",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-413",
-      "fromNodeId": "node-731",
+      "id": "wire-14",
+      "fromNodeId": "node-20",
       "fromPort": 1,
-      "toNodeId": "node-733",
+      "toNodeId": "node-22",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -763,16 +763,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-292",
+   "id": "doc-6",
    "data": {
     "name": "The Bell basis is orthonormal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-68",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-738",
+      "id": "node-23",
       "typeKey": "state",
       "x": 160,
       "y": 300,
@@ -783,7 +783,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-739",
+      "id": "node-24",
       "typeKey": "state",
       "x": 240,
       "y": 300,
@@ -794,7 +794,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-740",
+      "id": "node-25",
       "typeKey": "effect",
       "x": 160,
       "y": 160,
@@ -805,7 +805,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-741",
+      "id": "node-26",
       "typeKey": "effect",
       "x": 240,
       "y": 160,
@@ -818,18 +818,18 @@
     ],
     "wires": [
      {
-      "id": "wire-416",
-      "fromNodeId": "node-738",
+      "id": "wire-15",
+      "fromNodeId": "node-23",
       "fromPort": 0,
-      "toNodeId": "node-740",
+      "toNodeId": "node-25",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-417",
-      "fromNodeId": "node-739",
+      "id": "wire-16",
+      "fromNodeId": "node-24",
       "fromPort": 0,
-      "toNodeId": "node-741",
+      "toNodeId": "node-26",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -838,19 +838,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-68",
+   "id": "proof-1",
    "data": {
     "name": "The Bell basis is orthonormal",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-290",
+      "diagram": "doc-5",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-292",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "",
       "source": null
@@ -866,13 +866,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-290",
+        "diagram": "doc-5",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-292",
+        "diagram": "doc-6",
         "relation": "=",
         "note": "",
         "source": null
@@ -909,7 +909,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-27"
+       "docId": "circ-1"
       }
      },
      {
@@ -921,14 +921,14 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-27"
+         "docId": "circ-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Proof Editor",
         "state": {
-         "proofId": "proof-68",
+         "proofId": "proof-1",
          "selected": 0
         }
        }

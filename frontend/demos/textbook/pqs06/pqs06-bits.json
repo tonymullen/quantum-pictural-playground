@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-327",
+   "id": "circ-1",
    "data": {
     "name": "CNOT",
     "nQubits": 2,
@@ -42,16 +42,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2120",
+   "id": "doc-1",
    "data": {
     "name": "CNOT · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-327",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9852",
+      "id": "node-1",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9853",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -73,7 +73,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9854",
+      "id": "node-3",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -95,10 +95,10 @@
     ],
     "wires": [
      {
-      "id": "wire-7000",
-      "fromNodeId": "node-9852",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 1,
-      "toNodeId": "node-9853",
+      "toNodeId": "node-2",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -115,14 +115,14 @@
     "type": "leaf",
     "editorType": "Circuit Editor",
     "state": {
-     "docId": "circ-327"
+     "docId": "circ-1"
     }
    },
    {
     "type": "leaf",
     "editorType": "Stabiliser View",
     "state": {
-     "docId": "circ-327",
+     "docId": "circ-1",
      "pauli": "YX",
      "bits": true
     }

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1791",
+   "id": "doc-1",
    "data": {
     "name": "XOR",
     "tensorOrder": "big-endian",
@@ -25,7 +25,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1792",
+   "id": "doc-2",
    "data": {
     "name": "Parity state",
     "tensorOrder": "big-endian",
@@ -38,16 +38,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1794",
+   "id": "doc-3",
    "data": {
     "name": "Complementarity step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-298",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7152",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -58,7 +58,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7153",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 200,
       "y": 270,
@@ -69,7 +69,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7154",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 200,
       "y": 160,
@@ -82,26 +82,26 @@
     ],
     "wires": [
      {
-      "id": "wire-4934",
-      "fromNodeId": "node-7152",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-7153",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4935",
-      "fromNodeId": "node-7153",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-7154",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4936",
-      "fromNodeId": "node-7153",
+      "id": "wire-3",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-7154",
+      "toNodeId": "node-3",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -110,16 +110,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1796",
+   "id": "doc-4",
    "data": {
     "name": "Complementarity step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-298",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7159",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -130,7 +130,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7160",
+      "id": "node-5",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -141,7 +141,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7161",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 200,
       "y": 150,
@@ -152,7 +152,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7162",
+      "id": "node-7",
       "typeKey": "scalar",
       "x": 300,
       "y": 220,
@@ -165,10 +165,10 @@
     ],
     "wires": [
      {
-      "id": "wire-4938",
-      "fromNodeId": "node-7159",
+      "id": "wire-4",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-7160",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -177,19 +177,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-298",
+   "id": "proof-1",
    "data": {
     "name": "Complementarity",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1794",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1796",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "",
       "source": null
@@ -226,7 +226,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1791",
+         "docId": "doc-1",
          "orientation": "pqp"
         }
        },
@@ -234,7 +234,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-1791"
+         "docId": "doc-1"
         }
        }
       ]
@@ -243,7 +243,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-298",
+       "proofId": "proof-1",
        "selected": 0
       }
      }

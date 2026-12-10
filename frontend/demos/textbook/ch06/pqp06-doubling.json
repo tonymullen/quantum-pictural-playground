@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-456",
+   "id": "doc-1",
    "data": {
     "name": "Doubling a box (6.6) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-74",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1503",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -33,7 +33,7 @@
       "thick": true
      },
      {
-      "id": "node-1504",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -47,10 +47,10 @@
     ],
     "wires": [
      {
-      "id": "wire-999",
-      "fromNodeId": "node-1503",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-1504",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -59,16 +59,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-457",
+   "id": "doc-2",
    "data": {
     "name": "Doubling a box (6.6) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-74",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-1505",
+      "id": "node-3",
       "typeKey": "identity",
       "x": 160,
       "y": 320,
@@ -79,7 +79,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1506",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 240,
       "y": 320,
@@ -90,7 +90,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1507",
+      "id": "node-5",
       "typeKey": "morphism",
       "x": 160,
       "y": 220,
@@ -105,7 +105,7 @@
       }
      },
      {
-      "id": "node-1508",
+      "id": "node-6",
       "typeKey": "morphism",
       "x": 240,
       "y": 220,
@@ -118,18 +118,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1000",
-      "fromNodeId": "node-1505",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-1507",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1001",
-      "fromNodeId": "node-1506",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-1508",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -138,7 +138,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-458",
+   "id": "doc-3",
    "data": {
     "name": "The Born rule (6.4)",
     "tensorOrder": "big-endian",
@@ -147,7 +147,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1509",
+      "id": "node-7",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -159,7 +159,7 @@
       "thick": true
      },
      {
-      "id": "node-1510",
+      "id": "node-8",
       "typeKey": "effect",
       "x": 200,
       "y": 150,
@@ -173,10 +173,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1002",
-      "fromNodeId": "node-1509",
+      "id": "wire-4",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-1510",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -185,19 +185,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-74",
+   "id": "proof-1",
    "data": {
     "name": "Doubling a box (6.6)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-456",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-457",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "unfold the doubling: f̂ is f̄ beside f (PQP (6.6))",
       "source": null
@@ -215,7 +215,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-74",
+     "proofId": "proof-1",
      "selected": 1
     }
    },
@@ -223,7 +223,7 @@
     "type": "leaf",
     "editorType": "Dirac Formula Editor",
     "state": {
-     "docId": "doc-458"
+     "docId": "doc-3"
     }
    }
   ]

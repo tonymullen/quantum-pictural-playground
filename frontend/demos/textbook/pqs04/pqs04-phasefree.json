@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-269",
+   "id": "circ-1",
    "data": {
     "name": "A CNOT",
     "nQubits": 2,
@@ -42,16 +42,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2027",
+   "id": "doc-1",
    "data": {
     "name": "A CNOT · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-269",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8885",
+      "id": "node-1",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8886",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -73,7 +73,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8887",
+      "id": "node-3",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -95,10 +95,10 @@
     ],
     "wires": [
      {
-      "id": "wire-6236",
-      "fromNodeId": "node-8885",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 1,
-      "toNodeId": "node-8886",
+      "toNodeId": "node-2",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -107,16 +107,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2028",
+   "id": "doc-2",
    "data": {
     "name": "Strong complementarity on a CNOT step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-328",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-8888",
+      "id": "node-4",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -127,7 +127,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8889",
+      "id": "node-5",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -138,7 +138,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8890",
+      "id": "node-6",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -160,10 +160,10 @@
     ],
     "wires": [
      {
-      "id": "wire-6237",
-      "fromNodeId": "node-8888",
+      "id": "wire-2",
+      "fromNodeId": "node-4",
       "fromPort": 1,
-      "toNodeId": "node-8889",
+      "toNodeId": "node-5",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -172,16 +172,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2029",
+   "id": "doc-3",
    "data": {
     "name": "Strong complementarity on a CNOT step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-328",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-8893",
+      "id": "node-7",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -201,7 +201,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8901",
+      "id": "node-8",
       "typeKey": "x-spider",
       "x": 120,
       "y": 416,
@@ -212,7 +212,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8902",
+      "id": "node-9",
       "typeKey": "x-spider",
       "x": 120,
       "y": 464,
@@ -223,7 +223,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8903",
+      "id": "node-10",
       "typeKey": "z-spider",
       "x": 230,
       "y": 416,
@@ -234,7 +234,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8904",
+      "id": "node-11",
       "typeKey": "z-spider",
       "x": 230,
       "y": 464,
@@ -245,7 +245,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8905",
+      "id": "node-12",
       "typeKey": "identity",
       "x": 120,
       "y": 482,
@@ -256,7 +256,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8906",
+      "id": "node-13",
       "typeKey": "identity",
       "x": 120,
       "y": 398,
@@ -267,7 +267,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8907",
+      "id": "node-14",
       "typeKey": "identity",
       "x": 230,
       "y": 482,
@@ -278,7 +278,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8908",
+      "id": "node-15",
       "typeKey": "identity",
       "x": 230,
       "y": 398,
@@ -289,7 +289,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8909",
+      "id": "node-16",
       "typeKey": "scalar",
       "x": 290,
       "y": 440,
@@ -311,66 +311,66 @@
     ],
     "wires": [
      {
-      "id": "wire-6241",
-      "fromNodeId": "node-8905",
+      "id": "wire-3",
+      "fromNodeId": "node-12",
       "fromPort": 0,
-      "toNodeId": "node-8901",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6242",
-      "fromNodeId": "node-8902",
+      "id": "wire-4",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-8906",
+      "toNodeId": "node-13",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6243",
-      "fromNodeId": "node-8907",
+      "id": "wire-5",
+      "fromNodeId": "node-14",
       "fromPort": 0,
-      "toNodeId": "node-8903",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6244",
-      "fromNodeId": "node-8904",
+      "id": "wire-6",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-8908",
+      "toNodeId": "node-15",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6245",
-      "fromNodeId": "node-8901",
+      "id": "wire-7",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-8903",
+      "toNodeId": "node-10",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6246",
-      "fromNodeId": "node-8901",
+      "id": "wire-8",
+      "fromNodeId": "node-8",
       "fromPort": 1,
-      "toNodeId": "node-8904",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6247",
-      "fromNodeId": "node-8902",
+      "id": "wire-9",
+      "fromNodeId": "node-9",
       "fromPort": 1,
-      "toNodeId": "node-8903",
+      "toNodeId": "node-10",
       "toPort": 2,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6248",
-      "fromNodeId": "node-8902",
+      "id": "wire-10",
+      "fromNodeId": "node-9",
       "fromPort": 2,
-      "toNodeId": "node-8904",
+      "toNodeId": "node-11",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -379,22 +379,22 @@
   },
   {
    "kind": "proof",
-   "id": "proof-328",
+   "id": "proof-1",
    "data": {
     "name": "Strong complementarity on a CNOT",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2028",
+      "diagram": "doc-2",
       "relation": "≈",
       "note": "",
       "source": {
-       "id": "doc-2027",
+       "id": "doc-1",
        "name": "A CNOT · diagram"
       }
      },
      {
-      "diagram": "doc-2029",
+      "diagram": "doc-3",
       "relation": "=",
       "note": "strong complementarity (sc): the Z and the X spider, joined by one wire, become a 2 × 2 complete bipartite graph",
       "source": null,
@@ -422,7 +422,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-328",
+     "proofId": "proof-1",
      "selected": 1
     }
    },

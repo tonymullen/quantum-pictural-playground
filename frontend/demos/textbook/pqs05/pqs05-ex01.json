@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-301",
+   "id": "circ-1",
    "data": {
     "name": "Bell",
     "nQubits": 2,
@@ -33,7 +33,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-302",
+   "id": "circ-2",
    "data": {
     "name": "Other Bell",
     "nQubits": 2,
@@ -54,7 +54,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-303",
+   "id": "circ-3",
    "data": {
     "name": "GHZ",
     "nQubits": 3,
@@ -77,16 +77,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2086",
+   "id": "doc-1",
    "data": {
     "name": "Bell · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-301",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9516",
+      "id": "node-1",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -97,7 +97,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9517",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -108,7 +108,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9518",
+      "id": "node-3",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -133,16 +133,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2087",
+   "id": "doc-2",
    "data": {
     "name": "Other Bell · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-302",
+    "derivedFrom": "circ-2",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9519",
+      "id": "node-4",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -153,7 +153,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9520",
+      "id": "node-5",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -164,7 +164,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9521",
+      "id": "node-6",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -189,16 +189,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2088",
+   "id": "doc-3",
    "data": {
     "name": "GHZ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-303",
+    "derivedFrom": "circ-3",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9522",
+      "id": "node-7",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -209,7 +209,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9523",
+      "id": "node-8",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -220,7 +220,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9524",
+      "id": "node-9",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -231,7 +231,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9525",
+      "id": "node-10",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -274,14 +274,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-301"
+       "docId": "circ-1"
       }
      },
      {
       "type": "leaf",
       "editorType": "Amplitude Viewer",
       "state": {
-       "docId": "circ-301"
+       "docId": "circ-1"
       }
      }
     ]

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-249",
+   "id": "doc-1",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-655",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-656",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -66,10 +66,10 @@
     ],
     "wires": [
      {
-      "id": "wire-362",
-      "fromNodeId": "node-655",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-656",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -78,7 +78,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-250",
+   "id": "doc-2",
    "data": {
     "name": "N",
     "tensorOrder": "big-endian",
@@ -87,7 +87,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-657",
+      "id": "node-3",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -98,7 +98,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-658",
+      "id": "node-4",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -132,10 +132,10 @@
     ],
     "wires": [
      {
-      "id": "wire-363",
-      "fromNodeId": "node-657",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-658",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -144,7 +144,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-251",
+   "id": "doc-3",
    "data": {
     "name": "M ⊗ N",
     "tensorOrder": "big-endian",
@@ -157,7 +157,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-252",
+   "id": "doc-4",
    "data": {
     "name": "N ⊗ M",
     "tensorOrder": "big-endian",
@@ -188,7 +188,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-249",
+       "docId": "doc-1",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -199,7 +199,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-249"
+       "docId": "doc-1"
       }
      }
     ]
