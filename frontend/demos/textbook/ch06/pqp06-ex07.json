@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-43",
+   "id": "circ-47",
    "data": {
     "name": "|0⟩",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-44",
+   "id": "circ-48",
    "data": {
     "name": "|1⟩",
     "nQubits": 1,
@@ -50,7 +50,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-45",
+   "id": "circ-49",
    "data": {
     "name": "Purification",
     "nQubits": 2,
@@ -76,7 +76,7 @@
     "name": "|0⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-43",
+    "derivedFrom": "circ-47",
     "ownerProof": null,
     "nodes": [
      {
@@ -121,7 +121,7 @@
     "name": "|1⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-44",
+    "derivedFrom": "circ-48",
     "ownerProof": null,
     "nodes": [
      {
@@ -166,7 +166,7 @@
     "name": "Purification · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-45",
+    "derivedFrom": "circ-49",
     "ownerProof": null,
     "nodes": [
      {
@@ -247,11 +247,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-43",
+      "ref": "circ-47",
       "weight": "3/4"
      },
      {
-      "ref": "circ-44",
+      "ref": "circ-48",
       "weight": "1/4"
      }
     ],
@@ -306,14 +306,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-45"
+         "docId": "circ-49"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-45"
+         "docId": "circ-49"
         }
        }
       ]

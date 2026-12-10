@@ -1,0 +1,920 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.5 A line of measurements is a circuit",
+ "description": "Prove with the ZX rules that the diagram of Exercise 9.4’s pattern is Z, X and Z phase gates (PQS (9.11), §9.2.1).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-2146",
+   "data": {
+    "name": "pqs09 check step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-334",
+    "nodes": [
+     {
+      "id": "node-9952",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 600,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9953",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 490,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9954",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 380,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9955",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 270,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9956",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9957",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 545,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9958",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 435,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9959",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 325,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9960",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 215,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7037",
+      "fromNodeId": "node-9952",
+      "fromPort": 0,
+      "toNodeId": "node-9957",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7038",
+      "fromNodeId": "node-9957",
+      "fromPort": 0,
+      "toNodeId": "node-9953",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7039",
+      "fromNodeId": "node-9953",
+      "fromPort": 0,
+      "toNodeId": "node-9958",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7040",
+      "fromNodeId": "node-9958",
+      "fromPort": 0,
+      "toNodeId": "node-9954",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7041",
+      "fromNodeId": "node-9954",
+      "fromPort": 0,
+      "toNodeId": "node-9959",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7042",
+      "fromNodeId": "node-9959",
+      "fromPort": 0,
+      "toNodeId": "node-9955",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7043",
+      "fromNodeId": "node-9955",
+      "fromPort": 0,
+      "toNodeId": "node-9960",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7044",
+      "fromNodeId": "node-9960",
+      "fromPort": 0,
+      "toNodeId": "node-9956",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2147",
+   "data": {
+    "name": "pqs09 check step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-334",
+    "nodes": [
+     {
+      "id": "node-9961",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 600,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9963",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 380,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9964",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 270,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9965",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9968",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 325,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9969",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 215,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9979",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 490,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7049",
+      "fromNodeId": "node-9963",
+      "fromPort": 0,
+      "toNodeId": "node-9968",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7050",
+      "fromNodeId": "node-9968",
+      "fromPort": 0,
+      "toNodeId": "node-9964",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7051",
+      "fromNodeId": "node-9964",
+      "fromPort": 0,
+      "toNodeId": "node-9969",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7052",
+      "fromNodeId": "node-9969",
+      "fromPort": 0,
+      "toNodeId": "node-9965",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7061",
+      "fromNodeId": "node-9961",
+      "fromPort": 0,
+      "toNodeId": "node-9979",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7062",
+      "fromNodeId": "node-9979",
+      "fromPort": 0,
+      "toNodeId": "node-9963",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2149",
+   "data": {
+    "name": "pqs09 check step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-334",
+    "nodes": [
+     {
+      "id": "node-9980",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 600,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9981",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 380,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9983",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9986",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 490,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9994",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 270,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7067",
+      "fromNodeId": "node-9980",
+      "fromPort": 0,
+      "toNodeId": "node-9986",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7068",
+      "fromNodeId": "node-9986",
+      "fromPort": 0,
+      "toNodeId": "node-9981",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7075",
+      "fromNodeId": "node-9981",
+      "fromPort": 0,
+      "toNodeId": "node-9994",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7076",
+      "fromNodeId": "node-9994",
+      "fromPort": 0,
+      "toNodeId": "node-9983",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2151",
+   "data": {
+    "name": "pqs09 check step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-334",
+    "nodes": [
+     {
+      "id": "node-9995",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 600,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9996",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 380,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9997",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9998",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 490,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7077",
+      "fromNodeId": "node-9995",
+      "fromPort": 0,
+      "toNodeId": "node-9998",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7078",
+      "fromNodeId": "node-9998",
+      "fromPort": 0,
+      "toNodeId": "node-9996",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7085",
+      "fromNodeId": "node-9996",
+      "fromPort": 0,
+      "toNodeId": "node-9997",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2153",
+   "data": {
+    "name": "pqs09 check step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-334",
+    "nodes": [
+     {
+      "id": "node-10005",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 600,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10006",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 380,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10008",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 490,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10013",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7086",
+      "fromNodeId": "node-10005",
+      "fromPort": 0,
+      "toNodeId": "node-10008",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7087",
+      "fromNodeId": "node-10008",
+      "fromPort": 0,
+      "toNodeId": "node-10006",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7092",
+      "fromNodeId": "node-10006",
+      "fromPort": 0,
+      "toNodeId": "node-10013",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2163",
+   "data": {
+    "name": "A line of measurements step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-335",
+    "nodes": [
+     {
+      "id": "node-10067",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 600,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10068",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 490,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10069",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 380,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10070",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 270,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10071",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10072",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 545,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10073",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 435,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10074",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 325,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10075",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 215,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7141",
+      "fromNodeId": "node-10067",
+      "fromPort": 0,
+      "toNodeId": "node-10072",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7142",
+      "fromNodeId": "node-10072",
+      "fromPort": 0,
+      "toNodeId": "node-10068",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7143",
+      "fromNodeId": "node-10068",
+      "fromPort": 0,
+      "toNodeId": "node-10073",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7144",
+      "fromNodeId": "node-10073",
+      "fromPort": 0,
+      "toNodeId": "node-10069",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7145",
+      "fromNodeId": "node-10069",
+      "fromPort": 0,
+      "toNodeId": "node-10074",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7146",
+      "fromNodeId": "node-10074",
+      "fromPort": 0,
+      "toNodeId": "node-10070",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7147",
+      "fromNodeId": "node-10070",
+      "fromPort": 0,
+      "toNodeId": "node-10075",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7148",
+      "fromNodeId": "node-10075",
+      "fromPort": 0,
+      "toNodeId": "node-10071",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2164",
+   "data": {
+    "name": "A line of measurements step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-335",
+    "nodes": [
+     {
+      "id": "node-10076",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 500,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10077",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 380,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10078",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 260,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7149",
+      "fromNodeId": "node-10076",
+      "fromPort": 0,
+      "toNodeId": "node-10077",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7150",
+      "fromNodeId": "node-10077",
+      "fromPort": 0,
+      "toNodeId": "node-10078",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-335",
+   "data": {
+    "name": "A line of measurements",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-2163",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-2164",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 3,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-335",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Rule Reference",
+      "state": {
+       "q": "colour"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs09-ex05",
+  "chapter": "9",
+  "number": "9.5",
+  "title": "A line of measurements is a circuit",
+  "level": 3,
+  "statement": "A graph-like diagram is the branch of a measurement pattern where every outcome is 0, and back again (PQS §9.2.1, (9.11) and (9.12)). In the Proof Editor, the first step is the diagram of the line of measurements in Exercise 9.4, as ◇ As a diagram draws it, and the last step is a Z, an X and a Z spider in a row.\n\n- (a) Fill in the steps between, each one rewrite. You need the colour change (a spider with an H on every leg changes colour) and identity removal (a spider with no phase and two legs is a wire).\n",
+  "done": "The proof is solved: every step checks, and each is one rule.",
+  "book": "textbook/pqs09.html#ex-9-5",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "A line of measurements",
+    "label": "(a) The line is Z, X and Z phases: the proof is solved"
+   }
+  ],
+  "ungraded": []
+ }
+}

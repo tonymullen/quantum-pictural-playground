@@ -5,9 +5,11 @@
  *
  * A pattern is { vertices: [{ input, output, angle }], edges: [[a, b]] }:
  * the graph state on the vertices (inputs not prepared: they are the
- * pattern's inputs), each non-output vertex measured at its angle α (the
- * effect ⟨+_α| = ⟨0| + e^{−iα}⟨1|, up to a number). Its ZX-diagram is the
- * graph, Z spiders joined by Hadamard edges, a measured vertex with phase −α.
+ * pattern's inputs), each non-output vertex measured at its angle α. As in
+ * PQS (9.6) and PQP, that is a Z spider with phase α: the effect
+ * ⟨0| + e^{iα}⟨1|, up to a number (many MBQC papers write it the other way
+ * round, ⟨+_α| = ⟨0| + e^{−iα}⟨1|). Its ZX-diagram is the graph, Z spiders
+ * joined by Hadamard edges, a measured vertex with phase α.
  *
  *   gflow(p)    the measurement order and correction sets, when the pattern is
  *               deterministic (every outcome can be corrected): Mhalla and
@@ -78,7 +80,7 @@ export function gflow(p) {
 
 /** The open graph of the pattern's ZX-diagram (the branch where every outcome is 0). */
 export function asGraph(p, order = null) {
-  const phases = p.vertices.map(v => (v.output ? Phase.ZERO : (Phase.parse(v.angle ?? '') || Phase.ZERO).neg()));
+  const phases = p.vertices.map(v => (v.output ? Phase.ZERO : (Phase.parse(v.angle ?? '') || Phase.ZERO)));
   const idx = order || p.vertices.map((_, i) => i);
   return {
     phases,

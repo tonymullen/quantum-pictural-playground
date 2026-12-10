@@ -1977,8 +1977,8 @@ log('\n=== M1i: Pattern Editor — gflow and circuits from measurement patterns 
   const f = gflow(line);
   assert(!f.why && JSON.stringify(f.layers) === '[[2],[1],[0]]' && JSON.stringify([...f.g]) === '[[1,[2]],[0,[1]]]', 'A line of three: a gflow, g(v₁) = {v₂}, g(v₀) = {v₁}, measured v₀ then v₁');
   const ex = circuitFromGraph(asGraph(line));
-  const want = circuitTensor({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: [[{ gate: 'P', param: '-π/4' }], [{ gate: 'H' }], [{ gate: 'P', param: '-π/2' }], [{ gate: 'H' }]] });
-  assert(!ex.why && prop(want, asCirc(ex.gates, 1)), '…and it computes J(−π/2) J(−π/4), J(θ) = H Z(θ) (up to a number)');
+  const want = circuitTensor({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: [[{ gate: 'P', param: 'π/4' }], [{ gate: 'H' }], [{ gate: 'P', param: 'π/2' }], [{ gate: 'H' }]] });
+  assert(!ex.why && prop(want, asCirc(ex.gates, 1)), '…and it computes J(π/2) J(π/4), J(θ) = H Z(θ) (up to a number)');
   const two = { vertices: [{ input: true, angle: '0' }, { output: true }, { input: true, angle: '0' }, { output: true }], edges: [[0, 1], [2, 3], [1, 3]] };
   const e2 = circuitFromGraph(asGraph(two));
   const cz = circuitTensor({ nQubits: 2, inputs: ['open', 'open'], outputs: ['open', 'open'], columns: [[{ gate: 'H' }, { gate: 'H' }], [{ gate: 'ctrl' }, { gate: 'Z' }]] });

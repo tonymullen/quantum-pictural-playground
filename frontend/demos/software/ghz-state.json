@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-275",
+   "id": "circ-333",
    "data": {
     "name": "GHZ",
     "nQubits": 3,
@@ -61,16 +61,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2238",
+   "id": "doc-2336",
    "data": {
     "name": "GHZ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-275",
+    "derivedFrom": "circ-333",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9648",
+      "id": "node-10577",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -81,7 +81,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9649",
+      "id": "node-10578",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -92,7 +92,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9650",
+      "id": "node-10579",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -103,7 +103,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9651",
+      "id": "node-10580",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -114,7 +114,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9652",
+      "id": "node-10581",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -125,7 +125,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9653",
+      "id": "node-10582",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -136,7 +136,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9654",
+      "id": "node-10583",
       "typeKey": "z-spider",
       "x": 230,
       "y": 280,
@@ -147,7 +147,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9655",
+      "id": "node-10584",
       "typeKey": "x-spider",
       "x": 340,
       "y": 280,
@@ -158,7 +158,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9656",
+      "id": "node-10585",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -180,58 +180,58 @@
     ],
     "wires": [
      {
-      "id": "wire-6764",
-      "fromNodeId": "node-9648",
+      "id": "wire-7485",
+      "fromNodeId": "node-10577",
       "fromPort": 0,
-      "toNodeId": "node-9651",
+      "toNodeId": "node-10580",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6765",
-      "fromNodeId": "node-9651",
+      "id": "wire-7486",
+      "fromNodeId": "node-10580",
       "fromPort": 0,
-      "toNodeId": "node-9652",
+      "toNodeId": "node-10581",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6766",
-      "fromNodeId": "node-9649",
+      "id": "wire-7487",
+      "fromNodeId": "node-10578",
       "fromPort": 0,
-      "toNodeId": "node-9653",
+      "toNodeId": "node-10582",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6767",
-      "fromNodeId": "node-9652",
+      "id": "wire-7488",
+      "fromNodeId": "node-10581",
       "fromPort": 1,
-      "toNodeId": "node-9653",
+      "toNodeId": "node-10582",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6768",
-      "fromNodeId": "node-9653",
+      "id": "wire-7489",
+      "fromNodeId": "node-10582",
       "fromPort": 0,
-      "toNodeId": "node-9654",
+      "toNodeId": "node-10583",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6769",
-      "fromNodeId": "node-9650",
+      "id": "wire-7490",
+      "fromNodeId": "node-10579",
       "fromPort": 0,
-      "toNodeId": "node-9655",
+      "toNodeId": "node-10584",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6770",
-      "fromNodeId": "node-9654",
+      "id": "wire-7491",
+      "fromNodeId": "node-10583",
       "fromPort": 1,
-      "toNodeId": "node-9655",
+      "toNodeId": "node-10584",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -253,14 +253,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-275"
+       "docId": "circ-333"
       }
      },
      {
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-2238",
+       "docId": "doc-2336",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -273,7 +273,7 @@
     "type": "leaf",
     "editorType": "Dirac Formula Editor",
     "state": {
-     "docId": "circ-275"
+     "docId": "circ-333"
     }
    }
   ]

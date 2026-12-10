@@ -1,0 +1,260 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.0 Measurement patterns",
+ "description": "PQS §9.1: a measurement pattern is an open graph whose non-output vertices are measured. The Pattern Editor draws one: a line of four measured qubits and an output, as in PQS (9.7)–(9.10). It says the pattern is deterministic (it has a gflow, PQS §9.2) and numbers the rounds it measures in. Beside it is the pattern’s ZX-diagram, which ◇ As a diagram makes: a Z spider per vertex, an H per edge, a phase per measurement.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-2136",
+   "data": {
+    "name": "A line of measurements",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9900",
+      "typeKey": "z-spider",
+      "x": 224,
+      "y": 536,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9901",
+      "typeKey": "z-spider",
+      "x": 224,
+      "y": 422,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9902",
+      "typeKey": "z-spider",
+      "x": 224,
+      "y": 308,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9903",
+      "typeKey": "z-spider",
+      "x": 224,
+      "y": 194,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9904",
+      "typeKey": "z-spider",
+      "x": 224,
+      "y": 80,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9905",
+      "typeKey": "hadamard",
+      "x": 224,
+      "y": 479,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9906",
+      "typeKey": "hadamard",
+      "x": 224,
+      "y": 365,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9907",
+      "typeKey": "hadamard",
+      "x": 224,
+      "y": 251,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9908",
+      "typeKey": "hadamard",
+      "x": 224,
+      "y": 137,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7006",
+      "fromNodeId": "node-9900",
+      "fromPort": 0,
+      "toNodeId": "node-9905",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7007",
+      "fromNodeId": "node-9905",
+      "fromPort": 0,
+      "toNodeId": "node-9901",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7008",
+      "fromNodeId": "node-9901",
+      "fromPort": 0,
+      "toNodeId": "node-9906",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7009",
+      "fromNodeId": "node-9906",
+      "fromPort": 0,
+      "toNodeId": "node-9902",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7010",
+      "fromNodeId": "node-9902",
+      "fromPort": 0,
+      "toNodeId": "node-9907",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7011",
+      "fromNodeId": "node-9907",
+      "fromPort": 0,
+      "toNodeId": "node-9903",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7012",
+      "fromNodeId": "node-9903",
+      "fromPort": 0,
+      "toNodeId": "node-9908",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7013",
+      "fromNodeId": "node-9908",
+      "fromPort": 0,
+      "toNodeId": "node-9904",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.55,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Pattern Editor",
+    "state": {
+     "pattern": {
+      "vertices": [
+       {
+        "x": 60,
+        "y": 120,
+        "angle": "π/2",
+        "input": true
+       },
+       {
+        "x": 155,
+        "y": 120,
+        "angle": "π/4"
+       },
+       {
+        "x": 250,
+        "y": 120,
+        "angle": "π/2"
+       },
+       {
+        "x": 345,
+        "y": 120,
+        "angle": "0"
+       },
+       {
+        "x": 440,
+        "y": 120,
+        "output": true
+       }
+      ],
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Diagram Editor",
+    "state": {
+     "docId": "doc-2136"
+    }
+   }
+  ]
+ }
+}

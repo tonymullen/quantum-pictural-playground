@@ -23,6 +23,8 @@ export const CHAPTERS = [
   { n: 4, part: 2, title: 'CNOT circuits and parity matrices', page: 'pqs04.html' },
   { n: 5, part: 2, title: 'Clifford circuits and diagrams', page: 'pqs05.html' },
   { n: 6, part: 2, title: 'Stabiliser theory', page: 'pqs06.html' },
+  { n: 7, part: 2, title: 'Universal circuits' },
+  { n: 9, part: 2, title: 'Measurement-based quantum computation', page: 'pqs09.html' },
 ];
 
 /** Which part a chapter is in. */

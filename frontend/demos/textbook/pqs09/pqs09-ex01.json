@@ -1,0 +1,182 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.1 Reading a pattern",
+ "description": "Find the gate PQS’s four-qubit pattern (9.3) implements, and the order its qubits are measured in.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-327",
+   "data": {
+    "name": "Yours",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2142",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-327",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9943",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9944",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Pattern Editor",
+      "state": {
+       "pattern": {
+        "vertices": [
+         {
+          "x": 90,
+          "y": 70,
+          "input": true,
+          "output": true
+         },
+         {
+          "x": 190,
+          "y": 140,
+          "angle": "0"
+         },
+         {
+          "x": 90,
+          "y": 210,
+          "input": true,
+          "angle": "0"
+         },
+         {
+          "x": 290,
+          "y": 210,
+          "output": true
+         }
+        ],
+        "edges": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          3
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-327"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs09-ex01",
+  "chapter": "9",
+  "number": "9.1",
+  "title": "Reading a pattern",
+  "level": 1,
+  "statement": "The Pattern Editor holds PQS’s pattern (9.3). The editor numbers vertices from 0 and PQS from 1, so vertex k here is PQS’s qubit k + 1. Select a vertex to see its number in the bar above the canvas; the small number beside a measured vertex is its round, not its number. Vertex 0 is an input and an output, vertex 2 is an input that is measured, vertex 1 is measured, and vertex 3 is an output.\n\n- (a) In the circuit **Yours**, build the two-qubit gate the pattern implements when every measurement outcome is 0 (PQS (9.4)). The top wire is the qubit through vertex 0. You can check your answer with ▭ As a circuit.\n- (b) Answer the question below. Hover over a vertex to see its correction set.",
+  "done": "“Yours” is the gate, and the question is answered.",
+  "book": "textbook/pqs09.html#ex-9-1",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "|00\\rangle\\langle 00| + |11\\rangle\\langle 10| + |01\\rangle\\langle 01| + |10\\rangle\\langle 11|",
+    "label": "(a) “Yours” is the gate the pattern implements"
+   },
+   {
+    "kind": "choice",
+    "id": "order",
+    "label": "(b) The order of measurement",
+    "question": "The editor measures this pattern in two rounds. Which vertex has to be measured first, and why?",
+    "options": [
+     "Vertex 2: its correction set is {1}, so vertex 1’s angle may have to change after vertex 2’s outcome is known",
+     "Vertex 1: its correction set is {3}, and vertex 3 is an output",
+     "Vertex 0: it is the first input",
+     "Either one: vertices 1 and 2 are not joined"
+    ],
+    "answer": 0,
+    "explain": "g(2) = {1}: a wrong outcome at vertex 2 is corrected by changing how vertex 1 is measured, so vertex 1 comes later. Vertex 1 is corrected at the output, vertex 3. (With both angles 0, PQS notes that the order does not in fact matter; gflow does not look at the angles. Exercise 9.4 comes back to this.)",
+    "why": [
+     null,
+     "That is how vertex 1 is corrected, but it says nothing about vertex 2.",
+     "Vertex 0 is an output too: it is never measured.",
+     "They are joined: look at the pattern again."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

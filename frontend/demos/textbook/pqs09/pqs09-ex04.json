@@ -1,0 +1,186 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.4 A line of measurements",
+ "description": "Read off the single-qubit unitary a line of measurements implements (PQS (9.7)–(9.10)), and find the measurements that need not wait (Prop. 9.3.1).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-329",
+   "data": {
+    "name": "Yours",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2144",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-329",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9949",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Pattern Editor",
+      "state": {
+       "pattern": {
+        "vertices": [
+         {
+          "x": 60,
+          "y": 120,
+          "angle": "π/4",
+          "input": true
+         },
+         {
+          "x": 155,
+          "y": 120,
+          "angle": "π/2"
+         },
+         {
+          "x": 250,
+          "y": 120,
+          "angle": "π/2"
+         },
+         {
+          "x": 345,
+          "y": 120,
+          "angle": "0"
+         },
+         {
+          "x": 440,
+          "y": 120,
+          "output": true
+         }
+        ],
+        "edges": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          3
+         ],
+         [
+          3,
+          4
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-329"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs09-ex04",
+  "chapter": "9",
+  "number": "9.4",
+  "title": "A line of measurements",
+  "level": 2,
+  "statement": "The Pattern Editor holds a line of five qubits, as in PQS (9.7)–(9.10): an input, three more measured qubits and an output. When every outcome is 0, it implements a single-qubit unitary.\n\n- (a) Make the pattern’s diagram with ◇ As a diagram, and read the unitary off it. Then build it in the circuit **Yours** with Z(θ) and X(θ) gates only, at most three of them. The check wants the same matrix exactly, so read the phases from the diagram.\n- (b) Answer the question below.",
+  "done": "“Yours” is the pattern’s unitary, in at most three Z(θ) and X(θ) gates, and the question is answered.",
+  "book": "textbook/pqs09.html#ex-9-4",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "(|0\\rangle\\langle 0| + e^{i \\pi/2}|1\\rangle\\langle 1|)(|+\\rangle\\langle +| + e^{i \\pi/2}|-\\rangle\\langle -|)(|0\\rangle\\langle 0| + e^{i \\pi/4}|1\\rangle\\langle 1|)",
+    "only": [
+     "P",
+     "XP"
+    ],
+    "maxGates": 3,
+    "label": "(a) “Yours” is the pattern’s unitary, in at most three Z(θ) and X(θ) gates"
+   },
+   {
+    "kind": "choice",
+    "id": "clifford",
+    "label": "(b) Clifford measurements",
+    "question": "The editor measures this line in four rounds, one qubit after another, because gflow does not look at the angles. Which of the measured qubits does PQS Proposition 9.3.1 let you measure at the start, all at once, because of their angles? Tick all of them.",
+    "options": [
+     "The first, the input",
+     "The second",
+     "The third",
+     "The fourth"
+    ],
+    "answer": [
+     1,
+     2,
+     3
+    ],
+    "explain": "Their angles are multiples of π/2, Clifford angles. A Clifford measurement can absorb any correction it would have waited for (Proposition 9.3.1), so all of them can be made at the start. Only the input’s angle is not a multiple of π/2. An angle of 0 counts too.",
+    "why": [
+     "The input’s angle is not a multiple of π/2.",
+     null,
+     null,
+     null
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

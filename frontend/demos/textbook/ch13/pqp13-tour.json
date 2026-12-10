@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-209",
+   "id": "circ-213",
    "data": {
     "name": "|+⟩",
     "nQubits": 1,
@@ -37,7 +37,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-210",
+   "id": "circ-214",
    "data": {
     "name": "I/2",
     "nQubits": 2,
@@ -73,7 +73,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-211",
+   "id": "circ-215",
    "data": {
     "name": "GHZ",
     "nQubits": 3,
@@ -127,7 +127,7 @@
     "name": "|+⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-209",
+    "derivedFrom": "circ-213",
     "ownerProof": null,
     "nodes": [
      {
@@ -192,7 +192,7 @@
     "name": "I/2 · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-210",
+    "derivedFrom": "circ-214",
     "ownerProof": null,
     "nodes": [
      {
@@ -340,7 +340,7 @@
     "name": "GHZ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-211",
+    "derivedFrom": "circ-215",
     "ownerProof": null,
     "nodes": [
      {
@@ -520,11 +520,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-209",
+      "ref": "circ-213",
       "weight": "1-p"
      },
      {
-      "ref": "circ-210",
+      "ref": "circ-214",
       "weight": "p"
      }
     ],
@@ -571,14 +571,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-211"
+       "docId": "circ-215"
       }
      },
      {
       "type": "leaf",
       "editorType": "Amplitude Viewer",
       "state": {
-       "docId": "circ-211",
+       "docId": "circ-215",
        "show": [
         0,
         1

@@ -3714,6 +3714,587 @@
    }
   },
   {
+   "id": "pqs05-tour",
+   "name": "5.0 A Clifford circuit, simplified",
+   "description": "PQS §5.2–5.3: a circuit of H, S and CNOT gates is a Clifford circuit, and its ZX-diagram can be simplified by local complementation and pivoting until no internal spiders are left. The Optimiser does this and extracts a shorter circuit; it says how many local complementations and pivots it used, and checks that the new circuit is the same map up to a global phase. Change the circuit and watch the counts follow.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Demos"
+   ],
+   "file": "textbook/pqs05/pqs05-tour.json",
+   "book": "textbook/pqs05.html#playground"
+  },
+  {
+   "id": "pqs05-graph",
+   "name": "5.1 Graph states",
+   "description": "PQS §5.1.2: the graph state of a graph is |+⟩ on every vertex and a CZ for every edge. Here the graph is a star: q0 joined to q1 and q2. As a ZX-diagram, each vertex is a phase-free Z spider and each edge a Hadamard edge. With H on the two outer qubits it becomes the GHZ state (|000⟩ + |111⟩)/√2 (PQS (5.3)): look at its amplitudes.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Demos"
+   ],
+   "file": "textbook/pqs05/pqs05-graph.json",
+   "book": "textbook/pqs05.html#sec-5-1-2"
+  },
+  {
+   "id": "pqs05-lc",
+   "name": "5.2 Local complementation",
+   "description": "PQS §5.2.1, (5.4): local complementation about a vertex u joins every two neighbours of u that were not joined, and parts every two that were. On a graph state it takes only single-qubit gates: X(−π/2) on u and Z(π/2) on each neighbour. Here u is q1 of the path q0 – q1 – q2, and the path becomes the triangle: the two circuits make the same state.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Demos"
+   ],
+   "file": "textbook/pqs05/pqs05-lc.json",
+   "book": "textbook/pqs05.html#sec-5-2-1"
+  },
+  {
+   "id": "pqs05-ex01",
+   "name": "5.1 Clifford states",
+   "description": "Build three Clifford states from |0⋯0⟩ with H, S and CNOT gates only (PQS Exercise 5.2 (c)–(e)).",
+   "summary": {
+    "circuits": 3,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/pqs05/pqs05-ex01.json",
+   "book": "textbook/pqs05.html#ex-5-1",
+   "exercise": {
+    "number": "5.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs05-ex02",
+   "name": "5.2 Two Hadamard edges cancel",
+   "description": "Prove that two spiders joined by two Hadamard edges come apart (PQS Lemma 5.1.5), keeping track of the number.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/pqs05/pqs05-ex02.json",
+   "book": "textbook/pqs05.html#ex-5-2",
+   "exercise": {
+    "number": "5.2",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs05-ex03",
+   "name": "5.3 Graph states",
+   "description": "Build a graph state from its graph, and the GHZ state from a graph state and Hadamards (PQS §5.1.2, Exercise 5.4, (5.3)).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/pqs05/pqs05-ex03.json",
+   "book": "textbook/pqs05.html#ex-5-3",
+   "exercise": {
+    "number": "5.3",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs05-ex04",
+   "name": "5.4 Local complementation",
+   "description": "Complement a graph about a vertex by hand, then do it to a graph state with single-qubit gates only (PQS Definition 5.2.1, (5.4)).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/pqs05/pqs05-ex04.json",
+   "book": "textbook/pqs05.html#ex-5-4",
+   "exercise": {
+    "number": "5.4",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs05-ex05",
+   "name": "5.5 What a Clifford state looks like",
+   "description": "Read off the affine subspace and the phases of a Clifford state, and see why its support is always a power of 2 (PQS §5.3.1).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/pqs05/pqs05-ex05.json",
+   "book": "textbook/pqs05.html#ex-5-5",
+   "exercise": {
+    "number": "5.5",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs05-ex06",
+   "name": "5.6 Shrink a Clifford circuit",
+   "description": "Use the Optimiser to turn a 24-gate Clifford circuit into one of at most 13 gates, and see why every Clifford circuit can be shrunk (PQS §5.3.3).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/pqs05/pqs05-ex06.json",
+   "book": "textbook/pqs05.html#ex-5-6",
+   "exercise": {
+    "number": "5.6",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs06-tour",
+   "name": "6.0 Stabilisers and tableaux",
+   "description": "PQS ch. 6 in the Stabiliser View. Above, a circuit that makes the Bell state from |00⟩: the view lists its stabilisers, XX and ZZ (PQS Example 6.3.7). Below, a single CNOT with its inputs left open: the view shows its stabiliser tableau, where it sends each X and Z under conjugation (PQS (6.17)), and pushes the Pauli string XY through it, to YZ (PQS §6.4.2). Add or remove gates and watch both views change.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Demos"
+   ],
+   "file": "textbook/pqs06/pqs06-tour.json",
+   "book": "textbook/pqs06.html#playground"
+  },
+  {
+   "id": "pqs06-projectors",
+   "name": "6.1 Pauli projectors",
+   "description": "PQS §6.2: a self-adjoint Pauli string P splits the space in two, with projectors ½(I ± P) (Definition 6.2.1). For ZZ and XX the projector onto the +1 eigenspace is a single spider with two legs in and two out, Z for ZZ and X for XX (PQS (6.10), Exercise 6.7). The Numbers Editor shows each one’s matrix: it is a projector of rank 2, half of the four dimensions of two qubits (Proposition 6.2.9).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Demos"
+   ],
+   "file": "textbook/pqs06/pqs06-projectors.json",
+   "book": "textbook/pqs06.html#sec-6-2"
+  },
+  {
+   "id": "pqs06-graph",
+   "name": "6.2 A graph state",
+   "description": "PQS Example 6.3.8: a graph state is a stabiliser state. Three qubits start in |+⟩, and a CZ joins each pair connected in the graph, here a line 0 — 1 — 2. For each vertex, the Stabiliser View lists X on it and Z on each of its neighbours: XZI, ZXZ, IZX. Add a CZ between q0 and q2 to close the triangle, and watch the stabilisers follow the rule.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Demos"
+   ],
+   "file": "textbook/pqs06/pqs06-graph.json",
+   "book": "textbook/pqs06.html#sec-6-3"
+  },
+  {
+   "id": "pqs06-paulis",
+   "name": "6.3 The Paulis’ tableaux",
+   "description": "PQS (6.18): the four single-qubit Paulis have tableaux that differ only in their signs. Here X, Z and Y act on three different qubits, so the tableau shows all three at once: X sends Z to −Z, Z sends X to −X, and Y sends both to minus themselves. Select a single gate in the circuit to see the tableau of that gate alone; press Whole circuit to go back.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Demos"
+   ],
+   "file": "textbook/pqs06/pqs06-paulis.json",
+   "book": "textbook/pqs06.html#sec-6-4"
+  },
+  {
+   "id": "pqs06-ex01",
+   "name": "6.1 Reading off stabilisers",
+   "description": "Find the two Pauli strings that stabilise (|01⟩ + |10⟩)/√2, and see why no stabiliser group contains −I (PQS Def. 6.1.1, Prop. 6.1.8).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex01.json",
+   "book": "textbook/pqs06.html#ex-6-1",
+   "exercise": {
+    "number": "6.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs06-ex02",
+   "name": "6.2 Pauli projectors as spiders",
+   "description": "Draw the projectors ½(I + ZZ), ½(I − ZZ) and ½(I + XX) as small ZX-diagrams, and find the dimension of what they keep (PQS Def. 6.2.1, (6.10), Prop. 6.2.9).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex02.json",
+   "book": "textbook/pqs06.html#ex-6-2",
+   "exercise": {
+    "number": "6.2",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs06-ex03",
+   "name": "6.3 A state from its stabilisers",
+   "description": "Build the three-qubit state stabilised by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex03.json",
+   "book": "textbook/pqs06.html#ex-6-3",
+   "exercise": {
+    "number": "6.3",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs06-ex04",
+   "name": "6.4 A graph state on a square",
+   "description": "Make the graph state of a square, read its stabilisers by PQS’s rule, and find another member of its stabiliser group (PQS Example 6.3.8).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex04.json",
+   "book": "textbook/pqs06.html#ex-6-4",
+   "exercise": {
+    "number": "6.4",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs06-ex05",
+   "name": "6.5 Pushing a Pauli through",
+   "description": "Use a Clifford’s tableau to work out where it sends Z ⊗ Y, by multiplying columns as PQS does (§6.4.2).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex05.json",
+   "book": "textbook/pqs06.html#ex-6-5",
+   "exercise": {
+    "number": "6.5",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs06-ex06",
+   "name": "6.6 Same tableau, same Clifford",
+   "description": "Rebuild a Clifford from H, S and CNOT gates by matching its tableau, which fixes it up to a global phase (PQS Prop. 6.4.3, Thm 6.3.17).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex06.json",
+   "book": "textbook/pqs06.html#ex-6-6",
+   "exercise": {
+    "number": "6.6",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs09-tour",
+   "name": "9.0 Measurement patterns",
+   "description": "PQS §9.1: a measurement pattern is an open graph whose non-output vertices are measured. The Pattern Editor draws one: a line of four measured qubits and an output, as in PQS (9.7)–(9.10). It says the pattern is deterministic (it has a gflow, PQS §9.2) and numbers the rounds it measures in. Beside it is the pattern’s ZX-diagram, which ◇ As a diagram makes: a Z spider per vertex, an H per edge, a phase per measurement.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs09/pqs09-tour.json",
+   "book": "textbook/pqs09.html#playground"
+  },
+  {
+   "id": "pqs09-gflow",
+   "name": "9.1 A gflow, and no gflow",
+   "description": "PQS §9.2: on the left, an open graph with a gflow that is not a causal flow: the second input is corrected by both outputs at once (hover over a vertex for its correction set). On the right, PQS’s graph with no gflow: two inputs into one measured vertex and one output, a map from two qubits to one, which no correction strategy can make deterministic.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs09/pqs09-gflow.json",
+   "book": "textbook/pqs09.html#sec-9-2"
+  },
+  {
+   "id": "pqs09-cnot",
+   "name": "9.2 A CNOT, measured",
+   "description": "PQS (9.3): a pattern of four qubits that implements a CNOT. ▭ As a circuit extracts the circuit it computes (PQS §9.4), here one CNOT; ◇ As a diagram gives its ZX-diagram, the branch where every outcome is 0.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs09/pqs09-cnot.json",
+   "book": "textbook/pqs09.html#sec-9-4"
+  },
+  {
+   "id": "pqs09-ex01",
+   "name": "9.1 Reading a pattern",
+   "description": "Find the gate PQS’s four-qubit pattern (9.3) implements, and the order its qubits are measured in.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs09/pqs09-ex01.json",
+   "book": "textbook/pqs09.html#ex-9-1",
+   "exercise": {
+    "number": "9.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs09-ex02",
+   "name": "9.2 Two corrections at once",
+   "description": "Work out a gflow’s correction sets with odd neighbourhoods, and see one that is not a causal flow (PQS Defs 9.2.1, 9.2.2).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs09/pqs09-ex02.json",
+   "book": "textbook/pqs09.html#ex-9-2",
+   "exercise": {
+    "number": "9.2",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs09-ex03",
+   "name": "9.3 Deterministic or not",
+   "description": "Build four small open graphs in the Pattern Editor, find which have a gflow, and which of those give a circuit (PQS §9.2, Thm 9.4.2).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs09/pqs09-ex03.json",
+   "book": "textbook/pqs09.html#ex-9-3",
+   "exercise": {
+    "number": "9.3",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs09-ex04",
+   "name": "9.4 A line of measurements",
+   "description": "Read off the single-qubit unitary a line of measurements implements (PQS (9.7)–(9.10)), and find the measurements that need not wait (Prop. 9.3.1).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs09/pqs09-ex04.json",
+   "book": "textbook/pqs09.html#ex-9-4",
+   "exercise": {
+    "number": "9.4",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs09-ex05",
+   "name": "9.5 A line of measurements is a circuit",
+   "description": "Prove with the ZX rules that the diagram of Exercise 9.4’s pattern is Z, X and Z phase gates (PQS (9.11), §9.2.1).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs09/pqs09-ex05.json",
+   "book": "textbook/pqs09.html#ex-9-5",
+   "exercise": {
+    "number": "9.5",
+    "level": 3
+   }
+  },
+  {
    "id": "getting-started",
    "name": "Getting started: the Bell state",
    "description": "One state, four ways. The circuit (H, then CNOT, on |00⟩) prepares the Bell state; the Diagram Editor shows the same circuit as a PQP diagram; the proof simplifies that diagram, one checked rewrite at a time, to a cup; and the Dirac editor writes it out — click a saved formula to check another way of writing the same state. Edit the circuit and its diagram and Dirac follow (the proof keeps its own copies).",

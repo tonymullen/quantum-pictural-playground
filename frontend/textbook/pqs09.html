@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9 · Measurement-based quantum computation — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css?v=c3707204">
+  <script src="../config.js"></script>
+  <!-- module versions (tools/stamp-assets.mjs) -->
+  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=84a0f858","../js/core/Account.js":"../js/core/Account.js?v=c9d0b3cd","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=557970c3","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=f25b6467","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=ad1664e9","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=c6f936bf","../js/core/Classify.js":"../js/core/Classify.js?v=d7bfc8b1","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=f0cefc57","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=c1f46f71","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=86783abd","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=a68cf3ab","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=2133ed1d","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=a8edbfe5","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=4ae6b251","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=d29c7bbc","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=0a70a3b8","../js/core/Interpret.js":"../js/core/Interpret.js?v=42d2cc99","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=0eeb9650","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=b0e66120","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=a6aa96e4","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/Pattern.js":"../js/core/Pattern.js?v=10b10b6c","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=2e59d5b4","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=f6c284b7","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=65a81874","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=505f94b7","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=2435c55f","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=3127ec0e","../js/core/StateParts.js":"../js/core/StateParts.js?v=1f1f3cda","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=441be701","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=6fd8df61","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=a3d10676","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=737f4013","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=905787a2","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=397c6a80","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=ae45a84a","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=12902b5e","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=2082b3a8","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=4cec298c","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=55193efb","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=eb7c8827","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=e5d26164","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=2d518d04","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=c41c3ec1","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=a11b9fe6","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=d792cbf1","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=dbbab646","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=beafd32f","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=d5744d51","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=16c263df","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=c1c4bf23","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=399af29c","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=398ab564","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=66c626e9","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=6586e553","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=9184188b","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=7635e18f","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=bd1e7597","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=81d5c886","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=01312323","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=f8a317e2","../js/editors/Subject.js":"../js/editors/Subject.js?v=500cd100","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=c4029cbd","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=3b6f41f5","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=5f146341","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=34d1ee02","../js/export/Sources.js":"../js/export/Sources.js?v=dd00518e","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=dea70d74","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=8e4d3b13","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=f52d36f1","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=32defe09","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/LoginDialog.js":"../js/ui/LoginDialog.js?v=56a02343","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=9f7ad37e","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=853de87c","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=0e89fdfc","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=e7217cc7","./js/book.js":"./js/book.js?v=d285c639","./js/chapters.js":"./js/chapters.js?v=0b2f828a"}}</script>
+  <script type="module" src="js/book.js?v=d285c639"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Part II · Chapter 9</p>
+    <h1>Measurement-based quantum computation</h1>
+    <p class="chapter-pqp">Follows <em>Picturing Quantum Software</em> Chapter 9, §9.1–§9.4 <a class="cite" data-key="pqs" data-loc="Ch. 9"></a>.
+      The universal resources of §9.1.1 and the proofs of §9.3.2 are only summarised, and the measurements in three planes of
+      §9.5 are described but not built: the Playground’s Pattern Editor measures in the XY plane only. The numbers are those of
+      PQS’s online edition; in the October 2024 PDF this chapter is Chapter 8.</p>
+
+    <p class="lead">So far in Part II, a computation has been a circuit: gates, one after another, with the measurements
+      saved for the very end. This chapter turns that around. In the <em>one-way model</em> you prepare a large entangled
+      state once, a graph state, and then the whole computation is done by measuring its qubits one at a time. The catch
+      is that measurements have random outcomes, so the computation only works if every “wrong” outcome can be corrected
+      later on. PQS shows that patterns of measurements are graph-like ZX-diagrams, finds a property of the graph,
+      called <em>gflow</em>, that guarantees every outcome can be corrected, and uses it to turn any such pattern back into a circuit.
+      Part I met measurement-based computing briefly, in Chapter 12; here you get to build the patterns yourself.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: the Pattern Editor</h2>
+    <p><a class="demo-link" data-demo="pqs09-tour">Open “9.0 Measurement patterns” ↗</a> — a line of four measured qubits
+      and an output in the Pattern Editor, with the pattern’s ZX-diagram beside it. You will find the Pattern Editor in the
+      editor menu under <span class="ui">Compilation (PQS)</span>.</p>
+    <ul>
+      <li><strong>Drawing a pattern.</strong> Double-click the canvas (or press <span class="ui">＋ Vertex</span>) to add a
+        vertex, and drag a vertex to move it. To join two vertices, select one and drag from the small handle above it to
+        the other; doing the same again removes the edge. <span class="ui">🗑</span> deletes the selected vertex.</li>
+      <li><strong>The inspector.</strong> When a vertex is selected, the bar above the canvas sets its role
+        (<span class="ui">Measured</span>, <span class="ui">Input, measured</span>, <span class="ui">Output</span> or
+        <span class="ui">Input and output</span>) and, for a measured vertex, its angle α. A measured vertex shows its angle
+        inside the circle, and an input or output has a short wire sticking out to the left or right.</li>
+      <li><strong>Is it deterministic?</strong> The line under the canvas tells you whether the pattern has a gflow. When it
+        does, each measured vertex gets a small number, the round it is measured in, and hovering over a vertex shows its
+        correction set. A vertex’s own number, which correction sets use, shows in the bar when you select it.</li>
+      <li><strong>To a diagram, or a circuit.</strong> <span class="ui">◇ As a diagram</span> makes the pattern’s ZX-diagram
+        as a new diagram, the branch where every outcome is 0. <span class="ui">▭ As a circuit</span> works only when the
+        pattern has a gflow and as many inputs as outputs, and makes the circuit it computes, up to a global phase. The
+        qubits are taken from the top of the canvas to the bottom.</li>
+    </ul>
+    <div class="box caveat" id="angle-sign">
+      <p class="box-title">Which way round the angle goes</p>
+      <p>PQS draws a measurement in the XY plane at angle α as a Z spider with phase α (PQS (9.6)), as PQP does, and
+        the Pattern Editor follows them: the angle you type is the phase you see in its diagram. That is the effect
+        $\langle 0| + e^{i\alpha}\langle 1|$, up to a number. Many papers on measurement-based computing write it the
+        other way round, measuring $|\pm_\alpha\rangle \propto |0\rangle \pm e^{i\alpha}|1\rangle$, which gives a spider
+        with phase −α. So if you compare with one of those papers, flip the sign. Part I met the same difference in
+        Chapter 12.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-9-1" data-nav="Measurement patterns">Measurement patterns <small>(PQS §9.1)</small></h2>
+    <p>A computation in the one-way model has three parts: a graph state, a choice of single-qubit measurement for each
+      of its qubits, and some classical processing of the outcomes. What makes it work is <strong>feed-forward</strong>:
+      the choice of how to measure a qubit is allowed to depend on the outcomes of the measurements made before it. PQS
+      restricts the measurements to the three planes of the Bloch sphere through two of its axes, XY, YZ and XZ, so that one
+      angle fixes the measurement within its plane. In each of them the two outcomes differ by a Pauli, which is what makes
+      them correctable. For most of the chapter every measurement is in the XY plane, and that is already enough for
+      universal computation.</p>
+    <p>A pattern can also have inputs and outputs, like a fragment of a circuit, so PQS works with <strong>open
+      graphs</strong>: a graph with a list of inputs and a list of outputs among its vertices (Definition 9.1.1). To draw
+      one as a ZX-diagram, put a Z spider on every vertex and a Hadamard edge for every edge, give each input an input wire
+      and each output an output wire, and then plug a measurement effect into every vertex that is not an output (PQS (9.5)
+      and (9.6)). An XY measurement at angle α, with outcome b, is a Z spider with phase α + bπ.</p>
+    <p>PQS’s first example is a pattern of four qubits that implements a CNOT (9.3). Qubit 1 is both an input and an
+      output, so it is never measured. Qubit 3 is an input that is measured, qubit 2 is measured inside the pattern, and
+      qubit 4 is an output. Simplifying its diagram (9.4) shows that it implements
+      $(Z^b \otimes Z^b X^a) \circ \mathrm{CNOT}$, where a and b are the two outcomes. Whatever the outcomes, that is a CNOT
+      followed by a Pauli you know about, and you can deal with a known Pauli later.</p>
+    <figure class="qpp-figure" data-demo="pqs09-cnot" data-diagram="The CNOT pattern">
+      <figcaption>PQS’s CNOT pattern (9.3) as ◇ As a diagram draws it, with time going up: four Z spiders, three Hadamard
+        edges and both angles 0. Its matrix is a CNOT, up to a number.</figcaption>
+    </figure>
+    <p>Any single-qubit unitary is a Z phase, an X phase and another Z phase (the Euler decomposition), so PQS tries to
+      put those three phases into the angles of a line of measured qubits (9.7). It nearly works. There is a Pauli error at
+      the end, and, worse, a wrong outcome early in the line can flip the sign of a later phase. The cure is to let each angle
+      depend on the outcomes before it: measure the second qubit at $(-1)^a\beta$ rather than β, and the third at
+      $(-1)^b\gamma$, and the unwanted signs cancel (9.8). Errors coming in from an earlier pattern are handled the same
+      way (9.9) and (9.10). This gives the measurements a direction in time, since a qubit whose angle depends on another’s
+      outcome has to be measured after it.</p>
+    <p>A <strong>measurement pattern</strong>, formally, is an open graph together with an order in which to measure its
+      non-output vertices, a measurement plane for each, an angle for each that may depend on the errors coming in and the
+      outcomes so far, and two Boolean functions that say which Pauli errors go out on the outputs (Definition 9.1.2).
+      Example 9.1.3 writes the line of (9.10) out in this form.</p>
+    <p>CNOTs and single-qubit unitaries together are universal, so patterns can implement any unitary. PQS goes further
+      (§9.1.1). A single family of graphs, the two-dimensional cluster states, is enough for every computation: measurements
+      in the YZ plane cut holes in the grid, carving it into the shape a given computation needs. Part I described the
+      same carving in Chapter 12.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-9-2" data-nav="Determinism and gflow">Determinism and gflow <small>(PQS §9.2)</small></h2>
+    <p>If you take a pattern’s diagram and ignore the corrections, assuming every outcome comes out 0, you get a
+      graph-like ZX-diagram after fusing a few spiders (PQS (9.11)). And any graph-like diagram can be read as such a
+      branch of a pattern, by unfusing its phases into measurement effects (9.12). A graph-like diagram is therefore a
+      pattern whose measurements all came out the way you wanted, which happens only with a probability that shrinks
+      exponentially in the number of measurements. Not every graph-like diagram can be made deterministic, either: some of
+      them are not even isometries, like the projection of (9.13). So the question is which ones can.</p>
+    <p><a class="demo-link" data-demo="pqs09-gflow">Open “9.1 A gflow, and no gflow” ↗</a> — one open graph that can be
+      corrected and one that cannot.</p>
+
+    <h3 id="sec-9-2-2">The measurement correction game <small>(PQS §9.2.2)</small></h3>
+    <p>A wrong outcome at a vertex is a stray π on its spider. PQS shows that you can push such a π away by changing how a
+      later qubit is measured, at the cost of flipping the phase of every neighbour of that qubit. That turns the
+      question into a game on the graph. Each vertex carries a bit, 1 for an error. A move <em>flip<sub>v</sub></em> flips
+      the bits of all v’s neighbours (but not v’s own), and you win when every 1 has been moved to an output (9.19). For some
+      graphs there is no winning strategy at all, for instance two inputs joined to one vertex that leads to a single output.
+      That graph maps two qubits to one, so it could never be deterministic anyway.</p>
+    <p>A vertex w is flipped by the moves at a set A exactly when it is joined to an odd number of vertices in A. That set of
+      w’s is the <strong>odd neighbourhood</strong> Odd(A) (Definition 9.2.1), and PQS’s Exercise 9.2 shows that it is the
+      symmetric difference of the neighbourhoods of the vertices in A. A <strong>gflow</strong> is a partial order ≺ on the
+      vertices, with the inputs first and the outputs last, and a correction set g(u) of non-inputs for every vertex u that
+      is not an output, such that u is in Odd(g(u)), and everything in g(u) and Odd(g(u)) apart from u itself comes after u
+      (Definition 9.2.2). A gflow gives you a winning strategy: correct the earliest error with its correction set, and any
+      new errors you make land later.</p>
+    <p>Gflow depends only on the graph, not on the angles. It is enough for determinism, but not necessary: Remark 9.2.3
+      gives a deterministic pattern whose graph has no gflow. What gflow captures exactly is a particularly well-behaved
+      kind of determinism (“strong, stepwise, uniform”). Remark 9.2.5 points out that a flip is a stabiliser of the graph
+      state, an X on a vertex and a Z on each of its neighbours, so a correction set is a product of stabilisers.</p>
+
+    <h3 id="sec-9-2-3">From a diagram with gflow to a pattern <small>(PQS §9.2.3–§9.2.5)</small></h3>
+    <p>With a gflow, a graph-like diagram becomes a deterministic pattern that implements the same linear map
+      (Theorem 9.2.4). Measure in any order that respects ≺. When u gives the wrong outcome, negate the angle of every
+      vertex in g(u) and add π to the angle of every other vertex in Odd(g(u)). Where those sets reach an output, the
+      correction becomes a Pauli X (for g(u)) or Z (for Odd(g(u))) that is passed on.</p>
+    <p>Circuits are a good source of such diagrams. Turn a circuit of Clifford and phase gates into a graph-like diagram, and
+      the result has a gflow (Proposition 9.2.6). Each spider is corrected by the next spider along its own qubit line, so
+      every correction set has a single vertex. A gflow like that is called a <strong>causal flow</strong>
+      (Remark 9.2.7). PQS’s Exercises 9.4 and 9.5 show that you can add or remove edges between outputs, or add a new vertex
+      after an output, without losing gflow, and §9.2.5 shows that a gflow can always be <em>focussed</em>, so that a
+      correction set disturbs no other measured vertex (Definition 9.2.8).</p>
+    <div class="box insight">
+      <p class="box-title">How the Pattern Editor finds a gflow</p>
+      <p>The editor works backwards from the outputs. The outputs come last. Then, among the vertices not yet placed, it
+        takes every vertex that some set of already-placed non-inputs can correct, with nothing else unplaced in the odd
+        neighbourhood; each one is a small system of equations over 𝔽₂, solved by Gaussian elimination as in Chapter 4.
+        Those vertices make the round before, and it repeats. If at some point no vertex can be placed, there is no gflow,
+        and the editor says the pattern is not deterministic. The rounds it shows are therefore as late as possible.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-9-3" data-nav="Optimising patterns">Optimising patterns <small>(PQS §9.3)</small></h2>
+    <p>Clifford angles, the multiples of π/2, are easy for patterns too. A qubit measured at 0 or π absorbs any correction
+      it would have received, and one measured at ±π/2 can pass its correction on to its own correction set. So in a pattern
+      with gflow, every qubit with a Clifford angle can be measured at the very start, all at once, and only the others need
+      to wait (Proposition 9.3.1). The Pattern Editor’s rounds come from the gflow alone, which does not look at the angles,
+      so they do not show this saving. Exercise 9.4 asks you to spot it.</p>
+    <p>You can even remove Clifford-measured qubits altogether. The spider-removing local complementation and pivot of
+      PQS Chapter 5 preserve gflow (Propositions 9.3.3 and 9.3.6), so a pattern can be simplified the way a graph-like
+      diagram is, and it stays deterministic. These are statements about open graphs; to keep the same linear map you also
+      need the rules for the angles (Remark 9.3.7). The Playground’s Optimiser (editor menu,
+      <span class="ui">Compilation (PQS)</span>) uses the same two rewrites on circuits.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-9-4" data-nav="Patterns to circuits">From measurement patterns to circuits <small>(PQS §9.4)</small></h2>
+    <p>Going back from a pattern to a circuit is called <strong>circuit extraction</strong>. Work from the outputs inwards.
+      The spiders next to the outputs, the <em>frontier</em>, already look like gates. Adding a CNOT at the outputs adds one
+      row of the biadjacency matrix between the frontier and the rest to another (Proposition 9.4.1), just as in Chapter 4’s
+      Gaussian elimination. The gflow tells you which rows to add: for the last vertex u to be measured, g(u) is a set of
+      outputs whose neighbourhoods add up to {u}, so adding those rows leaves a row with a single 1, and that frontier spider
+      can be extracted. Repeating this empties the diagram. Theorem 9.4.2 says that a graph-like diagram with gflow and as
+      many inputs as outputs can always be extracted to a unitary circuit, efficiently, although extraction is a hard
+      problem in general. So a deterministic pattern with gflow and as many inputs as outputs implements a unitary
+      (Corollary 9.4.3).</p>
+    <p><a class="demo-link" data-demo="pqs09-cnot">Open “9.2 A CNOT, measured” ↗</a> — PQS’s CNOT pattern with its diagram
+      and the circuit that <span class="ui">▭ As a circuit</span> extracts from it: one CNOT. Put together with
+      Proposition 9.2.6, this goes all the way around, from circuits to diagrams to patterns and back to circuits
+      (§9.6).</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-9-5" data-nav="Three planes">Measurements in three planes <small>(PQS §9.5)</small></h2>
+    <p>The XY plane is enough for universality, but the other two planes are useful: the YZ plane carves cluster states,
+      and it is the right reading of a phase gadget, which an XY-only gflow cannot handle ((9.29) and (9.30)). An XY
+      measurement is a Z spider, a YZ measurement an X spider, and an XZ one a Z spider with phase π/2 followed by an X
+      spider (9.31). Remark 9.5.1 gives an easy way to remember which is which: the spider is named by the letter missing
+      from the plane. Gflow extends to all three planes. The Pattern Editor, however, measures every vertex in the XY plane.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: a measurement in a pattern</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th class="familiar">Familiar</th><th class="pqp">PQS</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>measure in the basis $\tfrac{1}{\sqrt2}(|0\rangle \pm e^{i\theta}|1\rangle)$, on the equator of the Bloch sphere</td>
+            <td>an XY measurement: a Z spider effect with phase α + bπ (θ = −α); the sign convention differs between papers</td>
+            <td class="source">PQS (9.6); <a class="cite" data-key="raussendorf2001"></a></td></tr>
+          <tr><td>a graph state $\prod_{(a,b)\in E} \mathrm{CZ}_{ab}\,|+\rangle^{\otimes n}$</td>
+            <td>a Z spider per vertex, a Hadamard edge per edge</td>
+            <td class="source">PQS §9.1; <a class="cite" data-key="hein2004"></a></td></tr>
+          <tr><td>a correction X<sup>s</sup> or Z<sup>s</sup> depending on an outcome s</td>
+            <td>an angle changed to $(-1)^s\alpha$ or α + sπ, or a Pauli passed on at an output</td>
+            <td class="source">PQS Thm 9.2.4</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. You can open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 9 · Measurement-based quantum computation ▸ Exercises</span>.
+      The Pattern Editor keeps its pattern in the workbook, but Submit can only check circuits, proofs and answers, so the
+      patterns are where you experiment and the graded parts come out of them.</p>
+
+    <section class="exercise" data-exercise="pqs09-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>PQS works out (9.4) for you: set a = b = 0. The qubit through vertex 0 is the control.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), hover over vertex 2. Its correction set names the vertex whose angle may change once vertex 2’s outcome
+          is known, so that vertex has to wait.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs09-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For each vertex, count how many of its neighbours are in the set. Odd means it is in the odd neighbourhood.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), work out Odd({3}) and look at condition 1 of Definition 9.2.2: nothing can come before an input.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs09-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Build one graph at a time, and read the line under the canvas. Press <span class="ui">Examples… ▸ Empty</span>
+          to start again.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), try <span class="ui">▭ As a circuit</span> on each graph that has a gflow, and read what it says when it
+          cannot make one.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs09-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>In the diagram, a spider with a Hadamard on both legs is a spider of the other colour (colour change). Read the
+          line from the input upwards: Z, then X, then Z, and the last two spiders do nothing.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The first gate of the circuit is the phase nearest the input. Type the phases exactly as the diagram shows them,
+          signs included.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs09-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Select the second spider from the bottom. Both its legs go into Hadamards, so <span class="ui">Colour change</span>
+          applies and removes them.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The fourth spider has no phase. After a colour change it is a two-legged spider with no phase, which is a wire,
+          and so is the output spider above it.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQS</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Open graphs, and patterns as ZX-diagrams: a Z spider per vertex, a Hadamard per edge, an effect per measurement</td><td>Def. 9.1.1, (9.5), (9.6)</td><td>Pattern Editor; ◇ As a diagram</td></tr>
+        <tr><td>A pattern for a CNOT, up to a known Pauli</td><td>(9.3), (9.4)</td><td>Demo 9.2; Exercise 9.1</td></tr>
+        <tr><td>Feed-forward: later angles depend on earlier outcomes</td><td>(9.7)–(9.10), Def. 9.1.2</td><td>The rounds the editor shows</td></tr>
+        <tr><td>A graph-like diagram is one branch of a pattern</td><td>§9.2.1, (9.11), (9.12)</td><td>Exercise 9.5</td></tr>
+        <tr><td>Odd neighbourhoods and gflow: the correction game won</td><td>Defs 9.2.1, 9.2.2, (9.19)</td><td>The editor’s gflow and correction sets; Exercises 9.2, 9.3</td></tr>
+        <tr><td>With gflow, a diagram is a deterministic pattern</td><td>Thm 9.2.4</td><td>“Deterministic” under the canvas</td></tr>
+        <tr><td>Circuits give diagrams with a causal flow</td><td>Prop. 9.2.6, Remark 9.2.7</td><td>—</td></tr>
+        <tr><td>Clifford measurements can all go first</td><td>Prop. 9.3.1</td><td>Exercise 9.4</td></tr>
+        <tr><td>Local complementation and pivoting preserve gflow</td><td>Props 9.3.3, 9.3.6</td><td>The Optimiser’s rewrites</td></tr>
+        <tr><td>Extraction: a pattern with gflow is a circuit</td><td>Prop. 9.4.1, Thm 9.4.2, Cor. 9.4.3</td><td>▭ As a circuit; Exercise 9.3</td></tr>
+        <tr><td>Measurements in three planes</td><td>§9.5, (9.31)</td><td>— (XY only)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

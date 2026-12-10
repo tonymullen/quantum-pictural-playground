@@ -1,0 +1,91 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.3 Deterministic or not",
+ "description": "Build four small open graphs in the Pattern Editor, find which have a gflow, and which of those give a circuit (PQS §9.2, Thm 9.4.2).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Pattern Editor",
+    "state": {
+     "pattern": {
+      "vertices": [],
+      "edges": []
+     }
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs09-ex03",
+  "chapter": "9",
+  "number": "9.3",
+  "title": "Deterministic or not",
+  "level": 2,
+  "statement": "Build each of these open graphs in the Pattern Editor. Double-click to add a vertex, set its role in the inspector, and drag from a selected vertex’s handle to another vertex to join them. The angles do not matter here.\n\n- **(A)** Two inputs, both joined to one measured vertex, which is joined to one output.\n- **(B)** One input, joined to a measured vertex, which is joined to two outputs.\n- **(C)** Two inputs and two outputs, each input joined to both outputs.\n- **(D)** Two inputs and two outputs: the first input joined to both outputs, the second only to the second output.\n\nAnswer the two questions below.",
+  "done": "Both questions are answered.",
+  "book": "textbook/pqs09.html#ex-9-3",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "gflow",
+    "label": "(a) Which have a gflow",
+    "question": "Which of the open graphs have a gflow? Tick all that do.",
+    "options": [
+     "(A)",
+     "(B)",
+     "(C)",
+     "(D)"
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "explain": "(B) and (D) do. In (A) two qubits go into one, which no correction strategy can make deterministic (PQS §9.2.2). In (C) both outputs have the same neighbours, so no set of them has an odd neighbourhood holding just one input.",
+    "why": [
+     "(A) is PQS’s example of a graph with no gflow: it maps two qubits to one.",
+     null,
+     "(C): every set of outputs flips both inputs or neither.",
+     null
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "circuit",
+    "label": "(b) Which make a circuit",
+    "question": "Of those with a gflow, which can ▭ As a circuit turn into a circuit?",
+    "options": [
+     "(B) only",
+     "(D) only",
+     "Both (B) and (D)",
+     "Neither"
+    ],
+    "answer": 1,
+    "explain": "Extraction needs as many inputs as outputs (PQS Theorem 9.4.2); (B) has one input and two outputs. A pattern with gflow and as many inputs as outputs implements a unitary (Corollary 9.4.3).",
+    "why": [
+     "(B) has one input and two outputs.",
+     null,
+     "(B) has one input and two outputs.",
+     "Try ▭ As a circuit on (D)."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

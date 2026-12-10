@@ -63,7 +63,7 @@ export default class PatternEditor {
     bar.append(ex,
       btn('＋ Vertex', 'Add a vertex (or double-click the canvas)', () => this._addVertex(60 + 40 * (this.pattern.vertices.length % 8), 60 + 30 * Math.floor(this.pattern.vertices.length / 8))),
       this.delBtn,
-      btn('◇ As a diagram', 'The pattern as a ZX-diagram: the graph state (Z spiders joined by Hadamards), each measured vertex with phase −α (the branch where every outcome is 0)', () => this._asDiagram()),
+      btn('◇ As a diagram', 'The pattern as a ZX-diagram: the graph state (Z spiders joined by Hadamards), each measured vertex with phase α, as in PQS (the branch where every outcome is 0)', () => this._asDiagram()),
       btn('▭ As a circuit', 'With a gflow, the circuit the pattern computes, extracted from its diagram (PQS §9.4)', () => this._asCircuit()));
     this.el.appendChild(bar);
 
@@ -219,8 +219,8 @@ export default class PatternEditor {
       const n = new DiagramNode(NODE_TYPES.Z_SPIDER, at(v).x, at(v).y);
       n.inputs = ins[i]; n.outputs = outs[i];
       const ph = v.output ? Phase.ZERO : (Phase.parse(v.angle ?? '') || null);
-      const m = ph && ph.neg().mod2(), signed = m && (m.num / m.den > 1 ? m.sub(new Phase(2)) : m);   // −α, in (−π, π]
-      n.label = v.output ? '' : ph ? (ph.isZero() ? '' : signed.toString()) : `-${v.angle}`;
+      const m = ph && ph.mod2(), signed = m && (m.num / m.den > 1 ? m.sub(new Phase(2)) : m);   // α, in (−π, π]
+      n.label = v.output ? '' : ph ? (ph.isZero() ? '' : signed.toString()) : v.angle;
       d.nodes.set(n.id, n);
       return n;
     });
