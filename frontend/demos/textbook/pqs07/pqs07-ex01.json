@@ -1,0 +1,664 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.1 Reading a phase polynomial",
+ "description": "Label the wires of a CNOT+phase circuit with parities, read off its parity map and phase polynomial, and fold one term away (PQS §7.1.1).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-349",
+   "data": {
+    "name": "Given",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "T"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "Tdg"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "T"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-350",
+   "data": {
+    "name": "Fold",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "T"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "Tdg"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "T"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2148",
+   "data": {
+    "name": "Given · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-349",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10097",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10098",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10099",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10100",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10101",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10102",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 200,
+      "label": "-π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10103",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10104",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10105",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 40,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10106",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         2.8284271247461907,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7194",
+      "fromNodeId": "node-10097",
+      "fromPort": 1,
+      "toNodeId": "node-10098",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7195",
+      "fromNodeId": "node-10098",
+      "fromPort": 0,
+      "toNodeId": "node-10099",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7196",
+      "fromNodeId": "node-10099",
+      "fromPort": 0,
+      "toNodeId": "node-10100",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7197",
+      "fromNodeId": "node-10100",
+      "fromPort": 1,
+      "toNodeId": "node-10101",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7198",
+      "fromNodeId": "node-10101",
+      "fromPort": 0,
+      "toNodeId": "node-10102",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7199",
+      "fromNodeId": "node-10097",
+      "fromPort": 0,
+      "toNodeId": "node-10103",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7200",
+      "fromNodeId": "node-10100",
+      "fromPort": 0,
+      "toNodeId": "node-10104",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7201",
+      "fromNodeId": "node-10103",
+      "fromPort": 1,
+      "toNodeId": "node-10104",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7202",
+      "fromNodeId": "node-10104",
+      "fromPort": 0,
+      "toNodeId": "node-10105",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2149",
+   "data": {
+    "name": "Fold · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-350",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10107",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10108",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10109",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10110",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10111",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10112",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 200,
+      "label": "-π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10113",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10114",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10115",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 40,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10116",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         2.8284271247461907,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7203",
+      "fromNodeId": "node-10107",
+      "fromPort": 1,
+      "toNodeId": "node-10108",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7204",
+      "fromNodeId": "node-10108",
+      "fromPort": 0,
+      "toNodeId": "node-10109",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7205",
+      "fromNodeId": "node-10109",
+      "fromPort": 0,
+      "toNodeId": "node-10110",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7206",
+      "fromNodeId": "node-10110",
+      "fromPort": 1,
+      "toNodeId": "node-10111",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7207",
+      "fromNodeId": "node-10111",
+      "fromPort": 0,
+      "toNodeId": "node-10112",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7208",
+      "fromNodeId": "node-10107",
+      "fromPort": 0,
+      "toNodeId": "node-10113",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7209",
+      "fromNodeId": "node-10110",
+      "fromPort": 0,
+      "toNodeId": "node-10114",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7210",
+      "fromNodeId": "node-10113",
+      "fromPort": 1,
+      "toNodeId": "node-10114",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7211",
+      "fromNodeId": "node-10114",
+      "fromPort": 0,
+      "toNodeId": "node-10115",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-349"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-349"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs07-ex01",
+  "chapter": "7",
+  "number": "7.1",
+  "title": "Reading a phase polynomial",
+  "level": 1,
+  "statement": "A circuit of CNOTs and Z-phase gates sends each basis state to $e^{i\\varphi(x)}|Ax\\rangle$ (PQS §7.1.1). To find A and φ, label each input wire with its variable x₀, x₁, x₂ and push the labels through. A CNOT leaves its control’s label alone and puts the XOR of both labels on its target. A Z(α) gate on a wire labelled y adds the term α · y to φ. Work these out by hand first, and use the Boolean View to check.\n\n- (a) Answer the first question below, about the circuit **Given**.\n- (b) Answer the second question below.\n- (c) The circuit **Fold** starts as a copy of Given. Add a single T gate to it, and nothing else, so that the term in x₀ ⊕ x₁ ⊕ x₂ disappears from its phase polynomial.",
+  "done": "Both questions are answered, and “Fold” has lost its term in x₀ ⊕ x₁ ⊕ x₂, with one gate more than Given at most.",
+  "book": "textbook/pqs07.html#ex-7-1",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "phi",
+    "label": "(a) The phase polynomial",
+    "question": "What is the phase polynomial φ(x) of Given?",
+    "options": [
+     "π/4 (x₀ ⊕ x₁) − π/4 (x₀ ⊕ x₁ ⊕ x₂) + π/4 x₁",
+     "π/4 (x₀ ⊕ x₁) − π/4 x₂ + π/4 x₁",
+     "π/4 x₁ − π/4 x₂ + π/4 x₁",
+     "π/4 (x₀ ⊕ x₁) − π/4 (x₀ ⊕ x₁ ⊕ x₂) + π/4 (x₀ ⊕ x₁)"
+    ],
+    "answer": 0,
+    "explain": "The first CNOT puts x₀ ⊕ x₁ on q1, where the first T sits. The second puts x₀ ⊕ x₁ ⊕ x₂ on q2, under the T†. The third CNOT adds x₀ to q1 again, so the last T sits on x₁.",
+    "why": [
+     null,
+     "When the T† acts, q2 is no longer labelled x₂: the CNOT before it has added the label of q1 to it.",
+     "Each CNOT changes its target’s label as you go: label the wires step by step, not from the inputs.",
+     "The third CNOT adds x₀ to q1 a second time, and x₀ ⊕ x₀ = 0."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "parity",
+    "label": "(b) The parity map",
+    "question": "Which basis state does Given send |x₀ x₁ x₂⟩ to (ignoring the phase)?",
+    "options": [
+     "|x₀, x₁, x₀ ⊕ x₁ ⊕ x₂⟩",
+     "|x₀, x₀ ⊕ x₁, x₀ ⊕ x₁ ⊕ x₂⟩",
+     "|x₀, x₁, x₂⟩",
+     "|x₀, x₁, x₁ ⊕ x₂⟩"
+    ],
+    "answer": 0,
+    "explain": "Read the labels on the output wires: q0 keeps x₀, q1 is back to x₁, and q2 ends with x₀ ⊕ x₁ ⊕ x₂.",
+    "why": [
+     null,
+     "The last CNOT adds x₀ to q1 again, which undoes the first one there.",
+     "q2 was the target of a CNOT and nothing undid it.",
+     "When the second CNOT acts, q1 holds x₀ ⊕ x₁, not x₁."
+    ]
+   },
+   {
+    "kind": "diagram",
+    "doc": "Fold",
+    "equals": "|000\\rangle\\langle 000| + |001\\rangle\\langle 001| + i|010\\rangle\\langle 011| + i|011\\rangle\\langle 010| + e^{i\\pi/4}|100\\rangle\\langle 101| + e^{i\\pi/4}|101\\rangle\\langle 100| + e^{i\\pi/4}|110\\rangle\\langle 110| + e^{i\\pi/4}|111\\rangle\\langle 111|",
+    "maxGates": 7,
+    "upToPhase": true,
+    "label": "(c) “Fold” has no term in x₀ ⊕ x₁ ⊕ x₂, with one gate added"
+   }
+  ],
+  "ungraded": []
+ }
+}

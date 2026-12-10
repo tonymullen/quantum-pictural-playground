@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 · Universal circuits — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css?v=c3707204">
+  <script src="../config.js"></script>
+  <!-- module versions (tools/stamp-assets.mjs) -->
+  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=84a0f858","../js/core/Account.js":"../js/core/Account.js?v=c9d0b3cd","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=557970c3","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=f25b6467","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=ad1664e9","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=c6f936bf","../js/core/Classify.js":"../js/core/Classify.js?v=d7bfc8b1","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=f0cefc57","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=c1f46f71","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=86783abd","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=a68cf3ab","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=2133ed1d","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=a8edbfe5","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=4ae6b251","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=50cb99dd","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=0a70a3b8","../js/core/Interpret.js":"../js/core/Interpret.js?v=42d2cc99","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=0eeb9650","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=b0e66120","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=a6aa96e4","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/Pattern.js":"../js/core/Pattern.js?v=e3570eaf","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=2e59d5b4","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=f6c284b7","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=65a81874","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=505f94b7","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=2435c55f","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=be6e6b8c","../js/core/StateParts.js":"../js/core/StateParts.js?v=1f1f3cda","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=441be701","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=6fd8df61","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=a3d10676","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=737f4013","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=905787a2","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=397c6a80","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=ae45a84a","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=12902b5e","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=2082b3a8","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=4cec298c","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=55193efb","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=eb7c8827","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=e5d26164","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=2d518d04","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=c41c3ec1","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=a11b9fe6","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=d792cbf1","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=dbbab646","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=beafd32f","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=d5744d51","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=16c263df","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=c1c4bf23","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=399af29c","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=398ab564","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=66c626e9","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=e30fa3d1","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=bc169e6f","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=7635e18f","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=bd1e7597","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=89bcbd0a","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=01312323","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=94b1a5e4","../js/editors/Subject.js":"../js/editors/Subject.js?v=500cd100","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=c4029cbd","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=3b6f41f5","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=5f146341","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=34d1ee02","../js/export/Sources.js":"../js/export/Sources.js?v=dd00518e","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=dea70d74","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=8e4d3b13","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=f52d36f1","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=32defe09","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/LoginDialog.js":"../js/ui/LoginDialog.js?v=56a02343","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=9f7ad37e","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=853de87c","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=0e89fdfc","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=e7217cc7","./js/book.js":"./js/book.js?v=d285c639","./js/chapters.js":"./js/chapters.js?v=4fc0d73a"}}</script>
+  <script type="module" src="js/book.js?v=d285c639"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Part II · Chapter 7</p>
+    <h1>Universal circuits</h1>
+    <p class="chapter-pqp">Follows <em>Picturing Quantum Software</em> Chapter 7, §7.1, §7.3, §7.4 and §7.6 <a class="cite" data-key="pqs" data-loc="Ch. 7"></a>.
+      Scalable ZX notation (§7.2) and Hamiltonian simulation (§7.5) are only summarised, and the starred advanced material
+      (§7.8) is not covered.</p>
+
+    <p class="lead">A Clifford circuit is made of CNOT, Hadamard and S gates, and Chapters 5 and 6 showed that an ordinary
+      computer can simulate one efficiently. Change one thing, and that is no longer true. Replace the S gate by Z(α) gates
+      for every angle α, and you get every unitary there is, exactly. Replace it by a single phase gate whose angle is not
+      a multiple of π/2, most often T = Z(π/4), and you can approximate every unitary as closely as you like. This chapter
+      gives you two ways to get a grip on such universal circuits. <em>Path sums</em> extend the phase polynomials you
+      met in Chapter 5, and <em>Pauli exponentials</em> extend the Pauli strings of Chapter 6. Both have a natural
+      picture in the ZX-calculus, the <em>phase gadget</em>, and both lead to ways of making circuits smaller.</p>
+
+    <div class="box caveat">
+      <p class="box-title">Conventions in this chapter</p>
+      <p>PQS numbers qubits and their variables from 1, so its x₁, x₂, x₃ are the Playground’s x₀, x₁, x₂, and its
+        parity x₂ ⊕ x₃ is the Boolean View’s x₁ ⊕ x₂. PQS writes L for a circuit’s parity matrix in §7.1, and the Boolean
+        View writes A. The section, equation and exercise numbers here are those of PQS’s online edition (Version 1.4.0).
+        The October 2024 PDF arranges the first part of the chapter differently. Its §7.1 is “Path sums”, its §7.2
+        “Circuit synthesis and path sums” holds the synthesis algorithm and the QFT, and it has no section on scalable
+        notation. Its equation numbers agree up to (7.12) and differ after that, and so do its exercise numbers. The
+        numbered definitions, propositions and lemmas of §7.3–7.6 are the same in both. The PDF also prints the identity
+        (7.23) with + ½(x ⊕ y) at the end, where the online edition has − ½(x ⊕ y). The online version is the right one,
+        as x = y = 1 shows.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: phase polynomials and T counts</h2>
+    <p><a class="demo-link" data-demo="pqs07-tour">Open “7.0 Phase polynomials and the Optimiser” ↗</a></p>
+    <p>No new editor is needed for this chapter. Two you already know do most of the work.</p>
+    <ul>
+      <li><strong>The Boolean View</strong> (Chapter 4) reads any circuit of CNOTs and Z-phase gates. Below the parity
+        matrix it writes the <span class="ui">Phase polynomial φ(x)</span>, as a sum of phases on parities of the inputs.
+        For a circuit with a Toffoli it falls back on the truth table, which still shows the phase of every row.</li>
+      <li><strong>The Optimiser</strong> (Chapter 5) reads Clifford+T circuits too. Its table counts the
+        <span class="ui">T</span> gates and all the <span class="ui">non-Clifford</span> phases before and after, so you
+        can see what simplifying does to them.</li>
+    </ul>
+    <p>The demo is PQS’s circuit (7.4), with every phase set to π/4, so it has six CNOTs and four T gates. Read its phase
+      polynomial in the Boolean View. It has only three terms, because two of the T gates act on the same parity. Then
+      look at the Optimiser. With <span class="ui">Clifford simplification</span>, it gets the circuit down to two T gates
+      as well, though its circuit is longer than PQS’s hand-made one (7.6). Section 7.6 below explains what the Optimiser
+      can and cannot do with T gates.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-1" data-nav="Phase polynomials and path sums">Phase polynomials and path sums <small>(PQS §7.1)</small></h2>
+    <h3 id="sec-7-1-1">Phase polynomials <small>(PQS §7.1.1)</small></h3>
+    <p>In Chapter 4 you labelled the wires of a CNOT circuit with parities to find its parity matrix. The same trick
+      works when the circuit also has Z-phase gates. A Z(α) gate is diagonal, so it leaves each basis state where it is
+      and only multiplies it by $e^{i\alpha \cdot y}$, where y is the parity on its wire. Label the wires as before, and
+      each phase gate adds a term α · y to a running total. What you end up with is</p>
+    <p>\[U|\vec x\rangle = e^{i\varphi(\vec x)}\,|L\vec x\rangle\]</p>
+    <p>where L is the parity matrix and φ, the <strong>phase polynomial</strong>, is a sum of phases times parities of the
+      input bits. For PQS’s circuit (7.4), this gives (7.5). Once you have L and φ, you can build a new circuit with the
+      same two, and often a much smaller one. PQS turns (7.4), with six CNOTs and four phase gates, into (7.6), with three of
+      each. One saving comes from the phase polynomial itself. If two phase gates act on the same parity, even in quite
+      different parts of the circuit, their angles simply add, and a single gate can do both. This is
+      <strong>phase folding</strong>, and Exercises 7.1 and 7.2 have you do it.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two descriptions of one CNOT+phase circuit</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th class="familiar">Familiar: a matrix</th><th class="pqp">PQS: parities and phases</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>a 2ⁿ × 2ⁿ matrix with one non-zero entry, a phase, in each column</td><td>a parity matrix L over 𝔽₂ and a
+            phase polynomial φ</td><td class="source">PQS §7.1.1; in the Playground, the Numbers Editor and the Boolean View</td></tr>
+          <tr><td>a diagonal unitary $e^{i\alpha}$ on the basis states of odd parity</td><td>a phase gadget</td>
+            <td class="source">PQS (7.11)</td></tr>
+          <tr><td>$e^{i\theta Z \otimes Z}$, by the matrix exponential</td><td>a phase gadget on two wires, up to a global phase</td>
+            <td class="source">PQS Example 7.3.8</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <h3 id="sec-7-1-2">Phase gadgets <small>(PQS §7.1.2)</small></h3>
+    <p>Sometimes phase folding is just spider fusion. A phase that can slide along a wire through the control of a CNOT
+      will fuse with another phase on the same wire. But two phases on the same parity can sit far apart, with no path of
+      fusions between them, and then you need something more. PQS’s answer is the <strong>phase gadget</strong>, a Z spider
+      with phase α joined to a phase-free X spider with k more legs (7.10). Plugged into k wires, it multiplies each basis
+      state by $e^{i\alpha}$ when the XOR of its bits is 1, and does nothing otherwise. With copies of the wires going
+      through, it becomes the diagonal unitary</p>
+    <p>\[|x_1, \ldots, x_k\rangle \;\mapsto\; e^{i\alpha (x_1 \oplus \cdots \oplus x_k)}\,|x_1, \ldots, x_k\rangle\]</p>
+    <p>which is PQS (7.11), up to a scalar PQS leaves out. Each term of a phase polynomial is one phase gadget. Two gadgets
+      on exactly the same wires fuse into one, with the two phases added. This is the <strong>gadget fusion</strong> rule
+      (gf), which PQS derives from spider fusion and strong complementarity (7.13). Gadgets can also walk through CNOTs.
+      A gadget passes the control of a CNOT unchanged (7.14). It gains a leg when it sits on the CNOT’s target but
+      not its control (7.15), and it loses one when it sits on both (7.16). Using these rules, PQS’s
+      Exercise 7.2 shows that a phase gadget is a ladder of CNOTs with a single phase gate in the middle (7.17).</p>
+    <figure class="qpp-figure" data-demo="pqs07-gadget" data-diagram="Phase gadget · diagram">
+      <figcaption>A CNOT ladder with a T in the middle, as a ZX-diagram. Its parity matrix is the identity and its phase
+        polynomial has one term, π/4 (x₀ ⊕ x₁ ⊕ x₂): it is a three-legged phase gadget (PQS (7.17)).</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs07-gadget">Open “7.1 A phase gadget” ↗</a> — the ladder, its diagram, its phase
+      polynomial in the Boolean View, and its diagonal of phases in the Numbers Editor.</p>
+    <div class="box caveat">
+      <p class="box-title">Phase gadgets in the Playground</p>
+      <p>You can build a phase gadget as a circuit, as the demo does, or draw one in the Diagram Editor as a Z spider
+        joined to an X spider. Gadget fusion and the walking rules are not in the Diagram Editor’s row of rewrites, though,
+        so a proof cannot use them as single steps. Spider fusion and strong complementarity are there, and they are what
+        PQS derives (gf) from.</p>
+    </div>
+
+    <h3 id="sec-7-1-3">Synthesis from phase polynomials <small>(PQS §7.1.3)</small></h3>
+    <p>To go back from a phase polynomial to a circuit, PQS adapts the Gaussian elimination of Chapter 4. You write a
+      block matrix over 𝔽₂ with a row for each input variable. Its first columns are the terms of the phase polynomial,
+      with a 1 wherever a variable appears in a term, and its last n columns are $L^T$. Each row operation is a CNOT. Use
+      row operations until one of the first columns is a unit vector, with its 1 in row j. Then put that term’s phase
+      gate on qubit j, delete the column, and repeat. When the phase columns are used up, a CNOT circuit for what is left
+      finishes the job. This is PQS’s Algorithm 3. It works from the inputs rather than the outputs, because the outputs of
+      a phase-gadget form are no longer all free. How small the result is depends on the order you choose, and an extra
+      qubit in |0⟩ can give you room to apply several phases at once.</p>
+    <p>The Boolean View’s <span class="ui">Synthesise as CNOTs</span> button does only the very last step. It builds a
+      CNOT circuit with the right parity matrix and leaves the phases out, as its note says. The rest of Algorithm 3 is
+      yours to do by hand in Exercise 7.2.</p>
+
+    <h3 id="sec-7-1-4">Universal circuits with path sums <small>(PQS §7.1.4)</small></h3>
+    <p>CNOTs and phase gates send basis states to basis states, so on their own they can never be universal. You need a
+      gate that makes superpositions, such as the Hadamard, and the Hadamard breaks the phase polynomial picture. PQS
+      rescues it by bringing in new variables. A Hadamard sends $|x\rangle$ to
+      $\frac{1}{\sqrt 2}\sum_y (-1)^{x \cdot y}|y\rangle$ (7.22), so you give its output a fresh variable y, sum over it,
+      and add the phase $\pi\, x \cdot y$. A product x · y looks out of reach of phase gadgets, which only make phases on
+      XORs, but for bits</p>
+    <p>\[x \cdot y = \tfrac{1}{2}x + \tfrac{1}{2}y - \tfrac{1}{2}(x \oplus y) \qquad \text{(PQS (7.23))}\]</p>
+    <p>so it is three phase gadgets after all. The result is a <strong>path sum</strong>, also called a sum over paths: a
+      phase polynomial in the input variables and the new <em>path variables</em>, summed over the path variables
+      (Example 7.1.1). PQS points out that this is a discrete version of Feynman’s path integral (Remark 7.1.2). Unlike a
+      phase polynomial, a general path sum has no known efficient way back to a circuit. Exercise 7.4 has you write the
+      path sum of two Hadamards, and use (7.23) to build a controlled phase.</p>
+
+    <h3 id="sec-7-1-5">The quantum Fourier transform <small>(PQS §7.1.5)</small></h3>
+    <p>For some unitaries you can get a circuit from the path sum with a little ingenuity. The quantum Fourier transform
+      is the most famous one, as it is the heart of Shor’s algorithm. On n qubits it is</p>
+    <p>\[|\vec x\rangle \;\mapsto\; \frac{1}{\sqrt{2^n}} \sum_{\vec y} e^{\frac{2\pi i}{2^n}\, b(\vec x)\, b(\vec y)}\, |\vec y\rangle \qquad \text{(PQS (7.25))}\]</p>
+    <p>where b reads a bit string as a number, with the first bit the most significant. For one qubit it is just the
+      Hadamard. PQS’s Exercise 7.5 builds the rest from two pieces. A controlled phase comes from CNOTs and phase gates by
+      the identity (7.23), as in (7.26). Expanding b(x) b(y) then shows which controlled phases you need, because every
+      term whose coefficient is a multiple of 2π drops out. For two qubits this gives the circuit (7.27), a Hadamard, a
+      controlled phase, another Hadamard and a swap.</p>
+    <p>The Playground has the QFT as a block in the circuit palette. It is built just this way, from Hadamards, controlled
+      phases P(π/2ᵈ) and swaps, with q0 as the most significant qubit, and you can resize it to any number of qubits.</p>
+    <p><a class="demo-link" data-demo="pqs07-qft">Open “7.3 The quantum Fourier transform” ↗</a> — the QFT block on two qubits
+      beside PQS’s circuit (7.27), with the same matrix.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-2" data-nav="Scalable notation">Scalable ZX notation <small>(PQS §7.2)</small></h2>
+    <p>The online edition of PQS adds a section on writing ZX-diagrams for whole registers of qubits at once. A thick
+      wire stands for many qubits, a thick spider for many spiders side by side, and a <em>matrix arrow</em> for a parity
+      map given by an 𝔽₂ matrix, as in Chapter 4. Rules for these, and for splitting and joining registers, let a whole
+      family of phase gadgets be drawn as one. PQS uses this notation in its later chapters on Clifford+T and on error
+      correction. The Playground has no thick wires, so this section has no demo or exercise.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-3" data-nav="Pauli exponentials">Pauli exponentials <small>(PQS §7.3)</small></h2>
+    <p>The second way of looking at universal circuits starts from the Paulis. Chapter 6 used Pauli strings to describe
+      Clifford circuits. Exponentiating them gives unitaries that are not Clifford.</p>
+    <p>The exponential of a square matrix A is the same power series as for a number, $e^A = \sum_k A^k / k!$ (7.56). For a
+      diagonal matrix it is just the exponential of each diagonal entry (7.57), and for two matrices that commute,
+      $e^{A+B} = e^A e^B$ (Prop. 7.3.2). Every unitary is $e^{iH}$ for some self-adjoint H (Prop. 7.3.3). When $M^2 = I$,
+      as for any Pauli string, the series sums to $e^{itM} = \cos(t)\,I + i \sin(t)\,M$ (Prop. 7.3.6).</p>
+    <p>A <strong>Pauli exponential</strong> is a unitary $e^{\pm i\theta P_1 \otimes \cdots \otimes P_n}$, where each
+      $P_j$ is I, X, Y or Z (Definition 7.3.7). The Z and X phase gates are examples: $e^{i\theta Z}$ is Z(−2θ), up to a
+      global phase, and the same goes for X (Examples 7.3.4 and 7.3.5). A longer example is $e^{i\theta Z \otimes Z}$, which is a CNOT, a phase gate
+      Z(∓2θ) and another CNOT, up to a global phase (Example 7.3.8). That is a phase gadget on two wires, and a ladder of
+      CNOTs does the same for Z ⊗ ⋯ ⊗ Z (7.62). Any other Pauli string is a string of Zs conjugated by single-qubit
+      Cliffords, so every Pauli exponential is a phase gadget with some Hadamards and X(±π/2) gates around it. PQS
+      introduces the shorthand</p>
+    <p>\[\vec P(\alpha) := e^{i\alpha/2}\, e^{-i\frac{\alpha}{2}\vec P} \qquad \text{(PQS (7.65))}\]</p>
+    <p>with the global phase chosen so that Z(α) and X(α) are exactly the phase gates you already know. So ZZ(α), for
+      instance, is the unitary that puts the phase $e^{i\alpha}$ on the basis states of odd parity. A Pauli exponential
+      on n qubits takes at most 4n − 1 gates from CNOT, H, X(±π/2) and one Z phase (Prop. 7.3.9), and it is Clifford
+      exactly when α is a multiple of π/2 (Prop. 7.3.10).</p>
+    <p><a class="demo-link" data-demo="pqs07-pauli">Open “7.2 Pauli exponentials” ↗</a> — ZZ(π/4) as a phase gadget, and
+      XX(π/4) as the same gadget with Hadamards round it. Compare their matrices.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-4" data-nav="Compiling">Pauli exponential compilation <small>(PQS §7.4)</small></h2>
+    <p>Pauli exponentials are enough to build anything. A CZ is a composition of Pauli exponentials (Lemma 7.4.1), and the
+      Z and X phase gates are Pauli exponentials too, so Pauli exponentials form a universal gate set (Theorem 7.4.2).</p>
+    <p>The more useful result comes from Chapter 6. Pushing a Clifford unitary U through a Pauli string gives another
+      Pauli string, and pushing it through a Pauli exponential gives another Pauli exponential (7.67). Now look at a
+      circuit as Clifford gates with some non-Clifford phase gates in between, and think of each of those as a Pauli
+      exponential on one qubit. Push all the Cliffords to the end. What you get is a sequence of Pauli exponentials,
+      one for each non-Clifford gate you started with, followed by a single Clifford circuit (7.69). PQS calls this
+      <strong>Pauli exponential form</strong> (Definition 7.4.5, Proposition 7.4.6). Since a Clifford circuit has bounded
+      size (Chapter 5), an n-qubit circuit with k non-Clifford gates can be written with O(kn + n²) gates
+      (Proposition 7.4.7). In this picture, the Pauli exponentials do the real quantum work, and the Clifford circuit at
+      the end is a kind of post-processing.</p>
+    <p>Pauli exponential form also makes phase folding work beyond CNOT+phase circuits. Two Pauli exponentials with the
+      same Pauli string combine, $\vec P(\alpha)\vec P(\beta) = \vec P(\alpha + \beta)$ (7.70), and exponentials of
+      commuting strings commute, so you can move one past others to reach its partner (Example 7.4.8). PQS’s phase
+      folding algorithm does this repeatedly. Whenever a combined phase turns out to be Clifford, it pushes that
+      exponential to the end and starts again.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-5" data-nav="Hamiltonian simulation">Hamiltonian simulation <small>(PQS §7.5)</small></h2>
+    <p>A physical system evolves by $e^{-itH}$, where H is its Hamiltonian. Many useful Hamiltonians are sums of Pauli
+      strings with real coefficients. If the strings all commute, $e^{-itH}$ is simply a product of Pauli exponentials,
+      one for each term. If they do not, you can split the time into many small slices and approximate each slice by
+      such a product. This is <em>Trotterisation</em>, and PQS bounds its error with the commutators of the terms. The
+      Playground has no Hamiltonian editor, so this section has no demo.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-7-6" data-nav="Simplifying diagrams">Simplifying universal diagrams <small>(PQS §7.6)</small></h2>
+    <p>Chapter 5 simplified Clifford diagrams in three steps: make the diagram graph-like, remove internal spiders with
+      phase ±π/2 by local complementation, and remove joined pairs of internal spiders with phase 0 or π, which PQS calls
+      <strong>Pauli spiders</strong>, by pivoting. You can run the same steps on a diagram with any phases at all. They
+      still work, but they never remove a spider whose phase is not a multiple of π/2. They also leave behind internal
+      Pauli spiders that are joined only to non-Clifford ones.</p>
+    <p>PQS deals with those leftovers by turning them into phase gadgets. A variant of pivoting moves the phase of a
+      neighbouring spider onto a new spider with only one leg, a gadget (Lemma 7.6.1), and a boundary version does the
+      same at the edge of the diagram (Lemma 7.6.2). Afterwards, every internal spider either has a non-Clifford phase or
+      is the base of a phase gadget. A diagram with n inputs, m outputs and k non-Clifford phases then has at most
+      n + m + 2k spiders (Proposition 7.6.5), however many it started with. Two more rules remove phases outright: a
+      gadget with one leg fuses into its neighbour (Lemma 7.6.7), and two gadgets on the same spiders fuse (Lemma 7.6.8),
+      which is phase folding once more. As long as you treat non-Clifford phases as unknown angles, these are essentially
+      the only rules that remove them.</p>
+    <p>Turning a simplified diagram back into a circuit is harder for universal diagrams than for Clifford ones. In
+      general it cannot be done efficiently: PQS’s Exercise 7.13 shows that an efficient way of doing it would let you
+      count the solutions of Boolean formulas. It can be done when the diagram has a property called gflow, which comes
+      from measurement-based quantum computing (Chapter 9).</p>
+    <div class="box caveat">
+      <p class="box-title">What the Optimiser does with T gates</p>
+      <p>The Optimiser does the first part of this, and no more. It makes the diagram graph-like, fuses spiders, removes
+        identities, and applies local complementation and pivoting to internal spiders with Clifford phases. It has no
+        phase-gadget rules, neither Lemmas 7.6.1–7.6.2 nor gadget fusion. Its rewrites keep a gflow, which is what lets
+        it extract a circuit again, working from the outputs back as in Chapter 5. A T gate disappears only when two spiders with
+        non-Clifford phases fuse into one. That happens in the tour, where Clifford simplification brings the two π/4 phases
+        on x₁ ⊕ x₂ onto one spider, and they come out as a single π/2. Exercise 7.6 shows a circuit where the Optimiser keeps most of its T gates even
+        though it needs none at all.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. You can open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 7 · Universal circuits ▸ Exercises</span>.</p>
+
+    <section class="exercise" data-exercise="pqs07-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Write x₀, x₁, x₂ on the input wires, and go through the gates one at a time. After the first CNOT, q1 carries
+          x₀ ⊕ x₁, so that is the parity the first T sees.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), the term in x₀ ⊕ x₁ ⊕ x₂ comes from the T† on q2, and nothing changes q2’s label after it. A T anywhere
+          on q2 from then on adds π/4 to the same parity.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs07-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The Boolean View gives you the target. Given sends |x₀ x₁ x₂⟩ to |x₀, x₁ ⊕ x₂, x₂⟩, and its phase polynomial has
+          the terms π/4 (x₀ ⊕ x₁), π/4 x₁ and π/2 (x₁ ⊕ x₂).</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Use q1 as the working wire. A CNOT from q0 makes x₀ ⊕ x₁ there, a second one takes it back to x₁, and a CNOT
+          from q2 makes x₁ ⊕ x₂, which is also the output you need on q1. Put the right phase gate after each of the three
+          CNOTs. This is PQS’s circuit (7.6).</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs07-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), two CNOTs bring x₀ ⊕ x₁ ⊕ x₂ onto q2. Put the T there, then undo the two CNOTs in reverse order, so that
+          the parity matrix is the identity again.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), first build ZZ(π/4), a CNOT, a T on the target and a CNOT. Since H Z H = X, putting a Hadamard on both
+          qubits before and after turns ZZ(π/4) into XX(π/4).</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs07-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), give each Hadamard its own variable. The first sends x to y₁ with the phase (−1)^{x·y₁}, and the second
+          sends y₁ to y₂.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), take α = π/2 in your answer to (b), so you need π/4 on x, π/4 on y and −π/4 on x ⊕ y. A T on each wire
+          gives the first two, and a CNOT, a T† on its target and a CNOT again gives the third (PQS (7.26)).</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs07-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), start with a Hadamard on q0, then a controlled phase of π/2 between the two qubits, made as in
+          Exercise 7.4, then a Hadamard on q1.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The block reverses the order of the qubits at the end. If your matrix is the block’s with the rows in the wrong
+          order, finish with a swap.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs07-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), read the T column of the Optimiser’s table, once for each setting of
+          <span class="ui">Simplify by</span>.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), read what Given does to each bit in the truth table. The first Toffoli adds x₀ · x₁ to q2, the CNOT
+          changes q1 to x₀ ⊕ x₁, and the second Toffoli adds x₀ · (x₀ ⊕ x₁) to q2. Work out what q2 ends up holding.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQS</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>A CNOT+phase circuit is a parity matrix and a phase polynomial</td><td>§7.1.1, (7.4)–(7.5)</td><td>The Boolean View; demo 7.0; Exercise 7.1</td></tr>
+        <tr><td>Phase folding: phases on one parity add up</td><td>§7.1.1, (7.6)</td><td>Exercises 7.1, 7.2</td></tr>
+        <tr><td>Phase gadgets, gadget fusion, walking through CNOTs</td><td>(7.10)–(7.17), (gf)</td><td>Demo 7.1; Exercise 7.3</td></tr>
+        <tr><td>Synthesis from a phase polynomial</td><td>§7.1.3, Algorithm 3</td><td>By hand, Exercise 7.2; <span class="ui">Synthesise as CNOTs</span> for the parity part</td></tr>
+        <tr><td>Path sums; x · y as phases on parities</td><td>§7.1.4, (7.22), (7.23)</td><td>Exercise 7.4</td></tr>
+        <tr><td>The quantum Fourier transform from its path sum</td><td>§7.1.5, (7.25)–(7.27), Exercise 7.5</td><td>The QFT block; demo 7.3; Exercise 7.5</td></tr>
+        <tr><td>Pauli exponentials, and the notation P(α)</td><td>Def. 7.3.7, (7.65), Props 7.3.9, 7.3.10</td><td>Demo 7.2; Exercise 7.3</td></tr>
+        <tr><td>Pauli exponentials are universal; Pauli exponential form</td><td>Thm 7.4.2, Def. 7.4.5, Props 7.4.6, 7.4.7</td><td>—</td></tr>
+        <tr><td>Simplifying universal diagrams; at most n + m + 2k spiders</td><td>§7.6, Lemmas 7.6.1–7.6.8, Prop. 7.6.5</td><td>The Optimiser (without the gadget rules); Exercise 7.6</td></tr>
+        <tr><td>Extracting a circuit is hard in general</td><td>§7.6.2, Exercise 7.13</td><td>The Optimiser extracts from diagrams with gflow</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

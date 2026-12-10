@@ -1,0 +1,348 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.1 A phase gadget",
+ "description": "PQS §7.1.2: a ladder of CNOTs brings the parity x₀ ⊕ x₁ ⊕ x₂ onto the last wire, a T puts a phase on it, and the ladder in reverse takes it away again. The result is diagonal, |x⟩ ↦ e^{iπ/4 (x₀ ⊕ x₁ ⊕ x₂)}|x⟩: one phase gadget (PQS (7.11), (7.17)). The Boolean View shows a phase polynomial with a single term and a parity matrix that is the identity; the Numbers Editor shows the diagonal of phases.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-339",
+   "data": {
+    "name": "Phase gadget",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2138",
+   "data": {
+    "name": "Phase gadget · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-339",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9961",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9962",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9963",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9964",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9965",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 280,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9966",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9967",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9968",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9969",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9970",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "4",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         4.000000000000001,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7073",
+      "fromNodeId": "node-9961",
+      "fromPort": 1,
+      "toNodeId": "node-9962",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7074",
+      "fromNodeId": "node-9962",
+      "fromPort": 0,
+      "toNodeId": "node-9963",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7075",
+      "fromNodeId": "node-9963",
+      "fromPort": 1,
+      "toNodeId": "node-9964",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7076",
+      "fromNodeId": "node-9964",
+      "fromPort": 0,
+      "toNodeId": "node-9965",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7077",
+      "fromNodeId": "node-9963",
+      "fromPort": 0,
+      "toNodeId": "node-9966",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7078",
+      "fromNodeId": "node-9965",
+      "fromPort": 0,
+      "toNodeId": "node-9967",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7079",
+      "fromNodeId": "node-9966",
+      "fromPort": 1,
+      "toNodeId": "node-9967",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7080",
+      "fromNodeId": "node-9961",
+      "fromPort": 0,
+      "toNodeId": "node-9968",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7081",
+      "fromNodeId": "node-9966",
+      "fromPort": 0,
+      "toNodeId": "node-9969",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7082",
+      "fromNodeId": "node-9968",
+      "fromPort": 1,
+      "toNodeId": "node-9969",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-339"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-2138",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-339"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-339"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

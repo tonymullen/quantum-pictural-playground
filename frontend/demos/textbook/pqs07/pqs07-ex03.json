@@ -1,0 +1,214 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.3 Phase gadgets and Pauli exponentials",
+ "description": "Build a three-legged phase gadget from CNOTs and one T, then the Pauli exponential XX(π/4) (PQS §7.1.2, §7.3.4).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-357",
+   "data": {
+    "name": "Gadget",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-358",
+   "data": {
+    "name": "XX",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2156",
+   "data": {
+    "name": "Gadget · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-357",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10217",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10218",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10219",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2157",
+   "data": {
+    "name": "XX · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-358",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10220",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10221",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-357"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-357"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs07-ex03",
+  "chapter": "7",
+  "number": "7.3",
+  "title": "Phase gadgets and Pauli exponentials",
+  "level": 2,
+  "statement": "A **phase gadget** on k wires is the diagonal unitary $|x\\rangle \\mapsto e^{i\\alpha (x_1 \\oplus \\cdots \\oplus x_k)}|x\\rangle$ (PQS (7.11)). It is the Pauli exponential Z⋯Z(α) (PQS §7.3.4), and a CNOT ladder with a Z(α) in the middle builds it (Exercise 7.2 in PQS, (7.17)).\n\n- (a) In **Gadget**, build $|x_0 x_1 x_2\\rangle \\mapsto e^{i\\pi/4 (x_0 \\oplus x_1 \\oplus x_2)}|x_0 x_1 x_2\\rangle$ from CNOTs and one T gate.\n- (b) In **XX**, build the Pauli exponential XX(π/4) on two qubits, using only H, CNOT and T gates. Remember that H Z H = X.",
+  "done": "Both circuits are their unitaries, up to a global phase, from the gates allowed.",
+  "book": "textbook/pqs07.html#ex-7-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Gadget",
+    "equals": "|000\\rangle\\langle 000| + e^{i\\pi/4}|001\\rangle\\langle 001| + e^{i\\pi/4}|010\\rangle\\langle 010| + |011\\rangle\\langle 011| + e^{i\\pi/4}|100\\rangle\\langle 100| + |101\\rangle\\langle 101| + |110\\rangle\\langle 110| + e^{i\\pi/4}|111\\rangle\\langle 111|",
+    "only": [
+     "ctrl",
+     "X",
+     "T"
+    ],
+    "maxGates": 5,
+    "upToPhase": true,
+    "label": "(a) “Gadget” is the phase gadget e^{iπ/4 (x₀ ⊕ x₁ ⊕ x₂)}, from CNOTs and one T"
+   },
+   {
+    "kind": "diagram",
+    "doc": "XX",
+    "equals": "\\frac{1}{2}(1 + e^{i\\pi/4})(|00\\rangle\\langle 00| + |01\\rangle\\langle 01| + |10\\rangle\\langle 10| + |11\\rangle\\langle 11|) + \\frac{1}{2}(1 - e^{i\\pi/4})(|11\\rangle\\langle 00| + |10\\rangle\\langle 01| + |01\\rangle\\langle 10| + |00\\rangle\\langle 11|)",
+    "only": [
+     "H",
+     "ctrl",
+     "X",
+     "T"
+    ],
+    "maxGates": 7,
+    "upToPhase": true,
+    "label": "(b) “XX” is XX(π/4), from H, CNOT and T gates"
+   }
+  ],
+  "ungraded": []
+ }
+}

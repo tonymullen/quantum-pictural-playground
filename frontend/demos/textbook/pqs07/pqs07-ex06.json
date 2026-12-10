@@ -1,0 +1,921 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.6 What the Optimiser can and cannot do",
+ "description": "Count the T gates the Optimiser keeps in a Clifford+T circuit, see why it keeps 8 of 14, and find that the circuit needs none (PQS §7.6).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-367",
+   "data": {
+    "name": "Given",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-368",
+   "data": {
+    "name": "Yours",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2166",
+   "data": {
+    "name": "Given · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-367",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10266",
+      "typeKey": "morphism",
+      "x": 230,
+      "y": 440,
+      "label": "CCX",
+      "inputs": 3,
+      "outputs": 3,
+      "tensor": {
+       "rows": 8,
+       "cols": 8,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -110,
+       0,
+       110
+      ]
+     },
+     {
+      "id": "node-10267",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10268",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10269",
+      "typeKey": "morphism",
+      "x": 230,
+      "y": 280,
+      "label": "CCX",
+      "inputs": 3,
+      "outputs": 3,
+      "tensor": {
+       "rows": 8,
+       "cols": 8,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -110,
+       0,
+       110
+      ]
+     },
+     {
+      "id": "node-10270",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7321",
+      "fromNodeId": "node-10266",
+      "fromPort": 0,
+      "toNodeId": "node-10267",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7322",
+      "fromNodeId": "node-10266",
+      "fromPort": 1,
+      "toNodeId": "node-10268",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7323",
+      "fromNodeId": "node-10267",
+      "fromPort": 1,
+      "toNodeId": "node-10268",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7324",
+      "fromNodeId": "node-10267",
+      "fromPort": 0,
+      "toNodeId": "node-10269",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7325",
+      "fromNodeId": "node-10268",
+      "fromPort": 0,
+      "toNodeId": "node-10269",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7326",
+      "fromNodeId": "node-10266",
+      "fromPort": 2,
+      "toNodeId": "node-10269",
+      "toPort": 2,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2167",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-368",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10271",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10272",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10273",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-367"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Optimiser",
+        "state": {
+         "docId": "circ-367"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Boolean View",
+        "state": {
+         "docId": "circ-367"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-368"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs07-ex06",
+  "chapter": "7",
+  "number": "7.6",
+  "title": "What the Optimiser can and cannot do",
+  "level": 3,
+  "statement": "The circuit **Given** is a Toffoli, a CNOT and another Toffoli. The Optimiser beside it reads each Toffoli as seven T gates and some CNOTs, so it starts from 14 T gates. It then simplifies the circuit as a ZX-diagram (PQS §7.6) and extracts a circuit again.\n\n- (a) Try both settings of the Optimiser’s **Simplify by** menu, and answer the first question below.\n- (b) Answer the second question below.\n- (c) Now look at Given’s truth table in the Boolean View. In the circuit **Yours**, build a circuit of at most two gates that is exactly the same map as Given.",
+  "done": "Both questions are answered, and “Yours” is exactly Given, in at most two gates.",
+  "book": "textbook/pqs07.html#ex-7-6",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "counts",
+    "label": "(a) T gates at each level",
+    "question": "Given starts from 14 T gates. How many are left after Spider fusion only, and after Clifford simplification?",
+    "options": [
+     "12, then 8",
+     "14, then 8",
+     "12, then 0",
+     "8, then 8"
+    ],
+    "answer": 0,
+    "explain": "On q0 every gate is a control or a phase, so the whole wire fuses into one spider, and the T from each Toffoli there adds up to an S. Clifford simplification then brings a few more together. Neither gets anywhere near 0.",
+    "why": [
+     null,
+     "Spider fusion alone already merges some of them: set Simplify by to Spider fusion only and read the T column.",
+     "Look at the T column after Clifford simplification.",
+     "Set Simplify by to Spider fusion only and read the T column again."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "why",
+    "label": "(b) Why T gates stay",
+    "question": "After Clifford simplification the circuit still has 8 T gates. Which statement explains it?",
+    "options": [
+     "Local complementation and pivoting only remove spiders whose phases are multiples of π/2; a T phase goes only when two spiders fuse and their phases add up to such a multiple",
+     "8 T gates is the fewest that any circuit for this map can have",
+     "Extracting a circuit from the simplified diagram adds T gates back",
+     "The Optimiser keeps T gates on purpose, to keep the circuit shallow"
+    ],
+    "answer": 0,
+    "explain": "This is PQS’s observation in §7.6: none of the Clifford rewrites removes a spider with a non-Clifford phase. PQS adds phase-gadget rules (Lemmas 7.6.1, 7.6.2) and gadget fusion (Lemma 7.6.8) to go further; the Playground’s Optimiser does not have them.",
+    "why": [
+     null,
+     "Part (c) shows otherwise.",
+     "Extraction turns the phases of the spiders that are left into Z(α) gates, one per spider; it does not make new ones.",
+     "The Optimiser does not look at depth at all."
+    ]
+   },
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "|000\\rangle\\langle 000| + |001\\rangle\\langle 001| + |010\\rangle\\langle 010| + |011\\rangle\\langle 011| + |100\\rangle\\langle 111| + |101\\rangle\\langle 110| + |110\\rangle\\langle 101| + |111\\rangle\\langle 100|",
+    "only": [
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 2,
+    "label": "(c) “Yours” is exactly Given, in at most two gates"
+   }
+  ],
+  "ungraded": []
+ }
+}

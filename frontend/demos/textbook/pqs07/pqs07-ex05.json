@@ -1,0 +1,440 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.5 The quantum Fourier transform",
+ "description": "Build the two-qubit QFT from H, T, T†, CNOT and a swap, and see which terms of its path sum drop out (PQS §7.1.5, Exercise 7.5).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-363",
+   "data": {
+    "name": "QFT",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "P",
+       "param": "π/2"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "swap"
+      },
+      {
+       "gate": "swap"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [
+     {
+      "id": "gmxhwkfhfgpie",
+      "start": 0,
+      "end": 3,
+      "q0": 0,
+      "q1": 1,
+      "label": "QFT",
+      "collapsed": true,
+      "macro": {
+       "kind": "qft",
+       "n": 2
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-364",
+   "data": {
+    "name": "Yours",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2162",
+   "data": {
+    "name": "QFT · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-363",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10245",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10246",
+      "typeKey": "morphism",
+      "x": 175,
+      "y": 360,
+      "label": "CZ(π/2)",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         6.123233995736766e-17,
+         1
+        ]
+       ]
+      },
+      "portXOffsets": [
+       -55,
+       55
+      ]
+     },
+     {
+      "id": "node-10247",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10248",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10249",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7309",
+      "fromNodeId": "node-10245",
+      "fromPort": 0,
+      "toNodeId": "node-10246",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7310",
+      "fromNodeId": "node-10246",
+      "fromPort": 1,
+      "toNodeId": "node-10247",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7311",
+      "fromNodeId": "node-10247",
+      "fromPort": 0,
+      "toNodeId": "node-10248",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7312",
+      "fromNodeId": "node-10246",
+      "fromPort": 0,
+      "toNodeId": "node-10249",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2163",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-364",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10250",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10251",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.4,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-363"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-363"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.4,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-364"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-364"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs07-ex05",
+  "chapter": "7",
+  "number": "7.5",
+  "title": "The quantum Fourier transform",
+  "level": 2,
+  "statement": "The QFT on n qubits is $|\\vec x\\rangle \\mapsto \\frac{1}{\\sqrt{2^n}} \\sum_{\\vec y} e^{\\frac{2\\pi i}{2^n} b(\\vec x) b(\\vec y)}|\\vec y\\rangle$, where b reads a bit string as a number, q0 the most significant (PQS (7.25)). For two qubits, b(x) = 2x₀ + x₁. The circuit **QFT** holds the Playground’s QFT block, for comparison.\n\n- (a) In **Yours**, build the two-qubit QFT using only H, T, T†, CNOT and swap gates. The controlled phase it needs is the one of Exercise 7.4.\n- (b) Answer the first question below.\n- (c) Answer the second question below.",
+  "done": "“Yours” is the two-qubit QFT, from H, T, T†, CNOT and swap gates, and both questions are answered.",
+  "book": "textbook/pqs07.html#ex-7-5",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "\\frac{1}{2}|00\\rangle\\langle 00| + \\frac{1}{2}|00\\rangle\\langle 01| + \\frac{1}{2}|00\\rangle\\langle 10| + \\frac{1}{2}|00\\rangle\\langle 11| + \\frac{1}{2}|01\\rangle\\langle 00| + \\frac{1}{2}i|01\\rangle\\langle 01| + \\frac{1}{2}(-1)|01\\rangle\\langle 10| + \\frac{1}{2}(-i)|01\\rangle\\langle 11| + \\frac{1}{2}|10\\rangle\\langle 00| + \\frac{1}{2}(-1)|10\\rangle\\langle 01| + \\frac{1}{2}|10\\rangle\\langle 10| + \\frac{1}{2}(-1)|10\\rangle\\langle 11| + \\frac{1}{2}|11\\rangle\\langle 00| + \\frac{1}{2}(-i)|11\\rangle\\langle 01| + \\frac{1}{2}(-1)|11\\rangle\\langle 10| + \\frac{1}{2}i|11\\rangle\\langle 11|",
+    "only": [
+     "H",
+     "T",
+     "Tdg",
+     "ctrl",
+     "X",
+     "swap"
+    ],
+    "maxGates": 8,
+    "upToPhase": true,
+    "label": "(a) “Yours” is the two-qubit QFT, from H, T, T†, CNOT and swap gates"
+   },
+   {
+    "kind": "choice",
+    "id": "drop",
+    "label": "(b) A term that drops out",
+    "question": "For two qubits, the phase is (2πi/4)(2x₀ + x₁)(2y₀ + y₁), and expanding it gives a term (2πi/4) · 4x₀y₀. Why can it be left out?",
+    "options": [
+     "It is 2πi x₀y₀, and e^{2πi x₀y₀} = 1 for any bits x₀ and y₀",
+     "It is a global phase, the same for every x and y",
+     "The Hadamard on q0 cancels it",
+     "It is a Clifford phase, so the Optimiser removes it"
+    ],
+    "answer": 0,
+    "explain": "Every term whose coefficient is a whole multiple of 2π contributes e^{2πik} = 1, whatever the bits are. The terms left are 2x₀y₁ and 2x₁y₀ (Hadamard-like, π) and x₁y₁ (a controlled phase π/2).",
+    "why": [
+     null,
+     "It depends on x₀ and y₀, so it is not the same for every basis state. Try a different reason.",
+     "Write out the term’s phase for x₀ = y₀ = 1 first.",
+     "The Optimiser does not come into it: this is about the formula itself."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "count",
+    "label": "(c) How the circuit grows",
+    "question": "The QFT on n qubits is built from n Hadamards, a controlled phase between every pair of qubits, and swaps (PQS Exercise 7.5). How many controlled phases does it need?",
+    "options": [
+     "n(n − 1)/2",
+     "n − 1",
+     "n²",
+     "2ⁿ"
+    ],
+    "answer": 0,
+    "explain": "One for each pair of qubits: n(n − 1)/2. For three qubits that is three, with phases π/2, π/4 and π/2. The QFT block in the Playground is built the same way.",
+    "why": [
+     null,
+     "That is the number of controlled phases on q0 alone; the other qubits need theirs too.",
+     "A qubit does not need a controlled phase with itself.",
+     "The circuit is efficient: its size grows polynomially in n."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

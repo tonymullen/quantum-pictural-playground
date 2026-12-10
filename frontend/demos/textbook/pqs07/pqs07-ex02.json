@@ -1,0 +1,651 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.2 Phase folding",
+ "description": "Re-synthesise PQS’s CNOT+phase circuit (7.4) from its phase polynomial, folding two T gates into one phase (PQS §7.1.1, (7.6)).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-353",
+   "data": {
+    "name": "Given",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "T"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "T"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-354",
+   "data": {
+    "name": "Yours",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2152",
+   "data": {
+    "name": "Given · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-353",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10157",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10158",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10159",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10160",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10161",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10162",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10163",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10164",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 120,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10165",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10166",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 40,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10167",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": -40,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10168",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": -120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10169",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": -120,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10170",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": -200,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10171",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": -280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10172",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": -280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10173",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "8",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         8.000000000000002,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7248",
+      "fromNodeId": "node-10157",
+      "fromPort": 1,
+      "toNodeId": "node-10158",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7249",
+      "fromNodeId": "node-10158",
+      "fromPort": 0,
+      "toNodeId": "node-10159",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7250",
+      "fromNodeId": "node-10159",
+      "fromPort": 0,
+      "toNodeId": "node-10161",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7251",
+      "fromNodeId": "node-10160",
+      "fromPort": 1,
+      "toNodeId": "node-10161",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7252",
+      "fromNodeId": "node-10161",
+      "fromPort": 0,
+      "toNodeId": "node-10162",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7253",
+      "fromNodeId": "node-10157",
+      "fromPort": 0,
+      "toNodeId": "node-10163",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7254",
+      "fromNodeId": "node-10162",
+      "fromPort": 1,
+      "toNodeId": "node-10163",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7255",
+      "fromNodeId": "node-10163",
+      "fromPort": 0,
+      "toNodeId": "node-10164",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7256",
+      "fromNodeId": "node-10160",
+      "fromPort": 0,
+      "toNodeId": "node-10165",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7257",
+      "fromNodeId": "node-10162",
+      "fromPort": 0,
+      "toNodeId": "node-10166",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7258",
+      "fromNodeId": "node-10165",
+      "fromPort": 1,
+      "toNodeId": "node-10166",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7259",
+      "fromNodeId": "node-10166",
+      "fromPort": 0,
+      "toNodeId": "node-10167",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7260",
+      "fromNodeId": "node-10165",
+      "fromPort": 0,
+      "toNodeId": "node-10168",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7261",
+      "fromNodeId": "node-10164",
+      "fromPort": 0,
+      "toNodeId": "node-10169",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7262",
+      "fromNodeId": "node-10168",
+      "fromPort": 1,
+      "toNodeId": "node-10169",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7263",
+      "fromNodeId": "node-10169",
+      "fromPort": 0,
+      "toNodeId": "node-10170",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7264",
+      "fromNodeId": "node-10167",
+      "fromPort": 0,
+      "toNodeId": "node-10171",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7265",
+      "fromNodeId": "node-10170",
+      "fromPort": 0,
+      "toNodeId": "node-10172",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7266",
+      "fromNodeId": "node-10171",
+      "fromPort": 1,
+      "toNodeId": "node-10172",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2153",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-354",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-10174",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10175",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10176",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.55,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-353"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Boolean View",
+        "state": {
+         "docId": "circ-353"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-354"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs07-ex02",
+  "chapter": "7",
+  "number": "7.2",
+  "title": "Phase folding",
+  "level": 2,
+  "statement": "The circuit **Given** is PQS’s circuit (7.4), with all four phases equal to π/4. It has six CNOTs and four T gates. Two phases on the same parity add up in the phase polynomial, wherever they are in the circuit, so they can be done by a single phase gate. This is **phase folding** (PQS §7.1.1).\n\n- (a) Answer the question below.\n- (b) In the circuit **Yours**, build a circuit of at most six gates, using only CNOTs and Z-phase gates (T, T†, S, S†, Z or Z(θ)), that is the same map as Given up to a global phase. Start from Given’s parity map and phase polynomial in the Boolean View.",
+  "done": "The question is answered, and “Yours” is Given’s map with at most six CNOTs and phase gates.",
+  "book": "textbook/pqs07.html#ex-7-2",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "fold",
+    "label": "(a) Which phases fold",
+    "question": "In Given, counting the T gates from the left, which two act on the same parity of the inputs?",
+    "options": [
+     "The first and the third",
+     "The first and the second",
+     "The second and the fourth",
+     "None: each T acts on a different parity"
+    ],
+    "answer": 0,
+    "explain": "Both sit on a wire labelled x₁ ⊕ x₂, so their phases add to π/2 in the phase polynomial, which a single S gate gives.",
+    "why": [
+     null,
+     "Label the wires: the second T sits on x₀ ⊕ x₁, the first on x₁ ⊕ x₂.",
+     "The fourth T sits on x₁ alone; the second on x₀ ⊕ x₁.",
+     "Look at the Boolean View: φ has three terms, not four."
+    ]
+   },
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "|000\\rangle\\langle 000| + i|001\\rangle\\langle 011| + (-1)|010\\rangle\\langle 010| + i|011\\rangle\\langle 001| + e^{i\\pi/4}|100\\rangle\\langle 100| + e^{i\\pi/4}|101\\rangle\\langle 111| + e^{3i\\pi/4}|110\\rangle\\langle 110| + e^{3i\\pi/4}|111\\rangle\\langle 101|",
+    "only": [
+     "ctrl",
+     "X",
+     "T",
+     "Tdg",
+     "S",
+     "Sdg",
+     "Z",
+     "P"
+    ],
+    "maxGates": 6,
+    "upToPhase": true,
+    "label": "(b) “Yours” is Given’s map, from at most six CNOTs and phase gates"
+   }
+  ],
+  "ungraded": []
+ }
+}
