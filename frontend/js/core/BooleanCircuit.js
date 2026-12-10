@@ -19,6 +19,12 @@
  * synthesise(A, b) is a CNOT circuit (and X gates) with that parity map, by
  * Gaussian elimination (PQS §4.1.3, Algorithm 1).
  *
+ * subspaceOf(circ, a) reads a phase-free state (PQS §4.3): a CNOT circuit on
+ * inputs |0⟩ and |+⟩ makes, up to a number, the uniform superposition over a
+ * linear subspace S of 𝔽₂ⁿ (Thm 4.3.2) — its parity map applied to the inputs'
+ * subspace (4.19). It gives S's basis (the Z-X normal form's vectors, Def. 4.3.1)
+ * and a basis of S⊥ (the X-Z normal form's, Def. 4.3.7, (4.18)).
+ *
  * Qubit q is the q-th wire of the circuit (q0 at the top). Bit q of an index
  * x is input x_q; masks are bit sets over the inputs.
  */
@@ -175,4 +181,66 @@ export function synthesise(A, b = null) {
 export function parityText(mask, labels) {
   const on = labels.filter((_, j) => (mask >> j) & 1);
   return on.length ? on.join(' ⊕ ') : '0';
+}
+
+/* ---------------- Phase-free states as subspaces (PQS §4.3) ---------------- */
+
+/** Row-reduce bit vectors over 𝔽₂ (reduced echelon form); the non-zero rows: a basis of their span. */
+export function reduceBasis(vectors, n) {
+  const rows = vectors.map(v => [...v]);
+  let r = 0;
+  for (let q = 0; q < n && r < rows.length; q++) {
+    const p = rows.findIndex((R, i) => i >= r && R[q]);
+    if (p < 0) continue;
+    [rows[r], rows[p]] = [rows[p], rows[r]];
+    for (let i = 0; i < rows.length; i++) if (i !== r && rows[i][q]) rows[i] = rows[i].map((v, j) => v ^ rows[r][j]);
+    r++;
+  }
+  return rows.slice(0, r);
+}
+
+/** A basis of S⊥ = { w : w·v = 0 for every v in S }, for S spanned by `basis` (reduced). */
+export function perpBasis(basis, n) {
+  const B = reduceBasis(basis, n);
+  const pivots = B.map(R => R.findIndex(v => v));
+  return [...Array(n).keys()].filter(q => !pivots.includes(q)).map(f => {
+    const w = Array(n).fill(0); w[f] = 1;
+    B.forEach((R, i) => { if (R[f]) w[pivots[i]] = 1; });
+    return w;
+  });
+}
+
+/**
+ * The phase-free state a circuit makes, as a subspace (PQS §4.3). Null when an
+ * input is open (it is a map, not a state); { why } when it is a state but not
+ * phase-free; else { basis, perp, elements? } (vectors q0 first; elements when
+ * there are at most 16).
+ * @param {{ nQubits, inputs?, outputs?, columns }} circ
+ * @param {object} a — analyse(circ)
+ */
+export function subspaceOf(circ, a) {
+  const n = circ.nQubits, ins = circ.inputs || [];
+  if (!ins.length || ins.some(s => !s || s === 'open')) return null;
+  if (a.why || !a.affine) return { why: 'the gates are not all CNOTs' };
+  const odd = ins.findIndex(s => s !== '0' && s !== '+');
+  if (odd >= 0) return { why: `qubit ${odd} starts in |${ins[odd]}⟩: a phase-free state starts from |0⟩ and |+⟩ (a |1⟩ or |−⟩ is a π phase)` };
+  if (!a.affine.isCNOT) return { why: 'it has an X gate, which is a π phase: the outcomes are an affine subspace, not a linear one' };
+  const hasPhase = a.symbolic || (a.phase && (a.phase.terms.length || !a.phase.constant.isZero()));
+  if (hasPhase) return { why: 'it has phase gates, so it is not phase-free' };
+  const outs = circ.outputs || [];
+  if (outs.some(s => s && s !== 'open')) return { why: 'an output is fixed or discarded: read the state before that' };
+  const { A } = a.affine;
+  const basis = reduceBasis(ins.map((s, q) => (s === '+' ? A.map(row => row[q]) : null)).filter(Boolean), n);
+  const perp = perpBasis(basis, n);
+  let elements = null;
+  if (basis.length <= 4) {
+    elements = [];
+    for (let m = 0; m < (1 << basis.length); m++) {
+      const x = Array(n).fill(0);
+      basis.forEach((v, j) => { if ((m >> j) & 1) v.forEach((b, q) => { x[q] ^= b; }); });
+      elements.push(x.join(''));
+    }
+    elements.sort();
+  }
+  return { basis, perp, elements };
 }

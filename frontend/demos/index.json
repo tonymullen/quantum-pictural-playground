@@ -3599,6 +3599,25 @@
    "book": "textbook/pqs04.html#sec-4-4"
   },
   {
+   "id": "pqs04-subspace",
+   "name": "4.3 States as subspaces",
+   "description": "PQS §4.3: a phase-free state is, up to a number, the sum of |x⟩ over an 𝔽₂-linear subspace S (Theorem 4.3.2). Here q0 and q1 start in |+⟩ and q2 in |0⟩, and two CNOTs follow. The Boolean View’s section “As a subspace” gives a basis of S, its four elements, and S⊥ with the parity check it stands for (the X-Z normal form, Definition 4.3.7). Below the circuit is the Z-X normal form (Definition 4.3.1): one Z spider per basis vector of S, joined to the X spiders on the outputs where the vector has a 1. Change the inputs or the CNOTs and the subspace follows; Draw the Z-X normal form makes a new diagram.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 4 · CNOT circuits and parity matrices",
+    "Demos"
+   ],
+   "file": "textbook/pqs04/pqs04-subspace.json",
+   "book": "textbook/pqs04.html#sec-4-3"
+  },
+  {
    "id": "pqs04-ex01",
    "name": "4.1 Reading a parity matrix",
    "description": "Work out the parity matrix of a three-CNOT circuit by hand (PQS Exercise 4.1(a)), then check it in the Boolean View.",
@@ -3711,6 +3730,29 @@
    "exercise": {
     "number": "4.5",
     "level": 3
+   }
+  },
+  {
+   "id": "pqs04-ex06",
+   "name": "4.6 A state from a subspace",
+   "description": "Build the phase-free state of the subspace Span{110, 011} with two CNOTs, find its S⊥, and see what a CNOT does to the subspace (PQS §4.3, (4.19)).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 4 · CNOT circuits and parity matrices",
+    "Exercises"
+   ],
+   "file": "textbook/pqs04/pqs04-ex06.json",
+   "book": "textbook/pqs04.html#ex-4-6",
+   "exercise": {
+    "number": "4.6",
+    "level": 2
    }
   },
   {

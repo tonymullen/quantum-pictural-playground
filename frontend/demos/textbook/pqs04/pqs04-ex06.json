@@ -1,0 +1,201 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.6 A state from a subspace",
+ "description": "Build the phase-free state of the subspace Span{110, 011} with two CNOTs, find its S⊥, and see what a CNOT does to the subspace (PQS §4.3, (4.19)).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Yours",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "+",
+     "0",
+     "+"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.3535533905932737,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs04-ex06",
+  "chapter": "4",
+  "number": "4.6",
+  "title": "A state from a subspace",
+  "level": 2,
+  "statement": "A phase-free state is, up to a number, the sum of |x⟩ over a subspace S of 𝔽₂ⁿ (PQS Theorem 4.3.2). Take S = Span{110, 011}, the subspace of PQS Exercise 4.13 (bits q0 first).\n\n- (a) The circuit **Yours** starts in |+⟩|0⟩|+⟩. Add at most two CNOTs so that its state is ½(|000⟩ + |110⟩ + |011⟩ + |101⟩). The Boolean View beside it shows the subspace of whatever you build.\n- (b) and (c) Answer the questions below.",
+  "done": "“Yours” is the state of Span{110, 011}, with at most two CNOTs, and both questions are answered.",
+  "book": "textbook/pqs04.html#ex-4-6",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "\\frac{1}{2}(|000\\rangle + |110\\rangle + |011\\rangle + |101\\rangle)",
+    "only": [
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 2,
+    "label": "(a) “Yours” is the state of Span{110, 011}, with at most two CNOTs"
+   },
+   {
+    "kind": "choice",
+    "id": "perp",
+    "label": "(b) The parity checks",
+    "question": "S⊥ is the set of w with w·v = 0 for every v in S; its vectors are the parity checks the X-Z normal form describes (Definition 4.3.7). Which is S⊥ for S = Span{110, 011}?",
+    "options": [
+     "Span{111}",
+     "Span{101}",
+     "Span{110, 011}",
+     "Span{010}"
+    ],
+    "answer": 0,
+    "explain": "111·110 = 1 ⊕ 1 = 0 and 111·011 = 0, and S⊥ has dimension 3 − 2 = 1. So every element of S satisfies x₀ ⊕ x₁ ⊕ x₂ = 0: an even number of 1s.",
+    "why": [
+     null,
+     "101·110 = 1: 101 is not orthogonal to 110.",
+     "That is S itself. Over 𝔽₂ a vector can be orthogonal to itself (110·110 = 0), but 110·011 = 1.",
+     "010·110 = 1."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "image",
+    "label": "(c) A CNOT on the state",
+    "question": "Now add a CNOT from q0 to q1 after your circuit. By PQS (4.19), the new state is the sum over p(S), where p is the CNOT’s parity map. Which bit strings are in p(S)?",
+    "options": [
+     "000, 100, 011, 111",
+     "000, 110, 011, 101",
+     "000, 010, 111, 101",
+     "000, 100, 010, 001"
+    ],
+    "answer": 0,
+    "explain": "p(x₀, x₁, x₂) = (x₀, x₀ ⊕ x₁, x₂), so 110 ↦ 100, 011 ↦ 011 and 101 ↦ 111. A CNOT is invertible, so p(S) has as many elements as S, and it is again a subspace.",
+    "why": [
+     null,
+     "That is S itself: the CNOT does change it.",
+     "That is a CNOT from q1 to q0.",
+     "That is not a subspace: 100 ⊕ 010 = 110 is missing."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

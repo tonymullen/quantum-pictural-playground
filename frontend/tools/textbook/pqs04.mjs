@@ -15,9 +15,10 @@
  * reversed to make A. The book's box "Which way round the gates go" says so;
  * Exercise 4.2 checks the circuit against Given exactly.
  */
-import { add, NT, circuit, goalProof, rewriteProof, leaf, split, withExercise, derivedDiagram } from '../demo-kit.mjs';
+import { add, NT, circuit, diagram, goalProof, rewriteProof, leaf, split, withExercise, derivedDiagram } from '../demo-kit.mjs';
 import CircuitDocument from '../../js/editors/CircuitEditor/CircuitDocument.js';
-import { analyse } from '../../js/core/BooleanCircuit.js';
+import { analyse, subspaceOf } from '../../js/core/BooleanCircuit.js';
+import { zxNormalForm } from '../../js/editors/BooleanView/BooleanView.js';
 
 const demos = [];
 const exercises = [];
@@ -100,6 +101,28 @@ demos.push({
     const direct = circuit('A CNOT from q0 to q2', 3, cnots([[0, 2]]), ['open', 'open', 'open']);
     return split('vertical', 0.45, leaf('Circuit Editor', { docId: ins.id }),
       split('horizontal', 0.5, leaf('Boolean View', { docId: ins.id }), leaf('Boolean View', { docId: direct.id })));
+  },
+});
+
+demos.push({
+  id: 'pqs04-subspace',
+  anchor: 'sec-4-3',
+  name: '4.3 States as subspaces',
+  description: 'PQS §4.3: a phase-free state is, up to a number, the sum of |x⟩ over an 𝔽₂-linear subspace S (Theorem 4.3.2). '
+    + 'Here q0 and q1 start in |+⟩ and q2 in |0⟩, and two CNOTs follow. The Boolean View’s section “As a subspace” gives a '
+    + 'basis of S, its four elements, and S⊥ with the parity check it stands for (the X-Z normal form, Definition 4.3.7). '
+    + 'Below the circuit is the Z-X normal form (Definition 4.3.1): one Z spider per basis vector of S, joined to the X '
+    + 'spiders on the outputs where the vector has a 1. Change the inputs or the CNOTs and the subspace follows; '
+    + 'Draw the Z-X normal form makes a new diagram.',
+  features: ['boolean-view', 'boolean-subspace', 'circuit-control', 'gate-x', 'circuit-place-gates'],
+  build() {
+    const c = circuit('A phase-free state', 3, cnots([[0, 1], [1, 2]]), ['+', '+', '0']);
+    const sp = subspaceOf(c, analyse(c));
+    if (sp?.basis?.length !== 2) throw new Error('pqs04-subspace: expected a 2-dimensional subspace');
+    const nf = diagram('A phase-free state · Z-X normal form', d => zxNormalForm(d, sp.basis, 3));
+    return split('horizontal', 0.55,
+      split('vertical', 0.45, leaf('Circuit Editor', { docId: c.id }), leaf('Diagram Editor', { docId: nf.id })),
+      leaf('Boolean View', { docId: c.id }));
   },
 });
 
@@ -264,6 +287,48 @@ exercises.push({
     const c = circuit('On a line', 3, [], ['open', 'open', 'open']);
     c._undoStack = [];
     return withExercise(split('vertical', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Boolean View', { docId: c.id })));
+  },
+});
+
+// 4.6: a phase-free state for a given subspace (the subspace of PQS Exercise 4.13), its perp, and (4.19)
+exercises.push({
+  title: 'A state from a subspace',
+  level: 2,
+  summary: 'Build the phase-free state of the subspace Span{110, 011} with two CNOTs, find its S⊥, and see what a CNOT does to the subspace (PQS §4.3, (4.19)).',
+  statement: 'A phase-free state is, up to a number, the sum of |x⟩ over a subspace S of 𝔽₂ⁿ (PQS Theorem 4.3.2). Take '
+    + 'S = Span{110, 011}, the subspace of PQS Exercise 4.13 (bits q0 first).\n\n'
+    + '- (a) The circuit **Yours** starts in |+⟩|0⟩|+⟩. Add at most two CNOTs so that its state is '
+    + '½(|000⟩ + |110⟩ + |011⟩ + |101⟩). The Boolean View beside it shows the subspace of whatever you build.\n'
+    + '- (b) and (c) Answer the questions below.',
+  done: '“Yours” is the state of Span{110, 011}, with at most two CNOTs, and both questions are answered.',
+  features: ['boolean-view', 'boolean-subspace', 'circuit-control', 'circuit-place-gates', 'gate-x', 'exercise-choice'],
+  checks: [
+    { kind: 'diagram', doc: 'Yours', equals: '\\frac{1}{2}(|000\\rangle + |110\\rangle + |011\\rangle + |101\\rangle)',
+      only: ['ctrl', 'X'], maxGates: 2, label: '(a) “Yours” is the state of Span{110, 011}, with at most two CNOTs' },
+    { kind: 'choice', id: 'perp', label: '(b) The parity checks',
+      question: 'S⊥ is the set of w with w·v = 0 for every v in S; its vectors are the parity checks the X-Z normal form '
+        + 'describes (Definition 4.3.7). Which is S⊥ for S = Span{110, 011}?',
+      options: ['Span{111}', 'Span{101}', 'Span{110, 011}', 'Span{010}'],
+      answer: 0,
+      explain: '111·110 = 1 ⊕ 1 = 0 and 111·011 = 0, and S⊥ has dimension 3 − 2 = 1. So every element of S satisfies '
+        + 'x₀ ⊕ x₁ ⊕ x₂ = 0: an even number of 1s.',
+      why: [null, '101·110 = 1: 101 is not orthogonal to 110.', 'That is S itself. Over 𝔽₂ a vector can be orthogonal to '
+        + 'itself (110·110 = 0), but 110·011 = 1.', '010·110 = 1.'] },
+    { kind: 'choice', id: 'image', label: '(c) A CNOT on the state',
+      question: 'Now add a CNOT from q0 to q1 after your circuit. By PQS (4.19), the new state is the sum over p(S), where p is '
+        + 'the CNOT’s parity map. Which bit strings are in p(S)?',
+      options: ['000, 100, 011, 111', '000, 110, 011, 101', '000, 010, 111, 101', '000, 100, 010, 001'],
+      answer: 0,
+      explain: 'p(x₀, x₁, x₂) = (x₀, x₀ ⊕ x₁, x₂), so 110 ↦ 100, 011 ↦ 011 and 101 ↦ 111. A CNOT is invertible, so p(S) '
+        + 'has as many elements as S, and it is again a subspace.',
+      why: [null, 'That is S itself: the CNOT does change it.', 'That is a CNOT from q1 to q0.', 'That is not a subspace: '
+        + '100 ⊕ 010 = 110 is missing.'] },
+  ],
+  ungraded: [],
+  build() {
+    const c = circuit('Yours', 3, [], ['+', '0', '+']);
+    c._undoStack = [];
+    return withExercise(split('vertical', 0.45, leaf('Circuit Editor', { docId: c.id }), leaf('Boolean View', { docId: c.id })));
   },
 });
 

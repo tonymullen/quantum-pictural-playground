@@ -9,12 +9,19 @@
  *     matrix, by Gaussian elimination (PQS §4.1.3)
  *   · the phase polynomial φ(x), a sum of parities of the inputs (PQS §7.1)
  *   · the truth table x ↦ f(x), with each phase (PQS §10.3)
+ *   · when every input is fixed to |0⟩ or |+⟩ and the gates are CNOTs, the
+ *     phase-free state it makes as a subspace S of 𝔽₂ⁿ: a basis of S (the Z-X
+ *     normal form), its elements, and a basis of S⊥ as parity checks (the X-Z
+ *     normal form), with a button that draws the Z-X normal form (PQS §4.3)
  * Any other gate (H, a rotation, a measurement) is named, and nothing is shown.
  */
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import CircuitDocument, { subCircuit } from '../CircuitEditor/CircuitDocument.js';
-import { analyse, synthesise, parityText } from '../../core/BooleanCircuit.js';
+import { analyse, synthesise, parityText, subspaceOf } from '../../core/BooleanCircuit.js';
+import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
+import DiagramNode, { NODE_TYPES } from '../DiagramEditor/DiagramNode.js';
+import DiagramWire from '../DiagramEditor/DiagramWire.js';
 import Phase from '../../core/Phase.js';
 
 const MAX_TABLE = 6;          // truth tables are written out up to 6 qubits (64 rows)
@@ -34,6 +41,24 @@ function tex(latex, cls) {
   if (typeof katex !== 'undefined') katex.render(latex, e, { throwOnError: false, displayMode: true });
   else e.textContent = latex;
   return e;
+}
+
+/**
+ * Draw the Z-X normal form of the subspace spanned by `basis` into diagram d (PQS Def. 4.3.1):
+ * an X spider on each of the n outputs, and a Z spider for each basis vector, joined to the
+ * X spiders where the vector has a 1. Up to a number, it is the sum of |x⟩ over the span (Thm 4.3.2).
+ */
+export function zxNormalForm(d, basis, n) {
+  const node = (type, x, y, i, o) => { const m = new DiagramNode(type, x, y); m.inputs = i; m.outputs = o; d.nodes.set(m.id, m); return m; };
+  const xs = Array.from({ length: n }, (_, q) => node(NODE_TYPES.X_SPIDER, 100 + 90 * q, 200, basis.filter(v => v[q]).length, 1));
+  xs.forEach(x => { const o = node(NODE_TYPES.IDENTITY, x.x, 110, 1, 1); d.wires.push(new DiagramWire(x.id, 0, o.id, 0)); });
+  const used = xs.map(() => 0), mid = 100 + 45 * (n - 1);
+  basis.forEach((v, p) => {
+    const z = node(NODE_TYPES.Z_SPIDER, mid + (p - (basis.length - 1) / 2) * 90, 340, 0, v.filter(Boolean).length);
+    let k = 0;
+    v.forEach((b, q) => { if (b) d.wires.push(new DiagramWire(z.id, k++, xs[q].id, used[q]++)); });
+  });
+  return d;
 }
 
 export default class BooleanView {
@@ -156,6 +181,27 @@ export default class BooleanView {
       }
     }
 
+    // the state it makes, when every input is fixed (the whole circuit only: a selection's inputs are open)
+    const sp = circ === this.doc ? subspaceOf(circ, a) : null;
+    if (sp) {
+      this._section('As a subspace', 'PQS §4.3 · a phase-free state is, up to a number, the sum of |x⟩ over a subspace S of 𝔽₂ⁿ (Thm 4.3.2) · bits q0 first');
+      if (sp.why) this._note(`The inputs are fixed, so this is a state, but not a phase-free one: ${sp.why}.`);
+      else {
+        const vec = v => v.join('');
+        const lines = [`S = Span{${sp.basis.map(vec).join(', ') || '∅'}}   (dimension ${sp.basis.length}, ${2 ** sp.basis.length} element${sp.basis.length ? 's' : ''})`];
+        if (sp.elements) lines.push(`  = {${sp.elements.join(', ')}}`);
+        lines.push(`Z-X normal form: ${sp.basis.length} Z spider${sp.basis.length === 1 ? '' : 's'}, one per basis vector of S (Def. 4.3.1)`);
+        lines.push(`S⊥ = Span{${sp.perp.map(vec).join(', ') || '∅'}}: the X-Z normal form (Def. 4.3.7), whose parity checks are`);
+        for (const w of sp.perp) lines.push(`  ${parityText(w.reduce((m, v, j) => m | (v << j), 0), xs)} = 0`);
+        if (!sp.perp.length) lines.push('  none: S is all of 𝔽₂ⁿ');
+        this.bodyEl.appendChild(el('div', 'boolean-formulas', lines.join('\n')));
+        const btn = el('button', 'boolean-btn', 'Draw the Z-X normal form');
+        btn.title = 'A new diagram: a Z spider for each basis vector of S, joined to the X spider on each output where the vector has a 1 (PQS Def. 4.3.1) — equal to the state up to a number';
+        btn.addEventListener('click', () => this._drawNormalForm(sp.basis, n));
+        const row = el('div', 'boolean-actions'); row.append(btn); this.bodyEl.appendChild(row);
+      }
+    }
+
     this._section('Truth table', `PQS §10.3 · x ↦ f(x)${hasPhase ? ', and the phase φ(x)' : ''} · bits ${xs.join(' ')}`);
     if (!a.table || n > MAX_TABLE) this._note(`${n} qubits: ${1 << n} rows — written out up to ${MAX_TABLE} qubits`);
     else this._truthTable(a.table, n, hasPhase);
@@ -204,6 +250,14 @@ export default class BooleanView {
     c._edit(() => { c.columns = s.columns; });
     c._undoStack = [];
     window.dispatchEvent(new CustomEvent('qpp:open-view', { detail: { type: 'Circuit Editor', docId: c.id, owner: this } }));
+  }
+
+  /** The Z-X normal form of S, as a new diagram opened beside this panel. */
+  _drawNormalForm(basis, n) {
+    const d = DocumentStore.add(new DiagramDocument(`${this.doc.name} · Z-X normal form`));
+    zxNormalForm(d, basis, n);
+    d.commit();
+    window.dispatchEvent(new CustomEvent('qpp:open-view', { detail: { type: 'Diagram Editor', docId: d.id, owner: this } }));
   }
 
   onResize() {}

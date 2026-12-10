@@ -261,6 +261,7 @@ const RAW = [
   ['boolean', 'boolean-parity', 'Parity matrix', 'A CNOT (affine) circuit’s parity matrix over 𝔽₂, f(x) = A x ⊕ b (PQS §4.1)'],
   ['boolean', 'boolean-phase-polynomial', 'Phase polynomial', 'φ(x) as a sum of parities of the inputs (PQS §7.1)'],
   ['boolean', 'boolean-truth-table', 'Truth table', 'x ↦ f(x) and the phase, for any classical circuit, Toffolis too (PQS §10.3)'],
+  ['boolean', 'boolean-subspace', 'As a subspace', 'A phase-free state’s subspace S of 𝔽₂ⁿ, S⊥ as parity checks, and its Z-X normal form drawn (PQS §4.3)'],
   ['boolean', 'boolean-synthesise', 'Synthesise as CNOTs', 'A new CNOT circuit with the same parity matrix, by Gaussian elimination (PQS §4.1.3)'],
   ['optimiser', 'optimiser-view', 'Optimiser', 'Simplify a circuit as a ZX-diagram and extract a new one; gate and T counts before and after (PQS §3.4, ch. 5)'],
   ['optimiser', 'optimiser-level', 'Simplification level', 'Spider fusion only, or Clifford simplification (local complementation, pivoting; PQS §5.2)'],

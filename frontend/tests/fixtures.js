@@ -31,11 +31,12 @@ import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.j
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
 import { ruleById } from '../js/core/RuleBook.js';
-import { analyse as booleanOf, synthesise as synthCNOT } from '../js/core/BooleanCircuit.js';
+import { analyse as booleanOf, synthesise as synthCNOT, subspaceOf } from '../js/core/BooleanCircuit.js';
 import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
 import * as Stab from '../js/core/Stabiliser.js';
 import { gflow, asGraph } from '../js/core/Pattern.js';
 import { PATTERN_EXAMPLES } from '../js/editors/PatternEditor/PatternEditor.js';
+import { zxNormalForm } from '../js/editors/BooleanView/BooleanView.js';
 import { circuitFromGraph } from '../js/core/ZXOptimise.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
@@ -2234,6 +2235,28 @@ log('\n=== M1o: Graph-like rewrites: local complementation, pivoting, gadget fus
     const states = [...d.nodes.values()].filter(n => n.type === NT.Z_SPIDER);
     assert(res.ok && states.length === 2 && states.every(n => n.outputs === 1 && n.inputs === 0), `A Z(0) state copies through an X spider with two wired legs: two states, one per leg (${states.length})`);
   }
+}
+
+log('\n=== M1p: Phase-free states as subspaces of 𝔽₂ⁿ (PQS §4.3) ===');
+{
+  const g = gate => ({ gate });
+  const C3 = (ins, cols) => ({ nQubits: 3, inputs: ins, outputs: ['open', 'open', 'open'], columns: cols });
+  // |+⟩|+⟩|0⟩, CNOT 0→1, CNOT 1→2: (x₀, x₀⊕x₁, x₀⊕x₁) — S = {000, 011, 100, 111}
+  const c = C3(['+', '+', '0'], [[g('ctrl'), g('X'), null], [null, g('ctrl'), g('X')]]);
+  const sp = subspaceOf(c, booleanOf(c));
+  assert(JSON.stringify(sp.elements) === '["000","011","100","111"]' && sp.basis.length === 2, `A CNOT circuit on |+⟩|+⟩|0⟩: S has the four strings it should (${sp.elements})`);
+  assert(JSON.stringify(sp.perp) === '[[0,1,1]]', 'S⊥ = Span{011}: one parity check, x₁ ⊕ x₂ = 0');
+  // the state really is the uniform superposition over S, and so is the Z-X normal form, up to a number
+  const uniform = els => { const T = Tensor.zeros(8, 1); for (const e of els) T.set(parseInt(e, 2), 0, [1, 0]); return T; };
+  const want = uniform(sp.elements);
+  assert(Tensor.equalUpToPhase(circuitTensor(c), want).equal, 'The circuit’s state is the sum of |x⟩ over S, up to a number (Thm 4.3.2)');
+  const nf = zxNormalForm(new DiagramDocument('nf'), sp.basis, 3);
+  assert(Tensor.equalUpToPhase(evaluateDiagram(nf.toIR()).tensor, want).equal, 'The Z-X normal form drawn from S’s basis is the same state up to a number (Def. 4.3.1)');
+  assert(/π phase/.test(subspaceOf(C3(['1', '+', '0'], []), booleanOf(C3(['1', '+', '0'], []))).why), 'A |1⟩ input: a state, but not phase-free, and it says why');
+  assert(subspaceOf(C3(['open', '+', '0'], []), booleanOf(C3(['open', '+', '0'], []))) === null, 'An open input: a map, so no subspace');
+  const ghz = C3(['+', '0', '0'], [[g('ctrl'), g('X'), null], [g('ctrl'), null, g('X')]]);
+  const sg = subspaceOf(ghz, booleanOf(ghz));
+  assert(JSON.stringify(sg.basis) === '[[1,1,1]]' && sg.perp.length === 2, 'GHZ: S = Span{111}, and S⊥ has two vectors (PQS’s example in §4.3.2)');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
