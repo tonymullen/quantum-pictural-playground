@@ -468,6 +468,47 @@ exercises.push({
   },
 });
 
+// 6.9: which gates are in level 3
+exercises.push({
+  title: 'Level 3 or not',
+  level: 2,
+  summary: 'Find which gates are in level 3 of the Clifford hierarchy, sending every Pauli to a Clifford (PQS Def. 6.5.1).',
+  statement: 'A unitary is in level 3 of the Clifford hierarchy when conjugating any Pauli string by it gives a Clifford '
+    + '(PQS Definition 6.5.1). For a circuit that is not Clifford, the Stabiliser View says whether it is in level 3.\n\n'
+    + '- (a) The circuit **Try it** has a T gate. Change it to each gate in the question below in turn (a controlled gate is a '
+    + 'control dot on q0 and the gate on q1, in the same step; Z(π/8) is a Z(θ) gate with θ = π/8), read the view, and tick '
+    + 'the ones in level 3.\n'
+    + '- (b) Answer the second question.',
+  done: 'Both questions are answered.',
+  features: ['stabiliser-view', 'stabiliser-hierarchy', 'gate-t', 'gate-z-phase', 'circuit-control', 'exercise-choice'],
+  checks: [
+    { kind: 'choice', id: 'which', label: '(a) Which are in level 3',
+      question: 'Which of these are in level 3? Tick all that are.',
+      options: ['T', 'Z(π/8)', 'Controlled-S', 'Controlled-T', 'Toffoli (on three qubits)'],
+      answer: [0, 2, 4],
+      explain: 'T, controlled-S and the Toffoli are in level 3. Z(π/8) = Z(2π/2⁴) is in level 4 (PQS §6.5), and controlled-T is not in level 3 either: '
+        + 'conjugating an X on its control by it leaves a controlled phase that is not Clifford.',
+      why: [null, 'Z(π/8) = Z(2π/2⁴), and PQS puts Z(2π/2ᵏ) in level k.', null, 'Try it: conjugate X on the control by it.', null] },
+    { kind: 'choice', id: 'why', label: '(b) Why check only X and Z',
+      question: 'The view only checks where X_q and Z_q go, not every Pauli string. Why is that enough?',
+      options: [
+        'Every Pauli string is a product of X’s and Z’s times a phase, U(PQ)U† = (UPU†)(UQU†), and a product of Cliffords is a Clifford',
+        'Level 3 is closed under products',
+        'Every Pauli string is either an X or a Z',
+        'It is not enough; the view only gives an estimate',
+      ],
+      answer: 0,
+      explain: 'Conjugation respects products, and the Cliffords form a group, so if each U X_q U† and U Z_q U† is Clifford, so is U P U† for every Pauli string P. Phases do not matter.',
+      why: [null, 'Level 3 is not closed under products: T H T is not in it, though T and H are.', 'Y = iXZ, and a string has a Pauli on each qubit.', 'The check is exact, up to rounding.'] },
+  ],
+  ungraded: [],
+  build() {
+    const c = circuit('Try it', 3, [[0, 0, 'T']], open(3));
+    c._undoStack = [];
+    return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+  },
+});
+
 export default {
   number: 6,
   prefix: 'pqs',

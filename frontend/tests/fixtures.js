@@ -2050,6 +2050,20 @@ log('\n=== M1k: The inputs |±i⟩ and the magic state |T⟩ (PQS §3.3.1, §6.5
   DocumentStore.clear();
 }
 
+log('\n=== M1l: The Clifford hierarchy, level 3 (PQS Def. 6.5.1) ===');
+{
+  const c = (n, cols) => ({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols });
+  const L3 = x => Stab.levelThree(x).level3;
+  assert(L3(c(1, [[{ gate: 'T' }]])) && L3(c(3, [[{ gate: 'ctrl' }, { gate: 'ctrl' }, { gate: 'X' }]])) && L3(c(2, [[{ gate: 'ctrl' }, { gate: 'S' }]])),
+    'T, the Toffoli and controlled-S are in level 3');
+  assert(L3(c(1, [[{ gate: 'H' }]])) && L3(c(1, [[{ gate: 'H' }], [{ gate: 'T' }]])), 'A Clifford is in level 3 too, and so is T after a Clifford');
+  const z8 = Stab.levelThree(c(1, [[{ gate: 'P', param: 'π/8' }]]));
+  assert(z8.level3 === false && z8.witness === 'X0', 'Z(π/8) is not in level 3 (it is in level 4): X is the witness');
+  assert(!L3(c(2, [[{ gate: 'ctrl' }, { gate: 'T' }]])) && !L3(c(1, [[{ gate: 'RY', param: 'π/3' }]])), 'Controlled-T and Ry(π/3) are not in level 3');
+  assert(!L3(c(1, [[{ gate: 'T' }], [{ gate: 'H' }], [{ gate: 'T' }]])), 'T H T is not, although T and H are: level 3 is not closed under products');
+  assert(/limited/.test(Stab.levelThree(c(5, [[{ gate: 'T' }]])).why) && /measures/.test(Stab.levelThree(c(1, [[{ gate: 'measure' }]])).why), 'Too many qubits, or a measurement: said why');
+}
+
 log('\n=== M1j: Grading a measurement pattern (the pattern check) ===');
 {
   DocumentStore.clear();

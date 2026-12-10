@@ -4207,6 +4207,29 @@
    }
   },
   {
+   "id": "pqs06-ex09",
+   "name": "6.9 Level 3 or not",
+   "description": "Find which gates are in level 3 of the Clifford hierarchy, sending every Pauli to a Clifford (PQS Def. 6.5.1).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex09.json",
+   "book": "textbook/pqs06.html#ex-6-9",
+   "exercise": {
+    "number": "6.9",
+    "level": 2
+   }
+  },
+  {
    "id": "pqs07-tour",
    "name": "7.0 Phase polynomials and the Optimiser",
    "description": "PQS §7.1.1: a circuit of CNOTs and Z-phase gates sends each basis state |x⟩ to e^{iφ(x)}|Ax⟩. Here it is PQS’s circuit (7.4), with every phase a T. The Boolean View reads off its parity matrix A and its phase polynomial φ, a sum of phases on parities of the inputs. Two of the four T gates sit on the same parity, x₁ ⊕ x₂, so they fold into one π/2. The Optimiser, below, simplifies the circuit as a ZX-diagram and counts the T gates before and after.",

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-2253",
+   "id": "doc-2255",
    "data": {
     "name": "Snake step",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": "proof-347",
     "nodes": [
      {
-      "id": "node-10669",
+      "id": "node-10678",
       "typeKey": "cap",
       "x": 100,
       "y": 110,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10670",
+      "id": "node-10679",
       "typeKey": "cup",
       "x": 160,
       "y": 210,
@@ -46,9 +46,9 @@
     "wires": [
      {
       "id": "wire-7593",
-      "fromNodeId": "node-10670",
+      "fromNodeId": "node-10679",
       "fromPort": 0,
-      "toNodeId": "node-10669",
+      "toNodeId": "node-10678",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -57,7 +57,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2254",
+   "id": "doc-2256",
    "data": {
     "name": "Snake step",
     "tensorOrder": "big-endian",
@@ -66,7 +66,7 @@
     "ownerProof": "proof-347",
     "nodes": [
      {
-      "id": "node-10671",
+      "id": "node-10680",
       "typeKey": "identity",
       "x": 130,
       "y": 160,
@@ -82,7 +82,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2255",
+   "id": "doc-2257",
    "data": {
     "name": "A box through a snake step",
     "tensorOrder": "big-endian",
@@ -91,7 +91,7 @@
     "ownerProof": "proof-348",
     "nodes": [
      {
-      "id": "node-10672",
+      "id": "node-10681",
       "typeKey": "morphism",
       "x": 88,
       "y": 210,
@@ -102,7 +102,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10673",
+      "id": "node-10682",
       "typeKey": "cap",
       "x": 100,
       "y": 110,
@@ -113,7 +113,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10674",
+      "id": "node-10683",
       "typeKey": "cup",
       "x": 160,
       "y": 280,
@@ -127,17 +127,17 @@
     "wires": [
      {
       "id": "wire-7594",
-      "fromNodeId": "node-10672",
+      "fromNodeId": "node-10681",
       "fromPort": 0,
-      "toNodeId": "node-10673",
+      "toNodeId": "node-10682",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
       "id": "wire-7595",
-      "fromNodeId": "node-10674",
+      "fromNodeId": "node-10683",
       "fromPort": 0,
-      "toNodeId": "node-10673",
+      "toNodeId": "node-10682",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -146,7 +146,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2256",
+   "id": "doc-2258",
    "data": {
     "name": "A box through a snake step",
     "tensorOrder": "big-endian",
@@ -155,7 +155,7 @@
     "ownerProof": "proof-348",
     "nodes": [
      {
-      "id": "node-10675",
+      "id": "node-10684",
       "typeKey": "morphism",
       "x": 130,
       "y": 190,
@@ -177,13 +177,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2253",
+      "diagram": "doc-2255",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2254",
+      "diagram": "doc-2256",
       "relation": "=",
       "note": "snake equation",
       "source": null
@@ -199,13 +199,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2255",
+      "diagram": "doc-2257",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2256",
+      "diagram": "doc-2258",
       "relation": "=",
       "note": "yank the wire straight",
       "source": null
@@ -231,7 +231,7 @@
     "type": "leaf",
     "editorType": "Dirac Formula Editor",
     "state": {
-     "docId": "doc-2253"
+     "docId": "doc-2255"
     }
    }
   ]

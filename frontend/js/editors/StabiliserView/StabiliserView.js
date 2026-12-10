@@ -9,12 +9,14 @@
  *     U Z_q U† (PQS §6.4); and a Pauli string pushed through it, U P U†
  *   · folded away, “As bit strings”: Paulis as PQS's (z⃗ | x⃗) and the circuit
  *     as its symplectic matrix over 𝔽₂, checked to be symplectic (PQS §6.4.3–6.4.4)
- * A gate that is not Clifford (T, a rotation, a Toffoli, a measurement) is named.
+ * A gate that is not Clifford (T, a rotation, a Toffoli, a measurement) is named,
+ * and a unitary that is not Clifford is checked for level 3 of the Clifford
+ * hierarchy: does it send every Pauli to a Clifford (PQS §6.5)?
  */
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subCircuit } from '../CircuitEditor/CircuitDocument.js';
-import { tableauOf, stabilisersOf, push, parsePauli, pauliText, bitText, symplecticOf, isSymplectic } from '../../core/Stabiliser.js';
+import { tableauOf, stabilisersOf, push, parsePauli, pauliText, bitText, symplecticOf, isSymplectic, levelThree } from '../../core/Stabiliser.js';
 
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
 const sub = k => String(k).split('').map(d => SUBS[d]).join('');
@@ -89,7 +91,17 @@ export default class StabiliserView {
     this.wholeBtn.hidden = !this.cells;
     this.wholeBtn.textContent = this.cells && this.whole ? 'Selection' : 'Whole circuit';
     const tab = tableauOf(circ);
-    if (tab.why) { this._note(`Not a Clifford circuit: ${tab.why}. The Stabiliser View reads circuits of H, S, S†, Paulis, CNOT, CZ, CY and swaps (with anti-controls).`); return; }
+    if (tab.why) {
+      this._note(`Not a Clifford circuit: ${tab.why}. The Stabiliser View reads circuits of H, S, S†, Paulis, CNOT, CZ, CY and swaps (with anti-controls).`);
+      const h = levelThree(circ);
+      if (h.why) return;
+      this._section('Clifford hierarchy', 'PQS §6.5 · level 1 the Paulis, level 2 the Cliffords; level k sends every Pauli into level k − 1');
+      const w = h.witness && `${h.witness[0]}${sub(qubits[Number(h.witness.slice(1))])}`;
+      this._note(h.level3
+        ? `It is in level 3: conjugating any Pauli string by it gives a Clifford. So it can be applied by gate teleportation with a Clifford correction.`
+        : `It is not in level 3: conjugating ${w} by it does not give a Clifford.`);
+      return;
+    }
     const order = el('div', 'stabiliser-dim', `Pauli strings are written qubit by qubit: ${qubits.map(q => `q${q}`).join(' ')}`);
 
     // a state: every input fixed (and not a selection: that is a map)

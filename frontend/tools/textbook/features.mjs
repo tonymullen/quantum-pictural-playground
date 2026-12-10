@@ -265,6 +265,7 @@ const RAW = [
   ['stabiliser', 'stabiliser-state', 'Stabilisers of a state', 'The generators of the state a Clifford circuit makes from fixed inputs, and row-reduced (PQS §6.1, §6.3)'],
   ['stabiliser', 'stabiliser-tableau', 'Clifford tableau', 'Where a Clifford circuit sends each X and Z under conjugation (PQS §6.4)'],
   ['stabiliser', 'stabiliser-push', 'Push a Pauli through', 'U P U† for a Pauli string you type (PQS §6.1.1)'],
+  ['stabiliser', 'stabiliser-hierarchy', 'Clifford hierarchy, level 3', 'For a unitary that is not Clifford: does it send every Pauli to a Clifford (PQS Def. 6.5.1)?'],
   ['stabiliser', 'stabiliser-bits', 'As bit strings', 'Paulis as (z⃗ | x⃗) and a Clifford as its symplectic matrix over 𝔽₂, checked symplectic (PQS §6.4.3–6.4.4)'],
   ['pattern', 'pattern-editor', 'Pattern Editor', 'Measurement patterns: an open graph, measured in the XY plane (PQS ch. 9)'],
   ['pattern', 'pattern-gflow', 'gflow and measurement order', 'Whether a pattern is deterministic, and the rounds it measures in (PQS §9.2)'],

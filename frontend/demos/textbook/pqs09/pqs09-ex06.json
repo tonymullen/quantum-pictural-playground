@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-387",
+   "id": "circ-389",
    "data": {
     "name": "Target",
     "nQubits": 1,
@@ -44,16 +44,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2217",
+   "id": "doc-2219",
    "data": {
     "name": "Target · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-387",
+    "derivedFrom": "circ-389",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10561",
+      "id": "node-10570",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -64,7 +64,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10562",
+      "id": "node-10571",
       "typeKey": "x-spider",
       "x": 120,
       "y": 360,
@@ -78,9 +78,9 @@
     "wires": [
      {
       "id": "wire-7540",
-      "fromNodeId": "node-10561",
+      "fromNodeId": "node-10570",
       "fromPort": 0,
-      "toNodeId": "node-10562",
+      "toNodeId": "node-10571",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -117,7 +117,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-387"
+       "docId": "circ-389"
       }
      }
     ]

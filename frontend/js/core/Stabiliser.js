@@ -17,10 +17,15 @@
  *   symplecticOf(tableau)  → Ŝ(U), the 2n×2n matrix over 𝔽₂ (PQS §6.4.4): its
  *                            columns the bit strings of U Z_q U† then U X_q U†
  *   isSymplectic(M)        → Mᵀ Ω M = Ω over 𝔽₂ (Def. 6.4.6, (6.22))
+ *   levelThree(circ)       → is a (non-Clifford) circuit in level 3 of the Clifford
+ *                            hierarchy, U P U† Clifford for every Pauli P (PQS Def. 6.5.1)?
+ *                            { level3: bool, witness? } | { why }   (numerically, ≤ 4 qubits)
  *
  * Qubit q is the circuit's q-th wire; Pauli strings are written q0 first.
  */
-import { analyzeColumn, MEASURE } from './CircuitGates.js';
+import { analyzeColumn, MEASURE, circuitTensor } from './CircuitGates.js';
+import Tensor from './Tensor.js';
+import C from './Complex.js';
 
 /* ---------------- Paulis ---------------- */
 
@@ -92,6 +97,69 @@ export function isSymplectic(M) {
     if (omega(col(a), col(b)) !== want) return false;
   }
   return true;
+}
+
+/* ---------------- The Clifford hierarchy (PQS §6.5) ---------------- */
+
+const HIER_MAX = 4;
+
+/** The 2ⁿ × 2ⁿ matrix of X_q or Z_q on n qubits (q0 the most significant bit). */
+function pauliMatrix(n, q, kind) {
+  const N = 1 << n, M = Tensor.zeros(N, N), bit = 1 << (n - 1 - q);
+  for (let r = 0; r < N; r++) {
+    if (kind === 'X') M.set(r ^ bit, r, C.ONE);
+    else M.set(r, r, (r & bit) ? C.real(-1) : C.ONE);
+  }
+  return M;
+}
+
+/** Is W a non-zero number times a Pauli string? (A monomial matrix W[r ⊕ x][r] = c (−1)^{z·r}.) */
+function isPauliTimesNumber(W) {
+  const N = W.rows, tol = 1e-8;
+  let x = -1;
+  for (let r = 0; r < N; r++) if (C.abs(W.get(r, 0)) > tol) { x = r; break; }
+  if (x < 0) return false;
+  const c = W.get(x, 0), mag = C.abs(c);
+  for (let col = 0; col < N; col++) {
+    for (let r = 0; r < N; r++) {
+      const v = W.get(r, col);
+      if (r !== (col ^ x)) { if (C.abs(v) > tol) return false; continue; }
+      const ratio = C.div(v, c);                       // must be ±1
+      if (Math.abs(Math.abs(ratio[0]) - 1) > tol || Math.abs(ratio[1]) > tol || Math.abs(C.abs(v) - mag) > tol) return false;
+    }
+  }
+  // the signs must be a character r ↦ (−1)^{z·r}: multiplicative over ⊕
+  const sign = col => Math.sign(C.div(W.get(col ^ x, col), c)[0]);
+  for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) if (sign(a ^ b) !== sign(a) * sign(b)) return false;
+  return true;
+}
+
+/** Is V Clifford: does it send each X_q and Z_q to a Pauli string, up to a number? */
+function isCliffordMatrix(V, n) {
+  const Vd = Tensor.dagger(V);
+  for (let q = 0; q < n; q++) for (const k of ['X', 'Z']) {
+    if (!isPauliTimesNumber(Tensor.mul(V, Tensor.mul(pauliMatrix(n, q, k), Vd)))) return false;
+  }
+  return true;
+}
+
+/**
+ * Level 3 of the Clifford hierarchy (PQS Def. 6.5.1): U P U† is Clifford for every Pauli string P. It is
+ * enough to check the X_q and Z_q, since U (PQ) U† = (U P U†)(U Q U†) and Cliffords are closed under products.
+ * The circuit's gates are read as a map (its inputs and outputs left open).
+ */
+export function levelThree(circ) {
+  const n = circ.nQubits;
+  if (n > HIER_MAX) return { why: `checking the hierarchy is limited to ${HIER_MAX} qubits` };
+  if (circ.columns.some(col => analyzeColumn(col || []).measures.length)) return { why: 'it measures a qubit, so it is not a unitary' };
+  const U = circuitTensor({ ...circ, inputs: Array(n).fill('open'), outputs: Array(n).fill('open') });
+  if (!U) return { why: 'it has a gate without numbers (a symbolic phase)' };
+  const Ud = Tensor.dagger(U);
+  for (let q = 0; q < n; q++) for (const k of ['X', 'Z']) {
+    const V = Tensor.mul(U, Tensor.mul(pauliMatrix(n, q, k), Ud));
+    if (!isCliffordMatrix(V, n)) return { level3: false, witness: `${k}${q}` };
+  }
+  return { level3: true };
 }
 
 /* ---------------- Clifford gates on Paulis (conjugation P ↦ U P U†) ---------------- */
