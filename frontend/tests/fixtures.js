@@ -1919,6 +1919,23 @@ log('\n=== M1g: Optimiser — simplify as a ZX-diagram, extract a circuit (PQS �
   }
   assert(same === all, `40 random Clifford+T circuits (with CNOT, CZ, controlled T, Toffoli): every extracted circuit is the same map up to a global phase (${same}/${all})`);
   assert(after < before && ta <= tb, `…and smaller: ${before} gates → ${after}; non-Clifford phases ${tb} → ${ta} (never more)`);
+  // Extraction's Gauss–Jordan step must leave input spiders' rows alone (a plain wire to an input is not in the matrix):
+  // with seed 7, circuit 280 was refused ("no gflow") before that was fixed
+  seed = 7; let refused = 0, wrong = 0;
+  for (let trial = 0; trial < 300; trial++) {
+    const n = 2 + rnd(3), cols = [];
+    for (let t = 0; t < 4 + rnd(18); t++) {
+      const c = Array(n).fill(null), k = rnd(6), q = rnd(n), r = (q + 1 + rnd(n - 1)) % n;
+      if (k < 3) c[q] = g(G1[rnd(G1.length)]);
+      else if (k === 3) { c[r] = g(rnd(4) ? 'ctrl' : 'actrl'); c[q] = g('X'); }
+      else if (k === 4) { c[r] = g('ctrl'); c[q] = g(rnd(2) ? 'Z' : 'T'); }
+      else { const s = [0, 1, 2, 3].slice(0, n).find(x => x !== q && x !== r); if (s !== undefined) { c[r] = g('ctrl'); c[s] = g('ctrl'); c[q] = g('X'); } else c[q] = g('H'); }
+      cols.push(c);
+    }
+    const circ = C2(n, cols), res = zxOptimise(circ);
+    if (res.why) refused++; else if (!sameMap(circ, C2(n, gatesToColumns(res.gates, n)))) wrong++;
+  }
+  assert(!refused && !wrong, `300 more random circuits: none refused, none wrong (refused ${refused}, wrong ${wrong})`);
   // what it reads
   const tof = zxOptimise(C2(3, [[g('ctrl'), g('ctrl'), g('X')]]));
   assert(tof.before.t === 7, 'A Toffoli is read as Clifford+T with seven T gates');

@@ -279,13 +279,15 @@ function extract(g, ins, outs) {
       for (let k = 0; k < cols.length; k++) if (M[c][k]) { M[t][k] ^= 1; g.toggle(front[t], cols[k]); }
       rev.push({ g: 'CNOT', c: t, t: c });
     };
+    // only rows of frontier spiders that are not inputs' take part (FIX: an input's spider has a plain wire to its input, which a row operation cannot copy)
+    const rows = front.map((v, i) => i).filter(i => !inSpider.has(front[i]));
     let r = 0;
-    for (let k = 0; k < cols.length && r < n; k++) {
+    for (let k = 0; k < cols.length && r < rows.length; k++) {
       let p = -1;
-      for (let i = r; i < n; i++) if (M[i][k]) { p = i; break; }
+      for (let j = r; j < rows.length; j++) if (M[rows[j]][k]) { p = j; break; }
       if (p < 0) continue;
-      if (p !== r) rowAdd(r, p);
-      for (let i = 0; i < n; i++) if (i !== r && M[i][k]) rowAdd(i, r);
+      if (p !== r) rowAdd(rows[r], rows[p]);
+      for (const i of rows) if (i !== rows[r] && M[i][k]) rowAdd(i, rows[r]);
       r++;
     }
     if (!move()) return { why: 'the simplified diagram has no circuit to extract (no gflow)' };
