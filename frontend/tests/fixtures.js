@@ -2132,6 +2132,26 @@ log('\n=== M1j: Grading a measurement pattern (the pattern check) ===');
   DocumentStore.clear();
 }
 
+log('\n=== M1n: Grading measurement outcomes (the outcomes check, PQS §5.4.2) ===');
+{
+  DocumentStore.clear();
+  const mk = (name, cols, ins) => { const c = DocumentStore.add(new CircuitDocument(name, 3)); c._edit(() => { c.columns = cols; }); ins.forEach((s, q) => c.setInput(q, s)); return c; };
+  const g = (gate, param) => (param ? { gate, param } : { gate });
+  mk('Even', [[g('H'), g('H'), null], [g('ctrl'), null, g('X')], [null, g('ctrl'), g('X')]], ['0', '0', '0']);
+  mk('GHZ', [[g('H'), null, null], [g('ctrl'), g('X'), null], [g('ctrl'), null, g('X')]], ['0', '0', '0']);
+  mk('Magic', [], ['0', '0', 'T']);
+  const grade = c => gradeExercise([c], { store: DocumentStore, formulas: [], answers: {} }).results[0];
+  const EVEN = ['000', '011', '101', '110'];
+  assert(grade({ kind: 'outcomes', doc: 'Even', support: EVEN }).ok, 'H, H and two CNOTs onto q2: the outcomes are exactly the even-parity strings');
+  const ghz = grade({ kind: 'outcomes', doc: 'GHZ', support: EVEN });
+  assert(!ghz.ok && /111/.test(ghz.detail), 'GHZ instead: it can give 111, and the feedback names it');
+  assert(grade({ kind: 'outcomes', doc: 'GHZ', count: 2 }).ok && /4 are wanted/.test(grade({ kind: 'outcomes', doc: 'GHZ', count: 4 }).detail), 'count: GHZ has 2 outcomes');
+  assert(grade({ kind: 'outcomes', doc: 'Even', marginal: [0.5, 0.5, 0.5] }).ok && !grade({ kind: 'outcomes', doc: 'Even', marginal: [null, null, 0] }).ok, 'marginal: each qubit of Even gives 1 half the time');
+  assert(/not a stabiliser state/.test(grade({ kind: 'outcomes', doc: 'Magic', count: 1 }).detail), 'A |T⟩ input: its outcomes cannot be read off, and it says why');
+  assert(/does not allow/.test(grade({ kind: 'outcomes', doc: 'Even', support: EVEN, only: ['H'] }).detail), 'only: the gate rules apply too');
+  DocumentStore.clear();
+}
+
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
 {
   // The dephasing dilation: a CNOT onto an environment in |0⟩, which is discarded

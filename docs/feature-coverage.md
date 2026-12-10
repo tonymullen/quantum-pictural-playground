@@ -184,8 +184,8 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Circuit view direction** (`circuit-orientation`) | — | — |  |
 | **Circuit ⊗ order** (`circuit-tensor-order`) | Ch 3 | 3 | 1: Ex 3.6 A circuit is a diagram |
 | **Circuit → diagram** (`circuit-show-diagram`) | Ch 6 | 6, 7, 8, 9, 11, 12, S6 | 17: 6.0 The doubled picture (demo); Ex 6.10 Teleportation in detail; 7.0 Measuring in the Playground (demo); 7.2 Backaction, collapse and protocols (demo); … |
-| **Place and move gates** (`circuit-place-gates`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 56: Ex 3.6 A circuit is a diagram; Ex 5.8 Logic gates as linear maps; Ex 6.6 A bit-flip channel; Ex 6.7 Purifying a mixed state; … |
-| **Controls** (`circuit-control`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 12, 13, S4, S5, S6, S7, S9 | 65: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.8 Logic gates as linear maps; … |
+| **Place and move gates** (`circuit-place-gates`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 57: Ex 3.6 A circuit is a diagram; Ex 5.8 Logic gates as linear maps; Ex 6.6 A bit-flip channel; Ex 6.7 Purifying a mixed state; … |
+| **Controls** (`circuit-control`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 12, 13, S4, S5, S6, S7, S9 | 66: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.8 Logic gates as linear maps; … |
 | **Swap** (`circuit-swap`) | Ch S7 | S7 | 2: 7.3 The quantum Fourier transform (demo); Ex S7.5 The quantum Fourier transform |
 | **Measure** (`circuit-measure`) | Ch 6 | 6, 7, 8, 9, 10, 11, 12, 13, S6 | 40: 6.0 The doubled picture (demo); 6.6 Non-deterministic processes (demo); Ex 6.2 The Born rule from doubling; Ex 6.10 Teleportation in detail; … |
 | **Classical control** (`circuit-classical-control`) | Ch 6 | 6, 7, 8, 9, 10, 12, 13, S6 | 17: Ex 6.10 Teleportation in detail; 7.2 Backaction, collapse and protocols (demo); Ex 7.5 Entanglement swapping; Ex 7.8 Gate teleportation; … |
@@ -204,8 +204,8 @@ These need other materials: the software tour, a help page or a short video, or 
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **H gate** (`gate-h`) | Ch 3 | 3, 5, 7, 9, 10, 11, 12, 13, S5, S6, S7 | 43: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); 7.1 ONB measurements (demo); … |
-| **X gate** (`gate-x`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7 | 43: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.8 Logic gates as linear maps; … |
+| **H gate** (`gate-h`) | Ch 3 | 3, 5, 7, 9, 10, 11, 12, 13, S5, S6, S7 | 44: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); 7.1 ONB measurements (demo); … |
+| **X gate** (`gate-x`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7 | 44: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.8 Logic gates as linear maps; … |
 | **Y gate** (`gate-y`) | Ch 11 | 11, S6 | 2: Ex 11.2 Mermin’s operators; 6.3 The Paulis’ tableaux (demo) |
 | **Z gate** (`gate-z`) | Ch 6 | 6, 7, 8, 9, 10, 12, S5, S6 | 20: 6.3 Kraus, Stinespring and mixing (demo); Ex 6.10 Teleportation in detail; Ex 7.5 Entanglement swapping; Ex 7.8 Gate teleportation; … |
 | **S and S† gates** (`gate-s`) | Ch 7 | 7, 9, 11, 13, S5, S6, S7 | 17: 7.4 Tomography (demo); Ex 7.10 State tomography; 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; … |
@@ -357,12 +357,12 @@ These need other materials: the software tour, a help page or a short video, or 
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Stabiliser View** (`stabiliser-view`) | Ch S5 | S5, S6 | 13: 5.3 Weak and strong simulation (demo); 6.0 Stabilisers and tableaux (demo); 6.2 A graph state (demo); 6.3 The Paulis’ tableaux (demo); … |
-| **Stabilisers of a state** (`stabiliser-state`) | Ch S5 | S5, S6 | 7: 5.3 Weak and strong simulation (demo); 6.0 Stabilisers and tableaux (demo); 6.2 A graph state (demo); 6.5 The inputs |±i⟩ and |T⟩ (demo); … |
+| **Stabiliser View** (`stabiliser-view`) | Ch S5 | S5, S6 | 14: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes; 6.0 Stabilisers and tableaux (demo); 6.2 A graph state (demo); … |
+| **Stabilisers of a state** (`stabiliser-state`) | Ch S5 | S5, S6 | 8: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes; 6.0 Stabilisers and tableaux (demo); 6.2 A graph state (demo); … |
 | **Clifford tableau** (`stabiliser-tableau`) | Ch S6 | S6 | 5: 6.0 Stabilisers and tableaux (demo); 6.3 The Paulis’ tableaux (demo); Ex S6.5 Pushing a Pauli through; Ex S6.6 Same tableau, same Clifford; … |
 | **Push a Pauli through** (`stabiliser-push`) | Ch S6 | S6 | 3: 6.0 Stabilisers and tableaux (demo); 6.4 Bit strings and a symplectic matrix (demo); Ex S6.5 Pushing a Pauli through |
 | **Clifford hierarchy, level 3** (`stabiliser-hierarchy`) | Ch S6 | S6 | 1: Ex S6.9 Level 3 or not |
-| **Measuring every qubit** (`stabiliser-sample`) | Ch S5 | S5 | 1: 5.3 Weak and strong simulation (demo) |
+| **Measuring every qubit** (`stabiliser-sample`) | Ch S5 | S5 | 2: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes |
 | **As bit strings** (`stabiliser-bits`) | Ch S6 | S6 | 2: 6.4 Bit strings and a symplectic matrix (demo); Ex S6.7 Cliffords as matrices of bits |
 
 ### Pattern Editor
@@ -402,14 +402,14 @@ These need other materials: the software tour, a help page or a short video, or 
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Exercise statement** (`exercise-statement`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 143: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
+| **Exercise statement** (`exercise-statement`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 144: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
 | **Submit and feedback** (`exercise-submit`) | Ch 3 | 3, 4, 5, 8, 10, 11, 13 | 70: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
-| **Multiple-choice questions** (`exercise-choice`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 130: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
+| **Multiple-choice questions** (`exercise-choice`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 131: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
 | **Graded patterns** (`exercise-pattern`) | Ch S9 | S9 | 1: Ex S9.6 Design a pattern |
 | **Goal progress** (`exercise-goal-progress`) | Ch 3 | 3, 4, 5, 8, 10, 11, 13 | 38: Ex 3.5 Equal up to a number; Ex 3.7 Diagram substitution; Ex 3.9 Zero eats everything; Ex 4.1 The yanking equations; … |
 | **Start over** (`exercise-start-over`) | — | — |  |
 | **Recorded progress** (`exercise-progress`) | — | — |  |
-| **Hints in the book** (`exercise-hints`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 143: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
+| **Hints in the book** (`exercise-hints`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 144: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
 
 ### Linking between editors
 

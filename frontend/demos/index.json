@@ -3928,6 +3928,29 @@
    }
   },
   {
+   "id": "pqs05-ex07",
+   "name": "5.7 Sampling outcomes",
+   "description": "Build a Clifford state whose measurement outcomes are four given bit strings, and see what weak simulation (samples) can and cannot tell you compared with strong simulation (PQS §5.4.2).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Exercises"
+   ],
+   "file": "textbook/pqs05/pqs05-ex07.json",
+   "book": "textbook/pqs05.html#ex-5-7",
+   "exercise": {
+    "number": "5.7",
+    "level": 2
+   }
+  },
+  {
    "id": "pqs06-tour",
    "name": "6.0 Stabilisers and tableaux",
    "description": "PQS ch. 6 in the Stabiliser View. Above, a circuit that makes the Bell state from |00⟩: the view lists its stabilisers, XX and ZZ (PQS Example 6.3.7). Below, a single CNOT with its inputs left open: the view shows its stabiliser tableau, where it sends each X and Z under conjugation (PQS (6.17)), and pushes the Pauli string XY through it, to YZ (PQS §6.4.2). Add or remove gates and watch both views change.",

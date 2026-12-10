@@ -389,6 +389,64 @@ exercises.push({
   },
 });
 
+// 5.7: weak and strong simulation: a state with given outcomes, and what samples can tell you (PQS §5.4.2)
+const TARGET = ['0001', '0010', '1101', '1110'];
+exercises.push({
+  title: 'Sampling outcomes',
+  level: 2,
+  summary: 'Build a Clifford state whose measurement outcomes are four given bit strings, and see what weak simulation (samples) can and cannot tell you compared with strong simulation (PQS §5.4.2).',
+  statement: 'When you measure every qubit of a Clifford state, the outcomes are the solutions of a system of parity '
+    + 'equations A x = b over 𝔽₂, and every solution is equally likely (PQS §5.4.2, Proposition 5.4.10). The Stabiliser '
+    + 'View beside the circuit lists those equations under **Measuring every qubit**, with the exact probability of each '
+    + 'outcome, and **Sample outcomes** draws shots from the same distribution.\n\n'
+    + '- (a) In the circuit **Yours**, which starts from |0000⟩, build a circuit from H, S, CNOT and X gates whose outcomes, '
+    + 'written q0 first, are exactly 0001, 0010, 1101 and 1110, each with probability ¼.\n'
+    + '- (b) and (c) Answer the questions below.',
+  done: 'Yours gives exactly the four outcomes, and both questions are answered.',
+  features: ['stabiliser-view', 'stabiliser-sample', 'stabiliser-state', 'gate-h', 'gate-x', 'circuit-control', 'circuit-place-gates', 'exercise-choice'],
+  checks: [
+    { kind: 'outcomes', doc: 'Yours', support: TARGET, only: CLIFFORD,
+      label: '(a) “Yours” gives exactly 0001, 0010, 1101 and 1110, from H, S, CNOT and X gates' },
+    { kind: 'choice', id: 'shots', label: '(b) What samples can show',
+      question: 'You press Sample outcomes for 1000 shots of some Clifford state and see only 0001, 0010, 1101 and 1110, '
+        + 'about 250 times each. Which of these do the shots alone establish for certain?',
+      options: [
+        'That 0001 has a non-zero probability',
+        'That 0001 has probability exactly ¼',
+        'That 0000 has probability 0',
+        'That the state has exactly four outcomes',
+      ],
+      answer: 0,
+      explain: 'Seeing an outcome even once shows its probability is not zero. Everything else is only likely: a probability '
+        + 'of ¼ and one of 0.26 give much the same counts, and an outcome with a tiny probability may never turn up in 1000 '
+        + 'shots. That is why weak simulation, which only produces samples, is the weaker notion (PQS Definitions 5.4.5 and 5.4.6).',
+      why: [null,
+        'Would 0.26 give noticeably different counts from ¼ in 1000 shots?',
+        'An outcome with probability 1/10000 would most likely not turn up in 1000 shots either.',
+        'A fifth outcome with a very small probability could hide among the shots that never came.'] },
+    { kind: 'choice', id: 'strong', label: '(c) Strong and weak',
+      question: 'The Stabiliser View also lists each outcome’s exact probability and each qubit’s probability of giving 1. In PQS’s terms, what is that?',
+      options: [
+        'Strong simulation: it computes probabilities, marginals included, rather than drawing samples',
+        'Weak simulation: it draws bit strings with the right distribution',
+        'Neither: exact probabilities need the full 2ⁿ amplitudes',
+      ],
+      answer: 0,
+      explain: 'Computing a marginal, such as the probability that one qubit gives 1, is what strong simulation asks for '
+        + '(Definition 5.4.6). For a Clifford state it is cheap: the outcomes are a uniform affine subspace, so every '
+        + 'probability follows from the equations A x = b, without writing out the 2ⁿ amplitudes.',
+      why: [null,
+        'Drawing samples is what Sample outcomes does. The list gives the probabilities themselves.',
+        'For a Clifford state the equations A x = b determine every probability, without the amplitudes.'] },
+  ],
+  ungraded: [],
+  build() {
+    const c = C('Yours', 4, [], ['0', '0', '0', '0']);
+    c._undoStack = [];
+    return withExercise(split('vertical', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+  },
+});
+
 export default {
   number: 5,
   prefix: 'pqs',

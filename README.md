@@ -35,6 +35,7 @@ A live demo (front end only, no login) can be found
   - a circuit has a new column;
   - a proof of the student's own, using only symbols or a concrete piece, checks;
   - a **measurement pattern** in a Pattern Editor has (or has no) gflow, is measured in at most so many rounds, and implements a given circuit up to a global phase (PQS ch. 9);
+  - a Clifford circuit's **measurement outcomes**, measuring every qubit, are exactly given bit strings, or so many, or have given marginals (PQS §5.4.2);
   - a **multiple-choice question** is answered right. The questions are asked in the Exercise Area, one radio group each, or tick boxes for "tick all that apply". The answers are kept with the work, are graded by Submit, and show ✓ with an explanation, or ✗ with a hint (change the answer and Submit again). The textbook's explanation parts ("why…?", "which…?") are asked this way: 37 questions across 24 exercises, kept in `tools/textbook/questions.mjs`. Teachers can add questions to their own exercises in the authoring form.
 
   What is still not checked is listed as such (`ungraded`)

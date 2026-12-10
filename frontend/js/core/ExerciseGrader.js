@@ -57,6 +57,13 @@
  *       that many of each; unitary — the name of a circuit or diagram whose map
  *       the pattern implements (its circuit, extracted as ▭ As a circuit does,
  *       is that map up to a global phase). The patterns come in ctx.patterns.
+ *   { kind: 'outcomes', doc, support?, count?, marginal?, only?, maxGates?, label }
+ *       Measuring every qubit of the state the circuit `doc` makes (its inputs
+ *       fixed; a Clifford circuit, so it is a stabiliser state, PQS §5.4.2)
+ *       gives exactly the bit strings in `support` (q0 first), all equally
+ *       likely as for any stabiliser state; `count` — that many outcomes;
+ *       `marginal` — each qubit's probability of giving 1 (0, ½ or 1, or null
+ *       for any). `only` / `maxGates` as for 'diagram'.
  *   { kind: 'choice', id, question, options: string[], answer: number|number[], explain?, why?: (string|null)[], label }
  *       A multiple-choice question, answered in the Exercise Area (answers are
  *       kept in the workbook: exercise.answers[id]). answer: the index of the
@@ -77,6 +84,7 @@ import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
 import { gflow, asGraph, angleProblem, qubitOrder } from './Pattern.js';
 import { circuitFromGraph, gatesToColumns } from './ZXOptimise.js';
 import { circuitTensor } from './CircuitGates.js';
+import { stabilisersOf, outcomesOf, allOutcomes } from './Stabiliser.js';
 
 const toIR = doc => (typeof doc.toIR === 'function' ? doc.toIR() : diagramToIR(doc));
 const STRUCTURAL = new Set(['cup', 'cap', 'swap', 'identity']);
@@ -231,6 +239,29 @@ const GRADERS = {
       best = best || wrong;
     }
     return { detail: ps.length === 1 ? `Not yet: ${best}` : `None of the patterns is right yet (one: ${best})` };
+  },
+
+  outcomes(c, { store }) {
+    const doc = byName(store, 'circuit', c.doc);
+    if (!doc) return { detail: `There is no circuit called “${c.doc}” any more` };
+    const rule = circuitRule(doc, c);
+    if (rule) return { detail: `Not yet: ${rule}` };
+    const st = stabilisersOf(doc);
+    if (st.why) return { detail: `Its outcomes cannot be read off: ${st.why}` };
+    const out = outcomesOf(st);
+    if (c.count != null && out.count !== c.count) return { detail: `Not yet: it gives ${out.count} outcome${out.count === 1 ? '' : 's'}, and ${c.count} are wanted` };
+    if (c.support) {
+      const have = allOutcomes(out, 1 << 12);
+      if (!have) return { detail: 'Not yet: it gives far too many outcomes' };
+      const want = new Set(c.support), extra = have.find(x => !want.has(x)), lacking = c.support.find(x => !have.includes(x));
+      if (extra) return { detail: `Not yet: it can give ${extra}, which should never come up` };
+      if (lacking) return { detail: `Not yet: it never gives ${lacking}` };
+    }
+    if (c.marginal) {
+      const q = c.marginal.findIndex((m, k) => m != null && Math.abs(out.marginal[k] - m) > 1e-9);
+      if (q >= 0) return { detail: `Not yet: qubit ${q} gives 1 with probability ${out.marginal[q]}` };
+    }
+    return { ok: true };
   },
 
   diagram(c, { store }) {
