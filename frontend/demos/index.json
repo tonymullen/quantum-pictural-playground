@@ -569,7 +569,7 @@
   {
    "id": "pqp05-tour",
    "name": "5.0 Sums and matrices",
-   "description": "The workbook for Chapter 5’s walkthrough: a box M with numbers in it, one of its matrix entries ⟨1|M|0⟩ (PQP Def. 5.16), and the resolution of the identity Σᵢ |i⟩⟨i| = 1 as a proof with a sum (Thm 5.31).",
+   "description": "The workbook for Chapter 5’s walkthrough. It holds a box M with numbers in it, one of M’s matrix entries, ⟨1|M|0⟩ (PQP Def. 5.16), and the resolution of the identity, Σᵢ |i⟩⟨i| = 1, as a proof with a sum in it (Thm 5.31).",
    "summary": {
     "circuits": 0,
     "diagrams": 2,
@@ -587,7 +587,7 @@
   {
    "id": "pqp05-calculus",
    "name": "5.1 Matrix calculus",
-   "description": "PQP §5.2: the cup is the column (1, 0, 0, 1) (Remark 5.57); the circle is the dimension, 2 (Cor. 5.33); and M ⊗ N is the Kronecker product of their matrices (Thm 5.53).",
+   "description": "PQP §5.2. Here you can see that the cup is the column (1, 0, 0, 1) (Remark 5.57), that the circle is the dimension, 2 (Cor. 5.33), and that M ⊗ N is the Kronecker product of their matrices (Thm 5.53).",
    "summary": {
     "circuits": 0,
     "diagrams": 3,
@@ -605,7 +605,7 @@
   {
    "id": "pqp05-gates",
    "name": "5.2 Gates, the X basis and the Bell basis",
-   "description": "PQP §5.3: CNOT as COPY then XOR, with the Z and X spiders and √2 (equation (5.48), Prop. 5.88); and the circuit H then CNOT, which turns |ij⟩ into the Bell state B_{2i+j} (Exercise 5.97).",
+   "description": "PQP §5.3. CNOT is built as COPY then XOR, using the Z and X spiders and a factor of √2 (equation (5.48), Prop. 5.88), and the circuit H then CNOT turns |ij⟩ into the Bell state B_{2i+j} (Exercise 5.97).",
    "summary": {
     "circuits": 1,
     "diagrams": 1,
@@ -623,7 +623,7 @@
   {
    "id": "pqp05-ex01",
    "name": "5.1 Reading a matrix entry",
-   "description": "Sandwich M between a basis effect and a basis state: one number of its matrix (Def. 5.16).",
+   "description": "Sandwich M between a basis effect and a basis state, and you get one number of its matrix (Def. 5.16).",
    "summary": {
     "circuits": 0,
     "diagrams": 3,
@@ -645,7 +645,7 @@
   {
    "id": "pqp05-ex02",
    "name": "5.2 Resolving the identity",
-   "description": "Build Σᵢ |i⟩⟨i| with a sum and see it is a wire (Thm 5.31); the circle is the dimension (Cor. 5.33).",
+   "description": "Build Σᵢ |i⟩⟨i| with a sum and see that it is a wire (Thm 5.31), and that the circle is the dimension (Cor. 5.33).",
    "summary": {
     "circuits": 0,
     "diagrams": 2,
@@ -667,7 +667,7 @@
   {
    "id": "pqp05-ex03",
    "name": "5.3 Side by side is Kronecker",
-   "description": "M ⊗ N and N ⊗ M as matrices: the Kronecker product, left wire first (Thm 5.53).",
+   "description": "M ⊗ N and N ⊗ M as matrices: the Kronecker product, with the left wire first (Thm 5.53).",
    "summary": {
     "circuits": 0,
     "diagrams": 4,
@@ -689,7 +689,7 @@
   {
    "id": "pqp05-ex04",
    "name": "5.4 The trace adds up the diagonal",
-   "description": "Loop M round with a cup and a cap: its trace is the sum of its diagonal entries (5.26).",
+   "description": "Loop M round with a cup and a cap, and its trace turns out to be the sum of its diagonal entries (5.26).",
    "summary": {
     "circuits": 0,
     "diagrams": 2,
@@ -711,7 +711,7 @@
   {
    "id": "pqp05-ex05",
    "name": "5.5 Cups and caps as matrices",
-   "description": "The cup is the column (1, 0, 0, 1); a box bent into a state is its matrix laid out as a column.",
+   "description": "The cup is the column (1, 0, 0, 1), and a box bent into a state is its matrix laid out as a column.",
    "summary": {
     "circuits": 0,
     "diagrams": 3,
@@ -777,7 +777,7 @@
   {
    "id": "pqp05-ex08",
    "name": "5.8 Logic gates as linear maps",
-   "description": "CNOT is COPY then XOR (5.48); the Toffoli gate makes AND reversible.",
+   "description": "CNOT is COPY then XOR (5.48), and the Toffoli gate makes AND reversible.",
    "summary": {
     "circuits": 1,
     "diagrams": 1,
@@ -799,7 +799,7 @@
   {
    "id": "pqp05-ex09",
    "name": "5.9 Self-adjoint is not positive",
-   "description": "f†∘f is positive (a proof); the matrix entries can’t tell you positivity, the eigenvalues can.",
+   "description": "f†∘f is self-adjoint (a proof), and positivity can’t be read off the matrix entries, though the eigenvalues can tell you.",
    "summary": {
     "circuits": 0,
     "diagrams": 4,

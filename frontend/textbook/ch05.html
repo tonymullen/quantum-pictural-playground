@@ -23,112 +23,124 @@
     <p class="chapter-pqp">Follows PQP Chapter 5, §5.1–5.4 (printed pages 171–256) <a class="cite" data-key="pqp" data-loc="Ch. 5"></a>.
       The starred advanced material in §5.6 is not covered; PQP marks §5.4 as optional.</p>
 
-    <p class="lead">So far every process has been a box, and every equation a picture. PQP Chapter 5 asks what it
-      takes for diagrams to be the familiar linear algebra of quantum theory, and answers with three additions: a
-      basis for each wire, sums of diagrams, and complex numbers. With them every process has a matrix, the
-      diagrams’ operations become matrix operations, and the theory is that of Hilbert spaces and linear maps.
-      This is also the chapter that explains what the Playground’s numbers are.</p>
+    <p class="lead">Up to now, every process in this book has been a box, and every equation has been a picture. That
+      gets you a surprisingly long way, but sooner or later you will want to connect the pictures with the linear algebra
+      that most books on quantum theory use. PQP Chapter 5 asks what it would take for diagrams to <em>be</em> that
+      linear algebra, and its answer is short: a basis for each wire, a way of adding diagrams together, and complex
+      numbers. Once you have those three things, every process has a matrix, the operations you already know on diagrams
+      turn into familiar matrix operations, and the theory you end up with is the theory of Hilbert spaces and linear
+      maps. This is also the chapter that explains where the Playground’s numbers come from.</p>
 
     <!-- ============================================================ -->
     <h2 id="playground" data-nav="In the Playground">In the Playground: sums, matrices and numbers</h2>
-    <p>Open the tour workbook beside this page:</p>
+    <p>Before you go further, open the tour workbook beside this page:</p>
     <p><a class="demo-link" data-demo="pqp05-tour">Open “5.0 Sums and matrices” ↗</a></p>
+    <p>It shows off four features of the Playground that this chapter relies on.</p>
     <ul>
-      <li><strong>Sums.</strong> The Diagram Editor’s bar has <span class="ui">Σ over</span>: type a letter, say i,
-        and the diagram becomes a sum over i = 0, 1. States and effects labelled i then run over the basis. Proof steps
-        have the same field, and the checker handles sums.</li>
-      <li><strong>The Numbers Editor in depth.</strong> A cell’s brightness is the size of the entry and its colour the
-        phase; hover a cell for its value. The properties under the matrix (self-adjoint, positive, unitary, rank,
-        eigenvalues) are this chapter’s ideas.</li>
+      <li><strong>Sums.</strong> The Diagram Editor’s bar has a <span class="ui">Σ over</span> field. Type a letter
+        there, such as i, and the diagram becomes a sum over i = 0, 1, with every state and effect labelled i running over
+        the basis. Proof steps have the same field, and the checker knows how to handle sums.</li>
+      <li><strong>The Numbers Editor in depth.</strong> Each cell’s brightness shows the size of an entry, and its colour
+        shows the phase; hover over a cell to see its value. The properties listed under the matrix (self-adjoint,
+        positive, unitary, rank and eigenvalues) are all ideas this chapter works with, so you will be coming back to
+        them often.</li>
       <li><strong>The Dirac editor writes sums.</strong> <span class="ui">Generate</span> writes a summed diagram with
-        $\sum_i$, and Verify reads sums you type.</li>
-      <li><strong>Linked highlighting.</strong> Hover a term of a generated formula: the nodes (or circuit steps) it comes
-        from light up, and hovering a node lights up its term.</li>
+        $\sum_i$, and Verify can read sums that you type in yourself.</li>
+      <li><strong>Linked highlighting.</strong> If you hover over a term of a generated formula, the nodes (or circuit
+        steps) it comes from light up, and hovering over a node lights up its term in turn.</li>
     </ul>
 
     <!-- ============================================================ -->
     <h2 id="sec-5-1" data-nav="Bases and matrices">Bases and matrices <small>(PQP §5.1)</small></h2>
-    <p>PQP defines a <strong>basis</strong> without any linear algebra: a smallest set of states such that two processes
-      that agree on all of them are equal (Def. 5.2). It is <strong>orthonormal</strong>, an ONB, when the basis effects
-      (the states turned over) test each basis state perfectly: effect i after state j is 1 if i = j and 0 otherwise,
-      equation (5.3) (Def. 5.5). For an orthonormal set, being a basis needs no separate check of minimality
+    <p>PQP defines a <strong>basis</strong> without using any linear algebra at all. A basis is a smallest set of states
+      with the property that any two processes that agree on all of them are equal (Def. 5.2). The basis is
+      <strong>orthonormal</strong>, or an ONB, when the basis effects, which are just the basis states turned over, test
+      each basis state perfectly: effect i after state j gives 1 if i = j and 0 otherwise, as in equation (5.3)
+      (Def. 5.5). For an orthonormal set, you don’t need a separate check that the set is as small as it can be
       (Prop. 5.10).</p>
-    <p>Sandwich a process between a basis state below and a basis effect above, and you get a number: its
-      <strong>matrix entry</strong> $f^j_i$ (Def. 5.16, equation (5.6)). The superscript j, from the output, is the
-      row; the subscript i, from the input, is the column (p. 182). These numbers determine the process (Thm 5.14).</p>
+    <p>If you sandwich a process between a basis state below it and a basis effect above it, what you get is a number.
+      That number is a <strong>matrix entry</strong>, written $f^j_i$ (Def. 5.16, equation (5.6)). The superscript j comes
+      from the output and gives the row, while the subscript i comes from the input and gives the column (p. 182).
+      Together, these numbers completely determine the process (Thm 5.14).</p>
     <figure class="qpp-figure" data-demo="pqp05-tour" data-diagram="⟨1|M|0⟩">
       <figcaption>The entry of M in row 1, column 0: the basis state 0, M, the basis effect 1 (PQP (5.6)).</figcaption>
     </figure>
-    <p>Turning a process over matches matrix operations: the adjoint’s matrix is the conjugate transpose, in any ONB
-      (Thm 5.18), and for a basis whose states are their own conjugates the transpose and conjugate are the usual ones
-      (Thm 5.19).</p>
-    <p>To rebuild a process from its matrix PQP needs <strong>sums of diagrams</strong> (Def. 5.21): sums of processes of
-      the same type, which distribute over diagrams and commute with adjoints. A Σ can float anywhere in a diagram,
-      like a number (Remark 5.23). Then every process is a sum of its entries times basis state-after-effect pairs,
-      its <em>matrix form</em> (Thm 5.29, equation (5.14)), and in particular the plain wire is
-      $\sum_i |i\rangle\langle i|$, the <strong>resolution of the identity</strong> (Thm 5.31, equation (5.17)).
-      Closing a wire into a circle gives $\sum_i 1$, the dimension (Cor. 5.33). PQP is candid that it does not like
-      sums: a sum of disconnected pieces can equal a connected wire, which spoils the reading of diagrams by what is
-      connected to what (Remark 5.34), and later chapters replace them where they can.</p>
+    <p>Turning a process over corresponds to a familiar matrix operation. In any ONB, the matrix of the adjoint is the
+      conjugate transpose (Thm 5.18), and for a basis whose states are their own conjugates, the transpose and the
+      conjugate are the usual ones too (Thm 5.19).</p>
+    <p>To rebuild a process from its matrix, PQP needs one more ingredient, <strong>sums of diagrams</strong>
+      (Def. 5.21). These are sums of processes of the same type, and they distribute over diagrams and commute with
+      adjoints. As PQP points out, a Σ can float anywhere in a diagram, just as a number can (Remark 5.23). With sums in
+      hand, every process can be written as a sum of its entries times pairs of a basis state after a basis effect,
+      which is its <em>matrix form</em> (Thm 5.29, equation (5.14)). In particular, the plain wire is
+      $\sum_i |i\rangle\langle i|$, the <strong>resolution of the identity</strong> (Thm 5.31, equation (5.17)), and
+      closing a wire into a circle gives $\sum_i 1$, which is the dimension (Cor. 5.33).</p>
+    <p>PQP is quite candid that it doesn’t like sums. A sum of disconnected pieces can be equal to a single connected
+      wire, and that spoils the way diagrams are read, by what is connected to what (Remark 5.34). Later chapters
+      replace sums wherever they can.</p>
     <figure class="qpp-figure" data-demo="pqp05-tour" data-proof="Resolution of the identity (5.17)">
       <figcaption>The plain wire equals the sum over i of |i⟩⟨i| (PQP Thm 5.31). The checker evaluates the sum.</figcaption>
     </figure>
-    <p>Matrices read off the kinds of process of Chapter 4. A process is an isometry exactly when its columns are
-      orthonormal (Prop. 5.37), and unitary exactly when its columns form an ONB (Prop. 5.38). A self-adjoint matrix
-      equals its conjugate transpose, with real diagonal; a positive one has non-negative diagonal entries, equation
-      (5.22), but PQP warns that positivity cannot be read off the entries (p. 201): for a process that is
-      diagonalisable, it is positive exactly when its eigenvalues are (Prop. 5.44). The trace is the sum of the
-      diagonal, in any ONB (equation (5.26)).</p>
+    <p>Matrices also give you a way to read off the kinds of process you met in Chapter 4. A process is an isometry
+      exactly when its columns are orthonormal (Prop. 5.37), and it is unitary exactly when its columns form an ONB
+      (Prop. 5.38). A self-adjoint matrix is equal to its own conjugate transpose, so its diagonal is real. A positive one
+      has non-negative diagonal entries, equation (5.22), but PQP warns that you can’t tell whether a matrix is positive
+      just by looking at its entries (p. 201). For a process that is diagonalisable, it is positive exactly when its
+      eigenvalues are (Prop. 5.44). Finally, the trace is the sum of the diagonal entries, whichever ONB you use
+      (equation (5.26)).</p>
 
     <!-- ============================================================ -->
     <h2 id="sec-5-2" data-nav="Matrix calculus">Matrix calculus <small>(PQP §5.2)</small></h2>
-    <p>Composition is matrix multiplication (Thm 5.48). Side by side is the <strong>Kronecker product</strong>
-      (Thm 5.53, equation (5.32)): each entry of the left-hand box multiplies a whole copy of the right-hand one’s
-      matrix. Basis states of several wires are numbered with the leftmost wire as the most significant digit,
-      equation (5.29), which is the Playground’s “left wire first” ⊗ order. In a circuit it is called
-      <span class="ui">Top wire first (N&amp;C)</span>, and every new circuit starts in it. Qiskit and Quirk number the
-      other way round; to compare with them, choose <span class="ui">Top wire last (Qiskit)</span> in the circuit’s
-      <span class="ui">⊗ order</span> menu.</p>
+    <p>Composing processes is matrix multiplication (Thm 5.48). Putting them side by side gives the
+      <strong>Kronecker product</strong> (Thm 5.53, equation (5.32)), in which each entry of the left-hand box multiplies
+      a whole copy of the right-hand box’s matrix. Basis states of several wires are numbered with the leftmost wire as
+      the most significant digit (equation (5.29)), and this is what the Playground calls the “left wire first” ⊗ order.
+      In a circuit the same order is called <span class="ui">Top wire first (N&amp;C)</span>, and every new circuit
+      starts out in it. Qiskit and Quirk number the wires the other way round, so if you want to compare with them,
+      choose <span class="ui">Top wire last (Qiskit)</span> in the circuit’s <span class="ui">⊗ order</span> menu.</p>
     <figure class="qpp-figure" data-demo="pqp05-calculus" data-diagram="M ⊗ N">
       <figcaption>M and N side by side. Open the demo to see the Kronecker product in the Numbers Editor.</figcaption>
     </figure>
-    <p>In a basis of self-conjugate states the cup is $\sum_i |i\rangle \otimes |i\rangle$ and the cap
-      $\sum_i \langle i| \otimes \langle i|$ (Prop. 5.56, equation (5.37)); for qubits, the column $(1, 0, 0, 1)$ and
-      the row $(1\ 0\ 0\ 1)$, the unnormalised Bell state and effect (Remark 5.57). With cups, caps and sums all
-      expressed in matrices, the matrix of any string diagram is its diagram formula with every repeated index summed
-      over (Thm 5.61).</p>
+    <p>In a basis of self-conjugate states, the cup is $\sum_i |i\rangle \otimes |i\rangle$ and the cap is
+      $\sum_i \langle i| \otimes \langle i|$ (Prop. 5.56, equation (5.37)). For qubits, these are the column
+      $(1, 0, 0, 1)$ and the row $(1\ 0\ 0\ 1)$, the unnormalised Bell state and effect (Remark 5.57). Now that cups, caps
+      and sums can all be written as matrices, you can find the matrix of any string diagram by writing out its diagram
+      formula and summing over every repeated index (Thm 5.61).</p>
     <figure class="qpp-figure" data-demo="pqp05-calculus" data-diagram="The circle">
       <figcaption>The circle is the dimension (PQP Cor. 5.33). The Numbers Editor shows 2.</figcaption>
     </figure>
-    <p>PQP turns this round: given numbers with a multiplication, sums and a conjugation, matrices of those numbers
-      form a process theory, <em>matrices(X)</em> (Def. 5.63), and any theory with a finite ONB for every type, a type
-      of every dimension and sums is equivalent to one of these (Thm 5.64).</p>
+    <p>PQP then turns the whole question around. Given any numbers that come with a multiplication, sums and a
+      conjugation, matrices of those numbers form a process theory, <em>matrices(X)</em> (Def. 5.63). And any theory that
+      has a finite ONB for every type, a type of every dimension, and sums is equivalent to one of these (Thm 5.64).</p>
 
     <!-- ============================================================ -->
     <h2 id="sec-5-3" data-nav="Hilbert spaces">Hilbert spaces <small>(PQP §5.3)</small></h2>
-    <p>With the complex numbers as its numbers, such a theory is <strong>linear maps</strong>, and its types are
-      <strong>Hilbert spaces</strong> (Def. 5.68). Complex conjugation is what makes positivity work: a number is
+    <p>When the numbers are the complex numbers, such a theory is <strong>linear maps</strong>, and its types are
+      <strong>Hilbert spaces</strong> (Def. 5.68). Complex conjugation is what makes positivity work properly. A number is
       positive in Chapter 4’s sense exactly when it is real and non-negative (Prop. 5.70), and the adjoint, unlike the
-      transpose, makes $\langle\psi|\psi\rangle = 0$ only for $\psi = 0$ (p. 225). The <strong>spectral theorem</strong>
-      (Thm 5.71) says every self-adjoint linear map is diagonal in some ONB, with real eigenvalues: non-negative for a
-      positive map, 0 or 1 for a projector.</p>
-    <p><strong>Classical logic.</strong> A logic gate becomes a linear map by summing |output⟩⟨input| over its truth table
-      (§5.3.4). NOT and CNOT are unitary; AND is not, and has no inverse (p. 233); a gate is unitary exactly when it is
-      invertible (Exercise 5.83). CNOT is COPY then XOR, equation (5.48). PQP draws COPY as a white dot and XOR, up to a factor of
-      √2, as a grey one (Prop. 5.88); these are the first spiders, met properly in Chapter 8. In the Playground they are
-      the Z spider (green) and the X spider (red).</p>
+      transpose, makes $\langle\psi|\psi\rangle = 0$ only when $\psi = 0$ (p. 225). The <strong>spectral theorem</strong>
+      (Thm 5.71) says that every self-adjoint linear map is diagonal in some ONB, with real eigenvalues. Those eigenvalues
+      are non-negative for a positive map, and 0 or 1 for a projector.</p>
+    <p><strong>Classical logic.</strong> You can turn a logic gate into a linear map by summing |output⟩⟨input| over
+      its truth table (§5.3.4). NOT and CNOT are unitary, but AND is not, and it has no inverse (p. 233). In fact, a gate
+      is unitary exactly when it is invertible (Exercise 5.83). CNOT turns out to be COPY followed by XOR, equation (5.48).
+      PQP draws COPY as a white dot and XOR, up to a factor of √2, as a grey one (Prop. 5.88). These are your first
+      spiders, which you will meet properly in Chapter 8. In the Playground, they are the Z spider (green) and the
+      X spider (red).</p>
     <figure class="qpp-figure" data-demo="pqp05-gates" data-diagram="CNOT from COPY and XOR">
       <figcaption>CNOT as COPY (a Z spider) then XOR (an X spider), times √2: PQP (5.48) and p. 238.</figcaption>
     </figure>
-    <p><strong>The X basis and the Hadamard.</strong> The X basis is $|\pm\rangle = \tfrac{1}{\sqrt2}(|0\rangle \pm |1\rangle)$
-      (§5.3.5, Remark 5.87). PQP defines the Hadamard H as the map taking the X basis to the Z basis (Def. 5.91), so it is
-      unitary by construction; it is its own adjoint, transpose and conjugate (Prop. 5.92), and $H \circ H = 1$
+    <p><strong>The X basis and the Hadamard.</strong> The X basis is
+      $|\pm\rangle = \tfrac{1}{\sqrt2}(|0\rangle \pm |1\rangle)$ (§5.3.5, Remark 5.87). PQP defines the Hadamard H as the
+      map that takes the X basis to the Z basis (Def. 5.91), which makes it unitary by construction. It is its own
+      adjoint, transpose and conjugate (Prop. 5.92), and applying it twice does nothing at all: $H \circ H = 1$
       (Cor. 5.94).</p>
-    <p><strong>The Bell basis.</strong> PQP numbers the Bell states $B_0 = \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$,
-      $B_1 = \tfrac{1}{\sqrt2}(|01\rangle + |10\rangle)$, $B_2 = \tfrac{1}{\sqrt2}(|00\rangle - |11\rangle)$ and
-      $B_3 = \tfrac{1}{\sqrt2}(|01\rangle - |10\rangle)$, equation (5.50) (Def. 5.96). Bending one leg turns each into a
-      one-wire <em>Bell map</em> (5.51); their matrices are the identity, NOT, $Z$ and $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
-      (5.53), and the Pauli matrices are these with $\sigma_Y = iB_3$ (Remark 5.99).</p>
+    <p><strong>The Bell basis.</strong> PQP numbers the Bell states as
+      $B_0 = \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$, $B_1 = \tfrac{1}{\sqrt2}(|01\rangle + |10\rangle)$,
+      $B_2 = \tfrac{1}{\sqrt2}(|00\rangle - |11\rangle)$ and $B_3 = \tfrac{1}{\sqrt2}(|01\rangle - |10\rangle)$, in
+      equation (5.50) (Def. 5.96). Bending one leg turns each of these into a one-wire <em>Bell map</em> (5.51). Their
+      matrices are the identity, NOT, $Z$ and $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ (5.53), and the Pauli matrices are
+      these same maps, with $\sigma_Y = iB_3$ (Remark 5.99).</p>
 
     <section class="two-notations">
       <p class="box-title">Two notations: diagrams and matrices</p>
@@ -156,39 +168,39 @@
     <!-- ============================================================ -->
     <h2 id="sec-5-4" data-nav="Diagrams vs Hilbert spaces">What the numbers can and cannot tell you <small>(PQP §5.4)</small></h2>
     <p>Fill in every box of a diagram with a linear map of the right type, and you get one number-valued
-      <em>interpretation</em> of it (Def. 5.102; Example 5.103 computes one). PQP Theorem 5.104, which it credits to
-      Selinger, says that string diagrams are <strong>complete</strong> for linear maps: two string diagrams are equal
-      as diagrams exactly when they agree in every interpretation. So an equation that holds whatever linear maps the
-      boxes stand for can already be proved by deforming pictures. This depends on the numbers: for relations it fails
-      (Thm 5.105).</p>
+      <em>interpretation</em> of it (Def. 5.102; Example 5.103 works one out). PQP Theorem 5.104, which it credits to
+      Selinger, says that string diagrams are <strong>complete</strong> for linear maps. Two string diagrams are equal
+      as diagrams exactly when they agree in every interpretation. What this means in practice is that an equation that
+      holds no matter which linear maps the boxes stand for can already be proved just by deforming pictures. This
+      depends on the numbers, though: for relations, it fails (Thm 5.105).</p>
     <div class="box insight">
       <p class="box-title">Why the picture helps: what a check is worth</p>
-      <p>The Playground’s checker gives each symbolic box a random complex matrix, the same on both sides, with its
-        adjoint the conjugate transpose of that matrix: one interpretation per check, repeated a few times. A
-        <em>failure</em> is a definite counterexample, so the equation is not a law. A <em>pass</em> is evidence, not
-        proof; Theorem 5.104 is what makes it good evidence, since agreement for all linear maps is the same as equality
-        as diagrams. The probabilistic argument that random complex numbers rarely agree by accident is not PQP’s; it is
-        the Playground’s own reason for trusting a pass. Equations about particular maps, such as $H \circ H = 1$, are a
-        different matter: they hold in one interpretation, and checking that interpretation is the whole story.
-        Exercise 5.10 explores this.</p>
+      <p>The Playground’s checker gives each symbolic box a random complex matrix, the same on both sides of the
+        equation, and makes the box’s adjoint the conjugate transpose of that matrix. Each check is one interpretation,
+        and the checker runs it a few times, with fresh random matrices each time. If a check <em>fails</em>, that is a definite counterexample, so the
+        equation is not a law. If it <em>passes</em>, that is evidence, not proof. Theorem 5.104 is what makes it good
+        evidence, because agreeing for all linear maps is the same thing as being equal as diagrams. The probabilistic
+        argument, that random complex numbers rarely agree by accident, is not PQP’s; it is the Playground’s own reason
+        for trusting a pass. Equations about particular maps, such as $H \circ H = 1$, are a different matter. They hold
+        in one interpretation, and checking that interpretation is the whole story. Exercise 5.10 explores this further.</p>
     </div>
 
     <!-- ============================================================ -->
     <h2 id="exercises" data-nav="Exercises">Exercises</h2>
-    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+    <p>Each exercise has a starter workbook. You can open it with the button, or find it under
       <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Chapter 5 · Hilbert space from diagrams ▸ Exercises</span>.
-      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it.</p>
+      If you are signed in, your work is saved automatically, and <span class="ui">Submit</span> checks it.</p>
 
     <section class="exercise" data-exercise="pqp05-ex01">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>The input is at the bottom. The column number says which basis state goes in there.</p></details>
+        <p>The input is at the bottom, and the column number tells you which basis state goes in there.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>A state labelled 0 is $|0\rangle$; an effect labelled 1 is $\langle 1|$.</p></details>
+        <p>A state labelled 0 is $|0\rangle$, and an effect labelled 1 is $\langle 1|$.</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp05-ex02">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>The effect and the state are not wired to each other: the effect’s input is the diagram’s input and the
+        <p>The effect and the state aren’t wired to each other. The effect’s input is the diagram’s input, and the
           state’s output is its output.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
         <p>For (c), compare |0⟩⟨0| with the identity in the Numbers Editor. Which states does it let through?</p></details>
@@ -196,70 +208,71 @@
 
     <section class="exercise" data-exercise="pqp05-ex03">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>Paste the second box to the right of the first, on its own wire.</p></details>
+        <p>Paste the second box to the right of the first, on a wire of its own.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
         <p>The top-left 2 × 2 block of M ⊗ N is M’s top-left entry times N.</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp05-ex04">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>Chapter 4’s trace: M’s output goes over a cap, down, round a cup and into M’s input.</p></details>
+        <p>This is Chapter 4’s trace: M’s output goes over a cap, down, round a cup and back into M’s input.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>For (b): with Σᵢ |i⟩⟨i| in the loop, each term is a basis effect, M and a basis state, closed by the loop
-          into one number.</p></details>
+        <p>For (b), put Σᵢ |i⟩⟨i| in the loop. Each term is then a basis effect, M and a basis state, and the loop
+          closes them into a single number.</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp05-ex05">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>For (a): a cup with one leg bent back by a cap is a snake.</p></details>
+        <p>For (a), notice that a cup with one leg bent back by a cap is a snake.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>For (b): the amplitude of $|ij\rangle$ in the state comes from one entry of M. Which index is the row?</p></details>
+        <p>For (b), the amplitude of $|ij\rangle$ in the state comes from one entry of M. Which index is the row?</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp05-ex06">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>The H box is in the toolbar (yellow). Wire a state labelled 0 into it.</p></details>
+        <p>The H box is in the toolbar (it is the yellow one). Wire a state labelled 0 into it.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>For (b): from the bottom, the state 1, H, H again, and the effect 0 on top. H is its own adjoint, so H
-          turned over is H.</p></details>
+        <p>For (b), build from the bottom up: the state 1, then H, then H again, with the effect 0 on top. H is its own
+          adjoint, so H turned over is still H.</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp05-ex07">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>H makes $|+\rangle$ or $|-\rangle$ from the top wire’s state; CNOT then copies that wire’s basis value into the
-          bottom wire, adding it to what is there.</p></details>
+        <p>H makes $|+\rangle$ or $|-\rangle$ from the top wire’s state. CNOT then copies that wire’s basis value into the
+          bottom wire, adding it to what is already there.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>PQP’s Exercise 5.97: $|ij\rangle$ goes to $B_{2i+j}$.</p></details>
+        <p>This is PQP’s Exercise 5.97: $|ij\rangle$ goes to $B_{2i+j}$.</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp05-ex08">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>The Z spider (green) needs one input and two outputs, the X spider (red) two inputs and one output: change
-          their legs in the inspector.</p></details>
+        <p>The Z spider (green) needs one input and two outputs, and the X spider (red) needs two inputs and one output.
+          You can change their legs in the inspector.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>The first wire’s copy stays on the left as the control’s output; the other copy goes into the X spider with
-          the second wire.</p></details>
+        <p>The first wire’s copy stays on the left as the control’s output, and the other copy goes into the X spider
+          along with the second wire.</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp05-ex09">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>For (a): reflect the diagram $f^\dagger \circ f$ top to bottom. The order reverses, and each box turns over.</p></details>
+        <p>For (a), reflect the diagram $f^\dagger \circ f$ top to bottom. The order reverses, and each box turns over.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>For (b): positive means no negative eigenvalue (Thm 5.71 with Prop. 5.44).</p></details>
+        <p>For (b), remember that positive means no negative eigenvalue (Thm 5.71 with Prop. 5.44).</p></details>
     </section>
 
     <section class="exercise" data-exercise="pqp05-ex10">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>For (a): the example proof in the starter is one such equation; make one of your own with different boxes or
-          wiring. The message on the failing step names the symbols that told the two sides apart.</p></details>
+        <p>For (a), the example proof in the starter is one equation of this kind, so make one of your own with
+          different boxes or wiring. The message on the failing step names the symbols that told the two sides apart.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>For (b): two H boxes in a row, or a state 0 followed by an effect 1.</p></details>
+        <p>For (b), try two H boxes in a row, or a state 0 followed by an effect 1.</p></details>
       <details class="hint" data-n="3"><summary>Hint 3</summary>
-        <p>For (c): what would go wrong if every random number were real, and the box’s conjugate were the box itself?</p></details>
+        <p>For (c), ask yourself what would go wrong if every random number were real, and the box’s conjugate were the box itself.</p></details>
     </section>
 
     <!-- ============================================================ -->
     <h2 id="summary" data-nav="Summary">Summary</h2>
+    <p>Here are the main ideas of this chapter, where PQP states each one, and where you will find it in the Playground.</p>
     <div class="table-scroll">
     <table class="summary">
       <thead><tr><th>Idea</th><th>PQP</th><th>In the Playground</th></tr></thead>

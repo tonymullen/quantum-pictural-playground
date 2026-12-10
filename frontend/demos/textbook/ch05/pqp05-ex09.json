@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "5.9 Self-adjoint is not positive",
- "description": "f†∘f is positive (a proof); the matrix entries can’t tell you positivity, the eigenvalues can.",
+ "description": "f†∘f is self-adjoint (a proof), and positivity can’t be read off the matrix entries, though the eigenvalues can tell you.",
  "summary": {
   "circuits": 0,
   "diagrams": 4,
@@ -499,7 +499,7 @@
   "number": "5.9",
   "title": "Self-adjoint is not positive",
   "level": 3,
-  "statement": "PQP Definition 4.60: f is positive if it is g† ∘ g. In matrices, a positive process is self-adjoint with non-negative diagonal entries; but PQP warns (p. 201) that positivity cannot be read off the entries. For a self-adjoint map it is decided by the eigenvalues (the spectral theorem, Thm 5.71, with Prop. 5.44).\n\n- (a) Prove that f† ∘ f is self-adjoint, using what † does to a diagram, in the proof **f†∘f is self-adjoint**: it starts from (f† ∘ f)†, folded into a box and turned over. It is *strict*: it holds in every process theory, for any f.\n- (b) The diagrams **P**, **Q** and **R** hold three self-adjoint boxes, each with non-negative diagonal entries. Look at each in the Numbers Editor. Copy the one that is **not** positive into **Self-adjoint, not positive**.\n- (c) Which eigenvalue gives it away, and how do you find g for the other two? Answer below.\n- (d) PQP Proposition 5.74: f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm? Answer below.",
+  "statement": "PQP Definition 4.60 says that f is positive if it is g† ∘ g. In matrices, a positive process is self-adjoint with non-negative diagonal entries. But PQP warns (p. 201) that you can’t decide positivity just by reading the entries. For a self-adjoint map, it is decided by the eigenvalues instead (the spectral theorem, Thm 5.71, with Prop. 5.44).\n\n- (a) Prove that f† ∘ f is self-adjoint, using what † does to a diagram, in the proof **f†∘f is self-adjoint**. It starts from (f† ∘ f)†, folded into a box and turned over. This proof is *strict*, which means it holds in every process theory, for any f.\n- (b) The diagrams **P**, **Q** and **R** hold three self-adjoint boxes, each with non-negative diagonal entries. Look at each one in the Numbers Editor, and copy the one that is **not** positive into **Self-adjoint, not positive**.\n- (c) Which eigenvalue gives it away, and how would you find g for the other two? Answer the question below.\n- (d) PQP Proposition 5.74 says that f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm? Answer the question below.",
   "done": "The proof of (a) is solved, and “Self-adjoint, not positive” is self-adjoint with a non-negative diagonal, and not positive.",
   "book": "textbook/ch05.html#ex-5-9",
   "checks": [

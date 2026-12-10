@@ -608,8 +608,8 @@ export const QUESTIONS = {
  "pqp05-ex01": {
   "edits": [
    [
-    "- (c) Find both in M’s matrix in the Numbers Editor. Which way round would you have got them if you had put the state on top?",
-    "- (c) Find both in M’s matrix in the Numbers Editor. Which way round are they? Answer below."
+    "- (c) Now find both numbers in M’s matrix in the Numbers Editor. Which way round would you have got them if you had put the state on top?",
+    "- (c) Now find both numbers in M’s matrix in the Numbers Editor. Which way round are they? Answer the question below."
    ]
   ],
   "drop": [
@@ -662,11 +662,11 @@ export const QUESTIONS = {
   "edits": [
    [
     "- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix?",
-    "- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix? Answer below."
+    "- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix? Answer the question below."
    ],
    [
-    "what is the matrix of $|0\\rangle \\otimes \\langle 1|$? *Adapted from PQP Exercise 5.54.*",
-    "what is the matrix of $|0\\rangle \\otimes \\langle 1|$? Answer below. *Adapted from PQP Exercise 5.54.*"
+    "What is the matrix of $|0\\rangle \\otimes \\langle 1|$? *Adapted from PQP Exercise 5.54.*",
+    "What is the matrix of $|0\\rangle \\otimes \\langle 1|$? Answer the question below. *Adapted from PQP Exercise 5.54.*"
    ]
   ],
   "drop": [
@@ -739,8 +739,8 @@ export const QUESTIONS = {
  "pqp05-ex04": {
   "edits": [
    [
-    "- (c) PQP §5.1.7: the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$?",
-    "- (c) PQP §5.1.7: the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$? Answer below."
+    "- (c) PQP §5.1.7 also shows that the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$?",
+    "- (c) PQP §5.1.7 also shows that the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$? Answer the question below."
    ]
   ],
   "drop": [
@@ -772,12 +772,12 @@ export const QUESTIONS = {
  "pqp05-ex05": {
   "edits": [
    [
-    "Bend one of its legs back up with a cap: which process do you get, and what is its matrix?",
-    "Bend one of its legs back up with a cap: which process do you get, and what is its matrix? Answer below."
+    "Bend one of its legs back up with a cap. Which process do you get, and what is its matrix?",
+    "Bend one of its legs back up with a cap. Which process do you get, and what is its matrix? Answer the question below."
    ],
    [
-    "Answer it from (a) and (b). *Adapted from PQP Exercise 5.58.*",
-    "Answer it below, from (a) and (b). *Adapted from PQP Exercise 5.58.*"
+    "Answer it using what you found in (a) and (b). *Adapted from PQP Exercise 5.58.*",
+    "Answer it in the question below, using what you found in (a) and (b). *Adapted from PQP Exercise 5.58.*"
    ]
   ],
   "drop": [
@@ -831,7 +831,7 @@ export const QUESTIONS = {
   "edits": [
    [
     "Why would proving (b) from “H is unitary” then go round in a circle?",
-    "Why would proving (b) from “H is unitary” then go round in a circle? Answer below."
+    "Why would proving (b) from “H is unitary” then go round in a circle? Answer the question below."
    ]
   ],
   "drop": [
@@ -864,7 +864,7 @@ export const QUESTIONS = {
   "edits": [
    [
     "- (c) B₀ is the cup times a number. Which number?",
-    "- (c) B₀ is the cup times a number. Which number? Answer below."
+    "- (c) B₀ is the cup times a number. Which number? Answer the question below."
    ]
   ],
   "drop": [
@@ -896,12 +896,12 @@ export const QUESTIONS = {
  "pqp05-ex08": {
   "edits": [
    [
-    "With the third wire starting at |0⟩, what does it end up holding? Check in the Numbers Editor that the gate is unitary.",
-    "With the third wire starting at |0⟩, what does it end up holding? Answer below, and check in the Numbers Editor that the gate is unitary."
+    "If the third wire starts at |0⟩, what does it end up holding? Check in the Numbers Editor that the gate is unitary.",
+    "If the third wire starts at |0⟩, what does it end up holding? Answer the question below, and check in the Numbers Editor that the gate is unitary."
    ],
    [
     "- (c) Why can’t a gate with fewer outputs than inputs be unitary?",
-    "- (c) Why can’t a gate with fewer outputs than inputs be unitary? Answer below."
+    "- (c) Why can’t a gate with fewer outputs than inputs be unitary? Answer the question below."
    ]
   ],
   "drop": [
@@ -954,12 +954,12 @@ export const QUESTIONS = {
  "pqp05-ex09": {
   "edits": [
    [
-    "- (c) Which eigenvalue gives it away? For the other two, write them as g† ∘ g for some g (you may describe g by its matrix).",
-    "- (c) Which eigenvalue gives it away, and how do you find g for the other two? Answer below."
+    "- (c) Which eigenvalue gives it away? For the other two, write them as g† ∘ g for some g (you can describe g by its matrix).",
+    "- (c) Which eigenvalue gives it away, and how would you find g for the other two? Answer the question below."
    ],
    [
-    "- (d) PQP Proposition 5.74: f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm?",
-    "- (d) PQP Proposition 5.74: f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm? Answer below."
+    "- (d) PQP Proposition 5.74 says that f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm?",
+    "- (d) PQP Proposition 5.74 says that f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm? Answer the question below."
    ]
   ],
   "drop": [
@@ -1032,8 +1032,8 @@ export const QUESTIONS = {
  "pqp05-ex10": {
   "edits": [
    [
-    "- (c) A failed check is a proof that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex (PQP Thm 5.105 is about relations)?",
-    "- (c) A failed check is a proof that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex? Answer below."
+    "- (c) A failed check proves that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex (PQP Thm 5.105 is about relations)?",
+    "- (c) A failed check proves that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex? Answer the question below."
    ]
   ],
   "done": [

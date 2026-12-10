@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "5.8 Logic gates as linear maps",
- "description": "CNOT is COPY then XOR (5.48); the Toffoli gate makes AND reversible.",
+ "description": "CNOT is COPY then XOR (5.48), and the Toffoli gate makes AND reversible.",
  "summary": {
   "circuits": 1,
   "diagrams": 1,
@@ -135,7 +135,7 @@
   "number": "5.8",
   "title": "Logic gates as linear maps",
   "level": 2,
-  "statement": "PQP §5.3.4 turns a logic gate into a linear map by summing |output⟩⟨input| over its truth table. COPY is the Z spider with one input and two outputs; XOR is the X spider with two inputs and one output, times √2 (PQP Prop. 5.88).\n\n- (a) In **COPY then XOR**, build CNOT as equation (5.48) says: copy the first wire, then XOR one copy into the second. Add a number √2. Verify it in the Dirac editor against `\\operatorname{CNOT}`. *Adapted from PQP Exercise 5.86.*\n- (b) AND is not unitary and has no inverse (PQP p. 233; Exercise 5.83: a gate is unitary exactly when it is invertible). Going beyond PQP: in the circuit **Toffoli**, put controls on the first two wires and an X on the third. With the third wire starting at |0⟩, what does it end up holding? Answer below, and check in the Numbers Editor that the gate is unitary.\n- (c) Why can’t a gate with fewer outputs than inputs be unitary? Answer below.",
+  "statement": "PQP §5.3.4 shows how to turn a logic gate into a linear map, by summing |output⟩⟨input| over its truth table. COPY is the Z spider with one input and two outputs, and XOR is the X spider with two inputs and one output, times √2 (PQP Prop. 5.88).\n\n- (a) In **COPY then XOR**, build CNOT the way equation (5.48) describes it: copy the first wire, then XOR one of the copies into the second wire. Add a number √2. Verify it in the Dirac editor against `\\operatorname{CNOT}`. *Adapted from PQP Exercise 5.86.*\n- (b) AND is not unitary, and it has no inverse (PQP p. 233). In fact, a gate is unitary exactly when it is invertible (Exercise 5.83). This part goes a little beyond PQP: in the circuit **Toffoli**, put controls on the first two wires and an X on the third. If the third wire starts at |0⟩, what does it end up holding? Answer the question below, and check in the Numbers Editor that the gate is unitary.\n- (c) Why can’t a gate with fewer outputs than inputs be unitary? Answer the question below.",
   "done": "Your COPY-then-XOR diagram is CNOT, and your Toffoli circuit is the Toffoli gate.",
   "book": "textbook/ch05.html#ex-5-8",
   "checks": [

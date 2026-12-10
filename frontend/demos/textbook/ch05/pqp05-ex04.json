@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "5.4 The trace adds up the diagonal",
- "description": "Loop M round with a cup and a cap: its trace is the sum of its diagonal entries (5.26).",
+ "description": "Loop M round with a cup and a cap, and its trace turns out to be the sum of its diagonal entries (5.26).",
  "summary": {
   "circuits": 0,
   "diagrams": 2,
@@ -360,8 +360,8 @@
   "number": "5.4",
   "title": "The trace adds up the diagonal",
   "level": 1,
-  "statement": "Chapter 4 defined the trace as a loop (PQP Def. 4.34). PQP §5.1.7 shows that, in matrices, it is the sum of the diagonal entries, equation (5.26), whichever orthonormal basis you use.\n\n- (a) In **tr(M)**, loop M’s output back round to its input with a cap and a cup. Read the number in the Numbers Editor, and compare it with M’s diagonal.\n- (b) Why does the loop add up the diagonal? Prove it in the proof **tr(M) = Σᵢ ⟨i|M|i⟩**: put Σᵢ |i⟩⟨i| (Exercise 5.2) into the loop, and sandwich. The rules you need are in the Rule Reference (📖 beside each step).\n- (c) PQP §5.1.7: the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$? Answer below.",
-  "done": "“tr(M)” is M looped round, and is the right number, and the proof of (b) is solved.",
+  "statement": "In Chapter 4, the trace was defined as a loop (PQP Def. 4.34). PQP §5.1.7 shows that in matrices, it is the sum of the diagonal entries, equation (5.26), whichever orthonormal basis you use. You will see that here, and then prove it.\n\n- (a) In **tr(M)**, loop M’s output back round to its input with a cap and a cup. Read the number in the Numbers Editor, and compare it with M’s diagonal.\n- (b) Why does the loop add up the diagonal? Prove it in the proof **tr(M) = Σᵢ ⟨i|M|i⟩** by putting Σᵢ |i⟩⟨i| (Exercise 5.2) into the loop, and sandwiching. You will find the rules you need in the Rule Reference (📖 beside each step).\n- (c) PQP §5.1.7 also shows that the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$? Answer the question below.",
+  "done": "“tr(M)” is M looped round and is the right number, and the proof of (b) is solved.",
   "book": "textbook/ch05.html#ex-5-4",
   "checks": [
    {

@@ -46,8 +46,7 @@ demos.push({
   id: 'pqp05-tour',
   anchor: 'playground',
   name: '5.0 Sums and matrices',
-  description: 'The workbook for Chapter 5’s walkthrough: a box M with numbers in it, one of its matrix entries ⟨1|M|0⟩ '
-    + '(PQP Def. 5.16), and the resolution of the identity Σᵢ |i⟩⟨i| = 1 as a proof with a sum (Thm 5.31).',
+  description: "The workbook for Chapter 5’s walkthrough. It holds a box M with numbers in it, one of M’s matrix entries, ⟨1|M|0⟩ (PQP Def. 5.16), and the resolution of the identity, Σᵢ |i⟩⟨i| = 1, as a proof with a sum in it (Thm 5.31).",
   features: ['node-box', 'numbers-linked', 'numbers-matrix', 'numbers-colour-map', 'numbers-properties',
     'diagram-sum-over', 'dirac-generate', 'dirac-sum', 'link-hover', 'proof-check', 'rule-resolve'],
   build() {
@@ -69,8 +68,7 @@ demos.push({
   id: 'pqp05-calculus',
   anchor: 'sec-5-2',
   name: '5.1 Matrix calculus',
-  description: 'PQP §5.2: the cup is the column (1, 0, 0, 1) (Remark 5.57); the circle is the dimension, 2 (Cor. 5.33); '
-    + 'and M ⊗ N is the Kronecker product of their matrices (Thm 5.53).',
+  description: "PQP §5.2. Here you can see that the cup is the column (1, 0, 0, 1) (Remark 5.57), that the circle is the dimension, 2 (Cor. 5.33), and that M ⊗ N is the Kronecker product of their matrices (Thm 5.53).",
   features: ['diagram-doc-select', 'node-cup', 'node-cap', 'numbers-linked', 'numbers-matrix'],
   build() {
     const cup = diagram('The cup', d => add(d, NT.CUP, 200, 240));
@@ -86,8 +84,7 @@ demos.push({
   id: 'pqp05-gates',
   anchor: 'sec-5-3',
   name: '5.2 Gates, the X basis and the Bell basis',
-  description: 'PQP §5.3: CNOT as COPY then XOR, with the Z and X spiders and √2 (equation (5.48), Prop. 5.88); and the '
-    + 'circuit H then CNOT, which turns |ij⟩ into the Bell state B_{2i+j} (Exercise 5.97).',
+  description: "PQP §5.3. CNOT is built as COPY then XOR, using the Z and X spiders and a factor of √2 (equation (5.48), Prop. 5.88), and the circuit H then CNOT turns |ij⟩ into the Bell state B_{2i+j} (Exercise 5.97).",
   features: ['node-z-spider', 'node-x-spider', 'node-scalar', 'dirac-generate', 'gate-h', 'gate-x', 'circuit-control',
     'circuit-inputs', 'numbers-linked', 'numbers-matrix'],
   build() {
@@ -111,15 +108,10 @@ const exercises = [];
 exercises.push({
   title: 'Reading a matrix entry',
   level: 1,
-  summary: 'Sandwich M between a basis effect and a basis state: one number of its matrix (Def. 5.16).',
+  summary: "Sandwich M between a basis effect and a basis state, and you get one number of its matrix (Def. 5.16).",
   features: ['diagram-doc-select', 'diagram-copy-paste', 'diagram-add-node', 'diagram-draw-wire', 'diagram-label',
     'node-state', 'node-effect', 'numbers-matrix', 'exercise-submit', 'exercise-choice'],
-  statement: 'PQP Definition 5.16: the matrix entry $f^j_i$ of a process f is the number you get by putting the '
-    + 'basis state i below f and the basis effect j above it, equation (5.6). The **row** j comes from the output, '
-    + 'the **column** i from the input; PQP counts from 0.\n\n'
-    + '- (a) In the diagram **Row 1, column 0**, build the number $M^1_0$ from M (copy it from the diagram M), a state and an effect.\n'
-    + '- (b) In **Row 0, column 1**, build $M^0_1$.\n'
-    + '- (c) Find both in M’s matrix in the Numbers Editor. Which way round would you have got them if you had put the state on top?',
+  statement: "PQP Definition 5.16 tells you how to get a single number out of a process f: put the basis state i below f and the basis effect j above it, as in equation (5.6). The number you get is the matrix entry $f^j_i$. The **row** j comes from the output and the **column** i from the input, and like PQP, you count from 0.\n\n- (a) In the diagram **Row 1, column 0**, build the number $M^1_0$ out of M (copy it from the diagram M), a state and an effect.\n- (b) In **Row 0, column 1**, build $M^0_1$ the same way.\n- (c) Now find both numbers in M’s matrix in the Numbers Editor. Which way round would you have got them if you had put the state on top?",
   done: 'Both diagrams are the right entries of M.',
   checks: [
     { kind: 'diagram', doc: 'Row 1, column 0', equals: '3i', nodes: { state: ['0'], effect: ['1'], morphism: ['M'] }, label: '(a) “Row 1, column 0” is M’s entry in row 1, column 0' },
@@ -138,15 +130,11 @@ exercises.push({
 exercises.push({
   title: 'Resolving the identity',
   level: 1,
-  summary: 'Build Σᵢ |i⟩⟨i| with a sum and see it is a wire (Thm 5.31); the circle is the dimension (Cor. 5.33).',
+  summary: "Build Σᵢ |i⟩⟨i| with a sum and see that it is a wire (Thm 5.31), and that the circle is the dimension (Cor. 5.33).",
   features: ['diagram-add-node', 'diagram-label', 'node-state', 'node-effect', 'diagram-sum-over', 'dirac-generate',
     'dirac-sum', 'numbers-linked', 'numbers-matrix', 'node-cup', 'node-cap', 'proof-form-witness', 'proof-relation',
     'proof-insert', 'proof-goal', 'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
-  statement: 'PQP Theorem 5.31, the **resolution of the identity** (5.17): for an orthonormal basis, the plain wire '
-    + 'equals the sum over i of the basis effect i followed by the basis state i.\n\n'
-    + '- (a) In the diagram **Σᵢ |i⟩⟨i|**, put an effect labelled i below a state labelled i (not connected), and type i in **Σ over** in the Diagram Editor’s bar. Generate its Dirac form, and check in the Numbers Editor that it is the identity.\n'
-    + '- (b) In **The circle**, close a cup with a cap. PQP Corollary 5.33: the circle is the dimension of the wire. What number is it here?\n'
-    + '- (c) The theorem needs a *basis*. In the proof **Not a basis**, show that the sum over an orthonormal set that is not a basis — just |0⟩⟨0| — is not the plain wire: draw |0⟩⟨0| as D₁ and the plain wire as D₂, and set the relation between them to ≠ (a counterexample, worked out exactly). Then answer the question below.',
+  statement: "PQP Theorem 5.31, the **resolution of the identity** (5.17), says that for an orthonormal basis, the plain wire is equal to the sum over i of the basis effect i followed by the basis state i. In this exercise, you will build that sum yourself.\n\n- (a) In the diagram **Σᵢ |i⟩⟨i|**, put an effect labelled i below a state labelled i, without connecting them, and type i in **Σ over** in the Diagram Editor’s bar. Generate its Dirac form, and check in the Numbers Editor that it is the identity.\n- (b) In **The circle**, close a cup with a cap. According to PQP Corollary 5.33, the circle is the dimension of the wire. What number is it here?\n- (c) The theorem needs a *basis*, and this part shows why. In the proof **Not a basis**, show that the sum over an orthonormal set that is not a basis, just |0⟩⟨0|, is not the plain wire. Draw |0⟩⟨0| as D₁ and the plain wire as D₂, and set the relation between them to ≠ (a counterexample, worked out exactly). Then answer the question below.",
   done: 'Σᵢ |i⟩⟨i| is the identity, the circle is a number, and the counterexample in (c) is solved.',
   checks: [
     { kind: 'diagram', doc: 'Σᵢ |i⟩⟨i|', equals: 'I', nodes: { state: ['i'], effect: ['i'] }, label: '(a) “Σᵢ |i⟩⟨i|” is a sum of |i⟩⟨i|, and the identity' },
@@ -173,14 +161,10 @@ exercises.push({
 exercises.push({
   title: 'Side by side is Kronecker',
   level: 1,
-  summary: 'M ⊗ N and N ⊗ M as matrices: the Kronecker product, left wire first (Thm 5.53).',
+  summary: "M ⊗ N and N ⊗ M as matrices: the Kronecker product, with the left wire first (Thm 5.53).",
   features: ['diagram-doc-select', 'diagram-copy-paste', 'numbers-linked', 'numbers-matrix', 'exercise-submit',
     'exercise-choice'],
-  statement: 'PQP Theorem 5.53: the matrix of f ⊗ g is the **Kronecker product** of their matrices, equation (5.32): '
-    + 'each entry of f, the left-hand box, multiplies a whole copy of g’s matrix.\n\n'
-    + '- (a) In **M ⊗ N**, put M on the left and N on the right (copy them from their diagrams). In **N ⊗ M**, the other way round.\n'
-    + '- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix?\n'
-    + '- (c) A state and an effect side by side make a process: what is the matrix of $|0\\rangle \\otimes \\langle 1|$? *Adapted from PQP Exercise 5.54.*',
+  statement: "PQP Theorem 5.53 says that the matrix of f ⊗ g is the **Kronecker product** of their matrices, equation (5.32). Each entry of f, the left-hand box, multiplies a whole copy of g’s matrix.\n\n- (a) In **M ⊗ N**, put M on the left and N on the right (copy them from their diagrams). In **N ⊗ M**, put them the other way round.\n- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix?\n- (c) A state and an effect side by side make a process. What is the matrix of $|0\\rangle \\otimes \\langle 1|$? *Adapted from PQP Exercise 5.54.*",
   done: 'Both diagrams are the Kronecker products, in their orders.',
   checks: [
     { kind: 'matrix', doc: 'M ⊗ N', kronOf: ['M', 'N'], label: '(a) “M ⊗ N” is M ⊗ N' },
@@ -200,16 +184,12 @@ exercises.push({
 exercises.push({
   title: 'The trace adds up the diagonal',
   level: 1,
-  summary: 'Loop M round with a cup and a cap: its trace is the sum of its diagonal entries (5.26).',
+  summary: "Loop M round with a cup and a cap, and its trace turns out to be the sum of its diagonal entries (5.26).",
   features: ['diagram-copy-paste', 'diagram-draw-wire', 'node-cup', 'node-cap', 'numbers-linked', 'numbers-matrix',
     'proof-add-step', 'diagram-sum-over', 'rule-resolve', 'rules-reference', 'rules-use-for-step', 'proof-rule-note',
     'proof-goal', 'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
-  statement: 'Chapter 4 defined the trace as a loop (PQP Def. 4.34). PQP §5.1.7 shows that, in matrices, it is the '
-    + 'sum of the diagonal entries, equation (5.26), whichever orthonormal basis you use.\n\n'
-    + '- (a) In **tr(M)**, loop M’s output back round to its input with a cap and a cup. Read the number in the Numbers Editor, and compare it with M’s diagonal.\n'
-    + '- (b) Why does the loop add up the diagonal? Prove it in the proof **tr(M) = Σᵢ ⟨i|M|i⟩**: put Σᵢ |i⟩⟨i| (Exercise 5.2) into the loop, and sandwich. The rules you need are in the Rule Reference (📖 beside each step).\n'
-    + '- (c) PQP §5.1.7: the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$?',
-  done: '“tr(M)” is M looped round, and is the right number, and the proof of (b) is solved.',
+  statement: "In Chapter 4, the trace was defined as a loop (PQP Def. 4.34). PQP §5.1.7 shows that in matrices, it is the sum of the diagonal entries, equation (5.26), whichever orthonormal basis you use. You will see that here, and then prove it.\n\n- (a) In **tr(M)**, loop M’s output back round to its input with a cap and a cup. Read the number in the Numbers Editor, and compare it with M’s diagonal.\n- (b) Why does the loop add up the diagonal? Prove it in the proof **tr(M) = Σᵢ ⟨i|M|i⟩** by putting Σᵢ |i⟩⟨i| (Exercise 5.2) into the loop, and sandwiching. You will find the rules you need in the Rule Reference (📖 beside each step).\n- (c) PQP §5.1.7 also shows that the partial trace of a two-wire process adds up diagonal *blocks*. Which ones, for $\\mathrm{tr}_A$?",
+  done: "“tr(M)” is M looped round and is the right number, and the proof of (b) is solved.",
   checks: [
     { kind: 'diagram', doc: 'tr(M)', equals: '5', nodes: { cup: [''], cap: [''], morphism: ['M'] }, label: '(a) “tr(M)” is M looped round, and equals its trace' },
     { kind: 'goal', proof: 'tr(M) = Σᵢ ⟨i|M|i⟩', label: '(b) The loop is the sum of the diagonal: the proof is solved' },
@@ -233,14 +213,10 @@ exercises.push({
 exercises.push({
   title: 'Cups and caps as matrices',
   level: 2,
-  summary: 'The cup is the column (1, 0, 0, 1); a box bent into a state is its matrix laid out as a column.',
+  summary: "The cup is the column (1, 0, 0, 1), and a box bent into a state is its matrix laid out as a column.",
   features: ['diagram-doc-select', 'diagram-copy-paste', 'diagram-draw-wire', 'node-cup', 'node-cap',
     'numbers-linked', 'numbers-matrix', 'exercise-submit', 'exercise-choice'],
-  statement: 'PQP Remark 5.57: in the basis |0⟩, |1⟩ the cup is $|00\\rangle + |11\\rangle$, the column (1, 0, 0, 1), '
-    + 'unnormalised; the cap is the row (1 0 0 1).\n\n'
-    + '- (a) Look at **The cup** in the Numbers Editor. Bend one of its legs back up with a cap: which process do you get, and what is its matrix?\n'
-    + '- (b) In **M as a state**, bend M’s input down and round to the left with a cup (process–state duality, Chapter 4). Compare its column of four amplitudes with M’s matrix: which entry goes where?\n'
-    + '- (c) PQP Exercise 5.58 asks how the cup’s and the cap’s matrices relate to the identity matrix. Answer it from (a) and (b). *Adapted from PQP Exercise 5.58.*',
+  statement: "PQP Remark 5.57 points out that in the basis |0⟩, |1⟩, the cup is $|00\\rangle + |11\\rangle$, which is the column (1, 0, 0, 1), unnormalised, and the cap is the row (1 0 0 1).\n\n- (a) Look at **The cup** in the Numbers Editor. Bend one of its legs back up with a cap. Which process do you get, and what is its matrix?\n- (b) In **M as a state**, bend M’s input down and round to the left with a cup (this is process–state duality, from Chapter 4). Compare its column of four amplitudes with M’s matrix. Which entry goes where?\n- (c) PQP Exercise 5.58 asks how the cup’s and the cap’s matrices relate to the identity matrix. Answer it using what you found in (a) and (b). *Adapted from PQP Exercise 5.58.*",
   done: '“M as a state” is M with its input bent round by a cup.',
   checks: [
     { kind: 'matrix', doc: 'M as a state', of: 'M', op: 'state', nodes: { cup: [''], morphism: ['M'] }, label: '(b) “M as a state” is M with its input bent left by a cup' },
@@ -264,12 +240,7 @@ exercises.push({
     'diagram-adjoint', 'dirac-linked', 'dirac-input', 'dirac-verify', 'proof-add-step', 'rewrite-hh', 'rule-hh',
     'rule-orthonormal', 'proof-rule-note', 'proof-goal', 'exercise-goal-progress', 'exercise-submit',
     'exercise-choice'],
-  statement: 'PQP §5.3.5: the **X basis** is $|+\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + |1\\rangle)$ and '
-    + '$|-\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle - |1\\rangle)$ (Remark 5.87). Here take the Hadamard H by its matrix '
-    + '$\\tfrac{1}{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ (PQP p. 239; the yellow H box).\n\n'
-    + '- (a) In **H|0⟩** and **H|1⟩**, apply H to the basis states. Verify in the Dirac editor that you get |+⟩ and |−⟩.\n'
-    + '- (b) In **⟨+|−⟩**, build the inner product of your two states, H|1⟩ followed by H|0⟩ turned over: the effect 0, then H turned over (it is its own adjoint), on top of H|1⟩. What number is it? Prove it in the proof **⟨+|−⟩ = 0**, one rule a step, and answer the question below.\n'
-    + '- (c) PQP *defines* H as the map taking the X basis to the Z basis (Def. 5.91). Why would proving (b) from “H is unitary” then go round in a circle?',
+  statement: "PQP §5.3.5 introduces the **X basis**, $|+\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + |1\\rangle)$ and $|-\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle - |1\\rangle)$ (Remark 5.87). In this exercise, take the Hadamard H to be given by its matrix $\\tfrac{1}{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ (PQP p. 239). In the Playground, it is the yellow H box.\n\n- (a) In **H|0⟩** and **H|1⟩**, apply H to the basis states. Verify in the Dirac editor that you get |+⟩ and |−⟩.\n- (b) In **⟨+|−⟩**, build the inner product of your two states, H|1⟩ followed by H|0⟩ turned over. That means the effect 0, then H turned over (it is its own adjoint), on top of H|1⟩. What number is it? Prove it in the proof **⟨+|−⟩ = 0**, one rule per step, and answer the question below.\n- (c) PQP *defines* H as the map that takes the X basis to the Z basis (Def. 5.91). Why would proving (b) from “H is unitary” then go round in a circle?",
   done: 'H|0⟩ and H|1⟩ are |+⟩ and |−⟩, and their inner product is built and is 0.',
   checks: [
     { kind: 'diagram', doc: 'H|0⟩', equals: '|+\\rangle', nodes: { state: ['0'], hadamard: [''] }, label: '(a) “H|0⟩” is H applied to |0⟩, and is |+⟩' },
@@ -308,12 +279,7 @@ exercises.push({
   summary: 'H then CNOT turns |ij⟩ into PQP’s Bell state B_{2i+j} (Exercise 5.97).',
   features: ['circuit-doc-select', 'circuit-inputs', 'numbers-linked', 'numbers-matrix', 'proof-for-all',
     'proof-add-step', 'proof-rule-note', 'proof-goal', 'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
-  statement: 'PQP (5.50) numbers the **Bell basis** $B_0 = \\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$, '
-    + '$B_1 = \\tfrac{1}{\\sqrt2}(|01\\rangle + |10\\rangle)$, $B_2 = \\tfrac{1}{\\sqrt2}(|00\\rangle - |11\\rangle)$, '
-    + '$B_3 = \\tfrac{1}{\\sqrt2}(|01\\rangle - |10\\rangle)$. (Many books order them Φ⁺, Φ⁻, Ψ⁺, Ψ⁻; PQP’s B₁ is Ψ⁺ and B₂ is Φ⁻.)\n\n'
-    + '- (a) The four circuits **B₀** … **B₃** each apply H to the top wire, then CNOT. Choose each one’s starting state (the pickers on the left) so that it makes the Bell state with its number. *Adapted from PQP Exercise 5.97.*\n'
-    + '- (b) Why are the four orthonormal? Prove it in the proof **The Bell basis is orthonormal**: U is the circuit (H on the top wire, then CNOT) as one box, and the claim is ⟨kl| U† U |ij⟩ = ⟨kl|ij⟩ for every i, j, k, l — the proof checks each step for all sixteen values (for all i, j, k, l). Use that the circuit is unitary, and PQP Proposition 5.38.\n'
-    + '- (c) B₀ is the cup times a number. Which number?',
+  statement: "PQP numbers the **Bell basis** in equation (5.50): $B_0 = \\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$, $B_1 = \\tfrac{1}{\\sqrt2}(|01\\rangle + |10\\rangle)$, $B_2 = \\tfrac{1}{\\sqrt2}(|00\\rangle - |11\\rangle)$ and $B_3 = \\tfrac{1}{\\sqrt2}(|01\\rangle - |10\\rangle)$. Many books order them differently, as Φ⁺, Φ⁻, Ψ⁺, Ψ⁻, so be careful: PQP’s B₁ is Ψ⁺, and its B₂ is Φ⁻.\n\n- (a) The four circuits **B₀** … **B₃** each apply H to the top wire, then CNOT. Choose each one’s starting state (with the pickers on the left) so that it makes the Bell state with its number. *Adapted from PQP Exercise 5.97.*\n- (b) Why are the four orthonormal? Prove it in the proof **The Bell basis is orthonormal**. Here U is the circuit (H on the top wire, then CNOT) as one box, and the claim is ⟨kl| U† U |ij⟩ = ⟨kl|ij⟩ for every i, j, k, l. The proof checks each step for all sixteen values (for all i, j, k, l). Use the fact that the circuit is unitary, together with PQP Proposition 5.38.\n- (c) B₀ is the cup times a number. Which number?",
   done: 'Each circuit makes its Bell state, and the proof of (b) is solved.',
   checks: [
     { kind: 'diagram', doc: 'B₀', equals: '\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)', label: '(a) B₀' },
@@ -350,16 +316,11 @@ exercises.push({
 exercises.push({
   title: 'Logic gates as linear maps',
   level: 2,
-  summary: 'CNOT is COPY then XOR (5.48); the Toffoli gate makes AND reversible.',
+  summary: "CNOT is COPY then XOR (5.48), and the Toffoli gate makes AND reversible.",
   features: ['diagram-add-node', 'diagram-legs', 'diagram-draw-wire', 'node-z-spider', 'node-x-spider', 'node-scalar',
     'diagram-label', 'dirac-input', 'dirac-verify', 'circuit-doc-select', 'circuit-place-gates', 'circuit-control',
     'gate-x', 'numbers-linked', 'numbers-properties', 'exercise-submit', 'exercise-choice'],
-  statement: 'PQP §5.3.4 turns a logic gate into a linear map by summing |output⟩⟨input| over its truth table. COPY '
-    + 'is the Z spider with one input and two outputs; XOR is the X spider with two inputs and one output, times √2 '
-    + '(PQP Prop. 5.88).\n\n'
-    + '- (a) In **COPY then XOR**, build CNOT as equation (5.48) says: copy the first wire, then XOR one copy into the second. Add a number √2. Verify it in the Dirac editor against `\\operatorname{CNOT}`. *Adapted from PQP Exercise 5.86.*\n'
-    + '- (b) AND is not unitary and has no inverse (PQP p. 233; Exercise 5.83: a gate is unitary exactly when it is invertible). Going beyond PQP: in the circuit **Toffoli**, put controls on the first two wires and an X on the third. With the third wire starting at |0⟩, what does it end up holding? Check in the Numbers Editor that the gate is unitary.\n'
-    + '- (c) Why can’t a gate with fewer outputs than inputs be unitary?',
+  statement: "PQP §5.3.4 shows how to turn a logic gate into a linear map, by summing |output⟩⟨input| over its truth table. COPY is the Z spider with one input and two outputs, and XOR is the X spider with two inputs and one output, times √2 (PQP Prop. 5.88).\n\n- (a) In **COPY then XOR**, build CNOT the way equation (5.48) describes it: copy the first wire, then XOR one of the copies into the second wire. Add a number √2. Verify it in the Dirac editor against `\\operatorname{CNOT}`. *Adapted from PQP Exercise 5.86.*\n- (b) AND is not unitary, and it has no inverse (PQP p. 233). In fact, a gate is unitary exactly when it is invertible (Exercise 5.83). This part goes a little beyond PQP: in the circuit **Toffoli**, put controls on the first two wires and an X on the third. If the third wire starts at |0⟩, what does it end up holding? Check in the Numbers Editor that the gate is unitary.\n- (c) Why can’t a gate with fewer outputs than inputs be unitary?",
   done: 'Your COPY-then-XOR diagram is CNOT, and your Toffoli circuit is the Toffoli gate.',
   checks: [
     { kind: 'diagram', doc: 'COPY then XOR', equals: '\\operatorname{CNOT}', nodes: { 'z-spider': [''], 'x-spider': [''] }, label: '(a) “COPY then XOR” is built from a Z and an X spider, and is CNOT' },
@@ -378,17 +339,11 @@ exercises.push({
 exercises.push({
   title: 'Self-adjoint is not positive',
   level: 3,
-  summary: 'f†∘f is positive (a proof); the matrix entries can’t tell you positivity, the eigenvalues can.',
+  summary: "f†∘f is self-adjoint (a proof), and positivity can’t be read off the matrix entries, though the eigenvalues can tell you.",
   features: ['proof-strict', 'diagram-unfold', 'rule-fold', 'rule-adjoint', 'diagram-doc-select',
     'diagram-copy-paste', 'numbers-linked', 'numbers-properties', 'numbers-eigenvalues', 'proof-goal',
     'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
-  statement: 'PQP Definition 4.60: f is positive if it is g† ∘ g. In matrices, a positive process is self-adjoint '
-    + 'with non-negative diagonal entries; but PQP warns (p. 201) that positivity cannot be read off the entries. '
-    + 'For a self-adjoint map it is decided by the eigenvalues (the spectral theorem, Thm 5.71, with Prop. 5.44).\n\n'
-    + '- (a) Prove that f† ∘ f is self-adjoint, using what † does to a diagram, in the proof **f†∘f is self-adjoint**: it starts from (f† ∘ f)†, folded into a box and turned over. It is *strict*: it holds in every process theory, for any f.\n'
-    + '- (b) The diagrams **P**, **Q** and **R** hold three self-adjoint boxes, each with non-negative diagonal entries. Look at each in the Numbers Editor. Copy the one that is **not** positive into **Self-adjoint, not positive**.\n'
-    + '- (c) Which eigenvalue gives it away? For the other two, write them as g† ∘ g for some g (you may describe g by its matrix).\n'
-    + '- (d) PQP Proposition 5.74: f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm?',
+  statement: "PQP Definition 4.60 says that f is positive if it is g† ∘ g. In matrices, a positive process is self-adjoint with non-negative diagonal entries. But PQP warns (p. 201) that you can’t decide positivity just by reading the entries. For a self-adjoint map, it is decided by the eigenvalues instead (the spectral theorem, Thm 5.71, with Prop. 5.44).\n\n- (a) Prove that f† ∘ f is self-adjoint, using what † does to a diagram, in the proof **f†∘f is self-adjoint**. It starts from (f† ∘ f)†, folded into a box and turned over. This proof is *strict*, which means it holds in every process theory, for any f.\n- (b) The diagrams **P**, **Q** and **R** hold three self-adjoint boxes, each with non-negative diagonal entries. Look at each one in the Numbers Editor, and copy the one that is **not** positive into **Self-adjoint, not positive**.\n- (c) Which eigenvalue gives it away? For the other two, write them as g† ∘ g for some g (you can describe g by its matrix).\n- (d) PQP Proposition 5.74 says that f† ∘ f is separable exactly when f is. Why is that a sign that † behaves like a norm?",
   done: 'The proof of (a) is solved, and “Self-adjoint, not positive” is self-adjoint with a non-negative diagonal, and not positive.',
   checks: [
     { kind: 'matrix', doc: 'Self-adjoint, not positive', is: ['selfAdjoint'], isNot: ['positive'], diagNonNeg: true, label: '(b) “Self-adjoint, not positive” is self-adjoint, has a non-negative diagonal, and is not positive' },
@@ -414,13 +369,7 @@ exercises.push({
   summary: 'Random substitution, completeness (Thm 5.104), and an equation of your own that fails.',
   features: ['proof-doc-select', 'proof-check', 'diagram-add-node', 'node-box', 'node-hadamard', 'node-state',
     'node-scalar', 'node-z-spider', 'exercise-submit', 'exercise-choice'],
-  statement: 'The checker tests an equation between diagrams with symbolic boxes by giving each box a random complex '
-    + 'matrix, the same on both sides, and its adjoint the conjugate transpose of that matrix. Each choice is what '
-    + 'PQP calls an *interpretation* in linear maps (Def. 5.102; Example 5.103 works one out). PQP Theorem 5.104 '
-    + '(due to Selinger): two string diagrams are equal as diagrams exactly when they agree in **every** interpretation.\n\n'
-    + '- (a) Make a proof of your own, with ＋ New, between two diagrams with symbolic boxes (f, g, …) that are **not** the same diagram, so that its check **fails**. Read the counterexample in the step’s message.\n'
-    + '- (b) Make another proof that checks only because of the particular maps in it (H, a basis state, a spider, a number): true for those, but not a law about all boxes.\n'
-    + '- (c) A failed check is a proof that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex (PQP Thm 5.105 is about relations)?',
+  statement: "The checker tests an equation between diagrams with symbolic boxes by giving each box a random complex matrix, the same on both sides, and making its adjoint the conjugate transpose of that matrix. Each such choice is what PQP calls an *interpretation* in linear maps (Def. 5.102; Example 5.103 works one out). PQP Theorem 5.104, which is due to Selinger, says that two string diagrams are equal as diagrams exactly when they agree in **every** interpretation.\n\n- (a) Make a proof of your own, using ＋ New, between two diagrams with symbolic boxes (f, g, …) that are **not** the same diagram, so that its check **fails**. Read the counterexample in the step’s message.\n- (b) Now make another proof that checks only because of the particular maps in it (H, a basis state, a spider, a number). It should be true for those maps, but not a law about all boxes.\n- (c) A failed check proves that the equation is not a law. Why is a passed check only evidence? What does Theorem 5.104 add, and why does it matter that the random numbers are complex (PQP Thm 5.105 is about relations)?",
   done: 'You have a failing symbolic proof and a passing concrete one, and you can answer (c).',
   mayFail: ['An example: f ∘ g = g ∘ f?'],
   checks: [

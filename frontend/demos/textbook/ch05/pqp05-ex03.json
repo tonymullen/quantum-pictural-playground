@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "5.3 Side by side is Kronecker",
- "description": "M ⊗ N and N ⊗ M as matrices: the Kronecker product, left wire first (Thm 5.53).",
+ "description": "M ⊗ N and N ⊗ M as matrices: the Kronecker product, with the left wire first (Thm 5.53).",
  "summary": {
   "circuits": 0,
   "diagrams": 4,
@@ -212,7 +212,7 @@
   "number": "5.3",
   "title": "Side by side is Kronecker",
   "level": 1,
-  "statement": "PQP Theorem 5.53: the matrix of f ⊗ g is the **Kronecker product** of their matrices, equation (5.32): each entry of f, the left-hand box, multiplies a whole copy of g’s matrix.\n\n- (a) In **M ⊗ N**, put M on the left and N on the right (copy them from their diagrams). In **N ⊗ M**, the other way round.\n- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix? Answer below.\n- (c) A state and an effect side by side make a process: what is the matrix of $|0\\rangle \\otimes \\langle 1|$? Answer below. *Adapted from PQP Exercise 5.54.*",
+  "statement": "PQP Theorem 5.53 says that the matrix of f ⊗ g is the **Kronecker product** of their matrices, equation (5.32). Each entry of f, the left-hand box, multiplies a whole copy of g’s matrix.\n\n- (a) In **M ⊗ N**, put M on the left and N on the right (copy them from their diagrams). In **N ⊗ M**, put them the other way round.\n- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix? Answer the question below.\n- (c) A state and an effect side by side make a process. What is the matrix of $|0\\rangle \\otimes \\langle 1|$? Answer the question below. *Adapted from PQP Exercise 5.54.*",
   "done": "Both diagrams are the Kronecker products, in their orders.",
   "book": "textbook/ch05.html#ex-5-3",
   "checks": [
