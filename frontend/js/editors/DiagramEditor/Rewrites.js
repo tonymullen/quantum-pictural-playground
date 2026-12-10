@@ -146,6 +146,90 @@ function bypass(doc, n) {
   return id;
 }
 
+/* ---------------- Graph-like diagrams (PQS ch. 5, 7) ---------------- */
+
+const isZ = n => n && n.type === NODE_TYPES.Z_SPIDER && !n.thick;
+const isHEdge = n => n && n.type === NODE_TYPES.HADAMARD && !n.thick && n.inputs === 1 && n.outputs === 1;
+/** The far end of a wire leg of an H node: the node on its other side. */
+const acrossH = (doc, h, from) => {
+  for (const w of doc.wires) {
+    if (w.toNodeId === h.id && w.fromNodeId !== from.id) return doc.nodes.get(w.fromNodeId);
+    if (w.fromNodeId === h.id && w.toNodeId !== from.id) return doc.nodes.get(w.toNodeId);
+  }
+  return null;
+};
+/**
+ * A Z spider's neighbours in the graph, when every leg of it is a Hadamard edge to
+ * another (thin) Z spider, each neighbour reached once: [{ nb, h }]. Otherwise null
+ * (it has a boundary or another kind of leg: not an internal spider of a graph-like diagram).
+ */
+function hNeighbours(doc, s) {
+  const out = [];
+  for (const l of legs(doc, s)) {
+    if (!isHEdge(l.other)) return null;
+    const nb = acrossH(doc, l.other, s);
+    if (!isZ(nb) || nb === s || out.some(o => o.nb === nb)) return null;
+    out.push({ nb, h: l.other });
+  }
+  return out.length === s.inputs + s.outputs ? out : null;
+}
+/** The Hadamard edges between two spiders, and whether a plain wire joins them too. */
+function edgesBetween(doc, a, b) {
+  const hs = legs(doc, a).filter(l => isHEdge(l.other) && acrossH(doc, l.other, a) === b).map(l => l.other);
+  return { hs: [...new Set(hs)], plain: wireBetween(doc, a, b).length > 0 };
+}
+/** Every pair in `nodes` joined by at most one Hadamard edge and no plain wire (a simple graph there). */
+function simpleAmong(doc, nodes) {
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const e = edgesBetween(doc, nodes[i], nodes[j]);
+    if (e.plain || e.hs.length > 1) return false;
+  }
+  return true;
+}
+/** Remove a Hadamard edge: the H node, its two wires, and the legs they were on. */
+function removeHEdge(doc, h) {
+  const ends = doc.wires.filter(w => w.fromNodeId === h.id || w.toNodeId === h.id);
+  for (const w of ends) {
+    const s = doc.nodes.get(w.fromNodeId === h.id ? w.toNodeId : w.fromNodeId);
+    const dir = w.fromNodeId === h.id ? 'in' : 'out', port = w.fromNodeId === h.id ? w.toPort : w.fromPort;
+    if (s && s.isSpider()) doc.removeLeg(s, dir, port); else drop(doc, [w]);
+  }
+  doc.nodes.delete(h.id);
+}
+/** Add a Hadamard edge between two spiders: from the lower one's new output to the upper one's new input. */
+function addHEdge(doc, a, b) {
+  const [lo, hi] = a.y > b.y || (a.y === b.y && a.x < b.x) ? [a, b] : [b, a];
+  lo.outputs++; hi.inputs++;
+  if (lo.legThick && lo.legThick.out) lo.legThick.out.push(false);
+  if (hi.legThick && hi.legThick.in) hi.legThick.in.push(false);
+  const h = add(doc, NODE_TYPES.HADAMARD, (lo.x + hi.x) / 2 + 14, (lo.y + hi.y) / 2);
+  connect(doc, lo, lo.outputs - 1, h, 0); connect(doc, h, 0, hi, hi.inputs - 1);
+  return h;
+}
+/** Complement the edge between two spiders. */
+function toggleHEdge(doc, a, b) {
+  const { hs } = edgesBetween(doc, a, b);
+  if (hs.length) removeHEdge(doc, hs[0]); else addHEdge(doc, a, b);
+}
+/** A constant phase: its multiple of π/2 (0–3), or null for anything else. */
+const quarterOf = n => { const p = phaseOf(n.label); if (!p || Object.keys(p.symbols).length) return null; const c = p.constant.mod2(); const k = c.num * 2 / c.den; return Number.isInteger(k) ? k : null; };
+const addToPhase = (n, ph) => { n.label = labelOf(addPhases(phaseOf(n.label) || { constant: Phase.ZERO, symbols: {} }, { constant: ph, symbols: {} })); };
+/**
+ * A phase gadget's leaf (PQS (7.10)): a thin Z spider with a single leg, wired to a
+ * phase-free X hub whose other legs are plain wires to Z spiders. → { leaf, hub, on: Set of spiders } | null
+ */
+function gadgetOf(doc, leaf) {
+  if (!isZ(leaf) || leaf.inputs + leaf.outputs !== 1) return null;
+  const [l] = legs(doc, leaf);
+  const hub = l && l.other;
+  if (!hub || hub.type !== NODE_TYPES.X_SPIDER || hub.thick || !isZeroPhase(phaseOf(hub.label))) return null;
+  const rest = legs(doc, hub).filter(x => x.other !== leaf);
+  if (rest.length !== hub.inputs + hub.outputs - 1 || !rest.length) return null;
+  const on = new Set(rest.map(x => x.other));
+  if (on.size !== rest.length || ![...on].every(isZ)) return null;
+  return { leaf, hub, on };
+}
+
 /* ---------------- The rules ---------------- */
 
 /** A number node's label as a symbol λ, its inverse 1/λ (or λ⁻¹), or null for a numeral. */
@@ -447,6 +531,9 @@ const RULES = [
     apply(doc, { s, k }) {
       const link = wireBetween(doc, s, k)[0];
       const added = [];
+      // its open legs, found before any wire is dropped (a dropped wire would leave its leg looking open)
+      const open = [];
+      for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? s.inputs : s.outputs); i++) if (!doc.wireOnPort(s.id, dir, i)) open.push({ dir, i });
       for (const l of legs(doc, s)) {
         if (l.w === link) continue;
         drop(doc, [l.w]);
@@ -458,8 +545,7 @@ const RULES = [
         added.push(c);
       }
       // open legs of s get a copy each, too
-      for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? s.inputs : s.outputs); i++) {
-        if (doc.wireOnPort(s.id, dir, i)) continue;
+      for (const { dir, i } of open) {
         const p = s.port(dir, i);
         added.push(add(doc, copyType(k, dir), p.x, p.y + (dir === 'out' ? -30 : 30), { label: k.label, thick: !!k.thick, inputs: dir === 'out' ? 0 : 1, outputs: dir === 'out' ? 1 : 0 }));
       }
@@ -654,6 +740,69 @@ const RULES = [
       return { nodes: [a, b] };
     },
   },
+  {
+    // PQS Lemma 5.2.9 (5.10): an internal ±π/2 spider goes, its neighbourhood is complemented, its neighbours get ∓π/2
+    id: 'lc-remove', group: 'graph', name: 'Remove by local complementation (5.10)',
+    ref: 'an internal Z spider with phase ±π/2, joined by Hadamard edges: remove it, complement the edges among its neighbours, and give each neighbour ∓π/2 (PQS Lemma 5.2.9; up to a number, Remark 5.2.10)',
+    match(doc, sel) {
+      if (sel.length !== 1 || !isZ(sel[0])) return null;
+      const u = sel[0], q = quarterOf(u);
+      if (q !== 1 && q !== 3) return null;
+      const nbs = hNeighbours(doc, u);
+      if (!nbs || !nbs.length || !simpleAmong(doc, nbs.map(o => o.nb))) return null;
+      return { u, nbs: nbs.map(o => o.nb), sign: q === 1 ? 1 : -1 };
+    },
+    apply(doc, { u, nbs, sign }) {
+      for (const h of hNeighbours(doc, u).map(o => o.h)) removeHEdge(doc, h);
+      doc.nodes.delete(u.id);
+      for (let i = 0; i < nbs.length; i++) for (let j = i + 1; j < nbs.length; j++) toggleHEdge(doc, nbs[i], nbs[j]);
+      for (const n of nbs) addToPhase(n, new Phase(-sign, 2));
+      return { nodes: nbs };
+    },
+  },
+  {
+    // PQS Lemma 5.2.11: two joined internal spiders with phases 0 or π go; the three neighbour sets are complemented
+    // against each other, and pick up phases (Duncan, Kissinger, Perdrix and van de Wetering 2020, Lemma 5.3)
+    id: 'pivot-remove', group: 'graph', name: 'Remove by pivoting (Lemma 5.2.11)',
+    ref: 'two internal Z spiders with phases 0 or π, joined by a Hadamard edge: remove both, complement the edges between their other neighbours (only u’s, only v’s, both), and give them kπ, jπ and (j+k+1)π (PQS Lemma 5.2.11; up to a number)',
+    match(doc, sel) {
+      if (sel.length !== 2 || !sel.every(isZ)) return null;
+      const [u, v] = sel, ju = quarterOf(u), jv = quarterOf(v);
+      if ((ju !== 0 && ju !== 2) || (jv !== 0 && jv !== 2)) return null;
+      const nu = hNeighbours(doc, u), nv = hNeighbours(doc, v);
+      if (!nu || !nv || !nu.some(o => o.nb === v)) return null;
+      const Nu = nu.map(o => o.nb).filter(n => n !== v), Nv = nv.map(o => o.nb).filter(n => n !== u);
+      const W = Nu.filter(n => Nv.includes(n)), U = Nu.filter(n => !W.includes(n)), V = Nv.filter(n => !W.includes(n));
+      if (!simpleAmong(doc, [...U, ...V, ...W])) return null;
+      return { u, v, U, V, W, j: ju / 2, k: jv / 2 };
+    },
+    apply(doc, { u, v, U, V, W, j, k }) {
+      for (const s of [u, v]) { for (const h of (hNeighbours(doc, s) || []).map(o => o.h)) if (doc.nodes.has(h.id)) removeHEdge(doc, h); }
+      doc.nodes.delete(u.id); doc.nodes.delete(v.id);
+      for (const [A, B] of [[U, V], [U, W], [V, W]]) for (const a of A) for (const b of B) toggleHEdge(doc, a, b);
+      for (const n of U) if (k) addToPhase(n, Phase.PI);
+      for (const n of V) if (j) addToPhase(n, Phase.PI);
+      for (const n of W) if ((j + k + 1) % 2) addToPhase(n, Phase.PI);
+      return { nodes: [...U, ...V, ...W] };
+    },
+  },
+  {
+    // PQS (gf), §7.1.2: two phase gadgets on the same set of qubits fuse, and their phases add
+    id: 'gadget-fuse', group: 'graph', name: 'Fuse phase gadgets (gf)',
+    ref: 'two phase gadgets (a Z phase on a phase-free X hub) joined to the same spiders fuse into one, and their phases add (PQS (gf), §7.1.2)',
+    match(doc, sel) {
+      if (sel.length !== 2) return null;
+      const [a, b] = sel.map(n => gadgetOf(doc, n));
+      if (!a || !b || a.hub === b.hub || a.on.size !== b.on.size || ![...a.on].every(n => b.on.has(n))) return null;
+      return { a, b };
+    },
+    apply(doc, { a, b }) {
+      a.leaf.label = labelOf(addPhases(phaseOf(a.leaf.label), phaseOf(b.leaf.label)));
+      doc.removeWires(doc.wires.filter(w => w.fromNodeId === b.hub.id || w.toNodeId === b.hub.id));
+      doc.nodes.delete(b.hub.id); doc.nodes.delete(b.leaf.id);
+      return { nodes: [a.leaf, a.hub] };
+    },
+  },
 ];
 
 /**
@@ -738,7 +887,7 @@ export function rulesFor(doc, ids) {
       : r.id === 'bend' && ctx.opt.via.type.key === 'cup' ? 'Bend round a cup (transpose)'
       : r.id === 'identity-region' && ctx.because.length ? `${r.name} (${ctx.because.join(', ')})`
       : r.id === 'bialgebra' && ctx.back ? 'Strong complementarity (back to two spiders)' : r.name;
-    out.push({ id: r.id, name, ref: r.ref, ctx });
+    out.push({ id: r.id, name, ref: r.ref, ctx, ...(r.group ? { group: r.group } : {}) });
   }
   return out;
 }

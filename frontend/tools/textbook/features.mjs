@@ -100,6 +100,7 @@ const RAW = [
   ['diagram', 'diagram-fold', 'Fold a box', '▭ Fold / B folds a selection into one box F₁ that means what is in it'],
   ['diagram', 'diagram-unfold', 'Unfold a box', '⊞ Unfold / U puts a folded box’s contents back'],
   ['diagram', 'diagram-rewrite-buttons', 'Rewrite row', 'One button per rule that applies to the selection; each checked before it is kept'],
+  ['diagram', 'diagram-graph-menu', 'Graph-like ▾ menu', 'The graph-like rewrites (local complementation, pivoting, gadget fusion; PQS ch. 5, 7) in one menu of the rewrite row, shown when one applies'],
   ['diagram', 'diagram-export', 'Export a diagram', '⤓ Export (image, PDF, TikZ)'],
 
   // ---- Diagram pieces ----
@@ -230,6 +231,9 @@ const RAW = [
   ['rule', 'rule-hopf', 'Rule: disconnect (complementarity)', ''],
   ['rule', 'rule-bialgebra', 'Rule: strong complementarity (bialgebra)', 'PQP Thm 9.70, (9.74); PQS (sc)'],
   ['rule', 'rule-euler', 'Rule: Euler decomposition of H', 'PQP (9.120); PQS (eu)'],
+  ['rule', 'rule-lc-remove', 'Rule: remove by local complementation', 'PQS Lemma 5.2.9, (5.10)'],
+  ['rule', 'rule-pivot-remove', 'Rule: remove by pivoting', 'PQS Lemma 5.2.11'],
+  ['rule', 'rule-gadget-fuse', 'Rule: fuse phase gadgets', 'PQS (gf), §7.1.2'],
   ['rule', 'rule-discard-leg', 'Rule: fuse ⏚ into a spider', '(8.70), Thm 8.72: a bastard spider'],
   ['rule', 'rule-discard-sum', 'Rule: ⏚ as a sum over a basis', '(6.37)'],
   ['rule', 'rule-resolve', 'Rule: resolution of the identity', '(5.17)'],

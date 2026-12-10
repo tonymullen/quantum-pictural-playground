@@ -273,6 +273,12 @@
   padding: 1px 7px; font-size: 11px; cursor: pointer;
 }
 .diagram-inspector .insp-rules button:hover { background: rgba(204,167,0,0.12); border-color: #cca700; }
+.diagram-inspector .insp-rules .insp-rules-menu { flex: 0 0 auto; width: auto; max-width: max-content; }
+.diagram-inspector .insp-rules .insp-rules-menu {
+  background: transparent; color: #cca700; border: 1px solid #806a00; border-radius: 3px;
+  padding: 0 4px; font-size: 11px; cursor: pointer;
+}
+.diagram-inspector .insp-rules .insp-rules-menu option { color: var(--text-primary, #ddd); background: var(--bg-panel, #222); }
 
 /* Naming documents in place (InlineRename) */
 .rename-btn { font-size: 12px; }

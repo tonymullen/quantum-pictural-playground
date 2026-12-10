@@ -519,12 +519,24 @@ export default class DiagramEditor {
     if (!rules.length) return;
     const lab = document.createElement('span'); lab.textContent = 'Rewrite'; lab.className = 'insp-dim';
     this.inspRules.appendChild(lab);
-    for (const r of rules) {
+    const run = id => { this.canvas.rewrite(id); this.canvas.canvas.focus({ preventScroll: true }); };   // keys (Cmd+Z) go to the canvas
+    for (const r of rules.filter(x => !x.group)) {
       const b = document.createElement('button');
       b.textContent = r.name;
       b.title = `${r.ref} — checked before it is applied`;
-      b.addEventListener('click', () => { this.canvas.rewrite(r.id); this.canvas.canvas.focus({ preventScroll: true }); });   // keys (Cmd+Z) go to the canvas
+      b.addEventListener('click', () => run(r.id));
       this.inspRules.appendChild(b);
+    }
+    // the graph-like rules (PQS ch. 5, 7) share one menu, shown only when one of them applies
+    const graph = rules.filter(x => x.group === 'graph');
+    if (graph.length) {
+      const m = document.createElement('select');
+      m.className = 'insp-rules-menu';
+      m.title = 'Rewrites of graph-like diagrams (PQS ch. 5 and 7) that apply to the selection — checked before they are applied';
+      m.appendChild(Object.assign(document.createElement('option'), { textContent: 'Graph-like ▾', value: '', disabled: true, selected: true }));
+      for (const r of graph) m.appendChild(Object.assign(document.createElement('option'), { textContent: r.name, value: r.id, title: r.ref }));
+      m.addEventListener('change', () => { const id = m.value; m.value = ''; if (id) run(id); });
+      this.inspRules.appendChild(m);
     }
   }
 

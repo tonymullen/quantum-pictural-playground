@@ -15,7 +15,7 @@
  * checks that, and that the Optimiser's circuit for it is the same map up to a
  * global phase.
  */
-import { circuit, leaf, split, withExercise, derivedDiagram, CircuitDocument } from '../demo-kit.mjs';
+import { circuit, leaf, split, withExercise, derivedDiagram, CircuitDocument, goalProof, add, wire, inWire, NT } from '../demo-kit.mjs';
 import { circuitTensor } from '../../js/core/CircuitGates.js';
 import { optimise, gatesToColumns } from '../../js/core/ZXOptimise.js';
 import Tensor from '../../js/core/Tensor.js';
@@ -459,6 +459,46 @@ exercises.push({
     return withExercise(split('vertical', 0.5,
       split('horizontal', 0.5, leaf('Circuit Editor', { docId: g.id }), leaf('Optimiser', { docId: g.id })),
       split('horizontal', 0.5, leaf('Boolean View', { docId: g.id }), leaf('Circuit Editor', { docId: y.id }))));
+  },
+});
+
+// 7.7: two phase gadgets that cancel, by gadget fusion (gf) and then copying (PQS §7.1.2, (7.10), (gf))
+// the gadgets hang below the wires (each phase spider a state into its hub), so copying it through the hub works directly
+const gadgetsOn = (phases, d) => {
+  const i0 = inWire(d, 120, 520), i1 = inWire(d, 320, 520), o0 = inWire(d, 120, 100), o1 = inWire(d, 320, 100);
+  const q0 = add(d, NT.Z_SPIDER, 120, 220, { i: 1 + phases.length, o: 1, label: '' });
+  const q1 = add(d, NT.Z_SPIDER, 320, 220, { i: 1 + phases.length, o: 1, label: '' });
+  wire(d, i0, 0, q0, 0); wire(d, i1, 0, q1, 0); wire(d, q0, 0, o0, 0); wire(d, q1, 0, o1, 0);
+  phases.forEach((ph, k) => {
+    const x = 190 + 60 * k;
+    const hub = add(d, NT.X_SPIDER, x, 330, { i: 1, o: 2, label: '' }), leafZ = add(d, NT.Z_SPIDER, x, 420, { i: 0, o: 1, label: ph });
+    wire(d, leafZ, 0, hub, 0); wire(d, hub, 0, q0, 1 + k); wire(d, hub, 1, q1, 1 + k);
+  });
+};
+const twoWires = d => {
+  const i0 = inWire(d, 120, 520), i1 = inWire(d, 320, 520), o0 = inWire(d, 120, 100), o1 = inWire(d, 320, 100);
+  wire(d, i0, 0, o0, 0); wire(d, i1, 0, o1, 0);
+  add(d, NT.SCALAR, 420, 310, { label: '1/2' });
+};
+exercises.push({
+  title: 'Two gadgets cancel',
+  level: 2,
+  summary: 'Prove that phase gadgets with opposite phases on the same wires cancel: gadget fusion (gf), then the phase-free gadget comes apart (PQS §7.1.2).',
+  statement: 'A **phase gadget** is a Z spider with phase α joined to a phase-free X spider, the hub, whose other legs go '
+    + 'to the wires (PQS (7.10)). Two gadgets on exactly the same wires fuse into one, and their phases add: this is '
+    + '**gadget fusion** (gf). In the Playground it is one rewrite, under **Graph-like ▾**, when you select the two '
+    + 'gadgets’ phase spiders.\n\n'
+    + '- (a) In the Proof Editor, the first step has two gadgets on the same two wires, with phases π/4 and −π/4. The '
+    + 'last step is the two wires on their own, times ½ (PQS leaves this number out, but the Playground keeps it). Fill in '
+    + 'the steps between. Start with gadget fusion. A gadget with phase 0 then comes apart: its phase spider is a state that '
+    + 'copies through the hub, and what is left fuses into the wires.\n',
+  done: 'The proof is solved: every step checks, and each is one rule.',
+  features: ['proof-goal', 'proof-check', 'diagram-graph-menu', 'rule-gadget-fuse', 'rule-copy', 'rule-fuse', 'rule-identity', 'rule-numbers'],
+  checks: [{ kind: 'goal', proof: 'Two gadgets cancel', label: '(a) The gadgets are gone: the proof is solved' }],
+  ungraded: [],
+  build() {
+    const p = goalProof('Two gadgets cancel', { build: d => gadgetsOn(['π/4', '-π/4'], d) }, { build: twoWires }, { minSteps: 4 });
+    return withExercise(split('horizontal', 0.62, leaf('Proof Editor', { proofId: p.id, selected: 0 }), leaf('Rule Reference', { q: 'gadget' })));
   },
 });
 

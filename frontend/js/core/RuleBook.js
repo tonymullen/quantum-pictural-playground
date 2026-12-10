@@ -26,6 +26,7 @@ export const FAMILIES = [
   ['numbers', 'Numbers'],
   ['given', 'Hypotheses, lines and other proofs'],
   ['spiders', 'Spiders (ZX)'],
+  ['graphlike', 'Graph-like diagrams (PQS)'],
   ['linear', 'Linear maps'],
 ];
 
@@ -117,6 +118,16 @@ export const RULES = [
     how: 'Select the H (or the three spiders), then the rewrite.' },
   { id: 'hopf', family: 'spiders', name: 'Disconnect (complementarity)', ref: 'PQP (9.30)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Two wires between a Z and an X spider disconnect.', how: 'Select the two spiders, then the rewrite.' },
+  // ---- graph-like diagrams (PQS ch. 5, 7): in the Diagram Editor's Graph-like ▾ menu ----
+  { id: 'lc-remove', pqs: 'lc', family: 'graphlike', name: 'Remove by local complementation (5.10)', ref: 'PQS Lemma 5.2.9, (5.10); Remark 5.2.10', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'In a graph-like diagram (Z spiders joined by Hadamard edges), an internal spider with phase ±π/2 can be removed: the edges among its neighbours are complemented, and each neighbour gets ∓π/2 (up to a non-zero number).',
+    how: 'Select the ±π/2 spider, then choose Remove by local complementation in the Graph-like menu of the row of rewrites.' },
+  { id: 'pivot-remove', pqs: 'p', family: 'graphlike', name: 'Remove by pivoting (Lemma 5.2.11)', ref: 'PQS Lemma 5.2.11, Def. 5.2.6', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Two internal spiders u, v with phases jπ and kπ, joined by a Hadamard edge, can be removed: the edges between their other neighbours are complemented across the three sets (only u’s, only v’s, both), which get kπ, jπ and (j + k + 1)π (up to a non-zero number).',
+    how: 'Select the two spiders, then choose Remove by pivoting in the Graph-like menu of the row of rewrites.' },
+  { id: 'gadget-fuse', pqs: 'gf', family: 'graphlike', name: 'Fuse phase gadgets (gf)', ref: 'PQS §7.1.2, (gf)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Two phase gadgets (a Z phase on a phase-free X hub) joined to the same spiders are one gadget, with the two phases added.',
+    how: 'Select the two gadgets’ phase spiders, then choose Fuse phase gadgets in the Graph-like menu of the row of rewrites.' },
   // ---- linear maps ----
   { id: 'discard-sum', family: 'linear', name: 'Discard as a sum over a basis (6.37)', ref: 'PQP (6.37)', chapter: 6, theory: 'linear', check: 'op',
     statement: 'Discarding is the doubled basis effects added up: ⏚ = Σᵢ ⟨i|^ (the doubled cap, decomposed in a basis).',

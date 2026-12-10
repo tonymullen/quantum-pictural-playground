@@ -13,9 +13,11 @@
  * exactly. Exercise 5.6's Given circuit is one whose Optimiser circuit is
  * exactly the same map, global phase included; the build checks that it still is.
  */
-import { add, wire, NT, circuit, goalProof, leaf, split, withExercise, derivedDiagram, inWire, CircuitDocument } from '../demo-kit.mjs';
+import { add, wire, NT, circuit, goalProof, leaf, split, withExercise, derivedDiagram, inWire, CircuitDocument, copyInto } from '../demo-kit.mjs';
 import { circuitTensor } from '../../js/core/CircuitGates.js';
 import { optimise, gatesToColumns } from '../../js/core/ZXOptimise.js';
+import DiagramDocument from '../../js/editors/DiagramEditor/DiagramDocument.js';
+import { rulesFor, applyRewrite } from '../../js/editors/DiagramEditor/Rewrites.js';
 
 const demos = [];
 const exercises = [];
@@ -444,6 +446,64 @@ exercises.push({
     const c = C('Yours', 4, [], ['0', '0', '0', '0']);
     c._undoStack = [];
     return withExercise(split('vertical', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+  },
+});
+
+// 5.8: removing internal spiders by hand: local complementation (Lemma 5.2.9) and pivoting (Lemma 5.2.11)
+// a (input) and d (output) are boundary spiders; m (π/2), u (π) and v (0) are internal. Edges: a–m, m–d, a–d, a–u, u–v, v–d.
+const internal = d => {
+  const i = inWire(d, 200, 560), o = inWire(d, 200, 60);
+  const a = add(d, NT.Z_SPIDER, 200, 470, { i: 1, o: 3, label: '' });
+  const m = add(d, NT.Z_SPIDER, 80, 310, { i: 1, o: 1, label: 'π/2' });
+  const u = add(d, NT.Z_SPIDER, 320, 380, { i: 1, o: 1, label: 'π' });
+  const v = add(d, NT.Z_SPIDER, 320, 230, { i: 1, o: 1, label: '' });
+  const dd = add(d, NT.Z_SPIDER, 200, 150, { i: 3, o: 1, label: '' });
+  const h = (x, y) => add(d, NT.HADAMARD, x, y);
+  const hm = h(130, 400), hmd = h(130, 220), had = h(200, 310), hau = h(270, 430), huv = h(320, 305), hvd = h(270, 185);
+  wire(d, i, 0, a, 0); wire(d, dd, 0, o, 0);
+  wire(d, a, 0, hm, 0); wire(d, hm, 0, m, 0);
+  wire(d, m, 0, hmd, 0); wire(d, hmd, 0, dd, 0);
+  wire(d, a, 1, had, 0); wire(d, had, 0, dd, 1);
+  wire(d, a, 2, hau, 0); wire(d, hau, 0, u, 0);
+  wire(d, u, 0, huv, 0); wire(d, huv, 0, v, 0);
+  wire(d, v, 0, hvd, 0); wire(d, hvd, 0, dd, 2);
+};
+/** The goal: the given diagram with m removed by local complementation and u, v by pivoting (as the rewrites do it), tidied. */
+const INTERNAL_GOAL = (() => {
+  const d = new DiagramDocument('goal'); internal(d);
+  const z = label => [...d.nodes.values()].find(n => n.type === NT.Z_SPIDER && n.label === label && n.inputs + n.outputs === 2);
+  const lc = rulesFor(d, [z('π/2').id]).find(r => r.id === 'lc-remove');
+  if (!lc || !applyRewrite(d, lc).ok) throw new Error('pqs05: Exercise 5.8’s local complementation no longer applies');
+  const u = z('π'), v = [...d.nodes.values()].find(n => n.type === NT.Z_SPIDER && n !== u && n.x === 320);
+  const pv = rulesFor(d, [u.id, v.id]).find(r => r.id === 'pivot-remove');
+  if (!pv || !applyRewrite(d, pv).ok) throw new Error('pqs05: Exercise 5.8’s pivot no longer applies');
+  // tidy: the two spiders and their Hadamard edge in a column, the numbers beside them
+  const spiders = [...d.nodes.values()].filter(n => n.type === NT.Z_SPIDER).sort((p, q) => q.y - p.y);
+  const hs = [...d.nodes.values()].filter(n => n.type === NT.HADAMARD);
+  if (spiders.length !== 2 || hs.length !== 1) throw new Error('pqs05: Exercise 5.8’s goal is not two spiders and one Hadamard edge');
+  spiders[0].x = 200; spiders[0].y = 420; spiders[1].x = 200; spiders[1].y = 200; hs[0].x = 200; hs[0].y = 310;
+  [...d.nodes.values()].filter(n => n.type === NT.SCALAR).forEach((n, k) => { n.x = 320; n.y = 260 + 60 * k; });
+  return d;
+})();
+exercises.push({
+  title: 'Removing internal spiders',
+  level: 2,
+  summary: 'Remove the internal spiders of a graph-like diagram by hand: one by local complementation and two by pivoting (PQS Lemmas 5.2.9 and 5.2.11).',
+  statement: 'A graph-like diagram is Z spiders joined by Hadamard edges. An **internal** spider is one with no input or '
+    + 'output of its own. An internal spider with phase ±π/2 can be removed by **local complementation** (PQS Lemma 5.2.9), '
+    + 'and two joined internal spiders with phases 0 or π can be removed together by **pivoting** (Lemma 5.2.11). In '
+    + 'the Playground, both are under **Graph-like ▾** in the Diagram Editor’s row of rewrites, which appears when you '
+    + 'select spiders they apply to.\n\n'
+    + '- (a) In the Proof Editor, the first step has two boundary spiders, joined to the input and the output, and three '
+    + 'internal ones: π/2 on the left, and π and 0 on the right. The last step has the internal spiders gone. Fill in the '
+    + 'steps between: remove the π/2 spider by local complementation, and the π and 0 spiders by pivoting.\n',
+  done: 'The proof is solved: every step checks, and each is one rule.',
+  features: ['proof-goal', 'proof-check', 'diagram-graph-menu', 'rule-lc-remove', 'rule-pivot-remove', 'diagram-rewrite-buttons'],
+  checks: [{ kind: 'goal', proof: 'Removing internal spiders', label: '(a) The internal spiders are gone: the proof is solved' }],
+  ungraded: [],
+  build() {
+    const p = goalProof('Removing internal spiders', { build: internal }, { build: copyInto(INTERNAL_GOAL) }, { minSteps: 2 });
+    return withExercise(split('horizontal', 0.62, leaf('Proof Editor', { proofId: p.id, selected: 0 }), leaf('Rule Reference', { q: 'graph-like' })));
   },
 });
 

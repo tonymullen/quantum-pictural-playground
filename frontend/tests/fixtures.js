@@ -2152,6 +2152,90 @@ log('\n=== M1n: Grading measurement outcomes (the outcomes check, PQS §5.4.2) =
   DocumentStore.clear();
 }
 
+log('\n=== M1o: Graph-like rewrites: local complementation, pivoting, gadget fusion (PQS ch. 5, 7) ===');
+{
+  // a graph-like diagram: Z spiders on a grid, Hadamard edges, an input on vertex 0 and an output on the last
+  const graph = (nV, edges, phases) => {
+    const d = new DiagramDocument('g');
+    const pos = i => ({ x: 120 + (i % 3) * 110, y: 520 - Math.floor(i / 3) * 120 });
+    const nd = (type, x, y, i, o, label = '') => { const n = new DiagramNode(type, x, y); n.inputs = i; n.outputs = o; n.label = label; d.nodes.set(n.id, n); return n; };
+    const deg = Array.from({ length: nV }, () => ({ i: 0, o: 0 }));
+    const dirE = edges.map(([a, b]) => (pos(a).y > pos(b).y || (pos(a).y === pos(b).y && pos(a).x < pos(b).x) ? [a, b] : [b, a]));
+    for (const [a, b] of dirE) { deg[a].o++; deg[b].i++; }
+    deg[0].i++; deg[nV - 1].o++;
+    const vs = Array.from({ length: nV }, (_, i) => nd(NT.Z_SPIDER, pos(i).x, pos(i).y, deg[i].i, deg[i].o, phases[i]));
+    const used = vs.map(() => ({ i: 0, o: 0 }));
+    const w = (a, ap, b, bp) => d.wires.push(new DiagramWire(a.id, ap, b.id, bp));
+    for (const [a, b] of dirE) { const h = nd(NT.HADAMARD, (pos(a).x + pos(b).x) / 2 + 10, (pos(a).y + pos(b).y) / 2, 1, 1); w(vs[a], used[a].o++, h, 0); w(h, 0, vs[b], used[b].i++); }
+    const i0 = nd(NT.IDENTITY, pos(0).x, pos(0).y + 60, 1, 1), o0 = nd(NT.IDENTITY, pos(nV - 1).x, pos(nV - 1).y - 60, 1, 1);
+    w(i0, 0, vs[0], used[0].i++); w(vs[nV - 1], used[nV - 1].o++, o0, 0);
+    return { d, vs };
+  };
+  const hCount = d => [...d.nodes.values()].filter(n => n.type === NT.HADAMARD).length;
+  // a star: centre 1 (π/2) joined to 0, 2, 3; removing it joins 0, 2 and 3 in a triangle, each with −π/2
+  {
+    const { d, vs } = graph(4, [[0, 1], [1, 2], [1, 3], [2, 3]], ['', 'π/2', 'π/4', '']);
+    const r = rulesFor(d, [vs[1].id]).find(x => x.id === 'lc-remove');
+    assert(r && r.group === 'graph', 'Local complementation applies to an internal π/2 spider, in the Graph-like group');
+    const res = applyRewrite(d, r);
+    assert(res.ok && !d.nodes.has(vs[1].id) && hCount(d) === 2, `…it checks, the spider goes, and the edges among 0, 2, 3 are complemented (2–3 goes, 0–2 and 0–3 come): ${hCount(d)} H edges`);
+    assert(vs[0].label === '-π/2' && vs[2].label === '-π/4' && vs[3].label === '-π/2', `…and each neighbour gets −π/2 (${vs[0].label}, ${vs[2].label}, ${vs[3].label})`);
+    assert(!rulesFor(d, [vs[0].id]).some(x => x.id === 'lc-remove'), 'A boundary spider (with an input) is not removed');
+  }
+  {
+    const { d, vs } = graph(4, [[0, 1], [1, 2], [2, 3]], ['', 'π/4', '', '']);
+    assert(!rulesFor(d, [vs[1].id]).some(x => x.id === 'lc-remove'), 'A π/4 spider is not removed by local complementation');
+  }
+  // pivoting: 1 (π) and 2 (0) joined, with neighbours 0 (only 1’s), 3 (only 2’s), 4 (both)
+  {
+    const { d, vs } = graph(5, [[0, 1], [1, 2], [2, 3], [1, 4], [2, 4], [3, 4]], ['', 'π', '', 'π/2', 'α']);
+    const r = rulesFor(d, [vs[1].id, vs[2].id]).find(x => x.id === 'pivot-remove');
+    const res = r && applyRewrite(d, r);
+    assert(res && res.ok && !d.nodes.has(vs[1].id) && !d.nodes.has(vs[2].id), 'Pivoting removes two joined internal spiders with phases π and 0, and checks');
+    assert(vs[0].label === '' && vs[3].label === '-π/2' && vs[4].label === 'α', `…only 1’s neighbours get kπ = 0, only 2’s get jπ = π, both get (j+k+1)π = 0 (${vs[0].label || 0}, ${vs[3].label}, ${vs[4].label})`);
+  }
+  // random graph-like diagrams: every removal the rules offer checks (the checker refuses any that would change the map)
+  let seed = 5; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const PH = ['', 'π/2', 'π', '-π/2', 'π/4', 'α'];
+  let offered = 0, ok = 0;
+  for (let t = 0; t < 60; t++) {
+    const nV = 4 + rnd(4), edges = [];
+    for (let a = 0; a < nV; a++) for (let b = a + 1; b < nV; b++) if (rnd(3) === 0) edges.push([a, b]);
+    const { d, vs } = graph(nV, edges, Array.from({ length: nV }, () => PH[rnd(PH.length)]));
+    const pairs = [...vs.map(u => [u.id]), ...vs.flatMap(u => vs.filter(v => v !== u).map(v => [u.id, v.id]))];
+    const hit = pairs.map(ids => [ids, rulesFor(d, ids).find(x => x.group === 'graph')]).find(([, r]) => r);
+    if (!hit) continue;
+    offered++; if (applyRewrite(d, hit[1]).ok) ok++;
+  }
+  assert(offered > 30 && ok === offered, `60 random graph-like diagrams: every local complementation or pivot offered checks (${ok}/${offered})`);
+  // gadget fusion: two gadgets on the same two spiders
+  {
+    const d = new DiagramDocument('gadgets');
+    const nd = (type, x, y, i, o, label = '') => { const n = new DiagramNode(type, x, y); n.inputs = i; n.outputs = o; n.label = label; d.nodes.set(n.id, n); return n; };
+    const w = (a, ap, b, bp) => d.wires.push(new DiagramWire(a.id, ap, b.id, bp));
+    const q0 = nd(NT.Z_SPIDER, 100, 300, 1, 3), q1 = nd(NT.Z_SPIDER, 300, 300, 1, 3);
+    const i0 = nd(NT.IDENTITY, 100, 400, 1, 1), i1 = nd(NT.IDENTITY, 300, 400, 1, 1), o0 = nd(NT.IDENTITY, 100, 150, 1, 1), o1 = nd(NT.IDENTITY, 300, 150, 1, 1);
+    w(i0, 0, q0, 0); w(i1, 0, q1, 0); w(q0, 0, o0, 0); w(q1, 0, o1, 0);
+    const gad = (x, label, port) => { const hub = nd(NT.X_SPIDER, x, 230, 2, 1); const leaf = nd(NT.Z_SPIDER, x, 170, 1, 0, label); w(q0, port, hub, 0); w(q1, port, hub, 1); w(hub, 0, leaf, 0); return leaf; };
+    const a = gad(180, 'α', 1), b = gad(230, 'β', 2);
+    const r = rulesFor(d, [a.id, b.id]).find(x => x.id === 'gadget-fuse');
+    const res = r && applyRewrite(d, r);
+    assert(res && res.ok && a.label === 'α+β' && !d.nodes.has(b.id) && q0.outputs === 2 && q1.outputs === 2, `Two gadgets on the same qubits fuse, phases adding, and it checks (${a.label}; relation ${res && res.relation})`);
+    assert(!rulesFor(d, [a.id, q0.id]).some(x => x.id === 'gadget-fuse'), 'A gadget and a wire spider: no gadget fusion');
+  }
+  // copying a state through a spider whose other legs are wired (it once gave those legs a second, open copy)
+  {
+    const d = new DiagramDocument('copy');
+    const nd = (type, x, y, i, o, label = '') => { const n = new DiagramNode(type, x, y); n.inputs = i; n.outputs = o; n.label = label; d.nodes.set(n.id, n); return n; };
+    const w = (a, ap, b, bp) => d.wires.push(new DiagramWire(a.id, ap, b.id, bp));
+    const k = nd(NT.Z_SPIDER, 200, 400, 0, 1), x = nd(NT.X_SPIDER, 200, 340, 1, 2), o0 = nd(NT.IDENTITY, 150, 260, 1, 1), o1 = nd(NT.IDENTITY, 250, 260, 1, 1);
+    w(k, 0, x, 0); w(x, 0, o0, 0); w(x, 1, o1, 0);
+    const res = applyRewrite(d, rulesFor(d, [k.id, x.id]).find(r => r.id === 'copy'));
+    const states = [...d.nodes.values()].filter(n => n.type === NT.Z_SPIDER);
+    assert(res.ok && states.length === 2 && states.every(n => n.outputs === 1 && n.inputs === 0), `A Z(0) state copies through an X spider with two wired legs: two states, one per leg (${states.length})`);
+  }
+}
+
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
 {
   // The dephasing dilation: a CNOT onto an environment in |0⟩, which is discarded
