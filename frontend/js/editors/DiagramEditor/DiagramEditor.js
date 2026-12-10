@@ -11,6 +11,7 @@ import DiagramCanvas from './DiagramCanvas.js';
 import DiagramToolbar from './DiagramToolbar.js';
 import { rulesFor } from './Rewrites.js';
 import { isFolded } from './Fold.js';
+import { isPauliBox } from './PauliBox.js';
 import { NODE_TYPES } from './DiagramNode.js';
 import DocumentStore from '../DocumentStore.js';
 import { renderSumPicture } from './SumPicture.js';
@@ -468,6 +469,7 @@ export default class DiagramEditor {
     }
     this.inspType.textContent = sp && sel.length === 0
       ? `${n.type.label} — ${sp.dir === 'in' ? 'input' : 'output'} leg selected (🗑 to remove)`
+      : folded && isPauliBox(n) ? `Pauli box (PQS §6.2) · outputs: the outcome, then ${n.inputs} qubit${n.inputs === 1 ? '' : 's'} · ⟨k| on the outcome gives ½(I + (−1)ᵏP)`
       : folded ? `Folded box · ${n.definition.nodes.length} node${n.definition.nodes.length === 1 ? '' : 's'} inside · ${n.inputs} in, ${n.outputs} out`
       : n.isOrientable() ? `${n.type.label} · ${orientedName(n)}` : n.type.label;
     const legView = !!(sp && sel.length === 0);
@@ -476,7 +478,7 @@ export default class DiagramEditor {
       this.inspIn.wrap.hidden = this.inspOut.wrap.hidden = this.inspOrient.hidden = this.inspThick.hidden = this.inspProcess.hidden = this.inspLeg.hidden = true;
       if (document.activeElement !== this.inspLabel || this._inspNodeId !== n.id) { this.inspLabel.value = n.label; this._showLabelPreview(); }
       this._inspNodeId = n.id;
-      this.inspLabel.placeholder = 'name';
+      this.inspLabel.placeholder = isPauliBox(n) ? 'Pauli string: XZ, IYY, …' : 'name';
       this._refreshRules([]);
       return;
     }
@@ -712,6 +714,21 @@ export default class DiagramEditor {
       this.paletteEl.appendChild(item);
     }
 
+    // PQS §6.2: a Pauli box, a folded box that knows its Pauli string (PauliBox.js)
+    const pauli = document.createElement('div');
+    pauli.className = 'palette-item';
+    pauli.title = 'PQS §6.2: plug ⟨k| into its first output (the outcome) to get the Pauli projector ½(I + (−1)ᵏP). Rename it to change the string; U unfolds it';
+    const sw = document.createElement('div');
+    sw.className = 'swatch palette-pauli'; sw.textContent = 'P';
+    pauli.append(sw, Object.assign(document.createElement('span'), { textContent: 'Pauli box (PQS)' }));
+    const pauliType = { addTo: (x, y) => this.canvas.addPauliBox(x, y) };
+    pauli.addEventListener('pointerdown', e => this._paletteDrag(e, pauliType, pauli));
+    pauli.addEventListener('click', () => {
+      if (this._paletteDragged) { this._paletteDragged = false; return; }
+      this.canvas.addPauliBox();
+    });
+    this.paletteEl.appendChild(pauli);
+
     this.canvasWrap.appendChild(this.paletteEl);
   }
 
@@ -746,7 +763,7 @@ export default class DiagramEditor {
       const sx = ev.clientX - rect.left, sy = ev.clientY - rect.top;
       if (sx < 0 || sy < 0 || sx > rect.width || sy > rect.height) return;
       const wc = this.canvas._screenToWorld(sx, sy);
-      this.canvas.addNode(type, wc.x, wc.y);
+      if (type.addTo) type.addTo(wc.x, wc.y); else this.canvas.addNode(type, wc.x, wc.y);
     };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   }

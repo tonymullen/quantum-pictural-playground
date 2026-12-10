@@ -122,6 +122,10 @@
   border: 2px solid currentColor;
   flex-shrink: 0;
 }
+.palette-item .swatch.palette-pauli {
+  border-radius: 2px; border-color: #5b7eaa; background: rgba(91,126,170,0.35);
+  font-size: 11px; font-weight: 600; line-height: 14px; text-align: center; font-style: italic;
+}
 /* Selection inspector (in the document bar) */
 .diagram-inspector {
   display: flex;

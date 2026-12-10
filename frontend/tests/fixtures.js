@@ -37,6 +37,7 @@ import * as Stab from '../js/core/Stabiliser.js';
 import { gflow, asGraph } from '../js/core/Pattern.js';
 import { PATTERN_EXAMPLES } from '../js/editors/PatternEditor/PatternEditor.js';
 import { zxNormalForm } from '../js/editors/BooleanView/BooleanView.js';
+import { addPauliBox, rebuildPauliBox, isPauliBox, isPauliString } from '../js/editors/DiagramEditor/PauliBox.js';
 import { circuitFromGraph } from '../js/core/ZXOptimise.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
@@ -2257,6 +2258,37 @@ log('\n=== M1p: Phase-free states as subspaces of 𝔽₂ⁿ (PQS §4.3) ===');
   const ghz = C3(['+', '0', '0'], [[g('ctrl'), g('X'), null], [g('ctrl'), null, g('X')]]);
   const sg = subspaceOf(ghz, booleanOf(ghz));
   assert(JSON.stringify(sg.basis) === '[[1,1,1]]' && sg.perp.length === 2, 'GHZ: S = Span{111}, and S⊥ has two vectors (PQS’s example in §4.3.2)');
+}
+
+log('\n=== M1q: Pauli boxes (PQS §6.2, Definition 6.2.3, (6.8)) ===');
+{
+  const PM = { I: [[1, 0], [0, 1]], X: [[0, 1], [1, 0]], Z: [[1, 0], [0, -1]], Y: [[[0, 0], [0, -1]], [[0, 1], [0, 0]]] };
+  const pm = p => Tensor.fromRows(PM[p].map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
+  const L = ['I', 'X', 'Y', 'Z'];
+  const strs = [...L, ...L.flatMap(a => L.map(b => a + b)), 'XYZ', 'ZIZ', 'III', 'YYX'];
+  const wrong = strs.filter(s => {
+    const d = new DiagramDocument('p'); addPauliBox(d, s, 0, 0);
+    const T = evaluateDiagram(d.toIR()).tensor, N = 1 << s.length;
+    const P = [...s].map(pm).reduce((a, b) => Tensor.kron(a, b));
+    if (T.rows !== 2 * N || T.cols !== N) return true;
+    for (const k of [0, 1]) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const got = T.d[(k * N + r) * N + c], p = P.d[r * N + c], sg = k ? -1 : 1;
+      if (Math.abs(got[0] - ((r === c) + sg * p[0]) / 2) > 1e-9 || Math.abs(got[1] - sg * p[1] / 2) > 1e-9) return true;
+    }
+    return false;
+  });
+  assert(!wrong.length, `⟨k| on a Pauli box's outcome is exactly ½(I + (−1)ᵏP), for ${strs.length} strings (Prop. 6.2.4)${wrong.length ? ': not ' + wrong : ''}`);
+  // renamed in place: the wires on the legs it keeps stay
+  const d = new DiagramDocument('r'); const box = addPauliBox(d, 'XZ', 300, 300);
+  const a = addN(d, NT.IDENTITY, 280, 400), b = addN(d, NT.IDENTITY, 320, 400), o = addN(d, NT.IDENTITY, 330, 200);
+  w(d, a, 0, box, 0); w(d, b, 0, box, 1); w(d, box, 2, o, 0);
+  rebuildPauliBox(d, box, 'Y');
+  assert(box.inputs === 1 && box.outputs === 2 && box.label === 'Y' && d.wires.length === 1 && d.wires[0].fromNodeId === a.id,
+    'Renaming a Pauli box rebuilds it: XZ → Y keeps the wire on input 0 and drops those on legs it no longer has');
+  const back = DiagramDocument.fromJSON(JSON.parse(JSON.stringify(d.toJSON())));
+  const nb = [...back.nodes.values()].find(n => n.label === 'Y');
+  assert(isPauliBox(nb) && nb.definition.pauli === 'Y', 'A Pauli box is still one after saving and loading');
+  assert(!isPauliString('XA') && !isPauliString('') && isPauliString('IXYZ'), 'Only strings of I, X, Y, Z are Pauli strings');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');

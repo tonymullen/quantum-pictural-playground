@@ -97,6 +97,7 @@ const RAW = [
   ['diagram', 'diagram-process-kind', 'General process boxes', 'Pure (doubled) vs General process; a general process’s legs can each be thin or thick'],
   ['diagram', 'diagram-leg-thin-thick', 'Thin/thick legs', 'Set a selected leg to Thin (classical) or Thick (quantum)'],
   ['diagram', 'diagram-strict-typing', 'Thick/thin typing', 'Refuses to join thick (quantum) and thin (classical) wires; mistyped pieces shown in red'],
+  ['diagram', 'diagram-pauli-box', 'Pauli box (PQS)', 'A folded box for a Pauli string: ⟨k| on its outcome gives ½(I + (−1)ᵏP); rename it to change the string (PQS §6.2)'],
   ['diagram', 'diagram-fold', 'Fold a box', '▭ Fold / B folds a selection into one box F₁ that means what is in it'],
   ['diagram', 'diagram-unfold', 'Unfold a box', '⊞ Unfold / U puts a folded box’s contents back'],
   ['diagram', 'diagram-rewrite-buttons', 'Rewrite row', 'One button per rule that applies to the selection; each checked before it is kept'],

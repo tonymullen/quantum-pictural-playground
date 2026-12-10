@@ -4054,8 +4054,27 @@
    "book": "textbook/pqs06.html#sec-6-2"
   },
   {
+   "id": "pqs06-pauli-box",
+   "name": "6.2 Pauli boxes",
+   "description": "PQS §6.2: a Pauli box for a Pauli string P has one more output than inputs, the outcome, and plugging ⟨k| into it gives the projector ½(I + (−1)ᵏP) (Definition 6.2.3, Proposition 6.2.4). Top left is the Pauli box for XZ, the Diagram Editor’s Pauli box piece renamed XZ; top right is the same box unfolded (U), as PQS (6.8) draws it: a Z spider on each qubit, between H and H for X, all joined to the outcome by one X spider, and the number √2. Below, the box for XX with the outcome 0 plugged in, as 1/√2 times an X effect (PQS’s normalisation), and its matrix ½(I + XX).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Demos"
+   ],
+   "file": "textbook/pqs06/pqs06-pauli-box.json",
+   "book": "textbook/pqs06.html#sec-6-2"
+  },
+  {
    "id": "pqs06-graph",
-   "name": "6.2 A graph state",
+   "name": "6.3 A graph state",
    "description": "PQS Example 6.3.8: a graph state is a stabiliser state. Three qubits start in |+⟩, and a CZ joins each pair connected in the graph, here a line 0 — 1 — 2. For each vertex, the Stabiliser View lists X on it and Z on each of its neighbours: XZI, ZXZ, IZX. Add a CZ between q0 and q2 to close the triangle, and watch the stabilisers follow the rule.",
    "summary": {
     "circuits": 1,
@@ -4074,7 +4093,7 @@
   },
   {
    "id": "pqs06-paulis",
-   "name": "6.3 The Paulis’ tableaux",
+   "name": "6.4 The Paulis’ tableaux",
    "description": "PQS (6.18): the four single-qubit Paulis have tableaux that differ only in their signs. Here X, Z and Y act on three different qubits, so the tableau shows all three at once: X sends Z to −Z, Z sends X to −X, and Y sends both to minus themselves. Select a single gate in the circuit to see the tableau of that gate alone; press Whole circuit to go back.",
    "summary": {
     "circuits": 1,
@@ -4093,7 +4112,7 @@
   },
   {
    "id": "pqs06-bits",
-   "name": "6.4 Bit strings and a symplectic matrix",
+   "name": "6.5 Bit strings and a symplectic matrix",
    "description": "PQS §6.4.3–6.4.4: a Pauli string as a bit string (z⃗ | x⃗), Z bits first, and a Clifford as a 2n × 2n matrix of bits. The Stabiliser View’s As bit strings section is open: the CNOT’s matrix Ŝ(CNOT), as PQS writes it after (6.23), a check that it is symplectic, and Y ⊗ X = (10|11) pushed through it to (10|10), which is Y ⊗ I.",
    "summary": {
     "circuits": 1,
@@ -4112,7 +4131,7 @@
   },
   {
    "id": "pqs06-inputs",
-   "name": "6.5 The inputs |±i⟩ and |T⟩",
+   "name": "6.6 The inputs |±i⟩ and |T⟩",
    "description": "Two more of the circuit’s fixed inputs. Above, |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ on two qubits: the Stabiliser View shows they are stabilised by +Y and −Y. Below, the magic state |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2 (PQS §3.3.1, normalised here): no Pauli string fixes it, so the view reads the circuit’s gates as a map instead. The Numbers Editor shows its amplitudes.",
    "summary": {
     "circuits": 2,
@@ -4333,6 +4352,29 @@
    "book": "textbook/pqs06.html#ex-6-9",
    "exercise": {
     "number": "6.9",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs06-ex10",
+   "name": "6.10 Pauli boxes",
+   "description": "Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex10.json",
+   "book": "textbook/pqs06.html#ex-6-10",
+   "exercise": {
+    "number": "6.10",
     "level": 2
    }
   },

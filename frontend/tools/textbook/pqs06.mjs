@@ -20,8 +20,15 @@
  * A stabiliser state, and a Clifford, are fixed by their Paulis only up to a
  * global phase (Cor. 6.3.1, Prop. 6.4.3), so the circuits built in
  * Exercises 6.3 and 6.6 are checked with upToPhase.
+ *
+ * Pauli boxes (§6.2, Definition 6.2.3 and (6.8)) are the Diagram Editor's
+ * Pauli box piece (js/editors/DiagramEditor/PauliBox.js): a folded box with the
+ * outcome as its first output. The tests check that ⟨k| on the outcome gives
+ * ½(I + (−1)^k P) exactly, for every string of one and two letters and some of three.
  */
-import { add, NT, circuit, leaf, split, withExercise, diagram, derivedDiagram } from '../demo-kit.mjs';
+import { add, wire, NT, circuit, leaf, split, withExercise, diagram, derivedDiagram } from '../demo-kit.mjs';
+import { addPauliBox } from '../../js/editors/DiagramEditor/PauliBox.js';
+import { unfoldBox } from '../../js/editors/DiagramEditor/Fold.js';
 
 const demos = [];
 const exercises = [];
@@ -84,9 +91,34 @@ demos.push({
 });
 
 demos.push({
+  id: 'pqs06-pauli-box',
+  anchor: 'sec-6-2',
+  name: '6.2 Pauli boxes',
+  description: 'PQS §6.2: a Pauli box for a Pauli string P has one more output than inputs, the outcome, and plugging ⟨k| '
+    + 'into it gives the projector ½(I + (−1)ᵏP) (Definition 6.2.3, Proposition 6.2.4). Top left is the Pauli box for XZ, '
+    + 'the Diagram Editor’s Pauli box piece renamed XZ; top right is the same box unfolded (U), as PQS (6.8) draws it: a Z '
+    + 'spider on each qubit, between H and H for X, all joined to the outcome by one X spider, and the number √2. Below, the '
+    + 'box for XX with the outcome 0 plugged in, as 1/√2 times an X effect (PQS’s normalisation), and its matrix ½(I + XX).',
+  features: ['diagram-pauli-box', 'diagram-fold', 'node-x-spider', 'node-scalar', 'numbers-matrix'],
+  build() {
+    const folded = diagram('Pauli box XZ', d => { addPauliBox(d, 'XZ', 300, 300); });
+    const open = diagram('Pauli box XZ, unfolded', d => { unfoldBox(d, addPauliBox(d, 'XZ', 300, 300)); });
+    const proj = diagram('Π⁽⁰⁾ for XX, from a Pauli box', d => {
+      const box = addPauliBox(d, 'XX', 300, 300);
+      const k = add(d, NT.X_SPIDER, box.port('out', 0).x, 200, { i: 1, o: 0 });
+      wire(d, box, 0, k, 0);
+      add(d, NT.SCALAR, 200, 220, { label: '1/√2' });
+    });
+    return split('vertical', 0.5,
+      split('horizontal', 0.5, leaf('Diagram Editor', { docId: folded.id }), leaf('Diagram Editor', { docId: open.id })),
+      split('horizontal', 0.5, leaf('Diagram Editor', { docId: proj.id }), leaf('Numbers Editor', { docId: proj.id })));
+  },
+});
+
+demos.push({
   id: 'pqs06-graph',
   anchor: 'sec-6-3',
-  name: '6.2 A graph state',
+  name: '6.3 A graph state',
   description: 'PQS Example 6.3.8: a graph state is a stabiliser state. Three qubits start in |+⟩, and a CZ joins each '
     + 'pair connected in the graph, here a line 0 — 1 — 2. For each vertex, the Stabiliser View lists X on it and Z on '
     + 'each of its neighbours: XZI, ZXZ, IZX. Add a CZ between q0 and q2 to close the triangle, and watch the '
@@ -103,7 +135,7 @@ demos.push({
 demos.push({
   id: 'pqs06-paulis',
   anchor: 'sec-6-4',
-  name: '6.3 The Paulis’ tableaux',
+  name: '6.4 The Paulis’ tableaux',
   description: 'PQS (6.18): the four single-qubit Paulis have tableaux that differ only in their signs. Here X, Z and Y '
     + 'act on three different qubits, so the tableau shows all three at once: X sends Z to −Z, Z sends X to −X, and Y '
     + 'sends both to minus themselves. Select a single gate in the circuit to see the tableau of that gate alone; '
@@ -118,7 +150,7 @@ demos.push({
 demos.push({
   id: 'pqs06-bits',
   anchor: 'sec-6-4-bits',
-  name: '6.4 Bit strings and a symplectic matrix',
+  name: '6.5 Bit strings and a symplectic matrix',
   description: 'PQS §6.4.3–6.4.4: a Pauli string as a bit string (z⃗ | x⃗), Z bits first, and a Clifford as a 2n × 2n matrix of bits. '
     + 'The Stabiliser View’s As bit strings section is open: the CNOT’s matrix Ŝ(CNOT), as PQS writes it after (6.23), a check that it is '
     + 'symplectic, and Y ⊗ X = (10|11) pushed through it to (10|10), which is Y ⊗ I.',
@@ -132,7 +164,7 @@ demos.push({
 demos.push({
   id: 'pqs06-inputs',
   anchor: 'sec-6-5',
-  name: '6.5 The inputs |±i⟩ and |T⟩',
+  name: '6.6 The inputs |±i⟩ and |T⟩',
   description: 'Two more of the circuit’s fixed inputs. Above, |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ on two qubits: the Stabiliser View '
     + 'shows they are stabilised by +Y and −Y. Below, the magic state |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2 (PQS §3.3.1, normalised here): no Pauli '
     + 'string fixes it, so the view reads the circuit’s gates as a map instead. The Numbers Editor shows its amplitudes.',
@@ -506,6 +538,47 @@ exercises.push({
     const c = circuit('Try it', 3, [[0, 0, 'T']], open(3));
     c._undoStack = [];
     return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+  },
+});
+
+// 6.10: a Pauli projector from a Pauli box; measure boxes (PQS §6.2, Definition 6.2.3, Definition 6.2.6)
+exercises.push({
+  title: 'Pauli boxes',
+  level: 2,
+  summary: 'Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).',
+  statement: 'A Pauli box for a Pauli string P has the qubits’ wires and one more output, the outcome. Plugging the '
+    + 'normalised effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS '
+    + 'Definition 6.2.3, Proposition 6.2.4). PQS writes ⟨k| as an X effect with phase kπ, times 1/√2. In the Diagram '
+    + 'Editor, the Pauli box is the last piece under Components; its outcome is its first (leftmost) output, and you '
+    + 'choose P by renaming the box.\n\n'
+    + '- (a) In the diagram **Yours**, build $\\Pi^{(1)}_{XZ} = \\tfrac12(I \\otimes I - X \\otimes Z)$ from a Pauli box.\n'
+    + '- (b) Add a second Pauli box anywhere, rename it XIZ and unfold it (U). Then answer the questions below.',
+  done: '“Yours” is ½(I − X ⊗ Z), and both questions are answered.',
+  features: ['diagram-pauli-box', 'diagram-fold', 'node-x-spider', 'node-scalar', 'diagram-add-node', 'diagram-draw-wire', 'exercise-choice'],
+  checks: [
+    { kind: 'diagram', doc: 'Yours', equals: '\\frac{1}{2}(I \\otimes I - X \\otimes Z)', label: '(a) “Yours” is ½(I − X ⊗ Z)' },
+    { kind: 'choice', id: 'identity', label: '(b) An I in the string',
+      question: 'In the unfolded Pauli box for XIZ, what is on q1?',
+      options: ['A plain wire, not joined to the outcome', 'A Z spider joined to the outcome', 'Two Hadamards', 'An X spider with phase π'],
+      answer: 0,
+      explain: 'Π for a string with I on a qubit does nothing to that qubit (PQS (6.11)). The I box is |0⟩ ⊗ I, whose |0⟩ fuses into the outcome’s X spider and leaves only a number.',
+      why: [null, 'That is what a Z on q1 would give.', 'Hadamards on both sides of a Z spider are what an X gives.', 'Look again after unfolding: q1 does not meet the outcome at all.'] },
+    { kind: 'choice', id: 'repeat', label: '(c) Measuring twice',
+      question: 'A measure box M satisfies (PQS (6.12), Definition 6.2.6): M twice in a row, keeping both outcomes, equals '
+        + 'M once with its outcome copied by a Z spider. Every Pauli box is a measure box (Proposition 6.2.7). What does '
+        + 'that equation say about measuring P twice?',
+      options: ['The second measurement gives the same outcome as the first', 'The two outcomes are independent coin flips',
+        'The second measurement always gives 0', 'Measuring does not change the state'],
+      answer: 0,
+      explain: 'A Z spider copies basis states, so the two outcomes on the right are the same bit: measuring P again repeats the first answer. '
+        + 'With ⟨j| and ⟨k| plugged in, it says $\\Pi^{(j)}_P \\Pi^{(k)}_P$ is $\\Pi^{(k)}_P$ when j = k and 0 otherwise (PQS Exercise 6.9).',
+      why: [null, 'Then the right-hand side would have two separate outcomes, not one copied.', 'Nothing in the equation picks out 0.',
+        'The projector changes any state that is not already an eigenstate of P.'] },
+  ],
+  ungraded: [],
+  build() {
+    const y = diagram('Yours', () => {});
+    return withExercise(split('vertical', 0.62, leaf('Diagram Editor', { docId: y.id }), leaf('Numbers Editor', { docId: y.id })));
   },
 });
 
