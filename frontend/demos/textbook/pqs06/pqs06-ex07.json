@@ -1,10 +1,10 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.7 Cliffords as matrices of bits",
- "description": "Write Pauli strings as bit strings and single-qubit Cliffords as symplectic matrices, and see what the matrices forget (PQS §6.4.3–6.4.4, Prop. 6.4.7).",
+ "name": "6.7 Same tableau, same Clifford",
+ "description": "Rebuild a Clifford from H, S and CNOT gates by matching its tableau, which fixes it up to a global phase (PQS Prop. 6.4.3, Thm 6.3.17).",
  "summary": {
-  "circuits": 1,
+  "circuits": 2,
   "diagrams": 0,
   "proofs": 0,
   "sums": 0
@@ -14,19 +14,30 @@
    "kind": "circuit",
    "id": "circ-1",
    "data": {
-    "name": "U",
-    "nQubits": 1,
+    "name": "Given",
+    "nQubits": 2,
     "tensorOrder": "big-endian",
     "inputs": [
+     "open",
      "open"
     ],
     "outputs": [
+     "open",
      "open"
     ],
     "columns": [
      [
       {
-       "gate": "H"
+       "gate": "Y"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "Z"
       }
      ]
     ],
@@ -36,10 +47,31 @@
    }
   },
   {
+   "kind": "circuit",
+   "id": "circ-2",
+   "data": {
+    "name": "Yours",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
    "kind": "diagram",
    "id": "doc-1",
    "data": {
-    "name": "U · diagram",
+    "name": "Given · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": "circ-1",
@@ -47,9 +79,142 @@
     "nodes": [
      {
       "id": "node-1",
-      "typeKey": "hadamard",
+      "typeKey": "z-spider",
       "x": 120,
-      "y": 440,
+      "y": 464,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 416,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "hadamard",
+      "x": 175,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "i√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0,
+         1.4142135623730951
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 1,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-2",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
       "label": "",
       "inputs": 1,
       "outputs": 1,
@@ -73,15 +238,29 @@
    },
    {
     "type": "split",
-    "direction": "horizontal",
+    "direction": "vertical",
     "ratio": 0.5,
     "children": [
      {
-      "type": "leaf",
-      "editorType": "Circuit Editor",
-      "state": {
-       "docId": "circ-1"
-      }
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.55,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-2"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Stabiliser View",
+        "state": {
+         "docId": "circ-2"
+        }
+       }
+      ]
      },
      {
       "type": "leaf",
@@ -98,75 +277,46 @@
   "id": "pqs06-ex07",
   "chapter": "6",
   "number": "6.7",
-  "title": "Cliffords as matrices of bits",
-  "level": 2,
-  "statement": "PQS writes a Pauli string as a bit string (z⃗ | x⃗), with the Z bits first and the X bits second, so X = (0|1), Y = (1|1) and Z = (1|0) (PQS (6.19), (6.20)). A Clifford U then becomes a matrix of bits Ŝ(U), whose columns are the bit strings of where it sends each $Z_q$ and then each $X_q$ (§6.4.4). The Stabiliser View shows both under As bit strings.\n\n- (a) Work out the bit string of X ⊗ Y by hand, and answer the first question below.\n- (b) The circuit **U** is a single H. Work out Ŝ(H) and Ŝ(S) by hand, then check them by changing the gate in **U** and opening As bit strings, and answer the second question.\n- (c) Answer the third question.",
-  "done": "The three questions are answered.",
+  "title": "Same tableau, same Clifford",
+  "level": 3,
+  "statement": "Every Clifford unitary is a circuit of H, S and CNOT gates (PQS Proposition 5.3.14, Theorem 6.3.17), and two Cliffords with the same tableau are equal up to a global phase (Proposition 6.4.3).\n\n- (a) The circuit **Given** is a Y gate on q0 followed by a CZ. In **Yours**, build a circuit with the same tableau, using only H, S and CNOT gates. Compare the two tableaux in the Stabiliser Views as you go.\n- (b) Answer the question below.",
+  "done": "“Yours” has the same tableau as “Given”, from H, S and CNOT gates, and the question is answered.",
   "book": "textbook/pqs06.html#ex-6-7",
   "checks": [
    {
-    "kind": "choice",
-    "id": "bits",
-    "label": "(a) X ⊗ Y as a bit string",
-    "question": "What is the bit string of X ⊗ Y?",
-    "options": [
-     "(01|11)",
-     "(11|01)",
-     "(10|11)",
-     "(01|10)"
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "|10\\rangle\\langle 00| - |11\\rangle\\langle 01| - |00\\rangle\\langle 10| - |01\\rangle\\langle 11|",
+    "upToPhase": true,
+    "only": [
+     "H",
+     "S",
+     "ctrl",
+     "X"
     ],
-    "answer": 0,
-    "explain": "The Z bits mark where there is a Z or a Y: only q1. The X bits mark where there is an X or a Y: both qubits. So (01|11).",
-    "why": [
-     null,
-     "That has the two halves the wrong way round: PQS puts the Z bits first.",
-     "That is Y ⊗ X.",
-     "A Y has both a Z bit and an X bit."
-    ]
+    "label": "(a) “Yours” is “Given” up to a global phase, from H, S and CNOT"
    },
    {
     "kind": "choice",
-    "id": "hs",
-    "label": "(b) Ŝ(H) and Ŝ(S)",
-    "question": "Writing each matrix row by row, which pair is Ŝ(H) and Ŝ(S)?",
+    "id": "phase",
+    "label": "(b) Only up to a phase",
+    "question": "Why can the checker only ask for “Given” up to a global phase?",
     "options": [
-     "Ŝ(H) = (0 1 / 1 0), Ŝ(S) = (1 1 / 0 1)",
-     "Ŝ(H) = (0 1 / 1 0), Ŝ(S) = (1 0 / 1 1)",
-     "Ŝ(H) = (1 1 / 0 1), Ŝ(S) = (0 1 / 1 0)",
-     "Ŝ(H) = (1 0 / 0 1), Ŝ(S) = (1 1 / 0 1)"
+     "The tableau fixes a Clifford only up to a global phase, and H, S and CNOT may build it with a different one",
+     "H, S and CNOT cannot make any global phase at all",
+     "The Stabiliser View ignores the signs in the tableau",
+     "A global phase changes the tableau, so the checker cannot see it"
     ],
     "answer": 0,
-    "explain": "H sends Z to X = (0|1) and X to Z = (1|0), so its columns are (0, 1) and (1, 0). S sends Z to Z = (1|0) and X to Y = (1|1), so its columns are (1, 0) and (1, 1), which makes the rows (1 1) and (0 1).",
+    "explain": "Conjugation cancels a global phase: (e^{iα}U) P (e^{iα}U)† = U P U†. Here Given is i times a circuit of the gates you are allowed, since Y = iXZ.",
     "why": [
      null,
-     "The columns are the images: S sends X to Y = (1|1), so the second column is (1, 1).",
-     "Those are the right matrices for the wrong gates.",
-     "H swaps Z and X, so its matrix swaps the two bits."
-    ]
-   },
-   {
-    "kind": "choice",
-    "id": "forget",
-    "label": "(c) What the matrix forgets",
-    "question": "Ŝ(Z) is the identity matrix, the same as Ŝ of the identity gate. Why?",
-    "options": [
-     "Ŝ ignores signs: Z sends X to −X, which has the same bits as X, and every Pauli string gives the identity matrix (PQS Prop. 6.4.7)",
-     "The Z gate is the identity gate",
-     "Ŝ only looks at the X bits",
-     "Ŝ(Z) is not a symplectic matrix, so it is set to the identity"
-    ],
-    "answer": 0,
-    "explain": "Conjugating by a Pauli string only changes signs, and bit strings do not record signs. So Ŝ(U) = Ŝ(V) exactly when U is V times a Pauli string and a global phase. The signs come back in the tableau (§6.4.5).",
-    "why": [
-     null,
-     "Z sends |1⟩ to −|1⟩, so it is not the identity.",
-     "Both halves count: H swaps them.",
-     "The identity matrix is symplectic."
+     "They can: (HS)³ is e^{iπ/4} times the identity.",
+     "The signs matter. They tell X, Y and Z apart (PQS (6.18)).",
+     "Conjugation cancels a global phase, so it leaves the tableau alone."
     ]
    }
   ],
-  "ungraded": [
-   "(a) and (b) the working by hand"
-  ]
+  "ungraded": []
  }
 }

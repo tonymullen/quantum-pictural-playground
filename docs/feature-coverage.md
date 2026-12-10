@@ -133,8 +133,8 @@ These need other materials: the software tour, a help page or a short video, or 
 | **General process boxes** (`diagram-process-kind`) | Ch 6 | 6, 8, 10, 13 | 11: 6.5 Causal structure and non-signalling (demo); Ex 6.8 No signalling; Ex 6.9 No broadcasting; 8.1 Classical wires, cq-maps and deleting (demo); … |
 | **Thin/thick legs** (`diagram-leg-thin-thick`) | Ch 7 | 7, 8, 9, 10, 13 | 12: 7.0 Measuring in the Playground (demo); Ex 7.2 Demolition and non-demolition; Ex 7.3 Interference and which path; 8.0 Classical wires and white dots (demo); … |
 | **Thick/thin typing** (`diagram-strict-typing`) | Ch 8 | 8 | 1: 8.0 Classical wires and white dots (demo) |
-| **Pauli box (PQS)** (`diagram-pauli-box`) | Ch S6 | S6 | 2: 6.2 Pauli boxes (demo); Ex S6.10 Pauli boxes |
-| **Fold a box** (`diagram-fold`) | Ch S6 | S6 | 2: 6.2 Pauli boxes (demo); Ex S6.10 Pauli boxes |
+| **Pauli box (PQS)** (`diagram-pauli-box`) | Ch S6 | S6 | 2: 6.2 Pauli boxes (demo); Ex S6.3 Pauli boxes |
+| **Fold a box** (`diagram-fold`) | Ch S6 | S6 | 2: 6.2 Pauli boxes (demo); Ex S6.3 Pauli boxes |
 | **Unfold a box** (`diagram-unfold`) | Ch 4 | 4, 5 | 2: Ex 4.7 Positive processes; Ex 5.9 Self-adjoint is not positive |
 | **Rewrite row** (`diagram-rewrite-buttons`) | Ch 3 | 3, 4, 9, 11, 12, S5 | 14: Ex 3.5 Equal up to a number; Ex 3.7 Diagram substitution; Ex 4.8 Unitaries compose; 9.0 Phases and two colours (demo); … |
 | **Graph-like ▾ menu** (`diagram-graph-menu`) | Ch S5 | S5, S7 | 2: Ex S5.8 Removing internal spiders; Ex S7.7 Two gadgets cancel |
@@ -210,7 +210,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Y gate** (`gate-y`) | Ch 11 | 11, S6 | 2: Ex 11.2 Mermin’s operators; 6.4 The Paulis’ tableaux (demo) |
 | **Z gate** (`gate-z`) | Ch 6 | 6, 7, 8, 9, 10, 12, S5, S6 | 20: 6.3 Kraus, Stinespring and mixing (demo); Ex 6.10 Teleportation in detail; Ex 7.5 Entanglement swapping; Ex 7.8 Gate teleportation; … |
 | **S and S† gates** (`gate-s`) | Ch 7 | 7, 9, 11, 13, S5, S6, S7 | 17: 7.4 Tomography (demo); Ex 7.10 State tomography; 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; … |
-| **T and T† gates** (`gate-t`) | Ch 7 | 7, 9, S6, S7 | 13: 7.4 Tomography (demo); 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; Ex S6.9 Level 3 or not; … |
+| **T and T† gates** (`gate-t`) | Ch 7 | 7, 9, S6, S7 | 13: 7.4 Tomography (demo); 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; Ex S6.10 Level 3 or not; … |
 | **Z(θ) gate** (`gate-z-phase`) | Ch 9 | 9, 12, S5, S6, S9 | 11: 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; 12.1 Gates as ZX diagrams (demo); 12.3 Graph states and measurement (demo); … |
 | **X(θ) gate** (`gate-x-phase`) | Ch 6 | 6, 7, 12, 13, S5, S9 | 12: Ex 6.2 The Born rule from doubling; Ex 6.6 A bit-flip channel; Ex 6.7 Purifying a mixed state; 7.3 von Neumann measurements and POVMs (demo); … |
 | **Ry(θ) gate** (`gate-ry`) | Ch 6 | 6 | 2: 6.4 Dilations, proved, and of any strength (demo); Ex 6.11 Amplitude damping |
@@ -364,11 +364,11 @@ These need other materials: the software tour, a help page or a short video, or 
 |---|---|---|---|
 | **Stabiliser View** (`stabiliser-view`) | Ch S5 | S5, S6 | 14: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes; 6.0 Stabilisers and tableaux (demo); 6.3 A graph state (demo); … |
 | **Stabilisers of a state** (`stabiliser-state`) | Ch S5 | S5, S6 | 8: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes; 6.0 Stabilisers and tableaux (demo); 6.3 A graph state (demo); … |
-| **Clifford tableau** (`stabiliser-tableau`) | Ch S6 | S6 | 5: 6.0 Stabilisers and tableaux (demo); 6.4 The Paulis’ tableaux (demo); Ex S6.5 Pushing a Pauli through; Ex S6.6 Same tableau, same Clifford; … |
-| **Push a Pauli through** (`stabiliser-push`) | Ch S6 | S6 | 3: 6.0 Stabilisers and tableaux (demo); 6.5 Bit strings and a symplectic matrix (demo); Ex S6.5 Pushing a Pauli through |
-| **Clifford hierarchy, level 3** (`stabiliser-hierarchy`) | Ch S6 | S6 | 1: Ex S6.9 Level 3 or not |
+| **Clifford tableau** (`stabiliser-tableau`) | Ch S6 | S6 | 5: 6.0 Stabilisers and tableaux (demo); 6.4 The Paulis’ tableaux (demo); Ex S6.6 Pushing a Pauli through; Ex S6.7 Same tableau, same Clifford; … |
+| **Push a Pauli through** (`stabiliser-push`) | Ch S6 | S6 | 3: 6.0 Stabilisers and tableaux (demo); 6.5 Bit strings and a symplectic matrix (demo); Ex S6.6 Pushing a Pauli through |
+| **Clifford hierarchy, level 3** (`stabiliser-hierarchy`) | Ch S6 | S6 | 1: Ex S6.10 Level 3 or not |
 | **Measuring every qubit** (`stabiliser-sample`) | Ch S5 | S5 | 2: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes |
-| **As bit strings** (`stabiliser-bits`) | Ch S6 | S6 | 2: 6.5 Bit strings and a symplectic matrix (demo); Ex S6.7 Cliffords as matrices of bits |
+| **As bit strings** (`stabiliser-bits`) | Ch S6 | S6 | 2: 6.5 Bit strings and a symplectic matrix (demo); Ex S6.8 Cliffords as matrices of bits |
 
 ### Pattern Editor
 

@@ -4196,11 +4196,11 @@
   },
   {
    "id": "pqs06-ex03",
-   "name": "6.3 A state from its stabilisers",
-   "description": "Build the three-qubit state stabilised by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).",
+   "name": "6.3 Pauli boxes",
+   "description": "Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).",
    "summary": {
-    "circuits": 1,
-    "diagrams": 0,
+    "circuits": 0,
+    "diagrams": 1,
     "proofs": 0,
     "sums": 0
    },
@@ -4219,8 +4219,8 @@
   },
   {
    "id": "pqs06-ex04",
-   "name": "6.4 A graph state on a square",
-   "description": "Make the graph state of a square, read its stabilisers by PQS’s rule, and find another member of its stabiliser group (PQS Example 6.3.8).",
+   "name": "6.4 A state from its stabilisers",
+   "description": "Build the three-qubit state stabilised by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).",
    "summary": {
     "circuits": 1,
     "diagrams": 0,
@@ -4242,8 +4242,8 @@
   },
   {
    "id": "pqs06-ex05",
-   "name": "6.5 Pushing a Pauli through",
-   "description": "Use a Clifford’s tableau to work out where it sends Z ⊗ Y, by multiplying columns as PQS does (§6.4.2).",
+   "name": "6.5 A graph state on a square",
+   "description": "Make the graph state of a square, read its stabilisers by PQS’s rule, and find another member of its stabiliser group (PQS Example 6.3.8).",
    "summary": {
     "circuits": 1,
     "diagrams": 0,
@@ -4265,10 +4265,10 @@
   },
   {
    "id": "pqs06-ex06",
-   "name": "6.6 Same tableau, same Clifford",
-   "description": "Rebuild a Clifford from H, S and CNOT gates by matching its tableau, which fixes it up to a global phase (PQS Prop. 6.4.3, Thm 6.3.17).",
+   "name": "6.6 Pushing a Pauli through",
+   "description": "Use a Clifford’s tableau to work out where it sends Z ⊗ Y, by multiplying columns as PQS does (§6.4.2).",
    "summary": {
-    "circuits": 2,
+    "circuits": 1,
     "diagrams": 0,
     "proofs": 0,
     "sums": 0
@@ -4283,15 +4283,15 @@
    "book": "textbook/pqs06.html#ex-6-6",
    "exercise": {
     "number": "6.6",
-    "level": 3
+    "level": 2
    }
   },
   {
    "id": "pqs06-ex07",
-   "name": "6.7 Cliffords as matrices of bits",
-   "description": "Write Pauli strings as bit strings and single-qubit Cliffords as symplectic matrices, and see what the matrices forget (PQS §6.4.3–6.4.4, Prop. 6.4.7).",
+   "name": "6.7 Same tableau, same Clifford",
+   "description": "Rebuild a Clifford from H, S and CNOT gates by matching its tableau, which fixes it up to a global phase (PQS Prop. 6.4.3, Thm 6.3.17).",
    "summary": {
-    "circuits": 1,
+    "circuits": 2,
     "diagrams": 0,
     "proofs": 0,
     "sums": 0
@@ -4306,13 +4306,13 @@
    "book": "textbook/pqs06.html#ex-6-7",
    "exercise": {
     "number": "6.7",
-    "level": 2
+    "level": 3
    }
   },
   {
    "id": "pqs06-ex08",
-   "name": "6.8 Teleporting a T gate",
-   "description": "Finish PQS’s magic state injection (3.85): a |T⟩ input, a CNOT, a measurement and a classically controlled S make a T gate (§6.5).",
+   "name": "6.8 Cliffords as matrices of bits",
+   "description": "Write Pauli strings as bit strings and single-qubit Cliffords as symplectic matrices, and see what the matrices forget (PQS §6.4.3–6.4.4, Prop. 6.4.7).",
    "summary": {
     "circuits": 1,
     "diagrams": 0,
@@ -4329,13 +4329,13 @@
    "book": "textbook/pqs06.html#ex-6-8",
    "exercise": {
     "number": "6.8",
-    "level": 3
+    "level": 2
    }
   },
   {
    "id": "pqs06-ex09",
-   "name": "6.9 Level 3 or not",
-   "description": "Find which gates are in level 3 of the Clifford hierarchy, sending every Pauli to a Clifford (PQS Def. 6.5.1).",
+   "name": "6.9 Teleporting a T gate",
+   "description": "Finish PQS’s magic state injection (3.85): a |T⟩ input, a CNOT, a measurement and a classically controlled S make a T gate (§6.5).",
    "summary": {
     "circuits": 1,
     "diagrams": 0,
@@ -4352,16 +4352,16 @@
    "book": "textbook/pqs06.html#ex-6-9",
    "exercise": {
     "number": "6.9",
-    "level": 2
+    "level": 3
    }
   },
   {
    "id": "pqs06-ex10",
-   "name": "6.10 Pauli boxes",
-   "description": "Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).",
+   "name": "6.10 Level 3 or not",
+   "description": "Find which gates are in level 3 of the Clifford hierarchy, sending every Pauli to a Clifford (PQS Def. 6.5.1).",
    "summary": {
-    "circuits": 0,
-    "diagrams": 1,
+    "circuits": 1,
+    "diagrams": 0,
     "proofs": 0,
     "sums": 0
    },

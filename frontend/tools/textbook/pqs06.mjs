@@ -19,7 +19,7 @@
  *
  * A stabiliser state, and a Clifford, are fixed by their Paulis only up to a
  * global phase (Cor. 6.3.1, Prop. 6.4.3), so the circuits built in
- * Exercises 6.3 and 6.6 are checked with upToPhase.
+ * Exercises 6.4 and 6.7 are checked with upToPhase.
  *
  * Pauli boxes (§6.2, Definition 6.2.3 and (6.8)) are the Diagram Editor's
  * Pauli box piece (js/editors/DiagramEditor/PauliBox.js): a folded box with the
@@ -265,7 +265,48 @@ exercises.push({
   },
 });
 
-// 6.3: a state from its stabilisers
+// 6.3: a Pauli projector from a Pauli box; measure boxes (PQS §6.2, Definition 6.2.3, Definition 6.2.6)
+exercises.push({
+  title: 'Pauli boxes',
+  level: 2,
+  summary: 'Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).',
+  statement: 'A Pauli box for a Pauli string P has the qubits’ wires and one more output, the outcome. Plugging the '
+    + 'normalised effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS '
+    + 'Definition 6.2.3, Proposition 6.2.4). PQS writes ⟨k| as an X effect with phase kπ, times 1/√2. In the Diagram '
+    + 'Editor, the Pauli box is the last piece under Components; its outcome is its first (leftmost) output, and you '
+    + 'choose P by renaming the box.\n\n'
+    + '- (a) In the diagram **Yours**, build $\\Pi^{(1)}_{XZ} = \\tfrac12(I \\otimes I - X \\otimes Z)$ from a Pauli box.\n'
+    + '- (b) Add a second Pauli box anywhere, rename it XIZ and unfold it (U). Then answer the questions below.',
+  done: '“Yours” is ½(I − X ⊗ Z), and both questions are answered.',
+  features: ['diagram-pauli-box', 'diagram-fold', 'node-x-spider', 'node-scalar', 'diagram-add-node', 'diagram-draw-wire', 'exercise-choice'],
+  checks: [
+    { kind: 'diagram', doc: 'Yours', equals: '\\frac{1}{2}(I \\otimes I - X \\otimes Z)', label: '(a) “Yours” is ½(I − X ⊗ Z)' },
+    { kind: 'choice', id: 'identity', label: '(b) An I in the string',
+      question: 'In the unfolded Pauli box for XIZ, what is on q1?',
+      options: ['A plain wire, not joined to the outcome', 'A Z spider joined to the outcome', 'Two Hadamards', 'An X spider with phase π'],
+      answer: 0,
+      explain: 'Π for a string with I on a qubit does nothing to that qubit (PQS (6.11)). The I box is |0⟩ ⊗ I, whose |0⟩ fuses into the outcome’s X spider and leaves only a number.',
+      why: [null, 'That is what a Z on q1 would give.', 'Hadamards on both sides of a Z spider are what an X gives.', 'Look again after unfolding: q1 does not meet the outcome at all.'] },
+    { kind: 'choice', id: 'repeat', label: '(c) Measuring twice',
+      question: 'A measure box M satisfies (PQS (6.12), Definition 6.2.6): M twice in a row, keeping both outcomes, equals '
+        + 'M once with its outcome copied by a Z spider. Every Pauli box is a measure box (Proposition 6.2.7). What does '
+        + 'that equation say about measuring P twice?',
+      options: ['The second measurement gives the same outcome as the first', 'The two outcomes are independent coin flips',
+        'The second measurement always gives 0', 'Measuring does not change the state'],
+      answer: 0,
+      explain: 'A Z spider copies basis states, so the two outcomes on the right are the same bit: measuring P again repeats the first answer. '
+        + 'With ⟨j| and ⟨k| plugged in, it says $\\Pi^{(j)}_P \\Pi^{(k)}_P$ is $\\Pi^{(k)}_P$ when j = k and 0 otherwise (PQS Exercise 6.9).',
+      why: [null, 'Then the right-hand side would have two separate outcomes, not one copied.', 'Nothing in the equation picks out 0.',
+        'The projector changes any state that is not already an eigenstate of P.'] },
+  ],
+  ungraded: [],
+  build() {
+    const y = diagram('Yours', () => {});
+    return withExercise(split('vertical', 0.62, leaf('Diagram Editor', { docId: y.id }), leaf('Numbers Editor', { docId: y.id })));
+  },
+});
+
+// 6.4: a state from its stabilisers
 const CLIFFORD = ['H', 'S', 'Sdg', 'X', 'Y', 'Z', 'ctrl', 'actrl', 'swap'];
 exercises.push({
   title: 'A state from its stabilisers',
@@ -291,7 +332,7 @@ exercises.push({
   },
 });
 
-// 6.4: a graph state on a square
+// 6.5: a graph state on a square
 const SQUARE = [[0, 1], [1, 2], [2, 3], [3, 0]];
 exercises.push({
   title: 'A graph state on a square',
@@ -326,7 +367,7 @@ exercises.push({
   },
 });
 
-// 6.5: pushing a Pauli through, by the tableau
+// 6.6: pushing a Pauli through, by the tableau
 exercises.push({
   title: 'Pushing a Pauli through',
   level: 2,
@@ -372,7 +413,7 @@ exercises.push({
   },
 });
 
-// 6.6: the same tableau from H, S and CNOT
+// 6.7: the same tableau from H, S and CNOT
 exercises.push({
   title: 'Same tableau, same Clifford',
   level: 3,
@@ -414,7 +455,7 @@ exercises.push({
   },
 });
 
-// 6.7: bit strings and symplectic matrices
+// 6.8: bit strings and symplectic matrices
 exercises.push({
   title: 'Cliffords as matrices of bits',
   level: 2,
@@ -461,7 +502,7 @@ exercises.push({
   },
 });
 
-// 6.8: magic state injection, a gate teleportation of T (PQS §6.5, §3.3.1 (3.85))
+// 6.9: magic state injection, a gate teleportation of T (PQS §6.5, §3.3.1 (3.85))
 const T_CHANNEL = '\\rho \\mapsto T \\rho T^\\dagger';
 exercises.push({
   title: 'Teleporting a T gate',
@@ -500,7 +541,7 @@ exercises.push({
   },
 });
 
-// 6.9: which gates are in level 3
+// 6.10: which gates are in level 3
 exercises.push({
   title: 'Level 3 or not',
   level: 2,
@@ -538,47 +579,6 @@ exercises.push({
     const c = circuit('Try it', 3, [[0, 0, 'T']], open(3));
     c._undoStack = [];
     return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
-  },
-});
-
-// 6.10: a Pauli projector from a Pauli box; measure boxes (PQS §6.2, Definition 6.2.3, Definition 6.2.6)
-exercises.push({
-  title: 'Pauli boxes',
-  level: 2,
-  summary: 'Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).',
-  statement: 'A Pauli box for a Pauli string P has the qubits’ wires and one more output, the outcome. Plugging the '
-    + 'normalised effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS '
-    + 'Definition 6.2.3, Proposition 6.2.4). PQS writes ⟨k| as an X effect with phase kπ, times 1/√2. In the Diagram '
-    + 'Editor, the Pauli box is the last piece under Components; its outcome is its first (leftmost) output, and you '
-    + 'choose P by renaming the box.\n\n'
-    + '- (a) In the diagram **Yours**, build $\\Pi^{(1)}_{XZ} = \\tfrac12(I \\otimes I - X \\otimes Z)$ from a Pauli box.\n'
-    + '- (b) Add a second Pauli box anywhere, rename it XIZ and unfold it (U). Then answer the questions below.',
-  done: '“Yours” is ½(I − X ⊗ Z), and both questions are answered.',
-  features: ['diagram-pauli-box', 'diagram-fold', 'node-x-spider', 'node-scalar', 'diagram-add-node', 'diagram-draw-wire', 'exercise-choice'],
-  checks: [
-    { kind: 'diagram', doc: 'Yours', equals: '\\frac{1}{2}(I \\otimes I - X \\otimes Z)', label: '(a) “Yours” is ½(I − X ⊗ Z)' },
-    { kind: 'choice', id: 'identity', label: '(b) An I in the string',
-      question: 'In the unfolded Pauli box for XIZ, what is on q1?',
-      options: ['A plain wire, not joined to the outcome', 'A Z spider joined to the outcome', 'Two Hadamards', 'An X spider with phase π'],
-      answer: 0,
-      explain: 'Π for a string with I on a qubit does nothing to that qubit (PQS (6.11)). The I box is |0⟩ ⊗ I, whose |0⟩ fuses into the outcome’s X spider and leaves only a number.',
-      why: [null, 'That is what a Z on q1 would give.', 'Hadamards on both sides of a Z spider are what an X gives.', 'Look again after unfolding: q1 does not meet the outcome at all.'] },
-    { kind: 'choice', id: 'repeat', label: '(c) Measuring twice',
-      question: 'A measure box M satisfies (PQS (6.12), Definition 6.2.6): M twice in a row, keeping both outcomes, equals '
-        + 'M once with its outcome copied by a Z spider. Every Pauli box is a measure box (Proposition 6.2.7). What does '
-        + 'that equation say about measuring P twice?',
-      options: ['The second measurement gives the same outcome as the first', 'The two outcomes are independent coin flips',
-        'The second measurement always gives 0', 'Measuring does not change the state'],
-      answer: 0,
-      explain: 'A Z spider copies basis states, so the two outcomes on the right are the same bit: measuring P again repeats the first answer. '
-        + 'With ⟨j| and ⟨k| plugged in, it says $\\Pi^{(j)}_P \\Pi^{(k)}_P$ is $\\Pi^{(k)}_P$ when j = k and 0 otherwise (PQS Exercise 6.9).',
-      why: [null, 'Then the right-hand side would have two separate outcomes, not one copied.', 'Nothing in the equation picks out 0.',
-        'The projector changes any state that is not already an eigenstate of P.'] },
-  ],
-  ungraded: [],
-  build() {
-    const y = diagram('Yours', () => {});
-    return withExercise(split('vertical', 0.62, leaf('Diagram Editor', { docId: y.id }), leaf('Numbers Editor', { docId: y.id })));
   },
 });
 

@@ -1,25 +1,90 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.10 Pauli boxes",
- "description": "Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).",
+ "name": "6.10 Level 3 or not",
+ "description": "Find which gates are in level 3 of the Clifford hierarchy, sending every Pauli to a Clifford (PQS Def. 6.5.1).",
  "summary": {
-  "circuits": 0,
-  "diagrams": 1,
+  "circuits": 1,
+  "diagrams": 0,
   "proofs": 0,
   "sums": 0
  },
  "documents": [
   {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Try it",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "T"
+      },
+      null,
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
    "kind": "diagram",
    "id": "doc-1",
    "data": {
-    "name": "Yours",
+    "name": "Try it · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": null,
+    "derivedFrom": "circ-1",
     "ownerProof": null,
-    "nodes": [],
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
     "wires": []
    }
   }
@@ -36,21 +101,21 @@
    },
    {
     "type": "split",
-    "direction": "vertical",
-    "ratio": 0.62,
+    "direction": "horizontal",
+    "ratio": 0.5,
     "children": [
      {
       "type": "leaf",
-      "editorType": "Diagram Editor",
+      "editorType": "Circuit Editor",
       "state": {
-       "docId": "doc-1"
+       "docId": "circ-1"
       }
      },
      {
       "type": "leaf",
-      "editorType": "Numbers Editor",
+      "editorType": "Stabiliser View",
       "state": {
-       "docId": "doc-1"
+       "docId": "circ-1"
       }
      }
     ]
@@ -61,56 +126,56 @@
   "id": "pqs06-ex10",
   "chapter": "6",
   "number": "6.10",
-  "title": "Pauli boxes",
+  "title": "Level 3 or not",
   "level": 2,
-  "statement": "A Pauli box for a Pauli string P has the qubits’ wires and one more output, the outcome. Plugging the normalised effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS Definition 6.2.3, Proposition 6.2.4). PQS writes ⟨k| as an X effect with phase kπ, times 1/√2. In the Diagram Editor, the Pauli box is the last piece under Components; its outcome is its first (leftmost) output, and you choose P by renaming the box.\n\n- (a) In the diagram **Yours**, build $\\Pi^{(1)}_{XZ} = \\tfrac12(I \\otimes I - X \\otimes Z)$ from a Pauli box.\n- (b) Add a second Pauli box anywhere, rename it XIZ and unfold it (U). Then answer the questions below.",
-  "done": "“Yours” is ½(I − X ⊗ Z), and both questions are answered.",
+  "statement": "A unitary is in level 3 of the Clifford hierarchy when conjugating any Pauli string by it gives a Clifford (PQS Definition 6.5.1). For a circuit that is not Clifford, the Stabiliser View says whether it is in level 3.\n\n- (a) The circuit **Try it** has a T gate. Change it to each gate in the question below in turn (a controlled gate is a control dot on q0 and the gate on q1, in the same step; Z(π/8) is a Z(θ) gate with θ = π/8), read the view, and tick the ones in level 3.\n- (b) Answer the second question.",
+  "done": "Both questions are answered.",
   "book": "textbook/pqs06.html#ex-6-10",
   "checks": [
    {
-    "kind": "diagram",
-    "doc": "Yours",
-    "equals": "\\frac{1}{2}(I \\otimes I - X \\otimes Z)",
-    "label": "(a) “Yours” is ½(I − X ⊗ Z)"
-   },
-   {
     "kind": "choice",
-    "id": "identity",
-    "label": "(b) An I in the string",
-    "question": "In the unfolded Pauli box for XIZ, what is on q1?",
+    "id": "which",
+    "label": "(a) Which are in level 3",
+    "question": "Which of these are in level 3? Tick all that are.",
     "options": [
-     "A plain wire, not joined to the outcome",
-     "A Z spider joined to the outcome",
-     "Two Hadamards",
-     "An X spider with phase π"
+     "T",
+     "Z(π/8)",
+     "Controlled-S",
+     "Controlled-T",
+     "Toffoli (on three qubits)"
     ],
-    "answer": 0,
-    "explain": "Π for a string with I on a qubit does nothing to that qubit (PQS (6.11)). The I box is |0⟩ ⊗ I, whose |0⟩ fuses into the outcome’s X spider and leaves only a number.",
+    "answer": [
+     0,
+     2,
+     4
+    ],
+    "explain": "T, controlled-S and the Toffoli are in level 3. Z(π/8) = Z(2π/2⁴) is in level 4 (PQS §6.5), and controlled-T is not in level 3 either: conjugating an X on its control by it leaves a controlled phase that is not Clifford.",
     "why": [
      null,
-     "That is what a Z on q1 would give.",
-     "Hadamards on both sides of a Z spider are what an X gives.",
-     "Look again after unfolding: q1 does not meet the outcome at all."
+     "Z(π/8) = Z(2π/2⁴), and PQS puts Z(2π/2ᵏ) in level k.",
+     null,
+     "Try it: conjugate X on the control by it.",
+     null
     ]
    },
    {
     "kind": "choice",
-    "id": "repeat",
-    "label": "(c) Measuring twice",
-    "question": "A measure box M satisfies (PQS (6.12), Definition 6.2.6): M twice in a row, keeping both outcomes, equals M once with its outcome copied by a Z spider. Every Pauli box is a measure box (Proposition 6.2.7). What does that equation say about measuring P twice?",
+    "id": "why",
+    "label": "(b) Why check only X and Z",
+    "question": "The view only checks where X_q and Z_q go, not every Pauli string. Why is that enough?",
     "options": [
-     "The second measurement gives the same outcome as the first",
-     "The two outcomes are independent coin flips",
-     "The second measurement always gives 0",
-     "Measuring does not change the state"
+     "Every Pauli string is a product of X’s and Z’s times a phase, U(PQ)U† = (UPU†)(UQU†), and a product of Cliffords is a Clifford",
+     "Level 3 is closed under products",
+     "Every Pauli string is either an X or a Z",
+     "It is not enough; the view only gives an estimate"
     ],
     "answer": 0,
-    "explain": "A Z spider copies basis states, so the two outcomes on the right are the same bit: measuring P again repeats the first answer. With ⟨j| and ⟨k| plugged in, it says $\\Pi^{(j)}_P \\Pi^{(k)}_P$ is $\\Pi^{(k)}_P$ when j = k and 0 otherwise (PQS Exercise 6.9).",
+    "explain": "Conjugation respects products, and the Cliffords form a group, so if each U X_q U† and U Z_q U† is Clifford, so is U P U† for every Pauli string P. Phases do not matter.",
     "why": [
      null,
-     "Then the right-hand side would have two separate outcomes, not one copied.",
-     "Nothing in the equation picks out 0.",
-     "The projector changes any state that is not already an eigenstate of P."
+     "Level 3 is not closed under products: T H T is not in it, though T and H are.",
+     "Y = iXZ, and a string has a Pauli on each qubit.",
+     "The check is exact, up to rounding."
     ]
    }
   ],

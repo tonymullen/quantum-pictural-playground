@@ -1,8 +1,8 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.8 Teleporting a T gate",
- "description": "Finish PQS’s magic state injection (3.85): a |T⟩ input, a CNOT, a measurement and a classically controlled S make a T gate (§6.5).",
+ "name": "6.8 Cliffords as matrices of bits",
+ "description": "Write Pauli strings as bit strings and single-qubit Cliffords as symplectic matrices, and see what the matrices forget (PQS §6.4.3–6.4.4, Prop. 6.4.7).",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -14,30 +14,19 @@
    "kind": "circuit",
    "id": "circ-1",
    "data": {
-    "name": "Injection",
-    "nQubits": 2,
+    "name": "U",
+    "nQubits": 1,
     "tensorOrder": "big-endian",
     "inputs": [
-     "open",
-     "T"
+     "open"
     ],
     "outputs": [
-     "open",
-     "discard"
+     "open"
     ],
     "columns": [
      [
       {
-       "gate": "ctrl"
-      },
-      {
-       "gate": "X"
-      }
-     ],
-     [
-      null,
-      {
-       "gate": "measure"
+       "gate": "H"
       }
      ]
     ],
@@ -50,7 +39,7 @@
    "kind": "diagram",
    "id": "doc-1",
    "data": {
-    "name": "Injection · diagram",
+    "name": "U · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": "circ-1",
@@ -58,111 +47,17 @@
     "nodes": [
      {
       "id": "node-1",
-      "typeKey": "z-spider",
-      "x": 230,
-      "y": 520,
-      "label": "π/4",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null,
-      "thick": true
-     },
-     {
-      "id": "node-2",
-      "typeKey": "z-spider",
+      "typeKey": "hadamard",
       "x": 120,
       "y": 440,
       "label": "",
       "inputs": 1,
-      "outputs": 2,
-      "tensor": null,
-      "portXOffsets": null,
-      "thick": true
-     },
-     {
-      "id": "node-3",
-      "typeKey": "x-spider",
-      "x": 230,
-      "y": 440,
-      "label": "",
-      "inputs": 2,
       "outputs": 1,
       "tensor": null,
-      "portXOffsets": null,
-      "thick": true
-     },
-     {
-      "id": "node-4",
-      "typeKey": "dot",
-      "x": 230,
-      "y": 360,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null,
-      "legThick": {
-       "in": [
-        true
-       ],
-       "out": [
-        false
-       ]
-      }
-     },
-     {
-      "id": "node-5",
-      "typeKey": "dot",
-      "x": 230,
-      "y": 280,
-      "label": "",
-      "inputs": 1,
-      "outputs": 0,
-      "tensor": null,
-      "portXOffsets": null,
-      "legThick": {
-       "in": [
-        false
-       ],
-       "out": []
-      }
+      "portXOffsets": null
      }
     ],
-    "wires": [
-     {
-      "id": "wire-1",
-      "fromNodeId": "node-1",
-      "fromPort": 0,
-      "toNodeId": "node-3",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-2",
-      "fromNodeId": "node-2",
-      "fromPort": 1,
-      "toNodeId": "node-3",
-      "toPort": 1,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-3",
-      "fromNodeId": "node-3",
-      "fromPort": 0,
-      "toNodeId": "node-4",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-4",
-      "fromNodeId": "node-4",
-      "fromPort": 0,
-      "toNodeId": "node-5",
-      "toPort": 0,
-      "wireType": "qubit"
-     }
-    ]
+    "wires": []
    }
   }
  ],
@@ -179,7 +74,7 @@
    {
     "type": "split",
     "direction": "horizontal",
-    "ratio": 0.55,
+    "ratio": 0.5,
     "children": [
      {
       "type": "leaf",
@@ -190,7 +85,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Numbers Editor",
+      "editorType": "Stabiliser View",
       "state": {
        "docId": "circ-1"
       }
@@ -203,45 +98,75 @@
   "id": "pqs06-ex08",
   "chapter": "6",
   "number": "6.8",
-  "title": "Teleporting a T gate",
-  "level": 3,
-  "statement": "PQS shows a cheap way to apply a T gate without applying it to your qubit: use up a magic state $|T\\rangle \\propto |0\\rangle + e^{i\\pi/4}|1\\rangle$ instead (§3.3.1, (3.85)), a small gate teleportation (§6.5).\n\n- (a) The circuit **Injection** has your qubit on q0 and the magic state |T⟩ on q1. A CNOT from q0 to q1 is followed by a measurement of q1, whose outcome is discarded at the end. Add the correction: an S gate on q0, controlled by the measured wire q1, so that the whole circuit is the channel $\\rho \\mapsto T\\rho T^\\dagger$. You may use CNOTs, measurements and S gates, but not a T gate.\n- (b) Answer the question below.",
-  "done": "“Injection” is the channel ρ ↦ TρT†, without a T gate, and the question is answered.",
+  "title": "Cliffords as matrices of bits",
+  "level": 2,
+  "statement": "PQS writes a Pauli string as a bit string (z⃗ | x⃗), with the Z bits first and the X bits second, so X = (0|1), Y = (1|1) and Z = (1|0) (PQS (6.19), (6.20)). A Clifford U then becomes a matrix of bits Ŝ(U), whose columns are the bit strings of where it sends each $Z_q$ and then each $X_q$ (§6.4.4). The Stabiliser View shows both under As bit strings.\n\n- (a) Work out the bit string of X ⊗ Y by hand, and answer the first question below.\n- (b) The circuit **U** is a single H. Work out Ŝ(H) and Ŝ(S) by hand, then check them by changing the gate in **U** and opening As bit strings, and answer the second question.\n- (c) Answer the third question.",
+  "done": "The three questions are answered.",
   "book": "textbook/pqs06.html#ex-6-8",
   "checks": [
    {
-    "kind": "diagram",
-    "doc": "Injection",
-    "equals": "\\rho \\mapsto T \\rho T^\\dagger",
-    "only": [
-     "ctrl",
-     "X",
-     "measure",
-     "S"
+    "kind": "choice",
+    "id": "bits",
+    "label": "(a) X ⊗ Y as a bit string",
+    "question": "What is the bit string of X ⊗ Y?",
+    "options": [
+     "(01|11)",
+     "(11|01)",
+     "(10|11)",
+     "(01|10)"
     ],
-    "label": "(a) “Injection” is the channel ρ ↦ TρT†, from CNOTs, a measurement and S"
+    "answer": 0,
+    "explain": "The Z bits mark where there is a Z or a Y: only q1. The X bits mark where there is an X or a Y: both qubits. So (01|11).",
+    "why": [
+     null,
+     "That has the two halves the wrong way round: PQS puts the Z bits first.",
+     "That is Y ⊗ X.",
+     "A Y has both a Z bit and an X bit."
+    ]
    },
    {
     "kind": "choice",
-    "id": "why",
-    "label": "(b) Why an S fixes it",
-    "question": "Without the correction, outcome 1 leaves T†|ψ⟩ on q0 instead of T|ψ⟩. Why is an S gate the right fix?",
+    "id": "hs",
+    "label": "(b) Ŝ(H) and Ŝ(S)",
+    "question": "Writing each matrix row by row, which pair is Ŝ(H) and Ŝ(S)?",
     "options": [
-     "S T† = T, since T² = S. And S is a Clifford, which is cheap, as it must be for T, a gate in level 3 of the Clifford hierarchy",
-     "S = T, so applying it again gives T",
-     "S cancels the measurement",
-     "Any Clifford gate would do"
+     "Ŝ(H) = (0 1 / 1 0), Ŝ(S) = (1 1 / 0 1)",
+     "Ŝ(H) = (0 1 / 1 0), Ŝ(S) = (1 0 / 1 1)",
+     "Ŝ(H) = (1 1 / 0 1), Ŝ(S) = (0 1 / 1 0)",
+     "Ŝ(H) = (1 0 / 0 1), Ŝ(S) = (1 1 / 0 1)"
     ],
     "answer": 0,
-    "explain": "T† = Z(−π/4) and S = Z(π/2), so S T† = Z(π/4) = T. In general a gate teleportation leaves a Pauli error, and the correction is U P U†, which for U in level k is in level k − 1 (PQS §6.5). For T that is a Clifford.",
+    "explain": "H sends Z to X = (0|1) and X to Z = (1|0), so its columns are (0, 1) and (1, 0). S sends Z to Z = (1|0) and X to Y = (1|1), so its columns are (1, 0) and (1, 1), which makes the rows (1 1) and (0 1).",
     "why": [
      null,
-     "S = Z(π/2) and T = Z(π/4): S = T², not T.",
-     "A measurement cannot be undone; the S acts on q0.",
-     "It has to turn T† into T, which only S does among these."
+     "The columns are the images: S sends X to Y = (1|1), so the second column is (1, 1).",
+     "Those are the right matrices for the wrong gates.",
+     "H swaps Z and X, so its matrix swaps the two bits."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "forget",
+    "label": "(c) What the matrix forgets",
+    "question": "Ŝ(Z) is the identity matrix, the same as Ŝ of the identity gate. Why?",
+    "options": [
+     "Ŝ ignores signs: Z sends X to −X, which has the same bits as X, and every Pauli string gives the identity matrix (PQS Prop. 6.4.7)",
+     "The Z gate is the identity gate",
+     "Ŝ only looks at the X bits",
+     "Ŝ(Z) is not a symplectic matrix, so it is set to the identity"
+    ],
+    "answer": 0,
+    "explain": "Conjugating by a Pauli string only changes signs, and bit strings do not record signs. So Ŝ(U) = Ŝ(V) exactly when U is V times a Pauli string and a global phase. The signs come back in the tableau (§6.4.5).",
+    "why": [
+     null,
+     "Z sends |1⟩ to −|1⟩, so it is not the identity.",
+     "Both halves count: H swaps them.",
+     "The identity matrix is symplectic."
     ]
    }
   ],
-  "ungraded": []
+  "ungraded": [
+   "(a) and (b) the working by hand"
+  ]
  }
 }

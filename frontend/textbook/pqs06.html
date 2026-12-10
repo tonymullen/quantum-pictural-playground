@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>6 · Stabiliser theory — Learning Quantum Picturalism</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex0.16.9/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="css/book.css?v=c3707204">
   <script src="../config.js"></script>
   <!-- module versions (tools/stamp-assets.mjs) -->
@@ -73,7 +73,7 @@
       instead (PQS (6.2)). So two different Paulis <em>anti-commute</em>, PQ = −QP. With the phases 1, i, −1 and −i, they
       make a group of 16 elements. On n qubits, a <strong>Pauli string</strong> is a phase times a Pauli on each qubit,
       such as −XYZ, and these strings make the <strong>Pauli group</strong> $\mathcal{P}_n$, with 4ⁿ⁺¹ elements
-      (Definition 6.1.2). Two Pauli strings always either commute or anti-commute (Exercise 6.2).</p>
+      (Definition 6.1.2). Two Pauli strings always either commute or anti-commute (PQS Exercise 6.2).</p>
 
     <h3 id="sec-6-1-1">Pushing Paulis <small>(PQS §6.1.1)</small></h3>
     <p>If a Pauli string P sits on the inputs of a Clifford unitary U, you can push it through to the outputs, where it
@@ -117,7 +117,7 @@
       satisfies three equations (Definition 6.2.6, (6.12)). Throwing away the outcome with the Z effect leaves the identity,
       so the two projectors add up to I. Measuring twice and keeping both outcomes is the same as measuring once and copying
       the outcome with a Z spider, so a second measurement repeats the first. And M† is M with its outcome bent round.
-      Every Pauli box satisfies them (Proposition 6.2.7, Exercise 6.8).</p>
+      Every Pauli box satisfies them (Proposition 6.2.7, PQS Exercise 6.8).</p>
     <figure class="qpp-figure" data-demo="pqs06-pauli-box" data-diagram="Pauli box XZ, unfolded">
       <figcaption>The Pauli box for XZ, unfolded as in PQS (6.8): the outcome’s X spider on the left joins a Z spider on each
         qubit, with H on both sides of the one on q0 (the X), and the number √2.</figcaption>
@@ -127,7 +127,7 @@
       folded into it, so everything that works out numbers sees through it, and U unfolds it to PQS’s diagram. Its first output, on the left,
       is the outcome. Rename it to a Pauli string such as XZ or IYY and it becomes that string’s box, with a leg in and out
       for each letter. The demo shows the box for XZ folded and unfolded, and the box for XX with the outcome 0 plugged in,
-      beside its matrix ½(I + XX). Exercise 6.10 uses it.</p>
+      beside its matrix ½(I + XX). Exercise 6.3 uses it.</p>
     <p>Each non-trivial Pauli string cuts the space exactly in half, so its projectors each keep 2ⁿ⁻¹ of the 2ⁿ
       dimensions (Proposition 6.2.9). PQS shows this by finding a Clifford that turns P into a single $Z$, which is easy
       to split. Commuting, independent Pauli strings keep on halving, and this is the <strong>Fundamental Theorem of
@@ -251,7 +251,7 @@
       <span class="ui">Clifford hierarchy</span>. It is enough to check where $X_q$ and $Z_q$ go, since every Pauli string
       is a product of them and the Cliffords are closed under products. The view works this out from the circuit’s matrix,
       so it is limited to circuits of up to four qubits. T, the Toffoli and controlled-S are in level 3, and Z(π/8) and
-      controlled-T are not. Exercise 6.9 asks you to find out which is which.</p>
+      controlled-T are not. Exercise 6.10 asks you to find out which is which.</p>
     <p>PQS uses the hierarchy to explain <strong>gate teleportation</strong>. Ordinary teleportation moves a state from
       one qubit to another without changing it. Gate teleportation applies a unitary U on the way, without ever applying
       U to your qubit. You entangle your qubit with a two-qubit state prepared in advance, measure, and end up with
@@ -272,7 +272,7 @@
       stabiliser states, stabilised by ±Y, so the Stabiliser View handles them. |T⟩ is not: no Pauli string fixes it, so
       the view says so and shows the circuit’s gates as a map instead.</p>
     <p><a class="demo-link" data-demo="pqs06-inputs">Open “6.6 The inputs |±i⟩ and |T⟩” ↗</a> to see both, and try magic
-      state injection yourself in Exercise 6.8.</p>
+      state injection yourself in Exercise 6.9.</p>
 
     <!-- ============================================================ -->
     <h2 id="exercises" data-nav="Exercises">Exercises</h2>
@@ -297,6 +297,15 @@
 
     <section class="exercise" data-exercise="pqs06-ex03">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Tap <span class="ui">Pauli box (PQS)</span> under Components, then type XZ as its label in the inspector. Its outcome
+          is the leftmost output. For outcome 1 you need ⟨1|: an X spider with one leg in, phase π, and a number 1/√2.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>If the Numbers Editor shows ½(I + X ⊗ Z), the phase on the outcome is 0 instead of π. If every entry is √2 times too big,
+          the 1/√2 is missing.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs06-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
         <p>H on q0 and then CNOTs from q0 to q1 and from q1 to q2 make $\tfrac{1}{\sqrt2}(|000\rangle + |111\rangle)$, which is
           stabilised by XXX, ZZI and IZZ. Check it in the Stabiliser View.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
@@ -304,7 +313,7 @@
           anti-commutes with X and commutes with Z?</p></details>
     </section>
 
-    <section class="exercise" data-exercise="pqs06-ex04">
+    <section class="exercise" data-exercise="pqs06-ex05">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
         <p>A CZ is a control dot on one wire and a Z on the other in the same step. The edge 3–0 joins the bottom wire to
           the top one.</p></details>
@@ -313,7 +322,7 @@
           and where one of them is I, the other is left. A factor of i only appears when two different Paulis meet.</p></details>
     </section>
 
-    <section class="exercise" data-exercise="pqs06-ex05">
+    <section class="exercise" data-exercise="pqs06-ex06">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
         <p>Write Z ⊗ Y as $Z_0 \cdot i X_1 Z_1$, and replace each of $Z_0$, $X_1$ and $Z_1$ by its image in the tableau.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
@@ -321,7 +330,7 @@
           collect all the phases in front.</p></details>
     </section>
 
-    <section class="exercise" data-exercise="pqs06-ex06">
+    <section class="exercise" data-exercise="pqs06-ex07">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
         <p>Y = iXZ, so up to a phase, Y is a Z followed by an X. With the gates you are allowed, Z = S S, and X = H S S H,
           because H Z H = X.</p></details>
@@ -329,7 +338,7 @@
         <p>A CZ is a CNOT with an H on each side of its target. Compare the two tableaux line by line as you build.</p></details>
     </section>
 
-    <section class="exercise" data-exercise="pqs06-ex07">
+    <section class="exercise" data-exercise="pqs06-ex08">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
         <p>For (a), go qubit by qubit. The Z half has a 1 wherever there is a Z or a Y, and the X half has a 1 wherever
           there is an X or a Y.</p></details>
@@ -338,7 +347,7 @@
           H swaps X and Z, and S sends X to Y.</p></details>
     </section>
 
-    <section class="exercise" data-exercise="pqs06-ex08">
+    <section class="exercise" data-exercise="pqs06-ex09">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
         <p>After the measurement, q1’s wire is classical. Put a control dot on it in a later step, with S on q0 in the same
           step. Watch the Numbers Editor: with the right correction the circuit’s channel is T’s.</p></details>
@@ -347,21 +356,12 @@
           the CNOT, the terms where q1 is 0 are a|0⟩ + bw|1⟩, which is T|ψ⟩.</p></details>
     </section>
 
-    <section class="exercise" data-exercise="pqs06-ex09">
+    <section class="exercise" data-exercise="pqs06-ex10">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
         <p>The Z(θ) gate is in the toolbar; type π/8 for its angle. For a controlled gate, put the control dot on q0 and the
           gate on q1 in the same step. For the Toffoli, put control dots on q0 and q1 and an X on q2.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
         <p>For (b), think about Y = iXZ, and about what U(PQ)U† is.</p></details>
-    </section>
-
-    <section class="exercise" data-exercise="pqs06-ex10">
-      <details class="hint" data-n="1"><summary>Hint 1</summary>
-        <p>Tap <span class="ui">Pauli box (PQS)</span> under Components, then type XZ as its label in the inspector. Its outcome
-          is the leftmost output. For outcome 1 you need ⟨1|: an X spider with one leg in, phase π, and a number 1/√2.</p></details>
-      <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>If the Numbers Editor shows ½(I + X ⊗ Z), the phase on the outcome is 0 instead of π. If every entry is √2 times too big,
-          the 1/√2 is missing.</p></details>
     </section>
 
     <!-- ============================================================ -->
@@ -375,19 +375,19 @@
         <tr><td>A Clifford sends Pauli strings to Pauli strings</td><td>Prop. 6.1.3</td><td>Push a Pauli through</td></tr>
         <tr><td>A stabiliser group has no −I, and it commutes</td><td>Def. 6.1.7, Prop. 6.1.8</td><td>Exercise 6.1</td></tr>
         <tr><td>Pauli projectors ½(I ± P), some of them single spiders</td><td>Def. 6.2.1, (6.10)</td><td>Exercise 6.2</td></tr>
-        <tr><td>A Pauli box gives both projectors: plug ⟨k| into its outcome</td><td>Def. 6.2.3, Prop. 6.2.4, (6.8)</td><td>Diagram Editor: Pauli box (PQS); demo 6.2; Exercise 6.10</td></tr>
-        <tr><td>Measure boxes: the projectors add up to I, and measuring again repeats the outcome</td><td>Def. 6.2.6, Prop. 6.2.7</td><td>Exercise 6.10</td></tr>
+        <tr><td>A Pauli box gives both projectors: plug ⟨k| into its outcome</td><td>Def. 6.2.3, Prop. 6.2.4, (6.8)</td><td>Diagram Editor: Pauli box (PQS); demo 6.2; Exercise 6.3</td></tr>
+        <tr><td>Measure boxes: the projectors add up to I, and measuring again repeats the outcome</td><td>Def. 6.2.6, Prop. 6.2.7</td><td>Exercise 6.3</td></tr>
         <tr><td>k independent commuting strings fix a space of dimension 2ⁿ⁻ᵏ</td><td>Prop. 6.2.9, Thm 6.2.11</td><td>The projectors’ rank in the Numbers Editor</td></tr>
-        <tr><td>n strings fix a stabiliser state, up to a phase</td><td>Cor. 6.3.1, 6.3.4, Def. 6.3.5</td><td>Exercise 6.3</td></tr>
-        <tr><td>Graph states: X on a vertex, Z on its neighbours</td><td>Example 6.3.8</td><td>Exercise 6.4</td></tr>
+        <tr><td>n strings fix a stabiliser state, up to a phase</td><td>Cor. 6.3.1, 6.3.4, Def. 6.3.5</td><td>Exercise 6.4</td></tr>
+        <tr><td>Graph states: X on a vertex, Z on its neighbours</td><td>Example 6.3.8</td><td>Exercise 6.5</td></tr>
         <tr><td>Stabiliser states are Clifford states; Cliffords are Pauli normalising</td><td>Thms 6.3.17, 6.3.18</td><td>The view’s stabilisers, pushed from the inputs’</td></tr>
-        <tr><td>The tableau: where each X<sub>q</sub> and Z<sub>q</sub> goes</td><td>(6.17), (6.18)</td><td>Stabiliser View: Tableau; Exercise 6.5</td></tr>
-        <tr><td>Equal tableaux, equal Cliffords up to a global phase</td><td>Prop. 6.4.3</td><td>Exercise 6.6</td></tr>
-        <tr><td>Pauli strings as bit strings; commuting is a symplectic inner product of 0</td><td>(6.19)–(6.22), Def. 6.4.4, Prop. 6.4.5</td><td>Stabiliser View: As bit strings; Exercise 6.7</td></tr>
-        <tr><td>Cliffords as symplectic matrices, up to a Pauli</td><td>Def. 6.4.6, Props 6.4.7, 6.4.8, (6.23)</td><td>Ŝ(U) under As bit strings; demo 6.5; Exercise 6.7</td></tr>
-        <tr><td>The Clifford hierarchy: T is in level 3, Z(π/8) in level 4</td><td>Def. 6.5.1</td><td>Stabiliser View: Clifford hierarchy; Exercise 6.9</td></tr>
+        <tr><td>The tableau: where each X<sub>q</sub> and Z<sub>q</sub> goes</td><td>(6.17), (6.18)</td><td>Stabiliser View: Tableau; Exercise 6.6</td></tr>
+        <tr><td>Equal tableaux, equal Cliffords up to a global phase</td><td>Prop. 6.4.3</td><td>Exercise 6.7</td></tr>
+        <tr><td>Pauli strings as bit strings; commuting is a symplectic inner product of 0</td><td>(6.19)–(6.22), Def. 6.4.4, Prop. 6.4.5</td><td>Stabiliser View: As bit strings; Exercise 6.8</td></tr>
+        <tr><td>Cliffords as symplectic matrices, up to a Pauli</td><td>Def. 6.4.6, Props 6.4.7, 6.4.8, (6.23)</td><td>Ŝ(U) under As bit strings; demo 6.5; Exercise 6.8</td></tr>
+        <tr><td>The Clifford hierarchy: T is in level 3, Z(π/8) in level 4</td><td>Def. 6.5.1</td><td>Stabiliser View: Clifford hierarchy; Exercise 6.10</td></tr>
         <tr><td>Gate teleportation: the correction is one level down</td><td>§6.5, (6.24)</td><td>—</td></tr>
-        <tr><td>Magic state injection: |T⟩, a CNOT, a measurement and S make T</td><td>§3.3.1, (3.85)</td><td>Inputs |±i⟩ and |T⟩; demo 6.6; Exercise 6.8</td></tr>
+        <tr><td>Magic state injection: |T⟩, a CNOT, a measurement and S make T</td><td>§3.3.1, (3.85)</td><td>Inputs |±i⟩ and |T⟩; demo 6.6; Exercise 6.9</td></tr>
       </tbody>
     </table>
     </div>

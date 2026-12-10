@@ -1,10 +1,10 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.6 Same tableau, same Clifford",
- "description": "Rebuild a Clifford from H, S and CNOT gates by matching its tableau, which fixes it up to a global phase (PQS Prop. 6.4.3, Thm 6.3.17).",
+ "name": "6.6 Pushing a Pauli through",
+ "description": "Use a Clifford’s tableau to work out where it sends Z ⊗ Y, by multiplying columns as PQS does (§6.4.2).",
  "summary": {
-  "circuits": 2,
+  "circuits": 1,
   "diagrams": 0,
   "proofs": 0,
   "sums": 0
@@ -14,7 +14,7 @@
    "kind": "circuit",
    "id": "circ-1",
    "data": {
-    "name": "Given",
+    "name": "U",
     "nQubits": 2,
     "tensorOrder": "big-endian",
     "inputs": [
@@ -28,7 +28,7 @@
     "columns": [
      [
       {
-       "gate": "Y"
+       "gate": "H"
       },
       null
      ],
@@ -37,7 +37,13 @@
        "gate": "ctrl"
       },
       {
-       "gate": "Z"
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "S"
       }
      ]
     ],
@@ -47,31 +53,10 @@
    }
   },
   {
-   "kind": "circuit",
-   "id": "circ-2",
-   "data": {
-    "name": "Yours",
-    "nQubits": 2,
-    "tensorOrder": "big-endian",
-    "inputs": [
-     "open",
-     "open"
-    ],
-    "outputs": [
-     "open",
-     "open"
-    ],
-    "columns": [],
-    "bookmarks": [],
-    "shownBookmark": null,
-    "groups": []
-   }
-  },
-  {
    "kind": "diagram",
    "id": "doc-1",
    "data": {
-    "name": "Given · diagram",
+    "name": "U · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": "circ-1",
@@ -79,10 +64,10 @@
     "nodes": [
      {
       "id": "node-1",
-      "typeKey": "z-spider",
+      "typeKey": "hadamard",
       "x": 120,
-      "y": 464,
-      "label": "π",
+      "y": 440,
+      "label": "",
       "inputs": 1,
       "outputs": 1,
       "tensor": null,
@@ -90,17 +75,6 @@
      },
      {
       "id": "node-2",
-      "typeKey": "x-spider",
-      "x": 120,
-      "y": 416,
-      "label": "π",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-3",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -111,8 +85,8 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4",
-      "typeKey": "z-spider",
+      "id": "node-3",
+      "typeKey": "x-spider",
       "x": 230,
       "y": 360,
       "label": "",
@@ -122,22 +96,22 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5",
-      "typeKey": "hadamard",
-      "x": 175,
-      "y": 360,
-      "label": "",
+      "id": "node-4",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "π/2",
       "inputs": 1,
       "outputs": 1,
       "tensor": null,
       "portXOffsets": null
      },
      {
-      "id": "node-6",
+      "id": "node-5",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
-      "label": "i√2",
+      "label": "√2",
       "inputs": 0,
       "outputs": 0,
       "tensor": {
@@ -145,8 +119,8 @@
        "cols": 1,
        "d": [
         [
-         0,
-         1.4142135623730951
+         1.4142135623730951,
+         0
         ]
        ]
       },
@@ -165,64 +139,20 @@
      {
       "id": "wire-2",
       "fromNodeId": "node-2",
-      "fromPort": 0,
+      "fromPort": 1,
       "toNodeId": "node-3",
-      "toPort": 0,
+      "toPort": 1,
       "wireType": "qubit"
      },
      {
       "id": "wire-3",
       "fromNodeId": "node-3",
-      "fromPort": 1,
-      "toNodeId": "node-5",
-      "toPort": 0,
-      "wireType": "qubit"
-     },
-     {
-      "id": "wire-4",
-      "fromNodeId": "node-5",
       "fromPort": 0,
       "toNodeId": "node-4",
-      "toPort": 1,
+      "toPort": 0,
       "wireType": "qubit"
      }
     ]
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-2",
-   "data": {
-    "name": "Yours · diagram",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": "circ-2",
-    "ownerProof": null,
-    "nodes": [
-     {
-      "id": "node-7",
-      "typeKey": "identity",
-      "x": 120,
-      "y": 520,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-8",
-      "typeKey": "identity",
-      "x": 230,
-      "y": 520,
-      "label": "",
-      "inputs": 1,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     }
-    ],
-    "wires": []
    }
   }
  ],
@@ -238,29 +168,15 @@
    },
    {
     "type": "split",
-    "direction": "vertical",
+    "direction": "horizontal",
     "ratio": 0.5,
     "children": [
      {
-      "type": "split",
-      "direction": "horizontal",
-      "ratio": 0.55,
-      "children": [
-       {
-        "type": "leaf",
-        "editorType": "Circuit Editor",
-        "state": {
-         "docId": "circ-2"
-        }
-       },
-       {
-        "type": "leaf",
-        "editorType": "Stabiliser View",
-        "state": {
-         "docId": "circ-2"
-        }
-       }
-      ]
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
      },
      {
       "type": "leaf",
@@ -277,46 +193,55 @@
   "id": "pqs06-ex06",
   "chapter": "6",
   "number": "6.6",
-  "title": "Same tableau, same Clifford",
-  "level": 3,
-  "statement": "Every Clifford unitary is a circuit of H, S and CNOT gates (PQS Proposition 5.3.14, Theorem 6.3.17), and two Cliffords with the same tableau are equal up to a global phase (Proposition 6.4.3).\n\n- (a) The circuit **Given** is a Y gate on q0 followed by a CZ. In **Yours**, build a circuit with the same tableau, using only H, S and CNOT gates. Compare the two tableaux in the Stabiliser Views as you go.\n- (b) Answer the question below.",
-  "done": "“Yours” has the same tableau as “Given”, from H, S and CNOT gates, and the question is answered.",
+  "title": "Pushing a Pauli through",
+  "level": 2,
+  "statement": "A Clifford’s tableau lists where it sends each $X_q$ and $Z_q$. Every other Pauli string is a product of these, times a phase, so its image is the same product of their images (PQS §6.4.2). For instance, $Y = iXZ$, so $U Y U^\\dagger = i\\,(U X U^\\dagger)(U Z U^\\dagger)$.\n\n- (a) The circuit **U** is H on q0, a CNOT from q0 to q1, and S on q1. Read its tableau in the Stabiliser View, then work out $U (Z \\otimes Y) U^\\dagger$ by hand from the tableau, and answer the first question below.\n- (b) Type ZY into the view’s Push a Pauli through to check, and answer the second question.",
+  "done": "Both questions are answered.",
   "book": "textbook/pqs06.html#ex-6-6",
   "checks": [
    {
-    "kind": "diagram",
-    "doc": "Yours",
-    "equals": "|10\\rangle\\langle 00| - |11\\rangle\\langle 01| - |00\\rangle\\langle 10| - |01\\rangle\\langle 11|",
-    "upToPhase": true,
-    "only": [
-     "H",
-     "S",
-     "ctrl",
-     "X"
+    "kind": "choice",
+    "id": "push",
+    "label": "(a) Where Z ⊗ Y goes",
+    "question": "What is U (Z ⊗ Y) U†?",
+    "options": [
+     "+YZ",
+     "−YZ",
+     "+iYZ",
+     "+XY"
     ],
-    "label": "(a) “Yours” is “Given” up to a global phase, from H, S and CNOT"
+    "answer": 0,
+    "explain": "From the tableau, Z₀ ↦ XY, X₁ ↦ IY and Z₁ ↦ ZZ. So Y₁ = iX₁Z₁ ↦ i(IY)(ZZ) = i(Z ⊗ iX) = −ZX, and Z₀Y₁ ↦ (XY)(−ZX) = −(XZ ⊗ YX) = −(−iY ⊗ −iZ) = +YZ.",
+    "why": [
+     null,
+     "Check the signs: X·Z = −iY and Y·X = −iZ, and there is also the −1 from the image of Y₁.",
+     "The image of a self-adjoint Pauli string is self-adjoint, so its phase is ±1, never ±i (PQS Exercise 6.14). You may have left out the i in Y = iXZ.",
+     "That is the image of Z ⊗ I alone. The Y on q1 changes it too."
+    ]
    },
    {
     "kind": "choice",
-    "id": "phase",
-    "label": "(b) Only up to a phase",
-    "question": "Why can the checker only ask for “Given” up to a global phase?",
+    "id": "enough",
+    "label": "(b) Why 2n strings are enough",
+    "question": "U’s tableau lists only 2n = 4 Pauli strings. Why does that tell you U P U† for every Pauli string P?",
     "options": [
-     "The tableau fixes a Clifford only up to a global phase, and H, S and CNOT may build it with a different one",
-     "H, S and CNOT cannot make any global phase at all",
-     "The Stabiliser View ignores the signs in the tableau",
-     "A global phase changes the tableau, so the checker cannot see it"
+     "Every Pauli string is a phase times a product of single-qubit X’s and Z’s, and conjugation by U preserves products",
+     "All other Pauli strings are sent to the identity",
+     "The other Pauli strings commute with U",
+     "It doesn’t: the tableau only covers those 4 strings"
     ],
     "answer": 0,
-    "explain": "Conjugation cancels a global phase: (e^{iα}U) P (e^{iα}U)† = U P U†. Here Given is i times a circuit of the gates you are allowed, since Y = iXZ.",
+    "explain": "U (PQ) U† = (U P U†)(U Q U†), and the single-qubit X’s and Z’s generate the whole Pauli group. That is also why the tableau determines U up to a global phase (PQS Proposition 6.4.3).",
     "why": [
      null,
-     "They can: (HS)³ is e^{iπ/4} times the identity.",
-     "The signs matter. They tell X, Y and Z apart (PQS (6.18)).",
-     "Conjugation cancels a global phase, so it leaves the tableau alone."
+     "Conjugation by a unitary is invertible, so it sends no Pauli string other than I to I.",
+     "Then U P U† = P for them, and Z ⊗ Y would go to itself, which it doesn’t.",
+     "Look at how PQS works out where the CNOT sends X₁Y₂ from its tableau (§6.4.2)."
     ]
    }
   ],
-  "ungraded": []
+  "ungraded": [
+   "(a) the working by hand"
+  ]
  }
 }

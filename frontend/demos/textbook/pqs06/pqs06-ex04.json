@@ -1,8 +1,8 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.4 A graph state on a square",
- "description": "Make the graph state of a square, read its stabilisers by PQS’s rule, and find another member of its stabiliser group (PQS Example 6.3.8).",
+ "name": "6.4 A state from its stabilisers",
+ "description": "Build the three-qubit state stabilised by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -14,17 +14,15 @@
    "kind": "circuit",
    "id": "circ-1",
    "data": {
-    "name": "Square",
-    "nQubits": 4,
+    "name": "Yours",
+    "nQubits": 3,
     "tensorOrder": "big-endian",
     "inputs": [
-     "+",
-     "+",
-     "+",
-     "+"
+     "0",
+     "0",
+     "0"
     ],
     "outputs": [
-     "open",
      "open",
      "open",
      "open"
@@ -39,7 +37,7 @@
    "kind": "diagram",
    "id": "doc-1",
    "data": {
-    "name": "Square · diagram",
+    "name": "Yours · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": "circ-1",
@@ -47,7 +45,7 @@
     "nodes": [
      {
       "id": "node-1",
-      "typeKey": "z-spider",
+      "typeKey": "x-spider",
       "x": 120,
       "y": 520,
       "label": "",
@@ -58,7 +56,7 @@
      },
      {
       "id": "node-2",
-      "typeKey": "z-spider",
+      "typeKey": "x-spider",
       "x": 230,
       "y": 520,
       "label": "",
@@ -69,7 +67,7 @@
      },
      {
       "id": "node-3",
-      "typeKey": "z-spider",
+      "typeKey": "x-spider",
       "x": 340,
       "y": 520,
       "label": "",
@@ -80,21 +78,10 @@
      },
      {
       "id": "node-4",
-      "typeKey": "z-spider",
+      "typeKey": "scalar",
       "x": 450,
       "y": 520,
-      "label": "",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-5",
-      "typeKey": "scalar",
-      "x": 560,
-      "y": 520,
-      "label": "1/4",
+      "label": "1/2√2",
       "inputs": 0,
       "outputs": 0,
       "tensor": {
@@ -102,7 +89,7 @@
        "cols": 1,
        "d": [
         [
-         0.24999999999999992,
+         0.3535533905932737,
          0
         ]
        ]
@@ -151,43 +138,29 @@
   "id": "pqs06-ex04",
   "chapter": "6",
   "number": "6.4",
-  "title": "A graph state on a square",
+  "title": "A state from its stabilisers",
   "level": 2,
-  "statement": "A graph state starts with |+⟩ on every vertex and applies a CZ for every edge. For each vertex v, the Pauli string with X on v and Z on each of v’s neighbours stabilises it (PQS Example 6.3.8).\n\n- (a) In the circuit **Square**, build the graph state of the square with edges 0–1, 1–2, 2–3 and 3–0, using four CZ gates. Then check that the Stabiliser View lists what the rule predicts.\n- (b) A stabiliser group contains every product of its generators. Multiply the stabilisers of vertices 0 and 2 by hand, keeping track of the phase, and answer the question below.",
-  "done": "“Square” is the square’s graph state, made of four CZs, and the question is answered.",
+  "statement": "Three independent, commuting Pauli strings on three qubits fix a single state, up to a global phase (PQS Corollary 6.3.4). Every such stabiliser state can be made, up to a scalar, from |0⋯0⟩ by a circuit of H, S and CNOT gates (Theorem 6.3.18).\n\n- (a) In the circuit **Yours**, whose inputs are |000⟩, build the state stabilised by −XXX, ZZI and IZZ. Use Clifford gates only (H, S, S†, the Paulis, CNOT, CZ and swaps). The Stabiliser View lists the stabilisers of what you have so far, and since a stabiliser state is fixed only up to a global phase, the check ignores one.\n",
+  "done": "“Yours” makes the state stabilised by −XXX, ZZI and IZZ, from Clifford gates.",
   "book": "textbook/pqs06.html#ex-6-4",
   "checks": [
    {
     "kind": "diagram",
-    "doc": "Square",
-    "equals": "\\frac{1}{4}(|0000\\rangle + |0001\\rangle + |0010\\rangle - |0011\\rangle + |0100\\rangle + |0101\\rangle - |0110\\rangle + |0111\\rangle + |1000\\rangle - |1001\\rangle + |1010\\rangle + |1011\\rangle - |1100\\rangle + |1101\\rangle + |1110\\rangle + |1111\\rangle)",
+    "doc": "Yours",
+    "equals": "\\frac{1}{\\sqrt{2}}(|000\\rangle - |111\\rangle)",
     "upToPhase": true,
     "only": [
+     "H",
+     "S",
+     "Sdg",
+     "X",
+     "Y",
+     "Z",
      "ctrl",
-     "Z"
+     "actrl",
+     "swap"
     ],
-    "maxGates": 4,
-    "label": "(a) “Square” is the graph state of the square, from four CZs"
-   },
-   {
-    "kind": "choice",
-    "id": "product",
-    "label": "(b) Another stabiliser",
-    "question": "Which of these is also a stabiliser of the square’s graph state?",
-    "options": [
-     "+XIXI",
-     "−XIXI",
-     "+XZXZ",
-     "+ZZZZ"
-    ],
-    "answer": 0,
-    "explain": "XZIZ · IZXZ: on q0, X·I = X; on q1, Z·Z = I; on q2, I·X = X; on q3, Z·Z = I. No factor of i appears, so the product is +XIXI.",
-    "why": [
-     null,
-     "Multiply the two generators qubit by qubit: Z·Z = I, and no minus sign appears anywhere. If −XIXI were in the group as well as +XIXI, so would be −I.",
-     "Its X parts are on q0 and q2, so it would have to be the product of those two vertices’ stabilisers. Work that product out.",
-     "Every generator has an X somewhere, so a product of generators with no X at all can only be I."
-    ]
+    "label": "(a) “Yours” is the state stabilised by −XXX, ZZI and IZZ (up to a global phase)"
    }
   ],
   "ungraded": []
