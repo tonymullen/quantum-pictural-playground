@@ -25,6 +25,7 @@ import { gflow, asGraph, qubitOrder } from '../../js/core/Pattern.js';
 import { gradeExercise } from '../../js/core/ExerciseGrader.js';
 import { circuitFromGraph, gatesToColumns } from '../../js/core/ZXOptimise.js';
 import Phase from '../../js/core/Phase.js';
+import { PATTERN_EXAMPLES } from '../../js/editors/PatternEditor/PatternEditor.js';
 
 const demos = [];
 const exercises = [];
@@ -174,6 +175,23 @@ demos.push({
     const c = patternCircuit('The CNOT pattern as a circuit', CNOT);
     return split('horizontal', 0.5, leaf('Pattern Editor', { pattern: CNOT }),
       split('vertical', 0.55, leaf('Diagram Editor', { docId: d.id }), leaf('Circuit Editor', { docId: c.id })));
+  },
+});
+
+demos.push({
+  id: 'pqs09-cluster',
+  anchor: 'sec-9-1-1',
+  name: '9.3 Cluster states',
+  description: 'PQS §9.1.1: a 2D cluster state is a rectangular grid, and a family of them is a universal resource. On the left, the '
+    + 'Pattern Editor’s 3 × 5 grid, with the left column as inputs and the right column as outputs: it has a gflow, measured in '
+    + '4 rounds. On the right, the same grid carved down to one bent wire, as measurements in the YZ plane would carve it in PQS: '
+    + 'a line of seven qubits, so a single-qubit gate. Both are in the editor’s Examples menu.',
+  features: ['pattern-editor', 'pattern-gflow'],
+  build() {
+    const strip = ({ name, ...p }) => JSON.parse(JSON.stringify(p));
+    const grid = strip(PATTERN_EXAMPLES.cluster), carved = strip(PATTERN_EXAMPLES.carved);
+    if (gflow(grid).why || gflow(grid).depth !== 4 || gflow(carved).why) throw new Error('pqs09: the cluster examples are not as the text says');
+    return split('horizontal', 0.5, leaf('Pattern Editor', { pattern: grid }), leaf('Pattern Editor', { pattern: carved }));
   },
 });
 

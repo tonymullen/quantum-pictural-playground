@@ -35,6 +35,7 @@ import { analyse as booleanOf, synthesise as synthCNOT } from '../js/core/Boolea
 import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
 import * as Stab from '../js/core/Stabiliser.js';
 import { gflow, asGraph } from '../js/core/Pattern.js';
+import { PATTERN_EXAMPLES } from '../js/editors/PatternEditor/PatternEditor.js';
 import { circuitFromGraph } from '../js/core/ZXOptimise.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
@@ -2062,6 +2063,16 @@ log('\n=== M1l: The Clifford hierarchy, level 3 (PQS Def. 6.5.1) ===');
   assert(!L3(c(2, [[{ gate: 'ctrl' }, { gate: 'T' }]])) && !L3(c(1, [[{ gate: 'RY', param: 'π/3' }]])), 'Controlled-T and Ry(π/3) are not in level 3');
   assert(!L3(c(1, [[{ gate: 'T' }], [{ gate: 'H' }], [{ gate: 'T' }]])), 'T H T is not, although T and H are: level 3 is not closed under products');
   assert(/limited/.test(Stab.levelThree(c(5, [[{ gate: 'T' }]])).why) && /measures/.test(Stab.levelThree(c(1, [[{ gate: 'measure' }]])).why), 'Too many qubits, or a measurement: said why');
+}
+
+log('\n=== M1m: Cluster states in the Pattern Editor’s examples (PQS §9.1.1) ===');
+{
+  const grid = PATTERN_EXAMPLES.cluster, carved = PATTERN_EXAMPLES.carved;
+  const count = (p, k) => p.vertices.filter(v => v[k]).length;
+  assert(grid.vertices.length === 15 && grid.edges.length === 22 && count(grid, 'input') === 3 && count(grid, 'output') === 3, 'The cluster state is a 3 × 5 grid: 15 vertices, 22 edges, a column of inputs and one of outputs');
+  assert(gflow(grid).depth === 4 && !circuitFromGraph(asGraph(grid)).why, 'It has a gflow, measured in 4 rounds, and extracts to a circuit');
+  const deg = carved.vertices.map((_, i) => carved.edges.filter(e => e.includes(i)).length);
+  assert(carved.vertices.length === 7 && carved.edges.length === 6 && deg.filter(d => d === 1).length === 2 && !gflow(carved).why, 'Carved: a line of seven, one input and one output, with a gflow');
 }
 
 log('\n=== M1j: Grading a measurement pattern (the pattern check) ===');

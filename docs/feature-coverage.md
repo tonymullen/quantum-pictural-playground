@@ -368,8 +368,8 @@ These need other materials: the software tour, a help page or a short video, or 
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Pattern Editor** (`pattern-editor`) | Ch S9 | S9 | 8: 9.0 Measurement patterns (demo); 9.1 A gflow, and no gflow (demo); 9.2 A CNOT, measured (demo); Ex S9.1 Reading a pattern; … |
-| **gflow and measurement order** (`pattern-gflow`) | Ch S9 | S9 | 8: 9.0 Measurement patterns (demo); 9.1 A gflow, and no gflow (demo); 9.2 A CNOT, measured (demo); Ex S9.1 Reading a pattern; … |
+| **Pattern Editor** (`pattern-editor`) | Ch S9 | S9 | 9: 9.0 Measurement patterns (demo); 9.1 A gflow, and no gflow (demo); 9.2 A CNOT, measured (demo); 9.3 Cluster states (demo); … |
+| **gflow and measurement order** (`pattern-gflow`) | Ch S9 | S9 | 9: 9.0 Measurement patterns (demo); 9.1 A gflow, and no gflow (demo); 9.2 A CNOT, measured (demo); 9.3 Cluster states (demo); … |
 | **Pattern as a diagram** (`pattern-to-diagram`) | Ch S9 | S9 | 3: 9.0 Measurement patterns (demo); 9.2 A CNOT, measured (demo); Ex S9.4 A line of measurements |
 | **Pattern as a circuit** (`pattern-to-circuit`) | Ch S9 | S9 | 4: 9.2 A CNOT, measured (demo); Ex S9.1 Reading a pattern; Ex S9.3 Deterministic or not; Ex S9.6 Design a pattern |
 

@@ -26,11 +26,35 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const R = 14;                                   // a vertex's radius
 const LAYER_COLOURS = ['#4fc1ff', '#8fcf74', '#e0b040', '#e07070', '#c586c0', '#4ec9b0', '#d7ba7d'];
 
+/**
+ * A 2D cluster state, PQS §9.1.1: a rows × cols grid, the left column the inputs, the right column the outputs, every
+ * other vertex measured at angle 0. keep(r, c) carves it: the vertices it drops are gone (in PQS, measured away in
+ * the YZ plane, which this editor does not do). ends: which rows have an input and an output (default: all).
+ */
+function cluster(name, rows, cols, keep = () => true, ends = null) {
+  const vertices = [], at = {}, edges = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (!keep(r, c)) continue;
+    at[`${r},${c}`] = vertices.length;
+    const isIn = c === 0 && (!ends || ends.in === r), isOut = c === cols - 1 && (!ends || ends.out === r);
+    vertices.push({ x: 70 + c * 85, y: 70 + r * 85, ...(isIn ? { input: true } : {}), ...(isOut ? { output: true } : { angle: '0' }) });
+  }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const a = at[`${r},${c}`];
+    if (a === undefined) continue;
+    for (const b of [at[`${r},${c + 1}`], at[`${r + 1},${c}`]]) if (b !== undefined) edges.push([a, b]);
+  }
+  return { name, vertices, edges };
+}
+
 const EXAMPLES = {
   line: { name: 'A line: J(α) gates in a row', vertices: [{ x: 80, y: 120, input: true, angle: 'π/4' }, { x: 190, y: 120, angle: 'π/2' }, { x: 300, y: 120, angle: '0' }, { x: 410, y: 120, output: true }], edges: [[0, 1], [1, 2], [2, 3]] },
   cz: { name: 'Two lines and a rung: a CZ', vertices: [{ x: 100, y: 90, input: true, angle: '0' }, { x: 260, y: 90, output: true }, { x: 100, y: 200, input: true, angle: '0' }, { x: 260, y: 200, output: true }], edges: [[0, 1], [2, 3], [1, 3]] },
+  cluster: cluster('A cluster state: a 3 × 5 grid (PQS §9.1.1)', 3, 5),
+  carved: cluster('A cluster state, carved: one bent wire', 3, 5, (r, c) => (r === 0 && c <= 2) || c === 2 || (r === 2 && c >= 2), { in: 0, out: 2 }),
   empty: { name: 'Empty', vertices: [], edges: [] },
 };
+export { EXAMPLES as PATTERN_EXAMPLES };
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
