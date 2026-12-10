@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 · Clifford circuits and diagrams — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css?v=c3707204">
+  <script src="../config.js"></script>
+  <!-- module versions (tools/stamp-assets.mjs) -->
+  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=84a0f858","../js/core/Account.js":"../js/core/Account.js?v=c9d0b3cd","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=557970c3","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=f25b6467","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=ad1664e9","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=c6f936bf","../js/core/Classify.js":"../js/core/Classify.js?v=d7bfc8b1","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=f0cefc57","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=c1f46f71","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=86783abd","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=a68cf3ab","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=2133ed1d","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=a8edbfe5","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=4ae6b251","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=d29c7bbc","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=0a70a3b8","../js/core/Interpret.js":"../js/core/Interpret.js?v=42d2cc99","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=0eeb9650","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=b0e66120","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=a6aa96e4","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/Pattern.js":"../js/core/Pattern.js?v=10b10b6c","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=2e59d5b4","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=f6c284b7","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=65a81874","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=505f94b7","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=2435c55f","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=3127ec0e","../js/core/StateParts.js":"../js/core/StateParts.js?v=1f1f3cda","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=441be701","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=6fd8df61","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=a3d10676","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=737f4013","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=905787a2","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=397c6a80","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=ae45a84a","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=12902b5e","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=2082b3a8","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=4cec298c","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=55193efb","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=eb7c8827","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=e5d26164","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=2d518d04","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=c41c3ec1","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=a11b9fe6","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=d792cbf1","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=dbbab646","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=beafd32f","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=d5744d51","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=16c263df","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=c1c4bf23","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=399af29c","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=398ab564","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=66c626e9","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=6586e553","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=9184188b","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=7635e18f","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=bd1e7597","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=81d5c886","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=01312323","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=f8a317e2","../js/editors/Subject.js":"../js/editors/Subject.js?v=500cd100","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=c4029cbd","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=3b6f41f5","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=5f146341","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=34d1ee02","../js/export/Sources.js":"../js/export/Sources.js?v=dd00518e","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=dea70d74","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=8e4d3b13","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=f52d36f1","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=32defe09","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/LoginDialog.js":"../js/ui/LoginDialog.js?v=56a02343","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=9f7ad37e","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=853de87c","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=0e89fdfc","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=e7217cc7","./js/book.js":"./js/book.js?v=d285c639","./js/chapters.js":"./js/chapters.js?v=0b2f828a"}}</script>
+  <script type="module" src="js/book.js?v=d285c639"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Part II · Chapter 5</p>
+    <h1>Clifford circuits and diagrams</h1>
+    <p class="chapter-pqp">Follows <em>Picturing Quantum Software</em> Chapter 5, §5.1–5.3 and the start of §5.4 <a class="cite" data-key="pqs" data-loc="Ch. 5"></a>.
+      The cost of simulation and weak versus strong simulation (§5.4.1–5.4.2) and the completeness of Clifford diagrams
+      (§5.5) are only summarised.</p>
+
+    <p class="lead">Chapter 4 kept every spider’s phase at 0, and found that those diagrams are exactly the CNOT circuits.
+      This chapter lets the phases be multiples of π/2. The diagrams you get are the <em>Clifford</em> diagrams, and the
+      circuits are the Clifford circuits, made of CNOT, Hadamard and S gates. Clifford circuits can make superpositions
+      and entanglement, yet a Clifford diagram can always be simplified, by two graph operations, down to a small
+      normal form. Simplifying is efficient, and so Clifford circuits can be simulated efficiently on an ordinary
+      computer. That is the Gottesman–Knill theorem, proved here with nothing but diagrams.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: the Optimiser</h2>
+    <p><a class="demo-link" data-demo="pqs05-tour">Open “5.0 A Clifford circuit, simplified” ↗</a></p>
+    <p>The demo is a circuit of 24 H, S and CNOT gates, with the Optimiser below it. You find the Optimiser in the
+      editor menu under <span class="ui">Compilation (PQS)</span>. It reads the linked circuit as a graph-like
+      ZX-diagram, simplifies it, and extracts a new circuit. With <span class="ui">Simplify by</span> set to
+      <span class="ui">Clifford simplification</span>, it uses spider fusion, identity removal, local complementation and
+      pivoting, the rules of this chapter. It then reports how many of each it used, and shows the gate counts before and
+      after. Below that, a badge tells you whether the new circuit is the same map as the old one, up to a global phase.
+      <span class="ui">Open as a new circuit</span> adds the new circuit to the workbook. Try
+      <span class="ui">Spider fusion only</span> too, and compare how much less it manages.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-5-1" data-nav="Clifford circuits">Clifford circuits and Clifford ZX-diagrams <small>(PQS §5.1)</small></h2>
+    <p>A <strong>Clifford ZX-diagram</strong> is a ZX-diagram in which every phase is a whole multiple of π/2
+      (PQS Definition 5.1.1). A <strong>Clifford circuit</strong> is a circuit of CNOT, Hadamard and S gates, and the
+      unitaries such circuits make are the Clifford unitaries (Definition 5.1.2). A <strong>Clifford state</strong> is one
+      that a Clifford unitary makes from |0⋯0⟩ (Definition 5.1.3). Every Clifford circuit is a Clifford diagram, because
+      the Hadamard can itself be written as three π/2 rotations (Eq. (3.81)). In the Playground, that is the rewrite
+      <span class="ui">Euler decomposition of H</span>, PQS’s (eu). The other direction, that every unitary Clifford
+      diagram is a Clifford circuit, takes the rest of the chapter to prove. Exercise 5.1 asks you to build some Clifford
+      states.</p>
+
+    <h3 id="sec-5-1-1">Graph-like diagrams <small>(PQS §5.1.1)</small></h3>
+    <p>To simplify a diagram, it helps to first put it in a standard shape. Change every X spider into a Z spider with
+      the colour-change rule, cancel pairs of Hadamards, and fuse every pair of joined Z spiders. What is left is
+      Z spiders joined through Hadamards. PQS draws a wire with a Hadamard on it as a dotted line and calls it a
+      <strong>Hadamard edge</strong> (Definition 5.1.4). Two Hadamard edges between the same two spiders cancel, so you
+      never need more than one (Lemma 5.1.5, and Exercise 5.2 below). A Hadamard edge from a spider to itself can be
+      removed too, leaving a π on the spider’s phase (Lemma 5.1.6).</p>
+    <p>A diagram is <strong>graph-like</strong> when every spider is a Z spider, spiders are joined only by Hadamard
+      edges, there are no self-loops or parallel edges, each spider is joined to at most one input and at most one
+      output, and every input and output is joined to a spider (Definition 5.1.7). Proposition 5.1.8 turns any
+      ZX-diagram into an equal graph-like one, step by step, and efficiently. A graph-like diagram is really a graph with
+      a little extra data: the spiders are the vertices, the Hadamard edges are the edges, and some vertices carry
+      phases and inputs or outputs. This is what lets the rest of the chapter borrow ideas from graph theory. The
+      Optimiser’s first step is exactly this conversion.</p>
+
+    <h3 id="sec-5-1-2">Graph states <small>(PQS §5.1.2)</small></h3>
+    <p>Every simple graph G has a <strong>graph state</strong>. You prepare |+⟩ on each vertex, then apply a CZ gate
+      for each edge:</p>
+    <p>\[|G\rangle := \prod_{(v,w) \in E} CZ_{v,w}\, |+\rangle^{\otimes |V|}\]</p>
+    <p>As a ZX-diagram, each vertex is a phase-free Z spider with an output, and each edge is a Hadamard edge between
+      two of them (5.2). Put the other way round, a graph state is a graph-like diagram with no inputs, every spider
+      joined to an output, and every phase zero (Definition 5.1.10). In the Playground, a CZ is a Z gate with a control
+      on the other wire.</p>
+    <figure class="qpp-figure" data-demo="pqs05-graph" data-diagram="Star graph state · diagram">
+      <figcaption>The circuit for the star graph state, q0 joined to q1 and q2, as a ZX-diagram, read from the bottom:
+        each |0⟩ is an X spider, then an H, and each CZ is two Z spiders joined by a Hadamard edge. Colour-change the
+        X spiders, cancel the pairs of Hadamards and fuse, and you get one Z spider per vertex and a Hadamard edge per edge, the picture of (5.2).</figcaption>
+    </figure>
+    <p>Some useful states are not graph states, but are only a few single-qubit gates away from one. The GHZ state is
+      the star graph state with a Hadamard on each of the two outer qubits (PQS (5.3)). Single-qubit gates are called
+      <em>local</em>, because they could be applied by people who each hold one qubit, far apart. A <strong>graph state
+      with local Cliffords</strong> (GSLC) is a graph state with single-qubit Clifford unitaries applied to its outputs
+      (Definition 5.1.11). These turn out to be every Clifford state there is (§5.3.2 below).</p>
+    <p><a class="demo-link" data-demo="pqs05-graph">Open “5.1 Graph states” ↗</a> — the star graph state, and the GHZ
+      state made from it, with its amplitudes.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-5-2" data-nav="Simplifying">Simplifying Clifford diagrams <small>(PQS §5.2)</small></h2>
+    <h3 id="sec-5-2-1">Local complementation <small>(PQS §5.2.1)</small></h3>
+    <p>In a graph state, you might think an edge between two qubits is what entangles them, and so that local gates
+      can never change which edges there are. They can. The <strong>local complementation</strong> of a graph G about a
+      vertex u, written G ⋆ u, has the same vertices and edges as G, except among the neighbours of u. Two neighbours of u
+      are joined in G ⋆ u exactly when they were <em>not</em> joined in G (PQS Definition 5.2.1). Example 5.2.2 works
+      through one. On a graph state, local complementation costs only local Clifford gates: an X(−π/2) on u and a Z(π/2)
+      on each neighbour of u (5.4). PQS proves this with a family of fully connected diagrams K<sub>n</sub> (Definition 5.2.3,
+      Lemma 5.2.4) and strong complementarity.</p>
+    <p><a class="demo-link" data-demo="pqs05-lc">Open “5.2 Local complementation” ↗</a> — the path q0 – q1 – q2,
+      complemented about q1, becomes the triangle. The two circuits make the same state, and the Amplitude Viewers show
+      it. PQS writes (5.4) with ∝, ignoring numbers, but for these gates the two states are exactly equal.</p>
+
+    <h3 id="sec-5-2-2">Pivoting <small>(PQS §5.2.2)</small></h3>
+    <p>The <strong>pivot</strong> of G along an edge uv is three local complementations, G ∧ uv = G ⋆ u ⋆ v ⋆ u, and it
+      does not matter which end you start from (Definition 5.2.6, PQS Exercise 5.8). On the graph, a pivot swaps u and v
+      and complements the edges between three groups of vertices: those joined to both u and v, those joined only to u,
+      and those joined only to v. On a graph state, it takes a Hadamard on u and on v, and a Z on each vertex joined to
+      both (5.8). Lemma 5.2.7 proves this directly with strong complementarity.</p>
+
+    <h3 id="sec-5-2-3">Removing spiders <small>(PQS §5.2.3)</small></h3>
+    <p>Local complementation and pivoting become simplifications when the spiders involved are
+      <strong>internal</strong>, joined to no input or output (Definition 5.2.8). Spiders joined to an input or output
+      are <em>boundary</em> spiders. An internal spider with phase ±π/2 can be removed altogether, at the price of
+      complementing the edges among its neighbours and changing their phases (Lemma 5.2.9, (5.10)). Two joined internal
+      spiders with phases 0 or π can be removed together by a pivot, again changing the edges and phases around them
+      (Lemma 5.2.11). Each rule removes at least one spider, so applying them until neither applies always stops.</p>
+    <div class="box caveat">
+      <p class="box-title">Where these rules live in the Playground</p>
+      <p>Local complementation and pivoting are not in the Diagram Editor’s row of rewrites, so a proof cannot use them
+        as single steps. They are in the Optimiser, which applies them to a circuit’s graph-like diagram. The Optimiser
+        also ignores scalars and global phases, as PQS does here (Remark 5.2.10), while the Proof Editor keeps every
+        number.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-5-3" data-nav="Normal forms">Clifford normal forms <small>(PQS §5.3)</small></h2>
+    <h3 id="sec-5-3-1">Affine with phases <small>(PQS §5.3.1)</small></h3>
+    <p>Once neither simplification applies, every internal spider has phase 0 or π and is joined only to boundary
+      spiders. PQS calls this <strong>affine with phases</strong> (AP) form: every boundary spider is joined to exactly
+      one input or output, every internal spider has phase 0 or π, and no two internal spiders are joined
+      (Definition 5.3.1). Any Clifford diagram can be rewritten into AP form efficiently (Proposition 5.3.2).</p>
+    <p>The name says what such a state is. The internal spiders are equations over 𝔽₂, one each, and a π phase puts a 1
+      on the right-hand side. So the bit strings in the state are the solutions of M x = b, an <strong>affine
+      subspace</strong> of 𝔽₂ⁿ: either empty, or a linear subspace shifted by a fixed vector (Definition 5.3.4). The
+      phases and the Hadamard edges among the boundary spiders are S and CZ gates, and they give each bit string a
+      phase, described by a phase polynomial (5.14). A Clifford state is therefore an equal superposition over an affine
+      subspace, with phases. Exercise 5.5 reads one off.</p>
+
+    <h3 id="sec-5-3-2">GSLC form <small>(PQS §5.3.2)</small></h3>
+    <p>The last internal spiders can be removed too, if you allow Hadamards on the input and output wires. A diagram that
+      is graph-like except for such Hadamards is <em>graph-like with Hadamards</em> (Definition 5.3.5). Adding a dummy
+      spider turns a boundary spider into an internal one, and then a pivot or two local complementations remove it
+      (5.15). A Clifford diagram that is graph-like with Hadamards and has no internal spiders is in <strong>GSLC
+      form</strong> (Definition 5.3.6), and every Clifford diagram can be rewritten into one (Proposition 5.3.7). For
+      states, this gives the first big result: every Clifford state U|0⋯0⟩ is a graph state with local Cliffords
+      (Theorem 5.3.8). Post-selecting some qubits does not take you outside this class (Proposition 5.3.9), and every
+      Clifford diagram with no inputs is a Clifford state (Proposition 5.3.10).</p>
+
+    <h3 id="sec-5-3-3">A normal form for Clifford circuits <small>(PQS §5.3.3)</small></h3>
+    <p>For a unitary in GSLC form, you can peel off the local Cliffords on each side and the CZs within each layer. What
+      is left in the middle is a parity normal form from Chapter 4, which is a CNOT circuit (Proposition 4.2.13). So every
+      Clifford unitary is a circuit of eight layers (Theorem 5.3.11):</p>
+    <p>\[\text{Had} - S - CZ - \text{CNOT} - \text{Had} - CZ - S - \text{Had}\]</p>
+    <p>Counting the gates in each layer gives at most 4n(n + 3/2) − 1 Hadamard, S and CNOT gates on n qubits
+      (Proposition 5.3.12). However long a Clifford circuit you write down, it is equal to one of bounded size, and so
+      for each number of qubits there are only finitely many Clifford unitaries (Corollary 5.3.13). The same argument
+      shows that any unitary Clifford ZX-diagram is equal to a Clifford circuit (Proposition 5.3.14).</p>
+    <p>The Optimiser does not produce this eight-layer form. It extracts its circuit the way PQS §3.4 describes, from the outputs back to the inputs, a method that also works
+      beyond Clifford circuits, for Clifford+T. For a Clifford circuit, the result is still
+      typically much shorter than what you started with, as Exercise 5.6 shows.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-5-4" data-nav="Simulation">Classical simulation of Clifford circuits <small>(PQS §5.4)</small></h2>
+    <p>An amplitude ⟨x₁⋯xₙ|U|0⋯0⟩ is a diagram with no inputs or outputs, and in a scalar diagram every spider is
+      internal. So for a Clifford U, the simplifications remove every spider, and what is left is just a number, the
+      amplitude. Each rewrite removes a spider, so the number of rewrites is at most the number of spiders, and the
+      amplitude can be computed efficiently (Proposition 5.4.1). This is the <strong>Gottesman–Knill theorem</strong>: a Clifford computation can
+      be simulated efficiently on a classical computer. AP form shows why. A Clifford state is an equal superposition
+      over an affine subspace, so there is no way to slowly pile up amplitude on the answer, as Grover’s algorithm
+      does. §5.4.1 counts the cost of the simulation, and §5.4.2 separates computing probabilities (strong simulation)
+      from sampling outcomes (weak simulation); both are efficient for Clifford circuits.</p>
+    <p>Finally, §5.5 shows that the ZX-calculus is <strong>complete</strong> for Clifford diagrams: two Clifford
+      diagrams that are the same linear map can always be rewritten into each other (Theorem 5.5.7). The proof brings
+      both to a unique normal form, a reduced AP form (Definition 5.5.3).</p>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. You can open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 5 · Clifford circuits and diagrams ▸ Exercises</span>.</p>
+
+    <section class="exercise" data-exercise="pqs05-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A Hadamard on |0⟩ gives |+⟩, and a CNOT copies its control’s basis value onto its target.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), start from the Bell state and flip one qubit. An X gate is allowed, and it is Clifford, since X = H S S H.
+          For (c), one more CNOT copies the value on to the third qubit.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs05-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Select the top spider and change its colour. It becomes an X spider with a Hadamard on each of its legs, and two of
+          those meet the Hadamards already on the edges.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>After cancelling the pairs of Hadamards, a Z spider and an X spider are joined by two plain wires, and the rewrite
+          for that is <span class="ui">Disconnect (complementarity)</span>. What is left on top is an X spider with a Hadamard
+          above it; one more colour change turns it back into a Z spider.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs05-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): an H on each qubit makes |+++⟩. Then add a CZ for each of the three edges: a control on one wire and a
+          Z gate on the other, in the same step.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): make the star graph state, q0 joined to q1 and q2, then put a Hadamard on each of the two outer qubits
+          (PQS (5.3)).</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs05-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (b): the path has edges q0–q1 and q1–q2, and the triangle has q0–q2 as well. Which vertex has q0 and q2 as
+          its neighbours?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Complement about q1: an X(θ) gate on q1 with phase −π/2 (type <code>-\pi/2</code> in its Phase field), and a
+          Z(π/2), which is an S gate, on q0 and on q2.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs05-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a): list the four bit strings with a non-zero amplitude, and test each equation on all four, and on a string
+          that is missing.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b): a linear subspace of 𝔽₂³ is closed under ⊕, and it has 2ᵏ elements for some k. Shifting it by a fixed
+          vector does not change how many elements it has.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs05-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The Optimiser in the starter is already linked to Given. Press <span class="ui">Open as a new circuit</span>, then in
+          the new circuit select every gate with a box-select and copy them (⌘C).</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Paste (⌘V) into Yours. The Optimiser drops global phases, but for this Given its circuit happens to be exactly the
+          same map, so it passes as it is.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQS</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Clifford diagrams, circuits and states</td><td>Defs 5.1.1–5.1.3</td><td>Exercise 5.1</td></tr>
+        <tr><td>Graph-like diagrams; parallel Hadamard edges cancel</td><td>Defs 5.1.4, 5.1.7, Lemma 5.1.5, Prop. 5.1.8</td><td>The Optimiser’s first step; Exercise 5.2</td></tr>
+        <tr><td>Graph states, and graph states with local Cliffords</td><td>§5.1.2, Defs 5.1.10, 5.1.11, (5.3)</td><td>Demo 5.1; Exercise 5.3</td></tr>
+        <tr><td>Local complementation by local Cliffords</td><td>Def. 5.2.1, (5.4)</td><td>Demo 5.2; Exercise 5.4</td></tr>
+        <tr><td>Pivoting</td><td>Def. 5.2.6, (5.8), Lemma 5.2.7</td><td>The Optimiser</td></tr>
+        <tr><td>Removing internal spiders</td><td>Lemmas 5.2.9, 5.2.11</td><td>The Optimiser, <span class="ui">Clifford simplification</span></td></tr>
+        <tr><td>AP form: an affine subspace with phases</td><td>Defs 5.3.1, 5.3.4, Prop. 5.3.2, (5.14)</td><td>Exercise 5.5</td></tr>
+        <tr><td>GSLC form; every Clifford state is a GSLC state</td><td>Def. 5.3.6, Prop. 5.3.7, Thm 5.3.8</td><td>—</td></tr>
+        <tr><td>Eight layers for any Clifford unitary; finitely many of them</td><td>Thm 5.3.11, Prop. 5.3.12, Cor. 5.3.13</td><td>Exercise 5.6</td></tr>
+        <tr><td>Gottesman–Knill: Clifford amplitudes are efficient to compute</td><td>Prop. 5.4.1</td><td>—</td></tr>
+        <tr><td>The ZX-calculus is complete for Clifford diagrams</td><td>Thm 5.5.7</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

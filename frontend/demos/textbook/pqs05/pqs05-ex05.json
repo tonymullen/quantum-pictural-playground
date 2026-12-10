@@ -1,0 +1,414 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.5 What a Clifford state looks like",
+ "description": "Read off the affine subspace and the phases of a Clifford state, and see why its support is always a power of 2 (PQS §5.3.1).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-299",
+   "data": {
+    "name": "Mystery",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "S"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2100",
+   "data": {
+    "name": "Mystery · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-299",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9583",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9584",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9585",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9586",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9587",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9588",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9589",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9590",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9591",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9592",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9593",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 120,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9594",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6779",
+      "fromNodeId": "node-9583",
+      "fromPort": 0,
+      "toNodeId": "node-9586",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6780",
+      "fromNodeId": "node-9584",
+      "fromPort": 0,
+      "toNodeId": "node-9587",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6781",
+      "fromNodeId": "node-9586",
+      "fromPort": 0,
+      "toNodeId": "node-9588",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6782",
+      "fromNodeId": "node-9585",
+      "fromPort": 0,
+      "toNodeId": "node-9589",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6783",
+      "fromNodeId": "node-9588",
+      "fromPort": 1,
+      "toNodeId": "node-9589",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6784",
+      "fromNodeId": "node-9587",
+      "fromPort": 0,
+      "toNodeId": "node-9590",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6785",
+      "fromNodeId": "node-9590",
+      "fromPort": 0,
+      "toNodeId": "node-9591",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6786",
+      "fromNodeId": "node-9589",
+      "fromPort": 0,
+      "toNodeId": "node-9592",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6787",
+      "fromNodeId": "node-9591",
+      "fromPort": 1,
+      "toNodeId": "node-9592",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6788",
+      "fromNodeId": "node-9592",
+      "fromPort": 0,
+      "toNodeId": "node-9593",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-299"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Amplitude Viewer",
+      "state": {
+       "docId": "circ-299"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs05-ex05",
+  "chapter": "5",
+  "number": "5.5",
+  "title": "What a Clifford state looks like",
+  "level": 2,
+  "statement": "Simplifying a Clifford state as far as local complementation and pivoting go leaves it in **affine with phases** (AP) form (PQS Definition 5.3.1, Proposition 5.3.2). Such a state is an equal superposition of the bit strings x that solve a system of equations M x = b over 𝔽₂, an **affine subspace** (Definition 5.3.4), each with a phase given by a phase polynomial (5.14). The circuit **Mystery** makes one, from |000⟩.\n\n- (a) Look at its amplitudes in the Amplitude Viewer, and answer the first question below.\n- (b) Answer the second question below.",
+  "done": "Both questions are answered.",
+  "book": "textbook/pqs05.html#ex-5-5",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "eqn",
+    "label": "(a) The affine subspace",
+    "question": "Which equation, over 𝔽₂, picks out exactly the bit strings x₀x₁x₂ with a non-zero amplitude in Mystery’s state?",
+    "options": [
+     "x₀ ⊕ x₁ ⊕ x₂ = 1",
+     "x₀ ⊕ x₁ ⊕ x₂ = 0",
+     "x₀ ⊕ x₂ = 1",
+     "x₂ = 1"
+    ],
+    "answer": 0,
+    "explain": "The CNOTs put x₀ ⊕ x₁ on q2 and the X flips it, so x₂ = x₀ ⊕ x₁ ⊕ 1. The four strings 001, 010, 100 and 111 all have amplitude of size ½; the S gives the ones with x₁ = 1 a phase i.",
+    "why": [
+     null,
+     "That is the subspace before the last X gate. Check 000: it has amplitude 0.",
+     "Check 010 in the Amplitude Viewer: it has a non-zero amplitude, but 0 ⊕ 0 = 0.",
+     "Check 010 again: its last bit is 0."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "sizes",
+    "label": "(b) How many non-zero amplitudes",
+    "question": "Tick every number that can be how many basis states have a non-zero amplitude in a three-qubit Clifford state.",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "answer": [
+     0,
+     1,
+     3,
+     7
+    ],
+    "explain": "The support is a non-empty affine subspace of 𝔽₂³, a shifted linear subspace, so it has 2ᵏ elements for some k between 0 and 3.",
+    "why": [
+     null,
+     null,
+     "An affine subspace is a linear subspace shifted, and a linear subspace of 𝔽₂³ has 2ᵏ elements.",
+     null,
+     "An affine subspace is a linear subspace shifted, and a linear subspace of 𝔽₂³ has 2ᵏ elements.",
+     "An affine subspace is a linear subspace shifted, and a linear subspace of 𝔽₂³ has 2ᵏ elements.",
+     "An affine subspace is a linear subspace shifted, and a linear subspace of 𝔽₂³ has 2ᵏ elements.",
+     null
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

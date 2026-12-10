@@ -21,6 +21,7 @@ export const CHAPTERS = [
   { n: 12, title: 'Quantum computation', page: 'ch12.html' },
   { n: 13, title: 'Quantum resources', page: 'ch13.html' },
   { n: 4, part: 2, title: 'CNOT circuits and parity matrices', page: 'pqs04.html' },
+  { n: 5, part: 2, title: 'Clifford circuits and diagrams', page: 'pqs05.html' },
 ];
 
 /** Which part a chapter is in. */
