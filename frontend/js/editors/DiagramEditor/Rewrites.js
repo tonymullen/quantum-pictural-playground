@@ -803,6 +803,64 @@ const RULES = [
       return { nodes: [a.leaf, a.hub] };
     },
   },
+  {
+    // PQS (7.14)–(7.16), §7.1.2: a phase gadget walks through a CNOT. Past the control (a Z spider) nothing
+    // changes (7.14); past the target (an X spider) it gains a leg on the control (7.15), or loses the one it had (7.16)
+    id: 'gadget-walk', group: 'graph', name: 'Walk a phase gadget through a CNOT (7.14)–(7.16)',
+    ref: 'a phase gadget on a spider beside one end of a CNOT moves to its other side: past the control it is unchanged (PQS (7.14)); past the target it gains a leg on the control (7.15), or loses it if it had one (7.16)',
+    match(doc, sel) {
+      if (sel.length !== 2 && sel.length !== 3) return null;
+      const gs = sel.map(n => gadgetOf(doc, n)).filter(Boolean);
+      if (gs.length !== 1) return null;
+      const g = gs[0], rest = sel.filter(n => n !== g.leaf);
+      const plain = (a, b) => wireBetween(doc, a, b).length === 1;
+      const three = n => isSpider(n) && !n.thick && isZeroPhase(phaseOf(n.label)) && n.inputs + n.outputs === 3 && legs(doc, n).length >= 2;
+      for (const s of rest) {
+        if (!three(s)) continue;
+        // the gadget's spider beside s: a phase-free Z with three legs (the hub, s, one more)
+        const as = [...g.on].filter(a => a !== s && plain(a, s) && three(a) && a.type === NODE_TYPES.Z_SPIDER && plain(a, g.hub));
+        if (as.length !== 1) continue;
+        const a = as[0];
+        // the CNOT's other end: a neighbour of s of the other colour, joined by one wire (named in the selection if two could be)
+        const ls = legs(doc, s).filter(l => l.other !== a);
+        const partners = ls.map(l => l.other).filter(o => o && o !== g.hub && isSpider(o) && !o.thick && o.type !== s.type && plain(o, s));
+        const named = rest.filter(n => n !== s);
+        const p = named.length ? (partners.includes(named[0]) ? named[0] : null) : partners.length === 1 ? partners[0] : null;
+        if (!p) continue;
+        const cont = ls.find(l => l.other !== p) || null;      // the leg of s that a moves onto (its wire, or none if open)
+        return { g, a, s, p, cont, target: s.type === NODE_TYPES.X_SPIDER };
+      }
+      return null;
+    },
+    apply(doc, { g, a, s, p, target }) {
+      // a and s trade their outer legs: a's leg off the wire goes to s, and s's leg beyond goes to a
+      const move = (w, from, to) => {
+        const dir = w.toNodeId === from.id ? 'in' : 'out', port = dir === 'in' ? w.toPort : w.fromPort;
+        const k = dir === 'in' ? to.inputs++ : to.outputs++;
+        if (dir === 'in') { w.toNodeId = to.id; w.toPort = k; } else { w.fromNodeId = to.id; w.fromPort = k; }
+        doc.removePort(from, dir, port);
+      };
+      const addOpen = (n, dir) => { if (dir === 'in') n.inputs++; else n.outputs++; };
+      const dropOpen = (n, dir) => { const c = dir === 'in' ? n.inputs : n.outputs; for (let i = c - 1; i >= 0; i--) if (!doc.wireOnPort(n.id, dir, i)) { doc.removePort(n, dir, i); return; } };
+      const openDir = n => { for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) if (!doc.wireOnPort(n.id, dir, i)) return dir; return null; };
+      const aOut = legs(doc, a).find(l => l.other !== g.hub && l.other !== s);
+      const sOut = legs(doc, s).find(l => l.other !== a && l.other !== p);
+      const aOpen = aOut ? null : openDir(a), sOpen = sOut ? null : openDir(s);
+      if (aOut) move(aOut.w, a, s); else { dropOpen(a, aOpen); addOpen(s, aOpen); }
+      if (sOut) move(sOut.w, s, a); else { dropOpen(s, sOpen); addOpen(a, sOpen); }
+      [a.x, a.y, s.x, s.y] = [s.x, s.y, a.x, a.y];
+      if (target) {
+        const ws = wireBetween(doc, g.hub, p);
+        if (ws.length) doc.removeWires([ws[0]]);
+        else {
+          const [lo, hi] = g.hub.y > p.y ? [g.hub, p] : [p, g.hub];
+          lo.outputs++; hi.inputs++;
+          connect(doc, lo, lo.outputs - 1, hi, hi.inputs - 1);
+        }
+      }
+      return { nodes: [g.leaf, g.hub, a, s, p] };
+    },
+  },
 ];
 
 /**

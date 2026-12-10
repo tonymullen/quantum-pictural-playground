@@ -235,6 +235,7 @@ const RAW = [
   ['rule', 'rule-lc-remove', 'Rule: remove by local complementation', 'PQS Lemma 5.2.9, (5.10)'],
   ['rule', 'rule-pivot-remove', 'Rule: remove by pivoting', 'PQS Lemma 5.2.11'],
   ['rule', 'rule-gadget-fuse', 'Rule: fuse phase gadgets', 'PQS (gf), §7.1.2'],
+  ['rule', 'rule-gadget-walk', 'Rule: walk a phase gadget through a CNOT', 'PQS (7.14)–(7.16), §7.1.2'],
   ['rule', 'rule-discard-leg', 'Rule: fuse ⏚ into a spider', '(8.70), Thm 8.72: a bastard spider'],
   ['rule', 'rule-discard-sum', 'Rule: ⏚ as a sum over a basis', '(6.37)'],
   ['rule', 'rule-resolve', 'Rule: resolution of the identity', '(5.17)'],

@@ -2225,6 +2225,57 @@ log('\n=== M1o: Graph-like rewrites: local complementation, pivoting, gadget fus
     assert(res && res.ok && a.label === 'α+β' && !d.nodes.has(b.id) && q0.outputs === 2 && q1.outputs === 2, `Two gadgets on the same qubits fuse, phases adding, and it checks (${a.label}; relation ${res && res.relation})`);
     assert(!rulesFor(d, [a.id, q0.id]).some(x => x.id === 'gadget-fuse'), 'A gadget and a wire spider: no gadget fusion');
   }
+  // gadget walking (PQS (7.14)–(7.16)): a CNOT from q0 to q1, a gadget on a spider beside its target (or control),
+  // perhaps also on the control wire and on a third wire q2
+  {
+    const walk = ({ label, onC = false, onQ2 = false, side = 'target' }) => {
+      const d = new DiagramDocument('walk');
+      const nd = (type, x, y, l = '') => { const n = new DiagramNode(type, x, y); n.inputs = 0; n.outputs = 0; n.label = l; d.nodes.set(n.id, n); return n; };
+      // a wire from a's next output to b's next input (identity wires: their one port)
+      const w = (a, b) => { const ap = a.type === NT.IDENTITY ? 0 : a.outputs++, bp = b.type === NT.IDENTITY ? 0 : b.inputs++; d.wires.push(new DiagramWire(a.id, ap, b.id, bp)); };
+      const id = (x, y) => { const n = nd(NT.IDENTITY, x, y); n.inputs = 1; n.outputs = 1; return n; };
+      const [i0, o0, i1, o1, i2, o2] = [id(100, 460), id(100, 120), id(220, 460), id(220, 120), id(340, 460), id(340, 120)];
+      const t = nd(NT.X_SPIDER, 220, 260), c = nd(NT.Z_SPIDER, 100, 260), e = nd(NT.Z_SPIDER, 340, 330);
+      const hub = nd(NT.X_SPIDER, 260, 380), leaf = nd(NT.Z_SPIDER, 300, 420, label);
+      const a = nd(NT.Z_SPIDER, side === 'target' ? 220 : 100, 330);
+      if (side === 'target') { w(i1, a); w(a, t); w(i0, c); } else { w(i0, a); w(a, c); w(i1, t); }
+      w(c, t); w(t, o1); w(c, o0); w(i2, e); w(e, o2);
+      w(a, hub); w(hub, leaf);
+      if (onC) w(hub, c);
+      if (onQ2) w(e, hub);
+      return { d, leaf, hub, a, t, c };
+    };
+    const wireBetween = (d, x, y) => d.wires.some(v => (v.fromNodeId === x.id && v.toNodeId === y.id) || (v.fromNodeId === y.id && v.toNodeId === x.id));
+    const hubLegs = (d, hub) => d.wires.filter(x => x.fromNodeId === hub.id || x.toNodeId === hub.id).length;
+    {
+      const { d, leaf, hub, t, c } = walk({ label: 'π/4' });
+      const r = rulesFor(d, [leaf.id, t.id]).find(x => x.id === 'gadget-walk');
+      const res = r && applyRewrite(d, r);
+      assert(res && res.ok && hubLegs(d, hub) === 3 && wireBetween(d, hub, c), `(7.15): a gadget on the target walks through and gains a leg on the control, and it checks (relation ${res && res.relation}${res && res.scalar ? ', number ' + res.scalar : ''})`);
+    }
+    {
+      const { d, leaf, hub, t, c } = walk({ label: 'π/4', onC: true });
+      const r = rulesFor(d, [leaf.id, t.id]).find(x => x.id === 'gadget-walk');
+      const res = r && applyRewrite(d, r);
+      assert(res && res.ok && hubLegs(d, hub) === 2 && !wireBetween(d, hub, c), `(7.16): a gadget on both qubits loses its leg on the control, and it checks (relation ${res && res.relation}${res && res.scalar ? ', number ' + res.scalar : ''})`);
+    }
+    {
+      const { d, leaf, hub, c } = walk({ label: 'α', side: 'control' });
+      const r = rulesFor(d, [leaf.id, c.id]).find(x => x.id === 'gadget-walk');
+      const res = r && applyRewrite(d, r);
+      assert(res && res.ok && res.relation === '=' && hubLegs(d, hub) === 2, `(7.14): past the control it is unchanged, exactly (relation ${res && res.relation})`);
+    }
+    // every variant: phases, a third leg on q2, on the control or not, either side
+    let tries = 0, good = 0;
+    for (const label of ['π/4', '-π/2', 'π', 'α', 'π/8'])
+      for (const onQ2 of [false, true]) for (const onC of [false, true]) for (const side of ['target', 'control']) {
+        if (side === 'control' && onC) continue;
+        const { d, leaf, t, c } = walk({ label, onC, onQ2, side });
+        const r = rulesFor(d, [leaf.id, side === 'target' ? t.id : c.id]).find(x => x.id === 'gadget-walk');
+        tries++; if (r && applyRewrite(d, r).ok) good++;
+      }
+    assert(good === tries, `Gadget walking in ${tries} variants (phases, a leg on a third wire, on the control or not, either end): each is offered and checks (${good}/${tries})`);
+  }
   // copying a state through a spider whose other legs are wired (it once gave those legs a second, open copy)
   {
     const d = new DiagramDocument('copy');

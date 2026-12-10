@@ -128,6 +128,9 @@ export const RULES = [
   { id: 'gadget-fuse', pqs: 'gf', family: 'graphlike', name: 'Fuse phase gadgets (gf)', ref: 'PQS §7.1.2, (gf)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Two phase gadgets (a Z phase on a phase-free X hub) joined to the same spiders are one gadget, with the two phases added.',
     how: 'Select the two gadgets’ phase spiders, then choose Fuse phase gadgets in the Graph-like menu of the row of rewrites.' },
+  { id: 'gadget-walk', pqs: '(7.14)–(7.16)', family: 'graphlike', name: 'Walk a phase gadget through a CNOT (7.14)–(7.16)', ref: 'PQS §7.1.2, (7.14)–(7.16); Exercise 7.2', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A phase gadget on a spider beside one end of a CNOT moves to the other side of that end. Past the control (a Z spider) nothing changes (7.14). Past the target (an X spider) it gains a leg on the control (7.15), or loses the one it had there (7.16).',
+    how: 'Select the gadget’s phase spider and the CNOT spider it should walk past (and the CNOT’s other spider too, if the rewrite cannot tell which it is), then choose Walk a phase gadget in the Graph-like menu of the row of rewrites.' },
   // ---- linear maps ----
   { id: 'discard-sum', family: 'linear', name: 'Discard as a sum over a basis (6.37)', ref: 'PQP (6.37)', chapter: 6, theory: 'linear', check: 'op',
     statement: 'Discarding is the doubled basis effects added up: ⏚ = Σᵢ ⟨i|^ (the doubled cap, decomposed in a basis).',

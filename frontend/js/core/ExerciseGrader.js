@@ -31,11 +31,13 @@
  *       relation '=' every step claims =; `first` is a formula the first step
  *       must still equal; `last` names a diagram the last step must be; with
  *       notes every step after the first has a rule note (one that only redraws the step before needs none).
- *   { kind: 'goal', proof, stepHas?, stepHint?, label }       a goal proof is solved
+ *   { kind: 'goal', proof, stepHas?, stepHint?, notRules?, label }       a goal proof is solved
  *       stepHas ({ cup: 1 }): and one of the student's own steps (between the
  *       given first and last) has at least that many pieces of each type — so
  *       the proof was done a given way (e.g. through a snake). stepHint says,
- *       when none has, what the step should show.
+ *       when none has, what the step should show. notRules (['gadget-walk']):
+ *       and no step was made by one of these one-click rewrites (the exercise
+ *       asks for the rule to be proved, so it may not be used).
  *   { kind: 'matrix', doc, of?, op?, kronOf?, is?, isNot?, diagNonNeg?, rank?, schmidtRank?, notEqual?, nodes?, label }
  *       (a diagram or a circuit; op also 'state': M with its input bent round by a cup)
  *       The diagram's matrix (it must have numbers, no symbols): `of` + `op`
@@ -85,6 +87,7 @@ import { gflow, asGraph, angleProblem, qubitOrder } from './Pattern.js';
 import { circuitFromGraph, gatesToColumns } from './ZXOptimise.js';
 import { circuitTensor } from './CircuitGates.js';
 import { stabilisersOf, outcomesOf, allOutcomes } from './Stabiliser.js';
+import { ruleById } from './RuleBook.js';
 
 const toIR = doc => (typeof doc.toIR === 'function' ? doc.toIR() : diagramToIR(doc));
 const STRUCTURAL = new Set(['cup', 'cap', 'swap', 'identity']);
@@ -393,6 +396,10 @@ const GRADERS = {
     if (!p) return { detail: `There is no proof called “${c.proof}” any more` };
     const st = p.goalStatus();
     if (!st || !st.solved) return { detail: st ? st.message : 'This proof has no goal' };
+    if (c.notRules) {
+      const used = p.steps.flatMap(s => (s.ops || []).filter(o => o.op === 'rewrite' && c.notRules.includes(o.rule)).map(o => o.rule));
+      if (used.length) return { detail: `Solved, but with the rewrite this exercise asks you to prove (${[...new Set(used)].map(id => (ruleById(id) || { name: id }).name).join(', ')}): do it with the other rules instead` };
+    }
     if (c.stepHas) {
       const count = (d, type) => [...d.nodes.values()].filter(n => n.type.key === type).length;
       const own = p.steps.slice(1, -1);

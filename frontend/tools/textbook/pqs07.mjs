@@ -502,6 +502,52 @@ exercises.push({
   },
 });
 
+// 7.8: a phase gadget walks through a CNOT's target and gains a leg (PQS (7.15), Exercise 7.2), proved by
+// strong complementarity and fusion; the one-click walking rewrite is not allowed
+const cnotAndGadget = after => d => {
+  const i0 = inWire(d, 120, 520), i1 = inWire(d, 320, 520), o0 = inWire(d, 120, 80), o1 = inWire(d, 320, 80);
+  const leafZ = add(d, NT.Z_SPIDER, 470, after ? 330 : 470, { i: 0, o: 1, label: 'π/4' });
+  if (!after) {
+    // the gadget on q1 before the CNOT: i1 → a → t → o1, with the hub on a
+    const c = add(d, NT.Z_SPIDER, 120, 250, { i: 1, o: 2, label: '' }), t = add(d, NT.X_SPIDER, 320, 250, { i: 2, o: 1, label: '' });
+    const a = add(d, NT.Z_SPIDER, 320, 380, { i: 2, o: 1, label: '' }), hub = add(d, NT.X_SPIDER, 420, 420, { i: 1, o: 1, label: '' });
+    wire(d, i0, 0, c, 0); wire(d, c, 0, o0, 0); wire(d, c, 1, t, 1);
+    wire(d, i1, 0, a, 0); wire(d, a, 0, t, 0); wire(d, t, 0, o1, 0);
+    wire(d, leafZ, 0, hub, 0); wire(d, hub, 0, a, 1);
+  } else {
+    // after the CNOT, on both wires: i1 → t → a → o1, the hub on a and on the control spider
+    // (drawn the way strong complementarity leaves it: the X spiders' legs point up into the Z spiders)
+    const c = add(d, NT.Z_SPIDER, 120, 250, { i: 3, o: 1, label: '' }), t = add(d, NT.X_SPIDER, 320, 380, { i: 1, o: 2, label: '' });
+    const a = add(d, NT.Z_SPIDER, 320, 200, { i: 2, o: 1, label: '' }), hub = add(d, NT.X_SPIDER, 420, 300, { i: 1, o: 2, label: '' });
+    wire(d, i0, 0, c, 0); wire(d, c, 0, o0, 0); wire(d, t, 1, c, 1);
+    wire(d, i1, 0, t, 0); wire(d, t, 0, a, 0); wire(d, a, 0, o1, 0);
+    wire(d, leafZ, 0, hub, 0); wire(d, hub, 1, c, 2); wire(d, hub, 0, a, 1);
+    add(d, NT.SCALAR, 520, 160, { label: '√2' });
+  }
+};
+exercises.push({
+  title: 'A gadget walks through a CNOT',
+  level: 3,
+  summary: 'Prove PQS (7.15): a phase gadget on a CNOT’s target, pushed through the CNOT, gains a leg on the control. By strong complementarity and fusion (PQS Exercise 7.2).',
+  statement: 'A phase gadget commutes with a CNOT if it only touches the control, because the gadget’s leg and the control '
+    + 'are both Z spiders and fuse (PQS (7.14)). On the target it is different. Pushed through the CNOT, the gadget picks '
+    + 'up an extra leg on the control (7.15), and read backwards, a gadget on both wires loses that leg (7.16). PQS leaves '
+    + 'the proof as its Exercise 7.2.\n\n'
+    + '- (a) In the Proof Editor, the first step is a CNOT with a π/4 gadget on its target wire, before it. The last is '
+    + 'the CNOT with the gadget after it, on both wires, times √2 (PQS writes ∝ and leaves the number out). Fill in the '
+    + 'steps between with strong complementarity and spider fusion. The one-click **Walk a phase gadget** rewrite under '
+    + '**Graph-like ▾** does exactly this step, so it is not allowed here.\n',
+  done: 'The proof is solved by strong complementarity and fusion: (7.15) holds.',
+  features: ['proof-goal', 'proof-check', 'rule-bialgebra', 'rule-fuse', 'rule-gadget-walk'],
+  checks: [{ kind: 'goal', proof: 'A gadget walks through a CNOT', notRules: ['gadget-walk'],
+    label: '(a) The proof is solved, without the walking rewrite' }],
+  ungraded: [],
+  build() {
+    const p = goalProof('A gadget walks through a CNOT', { build: cnotAndGadget(false) }, { build: cnotAndGadget(true) }, { minSteps: 2 });
+    return withExercise(split('horizontal', 0.62, leaf('Proof Editor', { proofId: p.id, selected: 0 }), leaf('Rule Reference', { q: 'strong complementarity' })));
+  },
+});
+
 export default {
   number: 7,
   prefix: 'pqs',
