@@ -306,6 +306,7 @@ const RAW = [
   ['exercise', 'exercise-statement', 'Exercise statement', 'Number, ★ level, title, statement, “You’re done when”'],
   ['exercise', 'exercise-submit', 'Submit and feedback', 'Runs the checks: what passes, what is missing (never the answer)'],
   ['exercise', 'exercise-choice', 'Multiple-choice questions', 'Answered in the Exercise Area, with an explanation or a hint'],
+  ['exercise', 'exercise-pattern', 'Graded patterns', 'Submit checks a measurement pattern: its gflow, rounds, and the gate it implements'],
   ['exercise', 'exercise-goal-progress', 'Goal progress', 'Live ✓ Solved / what is missing for goal proofs'],
   ['exercise', 'exercise-start-over', 'Start over', 'Replace your work with the starter'],
   ['exercise', 'exercise-progress', 'Recorded progress', 'Signed in: solved when, submissions, hints opened, autosave'],

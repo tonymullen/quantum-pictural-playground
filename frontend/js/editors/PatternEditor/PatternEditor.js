@@ -17,7 +17,7 @@ import DocumentStore from '../DocumentStore.js';
 import CircuitDocument from '../CircuitEditor/CircuitDocument.js';
 import DiagramNode, { NODE_TYPES } from '../DiagramEditor/DiagramNode.js';
 import DiagramWire from '../DiagramEditor/DiagramWire.js';
-import { gflow, asGraph, angleProblem } from '../../core/Pattern.js';
+import { gflow, asGraph, angleProblem, qubitOrder } from '../../core/Pattern.js';
 import { circuitFromGraph, gatesToColumns } from '../../core/ZXOptimise.js';
 import Phase from '../../core/Phase.js';
 import { latexToUnicode } from '../../core/LatexSymbols.js';
@@ -201,7 +201,7 @@ export default class PatternEditor {
   }
 
   /** The qubits' order: inputs and outputs top to bottom. */
-  _order() { return this.pattern.vertices.map((v, i) => i).sort((a, b) => this.pattern.vertices[a].y - this.pattern.vertices[b].y || this.pattern.vertices[a].x - this.pattern.vertices[b].x); }
+  _order() { return qubitOrder(this.pattern); }
 
   _say(text) { this.statusEl.textContent = text; }
 

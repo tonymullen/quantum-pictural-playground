@@ -50,6 +50,13 @@
  *       ≥ 2 steps: symbolic → every box, state, effect and number is a symbol;
  *       otherwise → at least one concrete piece (a basis state, H, a spider, a
  *       number).
+ *   { kind: 'pattern', gflow?, maxRounds?, inputs?, outputs?, unitary?, label }
+ *       Some measurement pattern in a Pattern Editor of the workbook (PQS ch. 9):
+ *       gflow true / false — it has a gflow, or has none; maxRounds — with a
+ *       gflow, it is measured in at most that many rounds; inputs / outputs —
+ *       that many of each; unitary — the name of a circuit or diagram whose map
+ *       the pattern implements (its circuit, extracted as ▭ As a circuit does,
+ *       is that map up to a global phase). The patterns come in ctx.patterns.
  *   { kind: 'choice', id, question, options: string[], answer: number|number[], explain?, why?: (string|null)[], label }
  *       A multiple-choice question, answered in the Exercise Area (answers are
  *       kept in the workbook: exercise.answers[id]). answer: the index of the
@@ -67,6 +74,9 @@ import { evaluateDiagram } from './ProcessDirac.js';
 import Tensor from './Tensor.js';
 import C from './Complex.js';
 import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
+import { gflow, asGraph, angleProblem, qubitOrder } from './Pattern.js';
+import { circuitFromGraph, gatesToColumns } from './ZXOptimise.js';
+import { circuitTensor } from './CircuitGates.js';
 
 const toIR = doc => (typeof doc.toIR === 'function' ? doc.toIR() : diagramToIR(doc));
 const STRUCTURAL = new Set(['cup', 'cap', 'swap', 'identity']);
@@ -76,7 +86,8 @@ const hasTensor = latex => /\\otimes|⊗/.test(latex);
  * @param {object[]} checks — the exercise's checks
  * @param {{ store: object, formulas: {docId: string|null, text: string}[], answers?: object }} ctx
  *   store: the DocumentStore; formulas: what the student has written in Dirac editors;
- *   answers: the multiple-choice answers, by question id
+ *   answers: the multiple-choice answers, by question id; patterns: the Pattern
+ *   Editors' patterns (patternsInLayout)
  * @returns {{ results: {label: string, ok: boolean, detail: string}[], passed: number, total: number }}
  */
 export function gradeExercise(checks, ctx) {
@@ -87,6 +98,26 @@ export function gradeExercise(checks, ctx) {
     return { label: c.label, ok: !!r.ok, detail: r.detail || '', ...(c.id ? { id: c.id } : {}), kind: c.kind };
   });
   return { results, passed: results.filter(r => r.ok).length, total: results.length };
+}
+
+/** The patterns held by Pattern Editors in a layout tree (a workbook's, or the session's, serialised). */
+export function patternsInLayout(tree) {
+  const out = [];
+  const walk = n => {
+    if (!n) return;
+    if (n.type === 'split') { (n.children || []).forEach(walk); return; }
+    if (n.editorType === 'Pattern Editor' && n.state && n.state.pattern) out.push(n.state.pattern);
+  };
+  walk(tree);
+  return out;
+}
+
+/** A unitary is B times a non-zero number (so the same map up to a global phase, for unitaries). */
+function proportional(A, B) {
+  if (!A || !B || A.rows !== B.rows || A.cols !== B.cols) return false;
+  const k = A.d.findIndex(z => C.abs(z) > 1e-9);
+  if (k < 0 || C.abs(B.d[k]) < 1e-12) return false;
+  return Tensor.equal(B, Tensor.scale(C.div(B.d[k], A.d[k]), A), 1e-8);
 }
 
 /** The document names an exercise's checks refer to (renaming one would break them). */
@@ -166,6 +197,42 @@ const OPS = {
 const PROP_NAMES = { selfAdjoint: 'self-adjoint', positive: 'positive', projector: 'a projector', isometry: 'an isometry', unitary: 'unitary' };
 
 const GRADERS = {
+  pattern(c, { store, patterns = [] }) {
+    const ps = patterns.filter(p => p && p.vertices && p.vertices.length);
+    if (!ps.length) return { detail: 'There is no measurement pattern yet' };
+    let target = null;
+    if (c.unitary) {
+      const doc = byName(store, 'circuit', c.unitary) || byName(store, 'diagram', c.unitary);
+      if (!doc) return { detail: `There is no circuit called “${c.unitary}” any more` };
+      target = numbersOf(doc);
+      if (!target) return { detail: `“${c.unitary}” has no matrix to compare with` };
+    }
+    let best = null;
+    for (const p of ps) {
+      const count = k => p.vertices.filter(v => v[k]).length;
+      const f = gflow(p);
+      let wrong = null;
+      if (c.inputs != null && count('input') !== c.inputs) wrong = `it has ${count('input')} input${count('input') === 1 ? '' : 's'}, and ${c.inputs} are wanted`;
+      else if (c.outputs != null && count('output') !== c.outputs) wrong = `it has ${count('output')} output${count('output') === 1 ? '' : 's'}, and ${c.outputs} are wanted`;
+      else if (c.gflow === true && f.why) wrong = 'it has no gflow, so not every outcome can be corrected';
+      else if (c.gflow === false && !f.why) wrong = 'it has a gflow';
+      else if (c.maxRounds != null && !f.why && f.depth > c.maxRounds) wrong = `it is measured in ${f.depth} rounds, and ${c.maxRounds} are enough`;
+      else if (target) {
+        const bad = f.why ? 'it has no gflow' : angleProblem(p);
+        const ex = bad ? { why: bad } : circuitFromGraph(asGraph(p, qubitOrder(p)));
+        if (ex.why) wrong = `its map cannot be found: ${ex.why}`;
+        else {
+          const n = count('input');
+          const U = circuitTensor({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: gatesToColumns(ex.gates, n) });
+          if (!proportional(target, U)) wrong = `it does not implement “${c.unitary}”`;
+        }
+      }
+      if (!wrong) return { ok: true };
+      best = best || wrong;
+    }
+    return { detail: ps.length === 1 ? `Not yet: ${best}` : `None of the patterns is right yet (one: ${best})` };
+  },
+
   diagram(c, { store }) {
     const docs = c.doc ? [byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc)].filter(Boolean) : store.list('diagram');
     if (c.doc && !docs.length) return { detail: `There is no diagram called “${c.doc}” any more` };

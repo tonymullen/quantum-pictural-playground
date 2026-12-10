@@ -13,14 +13,16 @@
  * Editor (js/core/Pattern.js). Every target here is computed from
  * Pattern.asGraph, so it follows the code whatever the convention.
  *
- * The Pattern Editor keeps its pattern in the panel’s state, which the grader
- * cannot see, so the graded parts are a circuit (9.1, 9.4), choice questions
- * (9.1–9.4) and a goal proof (9.5); building patterns is the lab work.
+ * The Pattern Editor keeps its pattern in the workbook, and a 'pattern' check
+ * grades it (9.6: a pattern of the student's own that implements a gate). The
+ * other graded parts are circuits (9.1, 9.4), choice questions (9.1–9.4) and a
+ * goal proof (9.5).
  */
 import { add, NT, wire, circuit, goalProof, rewriteProof, leaf, split, withExercise, diagram, DocumentStore } from '../demo-kit.mjs';
 import CircuitDocument from '../../js/editors/CircuitEditor/CircuitDocument.js';
 import { analyse } from '../../js/core/BooleanCircuit.js';
-import { gflow, asGraph } from '../../js/core/Pattern.js';
+import { gflow, asGraph, qubitOrder } from '../../js/core/Pattern.js';
+import { gradeExercise } from '../../js/core/ExerciseGrader.js';
 import { circuitFromGraph, gatesToColumns } from '../../js/core/ZXOptimise.js';
 import Phase from '../../js/core/Phase.js';
 
@@ -60,7 +62,7 @@ const GRAPHS = [
 ];
 
 /** The qubits’ order, as the Pattern Editor takes it: top to bottom. */
-const order = p => p.vertices.map((_, i) => i).sort((a, b) => p.vertices[a].y - p.vertices[b].y || p.vertices[a].x - p.vertices[b].x);
+const order = qubitOrder;
 /** A phase in (−π, π], as the Pattern Editor labels its diagram. */
 const signed = ph => { const m = ph.mod2(); return m.num / m.den > 1 ? m.sub(new Phase(2)) : m; };
 /** The phases of the pattern’s diagram, measured vertices only, from the code (so they follow its sign convention). */
@@ -376,6 +378,35 @@ exercises.push({
     checkLineProof();
     const p = goalProof('A line of measurements', { build: lineGiven }, { build: zxzGoal }, { minSteps: 3 });
     return withExercise(split('horizontal', 0.62, leaf('Proof Editor', { proofId: p.id, selected: 0 }), leaf('Rule Reference', { q: 'colour' })));
+  },
+});
+
+// 9.6: a pattern of your own, graded as a pattern
+const DESIGN_CHECK = { kind: 'pattern', gflow: true, inputs: 1, outputs: 1, unitary: 'Target',
+  label: '(a) A pattern with a gflow that implements “Target”' };
+/** The intended answer passes and the angles the wrong way round fail (checked at build time). */
+function checkDesign() {
+  const g = p => gradeExercise([DESIGN_CHECK], { store: DocumentStore, formulas: [], patterns: [p] }).passed === 1;
+  if (!g(line(['π/4', 'π/2']))) throw new Error('pqs09: Exercise 9.6’s intended pattern does not pass');
+  if (g(line(['π/2', 'π/4']))) throw new Error('pqs09: Exercise 9.6 passes with the angles swapped');
+}
+exercises.push({
+  title: 'Design a pattern',
+  level: 3,
+  summary: 'Build a measurement pattern of your own that implements a given single-qubit gate, as a line of measurements (PQS (9.7)).',
+  statement: 'The circuit **Target** is a Z(π/4) gate followed by an X(π/2) gate. Build a measurement pattern in the '
+    + 'Pattern Editor that implements it: one input, one output, a gflow, and the right angles. Submit checks the pattern '
+    + 'itself. It extracts the pattern’s circuit, as ▭ As a circuit does, and compares it with Target up to a global phase.\n\n'
+    + '- (a) Build the pattern.\n',
+  done: 'The pattern has a gflow and implements Target.',
+  features: ['pattern-editor', 'pattern-gflow', 'pattern-to-circuit', 'gate-z-phase', 'gate-x-phase', 'exercise-pattern'],
+  checks: [DESIGN_CHECK],
+  ungraded: [],
+  build() {
+    const t = circuit('Target', 1, [[0, 0, 'P', 'π/4'], [1, 0, 'XP', 'π/2']], ['open']);
+    t._undoStack = [];
+    checkDesign();
+    return withExercise(split('horizontal', 0.55, leaf('Pattern Editor', { pattern: { vertices: [], edges: [] } }), leaf('Circuit Editor', { docId: t.id })));
   },
 });
 

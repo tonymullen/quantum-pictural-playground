@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-141",
+   "id": "circ-153",
    "data": {
     "name": "Same basis",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-142",
+   "id": "circ-154",
    "data": {
     "name": "Different bases",
     "nQubits": 1,
@@ -50,7 +50,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-143",
+   "id": "circ-155",
    "data": {
     "name": "Dave in the wrong basis",
     "nQubits": 2,
@@ -71,7 +71,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-144",
+   "id": "circ-156",
    "data": {
     "name": "Dave in the right basis",
     "nQubits": 2,
@@ -114,7 +114,7 @@
     "name": "Same basis · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-141",
+    "derivedFrom": "circ-153",
     "ownerProof": null,
     "nodes": [
      {
@@ -139,7 +139,7 @@
     "name": "Different bases · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-142",
+    "derivedFrom": "circ-154",
     "ownerProof": null,
     "nodes": [
      {
@@ -164,7 +164,7 @@
     "name": "Dave in the wrong basis · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-143",
+    "derivedFrom": "circ-155",
     "ownerProof": null,
     "nodes": [
      {
@@ -220,7 +220,7 @@
     "name": "Dave in the right basis · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-144",
+    "derivedFrom": "circ-156",
     "ownerProof": null,
     "nodes": [
      {
@@ -383,7 +383,7 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-144",
+      "ref": "circ-156",
       "weight": "1/2"
      }
     ],
@@ -416,14 +416,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-141"
+         "docId": "circ-153"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-141"
+         "docId": "circ-153"
         }
        }
       ]

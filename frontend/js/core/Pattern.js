@@ -15,6 +15,7 @@
  *               deterministic (every outcome can be corrected): Mhalla and
  *               Perdrix's algorithm, by Gaussian elimination over 𝔽₂ (PQS §9.2)
  *   asGraph(p)  the open graph for ZXOptimise.circuitFromGraph (PQS §9.4)
+ *   qubitOrder(p)  inputs and outputs top to bottom, as the editor reads them
  */
 import Phase from './Phase.js';
 
@@ -89,6 +90,10 @@ export function asGraph(p, order = null) {
     outputs: idx.filter(i => p.vertices[i].output),
   };
 }
+
+/** The order of the qubits, as the editor reads them: top to bottom (then left to right). */
+export const qubitOrder = p => p.vertices.map((_, i) => i)
+  .sort((a, b) => (p.vertices[a].y ?? 0) - (p.vertices[b].y ?? 0) || (p.vertices[a].x ?? 0) - (p.vertices[b].x ?? 0));
 
 /** Is every measured vertex's angle a multiple of π (so the pattern has numbers)? */
 export const angleProblem = p => {

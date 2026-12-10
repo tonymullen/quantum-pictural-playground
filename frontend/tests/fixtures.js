@@ -46,7 +46,7 @@ import { parseScalarLabel } from '../js/core/ScalarLabel.js';
 import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
 import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
-import { gradeExercise } from '../js/core/ExerciseGrader.js';
+import { gradeExercise, patternsInLayout } from '../js/core/ExerciseGrader.js';
 import { niceReal, niceComplex, niceMatrix, nicePhase, phaseDegrees } from '../js/core/NiceNumbers.js';
 import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
 import { foldRegion, unfoldBox, unfoldAll, isFolded } from '../js/editors/DiagramEditor/Fold.js';
@@ -1985,6 +1985,29 @@ log('\n=== M1i: Pattern Editor — gflow and circuits from measurement patterns 
   assert(!gflow(two).why && !e2.why && prop(cz, asCirc(e2.gates, 2)), 'Two lines and a rung: (H ⊗ H) then CZ');
   assert(/no gflow/.test(gflow({ vertices: [{ input: true, angle: '0' }, { angle: '0' }, { output: true }], edges: [[0, 2], [1, 2]] }).why), 'A pattern whose outcomes cannot all be corrected has no gflow');
   assert(/as many/.test(circuitFromGraph(asGraph({ vertices: [{ input: true, angle: '0' }, { output: true }, { output: true }], edges: [[0, 1], [0, 2]] })).why), 'One input and two outputs: no circuit (as many of each are needed)');
+}
+
+log('\n=== M1j: Grading a measurement pattern (the pattern check) ===');
+{
+  DocumentStore.clear();
+  const t = DocumentStore.add(new CircuitDocument('Target', 1));
+  t._edit(() => { t.columns = [[{ gate: 'P', param: 'π/4' }], [{ gate: 'XP', param: 'π/2' }]]; });
+  const lineOf = angles => ({ vertices: [...angles.map((a, k) => ({ x: k * 90, y: 100, angle: a, ...(k ? {} : { input: true }) })), { x: angles.length * 90, y: 100, output: true }], edges: angles.map((_, k) => [k, k + 1]) });
+  const pass = (c, ps) => gradeExercise([c], { store: DocumentStore, formulas: [], patterns: ps }).results[0];
+  const want = { kind: 'pattern', gflow: true, inputs: 1, outputs: 1, unitary: 'Target' };
+  assert(pass(want, [lineOf(['π/4', 'π/2'])]).ok, 'A line measured at π/4 then π/2 implements Z(π/4) then X(π/2), up to a global phase');
+  const swapped = pass(want, [lineOf(['π/2', 'π/4'])]);
+  assert(!swapped.ok && /does not implement/.test(swapped.detail), 'The angles the other way round: a different gate, and the feedback says so');
+  assert(pass(want, [{ vertices: [], edges: [] }, lineOf(['π/4', 'π/2'])]).ok, 'An empty pattern beside a right one: the right one counts');
+  assert(/no measurement pattern/.test(pass(want, []).detail), 'No pattern at all: said so');
+  const twoIn = { vertices: [{ x: 0, y: 0, input: true, angle: '0' }, { x: 0, y: 100, input: true, angle: '0' }, { x: 90, y: 50, angle: '0' }, { x: 180, y: 50, output: true }], edges: [[0, 2], [1, 2], [2, 3]] };
+  assert(pass({ kind: 'pattern', gflow: false }, [twoIn]).ok && /no gflow/.test(pass({ kind: 'pattern', gflow: true }, [twoIn]).detail), 'gflow: false passes a pattern with none; gflow: true says it has none');
+  const long = lineOf(['0', '0', '0', '0']);
+  assert(pass({ kind: 'pattern', maxRounds: 4 }, [long]).ok && /4 rounds/.test(pass({ kind: 'pattern', maxRounds: 3 }, [long]).detail), 'maxRounds: a line of four measurements takes 4 rounds');
+  assert(/2 inputs/.test(pass({ kind: 'pattern', inputs: 1 }, [twoIn]).detail), 'inputs: the count is checked');
+  const tree = { type: 'split', children: [{ type: 'leaf', editorType: 'Pattern Editor', state: { pattern: long } }, { type: 'leaf', editorType: 'Circuit Editor', state: {} }] };
+  assert(patternsInLayout(tree).length === 1 && patternsInLayout(tree)[0] === long && patternsInLayout(null).length === 0, 'patternsInLayout finds the Pattern Editors’ patterns in a layout');
+  DocumentStore.clear();
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');

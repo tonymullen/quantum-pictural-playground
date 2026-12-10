@@ -30,7 +30,7 @@ import { DocumentStore } from './demo-kit.mjs';
 import { captureWorkbook, openWorkbookDocuments } from '../js/workbooks/Workbook.js';
 import { DEMOS as SOFTWARE } from './demos/software.mjs';
 import { withQuestions } from './textbook/questions.mjs';
-import { gradeExercise, namesUsedBy } from '../js/core/ExerciseGrader.js';
+import { gradeExercise, namesUsedBy, patternsInLayout } from '../js/core/ExerciseGrader.js';
 import { loadChapters, chapterNumber, chapterPrefix, chapterDir } from './textbook/chapters.mjs';
 import { PARTS } from '../textbook/js/chapters.js';
 
@@ -60,7 +60,7 @@ function build(item, { file, folder, exercise = null, book = null, mayFail = [] 
   check('Building');
   if (exercise && exercise.checks) {
     // every check must be able to run against the starter (it should not pass yet, but must not error)
-    const g = gradeExercise(exercise.checks, { store: DocumentStore, formulas: [], answers: {} });
+    const g = gradeExercise(exercise.checks, { store: DocumentStore, formulas: [], answers: {}, patterns: patternsInLayout(layout) });
     const broken = g.results.filter(r => /^(Could not check this|Unknown check)/.test(r.detail));
     if (broken.length) throw new Error(`"${item.name}": check “${broken[0].label}” cannot run: ${broken[0].detail}`);
     const have = new Set(DocumentStore.list().map(d => d.name));

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-337",
+   "id": "circ-385",
    "data": {
     "name": "Dephasing (Stinespring)",
     "nQubits": 2,
@@ -42,7 +42,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-338",
+   "id": "circ-386",
    "data": {
     "name": "Bit flip (Stinespring)",
     "nQubits": 2,
@@ -72,7 +72,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-339",
+   "id": "circ-387",
    "data": {
     "name": "Amplitude damping (Stinespring)",
     "nQubits": 2,
@@ -111,7 +111,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-340",
+   "id": "circ-388",
    "data": {
     "name": "Do nothing",
     "nQubits": 1,
@@ -130,7 +130,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-341",
+   "id": "circ-389",
    "data": {
     "name": "Flip",
     "nQubits": 1,
@@ -155,16 +155,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2344",
+   "id": "doc-2380",
    "data": {
     "name": "Dephasing (Stinespring) · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-337",
+    "derivedFrom": "circ-385",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10757",
+      "id": "node-11153",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -176,7 +176,7 @@
       "thick": true
      },
      {
-      "id": "node-10758",
+      "id": "node-11154",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -188,7 +188,7 @@
       "thick": true
      },
      {
-      "id": "node-10759",
+      "id": "node-11155",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -200,7 +200,7 @@
       "thick": true
      },
      {
-      "id": "node-10760",
+      "id": "node-11156",
       "typeKey": "discard",
       "x": 230,
       "y": 360,
@@ -214,26 +214,26 @@
     ],
     "wires": [
      {
-      "id": "wire-7655",
-      "fromNodeId": "node-10757",
+      "id": "wire-7991",
+      "fromNodeId": "node-11153",
       "fromPort": 0,
-      "toNodeId": "node-10759",
+      "toNodeId": "node-11155",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7656",
-      "fromNodeId": "node-10758",
+      "id": "wire-7992",
+      "fromNodeId": "node-11154",
       "fromPort": 1,
-      "toNodeId": "node-10759",
+      "toNodeId": "node-11155",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7657",
-      "fromNodeId": "node-10759",
+      "id": "wire-7993",
+      "fromNodeId": "node-11155",
       "fromPort": 0,
-      "toNodeId": "node-10760",
+      "toNodeId": "node-11156",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -242,16 +242,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2345",
+   "id": "doc-2381",
    "data": {
     "name": "Bit flip (Stinespring) · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-338",
+    "derivedFrom": "circ-386",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10772",
+      "id": "node-11168",
       "typeKey": "z-spider",
       "x": 230,
       "y": 520,
@@ -263,7 +263,7 @@
       "thick": true
      },
      {
-      "id": "node-10773",
+      "id": "node-11169",
       "typeKey": "z-spider",
       "x": 230,
       "y": 440,
@@ -275,7 +275,7 @@
       "thick": true
      },
      {
-      "id": "node-10774",
+      "id": "node-11170",
       "typeKey": "x-spider",
       "x": 120,
       "y": 440,
@@ -287,7 +287,7 @@
       "thick": true
      },
      {
-      "id": "node-10775",
+      "id": "node-11171",
       "typeKey": "discard",
       "x": 230,
       "y": 360,
@@ -301,26 +301,26 @@
     ],
     "wires": [
      {
-      "id": "wire-7666",
-      "fromNodeId": "node-10772",
+      "id": "wire-8002",
+      "fromNodeId": "node-11168",
       "fromPort": 0,
-      "toNodeId": "node-10773",
+      "toNodeId": "node-11169",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7667",
-      "fromNodeId": "node-10773",
+      "id": "wire-8003",
+      "fromNodeId": "node-11169",
       "fromPort": 1,
-      "toNodeId": "node-10774",
+      "toNodeId": "node-11170",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7668",
-      "fromNodeId": "node-10773",
+      "id": "wire-8004",
+      "fromNodeId": "node-11169",
       "fromPort": 0,
-      "toNodeId": "node-10775",
+      "toNodeId": "node-11171",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -329,16 +329,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2346",
+   "id": "doc-2382",
    "data": {
     "name": "Amplitude damping (Stinespring) · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-339",
+    "derivedFrom": "circ-387",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10765",
+      "id": "node-11161",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -350,7 +350,7 @@
       "thick": true
      },
      {
-      "id": "node-10766",
+      "id": "node-11162",
       "typeKey": "morphism",
       "x": 175,
       "y": 440,
@@ -434,7 +434,7 @@
       "thick": true
      },
      {
-      "id": "node-10767",
+      "id": "node-11163",
       "typeKey": "z-spider",
       "x": 230,
       "y": 360,
@@ -446,7 +446,7 @@
       "thick": true
      },
      {
-      "id": "node-10768",
+      "id": "node-11164",
       "typeKey": "x-spider",
       "x": 120,
       "y": 360,
@@ -458,7 +458,7 @@
       "thick": true
      },
      {
-      "id": "node-10769",
+      "id": "node-11165",
       "typeKey": "discard",
       "x": 230,
       "y": 280,
@@ -472,42 +472,42 @@
     ],
     "wires": [
      {
-      "id": "wire-7661",
-      "fromNodeId": "node-10765",
+      "id": "wire-7997",
+      "fromNodeId": "node-11161",
       "fromPort": 0,
-      "toNodeId": "node-10766",
+      "toNodeId": "node-11162",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7662",
-      "fromNodeId": "node-10766",
+      "id": "wire-7998",
+      "fromNodeId": "node-11162",
       "fromPort": 1,
-      "toNodeId": "node-10767",
+      "toNodeId": "node-11163",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7663",
-      "fromNodeId": "node-10766",
+      "id": "wire-7999",
+      "fromNodeId": "node-11162",
       "fromPort": 0,
-      "toNodeId": "node-10768",
+      "toNodeId": "node-11164",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7664",
-      "fromNodeId": "node-10767",
+      "id": "wire-8000",
+      "fromNodeId": "node-11163",
       "fromPort": 1,
-      "toNodeId": "node-10768",
+      "toNodeId": "node-11164",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7665",
-      "fromNodeId": "node-10767",
+      "id": "wire-8001",
+      "fromNodeId": "node-11163",
       "fromPort": 0,
-      "toNodeId": "node-10769",
+      "toNodeId": "node-11165",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -516,16 +516,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2347",
+   "id": "doc-2383",
    "data": {
     "name": "Do nothing · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-340",
+    "derivedFrom": "circ-388",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10770",
+      "id": "node-11166",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -541,16 +541,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2348",
+   "id": "doc-2384",
    "data": {
     "name": "Flip · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-341",
+    "derivedFrom": "circ-389",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10771",
+      "id": "node-11167",
       "typeKey": "x-spider",
       "x": 120,
       "y": 440,
@@ -572,11 +572,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-340",
+      "ref": "circ-388",
       "weight": "1/2"
      },
      {
-      "ref": "circ-341",
+      "ref": "circ-389",
       "weight": "1/2"
      }
     ],
@@ -599,14 +599,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-338"
+       "docId": "circ-386"
       }
      },
      {
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-2345",
+       "docId": "doc-2381",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -624,25 +624,25 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "circ-338",
+       "docId": "circ-386",
        "text": "\\rho \\mapsto \\tfrac{1}{2}\\,\\rho + \\tfrac{1}{2}\\,X\\rho X",
        "notation": "familiar",
        "authored": true,
        "formulas": [
         {
-         "docId": "circ-338",
+         "docId": "circ-386",
          "text": "\\rho \\mapsto \\tfrac{1}{2}\\,\\rho + \\tfrac{1}{2}\\,X\\rho X"
         },
         {
-         "docId": "circ-337",
+         "docId": "circ-385",
          "text": "\\rho \\mapsto |0\\rangle\\langle 0|\\,\\rho\\,|0\\rangle\\langle 0| + |1\\rangle\\langle 1|\\,\\rho\\,|1\\rangle\\langle 1|"
         },
         {
-         "docId": "circ-337",
+         "docId": "circ-385",
          "text": "\\rho \\mapsto \\tfrac{1}{2}\\,\\rho + \\tfrac{1}{2}\\,Z\\rho Z"
         },
         {
-         "docId": "circ-339",
+         "docId": "circ-387",
          "text": "\\rho \\mapsto (|0\\rangle\\langle 0| + \\tfrac{\\sqrt{3}}{2}|1\\rangle\\langle 1|)\\,\\rho\\,(|0\\rangle\\langle 0| + \\tfrac{\\sqrt{3}}{2}|1\\rangle\\langle 1|) + \\tfrac{1}{4}|0\\rangle\\langle 1|\\,\\rho\\,|1\\rangle\\langle 0|"
         }
        ]

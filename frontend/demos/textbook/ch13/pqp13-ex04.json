@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-247",
+   "id": "circ-259",
    "data": {
     "name": "|00⟩",
     "nQubits": 2,
@@ -33,7 +33,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-248",
+   "id": "circ-260",
    "data": {
     "name": "|01⟩",
     "nQubits": 2,
@@ -54,7 +54,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-249",
+   "id": "circ-261",
    "data": {
     "name": "|10⟩",
     "nQubits": 2,
@@ -80,7 +80,7 @@
     "name": "|00⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-247",
+    "derivedFrom": "circ-259",
     "ownerProof": null,
     "nodes": [
      {
@@ -136,7 +136,7 @@
     "name": "|01⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-248",
+    "derivedFrom": "circ-260",
     "ownerProof": null,
     "nodes": [
      {
@@ -192,7 +192,7 @@
     "name": "|10⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-249",
+    "derivedFrom": "circ-261",
     "ownerProof": null,
     "nodes": [
      {
@@ -249,11 +249,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-247",
+      "ref": "circ-259",
       "weight": "1/2"
      },
      {
-      "ref": "circ-248",
+      "ref": "circ-260",
       "weight": "1/2"
      }
     ],
@@ -269,15 +269,15 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-247",
+      "ref": "circ-259",
       "weight": "3/4"
      },
      {
-      "ref": "circ-248",
+      "ref": "circ-260",
       "weight": "1/8"
      },
      {
-      "ref": "circ-249",
+      "ref": "circ-261",
       "weight": "1/8"
      }
     ],

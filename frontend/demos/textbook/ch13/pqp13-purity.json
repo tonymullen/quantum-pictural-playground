@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-219",
+   "id": "circ-231",
    "data": {
     "name": "Bloch radius ½",
     "nQubits": 2,
@@ -49,7 +49,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-220",
+   "id": "circ-232",
    "data": {
     "name": "|+⟩",
     "nQubits": 1,
@@ -74,7 +74,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-221",
+   "id": "circ-233",
    "data": {
     "name": "I/2",
     "nQubits": 2,
@@ -198,7 +198,7 @@
     "name": "Bloch radius ½ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-219",
+    "derivedFrom": "circ-231",
     "ownerProof": null,
     "nodes": [
      {
@@ -346,7 +346,7 @@
     "name": "|+⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-220",
+    "derivedFrom": "circ-232",
     "ownerProof": null,
     "nodes": [
      {
@@ -411,7 +411,7 @@
     "name": "I/2 · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-221",
+    "derivedFrom": "circ-233",
     "ownerProof": null,
     "nodes": [
      {
@@ -584,11 +584,11 @@
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-220",
+      "ref": "circ-232",
       "weight": "1-p"
      },
      {
-      "ref": "circ-221",
+      "ref": "circ-233",
       "weight": "p"
      }
     ],
@@ -621,7 +621,7 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-219"
+       "docId": "circ-231"
       }
      }
     ]
@@ -642,7 +642,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "circ-219",
+       "docId": "circ-231",
        "stateView": "density"
       }
      }
