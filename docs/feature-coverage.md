@@ -185,12 +185,12 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Circuit ⊗ order** (`circuit-tensor-order`) | Ch 3 | 3 | 1: Ex 3.6 A circuit is a diagram |
 | **Circuit → diagram** (`circuit-show-diagram`) | Ch 6 | 6, 7, 8, 9, 11, 12, S6 | 17: 6.0 The doubled picture (demo); Ex 6.10 Teleportation in detail; 7.0 Measuring in the Playground (demo); 7.2 Backaction, collapse and protocols (demo); … |
 | **Place and move gates** (`circuit-place-gates`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 56: Ex 3.6 A circuit is a diagram; Ex 5.8 Logic gates as linear maps; Ex 6.6 A bit-flip channel; Ex 6.7 Purifying a mixed state; … |
-| **Controls** (`circuit-control`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 12, 13, S4, S5, S6, S7, S9 | 62: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.8 Logic gates as linear maps; … |
+| **Controls** (`circuit-control`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 12, 13, S4, S5, S6, S7, S9 | 63: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.8 Logic gates as linear maps; … |
 | **Swap** (`circuit-swap`) | Ch S7 | S7 | 2: 7.3 The quantum Fourier transform (demo); Ex S7.5 The quantum Fourier transform |
-| **Measure** (`circuit-measure`) | Ch 6 | 6, 7, 8, 9, 10, 11, 12, 13 | 39: 6.0 The doubled picture (demo); 6.6 Non-deterministic processes (demo); Ex 6.2 The Born rule from doubling; Ex 6.10 Teleportation in detail; … |
-| **Classical control** (`circuit-classical-control`) | Ch 6 | 6, 7, 8, 9, 10, 12, 13 | 16: Ex 6.10 Teleportation in detail; 7.2 Backaction, collapse and protocols (demo); Ex 7.5 Entanglement swapping; Ex 7.8 Gate teleportation; … |
-| **Input states** (`circuit-inputs`) | Ch 5 | 5, 6, 7, 8, 9, 10, 12, S5, S6 | 23: 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.7 The Bell basis from a circuit; 6.3 Kraus, Stinespring and mixing (demo); 6.4 Dilations, proved, and of any strength (demo); … |
-| **Outputs: post-select or discard** (`circuit-outputs`) | Ch 6 | 6, 7, 8, 9, 10, 12, 13 | 32: 6.0 The doubled picture (demo); 6.3 Kraus, Stinespring and mixing (demo); 6.4 Dilations, proved, and of any strength (demo); Ex 6.6 A bit-flip channel; … |
+| **Measure** (`circuit-measure`) | Ch 6 | 6, 7, 8, 9, 10, 11, 12, 13, S6 | 40: 6.0 The doubled picture (demo); 6.6 Non-deterministic processes (demo); Ex 6.2 The Born rule from doubling; Ex 6.10 Teleportation in detail; … |
+| **Classical control** (`circuit-classical-control`) | Ch 6 | 6, 7, 8, 9, 10, 12, 13, S6 | 17: Ex 6.10 Teleportation in detail; 7.2 Backaction, collapse and protocols (demo); Ex 7.5 Entanglement swapping; Ex 7.8 Gate teleportation; … |
+| **Input states** (`circuit-inputs`) | Ch 5 | 5, 6, 7, 8, 9, 10, 12, S5, S6 | 25: 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.7 The Bell basis from a circuit; 6.3 Kraus, Stinespring and mixing (demo); 6.4 Dilations, proved, and of any strength (demo); … |
+| **Outputs: post-select or discard** (`circuit-outputs`) | Ch 6 | 6, 7, 8, 9, 10, 12, 13, S6 | 33: 6.0 The doubled picture (demo); 6.3 Kraus, Stinespring and mixing (demo); 6.4 Dilations, proved, and of any strength (demo); Ex 6.6 A bit-flip channel; … |
 | **Bookmarks π_n** (`circuit-bookmark`) | Ch 12 | 12 | 3: 12.0 A first quantum algorithm (demo); 12.2 Oracles and quantum search (demo); Ex 12.6 Grover’s search on two qubits |
 | **Group steps** (`circuit-group`) | Ch 7 | 7, 12, S7 | 7: Ex 7.10 State tomography; 12.0 A first quantum algorithm (demo); 12.2 Oracles and quantum search (demo); Ex 12.5 Deutsch–Jozsa on two bits; … |
 | **Controlled group** (`circuit-controlled-group`) | — | — |  |
@@ -208,7 +208,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | **X gate** (`gate-x`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7 | 43: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.8 Logic gates as linear maps; … |
 | **Y gate** (`gate-y`) | Ch 11 | 11, S6 | 2: Ex 11.2 Mermin’s operators; 6.3 The Paulis’ tableaux (demo) |
 | **Z gate** (`gate-z`) | Ch 6 | 6, 7, 8, 9, 10, 12, S5, S6 | 20: 6.3 Kraus, Stinespring and mixing (demo); Ex 6.10 Teleportation in detail; Ex 7.5 Entanglement swapping; Ex 7.8 Gate teleportation; … |
-| **S and S† gates** (`gate-s`) | Ch 7 | 7, 9, 11, 13, S5, S6, S7 | 15: 7.4 Tomography (demo); Ex 7.10 State tomography; 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; … |
+| **S and S† gates** (`gate-s`) | Ch 7 | 7, 9, 11, 13, S5, S6, S7 | 16: 7.4 Tomography (demo); Ex 7.10 State tomography; 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; … |
 | **T and T† gates** (`gate-t`) | Ch 7 | 7, 9, S7 | 12: 7.4 Tomography (demo); 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; 7.0 Phase polynomials and the Optimiser (demo); … |
 | **Z(θ) gate** (`gate-z-phase`) | Ch 9 | 9, 12, S5, S9 | 10: 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; 12.1 Gates as ZX diagrams (demo); 12.3 Graph states and measurement (demo); … |
 | **X(θ) gate** (`gate-x-phase`) | Ch 6 | 6, 7, 12, 13, S5, S9 | 12: Ex 6.2 The Born rule from doubling; Ex 6.6 A bit-flip channel; Ex 6.7 Purifying a mixed state; 7.3 von Neumann measurements and POVMs (demo); … |
@@ -307,7 +307,7 @@ These need other materials: the software tour, a help page or a short video, or 
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Numbers linked to a document** (`numbers-linked`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, S4, S5, S7 | 52: 3.2 States, effects and numbers (demo); Ex 3.3 Numbers from states and effects; 4.2 Adjoints, conjugates and unitaries (demo); 4.3 The cup, separability and teleportation (demo); … |
+| **Numbers linked to a document** (`numbers-linked`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, S4, S5, S6, S7 | 53: 3.2 States, effects and numbers (demo); Ex 3.3 Numbers from states and effects; 4.2 Adjoints, conjugates and unitaries (demo); 4.3 The cup, separability and teleportation (demo); … |
 | **Numbers of a selection** (`numbers-follows-selection`) | — | — |  |
 | **Exact matrix** (`numbers-matrix`) | Ch 3 | 3, 4, 5, 7, 8, 9, 11, 12, 13, S4, S5, S6, S7 | 40: 3.2 States, effects and numbers (demo); Ex 3.3 Numbers from states and effects; 4.2 Adjoints, conjugates and unitaries (demo); Ex 4.4 The quartet; … |
 | **Colour map** (`numbers-colour-map`) | Ch 5 | 5, 11, S7 | 4: 5.0 Sums and matrices (demo); 11.3 Spiders in other theories (demo); Ex 11.8 Spiders in relations; 7.2 Pauli exponentials (demo) |
@@ -357,8 +357,8 @@ These need other materials: the software tour, a help page or a short video, or 
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Stabiliser View** (`stabiliser-view`) | Ch S6 | S6 | 10: 6.0 Stabilisers and tableaux (demo); 6.2 A graph state (demo); 6.3 The Paulis’ tableaux (demo); 6.4 Bit strings and a symplectic matrix (demo); … |
-| **Stabilisers of a state** (`stabiliser-state`) | Ch S6 | S6 | 5: 6.0 Stabilisers and tableaux (demo); 6.2 A graph state (demo); Ex S6.1 Reading off stabilisers; Ex S6.3 A state from its stabilisers; … |
+| **Stabiliser View** (`stabiliser-view`) | Ch S6 | S6 | 11: 6.0 Stabilisers and tableaux (demo); 6.2 A graph state (demo); 6.3 The Paulis’ tableaux (demo); 6.4 Bit strings and a symplectic matrix (demo); … |
+| **Stabilisers of a state** (`stabiliser-state`) | Ch S6 | S6 | 6: 6.0 Stabilisers and tableaux (demo); 6.2 A graph state (demo); 6.5 The inputs |±i⟩ and |T⟩ (demo); Ex S6.1 Reading off stabilisers; … |
 | **Clifford tableau** (`stabiliser-tableau`) | Ch S6 | S6 | 5: 6.0 Stabilisers and tableaux (demo); 6.3 The Paulis’ tableaux (demo); Ex S6.5 Pushing a Pauli through; Ex S6.6 Same tableau, same Clifford; … |
 | **Push a Pauli through** (`stabiliser-push`) | Ch S6 | S6 | 3: 6.0 Stabilisers and tableaux (demo); 6.4 Bit strings and a symplectic matrix (demo); Ex S6.5 Pushing a Pauli through |
 | **As bit strings** (`stabiliser-bits`) | Ch S6 | S6 | 2: 6.4 Bit strings and a symplectic matrix (demo); Ex S6.7 Cliffords as matrices of bits |
@@ -400,14 +400,14 @@ These need other materials: the software tour, a help page or a short video, or 
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Exercise statement** (`exercise-statement`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 141: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
+| **Exercise statement** (`exercise-statement`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 142: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
 | **Submit and feedback** (`exercise-submit`) | Ch 3 | 3, 4, 5, 8, 10, 11, 13 | 70: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
-| **Multiple-choice questions** (`exercise-choice`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 128: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
+| **Multiple-choice questions** (`exercise-choice`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 129: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
 | **Graded patterns** (`exercise-pattern`) | Ch S9 | S9 | 1: Ex S9.6 Design a pattern |
 | **Goal progress** (`exercise-goal-progress`) | Ch 3 | 3, 4, 5, 8, 10, 11, 13 | 38: Ex 3.5 Equal up to a number; Ex 3.7 Diagram substitution; Ex 3.9 Zero eats everything; Ex 4.1 The yanking equations; … |
 | **Start over** (`exercise-start-over`) | — | — |  |
 | **Recorded progress** (`exercise-progress`) | — | — |  |
-| **Hints in the book** (`exercise-hints`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 141: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
+| **Hints in the book** (`exercise-hints`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S9 | 142: Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; Ex 3.4 Only connectivity matters; … |
 
 ### Linking between editors
 
@@ -456,6 +456,6 @@ These need other materials: the software tour, a help page or a short video, or 
 - **Chapter 13 · Quantum resources**: 55 features, 1 first used here (Entanglement note).
 - **Chapter S4 · CNOT circuits and parity matrices**: 20 features, 4 first used here (Boolean View, Parity matrix, Truth table, Synthesise as CNOTs).
 - **Chapter S5 · Clifford circuits and diagrams**: 27 features, 5 first used here (Optimiser, Simplification level, Open the optimised circuit, Diagram view direction, Amplitude list).
-- **Chapter S6 · Stabiliser theory**: 25 features, 5 first used here (Stabiliser View, Stabilisers of a state, Clifford tableau, Push a Pauli through, As bit strings).
+- **Chapter S6 · Stabiliser theory**: 29 features, 5 first used here (Stabiliser View, Stabilisers of a state, Clifford tableau, Push a Pauli through, As bit strings).
 - **Chapter S7 · Universal circuits**: 21 features, 3 first used here (Phase polynomial, QFT and QFT†, Swap).
 - **Chapter S9 · Measurement-based quantum computation**: 18 features, 5 first used here (Pattern Editor, gflow and measurement order, Pattern as a diagram, Pattern as a circuit, Graded patterns).

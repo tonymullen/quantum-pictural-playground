@@ -182,7 +182,7 @@ The editor menu groups the editor types: **Make** (Circuit, Diagram, Proof, Mix 
 - **A Boolean View** (any panel's editor menu) reads a circuit — or the gates selected in it — that acts classically on basis states, as *Picturing Quantum Software* does: X gates with any controls (NOT, CNOT, Toffoli), swaps, and diagonal phase gates (Z, S, T, Z(θ), with any controls), so that U|x⟩ = e^(iφ(x)) |f(x)⟩. It shows the **parity matrix** A over 𝔽₂, with f(x) = A x ⊕ b written out (PQS §4.1); the **phase polynomial** φ(x) as a sum of parities of the inputs, a controlled phase expanded with x·y = ½(x + y − x⊕y) (PQS §7.1); and the **truth table** with each phase, Toffolis included (PQS §10.3). **Synthesise as CNOTs** builds a new circuit with the same parity matrix by Gaussian elimination (PQS §4.1.3). Any other gate (H, a rotation, a measurement) is named, and nothing is shown
 
 ### Stabiliser View
-- **A Stabiliser View** (any panel's editor menu) reads a Clifford circuit — H, S, S†, Paulis, CNOT, CZ, CY and swaps, with anti-controls — with a stabiliser tableau, as *Picturing Quantum Software* does (ch. 6). With every input fixed (|0⟩, |1⟩, |+⟩, |−⟩) it shows the **stabilisers** of the state the circuit makes, as the tableau gives them and row-reduced (GHZ: +XXX, +ZZI, +IZZ); otherwise the circuit's **tableau**, where it sends each X_q and Z_q (U X_q U†, U Z_q U†), and a box to **push a Pauli string through** it. A folded section, **As bit strings**, writes Paulis as PQS's (z | x), Z bits first, and the circuit as its **symplectic matrix** Ŝ(U) over 𝔽₂, checked to be symplectic (PQS §6.4.3–6.4.4). A gate that is not Clifford (T, a rotation, a Toffoli, a measurement) is named
+- **A Stabiliser View** (any panel's editor menu) reads a Clifford circuit — H, S, S†, Paulis, CNOT, CZ, CY and swaps, with anti-controls — with a stabiliser tableau, as *Picturing Quantum Software* does (ch. 6). With every input fixed (|0⟩, |1⟩, |+⟩, |−⟩, |±i⟩; a |T⟩ input is named as not a stabiliser state) it shows the **stabilisers** of the state the circuit makes, as the tableau gives them and row-reduced (GHZ: +XXX, +ZZI, +IZZ); otherwise the circuit's **tableau**, where it sends each X_q and Z_q (U X_q U†, U Z_q U†), and a box to **push a Pauli string through** it. A folded section, **As bit strings**, writes Paulis as PQS's (z | x), Z bits first, and the circuit as its **symplectic matrix** Ŝ(U) over 𝔽₂, checked to be symplectic (PQS §6.4.3–6.4.4). A gate that is not Clifford (T, a rotation, a Toffoli, a measurement) is named
 
 ### Pattern Editor
 - **A Pattern Editor** (any panel's editor menu) draws measurement patterns, as *Picturing Quantum Software* does (ch. 9): an open graph whose non-output vertices are measured in the XY plane. Double-click for a vertex, drag one to move it, drag from a selected vertex's handle to another to join them (or unjoin them), 🗑 to delete; the inspector sets a vertex's role (input, output, measured) and angle. It shows whether the pattern is **deterministic** — a **gflow**, found by Gaussian elimination over 𝔽₂, with the rounds it measures in and each vertex's correction set (PQS §9.2) — and makes it a **ZX-diagram** (the graph state, each measured vertex with phase α, as in PQS (9.6)) or, with a gflow, a **circuit** (extracted as the Optimiser does, PQS §9.4). The pattern is saved with the workbook, in the panel, and an exercise can grade it. The XZ and YZ planes (PQS §9.5) are not drawn yet
@@ -386,7 +386,7 @@ js/
 `CircuitDocument` models a Quirk-style circuit: qubits × time steps, where a
 step's controls (•, ∘) condition every gate in that step and two × cells
 swap. Qubit 0 is the leftmost tensor factor (leftmost wire in the diagram).
-Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selected.
+Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩, |±i⟩ (Y's eigenstates) or the magic state |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2 (PQS §3.3.1); outputs open or post-selected.
 
 - **→ diagram** (ZX style): phase gates become spiders, CNOT/CZ become spiders
   joined by legs, SWAP is a wire crossing, other controlled gates are boxes
@@ -413,7 +413,7 @@ Inputs can be open or |0⟩, |1⟩, |+⟩, |−⟩; outputs open or post-selecte
 | Matrix of some gates | Select them with a Numbers Editor open: it shows the matrix of just those gates, on just the qubits they touch (a control or swap brings the rest of its step) |
 | Phase of Z(θ), X(θ) | Select the gate, type in the inspector's **Phase** field (π/8, −π/2, α, …; LaTeX such as `\pi/8` works too) |
 | Angle of Ry(θ) | Select the gate, type in the inspector's **Angle** field: π/3, 0.927 (radians), or a symbol such as θ |
-| Inputs / outputs | Pickers at each end of a wire: open, \|0⟩, \|1⟩, \|+⟩, \|−⟩ (outputs: post-selected effects, or ⏚ discard) |
+| Inputs / outputs | Pickers at each end of a wire: open, \|0⟩, \|1⟩, \|+⟩, \|−⟩, and for inputs also \|±i⟩ and the magic state \|T⟩ (outputs: post-selected effects, or ⏚ discard) |
 | Qubits | **＋ Qubit**; select a qubit label + 🗑 to remove |
 | View | Circuit (time →) or Algebraic (time ←) |
 | Show the diagram | **◇ Diagram** — opens the circuit's PQP diagram in the Diagram Editor and links the Dirac editor |

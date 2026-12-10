@@ -143,7 +143,7 @@ const RAW = [
   ['circuit', 'circuit-swap', 'Swap', '× pairs swap two wires'],
   ['circuit', 'circuit-measure', 'Measure', 'Computational-basis measurement; the wire becomes classical and the circuit a quantum process'],
   ['circuit', 'circuit-classical-control', 'Classical control', 'A control on a measured wire classically controls its step (feed-forward)'],
-  ['circuit', 'circuit-inputs', 'Input states', 'Per qubit: open, |0⟩, |1⟩, |+⟩, |−⟩'],
+  ['circuit', 'circuit-inputs', 'Input states', 'Per qubit: open, |0⟩, |1⟩, |+⟩, |−⟩, |±i⟩, and the magic state |T⟩'],
   ['circuit', 'circuit-outputs', 'Outputs: post-select or discard', 'Per qubit: open, ⟨0|, ⟨1|, ⟨+|, ⟨−| (post-selection), ⏚ discard'],
   ['circuit', 'circuit-bookmark', 'Bookmarks π_n', 'Drag a π bookmark between steps to see the state there in linked views'],
   ['circuit', 'circuit-group', 'Group steps', 'G groups steps into one labelled box; expand/collapse; ungroup'],

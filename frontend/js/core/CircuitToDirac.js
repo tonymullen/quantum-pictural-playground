@@ -61,10 +61,13 @@ export function mirrorQubits(circ) {
 }
 
 /** Input ket / output bra: |01⟩, or a ⊗ with I on open wires; null if all open. */
+const SPELLED = { '+i': '\\frac{1}{\\sqrt{2}}(|0\\rangle + i|1\\rangle)', '-i': '\\frac{1}{\\sqrt{2}}(|0\\rangle - i|1\\rangle)',
+  T: '\\frac{1}{\\sqrt{2}}(|0\\rangle + e^{i\\pi/4}|1\\rangle)' };   // inputs only, written out (|T⟩ alone would read as a symbol)
 function _boundary(labels, kind) {
   if (labels.every(l => l === 'open')) return null;
-  const one = l => kind === 'ket' ? `|${l}\\rangle` : `\\langle ${l}|`;
-  if (labels.every(l => l !== 'open')) return { latex: one(labels.join('')), compound: false };
+  const one = l => SPELLED[l] && kind === 'ket' ? `(${SPELLED[l]})` : kind === 'ket' ? `|${l}\\rangle` : `\\langle ${l}|`;
+  if (labels.every(l => l !== 'open') && !labels.some(l => SPELLED[l])) return { latex: one(labels.join('')), compound: false };
+  if (labels.every(l => l !== 'open')) return { latex: labels.map(one).join(' \\otimes '), compound: true };
   return { latex: labels.map(l => (l === 'open' ? 'I' : one(l))).join(' \\otimes '), compound: true };
 }
 

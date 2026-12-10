@@ -118,8 +118,14 @@ export function cellMatrix(cell) {
   return g.param ? g.matrix(cellPhase(cell)) : g.matrix();
 }
 
-/** Single-qubit kets for inputs/outputs. */
-export const BASIS_KET = { '0': K.KET0, '1': K.KET1, '+': K.KET_PLUS, '-': K.KET_MINUS };
+/** Single-qubit kets for inputs/outputs: the bases, Y's eigenstates |±i⟩, and the magic state |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2 (PQS §3.3.1). */
+const _r = 1 / Math.sqrt(2);
+export const BASIS_KET = {
+  '0': K.KET0, '1': K.KET1, '+': K.KET_PLUS, '-': K.KET_MINUS,
+  '+i': Tensor.fromRows([[C.real(_r)], [[0, _r]]]),
+  '-i': Tensor.fromRows([[C.real(_r)], [[0, -_r]]]),
+  T: Tensor.fromRows([[C.real(_r)], [[_r * Math.cos(Math.PI / 4), _r * Math.sin(Math.PI / 4)]]]),
+};
 
 /**
  * Classify the cells of one column.

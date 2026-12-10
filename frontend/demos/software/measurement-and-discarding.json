@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-2328",
+   "id": "doc-2335",
    "data": {
     "name": "Measure, then delete = discard step",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": "proof-367",
     "nodes": [
      {
-      "id": "node-10890",
+      "id": "node-10929",
       "typeKey": "dot",
       "x": 200,
       "y": 230,
@@ -40,7 +40,7 @@
       }
      },
      {
-      "id": "node-10891",
+      "id": "node-10930",
       "typeKey": "dot",
       "x": 200,
       "y": 150,
@@ -59,10 +59,10 @@
     ],
     "wires": [
      {
-      "id": "wire-7781",
-      "fromNodeId": "node-10890",
+      "id": "wire-7800",
+      "fromNodeId": "node-10929",
       "fromPort": 0,
-      "toNodeId": "node-10891",
+      "toNodeId": "node-10930",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -71,7 +71,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2329",
+   "id": "doc-2336",
    "data": {
     "name": "Measure, then delete = discard step",
     "tensorOrder": "big-endian",
@@ -80,7 +80,7 @@
     "ownerProof": "proof-367",
     "nodes": [
      {
-      "id": "node-10892",
+      "id": "node-10931",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -96,7 +96,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2330",
+   "id": "doc-2337",
    "data": {
     "name": "Encode, then discard = delete step",
     "tensorOrder": "big-endian",
@@ -105,7 +105,7 @@
     "ownerProof": "proof-368",
     "nodes": [
      {
-      "id": "node-10893",
+      "id": "node-10932",
       "typeKey": "dot",
       "x": 200,
       "y": 230,
@@ -124,7 +124,7 @@
       }
      },
      {
-      "id": "node-10894",
+      "id": "node-10933",
       "typeKey": "discard",
       "x": 200,
       "y": 150,
@@ -137,10 +137,10 @@
     ],
     "wires": [
      {
-      "id": "wire-7782",
-      "fromNodeId": "node-10893",
+      "id": "wire-7801",
+      "fromNodeId": "node-10932",
       "fromPort": 0,
-      "toNodeId": "node-10894",
+      "toNodeId": "node-10933",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -149,7 +149,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2331",
+   "id": "doc-2338",
    "data": {
     "name": "Encode, then discard = delete step",
     "tensorOrder": "big-endian",
@@ -158,7 +158,7 @@
     "ownerProof": "proof-368",
     "nodes": [
      {
-      "id": "node-10895",
+      "id": "node-10934",
       "typeKey": "dot",
       "x": 200,
       "y": 190,
@@ -180,7 +180,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2332",
+   "id": "doc-2339",
    "data": {
     "name": "Measure, then encode = decoherence step",
     "tensorOrder": "big-endian",
@@ -189,7 +189,7 @@
     "ownerProof": "proof-369",
     "nodes": [
      {
-      "id": "node-10896",
+      "id": "node-10935",
       "typeKey": "dot",
       "x": 200,
       "y": 240,
@@ -208,7 +208,7 @@
       }
      },
      {
-      "id": "node-10897",
+      "id": "node-10936",
       "typeKey": "dot",
       "x": 200,
       "y": 140,
@@ -229,10 +229,10 @@
     ],
     "wires": [
      {
-      "id": "wire-7783",
-      "fromNodeId": "node-10896",
+      "id": "wire-7802",
+      "fromNodeId": "node-10935",
       "fromPort": 0,
-      "toNodeId": "node-10897",
+      "toNodeId": "node-10936",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -241,7 +241,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2333",
+   "id": "doc-2340",
    "data": {
     "name": "Measure, then encode = decoherence step",
     "tensorOrder": "big-endian",
@@ -250,7 +250,7 @@
     "ownerProof": "proof-369",
     "nodes": [
      {
-      "id": "node-10898",
+      "id": "node-10937",
       "typeKey": "dot",
       "x": 200,
       "y": 190,
@@ -274,7 +274,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2334",
+   "id": "doc-2341",
    "data": {
     "name": "Discarding a pure state: the Born rule step",
     "tensorOrder": "big-endian",
@@ -283,7 +283,7 @@
     "ownerProof": "proof-370",
     "nodes": [
      {
-      "id": "node-10899",
+      "id": "node-10938",
       "typeKey": "state",
       "x": 200,
       "y": 240,
@@ -295,7 +295,7 @@
       "thick": true
      },
      {
-      "id": "node-10900",
+      "id": "node-10939",
       "typeKey": "discard",
       "x": 200,
       "y": 150,
@@ -308,10 +308,10 @@
     ],
     "wires": [
      {
-      "id": "wire-7784",
-      "fromNodeId": "node-10899",
+      "id": "wire-7803",
+      "fromNodeId": "node-10938",
       "fromPort": 0,
-      "toNodeId": "node-10900",
+      "toNodeId": "node-10939",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -320,7 +320,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2335",
+   "id": "doc-2342",
    "data": {
     "name": "Discarding a pure state: the Born rule step",
     "tensorOrder": "big-endian",
@@ -329,7 +329,7 @@
     "ownerProof": "proof-370",
     "nodes": [
      {
-      "id": "node-10901",
+      "id": "node-10940",
       "typeKey": "state",
       "x": 200,
       "y": 240,
@@ -340,7 +340,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10902",
+      "id": "node-10941",
       "typeKey": "effect",
       "x": 200,
       "y": 150,
@@ -357,10 +357,10 @@
     ],
     "wires": [
      {
-      "id": "wire-7785",
-      "fromNodeId": "node-10901",
+      "id": "wire-7804",
+      "fromNodeId": "node-10940",
       "fromPort": 0,
-      "toNodeId": "node-10902",
+      "toNodeId": "node-10941",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -369,7 +369,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2336",
+   "id": "doc-2343",
    "data": {
     "name": "A doubled unitary is causal step",
     "tensorOrder": "big-endian",
@@ -378,7 +378,7 @@
     "ownerProof": "proof-371",
     "nodes": [
      {
-      "id": "node-10903",
+      "id": "node-10942",
       "typeKey": "hadamard",
       "x": 200,
       "y": 240,
@@ -390,7 +390,7 @@
       "thick": true
      },
      {
-      "id": "node-10904",
+      "id": "node-10943",
       "typeKey": "discard",
       "x": 200,
       "y": 150,
@@ -403,10 +403,10 @@
     ],
     "wires": [
      {
-      "id": "wire-7786",
-      "fromNodeId": "node-10903",
+      "id": "wire-7805",
+      "fromNodeId": "node-10942",
       "fromPort": 0,
-      "toNodeId": "node-10904",
+      "toNodeId": "node-10943",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -415,7 +415,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2337",
+   "id": "doc-2344",
    "data": {
     "name": "A doubled unitary is causal step",
     "tensorOrder": "big-endian",
@@ -424,7 +424,7 @@
     "ownerProof": "proof-371",
     "nodes": [
      {
-      "id": "node-10905",
+      "id": "node-10944",
       "typeKey": "discard",
       "x": 200,
       "y": 190,
@@ -440,7 +440,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2338",
+   "id": "doc-2345",
    "data": {
     "name": "Measure and copy",
     "tensorOrder": "big-endian",
@@ -449,7 +449,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10906",
+      "id": "node-10945",
       "typeKey": "state",
       "x": 200,
       "y": 330,
@@ -462,7 +462,7 @@
       "process": true
      },
      {
-      "id": "node-10907",
+      "id": "node-10946",
       "typeKey": "dot",
       "x": 200,
       "y": 230,
@@ -481,7 +481,7 @@
       }
      },
      {
-      "id": "node-10908",
+      "id": "node-10947",
       "typeKey": "dot",
       "x": 200,
       "y": 140,
@@ -503,18 +503,18 @@
     ],
     "wires": [
      {
-      "id": "wire-7787",
-      "fromNodeId": "node-10906",
+      "id": "wire-7806",
+      "fromNodeId": "node-10945",
       "fromPort": 0,
-      "toNodeId": "node-10907",
+      "toNodeId": "node-10946",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7788",
-      "fromNodeId": "node-10907",
+      "id": "wire-7807",
+      "fromNodeId": "node-10946",
       "fromPort": 0,
-      "toNodeId": "node-10908",
+      "toNodeId": "node-10947",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -529,13 +529,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2328",
+      "diagram": "doc-2335",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2329",
+      "diagram": "doc-2336",
       "relation": "=",
       "note": "spider fusion (white dots)",
       "source": null
@@ -551,13 +551,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2330",
+      "diagram": "doc-2337",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2331",
+      "diagram": "doc-2338",
       "relation": "=",
       "note": "the discard is a white dot on the pair",
       "source": null
@@ -573,13 +573,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2332",
+      "diagram": "doc-2339",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2333",
+      "diagram": "doc-2340",
       "relation": "=",
       "note": "spider fusion",
       "source": null
@@ -595,13 +595,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2334",
+      "diagram": "doc-2341",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2335",
+      "diagram": "doc-2342",
       "relation": "=",
       "note": "the discard of ψ̂ is ⟨ψ|ψ⟩",
       "source": null
@@ -617,13 +617,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2336",
+      "diagram": "doc-2343",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2337",
+      "diagram": "doc-2344",
       "relation": "=",
       "note": "Ĥ is unitary, so ⏚ ∘ Ĥ = ⏚",
       "source": null
@@ -649,7 +649,7 @@
     "type": "leaf",
     "editorType": "Diagram Editor",
     "state": {
-     "docId": "doc-2338",
+     "docId": "doc-2345",
      "orientation": "pqp",
      "view": {
       "fitted": true

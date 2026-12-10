@@ -127,7 +127,7 @@ const gateFamily = cell => {
   return cell.gate === 'H' ? 'h' : g && g.zx && g.zx.spider === 'x' ? 'x' : g && g.zx && g.zx.spider === 'z' ? 'z' : 'y';
 };
 const gateText = cell => { const g = GATES[cell.gate]; return g ? (g.param ? g.label.replace('θ', cell.param || 'θ') : g.label) : cell.gate; };
-const STATE_TEXT = { 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩' };
+const STATE_TEXT = { 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩', '+i': '|+i⟩', '-i': '|−i⟩', T: '|T⟩' };
 const EFFECT_TEXT = { 0: '⟨0|', 1: '⟨1|', '+': '⟨+|', '-': '⟨−|', discard: '⏚' };
 
 /**

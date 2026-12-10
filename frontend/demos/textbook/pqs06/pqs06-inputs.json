@@ -1,0 +1,218 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.5 The inputs |±i⟩ and |T⟩",
+ "description": "Two more of the circuit’s fixed inputs. Above, |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ on two qubits: the Stabiliser View shows they are stabilised by +Y and −Y. Below, the magic state |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2 (PQS §3.3.1, normalised here): no Pauli string fixes it, so the view reads the circuit’s gates as a map instead. The Numbers Editor shows its amplitudes.",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-327",
+   "data": {
+    "name": "Y eigenstates",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "+i",
+     "-i"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-328",
+   "data": {
+    "name": "A magic state",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "T"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2120",
+   "data": {
+    "name": "Y eigenstates · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-327",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9822",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "π/2",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9823",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "-π/2",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9824",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2121",
+   "data": {
+    "name": "A magic state · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-328",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9825",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "π/4",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9826",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "vertical",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-327"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Stabiliser View",
+      "state": {
+       "docId": "circ-327"
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-328"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Stabiliser View",
+        "state": {
+         "docId": "circ-328"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-328"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -251,8 +251,10 @@ export default function circuitToIR(circ) {
 
 /** Spider form of a basis state (nIn=0,nOut=1) or effect (nIn=1,nOut=0); scalar 1/√2 handled by caller. */
 function _stateSpider(label, nIn, nOut, layout, spider) {
+  // |±i⟩ and |T⟩ are Z spiders with phase ±π/2 and π/4 (inputs only: their effects would take the opposite phase)
   const [color, phase] = { '0': ['x', Phase.ZERO], '1': ['x', Phase.PI],
-                           '+': ['z', Phase.ZERO], '-': ['z', Phase.PI] }[label];
+                           '+': ['z', Phase.ZERO], '-': ['z', Phase.PI],
+                           '+i': ['z', new Phase(1, 2)], '-i': ['z', new Phase(-1, 2)], T: ['z', new Phase(1, 4)] }[label];
   return spider(color, phase, nIn, nOut, layout);
 }
 

@@ -2016,6 +2016,40 @@ log('\n=== M1i: Pattern Editor — gflow and circuits from measurement patterns 
   assert(/as many/.test(circuitFromGraph(asGraph({ vertices: [{ input: true, angle: '0' }, { output: true }, { output: true }], edges: [[0, 1], [0, 2]] })).why), 'One input and two outputs: no circuit (as many of each are needed)');
 }
 
+log('\n=== M1k: The inputs |±i⟩ and the magic state |T⟩ (PQS §3.3.1, §6.5) ===');
+{
+  const r = 1 / Math.sqrt(2), w = [Math.cos(Math.PI / 4), Math.sin(Math.PI / 4)];
+  const one = s => { const c = new CircuitDocument('s', 1); c.setInput(0, s); return c; };
+  const amp = (s, k) => circuitTensor(one(s)).get(k, 0);
+  const near = (z, re, im) => Math.abs(z[0] - re) < 1e-9 && Math.abs(z[1] - im) < 1e-9;
+  assert(near(amp('+i', 0), r, 0) && near(amp('+i', 1), 0, r) && near(amp('-i', 1), 0, -r) && near(amp('T', 1), r * w[0], r * w[1]),
+    '|±i⟩ = (|0⟩ ± i|1⟩)/√2 and |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2, normalised');
+  for (const s of ['+i', '-i', 'T']) {
+    const c = one(s), via = SyncController.check(c, circuitToDirac(c).latex);
+    assert(via.exact, `|${s}⟩: the generated Dirac formula is exactly the circuit (its diagram has the right spider)`);
+  }
+  let threw = false; try { new CircuitDocument('o', 1).setOutput(0, 'T'); } catch { threw = true; }
+  assert(threw, 'The new states are inputs only: an output cannot post-select |T⟩');
+  const stab = ins => Stab.stabilisersOf({ nQubits: ins.length, inputs: ins, columns: [] });
+  assert(stab(['+i', '-i']).generators.map(Stab.pauliText).join(' ') === '+YI −IY', '|+i⟩ is stabilised by +Y and |−i⟩ by −Y');
+  const m = stab(['0', 'T']);
+  assert(m.why && m.magic === 1 && /not a stabiliser state/.test(m.why), '|T⟩ is not a stabiliser state, and the reason names it');
+  // magic state injection (PQS (3.85)): CNOT onto |T⟩, measure it, S controlled by the outcome
+  const inj = corr => { const c = new CircuitDocument('Injection', 2); c.setInput(1, 'T'); c.setOutput(1, 'discard');
+    c._edit(() => { c.columns = [[{ gate: 'ctrl' }, { gate: 'X' }], [null, { gate: 'measure' }], ...(corr ? [[{ gate: corr }, { gate: 'ctrl' }]] : [])]; }); return c; };
+  const Tch = '\\rho \\mapsto T \\rho T^\\dagger';
+  assert(SyncController.check(inj('S'), Tch).exact, 'Injection with the classically controlled S is the channel ρ ↦ TρT†');
+  assert(!SyncController.check(inj(null), Tch).exact && SyncController.check(inj(null), '\\rho \\mapsto \\frac{1}{2} T \\rho T^\\dagger + \\frac{1}{2} T^\\dagger \\rho T').exact,
+    'Without it: half the time T, half the time T†');
+  DocumentStore.clear();
+  const doc = DocumentStore.add(inj('S'));
+  const chk = { kind: 'diagram', doc: 'Injection', equals: Tch, only: ['ctrl', 'X', 'measure', 'S'] };
+  assert(gradeExercise([chk], { store: DocumentStore, formulas: [] }).passed === 1, 'The grader passes the injection circuit');
+  doc._edit(() => { doc.columns = [[{ gate: 'T' }, null]]; });
+  assert(gradeExercise([chk], { store: DocumentStore, formulas: [] }).passed === 0, '…and refuses a plain T gate');
+  DocumentStore.clear();
+}
+
 log('\n=== M1j: Grading a measurement pattern (the pattern check) ===');
 {
   DocumentStore.clear();

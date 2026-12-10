@@ -8,7 +8,8 @@
  *
  *   tableauOf(circ)        → { images: { X: Pauli[], Z: Pauli[] } } | { why }
  *   stabilisersOf(circ)    → the generators of the state the circuit makes from
- *                            its fixed inputs (|0⟩, |1⟩, |+⟩, |−⟩)  | { why }
+ *                            its fixed inputs (|0⟩, |1⟩, |+⟩, |−⟩, |±i⟩)  | { why }
+ *                            (an input |T⟩: { why, magic: q } — not a stabiliser state)
  *   push(tableau, P)       → U P U†
  *   parsePauli(text, n), pauliText(P)
  *   bitString(P)           → { z, x, sign }: PQS's (z⃗ | x⃗) with the sign in
@@ -165,17 +166,21 @@ export function push(tab, P) {
   return R;
 }
 
-/** The stabilisers of the state made from fixed inputs: U g U† for the inputs' own (Z, −Z, X, −X). */
+/** Each fixed input's own stabiliser: |0⟩ Z, |1⟩ −Z, |+⟩ X, |−⟩ −X, |+i⟩ Y, |−i⟩ −Y (as i^e X^x Z^z, Y = i X Z). */
+const OWN = { '0': [0, 1, 0], '1': [0, 1, 2], '+': [1, 0, 0], '-': [1, 0, 2], '+i': [1, 1, 1], '-i': [1, 1, 3] };
+
+/** The stabilisers of the state made from fixed inputs: U g U† for the inputs' own. */
 export function stabilisersOf(circ) {
   const n = circ.nQubits, ins = circ.inputs || [];
-  const open = [...Array(n).keys()].filter(q => !['0', '1', '+', '-'].includes(ins[q] || 'open'));
+  const open = [...Array(n).keys()].filter(q => (ins[q] || 'open') === 'open');
   if (open.length) return { why: `qubit ${open[0]} has an open input: the circuit is a map, not a state` };
+  const magic = [...Array(n).keys()].find(q => !OWN[ins[q]]);
+  if (magic !== undefined) return { why: `qubit ${magic} starts in |${ins[magic]}⟩, which is not a stabiliser state: no Pauli string fixes it`, magic };
   const tab = tableauOf(circ);
   if (tab.why) return tab;
   const gens = ins.map((s, q) => {
-    const P = id(n);
-    if (s === '0' || s === '1') P.z[q] = 1; else P.x[q] = 1;
-    if (s === '1' || s === '-') P.e = 2;
+    const P = id(n), [x, z, e] = OWN[s];
+    P.x[q] = x; P.z[q] = z; P.e = e;
     return push(tab, P);
   });
   return { n, generators: gens, reduced: reduce(gens) };

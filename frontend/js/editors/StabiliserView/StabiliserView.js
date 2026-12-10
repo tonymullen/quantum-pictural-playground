@@ -3,7 +3,7 @@
  * (ch. 6; js/core/Stabiliser.js).
  *
  * Linked to a circuit (or the gates selected in it):
- *   · with every input fixed (|0⟩, |1⟩, |+⟩, |−⟩): the stabilisers of the
+ *   · with every input fixed (|0⟩, |1⟩, |+⟩, |−⟩, |±i⟩): the stabilisers of the
  *     state it makes, as the tableau gives them and row-reduced (PQS §6.1, §6.3)
  *   · otherwise: its tableau, where it sends each X_q and Z_q, U X_q U† and
  *     U Z_q U† (PQS §6.4); and a Pauli string pushed through it, U P U†
@@ -96,7 +96,7 @@ export default class StabiliserView {
     const st = selected ? { why: 'a selection' } : stabilisersOf(circ);
     if (!st.why) {
       this._head(`A stabiliser state on ${tab.n} qubit${tab.n === 1 ? '' : 's'}`, 'its inputs are fixed; outputs left out');
-      this._section('Stabilisers', 'PQS §6.1 · U g U† for each input’s own (|0⟩: Z, |1⟩: −Z, |+⟩: X, |−⟩: −X); the state is the one they all fix');
+      this._section('Stabilisers', 'PQS §6.1 · U g U† for each input’s own (|0⟩: Z, |1⟩: −Z, |+⟩: X, |−⟩: −X, |±i⟩: ±Y); the state is the one they all fix');
       this._paulis(st.generators.map(pauliText));
       this._section('Row-reduced', 'the same group, by Gaussian elimination: X parts first, then Z');
       this._paulis(st.reduced.map(pauliText));
@@ -108,7 +108,8 @@ export default class StabiliserView {
       return;
     }
 
-    this._head(`A Clifford circuit on ${tab.n} qubit${tab.n === 1 ? '' : 's'}`, selected ? 'the selected gates, as a map' : 'an input is open: a map, not a state');
+    this._head(`A Clifford circuit on ${tab.n} qubit${tab.n === 1 ? '' : 's'}`, selected ? 'the selected gates, as a map'
+      : st.magic !== undefined ? `q${st.magic} starts in |T⟩, not a stabiliser state: the gates, as a map` : 'an input is open: a map, not a state');
     this._section('Tableau', 'PQS §6.4 · where it sends each Pauli under conjugation, U P U†');
     const t = el('table', 'stabiliser-table');
     for (let j = 0; j < tab.n; j++) for (const [name, P] of [['X', tab.X[j]], ['Z', tab.Z[j]]]) {

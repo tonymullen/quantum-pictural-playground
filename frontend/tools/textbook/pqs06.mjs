@@ -129,6 +129,23 @@ demos.push({
   },
 });
 
+demos.push({
+  id: 'pqs06-inputs',
+  anchor: 'sec-6-5',
+  name: '6.5 The inputs |±i⟩ and |T⟩',
+  description: 'Two more of the circuit’s fixed inputs. Above, |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ on two qubits: the Stabiliser View '
+    + 'shows they are stabilised by +Y and −Y. Below, the magic state |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2 (PQS §3.3.1, normalised here): no Pauli '
+    + 'string fixes it, so the view reads the circuit’s gates as a map instead. The Numbers Editor shows its amplitudes.',
+  features: ['stabiliser-view', 'stabiliser-state', 'circuit-inputs', 'numbers-linked'],
+  build() {
+    const y = circuit('Y eigenstates', 2, [], ['+i', '-i']);
+    const t = circuit('A magic state', 1, [], ['T']);
+    return split('vertical', 0.5,
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: y.id }), leaf('Stabiliser View', { docId: y.id })),
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: t.id }), split('vertical', 0.5, leaf('Stabiliser View', { docId: t.id }), leaf('Numbers Editor', { docId: t.id }))));
+  },
+});
+
 /* ---------------- Exercises ---------------- */
 
 // 6.1: read off the stabilisers of a two-qubit state
@@ -409,6 +426,45 @@ exercises.push({
     const c = circuit('U', 1, [[0, 0, 'H']], open(1));
     c._undoStack = [];
     return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+  },
+});
+
+// 6.8: magic state injection, a gate teleportation of T (PQS §6.5, §3.3.1 (3.85))
+const T_CHANNEL = '\\rho \\mapsto T \\rho T^\\dagger';
+exercises.push({
+  title: 'Teleporting a T gate',
+  level: 3,
+  summary: 'Finish PQS’s magic state injection (3.85): a |T⟩ input, a CNOT, a measurement and a classically controlled S make a T gate (§6.5).',
+  statement: 'PQS shows a cheap way to apply a T gate without applying it to your qubit: use up a magic state '
+    + '$|T\\rangle \\propto |0\\rangle + e^{i\\pi/4}|1\\rangle$ instead (§3.3.1, (3.85)), a small gate teleportation (§6.5).\n\n'
+    + '- (a) The circuit **Injection** has your qubit on q0 and the magic state |T⟩ on q1. A CNOT from q0 to q1 is followed by a measurement of q1, '
+    + 'whose outcome is discarded at the end. Add the correction: an S gate on q0, controlled by the measured wire q1, so that the whole '
+    + 'circuit is the channel $\\rho \\mapsto T\\rho T^\\dagger$. You may use CNOTs, measurements and S gates, but not a T gate.\n'
+    + '- (b) Answer the question below.',
+  done: '“Injection” is the channel ρ ↦ TρT†, without a T gate, and the question is answered.',
+  features: ['circuit-measure', 'circuit-classical-control', 'circuit-inputs', 'circuit-outputs', 'gate-s', 'circuit-control', 'exercise-choice'],
+  checks: [
+    { kind: 'diagram', doc: 'Injection', equals: T_CHANNEL, only: ['ctrl', 'X', 'measure', 'S'],
+      label: '(a) “Injection” is the channel ρ ↦ TρT†, from CNOTs, a measurement and S' },
+    { kind: 'choice', id: 'why', label: '(b) Why an S fixes it',
+      question: 'Without the correction, outcome 1 leaves T†|ψ⟩ on q0 instead of T|ψ⟩. Why is an S gate the right fix?',
+      options: [
+        'S T† = T, since T² = S. And S is a Clifford, which is cheap, as it must be for T, a gate in level 3 of the Clifford hierarchy',
+        'S = T, so applying it again gives T',
+        'S cancels the measurement',
+        'Any Clifford gate would do',
+      ],
+      answer: 0,
+      explain: 'T† = Z(−π/4) and S = Z(π/2), so S T† = Z(π/4) = T. In general a gate teleportation leaves a Pauli error, and the correction is '
+        + 'U P U†, which for U in level k is in level k − 1 (PQS §6.5). For T that is a Clifford.',
+      why: [null, 'S = Z(π/2) and T = Z(π/4): S = T², not T.', 'A measurement cannot be undone; the S acts on q0.', 'It has to turn T† into T, which only S does among these.'] },
+  ],
+  ungraded: [],
+  build() {
+    const c = circuit('Injection', 2, [...cx(0, 0, 1), [1, 1, 'measure']], ['open', 'T']);
+    c.setOutput(1, 'discard');
+    c._undoStack = [];
+    return withExercise(split('horizontal', 0.55, leaf('Circuit Editor', { docId: c.id }), leaf('Numbers Editor', { docId: c.id })));
   },
 });
 

@@ -2,7 +2,9 @@
  * CircuitDocument — Data model for a quantum circuit (Quirk-style).
  *
  *   nQubits   number of wires; qubit 0 is the leftmost tensor factor
- *   inputs[q]  'open' | '0' | '1' | '+' | '-'
+ *   inputs[q]  'open' | '0' | '1' | '+' | '-' | '+i' | '-i' | 'T'
+ *              (|±i⟩ = (|0⟩ ± i|1⟩)/√2, Y's eigenstates; |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2, the
+ *              magic state of PQS §3.3.1, normalised)
  *   outputs[q] 'open' | '0' | '1' | '+' | '-' | 'discard'   (fixed = post-selected effect; ⏚)
  *   columns[t][q]  Cell | null,  Cell = { gate, param? }
  *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP','RY')
@@ -35,8 +37,8 @@ import irToDiagram from './IRToDiagram.js';
 import { processToDirac } from '../../core/ProcessDirac.js';
 
 let _circId = 0;
-const STATES = ['open', '0', '1', '+', '-'];
-const OUTPUTS = [...STATES, 'discard'];
+const STATES = ['open', '0', '1', '+', '-', '+i', '-i', 'T'];
+const OUTPUTS = ['open', '0', '1', '+', '-', 'discard'];
 /** Every gate id a cell can hold (gates, controls, swap, measure). */
 export const CELL_IDS = new Set([...Object.keys(GATES), CONTROL, ANTI_CONTROL, SWAP, MEASURE]);
 export const MAX_QUBITS = 8;
