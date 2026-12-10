@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-317",
+   "id": "circ-319",
    "data": {
     "name": "Bell state",
     "nQubits": 2,
@@ -48,7 +48,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-318",
+   "id": "circ-320",
    "data": {
     "name": "A CNOT",
     "nQubits": 2,
@@ -78,16 +78,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2106",
+   "id": "doc-2108",
    "data": {
     "name": "Bell state · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-317",
+    "derivedFrom": "circ-319",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9727",
+      "id": "node-9766",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -98,7 +98,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9728",
+      "id": "node-9767",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -109,7 +109,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9729",
+      "id": "node-9768",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -120,7 +120,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9730",
+      "id": "node-9769",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -131,7 +131,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9731",
+      "id": "node-9770",
       "typeKey": "x-spider",
       "x": 230,
       "y": 360,
@@ -142,7 +142,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9732",
+      "id": "node-9771",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -164,34 +164,34 @@
     ],
     "wires": [
      {
-      "id": "wire-6920",
-      "fromNodeId": "node-9727",
+      "id": "wire-6950",
+      "fromNodeId": "node-9766",
       "fromPort": 0,
-      "toNodeId": "node-9729",
+      "toNodeId": "node-9768",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6921",
-      "fromNodeId": "node-9729",
+      "id": "wire-6951",
+      "fromNodeId": "node-9768",
       "fromPort": 0,
-      "toNodeId": "node-9730",
+      "toNodeId": "node-9769",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6922",
-      "fromNodeId": "node-9728",
+      "id": "wire-6952",
+      "fromNodeId": "node-9767",
       "fromPort": 0,
-      "toNodeId": "node-9731",
+      "toNodeId": "node-9770",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6923",
-      "fromNodeId": "node-9730",
+      "id": "wire-6953",
+      "fromNodeId": "node-9769",
       "fromPort": 1,
-      "toNodeId": "node-9731",
+      "toNodeId": "node-9770",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -200,16 +200,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2107",
+   "id": "doc-2109",
    "data": {
     "name": "A CNOT · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-318",
+    "derivedFrom": "circ-320",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9733",
+      "id": "node-9772",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -220,7 +220,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9734",
+      "id": "node-9773",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -231,7 +231,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9735",
+      "id": "node-9774",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -253,10 +253,10 @@
     ],
     "wires": [
      {
-      "id": "wire-6924",
-      "fromNodeId": "node-9733",
+      "id": "wire-6954",
+      "fromNodeId": "node-9772",
       "fromPort": 1,
-      "toNodeId": "node-9734",
+      "toNodeId": "node-9773",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -278,14 +278,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-317"
+       "docId": "circ-319"
       }
      },
      {
       "type": "leaf",
       "editorType": "Stabiliser View",
       "state": {
-       "docId": "circ-317"
+       "docId": "circ-319"
       }
      }
     ]
@@ -299,14 +299,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-318"
+       "docId": "circ-320"
       }
      },
      {
       "type": "leaf",
       "editorType": "Stabiliser View",
       "state": {
-       "docId": "circ-318",
+       "docId": "circ-320",
        "pauli": "XY"
       }
      }

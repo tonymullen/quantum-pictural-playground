@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-383",
+   "id": "circ-385",
    "data": {
     "name": "The CNOT pattern as a circuit",
     "nQubits": 2,
@@ -42,7 +42,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2185",
+   "id": "doc-2187",
    "data": {
     "name": "The CNOT pattern",
     "tensorOrder": "big-endian",
@@ -51,7 +51,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10368",
+      "id": "node-10407",
       "typeKey": "z-spider",
       "x": 164,
       "y": 320,
@@ -62,7 +62,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10369",
+      "id": "node-10408",
       "typeKey": "z-spider",
       "x": 248,
       "y": 200,
@@ -73,7 +73,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10370",
+      "id": "node-10409",
       "typeKey": "z-spider",
       "x": 332,
       "y": 320,
@@ -84,7 +84,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10371",
+      "id": "node-10410",
       "typeKey": "z-spider",
       "x": 332,
       "y": 80,
@@ -95,7 +95,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10372",
+      "id": "node-10411",
       "typeKey": "hadamard",
       "x": 206,
       "y": 260,
@@ -106,7 +106,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10373",
+      "id": "node-10412",
       "typeKey": "hadamard",
       "x": 290,
       "y": 260,
@@ -117,7 +117,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10374",
+      "id": "node-10413",
       "typeKey": "hadamard",
       "x": 290,
       "y": 140,
@@ -130,50 +130,50 @@
     ],
     "wires": [
      {
-      "id": "wire-7377",
-      "fromNodeId": "node-10368",
+      "id": "wire-7407",
+      "fromNodeId": "node-10407",
       "fromPort": 1,
-      "toNodeId": "node-10372",
+      "toNodeId": "node-10411",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7378",
-      "fromNodeId": "node-10372",
+      "id": "wire-7408",
+      "fromNodeId": "node-10411",
       "fromPort": 0,
-      "toNodeId": "node-10369",
+      "toNodeId": "node-10408",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7379",
-      "fromNodeId": "node-10370",
+      "id": "wire-7409",
+      "fromNodeId": "node-10409",
       "fromPort": 0,
-      "toNodeId": "node-10373",
+      "toNodeId": "node-10412",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7380",
-      "fromNodeId": "node-10373",
+      "id": "wire-7410",
+      "fromNodeId": "node-10412",
       "fromPort": 0,
-      "toNodeId": "node-10369",
+      "toNodeId": "node-10408",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7381",
-      "fromNodeId": "node-10369",
+      "id": "wire-7411",
+      "fromNodeId": "node-10408",
       "fromPort": 0,
-      "toNodeId": "node-10374",
+      "toNodeId": "node-10413",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7382",
-      "fromNodeId": "node-10374",
+      "id": "wire-7412",
+      "fromNodeId": "node-10413",
       "fromPort": 0,
-      "toNodeId": "node-10371",
+      "toNodeId": "node-10410",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -182,16 +182,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2186",
+   "id": "doc-2188",
    "data": {
     "name": "The CNOT pattern as a circuit · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-383",
+    "derivedFrom": "circ-385",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10377",
+      "id": "node-10416",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -202,7 +202,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10378",
+      "id": "node-10417",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -213,7 +213,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10379",
+      "id": "node-10418",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -235,10 +235,10 @@
     ],
     "wires": [
      {
-      "id": "wire-7383",
-      "fromNodeId": "node-10377",
+      "id": "wire-7413",
+      "fromNodeId": "node-10416",
       "fromPort": 1,
-      "toNodeId": "node-10378",
+      "toNodeId": "node-10417",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -306,14 +306,14 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-2185"
+       "docId": "doc-2187"
       }
      },
      {
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-383"
+       "docId": "circ-385"
       }
      }
     ]

@@ -1,0 +1,362 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.3 Weak and strong simulation",
+ "description": "PQS §5.4.2: strong simulation computes the probabilities of measurement outcomes, and any marginal probability; weak simulation draws outcomes with the right distribution, as running the circuit would. The circuit makes a Clifford state on four qubits. The Stabiliser View (Chapter 6’s tool) reads off the parities its outcomes obey: x₂ = x₀ ⊕ x₁ and x₃ = 1, so four outcomes, each with probability ¼. Press Sample outcomes to draw shots the way PQS Proposition 5.4.10 does, and compare the counts with the exact values. The Amplitude Viewer shows the amplitudes themselves, phases included; the phases make no difference to the outcomes.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-299",
+   "data": {
+    "name": "A Clifford state",
+    "nQubits": 4,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      {
+       "gate": "H"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "S"
+      },
+      null,
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2084",
+   "data": {
+    "name": "A Clifford state · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-299",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9477",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9478",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9479",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9480",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9481",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9482",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9483",
+      "typeKey": "x-spider",
+      "x": 450,
+      "y": 440,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9484",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9485",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9486",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9487",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9488",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 200,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9489",
+      "typeKey": "scalar",
+      "x": 560,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6739",
+      "fromNodeId": "node-9477",
+      "fromPort": 0,
+      "toNodeId": "node-9481",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6740",
+      "fromNodeId": "node-9478",
+      "fromPort": 0,
+      "toNodeId": "node-9482",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6741",
+      "fromNodeId": "node-9480",
+      "fromPort": 0,
+      "toNodeId": "node-9483",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6742",
+      "fromNodeId": "node-9481",
+      "fromPort": 0,
+      "toNodeId": "node-9484",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6743",
+      "fromNodeId": "node-9479",
+      "fromPort": 0,
+      "toNodeId": "node-9485",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6744",
+      "fromNodeId": "node-9484",
+      "fromPort": 1,
+      "toNodeId": "node-9485",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6745",
+      "fromNodeId": "node-9482",
+      "fromPort": 0,
+      "toNodeId": "node-9486",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6746",
+      "fromNodeId": "node-9485",
+      "fromPort": 0,
+      "toNodeId": "node-9487",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6747",
+      "fromNodeId": "node-9486",
+      "fromPort": 1,
+      "toNodeId": "node-9487",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6748",
+      "fromNodeId": "node-9486",
+      "fromPort": 0,
+      "toNodeId": "node-9488",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-299"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Amplitude Viewer",
+      "state": {
+       "docId": "circ-299"
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Stabiliser View",
+    "state": {
+     "docId": "circ-299"
+    }
+   }
+  ]
+ }
+}

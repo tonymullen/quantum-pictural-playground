@@ -22,3 +22,9 @@ details.stabiliser-bits > summary > span { margin-right: 8px; }
 .stabiliser-matrix td { text-align: center; padding: 1px 4px; }
 .stabiliser-matrix td.zero { color: var(--text-secondary); }
 .stabiliser-bitpush { margin: 6px 0 2px; font-size: 13px; }
+.stabiliser-marginals { margin: 4px 0; font-size: 12px; white-space: pre-wrap; }
+.stabiliser-shots { background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; font-size: 11px; }
+.stabiliser-outcomes th.col { text-align: left; padding: 1px 10px 1px 0; }
+.stabiliser-outcomes td { padding: 1px 10px 1px 0; }
+.stabiliser-outcomes td.freq { display: flex; align-items: center; gap: 6px; }
+.stabiliser-bar-fill { display: inline-block; height: 9px; background: var(--accent, #4a90d9); border-radius: 2px; }

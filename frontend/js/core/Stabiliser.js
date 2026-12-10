@@ -20,6 +20,10 @@
  *   levelThree(circ)       → is a (non-Clifford) circuit in level 3 of the Clifford
  *                            hierarchy, U P U† Clifford for every Pauli P (PQS Def. 6.5.1)?
  *                            { level3: bool, witness? } | { why }   (numerically, ≤ 4 qubits)
+ *   outcomesOf(state)      → measuring every qubit (PQS §5.4.2): the parities A x = b the
+ *                            outcomes obey, all 2^r of them equally likely; each qubit's marginal
+ *   sampleOutcomes(out, k) → k sampled bit strings (weak simulation, Prop. 5.4.10)
+ *   allOutcomes(out)       → every outcome, if there are few
  *
  * Qubit q is the circuit's q-th wire; Pauli strings are written q0 first.
  */
@@ -272,4 +276,57 @@ export function reduce(gens) {
     }
   }
   return G;
+}
+
+/* ---------------- Measuring every qubit: strong and weak simulation (PQS §5.4.2) ---------------- */
+
+/**
+ * What measuring every qubit of a stabiliser state gives (PQS §5.4.2, Prop. 5.4.10).
+ * The stabilisers with no X part are ±Z^a, and each says a·x = 0 (for +) or 1 (for −)
+ * of every outcome x: together, A x = b. The outcomes are the solutions, all equally
+ * likely: a particular solution plus any combination of a basis of A's kernel.
+ *   → { n, parities: [{ a, b }], particular, kernel, count: 2^|kernel|,
+ *       marginal: P(x_q = 1) for each q (0, ½ or 1) }
+ */
+export function outcomesOf(st) {
+  const n = st.n;
+  const parities = reduce(st.generators).filter(P => P.x.every(v => !v)).map(P => ({ a: [...P.z], b: P.e === 2 ? 1 : 0 }));
+  // A x = b in reduced row echelon form, by Gaussian elimination over 𝔽₂
+  const rows = parities.map(({ a, b }) => [...a, b]), pivots = [];
+  let r = 0;
+  for (let q = 0; q < n && r < rows.length; q++) {
+    const p = rows.findIndex((R, i) => i >= r && R[q]);
+    if (p < 0) continue;
+    [rows[r], rows[p]] = [rows[p], rows[r]];
+    for (let i = 0; i < rows.length; i++) if (i !== r && rows[i][q]) rows[i] = rows[i].map((v, j) => v ^ rows[r][j]);
+    pivots.push(q); r++;
+  }
+  const particular = Array(n).fill(0);
+  pivots.forEach((q, i) => { particular[q] = rows[i][n]; });
+  const kernel = [...Array(n).keys()].filter(q => !pivots.includes(q)).map(f => {
+    const v = Array(n).fill(0); v[f] = 1;
+    pivots.forEach((q, i) => { v[q] = rows[i][f]; });
+    return v;
+  });
+  const marginal = particular.map((v, q) => kernel.some(k => k[q]) ? 0.5 : v);
+  return { n, parities, particular, kernel, count: 2 ** kernel.length, marginal };
+}
+
+/** k outcomes drawn as Prop. 5.4.10 draws them: the particular solution plus random kernel bits. → bit strings, q0 first */
+export function sampleOutcomes(out, k, rand = Math.random) {
+  return Array.from({ length: k }, () => {
+    const x = [...out.particular];
+    for (const v of out.kernel) if (rand() < 0.5) v.forEach((b, q) => { x[q] ^= b; });
+    return x.join('');
+  });
+}
+
+/** Every outcome, when there are at most `max` of them (strong simulation lists them all). → bit strings | null */
+export function allOutcomes(out, max = 16) {
+  if (out.count > max) return null;
+  return Array.from({ length: out.count }, (_, m) => {
+    const x = [...out.particular];
+    out.kernel.forEach((v, j) => { if ((m >> j) & 1) v.forEach((b, q) => { x[q] ^= b; }); });
+    return x.join('');
+  }).sort();
 }

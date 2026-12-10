@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-2090",
+   "id": "doc-2092",
    "data": {
     "name": "Two Hadamard edges cancel step",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": "proof-332",
     "nodes": [
      {
-      "id": "node-9507",
+      "id": "node-9546",
       "typeKey": "identity",
       "x": 200,
       "y": 440,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9508",
+      "id": "node-9547",
       "typeKey": "z-spider",
       "x": 200,
       "y": 360,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9509",
+      "id": "node-9548",
       "typeKey": "hadamard",
       "x": 150,
       "y": 270,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9510",
+      "id": "node-9549",
       "typeKey": "hadamard",
       "x": 250,
       "y": 270,
@@ -65,7 +65,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9511",
+      "id": "node-9550",
       "typeKey": "z-spider",
       "x": 200,
       "y": 180,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9512",
+      "id": "node-9551",
       "typeKey": "identity",
       "x": 200,
       "y": 100,
@@ -89,50 +89,50 @@
     ],
     "wires": [
      {
-      "id": "wire-6739",
-      "fromNodeId": "node-9507",
+      "id": "wire-6769",
+      "fromNodeId": "node-9546",
       "fromPort": 0,
-      "toNodeId": "node-9508",
+      "toNodeId": "node-9547",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6740",
-      "fromNodeId": "node-9508",
+      "id": "wire-6770",
+      "fromNodeId": "node-9547",
       "fromPort": 0,
-      "toNodeId": "node-9509",
+      "toNodeId": "node-9548",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6741",
-      "fromNodeId": "node-9508",
+      "id": "wire-6771",
+      "fromNodeId": "node-9547",
       "fromPort": 1,
-      "toNodeId": "node-9510",
+      "toNodeId": "node-9549",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6742",
-      "fromNodeId": "node-9509",
+      "id": "wire-6772",
+      "fromNodeId": "node-9548",
       "fromPort": 0,
-      "toNodeId": "node-9511",
+      "toNodeId": "node-9550",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6743",
-      "fromNodeId": "node-9510",
+      "id": "wire-6773",
+      "fromNodeId": "node-9549",
       "fromPort": 0,
-      "toNodeId": "node-9511",
+      "toNodeId": "node-9550",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6744",
-      "fromNodeId": "node-9511",
+      "id": "wire-6774",
+      "fromNodeId": "node-9550",
       "fromPort": 0,
-      "toNodeId": "node-9512",
+      "toNodeId": "node-9551",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -141,7 +141,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2091",
+   "id": "doc-2093",
    "data": {
     "name": "Two Hadamard edges cancel step",
     "tensorOrder": "big-endian",
@@ -150,7 +150,7 @@
     "ownerProof": "proof-332",
     "nodes": [
      {
-      "id": "node-9513",
+      "id": "node-9552",
       "typeKey": "identity",
       "x": 200,
       "y": 440,
@@ -161,7 +161,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9514",
+      "id": "node-9553",
       "typeKey": "z-spider",
       "x": 200,
       "y": 360,
@@ -172,7 +172,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9515",
+      "id": "node-9554",
       "typeKey": "z-spider",
       "x": 200,
       "y": 180,
@@ -183,7 +183,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9516",
+      "id": "node-9555",
       "typeKey": "identity",
       "x": 200,
       "y": 100,
@@ -194,7 +194,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9517",
+      "id": "node-9556",
       "typeKey": "scalar",
       "x": 300,
       "y": 270,
@@ -207,18 +207,18 @@
     ],
     "wires": [
      {
-      "id": "wire-6745",
-      "fromNodeId": "node-9513",
+      "id": "wire-6775",
+      "fromNodeId": "node-9552",
       "fromPort": 0,
-      "toNodeId": "node-9514",
+      "toNodeId": "node-9553",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6746",
-      "fromNodeId": "node-9515",
+      "id": "wire-6776",
+      "fromNodeId": "node-9554",
       "fromPort": 0,
-      "toNodeId": "node-9516",
+      "toNodeId": "node-9555",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -233,13 +233,13 @@
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-2090",
+      "diagram": "doc-2092",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2091",
+      "diagram": "doc-2093",
       "relation": "=",
       "note": "",
       "source": null

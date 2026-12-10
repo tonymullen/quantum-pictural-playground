@@ -127,6 +127,27 @@ demos.push({
   },
 });
 
+// weak vs strong simulation (PQS §5.4.2): measuring every qubit of a Clifford state
+const SAMPLE = [[0, 0, 'H'], [0, 1, 'H'], [0, 3, 'X'], [1, 0, 'ctrl'], [1, 2, 'X'], [2, 1, 'ctrl'], [2, 2, 'X'], [3, 1, 'S']];
+demos.push({
+  id: 'pqs05-sample',
+  anchor: 'sec-5-4-2',
+  name: '5.3 Weak and strong simulation',
+  description: 'PQS §5.4.2: strong simulation computes the probabilities of measurement outcomes, and any marginal '
+    + 'probability; weak simulation draws outcomes with the right distribution, as running the circuit would. The '
+    + 'circuit makes a Clifford state on four qubits. The Stabiliser View (Chapter 6’s tool) reads off the parities '
+    + 'its outcomes obey: x₂ = x₀ ⊕ x₁ and x₃ = 1, so four outcomes, each with probability ¼. Press Sample outcomes '
+    + 'to draw shots the way PQS Proposition 5.4.10 does, and compare the counts with the exact values. The Amplitude '
+    + 'Viewer shows the amplitudes themselves, phases included; the phases make no difference to the outcomes.',
+  features: ['stabiliser-view', 'stabiliser-sample', 'stabiliser-state', 'circuit-inputs', 'gate-h', 'gate-s', 'circuit-control', 'amp-list'],
+  build() {
+    const c = C('A Clifford state', 4, SAMPLE, ['0', '0', '0', '0']);
+    return split('horizontal', 0.5,
+      split('vertical', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Amplitude Viewer', { docId: c.id })),
+      leaf('Stabiliser View', { docId: c.id }));
+  },
+});
+
 /* ---------------- Exercises ---------------- */
 
 // 5.1: Clifford states (PQS Exercise 5.2 (c)–(e))

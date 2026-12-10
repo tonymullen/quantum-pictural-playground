@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-299",
+   "id": "circ-301",
    "data": {
     "name": "Bell",
     "nQubits": 2,
@@ -33,7 +33,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-300",
+   "id": "circ-302",
    "data": {
     "name": "Other Bell",
     "nQubits": 2,
@@ -54,7 +54,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-301",
+   "id": "circ-303",
    "data": {
     "name": "GHZ",
     "nQubits": 3,
@@ -77,128 +77,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2084",
-   "data": {
-    "name": "Bell · diagram",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": "circ-299",
-    "ownerProof": null,
-    "nodes": [
-     {
-      "id": "node-9477",
-      "typeKey": "x-spider",
-      "x": 120,
-      "y": 520,
-      "label": "",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-9478",
-      "typeKey": "x-spider",
-      "x": 230,
-      "y": 520,
-      "label": "",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-9479",
-      "typeKey": "scalar",
-      "x": 340,
-      "y": 520,
-      "label": "1/2",
-      "inputs": 0,
-      "outputs": 0,
-      "tensor": {
-       "rows": 1,
-       "cols": 1,
-       "d": [
-        [
-         0.4999999999999999,
-         0
-        ]
-       ]
-      },
-      "portXOffsets": null
-     }
-    ],
-    "wires": []
-   }
-  },
-  {
-   "kind": "diagram",
-   "id": "doc-2085",
-   "data": {
-    "name": "Other Bell · diagram",
-    "tensorOrder": "big-endian",
-    "sumIndices": [],
-    "derivedFrom": "circ-300",
-    "ownerProof": null,
-    "nodes": [
-     {
-      "id": "node-9480",
-      "typeKey": "x-spider",
-      "x": 120,
-      "y": 520,
-      "label": "",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-9481",
-      "typeKey": "x-spider",
-      "x": 230,
-      "y": 520,
-      "label": "",
-      "inputs": 0,
-      "outputs": 1,
-      "tensor": null,
-      "portXOffsets": null
-     },
-     {
-      "id": "node-9482",
-      "typeKey": "scalar",
-      "x": 340,
-      "y": 520,
-      "label": "1/2",
-      "inputs": 0,
-      "outputs": 0,
-      "tensor": {
-       "rows": 1,
-       "cols": 1,
-       "d": [
-        [
-         0.4999999999999999,
-         0
-        ]
-       ]
-      },
-      "portXOffsets": null
-     }
-    ],
-    "wires": []
-   }
-  },
-  {
-   "kind": "diagram",
    "id": "doc-2086",
    "data": {
-    "name": "GHZ · diagram",
+    "name": "Bell · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": "circ-301",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-9483",
+      "id": "node-9516",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -209,7 +97,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9484",
+      "id": "node-9517",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -220,7 +108,119 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9485",
+      "id": "node-9518",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2087",
+   "data": {
+    "name": "Other Bell · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-302",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9519",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9520",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9521",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2088",
+   "data": {
+    "name": "GHZ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-303",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9522",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9523",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9524",
       "typeKey": "x-spider",
       "x": 340,
       "y": 520,
@@ -231,7 +231,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-9486",
+      "id": "node-9525",
       "typeKey": "scalar",
       "x": 450,
       "y": 520,
@@ -274,14 +274,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-299"
+       "docId": "circ-301"
       }
      },
      {
       "type": "leaf",
       "editorType": "Amplitude Viewer",
       "state": {
-       "docId": "circ-299"
+       "docId": "circ-301"
       }
      }
     ]

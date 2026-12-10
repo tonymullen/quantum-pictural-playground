@@ -3771,6 +3771,25 @@
    "book": "textbook/pqs05.html#sec-5-2-1"
   },
   {
+   "id": "pqs05-sample",
+   "name": "5.3 Weak and strong simulation",
+   "description": "PQS §5.4.2: strong simulation computes the probabilities of measurement outcomes, and any marginal probability; weak simulation draws outcomes with the right distribution, as running the circuit would. The circuit makes a Clifford state on four qubits. The Stabiliser View (Chapter 6’s tool) reads off the parities its outcomes obey: x₂ = x₀ ⊕ x₁ and x₃ = 1, so four outcomes, each with probability ¼. Press Sample outcomes to draw shots the way PQS Proposition 5.4.10 does, and compare the counts with the exact values. The Amplitude Viewer shows the amplitudes themselves, phases included; the phases make no difference to the outcomes.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 5 · Clifford circuits and diagrams",
+    "Demos"
+   ],
+   "file": "textbook/pqs05/pqs05-sample.json",
+   "book": "textbook/pqs05.html#sec-5-4-2"
+  },
+  {
    "id": "pqs05-ex01",
    "name": "5.1 Clifford states",
    "description": "Build three Clifford states from |0⋯0⟩ with H, S and CNOT gates only (PQS Exercise 5.2 (c)–(e)).",

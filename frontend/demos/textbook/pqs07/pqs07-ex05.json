@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-375",
+   "id": "circ-377",
    "data": {
     "name": "QFT",
     "nQubits": 2,
@@ -60,7 +60,7 @@
     "shownBookmark": null,
     "groups": [
      {
-      "id": "gmxhxswzhl7ki",
+      "id": "gmxhyfge48o3r",
       "start": 0,
       "end": 3,
       "q0": 0,
@@ -77,7 +77,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-376",
+   "id": "circ-378",
    "data": {
     "name": "Yours",
     "nQubits": 2,
@@ -98,16 +98,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2175",
+   "id": "doc-2177",
    "data": {
     "name": "QFT · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-375",
+    "derivedFrom": "circ-377",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10305",
+      "id": "node-10344",
       "typeKey": "hadamard",
       "x": 120,
       "y": 440,
@@ -118,7 +118,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10306",
+      "id": "node-10345",
       "typeKey": "morphism",
       "x": 175,
       "y": 360,
@@ -201,7 +201,7 @@
       ]
      },
      {
-      "id": "node-10307",
+      "id": "node-10346",
       "typeKey": "hadamard",
       "x": 230,
       "y": 280,
@@ -212,7 +212,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10308",
+      "id": "node-10347",
       "typeKey": "identity",
       "x": 120,
       "y": 120,
@@ -223,7 +223,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10309",
+      "id": "node-10348",
       "typeKey": "identity",
       "x": 230,
       "y": 120,
@@ -236,34 +236,34 @@
     ],
     "wires": [
      {
-      "id": "wire-7331",
-      "fromNodeId": "node-10305",
+      "id": "wire-7361",
+      "fromNodeId": "node-10344",
       "fromPort": 0,
-      "toNodeId": "node-10306",
+      "toNodeId": "node-10345",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7332",
-      "fromNodeId": "node-10306",
+      "id": "wire-7362",
+      "fromNodeId": "node-10345",
       "fromPort": 1,
-      "toNodeId": "node-10307",
+      "toNodeId": "node-10346",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7333",
-      "fromNodeId": "node-10307",
+      "id": "wire-7363",
+      "fromNodeId": "node-10346",
       "fromPort": 0,
-      "toNodeId": "node-10308",
+      "toNodeId": "node-10347",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-7334",
-      "fromNodeId": "node-10306",
+      "id": "wire-7364",
+      "fromNodeId": "node-10345",
       "fromPort": 0,
-      "toNodeId": "node-10309",
+      "toNodeId": "node-10348",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -272,16 +272,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2176",
+   "id": "doc-2178",
    "data": {
     "name": "Yours · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-376",
+    "derivedFrom": "circ-378",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-10310",
+      "id": "node-10349",
       "typeKey": "identity",
       "x": 120,
       "y": 520,
@@ -292,7 +292,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-10311",
+      "id": "node-10350",
       "typeKey": "identity",
       "x": 230,
       "y": 520,
@@ -331,14 +331,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-375"
+         "docId": "circ-377"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-375"
+         "docId": "circ-377"
         }
        }
       ]
@@ -352,14 +352,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-376"
+         "docId": "circ-378"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-376"
+         "docId": "circ-378"
         }
        }
       ]

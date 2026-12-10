@@ -7,6 +7,8 @@
  *     state it makes, as the tableau gives them and row-reduced (PQS §6.1, §6.3)
  *   · otherwise: its tableau, where it sends each X_q and Z_q, U X_q U† and
  *     U Z_q U† (PQS §6.4); and a Pauli string pushed through it, U P U†
+ *     and what measuring every qubit gives: the exact probabilities (strong
+ *     simulation) and, on request, sampled outcomes (weak simulation, PQS §5.4.2)
  *   · folded away, “As bit strings”: Paulis as PQS's (z⃗ | x⃗) and the circuit
  *     as its symplectic matrix over 𝔽₂, checked to be symplectic (PQS §6.4.3–6.4.4)
  * A gate that is not Clifford (T, a rotation, a Toffoli, a measurement) is named,
@@ -16,7 +18,7 @@
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subCircuit } from '../CircuitEditor/CircuitDocument.js';
-import { tableauOf, stabilisersOf, push, parsePauli, pauliText, bitText, symplecticOf, isSymplectic, levelThree } from '../../core/Stabiliser.js';
+import { tableauOf, stabilisersOf, push, parsePauli, pauliText, bitText, symplecticOf, isSymplectic, levelThree, outcomesOf, sampleOutcomes, allOutcomes } from '../../core/Stabiliser.js';
 
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
 const sub = k => String(k).split('').map(d => SUBS[d]).join('');
@@ -48,6 +50,8 @@ export default class StabiliserView {
     this.el.append(bar, this.bodyEl);
     this.pauli = st.pauli || '';
     this.bitsOpen = !!st.bits;
+    this.shots = [10, 100, 1000].includes(st.shots) ? st.shots : 100;
+    this.samples = null;           // the last draw: { key, counts }, not saved
 
     this._onStore = () => this._refreshSelect();
     DocumentStore.onListChange(this._onStore);
@@ -65,7 +69,7 @@ export default class StabiliserView {
     this._link(start ? start.id : null);
   }
 
-  getState() { return { docId: this.doc ? this.doc.id : null, pauli: this.pauli, ...(this.bitsOpen ? { bits: true } : {}) }; }
+  getState() { return { docId: this.doc ? this.doc.id : null, pauli: this.pauli, ...(this.bitsOpen ? { bits: true } : {}), ...(this.shots !== 100 ? { shots: this.shots } : {}) }; }
 
   _refreshSelect() { fillDocSelect(this.selectEl, this.doc ? this.doc.id : '', { kinds: ['circuit'] }); }
 
@@ -113,6 +117,7 @@ export default class StabiliserView {
       this._section('Row-reduced', 'the same group, by Gaussian elimination: X parts first, then Z');
       this._paulis(st.reduced.map(pauliText));
       this.bodyEl.appendChild(order);
+      this._measure(st, qubits);
       const box = this._bits('PQS §6.4.3 · each generator as (z | x) with its sign: Z bits first, then X bits; a Y has both');
       const d = el('div', 'stabiliser-paulis');
       for (const P of st.generators) { const r = el('div', 'mono'); r.textContent = `${pauliText(P).padEnd(tab.n + 3)}  ${bitText(P)}`; d.appendChild(r); }
@@ -170,6 +175,73 @@ export default class StabiliserView {
     };
     input.addEventListener('input', showBits);
     show(); showBits();
+  }
+
+  /**
+   * Measuring every qubit (PQS §5.4.2). Strong simulation: the parities A x = b the
+   * outcomes obey, all 2^r outcomes equally likely, and each qubit's marginal.
+   * Weak simulation: draw outcomes as Prop. 5.4.10 does, counts beside the exact values.
+   */
+  _measure(st, qubits) {
+    const out = outcomesOf(st), n = st.n, key = st.generators.map(pauliText).join();
+    if (this.samples && this.samples.key !== key) this.samples = null;
+    const frac = c => c === 1 ? '1' : `1/${c}`;
+    this._section('Measuring every qubit', 'PQS §5.4.2 · strong simulation computes the probabilities; weak simulation samples outcomes');
+    const xs = qubits.map(q => `x${sub(q)}`);
+    const eqs = out.parities.map(({ a, b }) => `${a.map((v, q) => v ? xs[q] : null).filter(Boolean).join(' ⊕ ')} = ${b}`);
+    const d = el('div', 'stabiliser-paulis');
+    for (const e of eqs) d.appendChild(el('div', 'mono', e));
+    this.bodyEl.appendChild(d);
+    this.bodyEl.appendChild(el('div', 'stabiliser-dim', (eqs.length
+      ? `Each stabiliser with no X part, ±Z on some qubits, fixes the parity of those bits: + even, − odd. ` : 'No stabiliser is made of Zs alone, so nothing constrains the outcome. ')
+      + `The outcome x${sub(qubits[0])}…x${sub(qubits[n - 1])} is one of the ${out.count} bit string${out.count === 1 ? '' : 's'} that solve ${eqs.length ? 'these' : 'no equations'}, `
+      + `each with probability ${frac(out.count)}.`));
+    const half = out.marginal.map((m, q) => `P(x${sub(qubits[q])} = 1) = ${m === 0.5 ? '½' : m}`);
+    this.bodyEl.appendChild(el('div', 'mono stabiliser-marginals', half.join('   ')));
+
+    const row = el('div', 'stabiliser-push');
+    const btn = el('button', 'stabiliser-btn', 'Sample outcomes');
+    const pick = el('select', 'stabiliser-shots');
+    for (const k of [10, 100, 1000]) { const o = el('option', '', `${k} shots`); o.value = k; pick.appendChild(o); }
+    pick.value = String(this.shots);
+    pick.addEventListener('change', () => { this.shots = Number(pick.value); });
+    btn.addEventListener('click', () => {
+      const counts = {};
+      for (const x of sampleOutcomes(out, this.shots)) counts[x] = (counts[x] || 0) + 1;
+      this.samples = { key, counts, shots: this.shots };
+      this.render();
+    });
+    row.append(btn, pick);
+    if (this.samples) {
+      const clear = el('button', 'stabiliser-btn', 'Clear');
+      clear.addEventListener('click', () => { this.samples = null; this.render(); });
+      row.appendChild(clear);
+    }
+    this.bodyEl.appendChild(row);
+
+    const all = allOutcomes(out);
+    const S = this.samples;
+    const list = all || (S ? Object.keys(S.counts).sort() : []);
+    if (!list.length) { this.bodyEl.appendChild(el('div', 'stabiliser-dim', `Too many outcomes to list; sample some to see which come up.`)); return; }
+    const t = el('table', 'stabiliser-table stabiliser-outcomes');
+    const hr = el('tr');
+    hr.append(el('th', 'col', 'outcome'), el('th', 'col', 'probability'));
+    if (S) hr.append(el('th', 'col', `count of ${S.shots}`), el('th', 'col', 'frequency'));
+    t.appendChild(hr);
+    for (const x of list) {
+      const tr = el('tr');
+      tr.append(el('td', 'mono', `|${x}⟩`), el('td', 'mono', frac(out.count)));
+      if (S) {
+        const c = S.counts[x] || 0;
+        const bar = el('td', 'freq');
+        const fill = el('span', 'stabiliser-bar-fill'); fill.style.width = `${Math.round(120 * c / S.shots)}px`;
+        bar.append(fill, el('span', 'mono', (c / S.shots).toFixed(S.shots >= 1000 ? 3 : 2)));
+        tr.append(el('td', 'mono', String(c)), bar);
+      }
+      t.appendChild(tr);
+    }
+    const w = el('div', 'stabiliser-scroll'); w.appendChild(t); this.bodyEl.appendChild(w);
+    if (!all) this.bodyEl.appendChild(el('div', 'stabiliser-dim', `Only the outcomes that came up are listed: there are ${out.count} in all.`));
   }
 
   /** A folded section, “As bit strings” (remembered with the workbook); its body. */

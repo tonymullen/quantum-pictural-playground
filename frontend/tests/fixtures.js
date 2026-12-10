@@ -2065,6 +2065,40 @@ log('\n=== M1l: The Clifford hierarchy, level 3 (PQS Def. 6.5.1) ===');
   assert(/limited/.test(Stab.levelThree(c(5, [[{ gate: 'T' }]])).why) && /measures/.test(Stab.levelThree(c(1, [[{ gate: 'measure' }]])).why), 'Too many qubits, or a measurement: said why');
 }
 
+log('\n=== M1n: Measuring every qubit of a stabiliser state: strong and weak simulation (PQS §5.4.2) ===');
+{
+  let seed = 11; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const G1 = ['H', 'S', 'Sdg', 'X', 'Y', 'Z'], INS = ['0', '1', '+', '-', '+i', '-i'];
+  let ok = 0;
+  for (let trial = 0; trial < 60; trial++) {
+    const n = 1 + rnd(4), cols = [];
+    for (let t = 0; t < 2 + rnd(12); t++) {
+      const c = Array(n).fill(null), q = rnd(n);
+      if (rnd(5) < 3 || n === 1) c[q] = { gate: G1[rnd(6)] };
+      else { const r = (q + 1 + rnd(n - 1)) % n; c[r] = { gate: rnd(3) ? 'ctrl' : 'actrl' }; c[q] = { gate: ['X', 'Z', 'Y'][rnd(3)] }; }
+      cols.push(c);
+    }
+    const circ = { nQubits: n, inputs: Array.from({ length: n }, () => INS[rnd(6)]), outputs: Array(n).fill('open'), columns: cols };
+    const out = Stab.outcomesOf(Stab.stabilisersOf(circ)), p = circuitTensor(circ).d.map(([re, im]) => re * re + im * im);
+    const bits = i => i.toString(2).padStart(n, '0');
+    const support = p.map((v, i) => [v, i]).filter(([v]) => v > 1e-9).map(([, i]) => bits(i));
+    const sameP = support.every(x => Math.abs(p[parseInt(x, 2)] - 1 / out.count) < 1e-9);
+    const marg = out.marginal.every((m, q) => Math.abs(m - p.reduce((s, v, i) => s + (bits(i)[q] === '1' ? v : 0), 0)) < 1e-9);
+    const drawn = Stab.sampleOutcomes(out, 20, () => rnd(1000) / 1000).every(x => support.includes(x));
+    if (JSON.stringify(Stab.allOutcomes(out, 64)) === JSON.stringify(support) && sameP && marg && drawn) ok++;
+  }
+  assert(ok === 60, `Outcomes from the stabilisers match the state vector: the support, equal probabilities, each qubit’s marginal, and samples in the support (${ok}/60 random Clifford states)`);
+  const ghz = Stab.outcomesOf(Stab.stabilisersOf({ nQubits: 3, inputs: ['0', '0', '0'], columns: [[{ gate: 'H' }, null, null], [{ gate: 'ctrl' }, { gate: 'X' }, null], [null, { gate: 'ctrl' }, { gate: 'X' }]] }));
+  const shots = Stab.sampleOutcomes(ghz, 2000);
+  const zeros = shots.filter(x => x === '000').length;
+  assert(JSON.stringify(Stab.allOutcomes(ghz)) === '["000","111"]' && ghz.marginal.every(m => m === 0.5) && zeros + shots.filter(x => x === '111').length === 2000 && zeros > 850 && zeros < 1150,
+    'GHZ: outcomes 000 and 111, each ½, every qubit ½; 2000 shots split roughly evenly');
+  const demo = Stab.outcomesOf(Stab.stabilisersOf({ nQubits: 4, inputs: ['0', '0', '0', '0'], columns: [[{ gate: 'H' }, { gate: 'H' }, null, { gate: 'X' }], [{ gate: 'ctrl' }, null, { gate: 'X' }, null], [null, { gate: 'ctrl' }, { gate: 'X' }, null], [null, { gate: 'S' }, null, null]] }));
+  assert(JSON.stringify(demo.parities) === '[{"a":[1,1,1,0],"b":0},{"a":[0,0,0,1],"b":1}]' && demo.count === 4 && JSON.stringify(demo.marginal) === '[0.5,0.5,0.5,1]',
+    'Demo 5.3’s state: x₀ ⊕ x₁ ⊕ x₂ = 0 and x₃ = 1, four outcomes each ¼, x₃ always 1');
+  assert(Stab.allOutcomes(Stab.outcomesOf(Stab.stabilisersOf({ nQubits: 5, inputs: Array(5).fill('+'), columns: [] }))) === null, '32 outcomes are too many to list');
+}
+
 log('\n=== M1m: Cluster states in the Pattern Editor’s examples (PQS §9.1.1) ===');
 {
   const grid = PATTERN_EXAMPLES.cluster, carved = PATTERN_EXAMPLES.carved;
