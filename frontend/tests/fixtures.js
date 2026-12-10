@@ -1963,6 +1963,8 @@ log('\n=== M1h: Stabiliser View — tableaux and stabiliser states (PQS ch. 6) =
   const minus = Stab.stabilisersOf({ nQubits: 1, inputs: ['1'], columns: [[{ gate: 'H' }]] });
   assert(Stab.pauliText(minus.generators[0]) === '−X', 'H|1⟩ = |−⟩ is stabilised by −X');
   assert(Stab.pauliText(Stab.parsePauli('-iZY', 2)) === '−iZY' && Stab.pauliText(Stab.parsePauli('Y', 1)) === '+Y', 'Pauli strings read and write back, phases and Y included');
+  assert(Stab.pauliText(Stab.parsePauli('IZXZ', 4)) === '+IZXZ' && Stab.pauliText(Stab.parsePauli('-IY', 2)) === '−IY' && Stab.pauliText(Stab.parsePauli('iIY', 2)) === '+iIY',
+    'a Pauli string starting with I reads the I as a letter (not the phase i)');
   assert(/not a Clifford gate/.test(Stab.tableauOf({ nQubits: 1, columns: [[{ gate: 'T' }]] }).why), 'T is not Clifford, and is named');
   assert(/open input/.test(Stab.stabilisersOf({ nQubits: 1, inputs: ['open'], columns: [] }).why), 'An open input: a map, not a state');
 }

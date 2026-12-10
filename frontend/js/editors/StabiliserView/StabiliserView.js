@@ -113,7 +113,7 @@ export default class StabiliserView {
     this.bodyEl.appendChild(order);
 
     // push a Pauli through
-    this._section('Push a Pauli through', 'PQS §6.2 · type a Pauli string, such as XZI or −Y');
+    this._section('Push a Pauli through', 'PQS §6.1.1 · type a Pauli string, such as XZI or −Y');
     const row = el('div', 'stabiliser-push');
     const input = el('input'); input.type = 'text'; input.spellcheck = false; input.value = this.pauli;
     input.placeholder = 'X'.repeat(tab.n).slice(0, tab.n); input.className = 'stabiliser-input';

@@ -264,7 +264,7 @@ const RAW = [
   ['stabiliser', 'stabiliser-view', 'Stabiliser View', 'A Clifford circuit read with a stabiliser tableau (PQS ch. 6)'],
   ['stabiliser', 'stabiliser-state', 'Stabilisers of a state', 'The generators of the state a Clifford circuit makes from fixed inputs, and row-reduced (PQS §6.1, §6.3)'],
   ['stabiliser', 'stabiliser-tableau', 'Clifford tableau', 'Where a Clifford circuit sends each X and Z under conjugation (PQS §6.4)'],
-  ['stabiliser', 'stabiliser-push', 'Push a Pauli through', 'U P U† for a Pauli string you type (PQS §6.2)'],
+  ['stabiliser', 'stabiliser-push', 'Push a Pauli through', 'U P U† for a Pauli string you type (PQS §6.1.1)'],
   ['pattern', 'pattern-editor', 'Pattern Editor', 'Measurement patterns: an open graph, measured in the XY plane (PQS ch. 9)'],
   ['pattern', 'pattern-gflow', 'gflow and measurement order', 'Whether a pattern is deterministic, and the rounds it measures in (PQS §9.2)'],
   ['pattern', 'pattern-to-diagram', 'Pattern as a diagram', 'The graph state with each measurement a phase, as a ZX-diagram'],

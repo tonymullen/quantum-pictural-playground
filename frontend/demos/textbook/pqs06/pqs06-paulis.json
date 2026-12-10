@@ -1,0 +1,157 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.3 The Paulis’ tableaux",
+ "description": "PQS (6.18): the four single-qubit Paulis have tableaux that differ only in their signs. Here X, Z and Y act on three different qubits, so the tableau shows all three at once: X sends Z to −Z, Z sends X to −X, and Y sends both to minus themselves. Select a single gate in the circuit to see the tableau of that gate alone; press Whole circuit to go back.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-311",
+   "data": {
+    "name": "X, Z and Y",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "Z"
+      },
+      {
+       "gate": "Y"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2116",
+   "data": {
+    "name": "X, Z and Y · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-311",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9798",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9799",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 440,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9800",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 464,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9801",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 416,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9802",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "i",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6967",
+      "fromNodeId": "node-9800",
+      "fromPort": 0,
+      "toNodeId": "node-9801",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-311"
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Stabiliser View",
+    "state": {
+     "docId": "circ-311"
+    }
+   }
+  ]
+ }
+}

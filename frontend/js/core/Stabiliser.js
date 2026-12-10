@@ -36,6 +36,7 @@ export function mul(P, Q) {
 /** "+XYZ", "-iZI", "XX" (sign optional) → a Pauli on n qubits, or null. */
 export function parsePauli(text, n) {
   const m = /^\s*([+-]?)\s*(i?)\s*([IXYZ]+)\s*$/i.exec(String(text || ''));
+  if (m && m[2] && m[3].length === n - 1) { m[3] = m[2] + m[3]; m[2] = ''; }   // "IXZ": the I is a letter, not the phase i
   if (!m || m[3].length !== n) return null;
   const P = id(n);
   let e = (m[1] === '-' ? 2 : 0) + (m[2] ? 1 : 0);

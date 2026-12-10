@@ -1,0 +1,247 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.5 Pushing a Pauli through",
+ "description": "Use a Clifford’s tableau to work out where it sends Z ⊗ Y, by multiplying columns as PQS does (§6.4.2).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-319",
+   "data": {
+    "name": "U",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "S"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2130",
+   "data": {
+    "name": "U · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-319",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9861",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9862",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9863",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9864",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9865",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6985",
+      "fromNodeId": "node-9861",
+      "fromPort": 0,
+      "toNodeId": "node-9862",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6986",
+      "fromNodeId": "node-9862",
+      "fromPort": 1,
+      "toNodeId": "node-9863",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6987",
+      "fromNodeId": "node-9863",
+      "fromPort": 0,
+      "toNodeId": "node-9864",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-319"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Stabiliser View",
+      "state": {
+       "docId": "circ-319"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex05",
+  "chapter": "6",
+  "number": "6.5",
+  "title": "Pushing a Pauli through",
+  "level": 2,
+  "statement": "A Clifford’s tableau lists where it sends each $X_q$ and $Z_q$. Every other Pauli string is a product of these, times a phase, so its image is the same product of their images (PQS §6.4.2). For instance, $Y = iXZ$, so $U Y U^\\dagger = i\\,(U X U^\\dagger)(U Z U^\\dagger)$.\n\n- (a) The circuit **U** is H on q0, a CNOT from q0 to q1, and S on q1. Read its tableau in the Stabiliser View, then work out $U (Z \\otimes Y) U^\\dagger$ by hand from the tableau, and answer the first question below.\n- (b) Type ZY into the view’s Push a Pauli through to check, and answer the second question.",
+  "done": "Both questions are answered.",
+  "book": "textbook/pqs06.html#ex-6-5",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "push",
+    "label": "(a) Where Z ⊗ Y goes",
+    "question": "What is U (Z ⊗ Y) U†?",
+    "options": [
+     "+YZ",
+     "−YZ",
+     "+iYZ",
+     "+XY"
+    ],
+    "answer": 0,
+    "explain": "From the tableau, Z₀ ↦ XY, X₁ ↦ IY and Z₁ ↦ ZZ. So Y₁ = iX₁Z₁ ↦ i(IY)(ZZ) = i(Z ⊗ iX) = −ZX, and Z₀Y₁ ↦ (XY)(−ZX) = −(XZ ⊗ YX) = −(−iY ⊗ −iZ) = +YZ.",
+    "why": [
+     null,
+     "Check the signs: X·Z = −iY and Y·X = −iZ, and there is also the −1 from the image of Y₁.",
+     "The image of a self-adjoint Pauli string is self-adjoint, so its phase is ±1, never ±i (PQS Exercise 6.14). You may have left out the i in Y = iXZ.",
+     "That is the image of Z ⊗ I alone. The Y on q1 changes it too."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "enough",
+    "label": "(b) Why 2n strings are enough",
+    "question": "U’s tableau lists only 2n = 4 Pauli strings. Why does that tell you U P U† for every Pauli string P?",
+    "options": [
+     "Every Pauli string is a phase times a product of single-qubit X’s and Z’s, and conjugation by U preserves products",
+     "All other Pauli strings are sent to the identity",
+     "The other Pauli strings commute with U",
+     "It doesn’t: the tableau only covers those 4 strings"
+    ],
+    "answer": 0,
+    "explain": "U (PQ) U† = (U P U†)(U Q U†), and the single-qubit X’s and Z’s generate the whole Pauli group. That is also why the tableau determines U up to a global phase (PQS Proposition 6.4.3).",
+    "why": [
+     null,
+     "Conjugation by a unitary is invertible, so it sends no Pauli string other than I to I.",
+     "Then U P U† = P for them, and Z ⊗ Y would go to itself, which it doesn’t.",
+     "Look at how PQS works out where the CNOT sends X₁Y₂ from its tableau (§6.4.2)."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(a) the working by hand"
+  ]
+ }
+}

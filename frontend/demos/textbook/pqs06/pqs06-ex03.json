@@ -1,0 +1,168 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.3 A state from its stabilisers",
+ "description": "Build the three-qubit state stabilised by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-315",
+   "data": {
+    "name": "Yours",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2126",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-315",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9834",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9835",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9836",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9837",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.3535533905932737,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-315"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Stabiliser View",
+      "state": {
+       "docId": "circ-315"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex03",
+  "chapter": "6",
+  "number": "6.3",
+  "title": "A state from its stabilisers",
+  "level": 2,
+  "statement": "Three independent, commuting Pauli strings on three qubits fix a single state, up to a global phase (PQS Corollary 6.3.4). Every such stabiliser state can be made, up to a scalar, from |0⋯0⟩ by a circuit of H, S and CNOT gates (Theorem 6.3.18).\n\n- (a) In the circuit **Yours**, whose inputs are |000⟩, build the state stabilised by −XXX, ZZI and IZZ. Use Clifford gates only (H, S, S†, the Paulis, CNOT, CZ and swaps). The Stabiliser View lists the stabilisers of what you have so far, and since a stabiliser state is fixed only up to a global phase, the check ignores one.\n",
+  "done": "“Yours” makes the state stabilised by −XXX, ZZI and IZZ, from Clifford gates.",
+  "book": "textbook/pqs06.html#ex-6-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "\\frac{1}{\\sqrt{2}}(|000\\rangle - |111\\rangle)",
+    "upToPhase": true,
+    "only": [
+     "H",
+     "S",
+     "Sdg",
+     "X",
+     "Y",
+     "Z",
+     "ctrl",
+     "actrl",
+     "swap"
+    ],
+    "label": "(a) “Yours” is the state stabilised by −XXX, ZZI and IZZ (up to a global phase)"
+   }
+  ],
+  "ungraded": []
+ }
+}

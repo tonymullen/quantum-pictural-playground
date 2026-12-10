@@ -1,0 +1,293 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.2 A graph state",
+ "description": "PQS Example 6.3.8: a graph state is a stabiliser state. Three qubits start in |+⟩, and a CZ joins each pair connected in the graph, here a line 0 — 1 — 2. For each vertex, the Stabiliser View lists X on it and Z on each of its neighbours: XZI, ZXZ, IZX. Add a CZ between q0 and q2 to close the triangle, and watch the stabilisers follow the rule.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-309",
+   "data": {
+    "name": "Graph state on a line",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "+",
+     "+",
+     "+"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "Z"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "Z"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2114",
+   "data": {
+    "name": "Graph state on a line · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-309",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9768",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9769",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9770",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9771",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9772",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9773",
+      "typeKey": "hadamard",
+      "x": 175,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9774",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9775",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9776",
+      "typeKey": "hadamard",
+      "x": 285,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9777",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6943",
+      "fromNodeId": "node-9768",
+      "fromPort": 0,
+      "toNodeId": "node-9771",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6944",
+      "fromNodeId": "node-9769",
+      "fromPort": 0,
+      "toNodeId": "node-9772",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6945",
+      "fromNodeId": "node-9771",
+      "fromPort": 1,
+      "toNodeId": "node-9773",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6946",
+      "fromNodeId": "node-9773",
+      "fromPort": 0,
+      "toNodeId": "node-9772",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6947",
+      "fromNodeId": "node-9772",
+      "fromPort": 0,
+      "toNodeId": "node-9774",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6948",
+      "fromNodeId": "node-9770",
+      "fromPort": 0,
+      "toNodeId": "node-9775",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6949",
+      "fromNodeId": "node-9774",
+      "fromPort": 1,
+      "toNodeId": "node-9776",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6950",
+      "fromNodeId": "node-9776",
+      "fromPort": 0,
+      "toNodeId": "node-9775",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-309"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-2114",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Stabiliser View",
+    "state": {
+     "docId": "circ-309"
+    }
+   }
+  ]
+ }
+}

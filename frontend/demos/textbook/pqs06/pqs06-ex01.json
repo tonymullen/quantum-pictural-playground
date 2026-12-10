@@ -1,0 +1,271 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.1 Reading off stabilisers",
+ "description": "Find the two Pauli strings that stabilise (|01⟩ + |10⟩)/√2, and see why no stabiliser group contains −I (PQS Def. 6.1.1, Prop. 6.1.8).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-313",
+   "data": {
+    "name": "Prepared",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2118",
+   "data": {
+    "name": "Prepared · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-313",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9813",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9814",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9815",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9816",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9817",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9818",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 280,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9819",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6970",
+      "fromNodeId": "node-9813",
+      "fromPort": 0,
+      "toNodeId": "node-9815",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6971",
+      "fromNodeId": "node-9815",
+      "fromPort": 0,
+      "toNodeId": "node-9816",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6972",
+      "fromNodeId": "node-9814",
+      "fromPort": 0,
+      "toNodeId": "node-9817",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6973",
+      "fromNodeId": "node-9816",
+      "fromPort": 1,
+      "toNodeId": "node-9817",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6974",
+      "fromNodeId": "node-9817",
+      "fromPort": 0,
+      "toNodeId": "node-9818",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-313"
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex01",
+  "chapter": "6",
+  "number": "6.1",
+  "title": "Reading off stabilisers",
+  "level": 1,
+  "statement": "A Pauli string P **stabilises** a state |ψ⟩ when P|ψ⟩ = |ψ⟩ (PQS Definition 6.1.1). The circuit **Prepared** starts from |00⟩, makes the Bell state with H and a CNOT (PQS Example 6.3.7), and then flips q1 with an X gate, so its output is (|01⟩ + |10⟩)/√2.\n\n- (a) Work out by hand which of XX, ZZ, −XX and −ZZ stabilise this state, then answer the first question below. You can check your answer in the Stabiliser View.\n- (b) Answer the second question.",
+  "done": "Both questions are answered.",
+  "book": "textbook/pqs06.html#ex-6-1",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "gens",
+    "label": "(a) Its stabilisers",
+    "question": "Which two Pauli strings generate the stabiliser group of (|01⟩ + |10⟩)/√2?",
+    "options": [
+     "XX and −ZZ",
+     "XX and ZZ",
+     "−XX and ZZ",
+     "XZ and ZX"
+    ],
+    "answer": 0,
+    "explain": "XX swaps |01⟩ and |10⟩, so it fixes their sum. Z ⊗ Z gives −1 on both |01⟩ and |10⟩, so it is −ZZ that fixes the state.",
+    "why": [
+     null,
+     "Those stabilise the Bell state (|00⟩ + |11⟩)/√2, before the X gate. Try Z ⊗ Z on |01⟩.",
+     "Try X ⊗ X on |01⟩ + |10⟩: it swaps the two terms, so it leaves the sum alone.",
+     "Apply XZ to |01⟩: you get −|11⟩, which is not part of the state at all."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "minusI",
+    "label": "(b) Why not −I",
+    "question": "PQS Proposition 6.1.8 says that a stabiliser group never contains −I. Why?",
+    "options": [
+     "−I|ψ⟩ = −|ψ⟩, so the only state −I fixes is the zero vector",
+     "−I is not a Pauli string",
+     "−I does not commute with the other Pauli strings",
+     "A group containing −I would be infinite"
+    ],
+    "answer": 0,
+    "explain": "A stabiliser group must fix some non-zero state (Definition 6.1.7). If −I were in it, every state it fixed would satisfy |ψ⟩ = −|ψ⟩.",
+    "why": [
+     null,
+     "−I is i²·I, which is in the Pauli group: it is the identity string with the phase −1.",
+     "−I commutes with everything.",
+     "The Pauli group on n qubits is finite, with 4ⁿ⁺¹ elements, so all of its subgroups are finite too."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(a) the working by hand"
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.1 Pauli projectors",
+ "description": "PQS §6.2: a self-adjoint Pauli string P splits the space in two, with projectors ½(I ± P) (Definition 6.2.1). For ZZ and XX the projector onto the +1 eigenspace is a single spider with two legs in and two out, Z for ZZ and X for XX (PQS (6.10), Exercise 6.7). The Numbers Editor shows each one’s matrix: it is a projector of rank 2, half of the four dimensions of two qubits (Proposition 6.2.9).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-2110",
+   "data": {
+    "name": "Projector onto ZZ = +1",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9754",
+      "typeKey": "z-spider",
+      "x": 300,
+      "y": 300,
+      "label": "",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2111",
+   "data": {
+    "name": "Projector onto XX = +1",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9755",
+      "typeKey": "x-spider",
+      "x": 300,
+      "y": 300,
+      "label": "",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "vertical",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-2110"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-2110"
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-2111"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-2111"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

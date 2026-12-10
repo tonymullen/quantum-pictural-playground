@@ -1,0 +1,195 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.4 A graph state on a square",
+ "description": "Make the graph state of a square, read its stabilisers by PQS’s rule, and find another member of its stabiliser group (PQS Example 6.3.8).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-317",
+   "data": {
+    "name": "Square",
+    "nQubits": 4,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "+",
+     "+",
+     "+",
+     "+"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2128",
+   "data": {
+    "name": "Square · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-317",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9846",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9847",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9848",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9849",
+      "typeKey": "z-spider",
+      "x": 450,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9850",
+      "typeKey": "scalar",
+      "x": 560,
+      "y": 520,
+      "label": "1/4",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.24999999999999992,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-317"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Stabiliser View",
+      "state": {
+       "docId": "circ-317"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex04",
+  "chapter": "6",
+  "number": "6.4",
+  "title": "A graph state on a square",
+  "level": 2,
+  "statement": "A graph state starts with |+⟩ on every vertex and applies a CZ for every edge. For each vertex v, the Pauli string with X on v and Z on each of v’s neighbours stabilises it (PQS Example 6.3.8).\n\n- (a) In the circuit **Square**, build the graph state of the square with edges 0–1, 1–2, 2–3 and 3–0, using four CZ gates. Then check that the Stabiliser View lists what the rule predicts.\n- (b) A stabiliser group contains every product of its generators. Multiply the stabilisers of vertices 0 and 2 by hand, keeping track of the phase, and answer the question below.",
+  "done": "“Square” is the square’s graph state, made of four CZs, and the question is answered.",
+  "book": "textbook/pqs06.html#ex-6-4",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Square",
+    "equals": "\\frac{1}{4}(|0000\\rangle + |0001\\rangle + |0010\\rangle - |0011\\rangle + |0100\\rangle + |0101\\rangle - |0110\\rangle + |0111\\rangle + |1000\\rangle - |1001\\rangle + |1010\\rangle + |1011\\rangle - |1100\\rangle + |1101\\rangle + |1110\\rangle + |1111\\rangle)",
+    "upToPhase": true,
+    "only": [
+     "ctrl",
+     "Z"
+    ],
+    "maxGates": 4,
+    "label": "(a) “Square” is the graph state of the square, from four CZs"
+   },
+   {
+    "kind": "choice",
+    "id": "product",
+    "label": "(b) Another stabiliser",
+    "question": "Which of these is also a stabiliser of the square’s graph state?",
+    "options": [
+     "+XIXI",
+     "−XIXI",
+     "+XZXZ",
+     "+ZZZZ"
+    ],
+    "answer": 0,
+    "explain": "XZIZ · IZXZ: on q0, X·I = X; on q1, Z·Z = I; on q2, I·X = X; on q3, Z·Z = I. No factor of i appears, so the product is +XIXI.",
+    "why": [
+     null,
+     "Multiply the two generators qubit by qubit: Z·Z = I, and no minus sign appears anywhere. If −XIXI were in the group as well as +XIXI, so would be −I.",
+     "Its X parts are on q0 and q2, so it would have to be the product of those two vertices’ stabilisers. Work that product out.",
+     "Every generator has an X somewhere, so a product of generators with no X at all can only be I."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

@@ -17,7 +17,8 @@
  *       against its outcome distribution: `equals` ½|00⟩ + ½|11⟩ (as in Ch. 12).
  *       For a circuit, `only` (gate ids, e.g. ['ctrl', 'X']), `maxGates` and
  *       `adjacent` (two-qubit gates on neighbouring wires) say what it may be
- *       built from (PQS ch. 4: CNOT circuits, on a line).
+ *       built from (PQS ch. 4: CNOT circuits, on a line). upToPhase: true
+ *       also accepts it times a global phase e^{iα} (PQS ch. 6).
  *   { kind: 'formula', doc, tensor?, orderMatters?, label }
  *       A formula the student wrote (in a Dirac Formula Editor linked to the
  *       document, or saved in any editor's list) is exactly the document.
@@ -172,6 +173,8 @@ const GRADERS = {
     for (const d of docs) {
       if (d.nodes && !d.nodes.size) continue;
       const r = SyncController.check(d, c.equals);
+      // upToPhase: a global phase e^{iα} does not count (PQS ch. 6: a stabiliser state, or a Clifford, is fixed up to one)
+      if (c.upToPhase && !r.exact && r.status === 'equivalent' && r.scalar && Math.abs(Math.hypot(r.scalar[0], r.scalar[1]) - 1) < 1e-9) r.exact = true;
       if (r.exact && nodesMatch(d, c.nodes) && gatesMatch(d, c.gates)) {
         const wrong = circuitRule(d, c);
         if (wrong) return { detail: `“${d.name}” is the right map, but ${wrong}` };
