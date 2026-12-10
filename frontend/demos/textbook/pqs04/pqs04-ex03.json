@@ -1,7 +1,7 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "S4.3 Undoing a CNOT circuit",
+ "name": "4.3 Undoing a CNOT circuit",
  "description": "Build the inverse of a CNOT circuit, and see that its parity matrix is the inverse, not the transpose (PQS Remark 4.1.5).",
  "summary": {
   "circuits": 2,
@@ -316,13 +316,13 @@
  },
  "exercise": {
   "id": "pqs04-ex03",
-  "chapter": "S4",
-  "number": "S4.3",
+  "chapter": "4",
+  "number": "4.3",
   "title": "Undoing a CNOT circuit",
   "level": 1,
-  "statement": "For a unitary, the inverse is the adjoint: transpose and conjugate. A parity matrix is different: its inverse need not be its transpose (PQS Remark 4.1.5). Each CNOT is its own inverse (Example 4.1.6), so a CNOT circuit is undone by its own gates in reverse order.\n\n- (a) The circuit **Forward** is the circuit of Exercise S4.1. In **Backward**, build a circuit of at most three CNOTs that undoes it: Forward followed by Backward is the identity.\n- (b) Compare the two parity matrices in the Boolean View, and answer the question below.",
+  "statement": "For a unitary, the inverse is the adjoint: transpose and conjugate. A parity matrix is different: its inverse need not be its transpose (PQS Remark 4.1.5). Each CNOT is its own inverse (Example 4.1.6), so a CNOT circuit is undone by its own gates in reverse order.\n\n- (a) The circuit **Forward** is the circuit of Exercise 4.1. In **Backward**, build a circuit of at most three CNOTs that undoes it: Forward followed by Backward is the identity.\n- (b) Compare the two parity matrices in the Boolean View, and answer the question below.",
   "done": "“Backward” undoes “Forward” with at most three CNOTs, and the question is answered.",
-  "book": "textbook/pqs04.html#ex-S4-3",
+  "book": "textbook/pqs04.html#ex-4-3",
   "checks": [
    {
     "kind": "diagram",

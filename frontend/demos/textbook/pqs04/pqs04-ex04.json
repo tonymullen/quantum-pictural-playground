@@ -1,7 +1,7 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "S4.4 Two CNOTs cancel, by rewriting",
+ "name": "4.4 Two CNOTs cancel, by rewriting",
  "description": "Prove with the phase-free ZX rules that a CNOT followed by the same CNOT is the identity (PQS §4.2).",
  "summary": {
   "circuits": 1,
@@ -372,13 +372,13 @@
  },
  "exercise": {
   "id": "pqs04-ex04",
-  "chapter": "S4",
-  "number": "S4.4",
+  "chapter": "4",
+  "number": "4.4",
   "title": "Two CNOTs cancel, by rewriting",
   "level": 2,
   "statement": "The phase-free ZX-calculus (PQS §4.2, Figure 4.1) is enough to prove every equation between CNOT circuits (Theorem 4.2.14). Here is a small one: a CNOT is its own inverse ($E_{ij}^2 = 1$, Example 4.1.6).\n\n- (a) In the Proof Editor, the first step is the diagram of two CNOTs, one after the other, and the last is two plain wires. Fill in the steps between, each one rewrite: fuse spiders, disconnect a Z and an X spider joined by two wires (complementarity), remove identities, and multiply the numbers.\n",
   "done": "The proof is solved: every step checks, and each is one rule.",
-  "book": "textbook/pqs04.html#ex-S4-4",
+  "book": "textbook/pqs04.html#ex-4-4",
   "checks": [
    {
     "kind": "goal",

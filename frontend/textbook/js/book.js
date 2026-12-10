@@ -93,7 +93,7 @@ function buildNav() {
     const one = CHAPTERS.filter(ch => partOf(ch) === 1), two = CHAPTERS.filter(ch => partOf(ch) === 2);
     toc.start = one[0].n;
     toc.innerHTML = one.map(item).join('');
-    // Part II follows PQS's numbering (S4 is its Chapter 4): its own list, numbered by hand
+    // Part II has its own list, numbered by hand (PQS's numbers, which skip)
     if (two.length && !toc.nextElementSibling?.classList.contains('toc-part')) {
       const h = document.createElement('h3'); h.className = 'toc-part'; h.textContent = PARTS[2];
       const ul = document.createElement('ul'); ul.className = 'toc-chapters toc-part2';

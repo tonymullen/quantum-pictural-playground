@@ -48,7 +48,7 @@ const RAW = [
   ['app', 'app-splash', 'Welcome splash', 'The welcome splash over a new workbook'],
   ['app', 'app-demo-url', 'Demo links', '?demo=<id> opens a demo directly (shareable)'],
   ['app', 'wb-browser', 'Workbook Browser', '▤ Workbooks: Demos and My Workbooks, details, Open'],
-  ['app', 'wb-demos-tree', 'Demos tree', 'Read-only Demos folders: Textbook ▸ Chapter ▸ Demos / Exercises, Software tour'],
+  ['app', 'wb-demos-tree', 'Demos tree', 'Read-only Demos folders: Textbook ▸ Part ▸ Chapter ▸ Demos / Exercises, Software tour'],
   ['app', 'wb-my-workbooks', 'My Workbooks', 'Your saved workbooks (in the browser, or on the server signed in); rename, delete'],
   ['app', 'wb-keyboard', 'Workbook Browser keys', '↑/↓, Enter opens, Delete removes, double-click opens'],
 

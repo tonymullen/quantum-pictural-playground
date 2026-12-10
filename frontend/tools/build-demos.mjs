@@ -5,7 +5,7 @@
  *   node tools/build-demos.mjs
  *
  * Two collections, one Demos tree (demos/index.json lists both):
- *   Textbook ▸ Chapter N · … ▸ Demos | Exercises    tools/textbook/chNN.mjs → demos/textbook/chNN/
+ *   Textbook ▸ Part I · … ▸ Chapter N · … ▸ Demos | Exercises    tools/textbook/chNN.mjs → demos/textbook/chNN/
  *   Software tour                                   tools/demos/software.mjs → demos/software/
  *
  *   node tools/build-demos.mjs --only 7 --out /tmp/ch07   one chapter, into another folder
@@ -31,7 +31,7 @@ import { captureWorkbook, openWorkbookDocuments } from '../js/workbooks/Workbook
 import { DEMOS as SOFTWARE } from './demos/software.mjs';
 import { withQuestions } from './textbook/questions.mjs';
 import { gradeExercise, namesUsedBy } from '../js/core/ExerciseGrader.js';
-import { loadChapters, chapterKey, chapterPrefix, chapterDir } from './textbook/chapters.mjs';
+import { loadChapters, chapterNumber, chapterPrefix, chapterDir } from './textbook/chapters.mjs';
 import { PARTS } from '../textbook/js/chapters.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -97,8 +97,8 @@ const add = entry => {
 };
 
 for (const ch of CHAPTERS) {
-  const n = chapterKey(ch), dir = `textbook/${chapterDir(ch)}`, chapterFolder = `Chapter ${n} · ${ch.title}`;
-  const top = ch.part === 2 ? ['Textbook', PARTS[2], chapterFolder] : ['Textbook', chapterFolder];   // Part II has a folder of its own
+  const n = chapterNumber(ch), dir = `textbook/${chapterDir(ch)}`, chapterFolder = `Chapter ${n} · ${ch.title}`;
+  const top = ['Textbook', PARTS[ch.part || 1], chapterFolder];   // each Part has a folder of its own
   for (const demo of ch.demos) {
     add(build(demo, { file: `${dir}/${demo.id}.json`, folder: [...top, 'Demos'],
       book: `textbook/${ch.page}${demo.anchor ? '#' + demo.anchor : ''}` }));

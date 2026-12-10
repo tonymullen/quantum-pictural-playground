@@ -1,7 +1,7 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "S4.1 Reading a parity matrix",
+ "name": "4.1 Reading a parity matrix",
  "description": "Work out the parity matrix of a three-CNOT circuit by hand (PQS Exercise 4.1(a)), then check it in the Boolean View.",
  "summary": {
   "circuits": 1,
@@ -232,13 +232,13 @@
  },
  "exercise": {
   "id": "pqs04-ex01",
-  "chapter": "S4",
-  "number": "S4.1",
+  "chapter": "4",
+  "number": "4.1",
   "title": "Reading a parity matrix",
   "level": 1,
   "statement": "A CNOT circuit sends a basis state |x⟩ to |Ax⟩, where A is its **parity matrix**: row i says which inputs output i is the parity of (PQS Definition 4.1.2, Proposition 4.1.3). A CNOT from qubit i to qubit j is the identity matrix with one extra 1, $E_{ij}$ (Example 4.1.6), and a circuit’s parity matrix is the product of its gates’ — the last gate on the left.\n\n- (a) The circuit **Three CNOTs** has a CNOT from q0 to q1, then from q2 to q0, then from q1 to q2. Work out its parity matrix by hand: follow the parities x₀, x₁, x₂ along the wires.\n- (b) Answer the question below, then check your answer in the Boolean View (open it from any panel’s editor menu).",
   "done": "The question is answered.",
-  "book": "textbook/pqs04.html#ex-S4-1",
+  "book": "textbook/pqs04.html#ex-4-1",
   "checks": [
    {
     "kind": "choice",

@@ -5,7 +5,6 @@
  *
  * A chapter module's default export: { number, title, page, demos, exercises },
  * and for Part II also
- *   label   'S4' (how the book names it: PQS Chapter 4)
  *   prefix  'pqs' (its workbooks' ids: pqs04-ex01, …; Part I's are pqpNN-…)
  *   part    2
  *   order   where it comes in the book, after Part I (for sorting)
@@ -29,8 +28,14 @@ export async function loadChapters(want = () => true) {
   return out;
 }
 
-/** How a chapter is named and numbered: '6', 'S4'. */
-export const chapterKey = ch => ch.label || String(ch.number);
+/**
+ * A chapter's key, unique across both Parts, for --only and the coverage
+ * report: '6', and 'S4' for Part II's Chapter 4. The book itself just says
+ * Chapter 4 (chapterNumber); the Part tells them apart.
+ */
+export const chapterKey = ch => (ch.part === 2 ? 'S' : '') + ch.number;
+/** How the book numbers it: '6', '4'. */
+export const chapterNumber = ch => String(ch.number);
 /** Its workbooks' id prefix: pqp06, pqs04. */
 export const chapterPrefix = ch => `${ch.prefix || 'pqp'}${pad(ch.number)}`;
 /** Its folder in demos/textbook/: ch06, pqs04. */

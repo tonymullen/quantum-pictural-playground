@@ -1,5 +1,5 @@
 /**
- * Chapter S4 — CNOT circuits and parity matrices (Picturing Quantum Software
+ * Chapter 4 — CNOT circuits and parity matrices (Picturing Quantum Software
  * ch. 4): Part II's first chapter, its demos and exercise starters.
  *
  * Text: textbook/pqs04.html. PQS numbers are checked against its HTML edition,
@@ -13,7 +13,7 @@
  * the row operations give E_k⋯E₁ A = 1), so its CNOTs, in the order returned,
  * make A⁻¹. Computed here (BooleanCircuit.js, y = A x, row operations) they are
  * reversed to make A. The book's box "Which way round the gates go" says so;
- * Exercise S4.2 checks the circuit against Given exactly.
+ * Exercise 4.2 checks the circuit against Given exactly.
  */
 import { add, NT, circuit, goalProof, rewriteProof, leaf, split, withExercise, derivedDiagram } from '../demo-kit.mjs';
 import CircuitDocument from '../../js/editors/CircuitEditor/CircuitDocument.js';
@@ -51,7 +51,7 @@ const matText = A => A.map(r => `(${r.join(' ')})`).join(' ');
 demos.push({
   id: 'pqs04-tour',
   anchor: 'playground',
-  name: 'S4.0 Parity matrices',
+  name: '4.0 Parity matrices',
   description: 'PQS §4.1: a CNOT circuit sends each basis state to one basis state, |x⟩ ↦ |Ax⟩, with A a parity matrix over 𝔽₂ '
     + '(Prop. 4.1.3). The Boolean View writes A out, with each output as the parity of some inputs; the Numbers Editor '
     + 'shows the same circuit as its 8 × 8 matrix, a permutation of the basis states (PQS Remark 4.1.5: two matrices '
@@ -69,7 +69,7 @@ demos.push({
 demos.push({
   id: 'pqs04-phasefree',
   anchor: 'sec-4-2',
-  name: 'S4.1 Strong complementarity',
+  name: '4.1 Strong complementarity',
   description: 'PQS §4.2 and Figure 4.1: the phase-free ZX-calculus has spider fusion and strong complementarity (sc). '
     + 'A CNOT is a Z spider joined to an X spider by one wire; (sc) turns them into a complete bipartite graph, an X '
     + 'spider for each of the Z spider’s other legs and a Z spider for each of the X spider’s. The Rule Reference '
@@ -88,10 +88,10 @@ demos.push({
 demos.push({
   id: 'pqs04-line',
   anchor: 'sec-4-4',
-  name: 'S4.2 CNOTs on a line',
+  name: '4.2 CNOTs on a line',
   description: 'PQS §4.4: on hardware where qubit 0 can only talk to qubit 1, and qubit 1 to qubit 2, a CNOT from q0 to q2 '
     + 'has to be built from CNOTs between neighbours. Swap insertion (PQS (4.20)) does it with seven: swap q1 and q2 '
-    + '(three CNOTs), a CNOT from q0 to q1, and swap back. The two Boolean Views show the same parity matrix. Exercise S4.5 '
+    + '(three CNOTs), a CNOT from q0 to q1, and swap back. The two Boolean Views show the same parity matrix. Exercise 4.5 '
     + 'asks for a cheaper way.',
   features: ['boolean-view', 'boolean-parity', 'circuit-control', 'gate-x', 'circuit-place-gates'],
   build() {
@@ -105,7 +105,7 @@ demos.push({
 
 /* ---------------- Exercises ---------------- */
 
-// S4.1: three CNOTs, read off by hand
+// 4.1: three CNOTs, read off by hand
 const READ = [[0, 1], [2, 0], [1, 2]];
 exercises.push({
   title: 'Reading a parity matrix',
@@ -144,7 +144,7 @@ exercises.push({
   },
 });
 
-// S4.2: a long circuit, synthesised again by Algorithm 1
+// 4.2: a long circuit, synthesised again by Algorithm 1
 const GIVEN = [[1, 2], [1, 0], [2, 0], [0, 1], [1, 0], [0, 1], [2, 1]];
 const GIVEN_A = (() => { const c = new CircuitDocument('g', 3); c._edit(() => { c.columns = cnots(GIVEN).reduce((cols, [t, q, gate]) => { while (cols.length <= t) cols.push(Array(3).fill(null)); cols[t][q] = { gate }; return cols; }, []); }); return analyse(c).affine.A; })();
 const GIVEN_SYNTH = algorithm1(GIVEN_A).length;
@@ -174,7 +174,7 @@ exercises.push({
       ],
       answer: 0,
       explain: 'E_ij E_ij = 1 (PQS Example 4.1.6), so a product of them is invertible: undo the gates in reverse order.',
-      why: [null, 'The parity matrix of Three CNOTs (Exercise S4.1) is not symmetric.', 'A swap’s parity matrix has 0s on its diagonal (Part I, Exercise 9.9).', 'Then every CNOT circuit would do nothing.'] },
+      why: [null, 'The parity matrix of Three CNOTs (Exercise 4.1) is not symmetric.', 'A swap’s parity matrix has 0s on its diagonal (Part I, Exercise 9.9).', 'Then every CNOT circuit would do nothing.'] },
   ],
   ungraded: ['(b) running Algorithm 1 by hand'],
   build() {
@@ -185,7 +185,7 @@ exercises.push({
   },
 });
 
-// S4.3: undo a CNOT circuit; its inverse is not its transpose
+// 4.3: undo a CNOT circuit; its inverse is not its transpose
 exercises.push({
   title: 'Undoing a CNOT circuit',
   level: 1,
@@ -193,7 +193,7 @@ exercises.push({
   statement: 'For a unitary, the inverse is the adjoint: transpose and conjugate. A parity matrix is different: its inverse '
     + 'need not be its transpose (PQS Remark 4.1.5). Each CNOT is its own inverse (Example 4.1.6), so a CNOT circuit is '
     + 'undone by its own gates in reverse order.\n\n'
-    + '- (a) The circuit **Forward** is the circuit of Exercise S4.1. In **Backward**, build a circuit of at most three '
+    + '- (a) The circuit **Forward** is the circuit of Exercise 4.1. In **Backward**, build a circuit of at most three '
     + 'CNOTs that undoes it: Forward followed by Backward is the identity.\n'
     + '- (b) Compare the two parity matrices in the Boolean View, and answer the question below.',
   done: '“Backward” undoes “Forward” with at most three CNOTs, and the question is answered.',
@@ -218,7 +218,7 @@ exercises.push({
   },
 });
 
-// S4.4: two CNOTs cancel, by the phase-free rules
+// 4.4: two CNOTs cancel, by the phase-free rules
 exercises.push({
   title: 'Two CNOTs cancel, by rewriting',
   level: 2,
@@ -243,13 +243,13 @@ exercises.push({
   },
 });
 
-// S4.5: a CNOT across a line of three, from CNOTs between neighbours
+// 4.5: a CNOT across a line of three, from CNOTs between neighbours
 exercises.push({
   title: 'A CNOT across a line',
   level: 3,
   summary: 'Build a CNOT from q0 to q2 out of CNOTs between neighbouring qubits only, with four of them (PQS §4.4).',
   statement: 'On a line of three qubits, q0 can talk only to q1, and q1 only to q0 and q2 (PQS §4.4). Swap insertion '
-    + 'makes a CNOT from q0 to q2 with seven neighbouring CNOTs (demo S4.2). PQS shows a cheaper way, by thinking of '
+    + 'makes a CNOT from q0 to q2 with seven neighbouring CNOTs (demo 4.2). PQS shows a cheaper way, by thinking of '
     + 'what each CNOT does to the parities (§4.4, (4.21)–(4.23)).\n\n'
     + '- (a) In the circuit **On a line**, build a CNOT from q0 to q2 using only CNOTs between neighbours (q0–q1 and '
     + 'q1–q2), at most four of them. Every step may act on two neighbouring qubits only.\n',
@@ -269,7 +269,6 @@ exercises.push({
 
 export default {
   number: 4,
-  label: 'S4',
   prefix: 'pqs',
   part: 2,
   order: 14,

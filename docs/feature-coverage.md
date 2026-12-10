@@ -17,7 +17,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | App bar, workbooks and sharing | **Log in** (`app-login`): Log in / Log out; signed in, workbooks are kept on the server |  |
 | App bar, workbooks and sharing | **Welcome splash** (`app-splash`): The welcome splash over a new workbook |  |
 | App bar, workbooks and sharing | **Demo links** (`app-demo-url`): ?demo=<id> opens a demo directly (shareable) |  |
-| App bar, workbooks and sharing | **Demos tree** (`wb-demos-tree`): Read-only Demos folders: Textbook ▸ Chapter ▸ Demos / Exercises, Software tour |  |
+| App bar, workbooks and sharing | **Demos tree** (`wb-demos-tree`): Read-only Demos folders: Textbook ▸ Part ▸ Chapter ▸ Demos / Exercises, Software tour |  |
 | App bar, workbooks and sharing | **My Workbooks** (`wb-my-workbooks`): Your saved workbooks (in the browser, or on the server signed in); rename, delete |  |
 | App bar, workbooks and sharing | **Workbook Browser keys** (`wb-keyboard`): ↑/↓, Enter opens, Delete removes, double-click opens |  |
 | Panels and workspaces | **Close a panel** (`panel-close`): ✕ closes a panel (a visiting one goes back to what it covered) |  |
@@ -302,7 +302,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Rule: π-copy** (`rule-picopy`) | Ch 9 | 9, 10 | 3: Ex 9.6 Pushing a NOT through a CNOT; 10.3 The laws (demo); Ex 10.6 Find the mistake |
 | **Rule: copy state** (`rule-copy`) | Ch 6 | 6, 9 | 2: 6.4 Dilations, proved, and of any strength (demo); 9.5 The ZX-calculus (demo) |
 | **Rule: disconnect (complementarity)** (`rule-hopf`) | Ch 9 | 9, 10, 11, S4 | 7: 9.2 Complementarity and the CNOT (demo); Ex 9.5 CNOT twice is nothing; Ex 9.9 Three CNOTs make a swap; 10.3 The laws (demo); … |
-| **Rule: strong complementarity (bialgebra)** (`rule-bialgebra`) | Ch 9 | 9, S4 | 3: 9.4 Strong complementarity (demo); Ex 9.9 Three CNOTs make a swap; S4.1 Strong complementarity (demo) |
+| **Rule: strong complementarity (bialgebra)** (`rule-bialgebra`) | Ch 9 | 9, S4 | 3: 9.4 Strong complementarity (demo); Ex 9.9 Three CNOTs make a swap; 4.1 Strong complementarity (demo) |
 | **Rule: Euler decomposition of H** (`rule-euler`) | — | — |  |
 | **Rule: fuse ⏚ into a spider** (`rule-discard-leg`) | Ch 8 | 8 | 1: 8.3 Measuring, encoding and decoherence as spiders (demo) |
 | **Rule: ⏚ as a sum over a basis** (`rule-discard-sum`) | Ch 6 | 6 | 1: 6.4 Dilations, proved, and of any strength (demo) |
@@ -355,11 +355,11 @@ These need other materials: the software tour, a help page or a short video, or 
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Boolean View** (`boolean-view`) | Ch S4 | S4 | 6: S4.0 Parity matrices (demo); S4.2 CNOTs on a line (demo); Ex S4.1 Reading a parity matrix; Ex S4.2 Synthesise it again; … |
-| **Parity matrix** (`boolean-parity`) | Ch S4 | S4 | 6: S4.0 Parity matrices (demo); S4.2 CNOTs on a line (demo); Ex S4.1 Reading a parity matrix; Ex S4.2 Synthesise it again; … |
+| **Boolean View** (`boolean-view`) | Ch S4 | S4 | 6: 4.0 Parity matrices (demo); 4.2 CNOTs on a line (demo); Ex S4.1 Reading a parity matrix; Ex S4.2 Synthesise it again; … |
+| **Parity matrix** (`boolean-parity`) | Ch S4 | S4 | 6: 4.0 Parity matrices (demo); 4.2 CNOTs on a line (demo); Ex S4.1 Reading a parity matrix; Ex S4.2 Synthesise it again; … |
 | **Phase polynomial** (`boolean-phase-polynomial`) | — | — |  |
-| **Truth table** (`boolean-truth-table`) | Ch S4 | S4 | 1: S4.0 Parity matrices (demo) |
-| **Synthesise as CNOTs** (`boolean-synthesise`) | Ch S4 | S4 | 1: S4.0 Parity matrices (demo) |
+| **Truth table** (`boolean-truth-table`) | Ch S4 | S4 | 1: 4.0 Parity matrices (demo) |
+| **Synthesise as CNOTs** (`boolean-synthesise`) | Ch S4 | S4 | 1: 4.0 Parity matrices (demo) |
 
 ### Optimiser
 
