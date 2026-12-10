@@ -1982,6 +1982,18 @@ log('\n=== M1h: Stabiliser View — tableaux and stabiliser states (PQS ch. 6) =
   assert(Stab.pauliText(Stab.parsePauli('-iZY', 2)) === '−iZY' && Stab.pauliText(Stab.parsePauli('Y', 1)) === '+Y', 'Pauli strings read and write back, phases and Y included');
   assert(Stab.pauliText(Stab.parsePauli('IZXZ', 4)) === '+IZXZ' && Stab.pauliText(Stab.parsePauli('-IY', 2)) === '−IY' && Stab.pauliText(Stab.parsePauli('iIY', 2)) === '+iIY',
     'a Pauli string starting with I reads the I as a letter (not the phase i)');
+  // bit strings and symplectic matrices (PQS §6.4.3–6.4.4)
+  assert(Stab.bitText(Stab.parsePauli('X', 1)) === '(0|1)+' && Stab.bitText(Stab.parsePauli('Y', 1)) === '(1|1)+' && Stab.bitText(Stab.parsePauli('Z', 1)) === '(1|0)+', 'X, Y, Z as bit strings: (0|1), (1|1), (1|0), as PQS (6.19)');
+  assert(Stab.bitText(Stab.parsePauli('YX', 2)) === '(10|11)+' && Stab.bitText(Stab.parsePauli('-iZY', 2)) === '(11|01)−i', 'Y ⊗ X is (10|11), as in PQS after (6.23); a sign stays in front');
+  const cnotTab = Stab.tableauOf({ nQubits: 2, columns: [[{ gate: 'ctrl' }, { gate: 'X' }]] });
+  const SC = Stab.symplecticOf(cnotTab);
+  assert(JSON.stringify(SC) === '[[1,1,0,0],[0,1,0,0],[0,0,1,0],[0,0,1,1]]' && Stab.isSymplectic(SC), 'Ŝ(CNOT) is PQS’s matrix after (6.23), and it is symplectic');
+  const mulBits = (M, v) => M.map(r => r.reduce((s, b, j) => s ^ (b & v[j]), 0));
+  const yx = Stab.parsePauli('YX', 2), img = Stab.push(cnotTab, yx);
+  assert(JSON.stringify(mulBits(SC, [...yx.z, ...yx.x])) === JSON.stringify([...img.z, ...img.x]) && JSON.stringify([...img.z, ...img.x]) === '[1,0,1,0]', 'Ŝ(CNOT) times S(Y ⊗ X) is S(CNOT (Y ⊗ X) CNOT) = (1, 0, 1, 0), as PQS computes');
+  const cliff = Stab.tableauOf({ nQubits: 3, columns: [[{ gate: 'H' }, { gate: 'S' }, null], [{ gate: 'ctrl' }, null, { gate: 'X' }], [null, { gate: 'ctrl' }, { gate: 'Z' }], [{ gate: 'swap' }, { gate: 'swap' }, { gate: 'H' }]] });
+  assert(Stab.isSymplectic(Stab.symplecticOf(cliff)), 'A three-qubit Clifford circuit’s matrix is symplectic');
+  assert(!Stab.isSymplectic([[1, 1, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]]), 'CNOT on both halves the same way round is not symplectic');
   assert(/not a Clifford gate/.test(Stab.tableauOf({ nQubits: 1, columns: [[{ gate: 'T' }]] }).why), 'T is not Clifford, and is named');
   assert(/open input/.test(Stab.stabilisersOf({ nQubits: 1, inputs: ['open'], columns: [] }).why), 'An open input: a map, not a state');
 }

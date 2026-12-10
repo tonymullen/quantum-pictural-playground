@@ -1,0 +1,132 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.4 Bit strings and a symplectic matrix",
+ "description": "PQS §6.4.3–6.4.4: a Pauli string as a bit string (z⃗ | x⃗), Z bits first, and a Clifford as a 2n × 2n matrix of bits. The Stabiliser View’s As bit strings section is open: the CNOT’s matrix Ŝ(CNOT), as PQS writes it after (6.23), a check that it is symplectic, and Y ⊗ X = (10|11) pushed through it to (10|10), which is Y ⊗ I.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-325",
+   "data": {
+    "name": "CNOT",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2118",
+   "data": {
+    "name": "CNOT · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-325",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9813",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9814",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9815",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         1.4142135623730951,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-6970",
+      "fromNodeId": "node-9813",
+      "fromPort": 1,
+      "toNodeId": "node-9814",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.45,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-325"
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Stabiliser View",
+    "state": {
+     "docId": "circ-325",
+     "pauli": "YX",
+     "bits": true
+    }
+   }
+  ]
+ }
+}

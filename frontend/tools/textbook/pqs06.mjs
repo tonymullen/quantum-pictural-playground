@@ -14,7 +14,8 @@
  * tableau as X_q ↦ U X_q U†, Z_q ↦ U Z_q U† (PQS (6.17) writes the same
  * information as columns, with a row of signs). Its values agree with PQS:
  * the CNOT's tableau (6.17), the Paulis' (6.18), S X S† = Y, and CNOT (X ⊗ Y)
- * CNOT† = Y ⊗ Z (§6.4.2).
+ * CNOT† = Y ⊗ Z (§6.4.2). Bit strings follow PQS (6.19)–(6.20), Z bits first, and
+ * Ŝ(U)'s columns are the images of Z_q then X_q, as for Ŝ(CNOT) after (6.23).
  *
  * A stabiliser state, and a Clifford, are fixed by their Paulis only up to a
  * global phase (Cor. 6.3.1, Prop. 6.4.3), so the circuits built in
@@ -111,6 +112,20 @@ demos.push({
   build() {
     const c = circuit('X, Z and Y', 3, [[0, 0, 'X'], [0, 1, 'Z'], [0, 2, 'Y']], open(3));
     return split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id }));
+  },
+});
+
+demos.push({
+  id: 'pqs06-bits',
+  anchor: 'sec-6-4-bits',
+  name: '6.4 Bit strings and a symplectic matrix',
+  description: 'PQS §6.4.3–6.4.4: a Pauli string as a bit string (z⃗ | x⃗), Z bits first, and a Clifford as a 2n × 2n matrix of bits. '
+    + 'The Stabiliser View’s As bit strings section is open: the CNOT’s matrix Ŝ(CNOT), as PQS writes it after (6.23), a check that it is '
+    + 'symplectic, and Y ⊗ X = (10|11) pushed through it to (10|10), which is Y ⊗ I.',
+  features: ['stabiliser-view', 'stabiliser-bits', 'stabiliser-push', 'circuit-control'],
+  build() {
+    const c = circuit('CNOT', 2, cx(0, 0, 1), open(2));
+    return split('horizontal', 0.45, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id, pauli: 'YX', bits: true }));
   },
 });
 
@@ -347,6 +362,53 @@ exercises.push({
     return withExercise(split('vertical', 0.5,
       split('horizontal', 0.55, leaf('Circuit Editor', { docId: y.id }), leaf('Stabiliser View', { docId: y.id })),
       leaf('Stabiliser View', { docId: g.id })));
+  },
+});
+
+// 6.7: bit strings and symplectic matrices
+exercises.push({
+  title: 'Cliffords as matrices of bits',
+  level: 2,
+  summary: 'Write Pauli strings as bit strings and single-qubit Cliffords as symplectic matrices, and see what the matrices forget (PQS §6.4.3–6.4.4, Prop. 6.4.7).',
+  statement: 'PQS writes a Pauli string as a bit string (z⃗ | x⃗), with the Z bits first and the X bits second, so X = (0|1), Y = (1|1) '
+    + 'and Z = (1|0) (PQS (6.19), (6.20)). A Clifford U then becomes a matrix of bits Ŝ(U), whose columns are the bit strings of '
+    + 'where it sends each $Z_q$ and then each $X_q$ (§6.4.4). The Stabiliser View shows both under As bit strings.\n\n'
+    + '- (a) Work out the bit string of X ⊗ Y by hand, and answer the first question below.\n'
+    + '- (b) The circuit **U** is a single H. Work out Ŝ(H) and Ŝ(S) by hand, then check them by changing the gate in **U** '
+    + 'and opening As bit strings, and answer the second question.\n'
+    + '- (c) Answer the third question.',
+  done: 'The three questions are answered.',
+  features: ['stabiliser-view', 'stabiliser-bits', 'stabiliser-tableau', 'gate-h', 'gate-s', 'exercise-choice'],
+  checks: [
+    { kind: 'choice', id: 'bits', label: '(a) X ⊗ Y as a bit string',
+      question: 'What is the bit string of X ⊗ Y?',
+      options: ['(01|11)', '(11|01)', '(10|11)', '(01|10)'],
+      answer: 0,
+      explain: 'The Z bits mark where there is a Z or a Y: only q1. The X bits mark where there is an X or a Y: both qubits. So (01|11).',
+      why: [null, 'That has the two halves the wrong way round: PQS puts the Z bits first.', 'That is Y ⊗ X.', 'A Y has both a Z bit and an X bit.'] },
+    { kind: 'choice', id: 'hs', label: '(b) Ŝ(H) and Ŝ(S)',
+      question: 'Writing each matrix row by row, which pair is Ŝ(H) and Ŝ(S)?',
+      options: ['Ŝ(H) = (0 1 / 1 0), Ŝ(S) = (1 1 / 0 1)', 'Ŝ(H) = (0 1 / 1 0), Ŝ(S) = (1 0 / 1 1)', 'Ŝ(H) = (1 1 / 0 1), Ŝ(S) = (0 1 / 1 0)', 'Ŝ(H) = (1 0 / 0 1), Ŝ(S) = (1 1 / 0 1)'],
+      answer: 0,
+      explain: 'H sends Z to X = (0|1) and X to Z = (1|0), so its columns are (0, 1) and (1, 0). S sends Z to Z = (1|0) and X to Y = (1|1), so its columns are (1, 0) and (1, 1), which makes the rows (1 1) and (0 1).',
+      why: [null, 'The columns are the images: S sends X to Y = (1|1), so the second column is (1, 1).', 'Those are the right matrices for the wrong gates.', 'H swaps Z and X, so its matrix swaps the two bits.'] },
+    { kind: 'choice', id: 'forget', label: '(c) What the matrix forgets',
+      question: 'Ŝ(Z) is the identity matrix, the same as Ŝ of the identity gate. Why?',
+      options: [
+        'Ŝ ignores signs: Z sends X to −X, which has the same bits as X, and every Pauli string gives the identity matrix (PQS Prop. 6.4.7)',
+        'The Z gate is the identity gate',
+        'Ŝ only looks at the X bits',
+        'Ŝ(Z) is not a symplectic matrix, so it is set to the identity',
+      ],
+      answer: 0,
+      explain: 'Conjugating by a Pauli string only changes signs, and bit strings do not record signs. So Ŝ(U) = Ŝ(V) exactly when U is V times a Pauli string and a global phase. The signs come back in the tableau (§6.4.5).',
+      why: [null, 'Z sends |1⟩ to −|1⟩, so it is not the identity.', 'Both halves count: H swaps them.', 'The identity matrix is symplectic.'] },
+  ],
+  ungraded: ['(a) and (b) the working by hand'],
+  build() {
+    const c = circuit('U', 1, [[0, 0, 'H']], open(1));
+    c._undoStack = [];
+    return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
   },
 });
 

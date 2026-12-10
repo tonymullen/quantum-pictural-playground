@@ -1,0 +1,172 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.7 Cliffords as matrices of bits",
+ "description": "Write Pauli strings as bit strings and single-qubit Cliffords as symplectic matrices, and see what the matrices forget (PQS §6.4.3–6.4.4, Prop. 6.4.7).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-339",
+   "data": {
+    "name": "U",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2138",
+   "data": {
+    "name": "U · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-339",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-9909",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-339"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Stabiliser View",
+      "state": {
+       "docId": "circ-339"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex07",
+  "chapter": "6",
+  "number": "6.7",
+  "title": "Cliffords as matrices of bits",
+  "level": 2,
+  "statement": "PQS writes a Pauli string as a bit string (z⃗ | x⃗), with the Z bits first and the X bits second, so X = (0|1), Y = (1|1) and Z = (1|0) (PQS (6.19), (6.20)). A Clifford U then becomes a matrix of bits Ŝ(U), whose columns are the bit strings of where it sends each $Z_q$ and then each $X_q$ (§6.4.4). The Stabiliser View shows both under As bit strings.\n\n- (a) Work out the bit string of X ⊗ Y by hand, and answer the first question below.\n- (b) The circuit **U** is a single H. Work out Ŝ(H) and Ŝ(S) by hand, then check them by changing the gate in **U** and opening As bit strings, and answer the second question.\n- (c) Answer the third question.",
+  "done": "The three questions are answered.",
+  "book": "textbook/pqs06.html#ex-6-7",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "bits",
+    "label": "(a) X ⊗ Y as a bit string",
+    "question": "What is the bit string of X ⊗ Y?",
+    "options": [
+     "(01|11)",
+     "(11|01)",
+     "(10|11)",
+     "(01|10)"
+    ],
+    "answer": 0,
+    "explain": "The Z bits mark where there is a Z or a Y: only q1. The X bits mark where there is an X or a Y: both qubits. So (01|11).",
+    "why": [
+     null,
+     "That has the two halves the wrong way round: PQS puts the Z bits first.",
+     "That is Y ⊗ X.",
+     "A Y has both a Z bit and an X bit."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "hs",
+    "label": "(b) Ŝ(H) and Ŝ(S)",
+    "question": "Writing each matrix row by row, which pair is Ŝ(H) and Ŝ(S)?",
+    "options": [
+     "Ŝ(H) = (0 1 / 1 0), Ŝ(S) = (1 1 / 0 1)",
+     "Ŝ(H) = (0 1 / 1 0), Ŝ(S) = (1 0 / 1 1)",
+     "Ŝ(H) = (1 1 / 0 1), Ŝ(S) = (0 1 / 1 0)",
+     "Ŝ(H) = (1 0 / 0 1), Ŝ(S) = (1 1 / 0 1)"
+    ],
+    "answer": 0,
+    "explain": "H sends Z to X = (0|1) and X to Z = (1|0), so its columns are (0, 1) and (1, 0). S sends Z to Z = (1|0) and X to Y = (1|1), so its columns are (1, 0) and (1, 1), which makes the rows (1 1) and (0 1).",
+    "why": [
+     null,
+     "The columns are the images: S sends X to Y = (1|1), so the second column is (1, 1).",
+     "Those are the right matrices for the wrong gates.",
+     "H swaps Z and X, so its matrix swaps the two bits."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "forget",
+    "label": "(c) What the matrix forgets",
+    "question": "Ŝ(Z) is the identity matrix, the same as Ŝ of the identity gate. Why?",
+    "options": [
+     "Ŝ ignores signs: Z sends X to −X, which has the same bits as X, and every Pauli string gives the identity matrix (PQS Prop. 6.4.7)",
+     "The Z gate is the identity gate",
+     "Ŝ only looks at the X bits",
+     "Ŝ(Z) is not a symplectic matrix, so it is set to the identity"
+    ],
+    "answer": 0,
+    "explain": "Conjugating by a Pauli string only changes signs, and bit strings do not record signs. So Ŝ(U) = Ŝ(V) exactly when U is V times a Pauli string and a global phase. The signs come back in the tableau (§6.4.5).",
+    "why": [
+     null,
+     "Z sends |1⟩ to −|1⟩, so it is not the identity.",
+     "Both halves count: H swaps them.",
+     "The identity matrix is symplectic."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(a) and (b) the working by hand"
+  ]
+ }
+}

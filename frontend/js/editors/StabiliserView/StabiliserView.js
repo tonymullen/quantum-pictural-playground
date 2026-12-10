@@ -7,12 +7,14 @@
  *     state it makes, as the tableau gives them and row-reduced (PQS §6.1, §6.3)
  *   · otherwise: its tableau, where it sends each X_q and Z_q, U X_q U† and
  *     U Z_q U† (PQS §6.4); and a Pauli string pushed through it, U P U†
+ *   · folded away, “As bit strings”: Paulis as PQS's (z⃗ | x⃗) and the circuit
+ *     as its symplectic matrix over 𝔽₂, checked to be symplectic (PQS §6.4.3–6.4.4)
  * A gate that is not Clifford (T, a rotation, a Toffoli, a measurement) is named.
  */
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subCircuit } from '../CircuitEditor/CircuitDocument.js';
-import { tableauOf, stabilisersOf, push, parsePauli, pauliText } from '../../core/Stabiliser.js';
+import { tableauOf, stabilisersOf, push, parsePauli, pauliText, bitText, symplecticOf, isSymplectic } from '../../core/Stabiliser.js';
 
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
 const sub = k => String(k).split('').map(d => SUBS[d]).join('');
@@ -43,6 +45,7 @@ export default class StabiliserView {
     this.bodyEl = el('div', 'stabiliser-body');
     this.el.append(bar, this.bodyEl);
     this.pauli = st.pauli || '';
+    this.bitsOpen = !!st.bits;
 
     this._onStore = () => this._refreshSelect();
     DocumentStore.onListChange(this._onStore);
@@ -60,7 +63,7 @@ export default class StabiliserView {
     this._link(start ? start.id : null);
   }
 
-  getState() { return { docId: this.doc ? this.doc.id : null, pauli: this.pauli }; }
+  getState() { return { docId: this.doc ? this.doc.id : null, pauli: this.pauli, ...(this.bitsOpen ? { bits: true } : {}) }; }
 
   _refreshSelect() { fillDocSelect(this.selectEl, this.doc ? this.doc.id : '', { kinds: ['circuit'] }); }
 
@@ -98,6 +101,10 @@ export default class StabiliserView {
       this._section('Row-reduced', 'the same group, by Gaussian elimination: X parts first, then Z');
       this._paulis(st.reduced.map(pauliText));
       this.bodyEl.appendChild(order);
+      const box = this._bits('PQS §6.4.3 · each generator as (z | x) with its sign: Z bits first, then X bits; a Y has both');
+      const d = el('div', 'stabiliser-paulis');
+      for (const P of st.generators) { const r = el('div', 'mono'); r.textContent = `${pauliText(P).padEnd(tab.n + 3)}  ${bitText(P)}`; d.appendChild(r); }
+      box.appendChild(d);
       return;
     }
 
@@ -127,7 +134,41 @@ export default class StabiliserView {
     };
     input.addEventListener('input', show);
     row.append(input, outEl); this.bodyEl.appendChild(row);
-    show();
+
+    // the same, as bit strings and a symplectic matrix (folded away)
+    const box = this._bits('PQS §6.4.3–6.4.4 · Paulis as (z | x), Z bits first; the circuit as a matrix of bits');
+    const M = symplecticOf(tab);
+    const labels = [...qubits.map(q => `Z${sub(q)}`), ...qubits.map(q => `X${sub(q)}`)];
+    const mt = el('table', 'stabiliser-table stabiliser-matrix');
+    const hr = el('tr'); hr.appendChild(el('th', '', 'Ŝ(U)'));
+    for (const l of labels) hr.appendChild(el('th', 'col', l));
+    mt.appendChild(hr);
+    M.forEach((r, i) => { const tr = el('tr'); tr.appendChild(el('th', '', `${i < tab.n ? 'z' : 'x'}${sub(qubits[i % tab.n])}`)); for (const b of r) tr.appendChild(el('td', b ? 'mono one' : 'mono zero', String(b))); mt.appendChild(tr); });
+    const mw = el('div', 'stabiliser-scroll'); mw.appendChild(mt); box.appendChild(mw);
+    const sym = isSymplectic(M);
+    box.appendChild(el('div', 'stabiliser-dim', `Column Z${sub(qubits[0])} is the bit string of where Z${sub(qubits[0])} goes, and so on. `
+      + (sym ? 'It is symplectic, Mᵀ Ω M = Ω (PQS Def. 6.4.6): it keeps which Paulis commute. It forgets the signs, so it knows the circuit only up to a Pauli (Prop. 6.4.7).'
+        : 'It is not symplectic, which should not happen for a Clifford circuit.')));
+    const bitsEl = el('div', 'mono stabiliser-bitpush');
+    box.appendChild(bitsEl);
+    const showBits = () => {
+      const P = input.value.trim() && parsePauli(input.value.replace(/−/g, '-'), tab.n);
+      bitsEl.textContent = P ? `${bitText(P)} ↦ ${bitText(push(tab, P))}` : '';
+    };
+    input.addEventListener('input', showBits);
+    show(); showBits();
+  }
+
+  /** A folded section, “As bit strings” (remembered with the workbook); its body. */
+  _bits(note) {
+    const det = el('details', 'stabiliser-bits');
+    det.open = this.bitsOpen;
+    det.addEventListener('toggle', () => { this.bitsOpen = det.open; });
+    const sum = el('summary', 'stabiliser-section');
+    sum.append(el('span', '', 'As bit strings'), el('span', 'stabiliser-dim', note));
+    det.appendChild(sum);
+    this.bodyEl.appendChild(det);
+    return det;
   }
 
   _note(text) { this.bodyEl.appendChild(el('div', 'stabiliser-note', text)); }

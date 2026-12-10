@@ -3985,6 +3985,25 @@
    "book": "textbook/pqs06.html#sec-6-4"
   },
   {
+   "id": "pqs06-bits",
+   "name": "6.4 Bit strings and a symplectic matrix",
+   "description": "PQS §6.4.3–6.4.4: a Pauli string as a bit string (z⃗ | x⃗), Z bits first, and a Clifford as a 2n × 2n matrix of bits. The Stabiliser View’s As bit strings section is open: the CNOT’s matrix Ŝ(CNOT), as PQS writes it after (6.23), a check that it is symplectic, and Y ⊗ X = (10|11) pushed through it to (10|10), which is Y ⊗ I.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Demos"
+   ],
+   "file": "textbook/pqs06/pqs06-bits.json",
+   "book": "textbook/pqs06.html#sec-6-4-bits"
+  },
+  {
    "id": "pqs06-ex01",
    "name": "6.1 Reading off stabilisers",
    "description": "Find the two Pauli strings that stabilise (|01⟩ + |10⟩)/√2, and see why no stabiliser group contains −I (PQS Def. 6.1.1, Prop. 6.1.8).",
@@ -4119,6 +4138,243 @@
    "book": "textbook/pqs06.html#ex-6-6",
    "exercise": {
     "number": "6.6",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs06-ex07",
+   "name": "6.7 Cliffords as matrices of bits",
+   "description": "Write Pauli strings as bit strings and single-qubit Cliffords as symplectic matrices, and see what the matrices forget (PQS §6.4.3–6.4.4, Prop. 6.4.7).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 6 · Stabiliser theory",
+    "Exercises"
+   ],
+   "file": "textbook/pqs06/pqs06-ex07.json",
+   "book": "textbook/pqs06.html#ex-6-7",
+   "exercise": {
+    "number": "6.7",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs07-tour",
+   "name": "7.0 Phase polynomials and the Optimiser",
+   "description": "PQS §7.1.1: a circuit of CNOTs and Z-phase gates sends each basis state |x⟩ to e^{iφ(x)}|Ax⟩. Here it is PQS’s circuit (7.4), with every phase a T. The Boolean View reads off its parity matrix A and its phase polynomial φ, a sum of phases on parities of the inputs. Two of the four T gates sit on the same parity, x₁ ⊕ x₂, so they fold into one π/2. The Optimiser, below, simplifies the circuit as a ZX-diagram and counts the T gates before and after.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Demos"
+   ],
+   "file": "textbook/pqs07/pqs07-tour.json",
+   "book": "textbook/pqs07.html#playground"
+  },
+  {
+   "id": "pqs07-gadget",
+   "name": "7.1 A phase gadget",
+   "description": "PQS §7.1.2: a ladder of CNOTs brings the parity x₀ ⊕ x₁ ⊕ x₂ onto the last wire, a T puts a phase on it, and the ladder in reverse takes it away again. The result is diagonal, |x⟩ ↦ e^{iπ/4 (x₀ ⊕ x₁ ⊕ x₂)}|x⟩: one phase gadget (PQS (7.11), (7.17)). The Boolean View shows a phase polynomial with a single term and a parity matrix that is the identity; the Numbers Editor shows the diagonal of phases.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Demos"
+   ],
+   "file": "textbook/pqs07/pqs07-gadget.json",
+   "book": "textbook/pqs07.html#sec-7-1-2"
+  },
+  {
+   "id": "pqs07-pauli",
+   "name": "7.2 Pauli exponentials",
+   "description": "PQS §7.3: a Pauli exponential is e^{±iθP} for a Pauli string P, and PQS writes P(α) for the one that is exactly a Z(α) phase gate when P = Z (7.65). ZZ(π/4) is a phase gadget, a CNOT, a T and a CNOT. Conjugating by Hadamards turns each Z into an X, so H ⊗ H before and after gives XX(π/4). Compare the two matrices: the first is diagonal, the second is not, and neither is Clifford, because π/4 is not a multiple of π/2 (Prop. 7.3.10).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Demos"
+   ],
+   "file": "textbook/pqs07/pqs07-pauli.json",
+   "book": "textbook/pqs07.html#sec-7-3"
+  },
+  {
+   "id": "pqs07-qft",
+   "name": "7.3 The quantum Fourier transform",
+   "description": "PQS §7.1.5: the QFT on n qubits sends |x⟩ to a sum over y with phases e^{2πi b(x) b(y)/2ⁿ}, where b(x) reads the bits as a number, q0 the most significant (7.25). On top is the Playground’s QFT block on two qubits; below is PQS’s circuit (7.27) for it: a Hadamard, a controlled phase made of T gates and CNOTs, another Hadamard and a swap. The two Numbers Editors show the same matrix.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Demos"
+   ],
+   "file": "textbook/pqs07/pqs07-qft.json",
+   "book": "textbook/pqs07.html#sec-7-1-5"
+  },
+  {
+   "id": "pqs07-ex01",
+   "name": "7.1 Reading a phase polynomial",
+   "description": "Label the wires of a CNOT+phase circuit with parities, read off its parity map and phase polynomial, and fold one term away (PQS §7.1.1).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Exercises"
+   ],
+   "file": "textbook/pqs07/pqs07-ex01.json",
+   "book": "textbook/pqs07.html#ex-7-1",
+   "exercise": {
+    "number": "7.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs07-ex02",
+   "name": "7.2 Phase folding",
+   "description": "Re-synthesise PQS’s CNOT+phase circuit (7.4) from its phase polynomial, folding two T gates into one phase (PQS §7.1.1, (7.6)).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Exercises"
+   ],
+   "file": "textbook/pqs07/pqs07-ex02.json",
+   "book": "textbook/pqs07.html#ex-7-2",
+   "exercise": {
+    "number": "7.2",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs07-ex03",
+   "name": "7.3 Phase gadgets and Pauli exponentials",
+   "description": "Build a three-legged phase gadget from CNOTs and one T, then the Pauli exponential XX(π/4) (PQS §7.1.2, §7.3.4).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Exercises"
+   ],
+   "file": "textbook/pqs07/pqs07-ex03.json",
+   "book": "textbook/pqs07.html#ex-7-3",
+   "exercise": {
+    "number": "7.3",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs07-ex04",
+   "name": "7.4 Path sums and controlled phases",
+   "description": "Write the path sum of two Hadamards, and build a controlled S from CNOTs and T gates using x·y = ½(x + y − x ⊕ y) (PQS §7.1.4, (7.23), (7.26)).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Exercises"
+   ],
+   "file": "textbook/pqs07/pqs07-ex04.json",
+   "book": "textbook/pqs07.html#ex-7-4",
+   "exercise": {
+    "number": "7.4",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs07-ex05",
+   "name": "7.5 The quantum Fourier transform",
+   "description": "Build the two-qubit QFT from H, T, T†, CNOT and a swap, and see which terms of its path sum drop out (PQS §7.1.5, Exercise 7.5).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Exercises"
+   ],
+   "file": "textbook/pqs07/pqs07-ex05.json",
+   "book": "textbook/pqs07.html#ex-7-5",
+   "exercise": {
+    "number": "7.5",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs07-ex06",
+   "name": "7.6 What the Optimiser can and cannot do",
+   "description": "Count the T gates the Optimiser keeps in a Clifford+T circuit, see why it keeps 8 of 14, and find that the circuit needs none (PQS §7.6).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 7 · Universal circuits",
+    "Exercises"
+   ],
+   "file": "textbook/pqs07/pqs07-ex06.json",
+   "book": "textbook/pqs07.html#ex-7-6",
+   "exercise": {
+    "number": "7.6",
     "level": 3
    }
   },

@@ -11,6 +11,11 @@
  *                            its fixed inputs (|0⟩, |1⟩, |+⟩, |−⟩)  | { why }
  *   push(tableau, P)       → U P U†
  *   parsePauli(text, n), pauliText(P)
+ *   bitString(P)           → { z, x, sign }: PQS's (z⃗ | x⃗) with the sign in
+ *                            front, (6.20); bitText(P) → "(10|11)+"
+ *   symplecticOf(tableau)  → Ŝ(U), the 2n×2n matrix over 𝔽₂ (PQS §6.4.4): its
+ *                            columns the bit strings of U Z_q U† then U X_q U†
+ *   isSymplectic(M)        → Mᵀ Ω M = Ω over 𝔽₂ (Def. 6.4.6, (6.22))
  *
  * Qubit q is the circuit's q-th wire; Pauli strings are written q0 first.
  */
@@ -55,6 +60,37 @@ export function pauliText(P) {
   const s = P.x.map((x, q) => { const z = P.z[q]; if (x && z) { e += 3; return 'Y'; } return x ? 'X' : z ? 'Z' : 'I'; }).join('');   // X Z = −i Y
   e = ((e % 4) + 4) % 4;
   return ['+', '+i', '−', '−i'][e] + s;
+}
+
+/* ---------------- Bit strings and symplectic matrices (PQS §6.4.3–6.4.4) ---------------- */
+
+/**
+ * PQS's bit string of a Pauli, (6.20): s P₁ ⊗ … ⊗ Pₙ = (z⃗ | x⃗)_s, Z bits first,
+ * with Pᵢ = i^{−zᵢxᵢ} Z^{zᵢ} X^{xᵢ}, so Y = (1|1)₊ (6.19). The sign s is the one
+ * the Pauli string is written with (pauliText), one of +, +i, −, −i.
+ */
+export function bitString(P) {
+  return { z: [...P.z], x: [...P.x], sign: pauliText(P).match(/^[+−]i?/)[0] };
+}
+export const bitText = P => { const b = bitString(P); return `(${b.z.join('')}|${b.x.join('')})${b.sign}`; };
+
+/** Ŝ(U): column c is the bit string (z⃗, x⃗) of U Z_c U† (c < n) or U X_{c−n} U† (PQS §6.4.4, as for CNOT after (6.23)). */
+export function symplecticOf(tab) {
+  const n = tab.n, cols = [...tab.Z, ...tab.X].map(P => [...P.z, ...P.x]);
+  return Array.from({ length: 2 * n }, (_, r) => cols.map(col => col[r]));
+}
+
+/** Does M preserve the symplectic inner product, Mᵀ Ω M = Ω over 𝔽₂ (Ω = [[0, I], [I, 0]] mod 2, (6.22))? */
+export function isSymplectic(M) {
+  const m = M.length, n = m / 2;
+  if (!Number.isInteger(n) || M.some(r => r.length !== m)) return false;
+  const omega = (u, v) => { let s = 0; for (let i = 0; i < n; i++) s += u[i] * v[n + i] + u[n + i] * v[i]; return s % 2; };
+  const col = j => M.map(r => r[j]);
+  for (let a = 0; a < m; a++) for (let b = 0; b < m; b++) {
+    const want = (a < n && b === a + n) || (b < n && a === b + n) ? 1 : 0;
+    if (omega(col(a), col(b)) !== want) return false;
+  }
+  return true;
 }
 
 /* ---------------- Clifford gates on Paulis (conjugation P ↦ U P U†) ---------------- */
