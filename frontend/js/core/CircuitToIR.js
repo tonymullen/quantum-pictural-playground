@@ -331,7 +331,7 @@ export function scalarLabel(z) {
     return C.str(z, 3);
   const a = Math.abs(k), whole = 2 ** Math.floor(a / 2), root = a % 2 ? '√2' : '';
   let m = (whole === 1 && root ? '' : String(whole)) + root;   // '1', '√2', '2', '2√2', …
-  if (k < 0) m = '1/' + m;
+  if (k < 0) m = '1/' + (/^\d+√/.test(m) ? `(${m})` : m);   // 1/(2√2), so it reads back as one number
   const pre = ['', 'i', '-', '-i'][((quarter % 4) + 4) % 4];
   if (m === '1') return pre === '' ? '1' : pre === '-' ? '-1' : pre;
   return pre + m;

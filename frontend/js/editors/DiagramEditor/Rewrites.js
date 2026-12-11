@@ -991,7 +991,7 @@ export function applyRewrite(doc, rule, ctx = rule.ctx) {
 }
 
 /** A scalar's label: 1/2, √2, -i, e^(iπ/4), √2·e^(iπ/4), … */
-function niceScalar(z) {
+export function niceScalar(z) {
   const mag = C.abs(z), arg = C.arg(z) / Math.PI;
   const m = scalarLabel([mag, 0]);
   for (const den of [1, 2, 4, 8]) {
@@ -1002,7 +1002,8 @@ function niceScalar(z) {
     if (ph.isPI()) return m === '1' ? '-1' : '-' + m;
     if (ph.equals(new Phase(1, 2))) return m === '1' ? 'i' : 'i' + m;
     if (ph.equals(new Phase(3, 2))) return m === '1' ? '-i' : '-i' + m;
-    const e = `e^(i${ph.num / ph.den > 1 ? ph.sub(new Phase(2)).toString() : ph.toString()})`;
+    const neg = ph.num / ph.den > 1, t = (neg ? ph.sub(new Phase(2)).neg() : ph).toString();
+    const e = `e^(${neg ? '-' : ''}i${t})`;                // e^(-iπ/4), not e^(i-π/4) (which reads as i − π/4)
     return m === '1' ? e : `${m}·${e}`;
   }
   return scalarLabel(z);

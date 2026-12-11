@@ -20,7 +20,7 @@ import { circuitTensor, circuitChannel } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
-import { rulesFor, applyRewrite, setProofLookup } from '../js/editors/DiagramEditor/Rewrites.js';
+import { rulesFor, applyRewrite, setProofLookup, niceScalar } from '../js/editors/DiagramEditor/Rewrites.js';
 import CircuitDocument, { subCircuit, copyCells, macroSteps } from '../js/editors/CircuitEditor/CircuitDocument.js';
 import { circleGrid } from '../js/editors/AmplitudeViewer/AmplitudeViewer.js';
 import { stateParts, outer } from '../js/core/StateParts.js';
@@ -2664,6 +2664,25 @@ log('\n=== X1: Number labels are numbers (PQP §3.4.1) ===');
   const d = new DiagramDocument('n'); addN(d, NT.SCALAR, 100, 100, { label: '1/2' });
   const t = contractIR(diagramToIR(d)).tensor;
   assert(t && C.eq(t.get(0, 0), C.real(0.5)), 'A number node labelled 1/2 is the number ½');
+  // the labels the Playground writes for numbers (a rewrite's scalar) read back as the same number
+  let rt = 0, rtBad = [];
+  for (const k of [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4]) for (let n = 0; n < 16; n++) {
+    const r = Math.SQRT2 ** k, th = n * Math.PI / 8, z = [r * Math.cos(th), r * Math.sin(th)], s = niceScalar(z), v = parseScalarLabel(s);
+    rt++; if (!v || Math.hypot(v[0] - z[0], v[1] - z[1]) > 1e-9) rtBad.push(s);
+  }
+  assert(!rtBad.length, `Every number label the Playground writes reads back as that number (${rt - rtBad.length}/${rt}${rtBad.length ? '; not: ' + rtBad.slice(0, 4).join(', ') : ''})`);
+  assert(niceScalar([0.5, -0.5]) === '1/√2·e^(-iπ/4)' && niceScalar([Math.SQRT1_2 / 2, 0]) === '1/(2√2)', `…written e^(-iπ/4) and 1/(2√2) (${niceScalar([0.5, -0.5])}, ${niceScalar([Math.SQRT1_2 / 2, 0])})`);
+  assert(near(parseScalarLabel('e^(i-π/4)'), Math.SQRT1_2, -Math.SQRT1_2) && near(parseScalarLabel('1/2√2'), Math.SQRT1_2 / 2), 'Labels older versions wrote, e^(i-π/4) and 1/2√2, keep their meaning: e^(-iπ/4) and 1/(2√2)');
+  // a proof's symbols (the Assume menu) leave numbers out, whatever form they are written in
+  {
+    const p = DocumentStore.add(new ProofDocument('nums'));
+    const dn = new DiagramDocument('n');
+    for (const [k, l] of ['1/2·e^(iπ/4)', 'e^(-iπ/4)', '1/(2√2)', 'λ'].entries()) addN(dn, NT.SCALAR, 60 + 50 * k, 100, { label: l });
+    p.insertDiagram(dn);
+    const syms = p.symbols();
+    assert(syms.length === 1 && syms[0] === 'λ', `A proof's symbols leave out numbers such as 1/2·e^(iπ/4) (symbols: ${syms.join(', ')})`);
+    DocumentStore.remove ? DocumentStore.remove(p.id) : null;
+  }
 }
 
 log('\n=== X2: Numbers in proofs: = , ≈ and zero (PQP §3.4.2–3.4.3) ===');
