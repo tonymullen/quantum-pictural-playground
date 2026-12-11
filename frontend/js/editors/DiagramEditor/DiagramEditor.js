@@ -471,7 +471,9 @@ export default class DiagramEditor {
       ? `${n.type.label} — ${sp.dir === 'in' ? 'input' : 'output'} leg selected (🗑 to remove)`
       : folded && isPauliBox(n) ? `Pauli box (PQS §6.2) · outputs: the outcome, then ${n.inputs} qubit${n.inputs === 1 ? '' : 's'} · ⟨k| on the outcome gives ½(I + (−1)ᵏP)`
       : folded ? `Folded box · ${n.definition.nodes.length} node${n.definition.nodes.length === 1 ? '' : 's'} inside · ${n.inputs} in, ${n.outputs} out`
-      : n.isOrientable() ? `${n.type.label} · ${orientedName(n)}` : n.type.label;
+      : n.isOrientable() ? `${n.type.label} · ${orientedName(n)}`
+      : n.type.key === 'h-box' ? `H-box (PQS (10.8)) · every entry 1/√2 but the all-ones one, e^{iα}/√2 · phase ${n.label || 'π (none written)'}`
+      : n.type.label;
     const legView = !!(sp && sel.length === 0);
     if (folded) {
       // its legs, thickness and orientation come from what is inside: only its name can change here
@@ -499,7 +501,7 @@ export default class DiagramEditor {
     }
     this._inspNodeId = n.id;
     const isSpider = n.type.key === 'z-spider' || n.type.key === 'x-spider';
-    this.inspLabel.placeholder = isSpider ? 'phase: π/2, α, …' : 'name';
+    this.inspLabel.placeholder = isSpider ? 'phase: π/2, α, …' : n.type.key === 'h-box' ? 'phase (blank is π): π/2, α, …' : 'name';
     this.inspIn.val.textContent = n.inputs;
     this.inspOut.val.textContent = n.outputs;
     // a state or effect keeps at least one leg
@@ -529,14 +531,18 @@ export default class DiagramEditor {
       b.addEventListener('click', () => run(r.id));
       this.inspRules.appendChild(b);
     }
-    // the graph-like rules (PQS ch. 5, 7) share one menu, shown only when one of them applies
-    const graph = rules.filter(x => x.group === 'graph');
-    if (graph.length) {
+    // the graph-like rules (PQS ch. 5, 7) and the H-box rules (PQS ch. 10) each share one menu, shown only when one of them applies
+    for (const [group, label, title] of [
+      ['graph', 'Graph-like ▾', 'Rewrites of graph-like diagrams (PQS ch. 5 and 7) that apply to the selection — checked before they are applied'],
+      ['hbox', 'H-box ▾', 'Rewrites with H-boxes (PQS §10.2) that apply to the selection — checked before they are applied'],
+    ]) {
+      const these = rules.filter(x => x.group === group);
+      if (!these.length) continue;
       const m = document.createElement('select');
       m.className = 'insp-rules-menu';
-      m.title = 'Rewrites of graph-like diagrams (PQS ch. 5 and 7) that apply to the selection — checked before they are applied';
-      m.appendChild(Object.assign(document.createElement('option'), { textContent: 'Graph-like ▾', value: '', disabled: true, selected: true }));
-      for (const r of graph) m.appendChild(Object.assign(document.createElement('option'), { textContent: r.name, value: r.id, title: r.ref }));
+      m.title = title;
+      m.appendChild(Object.assign(document.createElement('option'), { textContent: label, value: '', disabled: true, selected: true }));
+      for (const r of these) m.appendChild(Object.assign(document.createElement('option'), { textContent: r.name, value: r.id, title: r.ref }));
       m.addEventListener('change', () => { const id = m.value; m.value = ''; if (id) run(id); });
       this.inspRules.appendChild(m);
     }
@@ -658,6 +664,7 @@ export default class DiagramEditor {
       swatch.style.background = t.color;
       // Adjust swatch shape per type
       if (t.shape === 'box') swatch.style.borderRadius = '3px';
+      else if (t.shape === 'hbox') { swatch.style.borderRadius = '0'; swatch.style.width = '11px'; swatch.style.height = '11px'; swatch.style.margin = '0 4px'; swatch.style.borderColor = '#1e1e1e'; }
       else if (t.shape === 'morphbox') {
         swatch.style.borderRadius = '0'; swatch.style.border = 'none'; swatch.style.width = '22px'; swatch.style.height = '13px';
         swatch.style.clipPath = 'polygon(0 0,100% 0,68% 100%,0 100%)';

@@ -143,6 +143,7 @@ export function adjointFragment(frag) {
       m.flip = { v: !f.v, h: !!f.h };
     }
     if (n.typeKey === 'z-spider' || n.typeKey === 'x-spider') m.label = negatePhase(n.label);
+    if (n.typeKey === 'h-box') m.label = (n.label || '').trim() ? negatePhase(n.label) : '';   // −π is π
     if (n.legThick) m.legThick = { in: [...(n.legThick.out || [])], out: [...(n.legThick.in || [])] };
     return m;
   });

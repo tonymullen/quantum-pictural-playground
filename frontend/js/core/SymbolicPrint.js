@@ -282,6 +282,7 @@ function _nodeToLatex(n) {
   if (isSpider) return _spiderLatex(n);
   if (generatorTensor(n)) {
     if (n.kind === GenKind.HADAMARD) return { latex: 'H', isSum: false };
+    if (n.kind === GenKind.H_BOX) return { latex: (n.label || '').trim() ? `H_{${toTex(n.label)}}` : 'H', isSum: false };
     if (n.kind === GenKind.SWAP) return { latex: '\\operatorname{SWAP}', isSum: false };
     if (n.kind === GenKind.IDENTITY) return { latex: 'I', isSum: false };
     return { latex: _opName(n), isSum: false };

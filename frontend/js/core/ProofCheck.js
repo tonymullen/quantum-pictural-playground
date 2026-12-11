@@ -88,7 +88,7 @@ export function checkStep(irA, irB, relation, { trials = 3, seed = 12345, assump
 
 /* ---- Symbols ---- */
 
-const _isSpider = n => n.kind === 'z-spider' || n.kind === 'x-spider';
+const _isSpider = n => n.kind === 'z-spider' || n.kind === 'x-spider' || n.kind === 'h-box';   // phased: symbolic phases are sampled
 // A symbol is its label plus its canonical shape: fᵀ and f† swap inputs and
 // outputs, so they share f's key (and its random matrix, transformed).
 const _boxKey = n => {

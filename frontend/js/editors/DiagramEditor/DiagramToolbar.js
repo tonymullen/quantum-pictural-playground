@@ -13,6 +13,7 @@ export default class DiagramToolbar {
     // Node group — quick-add buttons with shape-specific icons
     const nodeGroup = this._group();
     for (const t of Object.values(NODE_TYPES)) {
+      if (t.toolbar === false) continue;     // palette-only pieces (the H-box)
       const btn = document.createElement('button');
       btn.className = 'diagram-tool-btn';
       btn.title = `Add ${t.label}`;

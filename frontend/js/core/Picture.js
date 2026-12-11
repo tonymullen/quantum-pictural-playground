@@ -24,7 +24,7 @@
 import Phase from './Phase.js';
 
 const WIRING = new Set(['cup', 'cap', 'swap', 'identity']);
-const LOOSE = new Set(['z-spider', 'x-spider', 'dot', 'hadamard']);     // legs interchangeable
+const LOOSE = new Set(['z-spider', 'x-spider', 'dot', 'hadamard', 'h-box']);     // legs interchangeable
 const ORIENTABLE = new Set(['morphism', 'state', 'effect']);
 const MAX_TRIES = 50000;
 
@@ -122,7 +122,7 @@ export function pictureOf(doc) {
   }
   const sig = n => {
     const k = n.type.key;
-    const phase = (k === 'z-spider' || k === 'x-spider') ? normPhase(n.label) : null;
+    const phase = (k === 'z-spider' || k === 'x-spider') ? normPhase(n.label) : k === 'h-box' ? normPhase((n.label || '').trim() || 'π') : null;
     const legs = LOOSE.has(k) ? `${n.inputs + n.outputs}` : `${n.inputs}/${n.outputs}`;
     const thick = n.thick ? 'T' : '';
     const legTh = n.legThick ? `${(n.legThick.in || []).join('')}.${(n.legThick.out || []).join('')}` : '';

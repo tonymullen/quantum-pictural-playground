@@ -101,6 +101,8 @@ const RAW = [
   ['diagram', 'diagram-fold', 'Fold a box', '▭ Fold / B folds a selection into one box F₁ that means what is in it'],
   ['diagram', 'diagram-unfold', 'Unfold a box', '⊞ Unfold / U puts a folded box’s contents back'],
   ['diagram', 'diagram-rewrite-buttons', 'Rewrite row', 'One button per rule that applies to the selection; each checked before it is kept'],
+  ['diagram', 'diagram-hbox', 'H-box (PQS)', 'The H-box of PQS (10.8): every entry 1/√2 but the all-ones one, e^{iα}/√2; no label is phase π, and two legs is the Hadamard (palette only)'],
+  ['diagram', 'diagram-hbox-menu', 'H-box ▾ menu', 'The H-box rewrites (PQS §10.2, Figure 10.1, Theorem 10.2.2) in one menu of the rewrite row, shown when one applies'],
   ['diagram', 'diagram-graph-menu', 'Graph-like ▾ menu', 'The graph-like rewrites (local complementation, pivoting, gadget fusion; PQS ch. 5, 7) in one menu of the rewrite row, shown when one applies'],
   ['diagram', 'diagram-export', 'Export a diagram', '⤓ Export (image, PDF, TikZ)'],
 

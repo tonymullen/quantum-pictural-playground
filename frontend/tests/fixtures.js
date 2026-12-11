@@ -2388,6 +2388,73 @@ log('\n=== M1q: Pauli boxes (PQS §6.2, Definition 6.2.3, (6.8)) ===');
   assert(!isPauliString('XA') && !isPauliString('') && isPauliString('IXYZ'), 'Only strings of I, X, Y, Z are Pauli strings');
 }
 
+log('\n=== M1r: H-boxes and their rules (PQS §10.2, Figure 10.1) ===');
+{
+  const ev = d => evaluateDiagram(d.toIR()).tensor;
+  const close = (T, rows) => { const R = Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0])))); return T && T.rows === R.rows && T.cols === R.cols && Tensor.equal(T, R, 1e-9); };
+  const s = Math.SQRT1_2;
+  // (10.9): two inputs, one output, phase α: every entry 1/√2 but the all-ones one, e^{iα}/√2
+  let d = new DiagramDocument('h'); let h = addN(d, NT.H_BOX, 0, 0, { inputs: 2, outputs: 1, label: 'π/2' });
+  assert(close(ev(d), [[s, s, s, s], [s, s, s, [0, s]]]), 'An H-box is (1/√2) Σ e^{iα·j₁j₂k} |k⟩⟨j₁j₂| (PQS (10.8), (10.9))');
+  h.label = ''; h.inputs = 1;
+  assert(close(ev(d), [[s, s], [s, -s]]), 'With no label its phase is π, and with two legs it is the Hadamard (PQS (10.10), (10.11))');
+  h.inputs = 0; h.outputs = 0; h.label = 'π/2';
+  assert(close(ev(d), [[[0, s]]]), 'With no legs it is the number e^{iα}/√2');
+  // (10.16): AND is a phase-free H-box with two inputs, then a Hadamard
+  d = new DiagramDocument('and'); h = addN(d, NT.H_BOX, 0, 0, { inputs: 2, outputs: 1 }); const hd = addN(d, NT.HADAMARD, 0, -50); w(d, h, 0, hd, 0);
+  assert(close(ev(d), [[1, 1, 1, 0], [0, 0, 0, 1]]), 'A phase-free H-box then a Hadamard is AND (PQS (10.16))');
+  // (10.14): CCZ = √2 · three Z spiders on a three-legged phase-free H-box
+  d = new DiagramDocument('ccz'); h = addN(d, NT.H_BOX, 0, 0, { inputs: 3, outputs: 0 });
+  [0, 1, 2].forEach(i => { const z = addN(d, NT.Z_SPIDER, i * 60, 50, { inputs: 1, outputs: 2 }); w(d, z, 1, h, i); });
+  const ccz = ev(d), want = Array.from({ length: 8 }, (_, r) => Array.from({ length: 8 }, (_, c) => (r === c ? (r === 7 ? -s : s) : 0)));
+  assert(close(ccz, want), 'CCZ is √2 times three Z spiders joined to a phase-free H-box (PQS (10.14))');
+  // a symbolic phase stays a symbol; saving and loading keeps an H-box
+  d = new DiagramDocument('sym'); addN(d, NT.H_BOX, 0, 0, { inputs: 1, outputs: 1, label: 'α' });
+  assert(!ev(d), 'An H-box with phase α has no matrix of its own (α is a symbol)');
+  const back = DiagramDocument.fromJSON(JSON.parse(JSON.stringify(d.toJSON())));
+  assert([...back.nodes.values()][0].type === NT.H_BOX, 'An H-box is still one after saving and loading');
+  // every H-box rewrite, on random small diagrams: kept only if it checks, and the numbers agree exactly afterwards
+  let seed = 23; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const PH = ['', '0', 'π', 'π/2', '-π/2', 'π/4', '3π/4'];
+  const tally = {}, bad = [];
+  const run = (rule, build) => {
+    const dd = new DiagramDocument('fz'); const sel = build(dd);
+    const r = rulesFor(dd, sel.map(n => n.id)).find(x => x.id === rule);
+    if (!r) { bad.push(rule + ' (did not apply)'); return; }
+    const before = ev(dd), res = applyRewrite(dd, r), after = ev(dd);
+    if (!res.ok || !after || !Tensor.equal(before, after, 1e-8)) bad.push(rule); else tally[rule] = (tally[rule] || 0) + 1;
+  };
+  for (let t = 0; t < 8; t++) {
+    run('hbox-fuse', dd => {
+      const a = addN(dd, NT.H_BOX, 0, 100, { inputs: rnd(3), outputs: 1 + rnd(2), label: rnd(2) ? '' : PH[rnd(PH.length)] });
+      const c = rnd(2) ? addN(dd, NT.HADAMARD, 0, 50) : addN(dd, NT.H_BOX, 0, 50, { inputs: 1, outputs: 1 });
+      const b = addN(dd, NT.H_BOX, 0, 0, { inputs: 1 + rnd(2), outputs: rnd(3), label: a.label ? '' : PH[rnd(PH.length)] });
+      w(dd, a, 0, c, 0); w(dd, c, 0, b, 0); return [a, b];
+    });
+    run('zh-bialgebra', dd => { const a = addN(dd, NT.H_BOX, 0, 100, { inputs: rnd(3), outputs: 1 }); const x = addN(dd, NT.X_SPIDER, 0, 0, { inputs: 1, outputs: rnd(3) }); w(dd, a, 0, x, 0); return [a, x]; });
+    run('hbox-double', dd => {
+      const k = 2 + rnd(2), z = addN(dd, NT.Z_SPIDER, 0, 100, { inputs: rnd(2), outputs: k, label: PH[rnd(PH.length)] }), a = addN(dd, NT.H_BOX, 0, 0, { inputs: k, outputs: rnd(3), label: PH[rnd(PH.length)] });
+      for (let i = 0; i < k; i++) w(dd, z, i, a, i); return [z, a];
+    });
+    run('hbox-pi', dd => { const p = addN(dd, NT.Z_SPIDER, 0, 100, { inputs: 0, outputs: 1, label: 'π' }); const a = addN(dd, NT.H_BOX, 0, 0, { inputs: 1 + rnd(2), outputs: 1 + rnd(2) }); w(dd, p, 0, a, 0); return [p, a]; });
+    run('hbox-one', dd => { const x = addN(dd, NT.X_SPIDER, 0, 100, { inputs: 0, outputs: 1, label: 'π' }); const a = addN(dd, NT.H_BOX, 0, 0, { inputs: 1 + rnd(2), outputs: rnd(3), label: PH[rnd(PH.length)] }); w(dd, x, 0, a, 0); return [x, a]; });
+    run('hbox-zero', dd => { const x = addN(dd, NT.X_SPIDER, 0, 100, { inputs: 0, outputs: 1 }); const a = addN(dd, NT.H_BOX, 0, 0, { inputs: 1 + rnd(2), outputs: rnd(3), label: PH[rnd(PH.length)] }); w(dd, x, 0, a, 0); return [x, a]; });
+    run('hbox-fourier', dd => { const n = 1 + rnd(4), i = rnd(n + 1); return [addN(dd, NT.H_BOX, 0, 0, { inputs: i, outputs: n - i, label: PH[rnd(PH.length)] })]; });
+    run('hbox-spider', dd => [addN(dd, NT.H_BOX, 0, 0, { inputs: 0, outputs: 1, label: PH[rnd(PH.length)] })]);
+    run('hbox-had', dd => [addN(dd, NT.H_BOX, 0, 0, { inputs: 1, outputs: 1 })]);
+  }
+  assert(!bad.length, `Every H-box rewrite keeps the numbers exactly, on 72 random diagrams (${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(', ')})${bad.length ? ': not ' + bad.join(', ') : ''}`);
+  // a wrong one is refused: a two-legged H-box with phase π/2 is not the Hadamard
+  d = new DiagramDocument('no'); h = addN(d, NT.H_BOX, 0, 0, { inputs: 1, outputs: 1, label: 'π/2' });
+  assert(!rulesFor(d, [h.id]).some(r => r.id === 'hbox-had') && !applyRewrite(d, { id: 'hbox-had', ctx: { n: h, toH: true } }).ok,
+    'An H-box with phase π/2 is not offered as a Hadamard, and forcing it is refused');
+  // Z spider ↔ H-box is offered only in a diagram that has H-boxes
+  d = new DiagramDocument('z'); const z1 = addN(d, NT.Z_SPIDER, 0, 0, { inputs: 0, outputs: 1, label: 'π/4' });
+  const offered = () => rulesFor(d, [z1.id]).some(r => r.id === 'hbox-spider');
+  const without = offered(); addN(d, NT.H_BOX, 90, 0);
+  assert(!without && offered(), 'A one-legged Z spider is offered as an H-box only once the diagram has H-boxes');
+}
+
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
 {
   // The dephasing dilation: a CNOT onto an environment in |0⟩, which is discarded

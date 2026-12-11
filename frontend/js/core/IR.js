@@ -21,6 +21,7 @@ export const GenKind = {
   Z_SPIDER:  'z-spider',
   X_SPIDER:  'x-spider',
   HADAMARD:  'hadamard',
+  H_BOX:     'h-box',      // PQS (10.8): an H-box; its phase defaults to π
   MORPHISM:  'morphism',
   CUP:       'cup',
   CAP:       'cap',
