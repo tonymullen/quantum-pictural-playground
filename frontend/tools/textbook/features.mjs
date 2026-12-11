@@ -42,6 +42,7 @@ const RAW = [
   // ---- App bar, workbooks and sharing ----
   ['app', 'app-workbook-status', 'Workbook status', 'The open workbook’s name, where it came from, an exercise tag, and ● for unsaved changes'],
   ['app', 'app-textbook-link', 'Textbook link', '📖 Textbook opens the book in a new tab'],
+  ['app', 'app-palette', 'Colours (colour-blind safe)', '🎨 Colours switches Z, X and H between green/red and a colour-blind-safe blue/vermillion; the textbook follows'],
   ['app', 'app-share', 'Share a link', '🔗 Share: a link with the whole workbook inside it; whoever opens it gets their own copy'],
   ['app', 'app-save', 'Save / Save a copy', 'Save in place, or Save a copy… for a demo or new workbook (⌘S)'],
   ['app', 'app-unsaved-warning', 'Unsaved-changes warning', 'Warns before leaving with unsaved changes, or opening a shared link over them'],
