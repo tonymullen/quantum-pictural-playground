@@ -4715,6 +4715,25 @@
    "book": "textbook/pqs09.html#sec-9-1-1"
   },
   {
+   "id": "pqs09-planes",
+   "name": "9.4 A phase gadget, measured",
+   "description": "PQS (9.29) and (9.33): a phase gadget on the output wire is a vertex measured in the YZ plane. Top left, the pattern with that vertex set to YZ in the inspector: it has a 3-plane gflow (PQS Def. 9.5.2), and the vertex is in its own correction set. Bottom left, the same open graph measured in the XY plane only: no gflow. On the right, the circuit ▭ As a circuit extracts from the YZ pattern: J(π/4), then a Z(π/3) phase from the gadget.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs09/pqs09-planes.json",
+   "book": "textbook/pqs09.html#sec-9-5"
+  },
+  {
    "id": "pqs09-ex01",
    "name": "9.1 Reading a pattern",
    "description": "Find the gate PQS’s four-qubit pattern (9.3) implements, and the order its qubits are measured in.",
@@ -4850,6 +4869,29 @@
    "exercise": {
     "number": "9.6",
     "level": 3
+   }
+  },
+  {
+   "id": "pqs09-ex07",
+   "name": "9.7 Three vertices, three planes",
+   "description": "Implement a gate with a pattern of three vertices, which needs a measurement in the YZ plane: a phase gadget (PQS (9.29), (9.33)).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 9 · Measurement-based quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs09/pqs09-ex07.json",
+   "book": "textbook/pqs09.html#ex-9-7",
+   "exercise": {
+    "number": "9.7",
+    "level": 2
    }
   },
   {

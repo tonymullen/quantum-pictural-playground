@@ -247,6 +247,14 @@ export const BIB = {
     note: 'Measurement-based (one-way) quantum computation.',
     checked: 'The publisher’s record (Crossref, doi:10.1103/PhysRevLett.86.5188), 2026-12-03.',
   },
+  backens2021: {
+    short: 'Backens et al. 2021',
+    authors: 'Miriam Backens, Hector Miller-Bakewell, Giovanni de Felice, Leo Lobski and John van de Wetering',
+    title: 'There and back again: A circuit extraction tale',
+    journal: 'Quantum', volume: '5', pages: '421', year: 2021, doi: '10.22331/q-2021-03-25-421',
+    note: 'Gflow in three measurement planes, and circuits extracted from patterns with it; PQS §9.5 is based on it.',
+    checked: 'The publisher’s record (Crossref, doi:10.22331/q-2021-03-25-421), 2026-12-10.',
+  },
   hein2004: {
     short: 'Hein, Eisert & Briegel 2004',
     authors: 'M. Hein, J. Eisert and H. J. Briegel',

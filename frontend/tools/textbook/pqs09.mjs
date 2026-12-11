@@ -14,7 +14,8 @@
  * Pattern.asGraph, so it follows the code whatever the convention.
  *
  * The Pattern Editor keeps its pattern in the workbook, and a 'pattern' check
- * grades it (9.6: a pattern of the student's own that implements a gate). The
+ * grades it (9.6: a pattern of the student's own that implements a gate; 9.7:
+ * the same with three vertices, one of them measured in the YZ plane). The
  * other graded parts are circuits (9.1, 9.4), choice questions (9.1–9.4) and a
  * goal proof (9.5).
  */
@@ -192,6 +193,33 @@ demos.push({
     const grid = strip(PATTERN_EXAMPLES.cluster), carved = strip(PATTERN_EXAMPLES.carved);
     if (gflow(grid).why || gflow(grid).depth !== 4 || gflow(carved).why) throw new Error('pqs09: the cluster examples are not as the text says');
     return split('horizontal', 0.5, leaf('Pattern Editor', { pattern: grid }), leaf('Pattern Editor', { pattern: carved }));
+  },
+});
+
+/** PQS (9.29): a phase gadget on the output wire, its vertex measured in the given plane (as YZ, PQS (9.33)). */
+const gadget = (a, b, plane) => ({
+  vertices: [{ x: 80, y: 90, input: true, angle: a }, { x: 220, y: 90, output: true }, { x: 220, y: 210, angle: b, plane }],
+  edges: [[0, 1], [1, 2]],
+});
+{
+  const yz = gflow(gadget('π/4', 'π/3', 'YZ'));
+  if (!gflow(gadget('π/4', 'π/3', 'XY')).why || yz.why || !yz.g.get(2).includes(2)) throw new Error('pqs09: the gadget pattern’s gflow is not as the text says');
+}
+
+demos.push({
+  id: 'pqs09-planes',
+  anchor: 'sec-9-5',
+  name: '9.4 A phase gadget, measured',
+  description: 'PQS (9.29) and (9.33): a phase gadget on the output wire is a vertex measured in the YZ plane. Top left, the '
+    + 'pattern with that vertex set to YZ in the inspector: it has a 3-plane gflow (PQS Def. 9.5.2), and the vertex is in its '
+    + 'own correction set. Bottom left, the same open graph measured in the XY plane only: no gflow. On the right, the circuit '
+    + '▭ As a circuit extracts from the YZ pattern: J(π/4), then a Z(π/3) phase from the gadget.',
+  features: ['pattern-editor', 'pattern-planes', 'pattern-gflow', 'pattern-to-circuit'],
+  build() {
+    const c = patternCircuit('The gadget pattern as a circuit', gadget('π/4', 'π/3', 'YZ'));
+    return split('horizontal', 0.55,
+      split('vertical', 0.5, leaf('Pattern Editor', { pattern: gadget('π/4', 'π/3', 'YZ') }), leaf('Pattern Editor', { pattern: gadget('π/4', 'π/3', 'XY') })),
+      leaf('Circuit Editor', { docId: c.id }));
   },
 });
 
@@ -414,7 +442,7 @@ exercises.push({
   summary: 'Build a measurement pattern of your own that implements a given single-qubit gate, as a line of measurements (PQS (9.7)).',
   statement: 'The circuit **Target** is a Z(π/4) gate followed by an X(π/2) gate. Build a measurement pattern in the '
     + 'Pattern Editor that implements it: one input, one output, a gflow, and the right angles. Submit checks the pattern '
-    + 'itself. It extracts the pattern’s circuit, as ▭ As a circuit does, and compares it with Target up to a global phase.\n\n'
+    + 'itself. It works out the map the pattern implements and compares it with Target up to a global phase.\n\n'
     + '- (a) Build the pattern.\n',
   done: 'The pattern has a gflow and implements Target.',
   features: ['pattern-editor', 'pattern-gflow', 'pattern-to-circuit', 'gate-z-phase', 'gate-x-phase', 'exercise-pattern'],
@@ -424,6 +452,41 @@ exercises.push({
     const t = circuit('Target', 1, [[0, 0, 'P', 'π/4'], [1, 0, 'XP', 'π/2']], ['open']);
     t._undoStack = [];
     checkDesign();
+    return withExercise(split('horizontal', 0.55, leaf('Pattern Editor', { pattern: { vertices: [], edges: [] } }), leaf('Circuit Editor', { docId: t.id })));
+  },
+});
+
+// 9.7: three vertices are enough, with a YZ measurement (PQS §9.5)
+const GADGET_CHECK = { kind: 'pattern', gflow: true, inputs: 1, outputs: 1, maxVertices: 3, unitary: 'Target',
+  label: '(a) A pattern of at most three vertices, with a gflow, that implements “Target”' };
+/** The intended answer passes; no line of three, in any plane, and no gadget measured XY or XZ does (checked at build time). */
+function checkGadget() {
+  const g = p => gradeExercise([GADGET_CHECK], { store: DocumentStore, formulas: [], patterns: [p] }).passed === 1;
+  if (!g(gadget('π/2', 'π/4', 'YZ'))) throw new Error('pqs09: Exercise 9.7’s intended pattern does not pass');
+  const A = ['0', 'π/4', 'π/2', '3π/4', 'π', '-3π/4', '-π/2', '-π/4'];
+  for (const a of A) for (const b of A) for (const plane of ['XY', 'XZ', 'YZ']) {
+    const l = line([a, b]); l.vertices[1].plane = plane;
+    if (g(l)) throw new Error(`pqs09: Exercise 9.7 passes with a line (${a}, ${b}, ${plane})`);
+    if (plane !== 'YZ' && g(gadget(a, b, plane))) throw new Error(`pqs09: Exercise 9.7 passes with a ${plane} gadget`);
+  }
+}
+exercises.push({
+  title: 'Three vertices, three planes',
+  level: 2,
+  summary: 'Implement a gate with a pattern of three vertices, which needs a measurement in the YZ plane: a phase gadget (PQS (9.29), (9.33)).',
+  statement: 'The circuit **Target** is a Z(π/2) gate, then H, then a Z(π/4) gate. A line of three vertices computes '
+    + 'J(β) J(α) = H Z(β) H Z(α), which ends with an H, so it cannot implement Target. Build a pattern that does, with at most '
+    + 'three vertices: one input, one output, and a gflow. The inspector sets a vertex’s measurement plane. Submit checks the '
+    + 'pattern itself, and compares its map with Target up to a global phase.\n\n'
+    + '- (a) Build the pattern.\n',
+  done: 'Three vertices: J(π/2), then a phase gadget on the output, a YZ vertex at angle π/4.',
+  features: ['pattern-editor', 'pattern-planes', 'pattern-gflow', 'gate-z-phase', 'gate-h', 'exercise-pattern'],
+  checks: [GADGET_CHECK],
+  ungraded: [],
+  build() {
+    const t = circuit('Target', 1, [[0, 0, 'P', 'π/2'], [1, 0, 'H'], [2, 0, 'P', 'π/4']], ['open']);
+    t._undoStack = [];
+    checkGadget();
     return withExercise(split('horizontal', 0.55, leaf('Pattern Editor', { pattern: { vertices: [], edges: [] } }), leaf('Circuit Editor', { docId: t.id })));
   },
 });

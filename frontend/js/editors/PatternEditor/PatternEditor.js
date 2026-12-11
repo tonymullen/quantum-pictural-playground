@@ -1,14 +1,16 @@
 /**
  * PatternEditor — measurement patterns, as Picturing Quantum Software ch. 9
- * draws them: an open graph whose non-output vertices are measured in the XY
- * plane (js/core/Pattern.js).
+ * draws them: an open graph whose non-output vertices are measured, each in
+ * the XY plane or, chosen in the inspector, the XZ or YZ plane (PQS §9.5;
+ * js/core/Pattern.js).
  *
  * Double-click the canvas for a vertex; drag a vertex to move it; drag from a
  * selected vertex's handle to another vertex to join them (or unjoin them);
  * 🗑 deletes the selected vertex. The inspector sets a vertex's role (input,
- * output, measured) and its angle. The editor shows whether the pattern is
- * deterministic — a gflow, and the order it measures in, layer by layer
- * (PQS §9.2) — and makes the pattern a ZX-diagram (the graph state, each
+ * output, measured), its angle and its plane. The editor shows whether the
+ * pattern is deterministic — a gflow (3-plane gflow, PQS Def. 9.5.2, once a
+ * vertex is not XY), and the order it measures in, layer by layer (PQS §9.2) —
+ * and makes the pattern a ZX-diagram (the graph state, each
  * measurement a phase) or, with a gflow, a circuit (PQS §9.4).
  *
  * The pattern is kept in the panel's state, so it is saved with the workbook.
@@ -17,7 +19,7 @@ import DocumentStore from '../DocumentStore.js';
 import CircuitDocument from '../CircuitEditor/CircuitDocument.js';
 import DiagramNode, { NODE_TYPES } from '../DiagramEditor/DiagramNode.js';
 import DiagramWire from '../DiagramEditor/DiagramWire.js';
-import { gflow, asGraph, angleProblem, qubitOrder } from '../../core/Pattern.js';
+import { gflow, asGraph, angleProblem, qubitOrder, planeOf, PLANES } from '../../core/Pattern.js';
 import { circuitFromGraph, gatesToColumns } from '../../core/ZXOptimise.js';
 import Phase from '../../core/Phase.js';
 import { latexToUnicode } from '../../core/LatexSymbols.js';
@@ -28,8 +30,10 @@ const LAYER_COLOURS = ['#4fc1ff', '#8fcf74', '#e0b040', '#e07070', '#c586c0', '#
 
 /**
  * A 2D cluster state, PQS §9.1.1: a rows × cols grid, the left column the inputs, the right column the outputs, every
- * other vertex measured at angle 0. keep(r, c) carves it: the vertices it drops are gone (in PQS, measured away in
- * the YZ plane, which this editor does not do). ends: which rows have an input and an output (default: all).
+ * other vertex measured at angle 0. keep(r, c) carves it: the vertices it drops are gone. In PQS they are measured
+ * away in the YZ plane; set to YZ at angle 0 here, the grid gives the same map, but those are Pauli measurements and
+ * the grid then has no 3-plane gflow (it needs the Pauli flow of PQS's notes to ch. 9). ends: which rows have an input
+ * and an output (default: all).
  */
 function cluster(name, rows, cols, keep = () => true, ends = null) {
   const vertices = [], at = {}, edges = [];
@@ -88,7 +92,7 @@ export default class PatternEditor {
       btn('＋ Vertex', 'Add a vertex (or double-click the canvas)', () => this._addVertex(60 + 40 * (this.pattern.vertices.length % 8), 60 + 30 * Math.floor(this.pattern.vertices.length / 8))),
       this.delBtn,
       btn('◇ As a diagram', 'The pattern as a ZX-diagram: the graph state (Z spiders joined by Hadamards), each measured vertex with phase α, as in PQS (the branch where every outcome is 0)', () => this._asDiagram()),
-      btn('▭ As a circuit', 'With a gflow, the circuit the pattern computes, extracted from its diagram (PQS §9.4)', () => this._asCircuit()));
+      btn('▭ As a circuit', 'With a gflow, the circuit the pattern computes, extracted from its diagram (PQS §9.4, and §9.5 for XZ and YZ vertices)', () => this._asCircuit()));
     this.el.appendChild(bar);
 
     // the inspector: the selected vertex's role and angle
@@ -158,9 +162,10 @@ export default class PatternEditor {
       const label = svg('text', { x: v.x, y: v.y + 4, class: 'pattern-label' });
       label.textContent = v.output ? '' : (v.angle || '0');
       g.appendChild(label);
+      if (!v.output && planeOf(v) !== 'XY') { const t = svg('text', { x: v.x, y: v.y + R + 11, class: 'pattern-plane' }); t.textContent = planeOf(v); g.appendChild(t); }
       if (layer > 0) { const t = svg('text', { x: v.x + R + 2, y: v.y - R + 2, class: 'pattern-layer' }); t.textContent = String(f.depth - layer + 1); g.appendChild(t); }
       const tip = svg('title');
-      tip.textContent = `${v.input ? 'input, ' : ''}${v.output ? 'output' : `measured in the XY plane at ${v.angle || '0'}`}${f.g && f.g.has(i) ? ` · corrected by {${f.g.get(i).join(', ')}}` : ''}`;
+      tip.textContent = `${v.input ? 'input, ' : ''}${v.output ? 'output' : `measured in the ${planeOf(v)} plane at ${v.angle || '0'}`}${f.g && f.g.has(i) ? ` · corrected by {${f.g.get(i).join(', ')}}` : ''}`;
       g.appendChild(tip);
       g.addEventListener('pointerdown', e => this._drag(e, i));
       s.appendChild(g);
@@ -176,13 +181,13 @@ export default class PatternEditor {
     // the status: is it deterministic?
     if (!p.vertices.length) this.statusEl.textContent = 'Double-click to add a vertex; drag from a selected vertex’s handle to another to join them.';
     else if (f.why) this.statusEl.textContent = `Not deterministic: ${f.why.replace(/^no gflow: /, 'no gflow — ')}`;
-    else this.statusEl.textContent = `Deterministic: it has a gflow (PQS §9.2). Measure in ${f.depth} round${f.depth === 1 ? '' : 's'} — the small number by each vertex; vertices with the same number can be measured together. Hover a vertex for its correction set.`;
+    else this.statusEl.textContent = `Deterministic: it has a ${p.vertices.some(v => !v.output && planeOf(v) !== 'XY') ? '3-plane gflow (PQS Def. 9.5.2)' : 'gflow (PQS §9.2)'}. Measure in ${f.depth} round${f.depth === 1 ? '' : 's'} — the small number by each vertex; vertices with the same number can be measured together. Hover a vertex for its correction set.`;
   }
 
   _renderInspector() {
     this.inspEl.innerHTML = '';
     const v = this.sel !== null ? this.pattern.vertices[this.sel] : null;
-    if (!v) { this.inspEl.appendChild(el('span', 'pattern-dim', `${this.pattern.vertices.length} vertices, ${this.pattern.edges.length} edges · select a vertex to set its role and angle`)); return; }
+    if (!v) { this.inspEl.appendChild(el('span', 'pattern-dim', `${this.pattern.vertices.length} vertices, ${this.pattern.edges.length} edges · select a vertex to set its role, angle and plane`)); return; }
     const role = el('select', 'editor-type-select');
     for (const [k, t] of [['m', 'Measured'], ['im', 'Input, measured'], ['o', 'Output'], ['io', 'Input and output']]) { const o = el('option', '', t); o.value = k; role.appendChild(o); }
     role.value = v.input ? (v.output ? 'io' : 'im') : v.output ? 'o' : 'm';
@@ -191,9 +196,16 @@ export default class PatternEditor {
     if (!v.output) {
       const lab = el('label', 'pattern-dim', 'angle α ');
       const a = el('input', 'pattern-input'); a.type = 'text'; a.value = v.angle || '0'; a.spellcheck = false;
-      a.title = 'The measurement angle in the XY plane: a multiple of π (π/4, −π/2, …)';
+      a.title = 'The measurement angle in its plane: a multiple of π (π/4, −π/2, …)';
       a.addEventListener('change', () => { const t = latexToUnicode(a.value.trim()) || '0'; this._edit(() => { v.angle = t; }); });
       lab.appendChild(a); this.inspEl.appendChild(lab);
+      // the measurement plane (PQS §9.5): XY a Z(α) effect, YZ an X(α) effect, XZ Z(π/2) then X(α)
+      const pl = el('select', 'editor-type-select');
+      pl.title = 'The measurement plane (PQS §9.5): XY is a Z(α) effect, YZ an X(α) effect, XZ a Z(π/2) phase then an X(α) effect';
+      for (const k of PLANES) { const o = el('option', '', `${k} plane`); o.value = k; pl.appendChild(o); }
+      pl.value = planeOf(v);
+      pl.addEventListener('change', () => this._edit(() => { if (pl.value === 'XY') delete v.plane; else v.plane = pl.value; }));
+      this.inspEl.appendChild(pl);
     }
   }
 
@@ -236,7 +248,8 @@ export default class PatternEditor {
     const d = DocumentStore.createDiagram(`Pattern (${p.vertices.length} vertices)`);
     const maxX = Math.max(...p.vertices.map(v => v.x));
     const at = v => ({ x: 80 + v.y * 1.2, y: 80 + (maxX - v.x) * 1.2 });   // the pattern's x is time: up the page
-    const ins = p.vertices.map(v => (v.input ? 1 : 0)), outs = p.vertices.map(v => (v.output ? 1 : 0));
+    const other = v => !v.output && planeOf(v) !== 'XY';               // XZ, YZ: its effect is an X spider on a leg of its own
+    const ins = p.vertices.map(v => (v.input ? 1 : 0)), outs = p.vertices.map(v => (v.output || other(v) ? 1 : 0));
     const dir = p.edges.map(([a, b]) => (p.vertices[a].x <= p.vertices[b].x ? [a, b] : [b, a]));   // each edge from earlier to later
     for (const [a, b] of dir) { outs[a]++; ins[b]++; }
     const nodes = p.vertices.map((v, i) => {
@@ -244,11 +257,18 @@ export default class PatternEditor {
       n.inputs = ins[i]; n.outputs = outs[i];
       const ph = v.output ? Phase.ZERO : (Phase.parse(v.angle ?? '') || null);
       const m = ph && ph.mod2(), signed = m && (m.num / m.den > 1 ? m.sub(new Phase(2)) : m);   // α, in (−π, π]
-      n.label = v.output ? '' : ph ? (ph.isZero() ? '' : signed.toString()) : v.angle;
+      const alpha = ph ? (ph.isZero() ? '' : signed.toString()) : v.angle;
+      n.label = v.output ? '' : other(v) ? (planeOf(v) === 'XZ' ? 'π/2' : '') : alpha;
       d.nodes.set(n.id, n);
+      if (other(v)) {                                                  // PQS (9.31): the X(α) effect on the measurement leg
+        const e = new DiagramNode(NODE_TYPES.X_SPIDER, n.x + 34, n.y - 46);
+        e.inputs = 1; e.outputs = 0; e.label = alpha;
+        d.nodes.set(e.id, e);
+        d.wires.push(new DiagramWire(n.id, 0, e.id, 0));
+      }
       return n;
     });
-    const nextIn = p.vertices.map(v => (v.input ? 1 : 0)), nextOut = p.vertices.map(v => (v.output ? 1 : 0));
+    const nextIn = p.vertices.map(v => (v.input ? 1 : 0)), nextOut = p.vertices.map(v => (v.output || other(v) ? 1 : 0));
     for (const [a, b] of dir) {
       const A = nodes[a], B = nodes[b];
       const h = new DiagramNode(NODE_TYPES.HADAMARD, (A.x + B.x) / 2, (A.y + B.y) / 2);
@@ -258,7 +278,7 @@ export default class PatternEditor {
     d._undoStack = [];
     d.notify && d.notify();
     window.dispatchEvent(new CustomEvent('qpp:open-view', { detail: { type: 'Diagram Editor', docId: d.id, owner: this } }));
-    this._say('Made a ZX-diagram of the pattern: the branch where every outcome is 0 (with a gflow, every branch can be corrected to it).');
+    this._say(`Made a ZX-diagram of the pattern: the branch where every outcome is 0 (with a gflow, every branch can be corrected to it)${p.vertices.some(other) ? '. A YZ vertex has an X(α) effect on a leg of its own, and an XZ vertex a π/2 phase as well (PQS (9.31))' : ''}.`);
   }
 
   /** With a gflow, the circuit the pattern computes. */
@@ -274,7 +294,8 @@ export default class PatternEditor {
     c._edit(() => { c.columns = gatesToColumns(ex.gates, n); });
     c._undoStack = [];
     window.dispatchEvent(new CustomEvent('qpp:open-view', { detail: { type: 'Circuit Editor', docId: c.id, owner: this } }));
-    this._say(`Extracted a circuit on ${n} qubit${n === 1 ? '' : 's'} (up to a global phase): inputs and outputs top to bottom.`);
+    const gadgets = p.vertices.some(v => !v.output && planeOf(v) !== 'XY');
+    this._say(`Extracted a circuit on ${n} qubit${n === 1 ? '' : 's'} (up to a global phase): inputs and outputs top to bottom.${gadgets ? ' Each XZ or YZ vertex was read as a phase gadget (PQS (9.33)).' : ''}`);
   }
 
   onResize() {}

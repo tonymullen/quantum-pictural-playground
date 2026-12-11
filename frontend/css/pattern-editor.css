@@ -14,6 +14,7 @@
 .pattern-vertex circle.out { fill: #2a2a2a; stroke: #6a9955; stroke-width: 3; cursor: grab; }
 .pattern-vertex.sel circle { filter: drop-shadow(0 0 4px rgba(79, 193, 255, 0.9)); }
 .pattern-label { fill: #fff; font-size: 10px; text-anchor: middle; pointer-events: none; }
+.pattern-plane { fill: var(--text-dim, #aab); font-size: 9px; text-anchor: middle; pointer-events: none; }
 .pattern-layer { fill: var(--text-secondary); font-size: 10px; pointer-events: none; }
 .pattern-handle { fill: var(--accent, #4fc1ff); cursor: crosshair; }
 .pattern-status { padding: 4px 8px; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-size: 11px; line-height: 1.4; }

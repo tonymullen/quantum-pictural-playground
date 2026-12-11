@@ -34,7 +34,7 @@ import { ruleById } from '../js/core/RuleBook.js';
 import { analyse as booleanOf, synthesise as synthCNOT, subspaceOf } from '../js/core/BooleanCircuit.js';
 import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
 import * as Stab from '../js/core/Stabiliser.js';
-import { gflow, asGraph } from '../js/core/Pattern.js';
+import { gflow, asGraph, patternTensor, qubitOrder } from '../js/core/Pattern.js';
 import { PATTERN_EXAMPLES } from '../js/editors/PatternEditor/PatternEditor.js';
 import { zxNormalForm } from '../js/editors/BooleanView/BooleanView.js';
 import { addPauliBox, rebuildPauliBox, isPauliBox, isPauliString } from '../js/editors/DiagramEditor/PauliBox.js';
@@ -2017,6 +2017,52 @@ log('\n=== M1i: Pattern Editor — gflow and circuits from measurement patterns 
   assert(!gflow(two).why && !e2.why && prop(cz, asCirc(e2.gates, 2)), 'Two lines and a rung: (H ⊗ H) then CZ');
   assert(/no gflow/.test(gflow({ vertices: [{ input: true, angle: '0' }, { angle: '0' }, { output: true }], edges: [[0, 2], [1, 2]] }).why), 'A pattern whose outcomes cannot all be corrected has no gflow');
   assert(/as many/.test(circuitFromGraph(asGraph({ vertices: [{ input: true, angle: '0' }, { output: true }, { output: true }], edges: [[0, 1], [0, 2]] })).why), 'One input and two outputs: no circuit (as many of each are needed)');
+  // the pattern's map by simulation agrees with the extracted circuit
+  assert(prop(patternTensor(line), asCirc(ex.gates, 1)), 'patternTensor: the line’s map is the extracted circuit’s, up to a number');
+  // three planes (PQS §9.5): a phase gadget on the output is a YZ vertex (PQS (9.29), (9.33))
+  const gad = plane => ({ vertices: [{ input: true, angle: 'π/4', y: 0 }, { output: true, y: 0 }, { angle: 'π/3', plane, y: 1 }], edges: [[0, 1], [1, 2]] });
+  const gY = gflow(gad('YZ'));
+  assert(/no gflow/.test(gflow(gad('XY')).why || '') && !gY.why && gY.g.get(2).includes(2) && gY.layerOf[2] === 1,
+    'A gadget on the output: as an XY vertex no gflow, as a YZ vertex a 3-plane gflow with v ∈ g(v), corrected in the first round');
+  const wantG = circuitTensor({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: [[{ gate: 'P', param: 'π/4' }], [{ gate: 'H' }], [{ gate: 'P', param: 'π/3' }]] });
+  assert(prop(wantG, patternTensor(gad('YZ'))), '…and its map is J(π/4) then Z(π/3): the gadget is a phase gate on the output wire');
+  const exG = circuitFromGraph(asGraph(gad('YZ'), qubitOrder(gad('YZ'))));
+  assert(!exG.why && prop(wantG, asCirc(exG.gates, 1)), '…and ▭ As a circuit extracts that circuit (the YZ vertex a phase gadget, PQS (9.33))');
+  assert(/no gflow/.test(gflow({ vertices: [{ input: true, angle: '0', plane: 'YZ' }, { output: true }], edges: [[0, 1]] }).why || ''), 'An input measured in the YZ plane: no gflow (g(v) has no inputs, and YZ needs v ∈ g(v))');
+  // random 3-plane patterns: each with a 3-plane gflow is an isometry (up to a number)
+  {
+    let s = 21; const rnd = k => { s = (s * 1103515245 + 12345) % 2147483648; return (s >>> 16) % k; };
+    const A = ['π/4', 'π/2', '-π/4', '3π/4', 'π/8', 'π/3'], PL = ['XY', 'XZ', 'YZ'];
+    const iso = T => { const Cn = T.cols, R = T.rows, G = (i, j) => { let re = 0, im = 0; for (let r = 0; r < R; r++) { const a = T.d[r * Cn + i], b = T.d[r * Cn + j]; re += a[0] * b[0] + a[1] * b[1]; im += a[0] * b[1] - a[1] * b[0]; } return [re, im]; };
+      const n0 = G(0, 0)[0]; if (n0 < 1e-9) return false;
+      for (let i = 0; i < Cn; i++) for (let j = 0; j < Cn; j++) { const z = G(i, j); if (Math.abs(z[0] - (i === j ? n0 : 0)) > 1e-6 * n0 || Math.abs(z[1]) > 1e-6 * n0) return false; } return true; };
+    // PQS Def. 9.5.2: g(u) has no inputs; u ∈ g(u) iff Z ∈ λ(u); u ∈ Odd(g(u)) iff X ∈ λ(u); every other vertex of g(u) and Odd(g(u)) is later
+    const valid = (p, f) => {
+      const adj = p.vertices.map(() => new Set()); for (const [a, b] of p.edges) { adj[a].add(b); adj[b].add(a); }
+      for (const [u, gu] of f.g) {
+        const pl = p.vertices[u].plane || 'XY', odd = new Set();
+        for (const w of gu) for (const x of adj[w]) { if (odd.has(x)) odd.delete(x); else odd.add(x); }
+        if (gu.some(w => p.vertices[w].input) || gu.includes(u) !== (pl !== 'XY') || odd.has(u) !== (pl !== 'YZ')) return false;
+        if ([...gu, ...odd].some(w => w !== u && !(f.layerOf[w] < f.layerOf[u]))) return false;
+      }
+      return true;
+    };
+    let found = 0, ok = 0, xz = 0, extracted = 0;
+    for (let t = 0; t < 3000 && found < 60; t++) {
+      const k = 1 + rnd(2), n = 2 * k + rnd(5);
+      const vertices = Array.from({ length: n }, (_, i) => ({ x: i, y: i, angle: A[rnd(A.length)], plane: PL[rnd(3)] }));
+      for (let i = 0; i < k; i++) { vertices[i].input = true; vertices[i].plane = 'XY'; vertices[n - 1 - i] = { x: n - 1 - i, y: n - 1 - i, output: true }; }
+      const edges = []; for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (rnd(3) === 0) edges.push([a, b]);
+      const p = { vertices, edges };
+      if (gflow(p).why || !vertices.some(v => !v.output && v.plane !== 'XY')) continue;
+      found++; if (iso(patternTensor(p)) && valid(p, gflow(p))) ok++;
+      const ex3 = circuitFromGraph(asGraph(p, qubitOrder(p)));
+      if (!ex3.why && prop(patternTensor(p), asCirc(ex3.gates, k))) extracted++;
+      if (vertices.some(v => v.plane === 'XZ' && !v.output)) xz++;
+    }
+    assert(found >= 30 && xz >= 10 && ok === found, `${found} random patterns with XZ or YZ vertices (${xz} with XZ) and a 3-plane gflow: each gflow meets PQS Def. 9.5.2, and each pattern is an isometry, up to a number (${ok}/${found})`);
+    assert(extracted === found, `…and each gives a circuit, its XZ and YZ vertices read as phase gadgets, with the pattern’s map up to a number (${extracted}/${found})`);
+  }
 }
 
 log('\n=== M1k: The inputs |±i⟩ and the magic state |T⟩ (PQS §3.3.1, §6.5) ===');

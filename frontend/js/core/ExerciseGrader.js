@@ -52,13 +52,14 @@
  *       ≥ 2 steps: symbolic → every box, state, effect and number is a symbol;
  *       otherwise → at least one concrete piece (a basis state, H, a spider, a
  *       number).
- *   { kind: 'pattern', gflow?, maxRounds?, inputs?, outputs?, unitary?, label }
+ *   { kind: 'pattern', gflow?, maxRounds?, inputs?, outputs?, maxVertices?, unitary?, label }
  *       Some measurement pattern in a Pattern Editor of the workbook (PQS ch. 9):
  *       gflow true / false — it has a gflow, or has none; maxRounds — with a
  *       gflow, it is measured in at most that many rounds; inputs / outputs —
- *       that many of each; unitary — the name of a circuit or diagram whose map
- *       the pattern implements (its circuit, extracted as ▭ As a circuit does,
- *       is that map up to a global phase). The patterns come in ctx.patterns.
+ *       that many of each; maxVertices — at most that many vertices; unitary —
+ *       the name of a circuit or diagram whose map the pattern implements (its
+ *       map, the branch where every outcome is 0, in any of the three planes,
+ *       is that map up to a number). The patterns come in ctx.patterns.
  *   { kind: 'outcomes', doc, support?, count?, marginal?, only?, maxGates?, label }
  *       Measuring every qubit of the state the circuit `doc` makes (its inputs
  *       fixed; a Clifford circuit, so it is a stabiliser state, PQS §5.4.2)
@@ -83,9 +84,7 @@ import { evaluateDiagram } from './ProcessDirac.js';
 import Tensor from './Tensor.js';
 import C from './Complex.js';
 import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
-import { gflow, asGraph, angleProblem, qubitOrder } from './Pattern.js';
-import { circuitFromGraph, gatesToColumns } from './ZXOptimise.js';
-import { circuitTensor } from './CircuitGates.js';
+import { gflow, angleProblem, patternTensor } from './Pattern.js';
 import { stabilisersOf, outcomesOf, allOutcomes } from './Stabiliser.js';
 import { ruleById } from './RuleBook.js';
 
@@ -225,18 +224,16 @@ const GRADERS = {
       let wrong = null;
       if (c.inputs != null && count('input') !== c.inputs) wrong = `it has ${count('input')} input${count('input') === 1 ? '' : 's'}, and ${c.inputs} are wanted`;
       else if (c.outputs != null && count('output') !== c.outputs) wrong = `it has ${count('output')} output${count('output') === 1 ? '' : 's'}, and ${c.outputs} are wanted`;
+      else if (c.maxVertices != null && p.vertices.length > c.maxVertices) wrong = `it has ${p.vertices.length} vertices, and ${c.maxVertices} are enough`;
       else if (c.gflow === true && f.why) wrong = 'it has no gflow, so not every outcome can be corrected';
       else if (c.gflow === false && !f.why) wrong = 'it has a gflow';
       else if (c.maxRounds != null && !f.why && f.depth > c.maxRounds) wrong = `it is measured in ${f.depth} rounds, and ${c.maxRounds} are enough`;
       else if (target) {
+        // its map: the branch where every outcome is 0, which with a gflow is what it computes (in any plane)
         const bad = f.why ? 'it has no gflow' : angleProblem(p);
-        const ex = bad ? { why: bad } : circuitFromGraph(asGraph(p, qubitOrder(p)));
-        if (ex.why) wrong = `its map cannot be found: ${ex.why}`;
-        else {
-          const n = count('input');
-          const U = circuitTensor({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: gatesToColumns(ex.gates, n) });
-          if (!proportional(target, U)) wrong = `it does not implement “${c.unitary}”`;
-        }
+        const U = bad ? null : patternTensor(p);
+        if (!U) wrong = `its map cannot be found: ${bad || 'it is too big'}`;
+        else if (!proportional(target, U)) wrong = `it does not implement “${c.unitary}”`;
       }
       if (!wrong) return { ok: true };
       best = best || wrong;

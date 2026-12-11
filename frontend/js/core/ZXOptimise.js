@@ -207,16 +207,7 @@ function simplify(g, stats) {
       const v = g.nbrs(u).find(v => interior(g, v) && isPauli(g.v.get(v).phase) && g.edge(u, v) === 'H');
       if (v === undefined) continue;
       if (![...g.nbrs(u), ...g.nbrs(v)].every(w => w === u || w === v || g.edge(u, w) === 'H' || g.edge(v, w) === 'H')) continue;
-      const Nu = new Set(g.nbrs(u).filter(w => w !== v)), Nv = new Set(g.nbrs(v).filter(w => w !== u));
-      const both = [...Nu].filter(w => Nv.has(w)), onlyU = [...Nu].filter(w => !Nv.has(w)), onlyV = [...Nv].filter(w => !Nu.has(w));
-      const pu = g.v.get(u).phase, pv = g.v.get(v).phase;
-      for (const a of onlyU) for (const b of onlyV) g.toggle(a, b);
-      for (const a of onlyU) for (const c of both) g.toggle(a, c);
-      for (const b of onlyV) for (const c of both) g.toggle(b, c);
-      for (const a of onlyU) g.addPhase(a, pv);
-      for (const b of onlyV) g.addPhase(b, pu);
-      for (const c of both) g.addPhase(c, pu.add(pv).add(PI));
-      g.remove(u); g.remove(v);
+      pivot(g, u, v);
       stats.pivot++; changed = true;
     }
   }
@@ -234,6 +225,42 @@ function separate(g, b) {
   if (!g.isZ(v)) { const z2 = g.add('Z', ZERO); g.setEdge(z1, z2, 'H'); g.setEdge(z2, v, 'H'); return z1; }
   const z2 = g.add('Z', ZERO); g.setEdge(z1, z2, 'H'); g.setEdge(z2, v, 'H');
   return z1;
+}
+
+/** Pivot two joined interior spiders u, v with phases 0 or π: both go, their neighbourhoods are complemented. */
+function pivot(g, u, v) {
+  const Nu = new Set(g.nbrs(u).filter(w => w !== v)), Nv = new Set(g.nbrs(v).filter(w => w !== u));
+  const both = [...Nu].filter(w => Nv.has(w)), onlyU = [...Nu].filter(w => !Nv.has(w)), onlyV = [...Nv].filter(w => !Nu.has(w));
+  const pu = g.v.get(u).phase, pv = g.v.get(v).phase;
+  for (const a of onlyU) for (const b of onlyV) g.toggle(a, b);
+  for (const a of onlyU) for (const c of both) g.toggle(a, c);
+  for (const b of onlyV) for (const c of both) g.toggle(b, c);
+  for (const a of onlyU) g.addPhase(a, pv);
+  for (const b of onlyV) g.addPhase(b, pu);
+  for (const c of both) g.addPhase(c, pu.add(pv).add(PI));
+  g.remove(u); g.remove(v);
+}
+
+/**
+ * During extraction, when no frontier spider can move on: a spider u beyond the frontier with phase 0 or π that has a
+ * leaf (a spider joined to u alone) is a phase gadget's hub. A frontier spider w next to it (not an input's) is
+ * unfused from its output, w —H— z —H— z' — output, and w and u are pivoted away (Backens et al. 2021). @returns {boolean}
+ */
+function pivotGadget(g, front, outs, inSpider) {
+  for (let q = 0; q < front.length; q++) {
+    const w = front[q];
+    if (inSpider.has(w) || g.boundaryNbrs(w).length !== 1) continue;
+    const u = g.nbrs(w).find(u => g.isZ(u) && !front.includes(u) && isPauli(g.v.get(u).phase)
+      && g.nbrs(u).every(x => g.isZ(x) && g.edge(u, x) === 'H')
+      && g.nbrs(u).some(l => !front.includes(l) && g.nbrs(l).length === 1));
+    if (u === undefined) continue;
+    const z = g.add('Z', ZERO), z1 = g.add('Z', ZERO);
+    g.setEdge(w, outs[q], null); g.setEdge(z1, outs[q], 'S'); g.setEdge(z1, z, 'H'); g.setEdge(z, w, 'H');
+    pivot(g, w, u);
+    front[q] = z1;
+    return true;
+  }
+  return false;
 }
 
 /** Extract a circuit from a graph-like diagram with gflow. @returns {{ gates }|{ why }} (time order) */
@@ -290,7 +317,10 @@ function extract(g, ins, outs) {
       for (const i of rows) if (i !== rows[r] && M[i][k]) rowAdd(i, rows[r]);
       r++;
     }
-    if (!move()) return { why: 'the simplified diagram has no circuit to extract (no gflow)' };
+    if (move()) continue;
+    // still none: a phase gadget's hub beyond the frontier (a YZ measurement, PQS (9.33)) is pivoted away with a
+    // frontier spider next to it, and its leaf joins the graph as an ordinary spider (Backens et al. 2021; PyZX)
+    if (!pivotGadget(g, front, outs, inSpider)) return { why: 'the simplified diagram has no circuit to extract (no gflow)' };
   }
   // what is left: each frontier spider is an input's; a permutation
   const perm = front.map(v => ins.findIndex(b => g.nbrs(b)[0] === v));
@@ -351,15 +381,30 @@ function czToCnot(gates) {
  * A circuit from an open graph: Z spiders (with phases) joined by Hadamard
  * edges, input k and output k on plain wires to their spiders (a measurement
  * pattern's ZX-diagram, PQS §9.1). Extracted as above, which works when the
- * graph has a gflow (PQS §9.4).
- * @param {{ phases: Phase[], edges: [number, number][], inputs: number[], outputs: number[] }} spec
+ * graph has a gflow (PQS §9.4), or, with leaves (phase gadgets: a YZ or XZ
+ * measurement, PQS §9.5), a 3-plane gflow.
+ * @param {{ phases: Phase[], edges: [number, number][], inputs: number[], outputs: number[], leaves?: [number, Phase][] }} spec
  * @returns {{ gates }|{ why }}
  */
-export function circuitFromGraph({ phases, edges, inputs, outputs }) {
+export function circuitFromGraph({ phases, edges, inputs, outputs, leaves = [] }) {
   if (inputs.length !== outputs.length) return { why: `it has ${inputs.length} input${inputs.length === 1 ? '' : 's'} and ${outputs.length} output${outputs.length === 1 ? '' : 's'}: a circuit needs as many of each` };
   const g = new Graph();
   const vs = phases.map(p => g.add('Z', p.mod2()));
   for (const [a, b] of edges) g.toggle(vs[a], vs[b]);
+  // leaves: a phase gadget on a spider (a YZ or XZ measurement, PQS (9.31), (9.33)). A hub with phase ±π/2 (XZ) is
+  // removed at once by local complementation, which makes its leaf an ordinary spider
+  const hubs = leaves.map(([v, p]) => { const l = g.add('Z', p.mod2()); g.setEdge(vs[v], l, 'H'); return vs[v]; });
+  for (let again = true; again;) {
+    again = false;
+    for (const a of hubs) {
+      if (!g.v.has(a) || !isProperClifford(g.v.get(a).phase)) continue;
+      const p = g.v.get(a).phase.mod2(), ns = g.nbrs(a);
+      g.remove(a);
+      for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) g.toggle(ns[i], ns[j]);
+      for (const b of ns) g.addPhase(b, p.neg());
+      again = true;
+    }
+  }
   const ins = inputs.map((v, q) => { const b = g.add('B', ZERO, { io: 'in', q }); g.setEdge(b, vs[v], 'S'); return b; });
   const outs = outputs.map((v, q) => { const b = g.add('B', ZERO, { io: 'out', q }); g.connect(vs[v], b, 'S'); return b; });
   const ex = extract(g, ins, outs);
