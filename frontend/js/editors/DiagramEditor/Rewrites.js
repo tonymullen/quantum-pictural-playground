@@ -1111,14 +1111,15 @@ const RULES = [
         return z;
       });
       const made = [...zs];
+      const G = (1 << n) - 1 - n;   // the gadgets (sets of two or more), in one row below the spiders, each leaf under its hub
+      let g = 0;
       for (let mask = 1; mask < (1 << n); mask++) {
         const members = zs.filter((_, i) => mask & (1 << i)), d = members.length;
         const ph = d % 2 ? unit : negPhase(unit);
         if (d === 1) { const z = members[0]; z.label = labelOf(addPhases(phaseOf(z.label) || { constant: Phase.ZERO, symbols: {} }, ph)); continue; }
         // a phase gadget (PQS (7.10)): an X hub on the members, with a one-legged Z leaf carrying the phase
-        const hx = members.reduce((t, z) => t + z.x, 0) / d, k = made.length;
-        const hub = add(doc, NODE_TYPES.X_SPIDER, hx + 10 * (k % 3), cy + 70 + 18 * (mask % 4), { label: '', inputs: 1, outputs: d });
-        const leaf = add(doc, NODE_TYPES.Z_SPIDER, hub.x, hub.y + 45, { label: labelOf(ph), inputs: 0, outputs: 1 });
+        const hub = add(doc, NODE_TYPES.X_SPIDER, cx + (g++ - (G - 1) / 2) * 48, cy + 90, { label: '', inputs: 1, outputs: d });
+        const leaf = add(doc, NODE_TYPES.Z_SPIDER, hub.x, hub.y + 55, { label: labelOf(ph), inputs: 0, outputs: 1 });
         connect(doc, leaf, 0, hub, 0);
         members.forEach((z, j) => { z.inputs++; connect(doc, hub, j, z, z.inputs - 1); });
         made.push(hub, leaf);

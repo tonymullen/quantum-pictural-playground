@@ -4895,6 +4895,239 @@
    }
   },
   {
+   "id": "pqs10-tour",
+   "name": "10.0 A CCZ gate, three ways",
+   "description": "PQS §10.1–10.2: the CCZ gate, |x₀x₁x₂⟩ ↦ (−1)^{x₀x₁x₂}|x₀x₁x₂⟩. The Boolean View reads its phase function twice: as a phase polynomial, a sum of seven ±π/4 phases on parities (PQS (10.6)), and as ANDs, where it is the single term π·x₀x₁x₂ (PQS §10.1.3). Below it, the same gate as a ZX-diagram with one phase-free H-box, three Z spiders and the number √2 (PQS (10.14)), and the Numbers Editor showing that diagram’s matrix: all 1s on the diagonal but the last.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Demos"
+   ],
+   "file": "textbook/pqs10/pqs10-tour.json",
+   "book": "textbook/pqs10.html#playground"
+  },
+  {
+   "id": "pqs10-phase-poly",
+   "name": "10.1 CCZ from phase gadgets",
+   "description": "PQS (10.6): a CCZ built from CNOTs and seven T and T† gates, one phase gadget for each term of its phase polynomial. Three T gates put π/4 on x₀, x₁ and x₂; three pairs of CNOTs with a T† between them put −π/4 on each XOR of two inputs; the last ladder puts π/4 on x₀ ⊕ x₁ ⊕ x₂. The Boolean View confirms that its phase function as ANDs is just π·x₀x₁x₂, so this circuit is the CCZ gate of demo 10.0. The Optimiser keeps all seven T gates, and it cannot do better: seven is the fewest a unitary circuit for CCZ can have (PQS §10.8).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Demos"
+   ],
+   "file": "textbook/pqs10/pqs10-phase-poly.json",
+   "book": "textbook/pqs10.html#sec-10-1-2"
+  },
+  {
+   "id": "pqs10-and",
+   "name": "10.2 AND, and the Toffoli",
+   "description": "PQS §10.2.1: on the left, a two-input H-box followed by a Hadamard. Its matrix, in the Numbers Editor, is AND: |0⟩⟨00| + |0⟩⟨01| + |0⟩⟨10| + |1⟩⟨11| (PQS (10.16)). On the right, the Toffoli as an AND and an XOR: the controls’ Z spiders copy x₀ and x₁ into an H-box, the two-legged H-box after it is a Hadamard, and the X spider on the target adds the result (PQS (10.15)). With the number √2, its matrix is the Toffoli’s.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Demos"
+   ],
+   "file": "textbook/pqs10/pqs10-and.json",
+   "book": "textbook/pqs10.html#sec-10-2-1"
+  },
+  {
+   "id": "pqs10-fourier",
+   "name": "10.3 The graphical Fourier transform",
+   "description": "PQS Theorem 10.2.2, one click: the first step is CCZ as an H-box (10.14). The second applies **Graphical Fourier transform** from the **H-box ▾** menu to the H-box. Each of the H-box’s legs gets a Z spider with phase π/4, each pair of them a phase gadget with phase −π/4, and all three a gadget with phase π/4 (PQS (10.50)). That is the phase polynomial of (10.6) drawn as gadgets. The Proof Editor checks that the step is exact, and the Rule Reference beside it has the H-box rules of PQS Figure 10.1.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Demos"
+   ],
+   "file": "textbook/pqs10/pqs10-fourier.json",
+   "book": "textbook/pqs10.html#sec-10-2-4"
+  },
+  {
+   "id": "pqs10-maj",
+   "name": "10.4 A classical oracle for majority",
+   "description": "PQS (10.57): the oracle |x₀x₁x₂, z⟩ ↦ |x₀x₁x₂, z ⊕ MAJ(x)⟩ with a single Toffoli. It uses MAJ(x) = x₁ ⊕ (x₀ ⊕ x₁)(x₁ ⊕ x₂) (PQS (10.56)): two CNOTs put x₀ ⊕ x₁ and x₁ ⊕ x₂ on q0 and q1, the Toffoli adds their AND to z, two more CNOTs undo the first two, and a last CNOT adds x₁. The Boolean View recognises the circuit as a classical oracle and writes MAJ in its algebraic normal form, x₀x₁ ⊕ x₀x₂ ⊕ x₁x₂: three ANDs, though the circuit needs only one Toffoli.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Demos"
+   ],
+   "file": "textbook/pqs10/pqs10-maj.json",
+   "book": "textbook/pqs10.html#sec-10-3"
+  },
+  {
+   "id": "pqs10-ex01",
+   "name": "10.1 H-boxes and the CCZ",
+   "description": "Read off an H-box’s matrix, find the phase function of a CCZ in AND form, and draw the CCZ with one H-box (PQS (10.8), (10.14), §10.1.3).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Exercises"
+   ],
+   "file": "textbook/pqs10/pqs10-ex01.json",
+   "book": "textbook/pqs10.html#ex-10-1",
+   "exercise": {
+    "number": "10.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs10-ex02",
+   "name": "10.2 A Toffoli with a control set",
+   "description": "Prove with the H-box rules that a Toffoli with |1⟩ on a control is a CNOT, and with |0⟩ is the identity (PQS (10.26), (10.31)).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 2,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Exercises"
+   ],
+   "file": "textbook/pqs10/pqs10-ex02.json",
+   "book": "textbook/pqs10.html#ex-10-2",
+   "exercise": {
+    "number": "10.2",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs10-ex03",
+   "name": "10.3 Controlled gates",
+   "description": "Build a controlled swap with one Toffoli, and a controlled Hadamard from two T gates and one CNOT (PQS §10.2.3, (10.46), Exercise 10.6).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Exercises"
+   ],
+   "file": "textbook/pqs10/pqs10-ex03.json",
+   "book": "textbook/pqs10.html#ex-10-3",
+   "exercise": {
+    "number": "10.3",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs10-ex04",
+   "name": "10.4 An oracle for majority",
+   "description": "Read the majority function’s algebraic normal form, then build its oracle with a single Toffoli (PQS §10.3, (10.56), (10.57)).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Exercises"
+   ],
+   "file": "textbook/pqs10/pqs10-ex04.json",
+   "book": "textbook/pqs10.html#ex-10-4",
+   "exercise": {
+    "number": "10.4",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs10-ex05",
+   "name": "10.5 Borrowing a bit",
+   "description": "Build a Toffoli with three controls from four ordinary Toffolis and a borrowed bit, left as it was found (PQS §10.4, (10.60), (10.61)).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Exercises"
+   ],
+   "file": "textbook/pqs10/pqs10-ex05.json",
+   "book": "textbook/pqs10.html#ex-10-5",
+   "exercise": {
+    "number": "10.5",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs10-ex06",
+   "name": "10.6 The graphical Fourier transform",
+   "description": "Count the phase gadgets of a four-legged H-box (PQS Exercise 10.8), read off a phase, and check with the Fourier rewrite (Theorem 10.2.2).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 10 · Controlled gates and classical oracles",
+    "Exercises"
+   ],
+   "file": "textbook/pqs10/pqs10-ex06.json",
+   "book": "textbook/pqs10.html#ex-10-6",
+   "exercise": {
+    "number": "10.6",
+    "level": 2
+   }
+  },
+  {
    "id": "getting-started",
    "name": "Getting started: the Bell state",
    "description": "One state, four ways. The circuit (H, then CNOT, on |00⟩) prepares the Bell state; the Diagram Editor shows the same circuit as a PQP diagram; the proof simplifies that diagram, one checked rewrite at a time, to a cup; and the Dirac editor writes it out — click a saved formula to check another way of writing the same state. Edit the circuit and its diagram and Dirac follow (the proof keeps its own copies).",

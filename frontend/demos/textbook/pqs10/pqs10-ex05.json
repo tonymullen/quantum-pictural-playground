@@ -1,0 +1,168 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.5 Borrowing a bit",
+ "description": "Build a Toffoli with three controls from four ordinary Toffolis and a borrowed bit, left as it was found (PQS §10.4, (10.60), (10.61)).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Borrowed",
+    "nQubits": 5,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Borrowed · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 450,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "identity",
+      "x": 560,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs10-ex05",
+  "chapter": "10",
+  "number": "10.5",
+  "title": "Borrowing a bit",
+  "level": 3,
+  "statement": "A Toffoli with many controls cannot be built from ordinary Toffolis on its own wires, but one extra bit is enough, even if nobody tells you its state, as long as you give it back unchanged. PQS calls it a **borrowed bit** (§10.4).\n\n- (a) In **Borrowed**, the wires are x (q0), y (q1), z (q2), the borrowed bit b (q3) and the target t (q4). Build the gate that flips t when x, y and z are all 1 and does nothing else, b included, from at most four Toffolis and no gate with more than two controls. The Boolean View shows what your circuit does to every basis state, so you can see whether b comes back unchanged.",
+  "done": "“Borrowed” is the 3-controlled Toffoli, b untouched, from four Toffolis.",
+  "book": "textbook/pqs10.html#ex-10-5",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Borrowed",
+    "equals": "|00000\\rangle\\langle 00000| + |00001\\rangle\\langle 00001| + |00010\\rangle\\langle 00010| + |00011\\rangle\\langle 00011| + |00100\\rangle\\langle 00100| + |00101\\rangle\\langle 00101| + |00110\\rangle\\langle 00110| + |00111\\rangle\\langle 00111| + |01000\\rangle\\langle 01000| + |01001\\rangle\\langle 01001| + |01010\\rangle\\langle 01010| + |01011\\rangle\\langle 01011| + |01100\\rangle\\langle 01100| + |01101\\rangle\\langle 01101| + |01110\\rangle\\langle 01110| + |01111\\rangle\\langle 01111| + |10000\\rangle\\langle 10000| + |10001\\rangle\\langle 10001| + |10010\\rangle\\langle 10010| + |10011\\rangle\\langle 10011| + |10100\\rangle\\langle 10100| + |10101\\rangle\\langle 10101| + |10110\\rangle\\langle 10110| + |10111\\rangle\\langle 10111| + |11000\\rangle\\langle 11000| + |11001\\rangle\\langle 11001| + |11010\\rangle\\langle 11010| + |11011\\rangle\\langle 11011| + |11100\\rangle\\langle 11101| + |11101\\rangle\\langle 11100| + |11110\\rangle\\langle 11111| + |11111\\rangle\\langle 11110|",
+    "only": [
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 4,
+    "maxControls": 2,
+    "label": "(a) “Borrowed” is the 3-controlled Toffoli, from four Toffolis"
+   }
+  ],
+  "ungraded": []
+ }
+}

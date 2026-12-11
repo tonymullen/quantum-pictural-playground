@@ -1,0 +1,247 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.3 Controlled gates",
+ "description": "Build a controlled swap with one Toffoli, and a controlled Hadamard from two T gates and one CNOT (PQS §10.2.3, (10.46), Exercise 10.6).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Controlled swap",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-2",
+   "data": {
+    "name": "Controlled H",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Controlled swap · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Controlled H · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-2",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.6,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-1"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-1"
+        }
+       }
+      ]
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.6,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-2"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-2"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs10-ex03",
+  "chapter": "10",
+  "number": "10.3",
+  "title": "Controlled gates",
+  "level": 2,
+  "statement": "To make a gate controlled, PQS looks for the part of it that switches the rest on: the H-box whose extra wire becomes the control. Often it is enough to control a single piece and then repair what is left by trial and error (PQS §10.2.3).\n\n- (a) A swap is three CNOTs (PQS (10.46)). In **Controlled swap**, build the gate that swaps q1 and q2 when q0 is |1⟩, with at most three gates and only one of them a Toffoli. Think about what the outer two CNOTs do when the middle one is switched off.\n- (b) In **Controlled H**, build the controlled Hadamard, control q0 and target q1, with exactly one CNOT, two T-type gates (T or T†) and any number of H, S and S† gates, seven gates in all (PQS Exercise 10.6). It has to be exact, not just right up to a global phase.",
+  "done": "Both circuits are their gates, from the gates allowed.",
+  "book": "textbook/pqs10.html#ex-10-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Controlled swap",
+    "equals": "|000\\rangle\\langle 000| + |001\\rangle\\langle 001| + |010\\rangle\\langle 010| + |011\\rangle\\langle 011| + |100\\rangle\\langle 100| + |101\\rangle\\langle 110| + |110\\rangle\\langle 101| + |111\\rangle\\langle 111|",
+    "only": [
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 3,
+    "maxToffolis": 1,
+    "label": "(a) “Controlled swap” is a controlled swap, with one Toffoli and two CNOTs"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Controlled H",
+    "equals": "|00\\rangle\\langle 00| + |01\\rangle\\langle 01| + \\frac{1}{\\sqrt{2}}|10\\rangle\\langle 10| + \\frac{1}{\\sqrt{2}}|10\\rangle\\langle 11| + \\frac{1}{\\sqrt{2}}|11\\rangle\\langle 10| + \\frac{1}{\\sqrt{2}}(-1)|11\\rangle\\langle 11|",
+    "only": [
+     "ctrl",
+     "X",
+     "H",
+     "S",
+     "Sdg",
+     "T",
+     "Tdg"
+    ],
+    "maxGates": 7,
+    "maxControls": 1,
+    "controlledGates": [
+     "X"
+    ],
+    "label": "(b) “Controlled H” is a controlled Hadamard, from seven gates"
+   }
+  ],
+  "ungraded": []
+ }
+}

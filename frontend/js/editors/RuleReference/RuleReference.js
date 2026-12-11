@@ -72,9 +72,12 @@ export default class RuleReference {
     const top = document.createElement('div'); top.className = 'rule-card-top';
     const name = document.createElement('b'); name.textContent = r.name;
     const ref = document.createElement('span'); ref.className = 'rule-ref-pqp'; ref.textContent = r.ref;
-    if (r.pqs) {   // its name in Picturing Quantum Software, beside PQP's
-      const q = document.createElement('span'); q.className = 'rule-ref-pqs'; q.textContent = `PQS (${r.pqs})`;
-      q.title = `Picturing Quantum Software (Kissinger and van de Wetering) calls this rule (${r.pqs})`;
+    // its name in Picturing Quantum Software, beside PQP's: a short name in brackets, (sc); an equation or theorem as it is,
+    // and not at all when the citation already gives it (a rule that only PQS has)
+    const pqsName = r.pqs && (/^[a-z]+$/i.test(r.pqs) ? `(${r.pqs})` : r.pqs);
+    if (pqsName && !(r.ref || '').startsWith('PQS')) {
+      const q = document.createElement('span'); q.className = 'rule-ref-pqs'; q.textContent = `PQS ${pqsName}`;
+      q.title = `Picturing Quantum Software (Kissinger and van de Wetering) calls this rule ${pqsName}`;
       ref.append(' · ', q);
     }
     const th = document.createElement('span');

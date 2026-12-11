@@ -255,6 +255,14 @@ export const BIB = {
     note: 'Gflow in three measurement planes, and circuits extracted from patterns with it; PQS §9.5 is based on it.',
     checked: 'The publisher’s record (Crossref, doi:10.22331/q-2021-03-25-421), 2026-12-10.',
   },
+  backens2019: {
+    short: 'Backens & Kissinger 2019',
+    authors: 'Miriam Backens and Aleks Kissinger',
+    title: 'ZH: A complete graphical calculus for quantum computations involving classical non-linearity',
+    journal: 'Electronic Proceedings in Theoretical Computer Science', volume: '287', pages: '23–42', year: 2019, doi: '10.4204/EPTCS.287.2',
+    note: 'The H-box and the ZH-calculus; PQS §10.2 takes its H-boxes from it.',
+    checked: 'The publisher’s record (Crossref, doi:10.4204/EPTCS.287.2), 2026-12-10.',
+  },
   hein2004: {
     short: 'Hein, Eisert & Briegel 2004',
     authors: 'M. Hein, J. Eisert and H. J. Briegel',

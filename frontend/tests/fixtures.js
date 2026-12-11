@@ -2485,6 +2485,81 @@ log('\n=== M1s: Phase functions as ANDs and classical oracles (PQS §10.1.3, §1
   assert(oracleOf(ccz.table, 3) === null, '…nor is a circuit with phases');
 }
 
+log('\n=== M1t: Part II Chapter 10 — its exercises solved, and the gate rules of its grader (PQS §10.2–10.4) ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const store = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  const open = async id => { DocumentStore.clear(); const wb = await store.load(id); openWorkbookDocuments(wb); return wb.exercise; };
+  const results = ex => gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers: {} }).results.map(r => !!r.ok);
+  const setC = (name, cells) => { const c = DocumentStore.list('circuit').find(x => x.name === name); c._edit(() => { c.columns = []; for (const [t, q, gate] of cells) { while (c.columns.length <= t) c.columns.push(Array(c.nQubits).fill(null)); c.columns[t][q] = { gate }; } }); };
+  const cx = (t, c, x) => [[t, c, 'ctrl'], [t, x, 'X']], tof = (t, a, b, x) => [[t, a, 'ctrl'], [t, b, 'ctrl'], [t, x, 'X']];
+  // 10.2: (10.26) and (10.31), rule by rule
+  {
+    const ex = await open('pqs10-ex02');
+    const by = (d, k) => [...d.nodes.values()].filter(n => n.type.key === k);
+    const adj = (d, a, b) => d.wires.some(w => (w.fromNodeId === a.id && w.toNodeId === b.id) || (w.fromNodeId === b.id && w.toNodeId === a.id));
+    const state = d => by(d, 'x-spider').find(n => n.inputs + n.outputs === 1);
+    const hb = (d, k) => by(d, 'h-box').filter(n => n.inputs + n.outputs === k);
+    const onH = d => { const h = hb(d, 3)[0]; return [by(d, 'x-spider').find(n => n.inputs + n.outputs === 1 && adj(d, n, h)), h]; };
+    const run = (name, moves) => {
+      const p = DocumentStore.list('proof').find(x => x.name === name);
+      let at = 0;
+      for (const [rule, pick] of moves) {
+        at = p.duplicateStep(at); const d = p.steps[at].diagram;
+        const r = rulesFor(d, pick(d).map(n => n.id)).find(x => x.id === rule);
+        if (!r) return `${rule} is not offered`;
+        const res = applyRewrite(d, r); if (!res.ok) return res.why;
+        p.steps[at].relation = res.relation; p.steps[at].note = r.name; p.steps[at].ops = [{ op: 'rewrite', rule, sel: [] }];
+      }
+      return p.goalStatus().solved ? 'solved' : p.goalStatus().message;
+    };
+    assert(results(ex).every(ok => !ok), 'Exercise 10.2: neither proof is solved on the starter');
+    const one = run('Control set to |1⟩', [['copy', d => [state(d), by(d, 'z-spider').find(n => n.x === 120)]], ['hbox-one', onH],
+      ['hbox-had', d => [hb(d, 2)[0]]], ['hbox-had', d => [hb(d, 2)[0]]], ['hh', d => by(d, 'hadamard')], ['numbers', d => by(d, 'scalar')]]);
+    assert(one === 'solved', `(10.26) |1⟩ on a Toffoli's control leaves a CNOT: copy, H-box absorbs |1⟩, two Hadamards cancel (${one})`);
+    const zero = run('Control set to |0⟩', [['copy', d => [state(d), by(d, 'z-spider').find(n => n.x === 120)]], ['hbox-zero', onH],
+      ['fuse', d => { const z = by(d, 'z-spider').find(n => n.x === 220 && n.inputs + n.outputs === 3); return [z, by(d, 'z-spider').find(n => n !== z && n.inputs + n.outputs === 1 && adj(d, n, z))]; }],
+      ['identity', d => [by(d, 'z-spider').find(n => n.inputs + n.outputs === 2)]], ['hbox-had', d => [hb(d, 2)[0]]],
+      ['colour', d => [by(d, 'z-spider').find(n => n.inputs + n.outputs === 1)]],
+      ['fuse', d => { const x = by(d, 'x-spider').find(n => n.inputs + n.outputs === 3); return [x, by(d, 'x-spider').find(n => n !== x && n.inputs + n.outputs === 1 && adj(d, n, x))]; }],
+      ['identity', d => [by(d, 'x-spider').find(n => n.inputs + n.outputs === 2)]], ['numbers', d => by(d, 'scalar')]]);
+    assert(zero === 'solved', `(10.31) |0⟩ on a control leaves the identity: copy, |0⟩ explodes the H-box, then fusion (${zero})`);
+    assert(results(ex).every(ok => ok), '…and Exercise 10.2 grades both proofs as solved');
+  }
+  // 10.3: one Toffoli for a controlled swap; a controlled H from T gates, not a controlled-H gate
+  {
+    const ex = await open('pqs10-ex03');
+    setC('Controlled swap', [...cx(0, 2, 1), ...tof(1, 0, 1, 2), ...cx(2, 2, 1)]);
+    setC('Controlled H', [[0, 1, 'S'], [1, 1, 'H'], [2, 1, 'T'], ...cx(3, 0, 1), [4, 1, 'Tdg'], [5, 1, 'H'], [6, 1, 'Sdg']]);
+    assert(results(ex).join() === 'true,true', 'Exercise 10.3: CNOT·Toffoli·CNOT is a controlled swap, S H T · CNOT · T† H S† a controlled H (PQS Exercise 10.6)');
+    setC('Controlled swap', [...tof(0, 0, 2, 1), ...tof(1, 0, 1, 2), ...tof(2, 0, 2, 1)]);
+    setC('Controlled H', [[0, 0, 'ctrl'], [0, 1, 'H']]);
+    assert(results(ex).join() === 'false,false', '…three Toffolis (maxToffolis) and a controlled-H gate (controlledGates) are refused');
+  }
+  // 10.4: the majority oracle with one Toffoli
+  {
+    const ex = await open('pqs10-ex04'), maj = ex.checks.find(c => c.kind === 'diagram');
+    const ok = () => gradeExercise([maj], { store: DocumentStore, formulas: [] }).passed === 1;
+    setC('Yours', [...cx(0, 1, 0), ...cx(1, 2, 1), ...tof(2, 0, 1, 3), ...cx(3, 2, 1), ...cx(4, 1, 0), ...cx(5, 1, 3)]);
+    const one = ok();
+    setC('Yours', [...tof(0, 0, 1, 3), ...tof(1, 0, 2, 3), ...tof(2, 1, 2, 3)]);
+    assert(one && !ok(), 'Exercise 10.4: PQS (10.57) passes with one Toffoli; the normal form’s three Toffolis do not');
+  }
+  // 10.5: (10.61), a 3-controlled Toffoli from four Toffolis and a borrowed bit
+  {
+    const ex = await open('pqs10-ex05');
+    setC('Borrowed', [...tof(0, 2, 3, 4), ...tof(1, 0, 1, 3), ...tof(2, 2, 3, 4), ...tof(3, 0, 1, 3)]);
+    const a = results(ex)[0];
+    setC('Borrowed', [...tof(0, 0, 1, 3), ...tof(1, 2, 3, 4), ...tof(2, 0, 1, 3)]);
+    const b = results(ex)[0];
+    setC('Borrowed', [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'ctrl'], [0, 4, 'X']]);
+    assert(a && !b && !results(ex)[0], 'Exercise 10.5: (10.61) passes; (10.59), which needs b = 0, and one 3-controlled gate (maxControls) do not');
+  }
+}
+
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
 {
   // The dephasing dilation: a CNOT onto an environment in |0⟩, which is discarded
