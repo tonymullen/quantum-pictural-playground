@@ -23,6 +23,7 @@
  *   - Alt+drag / middle-drag  → pan; wheel → zoom; F → frame the selection (or everything)
  */
 import DiagramNode, { uprightText } from './DiagramNode.js';
+import { onPalette } from '../../core/Palette.js';
 import { ORIENTATIONS, orient, unorient } from '../../core/FlowDirection.js';
 import DiagramWire, { wireCurve, straightCurve, strokeCurve } from './DiagramWire.js';
 import diagramToIR from '../../core/DiagramToIR.js';
@@ -101,6 +102,7 @@ export default class DiagramCanvas {
     // Follow our own box too (e.g. a toolbar above wraps onto another line)
     this._ro = new ResizeObserver(() => this.resize());
     this._ro.observe(this.wrapEl);
+    this._offPalette = onPalette(() => this.draw());   // spider colours switched (🎨 Colours)
     // Hover-linking (Highlight.js): glow the nodes another view points at
     this._source = 'canvas-' + Math.random().toString(36).slice(2, 8);
     this._offHighlight = Highlight.on(h => this._onHighlight(h));
@@ -2135,6 +2137,7 @@ export default class DiagramCanvas {
   destroy() {
     if (this._offHighlight) this._offHighlight();
     if (this._ro) this._ro.disconnect();
+    if (this._offPalette) this._offPalette();
     this.doc.offChange(this._onDocChange);
     window.removeEventListener('pointermove', this._mm);
     window.removeEventListener('pointerup', this._mu); window.removeEventListener('pointercancel', this._mu);

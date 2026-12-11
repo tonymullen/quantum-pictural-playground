@@ -56,9 +56,9 @@
   white-space: nowrap;
 }
 .circuit-cell .cg-gate { width: 100%; height: 100%; }
-.cg-z { background: #6a9955; }       /* Z spiders */
-.cg-x { background: #ce4a4a; }       /* X spiders */
-.cg-h { background: #cca700; }       /* Hadamard */
+.cg-z { background: var(--z-col, #6a9955); }       /* Z spiders */
+.cg-x { background: var(--x-col, #ce4a4a); }       /* X spiders */
+.cg-h { background: var(--h-col, #cca700); color: var(--h-ink, #fff); }       /* Hadamard */
 .cg-y { background: #7a6aa8; }
 .cg-m { background: #e8e8e8; }       /* measurement (meter) */
 .cg-ctrl { width: 12px; height: 12px; border-radius: 50%; background: #e0e0e0; }

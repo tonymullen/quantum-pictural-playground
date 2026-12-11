@@ -17,6 +17,7 @@
  */
 
 import Ink from './Ink.js';
+import { palette, onPalette, textOn } from '../../core/Palette.js';
 import { portOffsets } from '../../core/FlowDirection.js';
 
 /**
@@ -66,6 +67,14 @@ export const NODE_TYPES = {
   // only (toolbar: false), so the toolbar keeps its row of PQP pieces.
   H_BOX:     { key: 'h-box',     label: 'H-box (PQS)', color: '#e3c44a', shape: 'hbox', defIn: 1, defOut: 1, variableArity: true, toolbar: false },
 };
+
+/** Z, X, Hadamard and H-box colours follow the palette (core/Palette.js), now and after every switch. */
+function applyPalette(p) {
+  NODE_TYPES.Z_SPIDER.color = p.z; NODE_TYPES.X_SPIDER.color = p.x;
+  NODE_TYPES.HADAMARD.color = p.h; NODE_TYPES.H_BOX.color = p.hbox;
+}
+applyPalette(palette());
+onPalette(applyPalette);
 
 export default class DiagramNode {
   constructor(type, x, y) {
@@ -278,7 +287,7 @@ export default class DiagramNode {
       ctx.beginPath(); ctx.rect(this.x - hw, this.y - r, hw * 2, r * 2); ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke();
     } else if (s === 'box') {
       ctx.beginPath(); ctx.rect(this.x-r, this.y-r, r*2, r*2); ctx.fill(); ctx.stroke();
-      if (!this.label) { ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif';
+      if (!this.label) { ctx.fillStyle=textOn(this.type.color); ctx.font='bold 14px sans-serif';
         ctx.textAlign='center'; ctx.textBaseline='middle'; uprightText(ctx,'H',this.x,this.y); }
     } else if (s === 'morphbox') {
       // PQP box: slanted right side, wider at the top (outputs); reflected per orientation

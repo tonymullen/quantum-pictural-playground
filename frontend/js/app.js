@@ -37,6 +37,7 @@ import { derivedDiagram } from './editors/CircuitEditor/CircuitDiagramLink.js';
 import Session from './workbooks/WorkbookSession.js';
 import { WORKSPACES, applyWorkspace, workspaceById } from './layout/Workspaces.js';
 import { installTapTips } from './ui/TapTips.js';
+import { palette, setPalette, PALETTES } from './core/Palette.js';
 
 // Register available editor types
 EditorRegistry.register(CircuitEditor);
@@ -85,6 +86,15 @@ bookLink.classList.add('app-book');
 bookLink.href = 'textbook/index.html'; bookLink.target = '_blank'; bookLink.rel = 'noopener';
 const classesBtn = barBtn('button', '👥', 'Classes', 'join a class, or teach one (opens in the focused panel)');
 const accountEl = el('span', 'app-account');
+// 🎨 Colours: green/red spiders, or a colour-blind-safe set (core/Palette.js); kept in this browser, the textbook too
+const paletteBtn = barBtn('button', '🎨', 'Colours', '');
+const showPalette = () => {
+  const p = palette(), other = PALETTES[p.key === 'classic' ? 'cvd' : 'classic'];
+  paletteBtn.title = `Spider colours: ${p.name}. Click for ${other.name.replace(/^./, c => c.toLowerCase())}`;
+  paletteBtn.classList.toggle('on', p.key !== 'classic');
+};
+paletteBtn.addEventListener('click', () => { setPalette(palette().key === 'classic' ? 'cvd' : 'classic'); showPalette(); });
+showPalette();
 const workspaceSel = el('select', 'wb-btn app-workspace');
 workspaceSel.title = 'Workspaces: ready-made panel layouts for common tasks. Your documents stay as they are';
 // Full screen, for a phone or a tablet (touch screens only: a desktop has F11 / the green button).
@@ -112,7 +122,7 @@ const renderFullscreen = () => {
 };
 document.addEventListener('fullscreenchange', renderFullscreen);
 document.addEventListener('webkitfullscreenchange', renderFullscreen);
-bar.append(title, el('span', 'app-sep', '·'), workbookEl, workspaceSel, el('span', 'app-spacer'), fullBtn, bookLink, shareBtn, saveBtn, browseBtn, classesBtn, accountEl);
+bar.append(title, el('span', 'app-sep', '·'), workbookEl, workspaceSel, el('span', 'app-spacer'), fullBtn, paletteBtn, bookLink, shareBtn, saveBtn, browseBtn, classesBtn, accountEl);
 
 /** Share the open workbook by a link (the workbook is inside the link). */
 shareBtn.addEventListener('click', async () => {

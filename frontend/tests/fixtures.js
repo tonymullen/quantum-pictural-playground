@@ -65,6 +65,7 @@ import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundar
 import * as ExactSyn from '../js/core/ExactSynthesis.js';
 import * as Nest from '../js/core/SpiderNest.js';
 import * as SCode from '../js/core/StabiliserCode.js';
+import { palette as currentPalette, setPalette, textOn } from '../js/core/Palette.js';
 import { encoderDiagram } from '../js/editors/CodeEditor/CodeEditor.js';
 
 const out = document.getElementById('out');
@@ -5100,6 +5101,15 @@ log('\n=== M1z: fixes from the review of PR #11 ===');
     const plain = strictFuse(''), dots = strictFuse('', NT.DOT), phased = strictFuse('π/2');
     assert(plain.status === 'ok' && dots.status === 'ok' && phased.status === 'fail' && /linear maps/.test(phased.hint),
       `Strict: fusing phase-free spiders or white dots is allowed, fusing π/2 phases is not (${phased.hint})`);
+  }
+  {
+    const start = currentPalette().key;
+    setPalette('cvd');
+    const cvd = [NT.Z_SPIDER.color, NT.X_SPIDER.color, NT.HADAMARD.color];
+    setPalette('classic');
+    assert(JSON.stringify(cvd) === JSON.stringify(['#2b88cc', '#d55e00', '#f0e442']) && NT.Z_SPIDER.color === '#6a9955' && textOn('#f0e442') !== '#fff' && textOn('#cca700') === '#fff',
+      'Palette: the colour-blind-safe set recolours Z, X and H, and back; an H on light yellow is written in dark ink');
+    setPalette(start);
   }
   const tall = new CircuitDocument('tall', 3);
   tall._edit(() => { tall.columns = [[{ gate: 'ctrl' }, { gate: 'ctrl' }, { gate: 'X' }], [{ gate: 'measure' }, null, null], [{ gate: 'X' }, null, null]]; });

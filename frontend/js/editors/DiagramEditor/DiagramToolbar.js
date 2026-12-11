@@ -79,7 +79,8 @@ export default class DiagramToolbar {
   }
 
   _swatchHTML(t) {
-    const c = t.color, s = t.shape;
+    // Z, X and H follow the palette through CSS variables (core/Palette.js), so a switch recolours the swatches at once
+    const c = { 'z-spider': `var(--z-col, ${t.color})`, 'x-spider': `var(--x-col, ${t.color})`, hadamard: `var(--h-col, ${t.color})` }[t.key] || t.color, s = t.shape;
     const base = 'display:inline-block;';
     if (s === 'circle')
       return `<span style="${base}width:14px;height:14px;border-radius:50%;background:${c};"></span>`;
