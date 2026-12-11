@@ -19,7 +19,7 @@ import Session from '../../workbooks/WorkbookSession.js';
 import DocumentStore from '../DocumentStore.js';
 import Account from '../../core/Account.js';
 import { renderMiniMarkup } from '../../core/MiniMarkup.js';
-import { gradeExercise, patternsInLayout } from '../../core/ExerciseGrader.js';
+import { gradeExercise, patternsInLayout, codesInLayout } from '../../core/ExerciseGrader.js';
 import {
   CHECK_KINDS, MATRIX_PROPERTIES, newCheck, hasDefaultLabel, captureFormula, captureNodes, nodesText,
   applyGoals, assignmentWorkbook, starterStore, starterSummary,
@@ -307,9 +307,9 @@ export default class ExerciseAuthor {
     const ex = this.ex;
     const formulas = this.panel.constructor.writtenFormulas();
     applyGoals(DocumentStore.list('proof'), ex.checks);
-    const here = gradeExercise(ex.checks, { store: DocumentStore, formulas, patterns: this.panel.constructor.writtenPatterns() });
+    const here = gradeExercise(ex.checks, { store: DocumentStore, formulas, patterns: this.panel.constructor.writtenPatterns(), codes: this.panel.constructor.writtenCodes() });
     const st = starterStore(ex);
-    const starter = st ? gradeExercise(ex.checks, { store: st, formulas: [], patterns: patternsInLayout(ex.starter.layout) }) : null;
+    const starter = st ? gradeExercise(ex.checks, { store: st, formulas: [], patterns: patternsInLayout(ex.starter.layout), codes: codesInLayout(ex.starter.layout) }) : null;
     this.trial = { here, starter };
     this.panel.render();
     return this.trial;

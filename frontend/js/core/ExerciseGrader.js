@@ -62,6 +62,14 @@
  *       the name of a circuit or diagram whose map the pattern implements (its
  *       map, the branch where every outcome is 0, in any of the three planes,
  *       is that map up to a number). The patterns come in ctx.patterns.
+ *   { kind: 'code', n?, k?, d?, css?, group?, ownLogicals?, error?: { maxWeight?, decoder?, logical? }, label }
+ *       Some stabiliser code in a Code Editor of the workbook (PQS ch. 12): its generators
+ *       commute and are independent; n, k, d — those parameters (d as the editor finds it);
+ *       css — it is a CSS code (or not); group — the group its generators make is the one
+ *       these Pauli strings make, signs and all; ownLogicals — logical operators were typed
+ *       in, and they are right (Exercise 12.5); error — the editor's error E: at most
+ *       maxWeight qubits, and with decoder 'least' or 'matching' (logical: true), correcting
+ *       E as that decoder says leaves a logical error. The codes come in ctx.codes.
  *   { kind: 'outcomes', doc, support?, count?, marginal?, only?, maxGates?, label }
  *       Measuring every qubit of the state the circuit `doc` makes (its inputs
  *       fixed; a Clifford circuit, so it is a stabiliser state, PQS §5.4.2)
@@ -90,6 +98,7 @@ import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
 import { gflow, angleProblem, patternTensor } from './Pattern.js';
 import { stabilisersOf, outcomesOf, allOutcomes } from './Stabiliser.js';
 import { ruleById } from './RuleBook.js';
+import { readCode, distance, inGroup, parseCode, parsePauliText, weight as pauliWeight, syndrome, decodeMinWeight, matchingDecode, outcome as codeOutcome } from './StabiliserCode.js';
 
 const toIR = doc => (typeof doc.toIR === 'function' ? doc.toIR() : diagramToIR(doc));
 const STRUCTURAL = new Set(['cup', 'cap', 'swap', 'identity']);
@@ -120,6 +129,18 @@ export function patternsInLayout(tree) {
     if (!n) return;
     if (n.type === 'split') { (n.children || []).forEach(walk); return; }
     if (n.editorType === 'Pattern Editor' && n.state && n.state.pattern) out.push(n.state.pattern);
+  };
+  walk(tree);
+  return out;
+}
+
+/** The codes held by Code Editors in a layout tree (their states). */
+export function codesInLayout(tree) {
+  const out = [];
+  const walk = n => {
+    if (!n) return;
+    if (n.type === 'split') { (n.children || []).forEach(walk); return; }
+    if (n.editorType === 'Code Editor' && n.state) out.push(n.state);
   };
   walk(tree);
   return out;
@@ -235,6 +256,49 @@ const OPS = {
 const PROP_NAMES = { selfAdjoint: 'self-adjoint', positive: 'positive', projector: 'a projector', isometry: 'an isometry', unitary: 'unitary' };
 
 const GRADERS = {
+  code(c, { codes = [] }) {
+    if (!codes.length) return { detail: 'There is no Code Editor with a code in it yet' };
+    let best = null;
+    for (const st of codes) {
+      const r = readCode(st), code = r.code;
+      let wrong = null;
+      if (!code) wrong = r.parsed.errors.length ? 'some generator cannot be read' : 'there are no generators';
+      else if (!code.ok) wrong = 'its generators are not commuting and independent';
+      else if (c.n != null && code.n !== c.n) wrong = `it is on ${code.n} qubits, and ${c.n} are wanted`;
+      else if (c.k != null && code.k !== c.k) wrong = `it has ${code.k} logical qubit${code.k === 1 ? '' : 's'}, and ${c.k} ${c.k === 1 ? 'is' : 'are'} wanted`;
+      else if (c.css != null && !!code.css !== c.css) wrong = c.css ? 'it is not a CSS code' : 'it is a CSS code';
+      else if (c.group) {
+        const want = parseCode(c.group.join('\n'));
+        const ok = want.n === code.n && want.gens.every(P => inGroup(P, code.gens, code.n) === 1) && code.gens.every(P => inGroup(P, want.gens, code.n) === 1);
+        if (!ok) wrong = 'its generators make a different stabiliser group';
+      }
+      if (!wrong && c.d != null) { const d = distance(code); if (d.d !== c.d) wrong = d.d ? `its distance is ${d.d}` : 'its distance could not be found'; }
+      if (!wrong && c.ownLogicals) {
+        if (r.Lsource !== 'given') wrong = 'no logical operators have been typed in';
+        else if (!r.Lok) wrong = `the logical operators are not right: ${r.Lproblems[0] || 'some cannot be read'}`;
+      }
+      if (!wrong && c.error) {
+        const pe = st.error ? parsePauliText(st.error, code.n) : null;
+        if (!pe || pe.why || (pe.n != null && pe.n !== code.n)) wrong = 'there is no error E (or it cannot be read)';
+        else {
+          const E = pe.P;
+          if (!E.x && !E.z) wrong = 'E is the identity';
+          else if (c.error.maxWeight != null && pauliWeight(E) > c.error.maxWeight) wrong = `E acts on ${pauliWeight(E)} qubits, and at most ${c.error.maxWeight} are wanted`;
+          else if (c.error.decoder) {
+            const s = syndrome(code, E);
+            const D = c.error.decoder === 'matching' ? matchingDecode(code, s) : decodeMinWeight(code, s);
+            const o = D && D.Q ? codeOutcome(code, r.Lok ? r.L : null, E, D.Q) : null;
+            if (!o) wrong = 'the decoder cannot correct this code';
+            else if (c.error.logical && o.kind !== 'logical') wrong = 'the decoder still corrects E';
+          }
+        }
+      }
+      if (!wrong) return { ok: true };
+      best = best || wrong;
+    }
+    return { detail: codes.length === 1 ? `Not yet: ${best}` : `None of the codes is right yet (one: ${best})` };
+  },
+
   pattern(c, { store, patterns = [] }) {
     const ps = patterns.filter(p => p && p.vertices && p.vertices.length);
     if (!ps.length) return { detail: 'There is no measurement pattern yet' };

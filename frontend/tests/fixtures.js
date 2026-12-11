@@ -49,7 +49,7 @@ import { parseScalarLabel } from '../js/core/ScalarLabel.js';
 import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
 import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
-import { gradeExercise, patternsInLayout } from '../js/core/ExerciseGrader.js';
+import { gradeExercise, patternsInLayout, codesInLayout } from '../js/core/ExerciseGrader.js';
 import { niceReal, niceComplex, niceMatrix, nicePhase, phaseDegrees } from '../js/core/NiceNumbers.js';
 import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
 import { foldRegion, unfoldBox, unfoldAll, isFolded } from '../js/editors/DiagramEditor/Fold.js';
@@ -64,6 +64,8 @@ import { WORKSPACES, workspaceSpec, currentDocs, applyWorkspace, specHas } from 
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 import * as ExactSyn from '../js/core/ExactSynthesis.js';
 import * as Nest from '../js/core/SpiderNest.js';
+import * as SCode from '../js/core/StabiliserCode.js';
+import { encoderDiagram } from '../js/editors/CodeEditor/CodeEditor.js';
 
 const out = document.getElementById('out');
 let passed = 0, failed = 0;
@@ -4761,6 +4763,112 @@ log('\n=== M1v: Part II Chapter 11 — its exercises solved, and sameAs in the g
     const g = c => gradeExercise([{ kind: 'diagram', ...c }], { store: DocumentStore, formulas: [], answers: {} }).results[0];
     assert(!g({ doc: 'B', sameAs: 'A' }).ok && g({ doc: 'B', sameAs: 'A', upToPhase: true }).ok, 'sameAs: S and ω·S are the same map only up to a phase');
     assert(/no diagram called “C”/.test(g({ doc: 'B', sameAs: 'C' }).detail), 'sameAs: a missing target is reported');
+  }
+}
+
+log('\n=== M1w: Code Editor — stabiliser codes, decoding, transversal gates and encoders (PQS ch. 12) ===');
+{
+  const pre = key => SCode.readCode({ gens: SCode.PRESETS[key].gens.join('\n'), logicals: SCode.PRESETS[key].logicals.join('\n') });
+  const params = key => { const r = pre(key), d = SCode.distance(r.code); return `${r.code.n},${r.code.k},${d.d}`; };
+  const want = { ghz: '3,1,1', '422': '4,2,2', '513': '5,1,3', steane: '7,1,3', color8: '8,3,2', rm15: '15,1,3', surface3: '9,1,3', surface5: '25,1,5', surface35: '15,1,3' };
+  assert(Object.entries(want).every(([k, v]) => params(k) === v), `the codes of PQS ch. 12 have their ⟦n,k,d⟧: ${Object.keys(want).map(k => `⟦${params(k)}⟧`).join(' ')}`);
+  assert(Object.keys(SCode.PRESETS).every(k => pre(k).Lok), '…and the logical operators they come with pass Exercise 12.5’s conditions');
+  // PQS's compact notation, signs, labels; problems named
+  const a = SCode.parseCode('X1 := X1X5X6X7\nX2X4X6X7\n# a comment\nX3X4X5X7'), b = SCode.parseCode('XIIIXXX\nIXIXIXX\nIIXXXIX');
+  assert(a.n === 7 && a.gens.every((g, i) => g.x === b.gens[i].x && g.z === 0), 'compact X1X5X6X7 (with a label, and a comment line) reads as XIIIXXX');
+  const bad = SCode.analyse(SCode.parseCode('XX\nZI\nXX').gens, 2);
+  assert(!bad.ok && bad.anticommute.length === 2 && bad.dependent.join() === '2', 'XX, ZI, XX: XX and ZI anti-commute, and the third is the first again');
+  const y = SCode.parsePauliText('−iY');
+  assert(y.P.e === 0 && !SCode.isHermitian(SCode.parsePauliText('iZ').P), '−iY = −i·iXZ = XZ, and iZ is not self-adjoint');
+  const r422 = pre('422');
+  assert(/should anti-commute/.test(SCode.checkLogicals(r422.code, SCode.parseLogicals('X1 = XXII\nZ1 = ZZII\nX2 = XIXI\nZ2 = ZIZI', 4))[0]), '⟦4,2,2⟧: X̄₁ = XXII and Z̄₁ = ZZII commute, which logical operators of one qubit must not');
+  // found logical operators: CSS ones pure, and the others right
+  const fs = SCode.findLogicals(pre('steane').code), f5 = SCode.findLogicals(pre('513').code);
+  assert(fs.X[0].z === 0 && fs.Z[0].x === 0 && SCode.weight(fs.X[0]) === 3 && !SCode.checkLogicals(pre('513').code, f5).length, 'found: the Steane code’s X̄ all X and of weight 3; the ⟦5,1,3⟧ code’s pass the checks');
+  // decoding: every one-qubit error corrected; matching on the surface codes; d = 5 matching corrects all weight-2 errors
+  const corrects = (key, decode) => {
+    const r = pre(key), n = r.code.n; let ok = 0, all = 0;
+    for (let q = 0; q < n; q++) for (const [x, z] of [[1, 0], [0, 1], [1, 1]]) {
+      const E = SCode.plain(x << q, z << q), D = decode(r.code, SCode.syndrome(r.code, E));
+      all++; if (D && D.Q && SCode.outcome(r.code, r.L, E, D.Q).kind === 'corrected') ok++;
+    }
+    return ok === all;
+  };
+  assert(['ghz', '513', 'steane', 'rm15', 'surface3', 'surface5'].filter(k => k !== 'ghz').every(k => corrects(k, SCode.decodeMinWeight)), 'least-weight decoding (Def. 12.1.9) corrects every one-qubit error of the ⟦5,1,3⟧, Steane, ⟦15,1,3⟧ and surface codes');
+  assert(corrects('surface3', SCode.matchingDecode) && corrects('surface5', SCode.matchingDecode) && SCode.matchingDecode(pre('steane').code, [1, 0, 0, 0, 0, 0]).why, '…and so does matching on the surface codes; the Steane code’s checks are no graph, so matching says so');
+  {
+    const r = pre('surface5'), n = 25; let ok = 0, all = 0;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (const [x, z] of [[1, 0], [0, 1]]) {
+      const E = x ? SCode.plain((1 << i) | (1 << j), 0) : SCode.plain(0, (1 << i) | (1 << j));
+      all++; const M = SCode.matchingDecode(r.code, SCode.syndrome(r.code, E));
+      if (M.Q && SCode.outcome(r.code, r.L, E, M.Q).kind === 'corrected') ok++;
+    }
+    assert(ok === all, `the d = 5 surface code: matching corrects all ${all} two-qubit X and Z errors (it corrects ⌊(5 − 1)/2⌋ = 2)`);
+    const r3 = pre('surface3'); let fails = 0;
+    for (let i = 0; i < 9; i++) for (let j = i + 1; j < 9; j++) { const E = SCode.plain((1 << i) | (1 << j), 0); const M = SCode.matchingDecode(r3.code, SCode.syndrome(r3.code, E)); if (SCode.outcome(r3.code, r3.L, E, M.Q).kind === 'logical') fails++; }
+    assert(fails > 0 && SCode.outcome(r3.code, r3.L, SCode.plain(0b11, 0), SCode.matchingDecode(r3.code, SCode.syndrome(r3.code, SCode.plain(0b11, 0))).Q).logical === 'X̄', `the d = 3 surface code: ${fails} two-qubit X errors become a logical X̄ under matching (X1X2 among them)`);
+  }
+  // the surface code's shape: d e − 1 checks, distance min(d, e)
+  assert([[2, 2], [3, 3], [3, 4], [4, 3], [5, 5], [4, 6]].every(([d, e]) => { const s = SCode.surfaceCode(d, e), c = SCode.analyse(s.gens, d * e); return c.ok && c.gens.length === d * e - 1 && SCode.distance(c).d === Math.min(d, e) && !SCode.checkLogicals(c, s).length; }),
+    'rotated surface codes of 2 × 2 to 4 × 6 qubits: d e − 1 commuting, independent checks, distance min(d, e), and X̄, Z̄ along a row and a column');
+  // transversal gates
+  const tr = key => { const r = pre(key); return SCode.transversal(r.code, r.L); };
+  const ts = tr('steane'), t4 = tr('422'), t15 = tr('rm15'), t5 = tr('513');
+  assert(ts.H.name === 'H' && ts.S.name === 'S†' && t4.H.name === 'H on both logical qubits, then a swap', 'Steane: H on every qubit is a logical H, S a logical S†; ⟦4,2,2⟧: H on every qubit is H on both then a swap (PQS after Thm 12.3.9)');
+  assert(t15.T.name === 'T†' && t15.triorthogonal.strong && !ts.T.keeps && !ts.triorthogonal.three && !t5.H.keeps && !t5.cnot, '⟦15,1,3⟧: T on every qubit is a logical T†, and the code is strongly triorthogonal (Example 12.3.12, Thm 12.3.11); not so for Steane; ⟦5,1,3⟧ is not CSS');
+  // encoders as circuits: random codes, random signs, given and found logical operators
+  {
+    let seed = 5; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % n; };
+    const masks = P => ({ x: P.x.reduce((m, b, q) => m | (b << q), 0), z: P.z.reduce((m, b, q) => m | (b << q), 0), e: P.e });
+    const encodes = (code, L, enc) => ['0', '+'].every(st => {
+      const c = JSON.parse(JSON.stringify(enc.circuit)); enc.logicalWires.forEach(w => { c.inputs[w] = st; });
+      const r = Stab.stabilisersOf(c); if (r.why) return false;
+      const T = r.generators.map(masks);
+      return [...code.gens, ...(st === '0' ? L.Z : L.X)].every(P => SCode.inGroup(P, T, code.n) === 1);
+    });
+    let ok = 0, all = 0, parity = 0;
+    for (let t = 0; t < 240; t++) {
+      const n = 2 + rnd(6), k = rnd(Math.min(3, n)), css = t % 2 === 0, cols = [], plus = new Set();
+      for (let i = 0; i < 4 + rnd(16); i++) {
+        const col = Array(n).fill(null), g = css ? 'CX' : ['H', 'S', 'CX', 'CX'][rnd(4)];
+        if (g === 'CX') { const p = rnd(n); let q = rnd(n - 1); if (q >= p) q++; col[p] = { gate: 'ctrl' }; col[q] = { gate: 'X' }; } else col[rnd(n)] = { gate: g };
+        cols.push(col);
+      }
+      if (css) for (let q = k; q < n; q++) if (rnd(2)) plus.add(q);
+      const tab = Stab.tableauOf({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols });
+      const X = tab.X.map(masks), Z = tab.Z.map(masks);
+      const gens = []; for (let q = k; q < n; q++) { const P = plus.has(q) ? X[q] : Z[q]; gens.push({ ...P, e: (P.e + 2 * rnd(2)) % 4 }); }
+      const code = SCode.analyse(gens, n), L = { X: X.slice(0, k), Z: Z.slice(0, k) }, F = SCode.findLogicals(code);
+      for (const LL of [L, F]) { all++; const e = SCode.encoderCircuit(code, LL); if (!e.why && encodes(code, LL, e)) ok++; if (e.form === 'parity') parity++; }
+    }
+    assert(ok === all && parity > 50, `encoders as circuits: ${all} random codes (CSS or not, random signs; given and found logical operators) — each encodes the code, signs and all, and each logical operator (${ok}/${all}; ${parity} in parity form)`);
+  }
+  // encoders as diagrams: the generators fix the image, and X̄ᵢ, Z̄ᵢ act as X, Z on input i
+  {
+    const pm = (P, n) => { const N = 1 << n, M = Tensor.zeros(N, N); for (let r = 0; r < N; r++) { let o = r, ph = P.e; for (let q = 0; q < n; q++) { if ((P.z >>> q) & 1 && (r >> (n - 1 - q)) & 1) ph += 2; if ((P.x >>> q) & 1) o ^= 1 << (n - 1 - q); } M.set(o, r, [[1, 0], [0, 1], [-1, 0], [0, -1]][ph % 4]); } return M; };
+    const near = (A, B) => A.d.every((v, i) => Math.hypot(v[0] - B.d[i][0], v[1] - B.d[i][1]) < 1e-8);
+    const good = (key, form) => {
+      const r = pre(key), doc = new DiagramDocument('enc'); encoderDiagram(doc, r.code, r.L, form);
+      const E = evaluateDiagram(diagramToIR(doc)).tensor, n = r.code.n, k = r.code.k;
+      if (!E || E.rows !== 1 << n || E.cols !== 1 << k) return false;
+      const lg = (t, i) => pm({ x: t === 'X' ? 1 << i : 0, z: t === 'Z' ? 1 << i : 0, e: 0 }, k);
+      return r.code.gens.every(g => near(Tensor.mul(pm(g, n), E), E)) && [...Array(k).keys()].every(i => ['X', 'Z'].every(t => near(Tensor.mul(pm(r.L[t][i], n), E), Tensor.mul(E, lg(t, i)))));
+    };
+    assert(['steane', '422', 'surface3', 'color8'].every(key => good(key, 'X') && good(key, 'Z')), 'encoders as ZX-diagrams, X-form and Z-form (PQS (12.21)–(12.23), (12.25)): Steane, ⟦4,2,2⟧, the d = 3 surface code and ⟦8,3,2⟧ — the generators fix the image and X̄ᵢ, Z̄ᵢ act as X, Z on input i');
+  }
+  // the 'code' check
+  {
+    const st = key => ({ gens: SCode.PRESETS[key].gens.join('\n'), logicals: SCode.PRESETS[key].logicals.join('\n') });
+    const g = (c, codes) => gradeExercise([{ kind: 'code', label: 'c', ...c }], { store: DocumentStore, formulas: [], codes }).results[0];
+    const shor = ['ZZIIIIIII', 'IZZIIIIII', 'IIIZZIIII', 'IIIIZZIII', 'IIIIIIZZI', 'IIIIIIIZZ', 'XXXXXXIII', 'IIIXXXXXX'];
+    assert(g({ n: 7, k: 1, d: 3, css: true }, [st('steane')]).ok && /distance is 2/.test(g({ d: 3 }, [st('422')]).detail) && /no Code Editor/.test(g({ d: 3 }, []).detail), 'code check: Steane is a ⟦7,1,3⟧ CSS code; ⟦4,2,2⟧ has distance 2; no Code Editor is reported');
+    assert(g({ group: shor }, [{ gens: [...shor].reverse().join('\n') }]).ok && g({ group: shor }, [{ gens: ['ZZIIIIIII', 'ZIZIIIIII', ...shor.slice(2)].join('\n') }]).ok && !g({ group: shor }, [{ gens: ['−ZZIIIIIII', ...shor.slice(1)].join('\n') }]).ok,
+      '…group: the same stabiliser group from other generators passes, a sign changed does not');
+    assert(!g({ ownLogicals: true }, [{ gens: 'XXXX\nZZZZ' }]).ok && g({ ownLogicals: true }, [st('422')]).ok, '…ownLogicals: found ones do not count, typed ones that are right do');
+    const e = c => g({ error: { maxWeight: 2, decoder: 'matching', logical: true } }, [{ ...st('surface3'), error: c }]);
+    assert(e('XXIIIIIII').ok && !e('XIIIIIIII').ok && !e('XXXIIIIII').ok, '…error: X1X2 on the d = 3 surface code fools matching; X1 is corrected, and X1X2X3 is too heavy');
+    const tree = { type: 'split', children: [{ type: 'leaf', editorType: 'Code Editor', state: st('steane') }, { type: 'leaf', editorType: 'Pattern Editor', state: {} }] };
+    assert(codesInLayout(tree).length === 1 && codesInLayout(null).length === 0, 'codesInLayout finds the Code Editors in a layout');
   }
 }
 

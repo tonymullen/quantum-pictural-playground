@@ -10,7 +10,7 @@ let _areaIdCounter = 0;
 const EDITOR_GROUPS = [
   ['Make', ['Circuit Editor', 'Diagram Editor', 'Proof Editor', 'Mix & Superpose Editor']],
   ['See', ['Dirac Formula Editor', 'Numbers Editor', 'Amplitude Viewer', 'Rule Reference']],
-  ['Compilation (PQS)', ['Optimiser', 'Boolean View', 'Stabiliser View', 'Pattern Editor']],
+  ['Compilation (PQS)', ['Optimiser', 'Boolean View', 'Stabiliser View', 'Pattern Editor', 'Code Editor']],
   ['Workbook', ['Exercise Area', 'Export Options', 'Workbook Browser', 'Classes']],
 ];
 

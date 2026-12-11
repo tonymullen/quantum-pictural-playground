@@ -9,6 +9,9 @@
  *     U Z_q U† (PQS §6.4); and a Pauli string pushed through it, U P U†
  *     and what measuring every qubit gives: the exact probabilities (strong
  *     simulation) and, on request, sampled outcomes (weak simulation, PQS §5.4.2)
+ *   · with some inputs fixed and the others open: the code it encodes (PQS §12.1.5) — the fixed
+ *     inputs' stabilisers pushed through are its generators, X and Z on the open inputs its
+ *     logical operators — as ⟦n,k,d⟧, and a button to open it in the Code Editor
  *   · folded away, “As bit strings”: Paulis as PQS's (z⃗ | x⃗) and the circuit
  *     as its symplectic matrix over 𝔽₂, checked to be symplectic (PQS §6.4.3–6.4.4)
  * A gate that is not Clifford (T, a rotation, a Toffoli, a measurement) is named,
@@ -19,6 +22,7 @@ import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subCircuit } from '../CircuitEditor/CircuitDocument.js';
 import { tableauOf, stabilisersOf, push, parsePauli, pauliText, bitText, symplecticOf, isSymplectic, levelThree, outcomesOf, sampleOutcomes, allOutcomes } from '../../core/Stabiliser.js';
+import { readCode, distance } from '../../core/StabiliserCode.js';
 
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
 const sub = k => String(k).split('').map(d => SUBS[d]).join('');
@@ -136,6 +140,7 @@ export default class StabiliserView {
     }
     const w = el('div', 'stabiliser-scroll'); w.appendChild(t); this.bodyEl.appendChild(w);
     this.bodyEl.appendChild(order);
+    if (!selected && st.magic === undefined) this._asCode(circ, tab);
 
     // push a Pauli through
     this._section('Push a Pauli through', 'PQS §6.1.1 · type a Pauli string, such as XZI or −Y');
@@ -175,6 +180,32 @@ export default class StabiliserView {
     };
     input.addEventListener('input', showBits);
     show(); showBits();
+  }
+
+  /**
+   * Some inputs fixed, the others open: an encoder (PQS §12.1.5). Its code's generators are the fixed inputs'
+   * own stabilisers pushed through; X and Z on each open input, pushed through, are the logical operators.
+   */
+  _asCode(circ, tab) {
+    const n = tab.n, ins = circ.inputs || [];
+    const OWN = { '0': 'Z', '1': '-Z', '+': 'X', '-': '-X', '+i': 'Y', '-i': '-Y' };
+    const one = (q, letter) => { const neg = letter[0] === '-', L = letter.replace('-', ''); return parsePauli((neg ? '-' : '') + 'I'.repeat(q) + L + 'I'.repeat(n - q - 1), n); };
+    const fixed = [...Array(n).keys()].filter(q => OWN[ins[q] || 'open']), open = [...Array(n).keys()].filter(q => (ins[q] || 'open') === 'open');
+    if (!fixed.length || !open.length) return;
+    const text = P => pauliText(P).replace(/^\+/, '');
+    const gens = fixed.map(q => text(push(tab, one(q, OWN[ins[q]]))));
+    const many = open.length > 1;
+    const logicals = open.flatMap((q, i) => [`X${many ? i + 1 : ''} = ${text(push(tab, one(q, 'X')))}`, `Z${many ? i + 1 : ''} = ${text(push(tab, one(q, 'Z')))}`]);
+    const r = readCode({ gens: gens.join('\n'), logicals: logicals.join('\n') });
+    if (!r.code || !r.code.ok) return;
+    const d = distance(r.code);
+    this._section('As a code', 'PQS §12.1.5 · with some inputs fixed, the circuit is an encoder: the logical qubits come in on the open inputs');
+    const row = el('div', 'stabiliser-push');
+    const b = el('button', 'stabiliser-btn', 'Open in the Code Editor');
+    b.addEventListener('click', () => window.dispatchEvent(new CustomEvent('qpp:open-view', { detail: { type: 'Code Editor', state: { gens: gens.join('\n'), logicals: logicals.join('\n') }, owner: this } })));
+    row.append(el('span', 'mono', `⟦${n},${r.code.k},${d.d ?? (d.atLeast ? `≥${d.atLeast}` : '?')}⟧`),
+      el('span', 'stabiliser-dim', `its ${fixed.length} fixed input${fixed.length === 1 ? '' : 's'} give the generators, and X and Z on ${open.map(q => `q${q}`).join(', ')} the logical operators`), b);
+    this.bodyEl.appendChild(row);
   }
 
   /**
