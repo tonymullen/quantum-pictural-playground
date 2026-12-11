@@ -18,7 +18,7 @@ const TYPES = {
 /**
  * @param {Blob} blob
  * @param {string} name   the suggested file name, with its extension
- * @returns {Promise<{ how: 'picked'|'downloaded'|'cancelled', name: string }>}
+ * @returns {Promise<{ how: 'picked'|'downloaded'|'canceled', name: string }>}
  */
 export async function saveBlob(blob, name) {
   const ext = (name.split('.').pop() || '').toLowerCase();

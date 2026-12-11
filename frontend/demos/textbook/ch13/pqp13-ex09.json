@@ -377,7 +377,7 @@
   "number": "13.9",
   "title": "Exploding spiders",
   "level": 3,
-  "statement": "PQP §13.3.3: the W class comes from **anti-spiders**, a family like the spiders that fuses along one wire (13.38) but **explodes** when two wires join two of them (13.40). The diagram **Anti-spiders** holds them as boxes labelled A, with the matrices of (13.36): one with one input and two outputs, one with two inputs and one output, one with one input and three outputs, and one with three inputs and one output.\n\n- (a) In **Spider loop**, join a Z spider with one input and two outputs to one with two inputs and one output by both wires. In **Anti-spider loop**, do the same with the two anti-spiders. Compare them, as in (13.41).\n- (b) In **Double loop**, join the one-to-three anti-spider to the three-to-one by all three wires (13.44).\n- (c) Answer the questions below.",
+  "statement": "PQP §13.3.3: the W class comes from **anti-spiders**, a family like the spiders that fuses along one wire (13.38) but **explodes** when two wires join two of them (13.40). The diagram **Anti-spiders** holds them as boxes labeled A, with the matrices of (13.36): one with one input and two outputs, one with two inputs and one output, one with one input and three outputs, and one with three inputs and one output.\n\n- (a) In **Spider loop**, join a Z spider with one input and two outputs to one with two inputs and one output by both wires. In **Anti-spider loop**, do the same with the two anti-spiders. Compare them, as in (13.41).\n- (b) In **Double loop**, join the one-to-three anti-spider to the three-to-one by all three wires (13.44).\n- (c) Answer the questions below.",
   "done": "The three loops are built and right, and the questions are answered.",
   "book": "textbook/ch13.html#ex-13-9",
   "checks": [
@@ -461,11 +461,11 @@
     "kind": "choice",
     "id": "q3",
     "label": "(c) Why W needs anti-spiders",
-    "question": "Why can the W state not be the three-legged state of any spider, white, grey or any other ONB’s (PQP Prop. 13.47)?",
+    "question": "Why can the W state not be the three-legged state of any spider, white, gray or any other ONB’s (PQP Prop. 13.47)?",
     "options": [
      "Because a spider’s three-legged state is Σᵢ |iii⟩ for its ONB, and a local unitary takes that to GHZ: every spider gives the GHZ class.",
      "Because spiders only have phases 0 and π.",
-     "Because W is not normalised.",
+     "Because W is not normalized.",
      "Because spiders cannot have three legs."
     ],
     "answer": 0,
@@ -473,7 +473,7 @@
     "why": [
      null,
      "Spiders can have any phase.",
-     "Normalisation is a number, and SLOCC ignores numbers.",
+     "Normalization is a number, and SLOCC ignores numbers.",
      "Spiders can have any number of legs."
     ]
    }

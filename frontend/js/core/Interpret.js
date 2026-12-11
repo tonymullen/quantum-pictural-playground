@@ -142,7 +142,7 @@ const BASIS = { '0': [1, 0], '1': [0, 1], '+': [_s2, _s2], '-': [_s2, -_s2], '�
  * Returns null if the label is not a basis label.
  */
 export function basisTensor(label, node) {
-  // One basis symbol per leg: a two-leg state labelled "01" is |0⟩ ⊗ |1⟩ (left leg first), like the ket |01⟩
+  // One basis symbol per leg: a two-leg state labeled "01" is |0⟩ ⊗ |1⟩ (left leg first), like the ket |01⟩
   const legs = node.totalOut + node.totalIn;
   const chars = [...(label || '').trim()];
   if (!chars.length || chars.length !== Math.max(1, legs) || !chars.every(ch => BASIS[ch])) return null;

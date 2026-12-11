@@ -1,6 +1,6 @@
 /**
  * Chapter 12 (Part II) — Fault-tolerant quantum computation (Picturing Quantum Software ch. 12): its demos and
- * exercise starters, centred on the Code Editor.
+ * exercise starters, centered on the Code Editor.
  *
  * Text: textbook/pqs12.html. PQS numbers are those of its HTML edition, Preprint Version 1.4.0. In the October
  * 2024 PDF (v1.1.0, ir.cwi.nl/pub/34646) this is Chapter 11: online §12.1.1 is its §11.1, §12.1.2–12.1.6 its §11.2
@@ -54,7 +54,7 @@ const SHOR = ['ZZIIIIIII', 'IZZIIIIII', 'IIIZZIIII', 'IIIIZZIII', 'IIIIIIZZI', '
   const t = SC.transversal(r.code, r.L);
   if (t.T.name !== 'T†' || !t.triorthogonal.strong) throw new Error('pqs12: T on the ⟦15,1,3⟧ code is not a logical T†');
 }
-/** The ⟦8,3,2⟧ colour code: T on the even corners of the cube, T† on the odd ones, is a logical CCZ. */
+/** The ⟦8,3,2⟧ color code: T on the even corners of the cube, T† on the odd ones, is a logical CCZ. */
 const CUBE_POWERS = [...Array(8).keys()].map(q => (q.toString(2).replace(/0/g, '').length % 2 ? 7 : 1)).join(' ');
 {
   const r = read(codeState('color8'));
@@ -157,7 +157,7 @@ demos.push({
   name: '12.2 Encoders of CSS codes',
   description: 'PQS §12.2.3 and Example 12.2.5: the ⟦4,2,2⟧ code with PQS’s logical operators, and its encoder in X-form and '
     + 'Z-form (12.23). In the X-form an X spider sits on each qubit, a Z spider with an input for each X̄, and an internal Z '
-    + 'spider for the X check XXXX; the Z-form is built the same way from the Z̄s and ZZZZ, colours reversed. The two '
+    + 'spider for the X check XXXX; the Z-form is built the same way from the Z̄s and ZZZZ, colors reversed. The two '
     + 'diagrams are the same map, and the Code Editor shows why H on every qubit is H on both logical qubits and then a '
     + 'swap: it turns the X-form into the Z-form with the logical qubits exchanged.',
   features: ['code-editor', 'code-logicals', 'code-encoder', 'code-transversal', 'node-z-spider', 'node-x-spider', 'numbers-linked'],
@@ -186,7 +186,7 @@ demos.push({
   anchor: 'sec-12-3-1',
   name: '12.4 Transversal gates',
   description: 'PQS §12.3.1. Left, the ⟦15,1,3⟧ quantum Reed–Muller code of Example 12.3.12: its matrix (I L_X ; 0 S_X) is '
-    + 'strongly 3-even, so T on all fifteen qubits is a logical T† (Theorem 12.3.11). Right, the ⟦8,3,2⟧ colour code of '
+    + 'strongly 3-even, so T on all fifteen qubits is a logical T† (Theorem 12.3.11). Right, the ⟦8,3,2⟧ color code of '
     + 'Example 12.3.15: T on every qubit keeps the code too, and the editor names the logical gate it makes. Type other '
     + 'powers of T under the T line to try them.',
   features: ['code-editor', 'code-transversal'],
@@ -199,13 +199,13 @@ demos.push({
   anchor: 'sec-12-1-5',
   name: '12.5 An encoder is a code',
   description: 'PQS §12.1.5: the ⟦5,1,3⟧ code of Example 12.1.7, and the encoder circuit the Code Editor’s “▭ Encoder as '
-    + 'circuit” made for it. The logical qubit comes in on q0, and the other wires start in |0⟩. The Stabiliser View reads '
+    + 'circuit” made for it. The logical qubit comes in on q0, and the other wires start in |0⟩. The Stabilizer View reads '
     + 'the circuit back: under **As a code** it finds ⟦5,1,3⟧, its generators the |0⟩ inputs’ Z pushed through, and its '
     + 'logical operators X and Z on q0 pushed through. **Open in the Code Editor** sends that code to the editor.',
   features: ['code-editor', 'code-encoder', 'stabiliser-view', 'stabiliser-code', 'stabiliser-tableau', 'circuit-inputs'],
   build() {
     const c = encoderOf('Encoder (⟦5,1,3⟧)', '513');
-    return split('vertical', 0.5, split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })),
+    return split('vertical', 0.5, split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id })),
       leaf('Code Editor', codeState('513')));
   },
 });
@@ -231,14 +231,14 @@ exercises.push({
   title: 'Counting qubits and errors',
   level: 1,
   summary: 'What k and d say about a code, and why the GHZ code is a distance-1 code (PQS §12.1.2–12.1.3, Def. 12.1.3, Thm 12.1.4).',
-  statement: 'A stabiliser code on n qubits with m independent generators encodes k = n − m logical qubits, and its distance '
-    + 'd is the weight of the lightest Pauli that commutes with every generator but is not a stabiliser (PQS Definition '
+  statement: 'A stabilizer code on n qubits with m independent generators encodes k = n − m logical qubits, and its distance '
+    + 'd is the weight of the lightest Pauli that commutes with every generator but is not a stabilizer (PQS Definition '
     + '12.1.3). The Code Editor holds the GHZ code of §12.1.2. Try errors on it before you answer.',
   done: 'All three questions are answered.',
   features: ['code-editor', 'code-decode', 'exercise-choice'],
   checks: [
     { kind: 'choice', id: 'k', label: '(a) Logical qubits',
-      question: 'A stabiliser code on 10 qubits has 6 independent, commuting generators. How many logical qubits does it encode?',
+      question: 'A stabilizer code on 10 qubits has 6 independent, commuting generators. How many logical qubits does it encode?',
       options: ['4', '6', '16', '2⁴ = 16'],
       answer: 0,
       explain: 'Each independent generator halves the space, so the code space has dimension 2¹⁰⁻⁶ = 2⁴, which is k = 4 qubits.',
@@ -247,12 +247,12 @@ exercises.push({
       question: 'A code has distance 5. On how many qubits can an error be and still always be corrected (Theorem 12.1.4)?',
       options: ['2', '4', '5', '1'],
       answer: 0,
-      explain: 'Errors on up to ⌊(d − 1)/2⌋ = 2 qubits are fixed by their syndrome, up to a stabiliser. Errors on up to d − 1 = 4 '
+      explain: 'Errors on up to ⌊(d − 1)/2⌋ = 2 qubits are fixed by their syndrome, up to a stabilizer. Errors on up to d − 1 = 4 '
         + 'qubits are detected.',
       why: [null, 'Up to 4 errors are detected, but two different errors of weight 3 can share a syndrome.', 'An error of weight 5 can be a logical operator, which no syndrome sees.', 'A distance-3 code corrects 1; distance 5 does better.'] },
     { kind: 'choice', id: 'ghz', label: '(c) The GHZ code',
       question: 'The GHZ code has generators ZZI and IZZ. Why is its distance 1?',
-      options: ['A Z on one qubit commutes with both generators and is not a stabiliser', 'An X on one qubit commutes with both generators',
+      options: ['A Z on one qubit commutes with both generators and is not a stabilizer', 'An X on one qubit commutes with both generators',
         'It has only two generators', 'Its logical X̄ = XXX has weight 3'],
       answer: 0,
       explain: 'Z on any one qubit, say ZII, commutes with ZZI and IZZ, so its syndrome is 00, yet it is not a product of them: it '
@@ -303,13 +303,13 @@ exercises.push({
     { kind: 'code', error: { maxWeight: 2, decoder: 'matching', logical: true }, label: '(a) A two-qubit error that matching turns into a logical error' },
     { kind: 'choice', id: 'why', label: '(b) Why two is the least',
       question: 'Why can no error on a single qubit fool the decoder on the d = 3 surface code?',
-      options: ['Errors of weight ≤ ⌊(d − 1)/2⌋ = 1 are fixed by their syndrome, up to a stabiliser', 'A single error never makes any check fire',
+      options: ['Errors of weight ≤ ⌊(d − 1)/2⌋ = 1 are fixed by their syndrome, up to a stabilizer', 'A single error never makes any check fire',
         'Matching always finds the error itself', 'The surface code has no logical operators of weight 3'],
       answer: 0,
       explain: 'Two errors of weight 1 with the same syndrome differ by a Pauli of weight at most 2 that commutes with every check, '
-        + 'and with d = 3 that must be a stabiliser (Theorem 12.1.4). A weight-2 error can share its syndrome with a weight-1 '
+        + 'and with d = 3 that must be a stabilizer (Theorem 12.1.4). A weight-2 error can share its syndrome with a weight-1 '
         + 'one that completes it into a logical operator, and matching prefers the lighter one.',
-      why: [null, 'Every single error on the surface code makes one or two checks fire.', 'It finds an error with that syndrome, which may differ from the real one by a stabiliser — harmless.',
+      why: [null, 'Every single error on the surface code makes one or two checks fire.', 'It finds an error with that syndrome, which may differ from the real one by a stabilizer — harmless.',
         'X̄ along a row has weight 3: that is the distance.'] },
   ],
   ungraded: [],
@@ -321,14 +321,14 @@ exercises.push({
 exercises.push({
   title: 'Transversal gates',
   level: 2,
-  summary: 'Which codes have transversal H and T, and powers of T on the ⟦8,3,2⟧ colour code that make a logical CCZ (PQS §12.3.1, Thm 12.3.9, Thm 12.3.11, Example 12.3.15).',
+  summary: 'Which codes have transversal H and T, and powers of T on the ⟦8,3,2⟧ color code that make a logical CCZ (PQS §12.3.1, Thm 12.3.9, Thm 12.3.11, Example 12.3.15).',
   statement: 'A transversal gate acts on each physical qubit separately (PQS Definition 12.3.4), so it cannot spread an error '
     + 'from one qubit to another.\n\n'
     + '- (a) Answer the question below.\n'
-    + '- (b) The Code Editor holds the ⟦8,3,2⟧ colour code of PQS Example 12.3.15. T on every qubit keeps the code, but the '
+    + '- (b) The Code Editor holds the ⟦8,3,2⟧ color code of PQS Example 12.3.15. T on every qubit keeps the code, but the '
     + 'logical gate is not quite a CCZ. Under **Powers of T**, give a power of T for each of the eight qubits (1 for T, 7 for '
     + 'T†) so that the editor reports a logical CCZ.',
-  done: 'The question is answered, and the Code Editor’s powers of T make a logical CCZ on the colour code.',
+  done: 'The question is answered, and the Code Editor’s powers of T make a logical CCZ on the color code.',
   features: ['code-editor', 'code-transversal', 'exercise-code', 'exercise-choice'],
   checks: [
     { kind: 'choice', id: 'h', label: '(a) Transversal H',
@@ -352,7 +352,7 @@ exercises.push({
   summary: 'An error the ⟦15,1,3⟧ code cannot see, and what 35p³ means for distilling |T⟩ states (PQS §12.3.5).',
   statement: 'In the 15-to-1 protocol of PQS §12.3.5, fifteen noisy |T⟩ states are injected into the ⟦15,1,3⟧ code and decoded. A faulty '
     + '|T⟩ is Z|T⟩, a Z error, and the output is kept only when the syndrome is 0.\n\n'
-    + '- (a) In the Code Editor, type a Z error on three qubits that the code does not detect and that is not a stabiliser.\n'
+    + '- (a) In the Code Editor, type a Z error on three qubits that the code does not detect and that is not a stabilizer.\n'
     + '- (b) Answer the questions below.',
   done: 'The Code Editor holds an undetectable three-qubit Z error, and both questions are answered.',
   features: ['code-editor', 'code-decode', 'exercise-code', 'exercise-choice'],
@@ -379,7 +379,7 @@ exercises.push({
 });
 // 12.6: fault-tolerant measurement (PQS §12.3.3, Exercise 12.17)
 exercises.push({
-  title: 'Measuring a stabiliser safely',
+  title: 'Measuring a stabilizer safely',
   level: 1,
   summary: 'Why measuring ZZZZ with one ancilla is not fault-tolerant, and what a cat state fixes (PQS §12.3.3, (12.58)–(12.60), Exercise 12.17).',
   statement: 'The naive way to measure Z ⊗ Z ⊗ Z ⊗ Z prepares one ancilla in |0⟩, applies a CNOT from each data qubit onto '
@@ -408,8 +408,8 @@ exercises.push({
       options: ['Weights 2 and 3', 'Weight 2 only', 'Weights up to 4', 'Every weight'],
       answer: 0,
       explain: 'With three CNOTs, a Z on the ancilla reaches at most the two data qubits after it, and a ZZ on two of the three '
-        + 'is the stabiliser ZZZ times a single Z. With two CNOTs it reaches one. So weight 4 is the smallest that needs a cat state.',
-      why: [null, 'A weight-3 measurement also works: two data errors from the ancilla are a stabiliser times one error.', 'At weight 4 a Z between the second and third CNOT gives two data errors that are not a stabiliser times one.', 'The point of the cat state is that large weights need it.'] },
+        + 'is the stabilizer ZZZ times a single Z. With two CNOTs it reaches one. So weight 4 is the smallest that needs a cat state.',
+      why: [null, 'A weight-3 measurement also works: two data errors from the ancilla are a stabilizer times one error.', 'At weight 4 a Z between the second and third CNOT gives two data errors that are not a stabilizer times one.', 'The point of the cat state is that large weights need it.'] },
   ],
   ungraded: [],
   build() {

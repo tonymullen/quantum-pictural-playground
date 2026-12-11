@@ -424,7 +424,7 @@ export default class ClassesPanel {
     box.appendChild(h('p', 'classes-dim', `Joined ${day(sd.joinedAt)} · last seen ${when(sd.student.lastSeenAt)}`));
 
     const catalogue = (this.catalogue || []).slice();
-    // exercises with activity that the catalogue does not list (e.g. from a newer book) still show
+    // exercises with activity that the catalog does not list (e.g. from a newer book) still show
     for (const a of d.assignments || []) catalogue.push({ id: a.exerciseId, name: a.title, exercise: { number: a.number } });
     for (const id of Object.keys(sd.progress)) if (!catalogue.some(c => c.id === id)) catalogue.push({ id, name: id, exercise: { number: exerciseLabel(id) } });
     const entries = catalogue.map(c => ({ c, e: sd.progress[c.id] || null, w: sd.work.find(w => w.exerciseId === c.id) || null }));

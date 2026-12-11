@@ -14,7 +14,7 @@
  *                            number of controls → Z spiders joined to one H-box (PQS (10.14)); an X target is
  *                            the H-box, a Hadamard and an X spider (PQS (10.15)); an anti-control has X(π) on its leg
  *   anything else          → one box over the involved qubits, carrying
- *                            its exact matrix (labelled e.g. "CCX", "CH")
+ *                            its exact matrix (labeled e.g. "CCX", "CH")
  *   input |0⟩,|1⟩,|+⟩,|−⟩  → X(0), X(π), Z(0), Z(π) state spiders
  *   output ⟨0|,…           → the matching effect spiders
  * The scalars the spider forms introduce (√2 per leg, 1/√2 per state/effect,

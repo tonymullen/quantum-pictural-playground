@@ -12,7 +12,7 @@ These need other materials: the software tour, a help page or a short video, or 
 |---|---|---|
 | App bar, workbooks and sharing | **Workbook status** (`app-workbook-status`): The open workbook’s name, where it came from, an exercise tag, and ● for unsaved changes |  |
 | App bar, workbooks and sharing | **Textbook link** (`app-textbook-link`): 📖 Textbook opens the book in a new tab |  |
-| App bar, workbooks and sharing | **Colours (colour-blind safe)** (`app-palette`): 🎨 Colours switches Z, X and H between green/red and a colour-blind-safe blue/vermillion; the textbook follows |  |
+| App bar, workbooks and sharing | **Colors (color-blind safe)** (`app-palette`): 🎨 Colors switches Z, X and H between green/red and a color-blind-safe blue/vermillion; the textbook follows |  |
 | App bar, workbooks and sharing | **Share a link** (`app-share`): 🔗 Share: a link with the whole workbook inside it; whoever opens it gets their own copy |  |
 | App bar, workbooks and sharing | **Unsaved-changes warning** (`app-unsaved-warning`): Warns before leaving with unsaved changes, or opening a shared link over them |  |
 | App bar, workbooks and sharing | **Log in** (`app-login`): Log in / Log out; signed in, workbooks are kept on the server |  |
@@ -54,7 +54,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | Numbers Editor | **Numbers of a selection** (`numbers-follows-selection`): The selected gates, nodes, wires’ past, or the shown bookmark |  |
 | Numbers Editor | **Export a matrix** (`numbers-export`): amsmath pmatrix, TikZ or an image |  |
 | Amplitude Viewer | **Export amplitudes** (`amp-export`): Circles, list or stacked outcomes |  |
-| Mix & Superpose Editor | **Mix problems and hints** (`mix-problems-hints`): Types differ, probabilities over 1, looks like amplitudes, sub-normalised… |  |
+| Mix & Superpose Editor | **Mix problems and hints** (`mix-problems-hints`): Types differ, probabilities over 1, looks like amplitudes, sub-normalized… |  |
 | Export | **Export images** (`export-image`): PNG, JPEG, width presets, background |  |
 | Export | **Export PDF** (`export-pdf`):  |  |
 | Export | **Export LaTeX** (`export-latex`): TikZ, Quantikz or amsmath; size; standalone; copy |  |
@@ -77,7 +77,7 @@ These need other materials: the software tour, a help page or a short video, or 
 |---|---|---|---|
 | **Workbook status** (`app-workbook-status`) | — | — |  |
 | **Textbook link** (`app-textbook-link`) | — | — |  |
-| **Colours (colour-blind safe)** (`app-palette`) | — | — |  |
+| **Colors (color-blind safe)** (`app-palette`) | — | — |  |
 | **Share a link** (`app-share`) | — | — |  |
 | **Save / Save a copy** (`app-save`) | Ch 3 | 3 | 1: 3.0 Getting around the Playground (demo) |
 | **Unsaved-changes warning** (`app-unsaved-warning`) | — | — |  |
@@ -121,7 +121,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Draw wires** (`diagram-draw-wire`) | Ch 3 | 3, 4, 5, 7, 8, 10, 11, 12, 13, S6, S10 | 26: 3.0 Getting around the Playground (demo); Ex 3.1 A state, a box and an effect; Ex 3.2 Side by side, one after the other; Ex 3.3 Numbers from states and effects; … |
 | **Spider legs by dragging** (`diagram-spider-legs`) | Ch 8 | 8, 13, S6, S10 | 6: 8.2 Spiders (demo); Ex 8.2 Spiders fuse; Ex 13.7 GHZ and W as diagrams; 6.1 Pauli projectors (demo); … |
 | **Select and move** (`diagram-select-move`) | Ch 3 | 3 | 2: 3.0 Getting around the Playground (demo); Ex 3.7 Diagram substitution |
-| **Delete** (`diagram-delete`) | Ch 3 | 3, 4, 6 | 3: 3.0 Getting around the Playground (demo); Ex 4.2 A process is a state, bent; Ex 6.8 No signalling |
+| **Delete** (`diagram-delete`) | Ch 3 | 3, 4, 6 | 3: 3.0 Getting around the Playground (demo); Ex 4.2 A process is a state, bent; Ex 6.8 No signaling |
 | **Splice and plug in** (`diagram-splice-plug`) | — | — |  |
 | **Merge wire pieces** (`diagram-merge-wire-pieces`) | Ch 3 | 3 | 1: Ex 3.7 Diagram substitution |
 | **Copy, cut, paste, duplicate** (`diagram-copy-paste`) | Ch 3 | 3, 4, 5, 6, 8, 9, 12, 13 | 16: Ex 3.7 Diagram substitution; Ex 4.4 The quartet; Ex 4.7 Positive processes; Ex 5.1 Reading a matrix entry; … |
@@ -137,13 +137,13 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Adjoint †** (`diagram-adjoint`) | Ch 4 | 4, 5, 8 | 6: 4.0 Cups, caps and sliding (demo); 4.2 Adjoints, conjugates and unitaries (demo); Ex 4.4 The quartet; Ex 4.7 Positive processes; … |
 | **Conjugate ‾** (`diagram-conjugate`) | Ch 4 | 4, 6 | 5: 4.0 Cups, caps and sliding (demo); 4.2 Adjoints, conjugates and unitaries (demo); Ex 4.4 The quartet; 6.1 Doubling (demo); … |
 | **Thick (doubled) pieces** (`diagram-thick`) | Ch 6 | 6, 7, 8, 9, 10, 11, 13 | 42: 6.0 The doubled picture (demo); 6.1 Doubling (demo); 6.2 Discarding and causality (demo); 6.4 Dilations, proved, and of any strength (demo); … |
-| **General process boxes** (`diagram-process-kind`) | Ch 6 | 6, 8, 10, 13 | 11: 6.5 Causal structure and non-signalling (demo); Ex 6.8 No signalling; Ex 6.9 No broadcasting; 8.1 Classical wires, cq-maps and deleting (demo); … |
+| **General process boxes** (`diagram-process-kind`) | Ch 6 | 6, 8, 10, 13 | 11: 6.5 Causal structure and non-signaling (demo); Ex 6.8 No signaling; Ex 6.9 No broadcasting; 8.1 Classical wires, cq-maps and deleting (demo); … |
 | **Thin/thick legs** (`diagram-leg-thin-thick`) | Ch 7 | 7, 8, 9, 10, 13 | 12: 7.0 Measuring in the Playground (demo); Ex 7.2 Demolition and non-demolition; Ex 7.3 Interference and which path; 8.0 Classical wires and white dots (demo); … |
 | **Thick/thin typing** (`diagram-strict-typing`) | Ch 8 | 8 | 1: 8.0 Classical wires and white dots (demo) |
 | **Pauli box (PQS)** (`diagram-pauli-box`) | Ch S6 | S6 | 2: 6.2 Pauli boxes (demo); Ex S6.3 Pauli boxes |
 | **Fold a box** (`diagram-fold`) | Ch S6 | S6 | 2: 6.2 Pauli boxes (demo); Ex S6.3 Pauli boxes |
 | **Unfold a box** (`diagram-unfold`) | Ch 4 | 4, 5 | 2: Ex 4.7 Positive processes; Ex 5.9 Self-adjoint is not positive |
-| **Rewrite row** (`diagram-rewrite-buttons`) | Ch 3 | 3, 4, 9, 11, 12, S5 | 14: Ex 3.5 Equal up to a number; Ex 3.7 Diagram substitution; Ex 4.8 Unitaries compose; 9.0 Phases and two colours (demo); … |
+| **Rewrite row** (`diagram-rewrite-buttons`) | Ch 3 | 3, 4, 9, 11, 12, S5 | 14: Ex 3.5 Equal up to a number; Ex 3.7 Diagram substitution; Ex 4.8 Unitaries compose; 9.0 Phases and two colors (demo); … |
 | **H-box (PQS)** (`diagram-hbox`) | Ch S10 | S10 | 7: 10.0 A CCZ gate, three ways (demo); 10.2 AND, and the Toffoli (demo); 10.3 The graphical Fourier transform (demo); 10.5 Circuits drawn with H-boxes (demo); … |
 | **H-box ▾ menu** (`diagram-hbox-menu`) | Ch S10 | S10 | 4: 10.3 The graphical Fourier transform (demo); 10.5 Circuits drawn with H-boxes (demo); Ex S10.2 A Toffoli with a control set; Ex S10.6 The graphical Fourier transform |
 | **Graph-like ▾ menu** (`diagram-graph-menu`) | Ch S5 | S5, S7 | 2: Ex S5.8 Removing internal spiders; Ex S7.7 Two gadgets cancel |
@@ -165,18 +165,18 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Number** (`node-scalar`) | Ch 3 | 3, 5, 6, 7, 9, 10, 11, S6 | 20: 3.2 States, effects and numbers (demo); Ex 3.5 Equal up to a number; Ex 3.9 Zero eats everything; Ex 3.10 What the checker checks; … |
 | **Wire piece** (`node-wire`) | Ch 3 | 3 | 1: Ex 3.7 Diagram substitution |
 | **White dot** (`node-white-dot`) | Ch 7 | 7, 8, 9, 10, 11, 13 | 30: 7.0 Measuring in the Playground (demo); 7.2 Backaction, collapse and protocols (demo); Ex 7.2 Demolition and non-demolition; Ex 7.3 Interference and which path; … |
-| **Discard ⏚** (`node-discard`) | Ch 6 | 6, 7, 8, 10, 13 | 26: 6.0 The doubled picture (demo); 6.2 Discarding and causality (demo); 6.4 Dilations, proved, and of any strength (demo); 6.5 Causal structure and non-signalling (demo); … |
+| **Discard ⏚** (`node-discard`) | Ch 6 | 6, 7, 8, 10, 13 | 26: 6.0 The doubled picture (demo); 6.2 Discarding and causality (demo); 6.4 Dilations, proved, and of any strength (demo); 6.5 Causal structure and non-signaling (demo); … |
 
 ### One-click rewrites
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Fuse spiders** (`rewrite-fuse`) | Ch 9 | 9, 10, 11, 12 | 21: 9.0 Phases and two colours (demo); 9.1 Phase spiders and phase gates (demo); Ex 9.1 Phases add up; Ex 9.2 T twice is S; … |
+| **Fuse spiders** (`rewrite-fuse`) | Ch 9 | 9, 10, 11, 12 | 21: 9.0 Phases and two colors (demo); 9.1 Phase spiders and phase gates (demo); Ex 9.1 Phases add up; Ex 9.2 T twice is S; … |
 | **Remove identity (spider)** (`rewrite-identity-spider`) | Ch 9 | 9, 11, 12 | 7: Ex 9.2 T twice is S; Ex 9.5 CNOT twice is nothing; Ex 9.9 Three CNOTs make a swap; Ex 9.10 A Clifford circuit in graph form; … |
 | **Remove identity box** (`rewrite-identity-box`) | Ch 3 | 3 | 1: Ex 3.7 Diagram substitution |
 | **Remove identity (region)** (`rewrite-identity-region`) | Ch 4 | 4, 6 | 3: Ex 4.8 Unitaries compose; Ex 4.9 Teleportation; Ex 6.5 Causality makes unitaries |
-| **Cancel H·H** (`rewrite-hh`) | Ch 3 | 3, 5, 9, 12 | 4: Ex 3.7 Diagram substitution; Ex 5.6 The X basis; Ex 9.4 Colour change, and back again; Ex 12.2 CZ from a CNOT |
-| **Colour change** (`rewrite-colour-change`) | Ch 9 | 9, 10, 11, 12 | 6: 9.5 The ZX-calculus (demo); Ex 9.4 Colour change, and back again; Ex 9.10 A Clifford circuit in graph form; 10.3 The laws (demo); … |
+| **Cancel H·H** (`rewrite-hh`) | Ch 3 | 3, 5, 9, 12 | 4: Ex 3.7 Diagram substitution; Ex 5.6 The X basis; Ex 9.4 Color change, and back again; Ex 12.2 CZ from a CNOT |
+| **Color change** (`rewrite-colour-change`) | Ch 9 | 9, 10, 11, 12 | 6: 9.5 The ZX-calculus (demo); Ex 9.4 Color change, and back again; Ex 9.10 A Clifford circuit in graph form; 10.3 The laws (demo); … |
 | **π-copy** (`rewrite-pi-copy`) | Ch 9 | 9, 10 | 3: Ex 9.6 Pushing a NOT through a CNOT; 10.3 The laws (demo); Ex 10.6 Find the mistake |
 | **Copy state** (`rewrite-copy-state`) | Ch 9 | 9 | 1: 9.5 The ZX-calculus (demo) |
 | **Disconnect (complementarity)** (`rewrite-hopf`) | Ch 9 | 9, 10, 11, 12 | 7: 9.2 Complementarity and the CNOT (demo); Ex 9.5 CNOT twice is nothing; Ex 9.9 Three CNOTs make a swap; 10.3 The laws (demo); … |
@@ -219,9 +219,9 @@ These need other materials: the software tour, a help page or a short video, or 
 | **X gate** (`gate-x`) | Ch 3 | 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, S4, S5, S6, S7, S10, S11, S12 | 55: 3.1 Composing processes (demo); Ex 3.6 A circuit is a diagram; 5.2 Gates, the X basis and the Bell basis (demo); Ex 5.8 Logic gates as linear maps; … |
 | **Y gate** (`gate-y`) | Ch 11 | 11, S6 | 2: Ex 11.2 Mermin’s operators; 6.4 The Paulis’ tableaux (demo) |
 | **Z gate** (`gate-z`) | Ch 6 | 6, 7, 8, 9, 10, 12, S5, S6, S10 | 21: 6.3 Kraus, Stinespring and mixing (demo); Ex 6.10 Teleportation in detail; Ex 7.5 Entanglement swapping; Ex 7.8 Gate teleportation; … |
-| **S and S† gates** (`gate-s`) | Ch 7 | 7, 9, 11, 13, S5, S6, S7, S10, S11 | 22: 7.4 Tomography (demo); Ex 7.10 State tomography; 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; … |
-| **T and T† gates** (`gate-t`) | Ch 7 | 7, 9, S6, S7, S10, S11 | 21: 7.4 Tomography (demo); 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; Ex S6.10 Level 3 or not; … |
-| **Z(θ) gate** (`gate-z-phase`) | Ch 9 | 9, 12, S5, S6, S9 | 12: 9.0 Phases and two colours (demo); Ex 9.2 T twice is S; 12.1 Gates as ZX diagrams (demo); 12.3 Graph states and measurement (demo); … |
+| **S and S† gates** (`gate-s`) | Ch 7 | 7, 9, 11, 13, S5, S6, S7, S10, S11 | 22: 7.4 Tomography (demo); Ex 7.10 State tomography; 9.0 Phases and two colors (demo); Ex 9.2 T twice is S; … |
+| **T and T† gates** (`gate-t`) | Ch 7 | 7, 9, S6, S7, S10, S11 | 21: 7.4 Tomography (demo); 9.0 Phases and two colors (demo); Ex 9.2 T twice is S; Ex S6.10 Level 3 or not; … |
+| **Z(θ) gate** (`gate-z-phase`) | Ch 9 | 9, 12, S5, S6, S9 | 12: 9.0 Phases and two colors (demo); Ex 9.2 T twice is S; 12.1 Gates as ZX diagrams (demo); 12.3 Graph states and measurement (demo); … |
 | **X(θ) gate** (`gate-x-phase`) | Ch 6 | 6, 7, 12, 13, S5, S9 | 12: Ex 6.2 The Born rule from doubling; Ex 6.6 A bit-flip channel; Ex 6.7 Purifying a mixed state; 7.3 von Neumann measurements and POVMs (demo); … |
 | **Ry(θ) gate** (`gate-ry`) | Ch 6 | 6 | 2: 6.4 Dilations, proved, and of any strength (demo); Ex 6.11 Amplitude damping |
 | **QFT and QFT†** (`gate-qft`) | Ch S7 | S7 | 2: 7.3 The quantum Fourier transform (demo); Ex S7.5 The quantum Fourier transform |
@@ -282,7 +282,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Rule: fold or unfold** (`rule-fold`) | Ch 4 | 4, 5 | 2: Ex 4.7 Positive processes; Ex 5.9 Self-adjoint is not positive |
 | **Rule: remove identity box** (`rule-identity-box`) | Ch 3 | 3 | 1: Ex 3.7 Diagram substitution |
 | **Rule: remove identity (assumption)** (`rule-identity-region`) | Ch 4 | 4, 6 | 3: Ex 4.8 Unitaries compose; Ex 4.9 Teleportation; Ex 6.5 Causality makes unitaries |
-| **Rule: cancel H·H** (`rule-hh`) | Ch 5 | 5, 9, S5, S10 | 4: Ex 5.6 The X basis; Ex 9.4 Colour change, and back again; Ex S5.2 Two Hadamard edges cancel; Ex S10.2 A Toffoli with a control set |
+| **Rule: cancel H·H** (`rule-hh`) | Ch 5 | 5, 9, S5, S10 | 4: Ex 5.6 The X basis; Ex 9.4 Color change, and back again; Ex S5.2 Two Hadamard edges cancel; Ex S10.2 A Toffoli with a control set |
 | **Rule: multiply numbers** (`rule-numbers`) | Ch 6 | 6, 9, 11, S4, S7 | 6: Ex 6.1 Global phases disappear; Ex 9.5 CNOT twice is nothing; Ex 11.6 The locality Spaghetti Monster; Ex 11.7 Drawing a contradiction; … |
 | **Rule: zero eats everything** (`rule-zero`) | Ch 3 | 3 | 2: Ex 3.5 Equal up to a number; Ex 3.9 Zero eats everything |
 | **Rule: up to a number** (`rule-approx`) | Ch 3 | 3 | 2: 3.2 States, effects and numbers (demo); Ex 3.5 Equal up to a number |
@@ -293,7 +293,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Rule: adjoint of both sides** (`rule-dagger-eq`) | — | — |  |
 | **Rule: fuse spiders** (`rule-fuse`) | Ch 6 | 6, 8, 9, 10, 11, S4, S7, S10 | 27: 6.4 Dilations, proved, and of any strength (demo); 8.2 Spiders (demo); 8.3 Measuring, encoding and decoherence as spiders (demo); Ex 8.2 Spiders fuse; … |
 | **Rule: remove identity (spider)** (`rule-identity`) | Ch 6 | 6, 8, 9, 11, S4, S7, S9, S10 | 11: 6.4 Dilations, proved, and of any strength (demo); 8.3 Measuring, encoding and decoherence as spiders (demo); Ex 9.2 T twice is S; Ex 9.5 CNOT twice is nothing; … |
-| **Rule: colour change** (`rule-colour`) | Ch 9 | 9, 10, 11, S5, S9 | 7: 9.5 The ZX-calculus (demo); Ex 9.4 Colour change, and back again; Ex 9.10 A Clifford circuit in graph form; 10.3 The laws (demo); … |
+| **Rule: color change** (`rule-colour`) | Ch 9 | 9, 10, 11, S5, S9 | 7: 9.5 The ZX-calculus (demo); Ex 9.4 Color change, and back again; Ex 9.10 A Clifford circuit in graph form; 10.3 The laws (demo); … |
 | **Rule: π-copy** (`rule-picopy`) | Ch 9 | 9, 10 | 3: Ex 9.6 Pushing a NOT through a CNOT; 10.3 The laws (demo); Ex 10.6 Find the mistake |
 | **Rule: copy state** (`rule-copy`) | Ch 6 | 6, 9, S7, S10 | 4: 6.4 Dilations, proved, and of any strength (demo); 9.5 The ZX-calculus (demo); Ex S7.7 Two gadgets cancel; Ex S10.2 A Toffoli with a control set |
 | **Rule: disconnect (complementarity)** (`rule-hopf`) | Ch 9 | 9, 10, 11, S4, S5 | 8: 9.2 Complementarity and the CNOT (demo); Ex 9.5 CNOT twice is nothing; Ex 9.9 Three CNOTs make a swap; 10.3 The laws (demo); … |
@@ -335,7 +335,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Numbers linked to a document** (`numbers-linked`) | Ch 3 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, S4, S5, S6, S7, S10, S11, S12 | 61: 3.2 States, effects and numbers (demo); Ex 3.3 Numbers from states and effects; 4.2 Adjoints, conjugates and unitaries (demo); 4.3 The cup, separability and teleportation (demo); … |
 | **Numbers of a selection** (`numbers-follows-selection`) | — | — |  |
 | **Exact matrix** (`numbers-matrix`) | Ch 3 | 3, 4, 5, 7, 8, 9, 11, 12, 13, S4, S5, S6, S7, S10, S11, S12 | 51: 3.2 States, effects and numbers (demo); Ex 3.3 Numbers from states and effects; 4.2 Adjoints, conjugates and unitaries (demo); Ex 4.4 The quartet; … |
-| **Colour map** (`numbers-colour-map`) | Ch 5 | 5, 11, S7 | 4: 5.0 Sums and matrices (demo); 11.3 Spiders in other theories (demo); Ex 11.8 Spiders in relations; 7.2 Pauli exponentials (demo) |
+| **Color map** (`numbers-colour-map`) | Ch 5 | 5, 11, S7 | 4: 5.0 Sums and matrices (demo); 11.3 Spiders in other theories (demo); Ex 11.8 Spiders in relations; 7.2 Pauli exponentials (demo) |
 | **State vector or ρ** (`numbers-state-vector-density`) | Ch 6 | 6, 7, 8, 10, 13 | 23: 6.0 The doubled picture (demo); Ex 6.1 Global phases disappear; Ex 6.2 The Born rule from doubling; Ex 6.3 Half a Bell state; … |
 | **Matrix properties** (`numbers-properties`) | Ch 4 | 4, 5, 7, 13, S6 | 11: Ex 4.7 Positive processes; 5.0 Sums and matrices (demo); Ex 5.8 Logic gates as linear maps; Ex 5.9 Self-adjoint is not positive; … |
 | **Eigenvalues / singular values** (`numbers-eigenvalues`) | Ch 4 | 4, 5, 7, 13, S6 | 5: Ex 4.7 Positive processes; Ex 5.9 Self-adjoint is not positive; Ex 7.7 A four-outcome POVM; Ex 13.5 Schmidt coefficients and rank; … |
@@ -365,32 +365,32 @@ These need other materials: the software tour, a help page or a short video, or 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
 | **Boolean View** (`boolean-view`) | Ch S4 | S4, S7, S10, S11 | 22: 4.0 Parity matrices (demo); 4.2 CNOTs on a line (demo); 4.3 States as subspaces (demo); Ex S4.1 Reading a parity matrix; … |
-| **Parity matrix** (`boolean-parity`) | Ch S4 | S4, S7 | 9: 4.0 Parity matrices (demo); 4.2 CNOTs on a line (demo); Ex S4.1 Reading a parity matrix; Ex S4.2 Synthesise it again; … |
-| **Phase polynomial** (`boolean-phase-polynomial`) | Ch S7 | S7, S10, S11 | 9: 7.0 Phase polynomials and the Optimiser (demo); 7.1 A phase gadget (demo); Ex S7.1 Reading a phase polynomial; Ex S7.2 Phase folding; … |
+| **Parity matrix** (`boolean-parity`) | Ch S4 | S4, S7 | 9: 4.0 Parity matrices (demo); 4.2 CNOTs on a line (demo); Ex S4.1 Reading a parity matrix; Ex S4.2 Synthesize it again; … |
+| **Phase polynomial** (`boolean-phase-polynomial`) | Ch S7 | S7, S10, S11 | 9: 7.0 Phase polynomials and the Optimizer (demo); 7.1 A phase gadget (demo); Ex S7.1 Reading a phase polynomial; Ex S7.2 Phase folding; … |
 | **Phase function as ANDs** (`boolean-and-form`) | Ch S10 | S10, S11 | 4: 10.0 A CCZ gate, three ways (demo); 10.1 CCZ from phase gadgets (demo); Ex S10.1 H-boxes and the CCZ; Ex S11.4 Counting T gates |
 | **Classical oracle** (`boolean-oracle`) | Ch S10 | S10 | 3: 10.4 A classical oracle for majority (demo); Ex S10.4 An oracle for majority; Ex S10.5 Borrowing a bit |
-| **Truth table** (`boolean-truth-table`) | Ch S4 | S4, S7, S10 | 5: 4.0 Parity matrices (demo); Ex S7.6 What the Optimiser can and cannot do; 10.4 A classical oracle for majority (demo); Ex S10.4 An oracle for majority; … |
+| **Truth table** (`boolean-truth-table`) | Ch S4 | S4, S7, S10 | 5: 4.0 Parity matrices (demo); Ex S7.6 What the Optimizer can and cannot do; 10.4 A classical oracle for majority (demo); Ex S10.4 An oracle for majority; … |
 | **As a subspace** (`boolean-subspace`) | Ch S4 | S4 | 2: 4.3 States as subspaces (demo); Ex S4.6 A state from a subspace |
-| **Synthesise as CNOTs** (`boolean-synthesise`) | Ch S4 | S4 | 1: 4.0 Parity matrices (demo) |
+| **Synthesize as CNOTs** (`boolean-synthesise`) | Ch S4 | S4 | 1: 4.0 Parity matrices (demo) |
 | **π/4 gadgets and spider nests** (`boolean-spider-nests`) | Ch S11 | S11 | 3: 11.1 A spider nest (demo); 11.2 Fewer T gates by decoding (demo); Ex S11.2 Spider nests |
 
-### Optimiser
+### Optimizer
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Optimiser** (`optimiser-view`) | Ch S5 | S5, S7, S10, S11 | 8: 5.0 A Clifford circuit, simplified (demo); Ex S5.6 Shrink a Clifford circuit; 7.0 Phase polynomials and the Optimiser (demo); Ex S7.6 What the Optimiser can and cannot do; … |
-| **Simplification level** (`optimiser-level`) | Ch S5 | S5, S7 | 3: 5.0 A Clifford circuit, simplified (demo); 7.0 Phase polynomials and the Optimiser (demo); Ex S7.6 What the Optimiser can and cannot do |
-| **Open the optimised circuit** (`optimiser-open`) | Ch S5 | S5, S11 | 4: 5.0 A Clifford circuit, simplified (demo); Ex S5.6 Shrink a Clifford circuit; 11.0 Exact synthesis of Example 11.1.4 (demo); Ex S11.1 Exact synthesis |
+| **Optimizer** (`optimiser-view`) | Ch S5 | S5, S7, S10, S11 | 8: 5.0 A Clifford circuit, simplified (demo); Ex S5.6 Shrink a Clifford circuit; 7.0 Phase polynomials and the Optimizer (demo); Ex S7.6 What the Optimizer can and cannot do; … |
+| **Simplification level** (`optimiser-level`) | Ch S5 | S5, S7 | 3: 5.0 A Clifford circuit, simplified (demo); 7.0 Phase polynomials and the Optimizer (demo); Ex S7.6 What the Optimizer can and cannot do |
+| **Open the optimized circuit** (`optimiser-open`) | Ch S5 | S5, S11 | 4: 5.0 A Clifford circuit, simplified (demo); Ex S5.6 Shrink a Clifford circuit; 11.0 Exact synthesis of Example 11.1.4 (demo); Ex S11.1 Exact synthesis |
 | **Exact synthesis** (`optimiser-exact-synthesis`) | Ch S11 | S11 | 2: 11.0 Exact synthesis of Example 11.1.4 (demo); Ex S11.1 Exact synthesis |
 
-### Stabiliser View
+### Stabilizer View
 
 | Feature | First used | Chapters | Uses |
 |---|---|---|---|
-| **Stabiliser View** (`stabiliser-view`) | Ch S5 | S5, S6, S12 | 15: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes; 6.0 Stabilisers and tableaux (demo); 6.3 A graph state (demo); … |
-| **Stabilisers of a state** (`stabiliser-state`) | Ch S5 | S5, S6 | 8: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes; 6.0 Stabilisers and tableaux (demo); 6.3 A graph state (demo); … |
-| **Clifford tableau** (`stabiliser-tableau`) | Ch S6 | S6, S12 | 6: 6.0 Stabilisers and tableaux (demo); 6.4 The Paulis’ tableaux (demo); Ex S6.6 Pushing a Pauli through; Ex S6.7 Same tableau, same Clifford; … |
-| **Push a Pauli through** (`stabiliser-push`) | Ch S6 | S6 | 3: 6.0 Stabilisers and tableaux (demo); 6.5 Bit strings and a symplectic matrix (demo); Ex S6.6 Pushing a Pauli through |
+| **Stabilizer View** (`stabiliser-view`) | Ch S5 | S5, S6, S12 | 15: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes; 6.0 Stabilizers and tableaux (demo); 6.3 A graph state (demo); … |
+| **Stabilizers of a state** (`stabiliser-state`) | Ch S5 | S5, S6 | 8: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes; 6.0 Stabilizers and tableaux (demo); 6.3 A graph state (demo); … |
+| **Clifford tableau** (`stabiliser-tableau`) | Ch S6 | S6, S12 | 6: 6.0 Stabilizers and tableaux (demo); 6.4 The Paulis’ tableaux (demo); Ex S6.6 Pushing a Pauli through; Ex S6.7 Same tableau, same Clifford; … |
+| **Push a Pauli through** (`stabiliser-push`) | Ch S6 | S6 | 3: 6.0 Stabilizers and tableaux (demo); 6.5 Bit strings and a symplectic matrix (demo); Ex S6.6 Pushing a Pauli through |
 | **Clifford hierarchy, level 3** (`stabiliser-hierarchy`) | Ch S6 | S6 | 1: Ex S6.10 Level 3 or not |
 | **Measuring every qubit** (`stabiliser-sample`) | Ch S5 | S5 | 2: 5.3 Weak and strong simulation (demo); Ex S5.7 Sampling outcomes |
 | **As bit strings** (`stabiliser-bits`) | Ch S6 | S6 | 2: 6.5 Bit strings and a symplectic matrix (demo); Ex S6.8 Cliffords as matrices of bits |
@@ -491,18 +491,18 @@ These need other materials: the software tour, a help page or a short video, or 
 
 - **Chapter 3 · Processes as diagrams**: 70 features, 70 first used here (Switch a panel’s editor, Split a panel, Merge panels, Resize panels, Workbook Browser, Save / Save a copy, Add pieces, Draw wires, Select and move, Delete, Diagram undo/redo, Pan, zoom, frame, Labels and phases (LaTeX), In/Out leg counts, ∘⊗ structure overlay, State, Box f, Effect, Dirac editor linked to a document, Generate the formula, Verify a formula, Step strip, Edit a step, Add a step, Insert a diagram as a step, Step relation = / ≈ / ≠, Automatic step checks, Rule notes, Rule: only connectivity matters, H gate, X gate, Controls, Circuit ↔ generated diagram, Number, Numbers linked to a document, Exact matrix, Rule: up to a number, Submit and feedback, Multiple-choice questions, Diagram picker, Proof picker, Rewrite row, Zero eats everything, Rule: zero eats everything, Rule Reference, Goal proofs (exercises), Goal progress, Place and move gates, Circuit ⊗ order, Generated diagram, Type a formula (LaTeX), Copy, cut, paste, duplicate, Paste to replace (rewrite), Shared clipboard, Hadamard box, Wire piece, Rule: remove identity box, Cancel H·H, Remove identity box, Merge wire pieces, Saved formulas, Rule: work out the numbers, Strict proofs, Assumptions, Given / Suppose hypotheses, Lines L₁, L₂ …, Derived lines, Rule: by hypothesis, Rule: no zero-divisors, Use for Dₖ).
 - **Chapter 4 · String diagrams**: 57 features, 29 first used here (Cup, Cap, Pull taut, Insert a snake, Slide round a cup or cap, Taut step, Rule: slide round a bend, Transpose ᵀ, Adjoint †, Conjugate ‾, Schmidt coefficients, Rule: yanking, Swap, Rule: a bend absorbs a crossing, Rule: pull taut, Matrix properties, Eigenvalues / singular values, Unfold a box, Rule: fold or unfold, Rule: the adjoint reflects, Remove identity (region), Rule: remove identity (assumption), Cite another proof, Rule: another proof, renamed, Form: contradiction, Cannot-hold premises, Bend round a cap, Rule: bend round a cap, X spider).
-- **Chapter 5 · Hilbert space from diagrams**: 56 features, 12 first used here (Colour map, Σ over (sums in a diagram), Sums in formulas, Linked highlighting, Rule: resolution of the identity, Z spider, Input states, Form: witness, Rule: cancel H·H, Rule: orthonormal basis, Circuit picker, For all (basis variables)).
+- **Chapter 5 · Hilbert space from diagrams**: 56 features, 12 first used here (Color map, Σ over (sums in a diagram), Sums in formulas, Linked highlighting, Rule: resolution of the identity, Z spider, Input states, Form: witness, Rule: cancel H·H, Rule: orthonormal basis, Circuit picker, For all (basis variables)).
 - **Chapter 6 · Quantum processes**: 75 features, 33 first used here (Thick (doubled) pieces, Discard ⏚, State vector or ρ, Bloch ball, Familiar vs PQP forms, Measure, Outputs: post-select or discard, Circuit → diagram, Workspace: Mixed states, Process: doubled matrix, causality, Mix & Superpose Editor, Mix, Live terms, Mix result in both notations, Open Numbers / Amplitudes, A mix drawn as PQP writes it, Z gate, Rule: fuse spiders, Rule: remove identity (spider), Rule: ⏚ as a sum over a basis, Rule: copy state, Ry(θ) gate, Process: Choi matrix, General process boxes, Classical outcome probabilities, Split by outcome, Rule: multiply numbers, X(θ) gate, Rank and purity of ρ, Superpose, Compare mixing and superposing, Symbolic weights and sliders, Classical control).
 - **Chapter 7 · Quantum measurement**: 58 features, 8 first used here (Circle notation, White dot, Thin/thick legs, T and T† gates, S and S† gates, Select, copy, paste gates, Partial states (wire chips), Group steps).
 - **Chapter 8 · Picturing classical-quantum processes**: 68 features, 6 first used here (Thick/thin typing, Rule: sums are linear, Spider legs by dragging, Rule: fuse ⏚ into a spider, Record which term ran, Mixed states as probabilities).
-- **Chapter 9 · Picturing phases and complementarity**: 63 features, 13 first used here (Fuse spiders, Z(θ) gate, Disconnect (complementarity), Rule: disconnect (complementarity), Rule: strong complementarity (bialgebra), Colour change, Copy state, Rule: colour change, Remove identity (spider), Multiply numbers, π-copy, Rule: π-copy, Add and remove qubits).
+- **Chapter 9 · Picturing phases and complementarity**: 63 features, 13 first used here (Fuse spiders, Z(θ) gate, Disconnect (complementarity), Rule: disconnect (complementarity), Rule: strong complementarity (bialgebra), Color change, Copy state, Rule: color change, Remove identity (spider), Multiply numbers, π-copy, Rule: π-copy, Add and remove qubits).
 - **Chapter 10 · Quantum theory: the full picture**: 75 features, 1 first used here (Workspace menu).
 - **Chapter 11 · Quantum foundations**: 54 features, 1 first used here (Y gate).
 - **Chapter 12 · Quantum computation**: 47 features, 2 first used here (Bookmarks π_n, Amplitudes at a bookmark).
 - **Chapter 13 · Quantum resources**: 55 features, 1 first used here (Entanglement note).
-- **Chapter S4 · CNOT circuits and parity matrices**: 21 features, 5 first used here (Boolean View, Parity matrix, Truth table, Synthesise as CNOTs, As a subspace).
-- **Chapter S5 · Clifford circuits and diagrams**: 33 features, 11 first used here (Optimiser, Simplification level, Open the optimised circuit, Diagram view direction, Amplitude list, Stabiliser View, Measuring every qubit, Stabilisers of a state, Graph-like ▾ menu, Rule: remove by local complementation, Rule: remove by pivoting).
-- **Chapter S6 · Stabiliser theory**: 35 features, 6 first used here (Clifford tableau, Push a Pauli through, Pauli box (PQS), Fold a box, As bit strings, Clifford hierarchy, level 3).
+- **Chapter S4 · CNOT circuits and parity matrices**: 21 features, 5 first used here (Boolean View, Parity matrix, Truth table, Synthesize as CNOTs, As a subspace).
+- **Chapter S5 · Clifford circuits and diagrams**: 33 features, 11 first used here (Optimizer, Simplification level, Open the optimized circuit, Diagram view direction, Amplitude list, Stabilizer View, Measuring every qubit, Stabilizers of a state, Graph-like ▾ menu, Rule: remove by local complementation, Rule: remove by pivoting).
+- **Chapter S6 · Stabilizer theory**: 35 features, 6 first used here (Clifford tableau, Push a Pauli through, Pauli box (PQS), Fold a box, As bit strings, Clifford hierarchy, level 3).
 - **Chapter S7 · Universal circuits**: 31 features, 5 first used here (Phase polynomial, QFT and QFT†, Swap, Rule: fuse phase gadgets, Rule: walk a phase gadget through a CNOT).
 - **Chapter S9 · Measurement-based quantum computation**: 20 features, 6 first used here (Pattern Editor, gflow and measurement order, Pattern as a diagram, Pattern as a circuit, Measurement planes, Graded patterns).
 - **Chapter S10 · Controlled gates and classical oracles**: 35 features, 10 first used here (Phase function as ANDs, H-box (PQS), H-box ▾ menu, Rule: graphical Fourier transform, Rule: graphical Fourier transform, back, Classical oracle, Controls as H-boxes, Rule: an H-box absorbs |1⟩, Rule: |0⟩ explodes an H-box, Rule: two-legged H-box is a Hadamard).

@@ -180,7 +180,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Stabiliser View",
+      "editorType": "Stabilizer View",
       "state": {
        "docId": "circ-1"
       }
@@ -195,7 +195,7 @@
   "number": "6.6",
   "title": "Pushing a Pauli through",
   "level": 2,
-  "statement": "A Clifford’s tableau lists where it sends each $X_q$ and $Z_q$. Every other Pauli string is a product of these, times a phase, so its image is the same product of their images (PQS §6.4.2). For instance, $Y = iXZ$, so $U Y U^\\dagger = i\\,(U X U^\\dagger)(U Z U^\\dagger)$.\n\n- (a) The circuit **U** is H on q0, a CNOT from q0 to q1, and S on q1. Read its tableau in the Stabiliser View, then work out $U (Z \\otimes Y) U^\\dagger$ by hand from the tableau, and answer the first question below.\n- (b) Type ZY into the view’s Push a Pauli through to check, and answer the second question.",
+  "statement": "A Clifford’s tableau lists where it sends each $X_q$ and $Z_q$. Every other Pauli string is a product of these, times a phase, so its image is the same product of their images (PQS §6.4.2). For instance, $Y = iXZ$, so $U Y U^\\dagger = i\\,(U X U^\\dagger)(U Z U^\\dagger)$.\n\n- (a) The circuit **U** is H on q0, a CNOT from q0 to q1, and S on q1. Read its tableau in the Stabilizer View, then work out $U (Z \\otimes Y) U^\\dagger$ by hand from the tableau, and answer the first question below.\n- (b) Type ZY into the view’s Push a Pauli through to check, and answer the second question.",
   "done": "Both questions are answered.",
   "book": "textbook/pqs06.html#ex-6-6",
   "checks": [

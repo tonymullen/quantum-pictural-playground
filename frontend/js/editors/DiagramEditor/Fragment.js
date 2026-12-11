@@ -7,7 +7,7 @@
  * So a fragment is itself a small open diagram with k inputs and m outputs.
  *
  *   copyFragment(doc, ids)          → fragment (plain data, no ids shared with doc)
- *   pasteFragment(doc, frag, x, y)  → the new nodes, centred on (x, y)
+ *   pasteFragment(doc, frag, x, y)  → the new nodes, centered on (x, y)
  *   regionBoundary(doc, ids)        → the legs of a region of doc, with the outside wire on each
  *   replaceRegion(doc, ids, frag)   → rewrite: the region becomes the fragment, reconnected in order
  *
@@ -89,7 +89,7 @@ export function copyFragment(doc, ids) {
   const data = doc.toJSON();
   const nodes = data.nodes.filter(n => set.has(n.id));
   const wires = data.wires.filter(w => set.has(w.fromNodeId) && set.has(w.toNodeId));
-  // Positions relative to the fragment's centre
+  // Positions relative to the fragment's center
   const cx = nodes.reduce((s, n) => s + n.x, 0) / nodes.length;
   const cy = nodes.reduce((s, n) => s + n.y, 0) / nodes.length;
   for (const n of nodes) { n.x -= cx; n.y -= cy; }
@@ -105,7 +105,7 @@ export function describeLegs(k, m) {
 }
 
 /**
- * Add a copy of the fragment to doc, centred on (x, y). Nodes get fresh ids.
+ * Add a copy of the fragment to doc, centered on (x, y). Nodes get fresh ids.
  * Not undoable by itself (the caller records the undo step).
  * @returns {import('./DiagramNode.js').default[]} the new nodes, in fragment order
  */

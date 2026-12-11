@@ -1,8 +1,8 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.1 Reading off stabilisers",
- "description": "Find the two Pauli strings that stabilise (|01⟩ + |10⟩)/√2, and see why no stabiliser group contains −I (PQS Def. 6.1.1, Prop. 6.1.8).",
+ "name": "6.1 Reading off stabilizers",
+ "description": "Find the two Pauli strings that stabilize (|01⟩ + |10⟩)/√2, and see why no stabilizer group contains −I (PQS Def. 6.1.1, Prop. 6.1.8).",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -217,17 +217,17 @@
   "id": "pqs06-ex01",
   "chapter": "6",
   "number": "6.1",
-  "title": "Reading off stabilisers",
+  "title": "Reading off stabilizers",
   "level": 1,
-  "statement": "A Pauli string P **stabilises** a state |ψ⟩ when P|ψ⟩ = |ψ⟩ (PQS Definition 6.1.1). The circuit **Prepared** starts from |00⟩, makes the Bell state with H and a CNOT (PQS Example 6.3.7), and then flips q1 with an X gate, so its output is (|01⟩ + |10⟩)/√2.\n\n- (a) Work out by hand which of XX, ZZ, −XX and −ZZ stabilise this state, then answer the first question below. You can check your answer in the Stabiliser View.\n- (b) Answer the second question.",
+  "statement": "A Pauli string P **stabilizes** a state |ψ⟩ when P|ψ⟩ = |ψ⟩ (PQS Definition 6.1.1). The circuit **Prepared** starts from |00⟩, makes the Bell state with H and a CNOT (PQS Example 6.3.7), and then flips q1 with an X gate, so its output is (|01⟩ + |10⟩)/√2.\n\n- (a) Work out by hand which of XX, ZZ, −XX and −ZZ stabilize this state, then answer the first question below. You can check your answer in the Stabilizer View.\n- (b) Answer the second question.",
   "done": "Both questions are answered.",
   "book": "textbook/pqs06.html#ex-6-1",
   "checks": [
    {
     "kind": "choice",
     "id": "gens",
-    "label": "(a) Its stabilisers",
-    "question": "Which two Pauli strings generate the stabiliser group of (|01⟩ + |10⟩)/√2?",
+    "label": "(a) Its stabilizers",
+    "question": "Which two Pauli strings generate the stabilizer group of (|01⟩ + |10⟩)/√2?",
     "options": [
      "XX and −ZZ",
      "XX and ZZ",
@@ -238,7 +238,7 @@
     "explain": "XX swaps |01⟩ and |10⟩, so it fixes their sum. Z ⊗ Z gives −1 on both |01⟩ and |10⟩, so it is −ZZ that fixes the state.",
     "why": [
      null,
-     "Those stabilise the Bell state (|00⟩ + |11⟩)/√2, before the X gate. Try Z ⊗ Z on |01⟩.",
+     "Those stabilize the Bell state (|00⟩ + |11⟩)/√2, before the X gate. Try Z ⊗ Z on |01⟩.",
      "Try X ⊗ X on |01⟩ + |10⟩: it swaps the two terms, so it leaves the sum alone.",
      "Apply XZ to |01⟩: you get −|11⟩, which is not part of the state at all."
     ]
@@ -247,7 +247,7 @@
     "kind": "choice",
     "id": "minusI",
     "label": "(b) Why not −I",
-    "question": "PQS Proposition 6.1.8 says that a stabiliser group never contains −I. Why?",
+    "question": "PQS Proposition 6.1.8 says that a stabilizer group never contains −I. Why?",
     "options": [
      "−I|ψ⟩ = −|ψ⟩, so the only state −I fixes is the zero vector",
      "−I is not a Pauli string",
@@ -255,7 +255,7 @@
      "A group containing −I would be infinite"
     ],
     "answer": 0,
-    "explain": "A stabiliser group must fix some non-zero state (Definition 6.1.7). If −I were in it, every state it fixed would satisfy |ψ⟩ = −|ψ⟩.",
+    "explain": "A stabilizer group must fix some non-zero state (Definition 6.1.7). If −I were in it, every state it fixed would satisfy |ψ⟩ = −|ψ⟩.",
     "why": [
      null,
      "−I is i²·I, which is in the Pauli group: it is the identity string with the phase −1.",

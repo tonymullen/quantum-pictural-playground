@@ -1,8 +1,8 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "7.6 What the Optimiser can and cannot do",
- "description": "Count the T gates the Optimiser keeps in a Clifford+T circuit, see why it keeps 8 of 14, and find that the circuit needs none (PQS §7.6).",
+ "name": "7.6 What the Optimizer can and cannot do",
+ "description": "Count the T gates the Optimizer keeps in a Clifford+T circuit, see why it keeps 8 of 14, and find that the circuit needs none (PQS §7.6).",
  "summary": {
   "circuits": 2,
   "diagrams": 0,
@@ -822,7 +822,7 @@
        },
        {
         "type": "leaf",
-        "editorType": "Optimiser",
+        "editorType": "Optimizer",
         "state": {
          "docId": "circ-1"
         }
@@ -858,9 +858,9 @@
   "id": "pqs07-ex06",
   "chapter": "7",
   "number": "7.6",
-  "title": "What the Optimiser can and cannot do",
+  "title": "What the Optimizer can and cannot do",
   "level": 3,
-  "statement": "The circuit **Given** is a Toffoli, a CNOT and another Toffoli. The Optimiser beside it reads each Toffoli as seven T gates and some CNOTs, so it starts from 14 T gates. It then simplifies the circuit as a ZX-diagram (PQS §7.6) and extracts a circuit again.\n\n- (a) Try both settings of the Optimiser’s **Simplify by** menu, and answer the first question below.\n- (b) Answer the second question below.\n- (c) Now look at Given’s truth table in the Boolean View. In the circuit **Yours**, build a circuit of at most two gates that is exactly the same map as Given.",
+  "statement": "The circuit **Given** is a Toffoli, a CNOT and another Toffoli. The Optimizer beside it reads each Toffoli as seven T gates and some CNOTs, so it starts from 14 T gates. It then simplifies the circuit as a ZX-diagram (PQS §7.6) and extracts a circuit again.\n\n- (a) Try both settings of the Optimizer’s **Simplify by** menu, and answer the first question below.\n- (b) Answer the second question below.\n- (c) Now look at Given’s truth table in the Boolean View. In the circuit **Yours**, build a circuit of at most two gates that is exactly the same map as Given.",
   "done": "Both questions are answered, and “Yours” is exactly Given, in at most two gates.",
   "book": "textbook/pqs07.html#ex-7-6",
   "checks": [
@@ -893,15 +893,15 @@
      "Local complementation and pivoting only remove spiders whose phases are multiples of π/2; a T phase goes only when two spiders fuse and their phases add up to such a multiple",
      "8 T gates is the fewest that any circuit for this map can have",
      "Extracting a circuit from the simplified diagram adds T gates back",
-     "The Optimiser keeps T gates on purpose, to keep the circuit shallow"
+     "The Optimizer keeps T gates on purpose, to keep the circuit shallow"
     ],
     "answer": 0,
-    "explain": "This is PQS’s observation in §7.6: none of the Clifford rewrites removes a spider with a non-Clifford phase. PQS adds phase-gadget rules (Lemmas 7.6.1, 7.6.2) and gadget fusion (Lemma 7.6.8) to go further; the Playground’s Optimiser does not have them.",
+    "explain": "This is PQS’s observation in §7.6: none of the Clifford rewrites removes a spider with a non-Clifford phase. PQS adds phase-gadget rules (Lemmas 7.6.1, 7.6.2) and gadget fusion (Lemma 7.6.8) to go further; the Playground’s Optimizer does not have them.",
     "why": [
      null,
      "Part (c) shows otherwise.",
      "Extraction turns the phases of the spiders that are left into Z(α) gates, one per spider; it does not make new ones.",
-     "The Optimiser does not look at depth at all."
+     "The Optimizer does not look at depth at all."
     ]
    },
    {

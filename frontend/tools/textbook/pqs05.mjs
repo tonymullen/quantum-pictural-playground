@@ -9,8 +9,8 @@
  *
  * The local complementation of a graph state (PQS (5.4), written there with ∝)
  * holds on the nose in the Playground: X(−π/2) on u and Z(π/2) on its
- * neighbours turn |path⟩ into exactly |triangle⟩, so Exercise 5.4 can check it
- * exactly. Exercise 5.6's Given circuit is one whose Optimiser circuit is
+ * neighbors turn |path⟩ into exactly |triangle⟩, so Exercise 5.4 can check it
+ * exactly. Exercise 5.6's Given circuit is one whose Optimizer circuit is
  * exactly the same map, global phase included; the build checks that it still is.
  */
 import { add, wire, NT, circuit, goalProof, leaf, split, withExercise, derivedDiagram, inWire, CircuitDocument, copyInto } from '../demo-kit.mjs';
@@ -68,7 +68,7 @@ const formulaOf = (n, cells, inputs) => diracOf(circuitTensor(detached(n, cells,
 
 /* ---------------- Demos ---------------- */
 
-// A Clifford circuit of 24 gates (H, S, CNOT) that the Optimiser shortens; generated once by a seeded random walk.
+// A Clifford circuit of 24 gates (H, S, CNOT) that the Optimizer shortens; generated once by a seeded random walk.
 const TOUR = [[0, 2, 'H'], [1, 0, 'S'], [2, 0, 'ctrl'], [2, 1, 'X'], [3, 1, 'H'], [4, 2, 'S'], [5, 1, 'ctrl'], [5, 2, 'X'],
   [6, 0, 'H'], [7, 2, 'H'], [8, 1, 'S'], [9, 2, 'ctrl'], [9, 0, 'X'], [10, 0, 'S'], [11, 1, 'H'], [12, 0, 'ctrl'], [12, 2, 'X'],
   [13, 2, 'S'], [14, 1, 'ctrl'], [14, 0, 'X'], [15, 0, 'H'], [16, 2, 'H'], [17, 1, 'S'], [18, 0, 'ctrl'], [18, 1, 'X'],
@@ -79,13 +79,13 @@ demos.push({
   anchor: 'playground',
   name: '5.0 A Clifford circuit, simplified',
   description: 'PQS §5.2–5.3: a circuit of H, S and CNOT gates is a Clifford circuit, and its ZX-diagram can be simplified '
-    + 'by local complementation and pivoting until no internal spiders are left. The Optimiser does this and extracts a '
+    + 'by local complementation and pivoting until no internal spiders are left. The Optimizer does this and extracts a '
     + 'shorter circuit; it says how many local complementations and pivots it used, and checks that the new circuit is '
     + 'the same map up to a global phase. Change the circuit and watch the counts follow.',
   features: ['optimiser-view', 'optimiser-level', 'optimiser-open', 'gate-h', 'gate-s', 'circuit-control', 'gate-x', 'circuit-place-gates'],
   build() {
     const c = C('Clifford circuit', 3, TOUR, OPEN3);
-    return split('vertical', 0.42, leaf('Circuit Editor', { docId: c.id }), leaf('Optimiser', { docId: c.id }));
+    return split('vertical', 0.42, leaf('Circuit Editor', { docId: c.id }), leaf('Optimizer', { docId: c.id }));
   },
 });
 
@@ -109,15 +109,15 @@ demos.push({
 });
 
 const PATH = [[0, 1], [1, 2]], TRIANGLE = [[0, 1], [1, 2], [0, 2]];
-// local complementation about q1 (PQS (5.4)): X(−π/2) on q1, Z(π/2) = S on its neighbours q0 and q2
+// local complementation about q1 (PQS (5.4)): X(−π/2) on q1, Z(π/2) = S on its neighbors q0 and q2
 const LC1 = [[3, 1, 'XP', '-\\pi/2'], [3, 0, 'S'], [3, 2, 'S']];
 demos.push({
   id: 'pqs05-lc',
   anchor: 'sec-5-2-1',
   name: '5.2 Local complementation',
-  description: 'PQS §5.2.1, (5.4): local complementation about a vertex u joins every two neighbours of u that were not '
+  description: 'PQS §5.2.1, (5.4): local complementation about a vertex u joins every two neighbors of u that were not '
     + 'joined, and parts every two that were. On a graph state it takes only single-qubit gates: X(−π/2) on u and '
-    + 'Z(π/2) on each neighbour. Here u is q1 of the path q0 – q1 – q2, and the path becomes the triangle: the two '
+    + 'Z(π/2) on each neighbor. Here u is q1 of the path q0 – q1 – q2, and the path becomes the triangle: the two '
     + 'circuits make the same state.',
   features: ['gate-x-phase', 'gate-s', 'gate-h', 'circuit-control', 'gate-z', 'amp-list', 'numbers-linked', 'numbers-matrix'],
   build() {
@@ -137,7 +137,7 @@ demos.push({
   name: '5.3 Weak and strong simulation',
   description: 'PQS §5.4.2: strong simulation computes the probabilities of measurement outcomes, and any marginal '
     + 'probability; weak simulation draws outcomes with the right distribution, as running the circuit would. The '
-    + 'circuit makes a Clifford state on four qubits. The Stabiliser View (Chapter 6’s tool) reads off the parities '
+    + 'circuit makes a Clifford state on four qubits. The Stabilizer View (Chapter 6’s tool) reads off the parities '
     + 'its outcomes obey: x₂ = x₀ ⊕ x₁ and x₃ = 1, so four outcomes, each with probability ¼. Press Sample outcomes '
     + 'to draw shots the way PQS Proposition 5.4.10 does, and compare the counts with the exact values. The Amplitude '
     + 'Viewer shows the amplitudes themselves, phases included; the phases make no difference to the outcomes.',
@@ -146,7 +146,7 @@ demos.push({
     const c = C('A Clifford state', 4, SAMPLE, ['0', '0', '0', '0']);
     return split('horizontal', 0.5,
       split('vertical', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Amplitude Viewer', { docId: c.id })),
-      leaf('Stabiliser View', { docId: c.id }));
+      leaf('Stabilizer View', { docId: c.id }));
   },
 });
 
@@ -207,7 +207,7 @@ exercises.push({
     + 'Definition 5.1.4). Two Hadamard edges between the same two spiders cancel, so there is never a need for more than '
     + 'one (Lemma 5.1.5). PQS ignores the number this introduces; the Playground keeps it.\n\n'
     + '- (a) In the Proof Editor, the first step is two Z spiders joined by two Hadamard edges, and the last is the two '
-    + 'spiders apart, times ½. Fill in the steps between, each one rewrite. You will need a colour change, H·H '
+    + 'spiders apart, times ½. Fill in the steps between, each one rewrite. You will need a color change, H·H '
     + 'cancellation and complementarity (disconnect).\n',
   done: 'The proof is solved: every step checks, and each is one rule.',
   features: ['proof-goal', 'proof-check', 'rule-colour', 'rule-hh', 'rule-hopf', 'diagram-rewrite-buttons'],
@@ -252,9 +252,9 @@ exercises.push({
   level: 2,
   summary: 'Complement a graph about a vertex by hand, then do it to a graph state with single-qubit gates only (PQS Definition 5.2.1, (5.4)).',
   statement: 'The **local complementation** of a graph G about a vertex u, written G ⋆ u, keeps every vertex and edge of G '
-    + 'except between the neighbours of u: two neighbours of u are joined in G ⋆ u exactly when they are not joined in G '
+    + 'except between the neighbors of u: two neighbors of u are joined in G ⋆ u exactly when they are not joined in G '
     + '(PQS Definition 5.2.1). On a graph state it costs only single-qubit gates: X(−π/2) on u and Z(π/2) on each '
-    + 'neighbour of u turn |G⟩ into |G ⋆ u⟩ (5.4).\n\n'
+    + 'neighbor of u turn |G⟩ into |G ⋆ u⟩ (5.4).\n\n'
     + '- (a) Answer the question below.\n'
     + '- (b) The circuit **Path** starts in |+++⟩ and applies CZs for the path q0–q1–q2. Add single-qubit gates only, '
     + 'after the CZs, so that it makes the graph state of the triangle. Use an X(θ) gate for X(−π/2): place the '
@@ -271,12 +271,12 @@ exercises.push({
         '1–3, 2–3',
       ],
       answer: 0,
-      explain: 'The neighbours of 0 are 1, 2 and 3. Among them, 1–2 was an edge, so it goes; 1–3 and 2–3 were not, so they '
+      explain: 'The neighbors of 0 are 1, 2 and 3. Among them, 1–2 was an edge, so it goes; 1–3 and 2–3 were not, so they '
         + 'come. The edges at 0 itself stay as they are.',
       why: [null,
         'Complementing removes the edges that were there, too: 1–2 was an edge, so it is not one in G ⋆ 0.',
-        'That removes 1–2 but forgets to add the edges that were missing between the neighbours.',
-        'The edges at 0 itself are not part of its neighbourhood’s edges: they stay.'] },
+        'That removes 1–2 but forgets to add the edges that were missing between the neighbors.',
+        'The edges at 0 itself are not part of its neighborhood’s edges: they stay.'] },
     { kind: 'diagram', doc: 'Path', equals: TRI_STATE, gates: { XP: 1 }, maxGates: 5,
       label: '(b) “Path” makes the triangle’s graph state, by single-qubit gates after its two CZs' },
   ],
@@ -332,7 +332,7 @@ exercises.push({
   },
 });
 
-// 5.6: shrink a Clifford circuit with the Optimiser (PQS §5.3.3, Thm 5.3.11, Cor. 5.3.13)
+// 5.6: shrink a Clifford circuit with the Optimizer (PQS §5.3.3, Thm 5.3.11, Cor. 5.3.13)
 const LONG = [[0, 1, 'H'], [1, 2, 'S'], [2, 2, 'S'], [3, 0, 'H'], [4, 0, 'ctrl'], [4, 1, 'X'], [5, 2, 'S'], [6, 1, 'S'],
   [7, 0, 'ctrl'], [7, 2, 'X'], [8, 2, 'S'], [9, 0, 'H'], [10, 0, 'S'], [11, 2, 'S'], [12, 0, 'S'], [13, 1, 'ctrl'], [13, 0, 'X'],
   [14, 1, 'ctrl'], [14, 2, 'X'], [15, 1, 'ctrl'], [15, 0, 'X'], [16, 1, 'H'], [17, 2, 'S'], [18, 2, 'S'], [19, 2, 'ctrl'], [19, 0, 'X'],
@@ -344,20 +344,20 @@ const SHORT = (() => {
   const cols = gatesToColumns(res.gates, 3);
   const A = circuitTensor(g), B = circuitTensor({ ...g, columns: cols });
   if (!A.d.every((z, k) => Math.abs(z[0] - B.d[k][0]) < 1e-9 && Math.abs(z[1] - B.d[k][1]) < 1e-9)) {
-    throw new Error('pqs05: the Optimiser’s circuit for Exercise 5.6 is no longer exactly the same map: choose another Given');
+    throw new Error('pqs05: the Optimizer’s circuit for Exercise 5.6 is no longer exactly the same map: choose another Given');
   }
   return { gates: res.after.total, cells: cols.flatMap((col, t) => col.map((x, q) => x && [t, q, x.gate, x.param]).filter(Boolean)), before: res.before.total };
 })();
 exercises.push({
   title: 'Shrink a Clifford circuit',
   level: 3,
-  summary: `Use the Optimiser to turn a ${SHORT.before}-gate Clifford circuit into one of at most ${SHORT.gates} gates, and see why every Clifford circuit can be shrunk (PQS §5.3.3).`,
+  summary: `Use the Optimizer to turn a ${SHORT.before}-gate Clifford circuit into one of at most ${SHORT.gates} gates, and see why every Clifford circuit can be shrunk (PQS §5.3.3).`,
   statement: `The circuit **Given** has ${SHORT.before} gates, all of them H, S or CNOT. Simplified as a ZX-diagram, any `
     + 'Clifford circuit comes down to GSLC form, and a circuit of eight layers can be read back off it (PQS Theorem 5.3.11). '
-    + 'The Optimiser extracts its circuit in its own way (PQS §3.4), not in those eight layers, but it too makes a long '
+    + 'The Optimizer extracts its circuit in its own way (PQS §3.4), not in those eight layers, but it too makes a long '
     + 'Clifford circuit much shorter.\n\n'
-    + `- (a) The Optimiser beside Given is linked to it. In the circuit **Yours**, build a circuit of at `
-    + `most ${SHORT.gates} gates that is exactly the same map as Given. You can copy the Optimiser’s circuit: `
+    + `- (a) The Optimizer beside Given is linked to it. In the circuit **Yours**, build a circuit of at `
+    + `most ${SHORT.gates} gates that is exactly the same map as Given. You can copy the Optimizer’s circuit: `
     + 'open it as a new circuit, select its gates and paste them into Yours.\n'
     + '- (b) Answer the question below.',
   done: `“Yours” is the same map as “Given”, with at most ${SHORT.gates} gates, and the question is answered.`,
@@ -370,7 +370,7 @@ exercises.push({
       options: [
         'For each number of qubits there are only finitely many Clifford unitaries (Corollary 5.3.13)',
         'Every unitary on n qubits is a Clifford unitary',
-        'The Optimiser can make every Clifford circuit shorter',
+        'The Optimizer can make every Clifford circuit shorter',
         'Clifford circuits cannot make entangled states',
       ],
       answer: 0,
@@ -386,7 +386,7 @@ exercises.push({
     const g = C('Given', 3, LONG, OPEN3), y = C('Yours', 3, [], OPEN3);
     g._undoStack = []; y._undoStack = [];
     return withExercise(split('vertical', 0.5,
-      split('horizontal', 0.5, leaf('Circuit Editor', { docId: g.id }), leaf('Optimiser', { docId: g.id })),
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: g.id }), leaf('Optimizer', { docId: g.id })),
       leaf('Circuit Editor', { docId: y.id })));
   },
 });
@@ -398,7 +398,7 @@ exercises.push({
   level: 2,
   summary: 'Build a Clifford state whose measurement outcomes are four given bit strings, and see what weak simulation (samples) can and cannot tell you compared with strong simulation (PQS §5.4.2).',
   statement: 'When you measure every qubit of a Clifford state, the outcomes are the solutions of a system of parity '
-    + 'equations A x = b over 𝔽₂, and every solution is equally likely (PQS §5.4.2, Proposition 5.4.10). The Stabiliser '
+    + 'equations A x = b over 𝔽₂, and every solution is equally likely (PQS §5.4.2, Proposition 5.4.10). The Stabilizer '
     + 'View beside the circuit lists those equations under **Measuring every qubit**, with the exact probability of each '
     + 'outcome, and **Sample outcomes** draws shots from the same distribution.\n\n'
     + '- (a) In the circuit **Yours**, which starts from |0000⟩, build a circuit from H, S, CNOT and X gates whose outcomes, '
@@ -427,7 +427,7 @@ exercises.push({
         'An outcome with probability 1/10000 would most likely not turn up in 1000 shots either.',
         'A fifth outcome with a very small probability could hide among the shots that never came.'] },
     { kind: 'choice', id: 'strong', label: '(c) Strong and weak',
-      question: 'The Stabiliser View also lists each outcome’s exact probability and each qubit’s probability of giving 1. In PQS’s terms, what is that?',
+      question: 'The Stabilizer View also lists each outcome’s exact probability and each qubit’s probability of giving 1. In PQS’s terms, what is that?',
       options: [
         'Strong simulation: it computes probabilities, marginals included, rather than drawing samples',
         'Weak simulation: it draws bit strings with the right distribution',
@@ -445,7 +445,7 @@ exercises.push({
   build() {
     const c = C('Yours', 4, [], ['0', '0', '0', '0']);
     c._undoStack = [];
-    return withExercise(split('vertical', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+    return withExercise(split('vertical', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id })));
   },
 });
 

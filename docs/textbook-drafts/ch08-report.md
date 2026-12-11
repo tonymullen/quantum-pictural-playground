@@ -28,7 +28,7 @@ Demos: `pqp08-tour` (playground), `pqp08-classical` (sec-8-1), `pqp08-spiders` (
 | 8.6 | Teleportation with spiders | 2 | circuit = ρ ↦ ρ; goal (8.92) without correction; choice (8.91 outcomes) | — | circuit-classical-control, diagram-process-kind, node-box, numbers-outcomes |
 | 8.7 | Mixing with spiders | 2 | goal: encoded uniform = cup with a leg discarded; goal: Σᵢ pᵢ|i⟩⟨i| = encoded p (Σ); 2 choices | building the mix in the Mix & Superpose Editor (no check kind) | mix-editor, mix-record, mix-compare, diagram-sum-over |
 | 8.8 | Entanglement swapping | 2 | circuit ends in the Bell state (formula); 2 choices | — | amp-split-outcome, circuit-classical-control |
-| 8.9 | Which spiders are causal? | 3 | strict proof with hypotheses (causal maps compose); goal (a causal bastard spider); witness (2-input dot not causal); 3 choices (tick-all, normalising, quantum vs bastard) | — | proof-strict, proof-hypotheses, rule-hyp, node-z-spider |
+| 8.9 | Which spiders are causal? | 3 | strict proof with hypotheses (causal maps compose); goal (a causal bastard spider); witness (2-input dot not causal); 3 choices (tick-all, normalizing, quantum vs bastard) | — | proof-strict, proof-hypotheses, rule-hyp, node-z-spider |
 | 8.10 | If it behaves like a spider, it is one | 3 | 2 diagram checks (C copies |0⟩, |+⟩); goal copy∘match = wire; witness C†C ≠ 1; 2 choices | counit/coassociativity of C (ungraded) | node-box, diagram-adjoint, proof-form-witness, dirac-verify |
 
 Full feature arrays are in ch08.mjs.
@@ -43,7 +43,7 @@ Full feature arrays are in ch08.mjs.
 6. **8.6 teleportation**: PQP’s spider proof (8.88) relies on Prop. 8.89 for a *symbolic* controlled unitary; not checkable (Gap 3). Instead: the circuit (checked ρ ↦ ρ), and a spider proof of (8.92) — no correction gives noise — which uses (8.60) and causality and is concrete apart from ρ. “Shorter than ch. 6’s” could not be compared (ch. 6 is being written now).
 7. **8.7 mixing**: as planned (maximally mixed = spider + discard), plus the sum-free form of mixing as a goal with Σ, and the Mix & Superpose Editor (ungraded build, graded by choices).
 8. **8.8 swapping**: circuit version with corrections on Bob only (standard form), not PQP’s (8.94) with a non-demolition measurement and copied outcome; checked by formula; Amplitude Viewer split by outcome for the “before correction” question (verified: outcome q1=0, q2=1 gives B₁).
-9. **8.9 bastard spiders/causality**: as planned (Ex. 8.38 generalised), with PQP’s p. 466 composition-of-causal-maps proof added as the chapter’s one **strict** proof (hypotheses H₁, H₂ for Φ, Ψ causal). The spider rules are `theory: 'linear'` so strict mode cannot be used for the fusion parts.
+9. **8.9 bastard spiders/causality**: as planned (Ex. 8.38 generalized), with PQP’s p. 466 composition-of-causal-maps proof added as the chapter’s one **strict** proof (hypotheses H₁, H₂ for Φ, Ψ causal). The spider rules are `theory: 'linear'` so strict mode cannot be used for the fusion parts.
 10. **8.10**: concrete candidate C copying |0⟩ and |+⟩ (non-orthogonal); it even has a counit and is coassociative, but C†C ≠ 1. Graded by diagram checks + witness + choices.
 
 ## 3. Features used

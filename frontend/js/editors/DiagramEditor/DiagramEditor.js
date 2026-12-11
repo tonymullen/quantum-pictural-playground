@@ -194,7 +194,7 @@ export default class DiagramEditor {
     // Σ over basis indices (PQP's sums): a diagram setting
     const sumLab = document.createElement('label');
     sumLab.className = 'diagram-bar-field';
-    sumLab.title = 'Sum the diagram over a basis index: states and effects labelled with it range over |0⟩, |1⟩ (PQP: Σᵢ)';
+    sumLab.title = 'Sum the diagram over a basis index: states and effects labeled with it range over |0⟩, |1⟩ (PQP: Σᵢ)';
     sumLab.append('Σ over');
     this.sumInputEl = document.createElement('input');
     this.sumInputEl.type = 'text'; this.sumInputEl.className = 'diagram-sum-input'; this.sumInputEl.placeholder = '—';
@@ -403,7 +403,7 @@ export default class DiagramEditor {
     this.inspUnfoldBtn = fbtn('⊞ Unfold', 'Put back what is folded into this box (U)', () => this.canvas.unfoldSelection());
     el.appendChild(this.inspFold);
 
-    // Rewrites that apply to the selection (Rewrites.js): fusion, colour change, …
+    // Rewrites that apply to the selection (Rewrites.js): fusion, color change, …
     this.inspRules = document.createElement('span');
     this.inspRules.className = 'insp-field insp-rules';
     el.appendChild(this.inspRules);

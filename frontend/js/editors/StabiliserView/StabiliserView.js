@@ -3,14 +3,14 @@
  * (ch. 6; js/core/Stabiliser.js).
  *
  * Linked to a circuit (or the gates selected in it):
- *   · with every input fixed (|0⟩, |1⟩, |+⟩, |−⟩, |±i⟩): the stabilisers of the
+ *   · with every input fixed (|0⟩, |1⟩, |+⟩, |−⟩, |±i⟩): the stabilizers of the
  *     state it makes, as the tableau gives them and row-reduced (PQS §6.1, §6.3)
  *   · otherwise: its tableau, where it sends each X_q and Z_q, U X_q U† and
  *     U Z_q U† (PQS §6.4); and a Pauli string pushed through it, U P U†
  *     and what measuring every qubit gives: the exact probabilities (strong
  *     simulation) and, on request, sampled outcomes (weak simulation, PQS §5.4.2)
  *   · with some inputs fixed and the others open: the code it encodes (PQS §12.1.5) — the fixed
- *     inputs' stabilisers pushed through are its generators, X and Z on the open inputs its
+ *     inputs' stabilizers pushed through are its generators, X and Z on the open inputs its
  *     logical operators — as ⟦n,k,d⟧, and a button to open it in the Code Editor
  *   · folded away, “As bit strings”: Paulis as PQS's (z⃗ | x⃗) and the circuit
  *     as its symplectic matrix over 𝔽₂, checked to be symplectic (PQS §6.4.3–6.4.4)
@@ -35,7 +35,7 @@ function el(tag, cls, text) {
 }
 
 export default class StabiliserView {
-  static get typeName() { return 'Stabiliser View'; }
+  static get typeName() { return 'Stabilizer View'; }
   static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
@@ -91,7 +91,7 @@ export default class StabiliserView {
 
   render() {
     this.bodyEl.innerHTML = '';
-    if (!this.doc) { this._note('Link a circuit to see its stabilisers'); this.wholeBtn.hidden = true; this.selNoteEl.textContent = ''; return; }
+    if (!this.doc) { this._note('Link a circuit to see its stabilizers'); this.wholeBtn.hidden = true; this.selNoteEl.textContent = ''; return; }
     let circ = this.doc, qubits = Array.from({ length: circ.nQubits }, (_, q) => q), what = '';
     const selected = this.cells && !this.whole ? subCircuit(this.doc, this.cells) : null;
     if (selected) { circ = selected.circuit; qubits = selected.qubits; what = `Selection: ${selected.gates} gate${selected.gates === 1 ? '' : 's'}`; }
@@ -100,7 +100,7 @@ export default class StabiliserView {
     this.wholeBtn.textContent = this.cells && this.whole ? 'Selection' : 'Whole circuit';
     const tab = tableauOf(circ);
     if (tab.why) {
-      this._note(`Not a Clifford circuit: ${tab.why}. The Stabiliser View reads circuits of H, S, S†, Paulis, CNOT, CZ, CY and swaps (with anti-controls).`);
+      this._note(`Not a Clifford circuit: ${tab.why}. The Stabilizer View reads circuits of H, S, S†, Paulis, CNOT, CZ, CY and swaps (with anti-controls).`);
       const h = levelThree(circ);
       if (h.why) return;
       this._section('Clifford hierarchy', 'PQS §6.5 · level 1 the Paulis, level 2 the Cliffords; level k sends every Pauli into level k − 1');
@@ -115,8 +115,8 @@ export default class StabiliserView {
     // a state: every input fixed (and not a selection: that is a map)
     const st = selected ? { why: 'a selection' } : stabilisersOf(circ);
     if (!st.why) {
-      this._head(`A stabiliser state on ${tab.n} qubit${tab.n === 1 ? '' : 's'}`, 'its inputs are fixed; outputs left out');
-      this._section('Stabilisers', 'PQS §6.1 · U g U† for each input’s own (|0⟩: Z, |1⟩: −Z, |+⟩: X, |−⟩: −X, |±i⟩: ±Y); the state is the one they all fix');
+      this._head(`A stabilizer state on ${tab.n} qubit${tab.n === 1 ? '' : 's'}`, 'its inputs are fixed; outputs left out');
+      this._section('Stabilizers', 'PQS §6.1 · U g U† for each input’s own (|0⟩: Z, |1⟩: −Z, |+⟩: X, |−⟩: −X, |±i⟩: ±Y); the state is the one they all fix');
       this._paulis(st.generators.map(pauliText));
       this._section('Row-reduced', 'the same group, by Gaussian elimination: X parts first, then Z');
       this._paulis(st.reduced.map(pauliText));
@@ -130,7 +130,7 @@ export default class StabiliserView {
     }
 
     this._head(`A Clifford circuit on ${tab.n} qubit${tab.n === 1 ? '' : 's'}`, selected ? 'the selected gates, as a map'
-      : st.magic !== undefined ? `q${st.magic} starts in |T⟩, not a stabiliser state: the gates, as a map` : 'an input is open: a map, not a state');
+      : st.magic !== undefined ? `q${st.magic} starts in |T⟩, not a stabilizer state: the gates, as a map` : 'an input is open: a map, not a state');
     this._section('Tableau', 'PQS §6.4 · where it sends each Pauli under conjugation, U P U†');
     const t = el('table', 'stabiliser-table');
     for (let j = 0; j < tab.n; j++) for (const [name, P] of [['X', tab.X[j]], ['Z', tab.Z[j]]]) {
@@ -162,7 +162,7 @@ export default class StabiliserView {
     const box = this._bits('PQS §6.4.3–6.4.4 · Paulis as (z | x), Z bits first; the circuit as a matrix of bits');
     const M = symplecticOf(tab);
     const labels = [...qubits.map(q => `Z${sub(q)}`), ...qubits.map(q => `X${sub(q)}`)];
-    const mt = el('table', 'stabiliser-table stabiliser-matrix');
+    const mt = el('table', 'stabilizer-table stabilizer-matrix');
     const hr = el('tr'); hr.appendChild(el('th', '', 'Ŝ(U)'));
     for (const l of labels) hr.appendChild(el('th', 'col', l));
     mt.appendChild(hr);
@@ -172,7 +172,7 @@ export default class StabiliserView {
     box.appendChild(el('div', 'stabiliser-dim', `Column Z${sub(qubits[0])} is the bit string of where Z${sub(qubits[0])} goes, and so on. `
       + (sym ? 'It is symplectic, Mᵀ Ω M = Ω (PQS Def. 6.4.6): it keeps which Paulis commute. It forgets the signs, so it knows the circuit only up to a Pauli (Prop. 6.4.7).'
         : 'It is not symplectic, which should not happen for a Clifford circuit.')));
-    const bitsEl = el('div', 'mono stabiliser-bitpush');
+    const bitsEl = el('div', 'mono stabilizer-bitpush');
     box.appendChild(bitsEl);
     const showBits = () => {
       const P = input.value.trim() && parsePauli(input.value.replace(/−/g, '-'), tab.n);
@@ -184,7 +184,7 @@ export default class StabiliserView {
 
   /**
    * Some inputs fixed, the others open: an encoder (PQS §12.1.5). Its code's generators are the fixed inputs'
-   * own stabilisers pushed through; X and Z on each open input, pushed through, are the logical operators.
+   * own stabilizers pushed through; X and Z on each open input, pushed through, are the logical operators.
    */
   _asCode(circ, tab) {
     const n = tab.n, ins = circ.inputs || [];
@@ -224,11 +224,11 @@ export default class StabiliserView {
     for (const e of eqs) d.appendChild(el('div', 'mono', e));
     this.bodyEl.appendChild(d);
     this.bodyEl.appendChild(el('div', 'stabiliser-dim', (eqs.length
-      ? `Each stabiliser with no X part, ±Z on some qubits, fixes the parity of those bits: + even, − odd. ` : 'No stabiliser is made of Zs alone, so nothing constrains the outcome. ')
+      ? `Each stabilizer with no X part, ±Z on some qubits, fixes the parity of those bits: + even, − odd. ` : 'No stabilizer is made of Zs alone, so nothing constrains the outcome. ')
       + `The outcome x${sub(qubits[0])}…x${sub(qubits[n - 1])} is one of the ${out.count} bit string${out.count === 1 ? '' : 's'} that solve ${eqs.length ? 'these' : 'no equations'}, `
       + `each with probability ${frac(out.count)}.`));
     const half = out.marginal.map((m, q) => `P(x${sub(qubits[q])} = 1) = ${m === 0.5 ? '½' : m}`);
-    this.bodyEl.appendChild(el('div', 'mono stabiliser-marginals', half.join('   ')));
+    this.bodyEl.appendChild(el('div', 'mono stabilizer-marginals', half.join('   ')));
 
     const row = el('div', 'stabiliser-push');
     const btn = el('button', 'stabiliser-btn', 'Sample outcomes');
@@ -254,7 +254,7 @@ export default class StabiliserView {
     const S = this.samples;
     const list = all || (S ? Object.keys(S.counts).sort() : []);
     if (!list.length) { this.bodyEl.appendChild(el('div', 'stabiliser-dim', `Too many outcomes to list; sample some to see which come up.`)); return; }
-    const t = el('table', 'stabiliser-table stabiliser-outcomes');
+    const t = el('table', 'stabilizer-table stabilizer-outcomes');
     const hr = el('tr');
     hr.append(el('th', 'col', 'outcome'), el('th', 'col', 'probability'));
     if (S) hr.append(el('th', 'col', `count of ${S.shots}`), el('th', 'col', 'frequency'));

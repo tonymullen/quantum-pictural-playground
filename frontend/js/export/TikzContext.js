@@ -4,7 +4,7 @@
  * Anything that draws itself on a canvas (diagram nodes and wires, the
  * Amplitude Viewer's circles, …) can draw on this instead, and what comes
  * out is the same picture as TikZ: paths (lines, Bézier curves, arcs as
- * Bézier curves, rectangles) filled and stroked in their colours, and text
+ * Bézier curves, rectangles) filled and stroked in their colors, and text
  * as nodes. Coordinates are canvas pixels; the picture's unit (\qppu) is set
  * so the whole drawing is the width asked for (e.g. \columnwidth), line
  * widths and text scaling with it, as they do in a PNG.
@@ -22,7 +22,7 @@ const apply = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[
 const scaleOf = m => Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) || 1;
 const num = v => { const r = Math.round(v * 100) / 100; return Object.is(r, -0) ? '0' : String(r); };
 
-/** A CSS colour as { hex: 'RRGGBB', alpha } (null for none / transparent). */
+/** A CSS color as { hex: 'RRGGBB', alpha } (null for none / transparent). */
 export function parseColour(c) {
   if (!c || c === 'none' || c === 'transparent') return null;
   c = String(c).trim();

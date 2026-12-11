@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "11.2 Fewer T gates by decoding",
- "description": "PQS §11.2 and §11.3.1: ten π/4 gadgets on four qubits, ten T gates. More than half of the fifteen gadgets of (11.9) are there, so adding the whole spider nest toggles them, and only 15 − 10 = 5 are left, at the cost of a Clifford. The Boolean View finds this by Reed–Muller decoding, and **Build it with 5 T gates** makes the new circuit. Beside it, the Optimiser’s own ZX route, for comparison.",
+ "description": "PQS §11.2 and §11.3.1: ten π/4 gadgets on four qubits, ten T gates. More than half of the fifteen gadgets of (11.9) are there, so adding the whole spider nest toggles them, and only 15 − 10 = 5 are left, at the cost of a Clifford. The Boolean View finds this by Reed–Muller decoding, and **Build it with 5 T gates** makes the new circuit. Beside it, the Optimizer’s own ZX route, for comparison.",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -2016,7 +2016,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Optimiser",
+      "editorType": "Optimizer",
       "state": {
        "docId": "circ-1"
       }

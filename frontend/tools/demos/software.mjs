@@ -30,7 +30,7 @@ DEMOS.push({
     const gen = derivedDiagram(bell);
     const p = proof('Bell state = cup', [
       { from: gen },
-      { relation: '=', note: 'colour change: H turns the X state into a Z state', build: d => {
+      { relation: '=', note: 'color change: H turns the X state into a Z state', build: d => {
         const s0 = add(d, NT.Z_SPIDER, 120, 520, { i: 0, o: 1 }), s1 = add(d, NT.X_SPIDER, 230, 520, { i: 0, o: 1 });
         const zc = add(d, NT.Z_SPIDER, 120, 360, { i: 1, o: 2 }), xt = add(d, NT.X_SPIDER, 230, 360, { i: 2, o: 1 });
         wire(d, s0, 0, zc, 0); wire(d, s1, 0, xt, 0); wire(d, zc, 1, xt, 1); scalar(d, R2, '1/√2'); } },
@@ -63,7 +63,7 @@ DEMOS.push({
 DEMOS.push({
   id: 'spider-rules',
   name: 'Spider rules',
-  description: 'The basic ZX rewrites as checked proofs: spider fusion, colour change, π-copy, and '
+  description: 'The basic ZX rewrites as checked proofs: spider fusion, color change, π-copy, and '
     + 'identity removal. Each uses symbolic phases, checked for random values.',
   features: ['node-z-spider', 'node-x-spider', 'node-hadamard', 'diagram-label', 'proof-check', 'rule-fuse',
     'rule-colour', 'rule-picopy', 'rule-identity', 'dirac-linked'],
@@ -72,10 +72,10 @@ DEMOS.push({
       { build: d => { const a = add(d, NT.Z_SPIDER, 200, 240, { label: 'α' }); const b = add(d, NT.Z_SPIDER, 200, 140, { label: 'β' }); wire(d, a, 0, b, 0); } },
       { build: d => add(d, NT.Z_SPIDER, 200, 190, { label: 'α+β' }), relation: '=', note: 'spider fusion' },
     ]);
-    proof('Colour change', [
+    proof('Color change', [
       { build: d => { const h1 = add(d, NT.HADAMARD, 200, 270), z = add(d, NT.Z_SPIDER, 200, 190, { label: 'α' }), h2 = add(d, NT.HADAMARD, 200, 110);
         wire(d, h1, 0, z, 0); wire(d, z, 0, h2, 0); } },
-      { build: d => add(d, NT.X_SPIDER, 200, 190, { label: 'α' }), relation: '=', note: 'colour change' },
+      { build: d => add(d, NT.X_SPIDER, 200, 190, { label: 'α' }), relation: '=', note: 'color change' },
     ]);
     proof('π-copy', [
       { build: d => { const x = add(d, NT.X_SPIDER, 200, 270, { label: 'π' }), z = add(d, NT.Z_SPIDER, 200, 180, { i: 1, o: 2 }); wire(d, x, 0, z, 0); } },

@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "7.2 Phase folding",
- "description": "Re-synthesise PQS’s CNOT+phase circuit (7.4) from its phase polynomial, folding two T gates into one phase (PQS §7.1.1, (7.6)).",
+ "description": "Re-synthesize PQS’s CNOT+phase circuit (7.4) from its phase polynomial, folding two T gates into one phase (PQS §7.1.1, (7.6)).",
  "summary": {
   "circuits": 2,
   "diagrams": 0,
@@ -619,7 +619,7 @@
      "None: each T acts on a different parity"
     ],
     "answer": 0,
-    "explain": "Both sit on a wire labelled x₁ ⊕ x₂, so their phases add to π/2 in the phase polynomial, which a single S gate gives.",
+    "explain": "Both sit on a wire labeled x₁ ⊕ x₂, so their phases add to π/2 in the phase polynomial, which a single S gate gives.",
     "why": [
      null,
      "Label the wires: the second T sits on x₀ ⊕ x₁, the first on x₁ ⊕ x₂.",

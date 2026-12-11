@@ -30,15 +30,15 @@ printed page. Cross-references into other chapters were checked in
 | intro | Realism: properties pre-exist measurement; locality: no instantaneous influence on distant systems; quantum theory is not local-realistic | 714–715 |
 | §11.1.1 | A *refinement* (hidden-variable / ontological model) adds variables that fix outcomes but keeps quantum predictions; locality = common causes in the past (Reichenbach) | 715–716 |
 | §11.1.1 | Bell state measured with phases α and −α: by phase spider fusion the two outcomes always agree — but a classical process could do that too | 716–717 |
-| §11.1.2 | GHZ (grey spider) measured with grey phases α, β, γ then white measurement; by fusion and strong complementarity the outcomes are a parity spider fed by the phase α+β+γ, (10.61) | 717–718 |
+| §11.1.2 | GHZ (gray spider) measured with gray phases α, β, γ then white measurement; by fusion and strong complementarity the outcomes are a parity spider fed by the phase α+β+γ, (10.61) | 717–718 |
 | §11.1.2 | For α+β+γ = 0 or π the phase state is in the classical subgroup, so by (10.69) and (10.26) the outcomes are the even / odd parity state (cf. §9.3.5) | 718 |
 | §11.1.2 | Phase 0 is the Z-measurement, π/2 the Y-measurement; ZZZ gives even parity; ZYY, YZY, YYZ give odd | 718 |
 | §11.1.2 | Table of scenarios 1, 2a, 2b, 2c; the "overall parity" of all four, by substitution and fusion, is π: odd | 719 |
 | (11.1) | Refined model: six classical values z_A, y_A, z_B, y_B, z_C, y_C, the outcomes of Z and Y on each system | 719 |
 | (11.2) | A generic state of the model: a probability distribution Σᵢ pᵢ over those six values | 720 |
-| §11.1.3 | Each scenario's outcomes are copies of the six values; overall parity is a grey spider with exactly two legs to each copy spider ("locality Spaghetti Monster"); complementarity (10.49) disconnects them: parity even; even ≠ odd, so quantum theory is non-local | 720–721 |
+| §11.1.3 | Each scenario's outcomes are copies of the six values; overall parity is a gray spider with exactly two legs to each copy spider ("locality Spaghetti Monster"); complementarity (10.49) disconnects them: parity even; even ≠ odd, so quantum theory is non-local | 720–721 |
 | §11.2 | Compare quantum theory with other "quantum-like" process theories by reinterpreting spider diagrams | 721 |
-| §11.2.1 | Relations have one ONB (cf. Example 5.6) but even on the two-element set there are spiders of two colours; the grey one relates bit strings with an even number of 1s (parity spiders); examples: relational XOR, the three-system parity state {000, 011, 101, 110} | 722–723 |
+| §11.2.1 | Relations have one ONB (cf. Example 5.6) but even on the two-element set there are spiders of two colors; the gray one relates bit strings with an even number of 1s (parity spiders); examples: relational XOR, the three-system parity state {000, 011, 101, 110} | 722–723 |
 | Exercise 11.1 | Show the relational spiders are spiders and that the pair is strongly complementary | 723 |
 | §11.2.2 | spek: system IV = {1,2,3,4}; states the six two-element subsets, three orthogonal pairs, the "spek sphere" (spek-Z, X, Y states); single-system processes: all permutations | 723–725 |
 | (11.3) | The {1,2}-parity spiders copy the spek-Z states | 725 |
@@ -51,7 +51,7 @@ printed page. Cross-references into other chapters were checked in
 | Def. 11.7 | The spek ZX-calculus (spek phase fusion, strong complementarity, Y-rule; ā means π + a) | 732 |
 | Exercise* 11.8 | Are the extra Y-rule variations needed in spek? | 733 |
 | Example 11.9 | Doubling spek gives spek; doubling encodes measurements, whose outcomes the phase group computes | 733–734 |
-| Exercise 11.10 | spek's dodo rules and colour change | 734 |
+| Exercise 11.10 | spek's dodo rules and color change | 734 |
 | Thm 11.11 | The spek ZX-calculus is complete for spek | 735 |
 | Thm 11.12 | The only difference between Clifford maps and spek is the phase group: Z4 vs Z2 × Z2 | 735 |
 | §11.2.5 | In spek, Z-measurement phase (0,0), Y-measurement (0,π); pairs of (0,π) cancel, the overall parity is (0,0): even, no contradiction; spek is local realistic by construction (ontic vs epistemic states, Dave in four boxes) | 735–737 |
@@ -63,8 +63,8 @@ printed page. Cross-references into other chapters were checked in
 
 | Item | Paraphrase | p. |
 |---|---|---|
-| (10.26) | Generalised copy rule for basis states, doubled versions | 692 |
-| (10.48), (10.49) | Complementarity: encode in one colour then measure in the other = no data flow (times 1/D) | 704 |
+| (10.26) | Generalized copy rule for basis states, doubled versions | 692 |
+| (10.48), (10.49) | Complementarity: encode in one color then measure in the other = no data flow (times 1/D) | 704 |
 | (10.61) | Consequence of strong complementarity used for the GHZ correlations | 707 |
 | (10.69) | {0, π} is the classical subgroup | 710 |
 | §9.3.5 | Parity maps from spiders | 629 |
@@ -75,5 +75,5 @@ printed page. Cross-references into other chapters were checked in
 ## Not from PQP (the book's own remarks, flagged as such in the text)
 
 - Familiar form of the argument: Mermin's operators XXX, XYY, YXY, YYX on (|000⟩+|111⟩)/√2, eigenvalues +1, −1, −1, −1 (Mermin 1990, AJP; checked against the abstract/record only).
-- PQP's GHZ is drawn with the grey spider and grey phases and measured in white; the familiar GHZ state is the white one measured in X and Y. Colour change (H on every wire) turns one into the other. (Checked numerically in the Playground.)
+- PQP's GHZ is drawn with the gray spider and gray phases and measured in white; the familiar GHZ state is the white one measured in X and Y. Color change (H on every wire) turns one into the other. (Checked numerically in the Playground.)
 - The non-zero entries of the Playground's phase-free X spider are exactly PQP's relational parity spider; since phase-free Z and X spiders have non-negative entries, taking non-zero patterns respects composition. (Our observation; checked numerically for the small cases used.)

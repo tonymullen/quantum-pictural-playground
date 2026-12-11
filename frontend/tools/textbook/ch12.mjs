@@ -3,7 +3,7 @@
  *
  * Text: textbook/ch12.html. PQP numbers are checked against the authors' PDF
  * (printed pages 741–803; the citation sheet is pqp-ch12-notes.md). PQP draws
- * Z spiders white and X spiders grey; the Playground draws them green and red.
+ * Z spiders white and X spiders gray; the Playground draws them green and red.
  * In the Circuit Editor, P(α) is PQP's Z-phase α, |0⟩⟨0| + e^{iα}|1⟩⟨1|, and
  * XP(α) its X-phase α, H P(α) H.
  *
@@ -24,7 +24,7 @@ import {
 const NOT = mat([[0, 1], [1, 0]]);            // f(x) = 1 − x
 const ONE = mat([[0, 0], [1, 1]]);            // f(x) = 1 for both x (rows are outputs)
 
-/** Group steps start…end of a circuit into one collapsed, labelled box (a stable id, no undo step). */
+/** Group steps start…end of a circuit into one collapsed, labeled box (a stable id, no undo step). */
 function group(c, start, end, label, id) {
   const g = c.groupSteps(start, end, label);
   g.id = id;
@@ -90,7 +90,7 @@ demos.push({
   anchor: 'playground',
   name: '12.0 A first quantum algorithm',
   description: 'The workbook for Chapter 12’s walkthrough: Deutsch’s algorithm on one bit. The oracle U_f is a group '
-    + '(one labelled box; double-click to look inside), a bookmark π₁ shows the state just after it, the top wire is '
+    + '(one labeled box; double-click to look inside), a bookmark π₁ shows the state just after it, the top wire is '
     + 'measured in the X basis and the bottom one discarded. The Numbers Editor shows the outcome’s probability, the '
     + 'Amplitude Viewer the state at the bookmark, and the Diagram Editor the circuit as a (doubled) ZX diagram (PQP §12.2).',
   features: ['circuit-group', 'circuit-bookmark', 'circuit-measure', 'circuit-outputs', 'circuit-inputs', 'circuit-show-diagram',
@@ -205,10 +205,10 @@ exercises.push({
     { kind: 'goal', proof: 'Two CNOTs are nothing', label: '(b) CNOT ∘ CNOT = two wires: the proof is solved' },
     { kind: 'choice', id: 'p1', label: '(c) The missing rule',
       question: 'PQP simplifies the circuit of §12.1.1 by spotting a 4-cycle of spiders and rewriting it. Which rule is that (PQP §12.1.1, p. 745)?',
-      options: ['Spider fusion', 'Strong complementarity (the bialgebra rule)', 'Colour change', 'Complementarity: two wires between a Z and an X spider disconnect'],
+      options: ['Spider fusion', 'Strong complementarity (the bialgebra rule)', 'Color change', 'Complementarity: two wires between a Z and an X spider disconnect'],
       answer: 1,
       explain: 'Strong complementarity turns a square of alternating Z and X spiders into a Z–X pair, or back. You used plain complementarity in (b); its stronger cousin is not one of the Playground’s rewrites yet.',
-      why: ['Fusion joins spiders of one colour; a 4-cycle alternates colours.', null, 'Colour change swaps green and red with H on every leg; it does not shrink a cycle.', 'That is the rule you used in (b): it removes a double wire, not a cycle of four.'] },
+      why: ['Fusion joins spiders of one color; a 4-cycle alternates colors.', null, 'Color change swaps green and red with H on every leg; it does not shrink a cycle.', 'That is the rule you used in (b): it removes a double wire, not a cycle of four.'] },
   ],
   ungraded: [],
   features: ['circuit-show-diagram', 'link-circuit-diagram', 'proof-goal', 'proof-edit-step', 'proof-add-step', 'diagram-rewrite-buttons',
@@ -225,20 +225,20 @@ exercises.push({
 exercises.push({
   title: 'CZ from a CNOT',
   level: 1,
-  summary: 'H on both sides of a CNOT’s target is CZ: a colour change in pictures (Def. 12.3).',
+  summary: 'H on both sides of a CNOT’s target is CZ: a color change in pictures (Def. 12.3).',
   statement: 'PQP §12.1.2 builds the **CZ gate** from a CNOT by putting an H on the target wire before and after it, and '
-    + 'then uses colour change to turn the red spider green: the result is a green spider on each wire, joined through '
+    + 'then uses color change to turn the red spider green: the result is a green spider on each wire, joined through '
     + 'an H (Def. 12.3).\n\n'
     + '- (a) In the circuit **CZ, from a CNOT**, add the two H gates to the target wire. Check in the Dirac editor that it is `\\operatorname{CZ}`.\n'
-    + '- (b) Prove it in pictures, in the proof **H, CNOT, H = CZ**: change the red spider’s colour, then cancel the H pairs.\n'
+    + '- (b) Prove it in pictures, in the proof **H, CNOT, H = CZ**: change the red spider’s color, then cancel the H pairs.\n'
     + '- (c) Which of the two wires is the control of a CZ?',
-  done: 'The circuit is CZ, the proof is solved through a colour change, and (c) is answered.',
+  done: 'The circuit is CZ, the proof is solved through a color change, and (c) is answered.',
   checks: [
     { kind: 'diagram', doc: 'CZ, from a CNOT', equals: '\\operatorname{CZ}', label: '(a) “CZ, from a CNOT” is the CZ gate' },
     { kind: 'diagram', doc: 'CZ, from a CNOT · diagram', equals: '\\operatorname{CZ}', nodes: { hadamard: ['', ''], 'x-spider': [''] }, label: '(a) … made from the CNOT and two H gates' },
     { kind: 'goal', proof: 'H, CNOT, H = CZ', stepHas: { 'z-spider': 2, hadamard: 3 },
-      stepHint: 'Solved, but not through a colour change: one of your steps should have two green spiders and the H boxes it brings',
-      label: '(b) H, CNOT, H = CZ: the proof is solved, by colour change' },
+      stepHint: 'Solved, but not through a color change: one of your steps should have two green spiders and the H boxes it brings',
+      label: '(b) H, CNOT, H = CZ: the proof is solved, by color change' },
     { kind: 'choice', id: 'p1', label: '(c) Control and target',
       question: 'In the ZX picture of CZ, which wire is the control?',
       options: ['The left one: the circuit drew the control there', 'The right one: it had the CNOT’s target', 'Either: the picture is the same with the wires swapped, so CZ acts on both alike', 'Neither: CZ is not controlled'],
@@ -268,7 +268,7 @@ exercises.push({
     + 'oracle for the one-bit function f(x) = NOT x (the box f holds its matrix).\n\n'
     + '- (a) In **U_f on 0 and 0**, plug the states 0 and 0 into the two inputs of a copy of U_f. Which number does the second output carry?\n'
     + '- (b) In **U_f on + and −**, plug in + and − instead. Verify in the Dirac editor what comes out: where has f’s value gone?\n'
-    + '- (c) Why must the two spiders be of different colours? Answer below.',
+    + '- (c) Why must the two spiders be of different colors? Answer below.',
   done: 'Both diagrams are U_f with the asked-for states plugged in, and (c) is answered.',
   checks: [
     { kind: 'diagram', doc: 'U_f on 0 and 0', equals: '|0\\rangle \\otimes |1\\rangle', nodes: { state: ['0', '0'], morphism: ['f'] }, label: '(a) “U_f on 0 and 0” is U_f with 0 and 0 plugged in' },
@@ -390,12 +390,12 @@ exercises.push({
       options: ['The marked string, always', 'Each string with probability 1/4: the oracle only changed a sign, which a measurement cannot see', 'Nothing: the state is zero', 'The marked string with probability 1/2'],
       answer: 1,
       explain: 'The marked amplitude is −1/2 and the others +1/2: the same sizes. All the information is in the phase, and d turns it into size.',
-      why: ['Look at the circle sizes at the bookmark: are they different?', null, 'A unitary never sends a normalised state to zero.', 'Look at the circle sizes at the bookmark.'] },
+      why: ['Look at the circle sizes at the bookmark: are they different?', null, 'A unitary never sends a normalized state to zero.', 'Look at the circle sizes at the bookmark.'] },
     { kind: 'choice', id: 'p2', label: '(c) λ for two qubits',
       question: 'With two qubits, N = 4. What is λ, and what is d on the uniform superposition |+⟩|+⟩?',
       options: ['λ = 1/2, and d leaves |+⟩|+⟩ alone', 'λ = 2, and d doubles it', 'λ = 1/4, and d kills it', 'λ = 1/2, and d sends it to −|+⟩|+⟩'],
       answer: 0,
-      explain: 'λ = 2/N = 1/2. The unnormalised Z state is 2|+⟩|+⟩, so λ (Z state)(Z effect) = 2|++⟩⟨++|, and d = 2|++⟩⟨++| − 1 fixes |++⟩ and flips the sign of everything orthogonal to it: a reflection.',
+      explain: 'λ = 2/N = 1/2. The unnormalized Z state is 2|+⟩|+⟩, so λ (Z state)(Z effect) = 2|++⟩⟨++|, and d = 2|++⟩⟨++| − 1 fixes |++⟩ and flips the sign of everything orthogonal to it: a reflection.',
       why: [null, 'λ = 2/N (Exercise 12.18).', 'λ = 2/N (Exercise 12.18).', 'Check the sign: 2|++⟩⟨++| − 1 on |++⟩ is 2|++⟩ − |++⟩.'] },
   ],
   ungraded: [],
@@ -497,7 +497,7 @@ exercises.push({
       options: ['The same state', 'H Z(α + π) applied, which is X applied after H Z(α): an X error', 'Nothing: outcome 1 never happens', 'Z applied after H Z(α)'],
       answer: 1,
       explain: 'Z(α + π) = Z Z(α) and H Z = X H, so H Z(α + π) = X H Z(α). An X controlled by the outcome undoes it.',
-      why: ['Compare the circles of the two panels.', null, 'Each outcome has probability 1/2 (PQP p. 794).', 'Push the extra Z(π) through the H: which colour does it come out?'] },
+      why: ['Compare the circles of the two panels.', null, 'Each outcome has probability 1/2 (PQP p. 794).', 'Push the extra Z(π) through the H: which color does it come out?'] },
   ],
   ungraded: ['(b) what the Amplitude Viewer shows'],
   features: ['circuit-place-gates', 'gate-z-phase', 'diagram-label', 'gate-h', 'circuit-measure', 'circuit-classical-control', 'gate-x',

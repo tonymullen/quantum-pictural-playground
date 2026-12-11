@@ -30,7 +30,7 @@ import { subjectOf, bookmarkName } from '../js/editors/Subject.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
-import { ruleById } from '../js/core/RuleBook.js';
+import { ruleById, searchRules } from '../js/core/RuleBook.js';
 import { analyse as booleanOf, synthesise as synthCNOT, subspaceOf, andForm, andFormOfTable, oracleOf } from '../js/core/BooleanCircuit.js';
 import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
 import * as Stab from '../js/core/Stabiliser.js';
@@ -282,13 +282,13 @@ log('\n=== 4: Cup+cap loop → scalar 2 ===');
   }
 }
 
-// === 5: Hadamard recognised ===
+// === 5: Hadamard recognized ===
 log('\n=== 5: Hadamard alone ===');
 {
   const doc = new DiagramDocument('t5');
   addN(doc, NT.HADAMARD, 100, 100);
   const r = diagramToDirac(doc);
-  assert(r.reason.includes('Hadamard'), 'Recognised as Hadamard');
+  assert(r.reason.includes('Hadamard'), 'Recognized as Hadamard');
 }
 
 // === 6: Round-trip parse invariant ===
@@ -347,7 +347,7 @@ log('\n=== 9: Morphism f (symbolic) + H (concrete) ===');
   log(`  latex: "${r.latex}"`, 'info');
   log(`  info: ${r.info}`, 'info');
   log(`  category: ${r.category}`, 'info');
-  // The f box is symbolic (Category F), H is recognised (Category B).
+  // The f box is symbolic (Category F), H is recognized (Category B).
   // Overall should report the symbolic part but not crash.
   assert(r.category !== 'error', 'No error');
   // Info should mention symbolic
@@ -381,11 +381,11 @@ log('\n=== 10: Large component + small component ===');
   log(`  latex: "${r.latex}"`, 'info');
   log(`  info: ${r.info}`, 'info');
   log(`  category: ${r.category}`, 'info');
-  // The cap component should be recognised even if the large one falls back
+  // The cap component should be recognized even if the large one falls back
   assert(r.info.includes('cap') || r.info.includes('Φ')
     || r.reason.includes('cap') || r.reason.includes('Φ')
     || (r.latex && r.latex.includes('langle')),
-    'Cap component still recognised');
+    'Cap component still recognized');
   assert(r.category !== 'error', 'No error');
 }
 
@@ -685,7 +685,7 @@ log('\n=== R12: Parser ===');
 
 // ===== SPIDER LEGS =====
 
-// --- L1: Spider–spider wires are side legs; open ports re-centre ---
+// --- L1: Spider–spider wires are side legs; open ports re-center ---
 log('\n=== L1: CNOT leg drawn from the side ===');
 {
   const d = new DiagramDocument('l1');
@@ -694,7 +694,7 @@ log('\n=== L1: CNOT leg drawn from the side ===');
   const legZ = z.getOutputPort(1), legX = x.getInputPort(0);
   assert(Math.abs(legZ.y - z.y) < 1 && legZ.x > z.x, 'Z leg leaves from its right side');
   assert(Math.abs(legX.y - x.y) < 1 && legX.x < x.x, 'X leg enters on its left side');
-  assert(z.getOutputPort(0).x === z.x && x.getInputPort(1).x === x.x, 'Open ports centred above/below');
+  assert(z.getOutputPort(0).x === z.x && x.getInputPort(1).x === x.x, 'Open ports centered above/below');
   const t = diagTensor(d);
   assert(t && Tensor.equalUpToPhase(CNOT_T, t).equal, 'Still CNOT');
 }
@@ -845,7 +845,7 @@ log('\n=== C4: Textbook forms ===');
   const kinds = [...ir.nodes.values()].map(n => n.kind).sort().join(',');
   assert(kinds === 'scalar,x-spider,z-spider', 'CNOT is a Z spider + X spider (+ scalar √2)');
   const sc = [...ir.nodes.values()].find(n => n.kind === 'scalar');
-  assert(sc.label === '√2', 'Scalar labelled √2');
+  assert(sc.label === '√2', 'Scalar labeled √2');
   const d = derivedDiagram(Object.assign(new CircuitDocument('cnot', 2), { columns: [col('ctrl', 'X')] }));
   const z = [...d.nodes.values()].find(n => n.type.key === 'z-spider');
   const x = [...d.nodes.values()].find(n => n.type.key === 'x-spider');
@@ -1515,7 +1515,7 @@ log('\n=== A1: Sequential composition of causal cq-maps is causal (PQP 8.16) ===
   assert(stepA(d2, d3, '=', { 'Ψ': 'causal' }).status === 'fail', 'Assuming only Ψ causal is not enough for D₂ = D₃');
 }
 
-log('\n=== A2: Unitaries, isometries, normalised states ===');
+log('\n=== A2: Unitaries, isometries, normalized states ===');
 {
   const chain = (label, ins, outs) => {    // V then V†
     const d = new DiagramDocument('ch');
@@ -1533,7 +1533,7 @@ log('\n=== A2: Unitaries, isometries, normalised states ===');
   const a = new DiagramDocument('n');
   const st = addN(a, NT.STATE, 100, 200, { label: 'ψ' }), ef = addN(a, NT.STATE, 100, 100, { label: 'ψ' });
   a.flipNode(ef, 'adj'); w(a, st, 0, ef, 0);
-  assert(stepA(a, new DiagramDocument('empty'), '=', { 'ψ': 'isometry' }).status === 'ok', '⟨ψ|ψ⟩ = 1 for a normalised ψ');
+  assert(stepA(a, new DiagramDocument('empty'), '=', { 'ψ': 'isometry' }).status === 'ok', '⟨ψ|ψ⟩ = 1 for a normalized ψ');
   // a doubled pure f is causal exactly when f is an isometry
   const b = new DiagramDocument('fh');
   const fb = thickN(b, NT.MORPHISM, 100, 200, { label: 'f' }), d0 = addN(b, NT.DISCARD, 100, 120); w(b, fb, 0, d0, 0);
@@ -1599,12 +1599,12 @@ log('\n=== G1: Copying a fragment ===');
   const fr = copyFragment(d, [g.id, f.id]);
   assert(fr.nodes.length === 2 && fr.wires.length === 1, 'f∘g: two nodes and the wire between them');
   assert(fr.inputs.length === 1 && fr.outputs.length === 1, 'Its legs: the wire from ψ and the open output → 1 input, 1 output');
-  assert(Math.abs(fr.nodes[0].y + fr.nodes[1].y) < 1e-9, 'Positions are relative to the fragment’s centre');
+  assert(Math.abs(fr.nodes[0].y + fr.nodes[1].y) < 1e-9, 'Positions are relative to the fragment’s center');
   const e = new DiagramDocument('target');
   const added = pasteFragment(e, fr, 500, 500);
   assert(e.nodes.size === 2 && e.wires.length === 1, 'Paste: nodes and internal wire arrive');
   assert(added.every(n => !d.nodes.has(n.id)), 'Pasted nodes get fresh ids');
-  assert(added.some(n => n.label === 'g' && n.y === 550) && added.some(n => n.label === 'f' && n.y === 450), 'Pasted centred on the given point');
+  assert(added.some(n => n.label === 'g' && n.y === 550) && added.some(n => n.label === 'f' && n.y === 450), 'Pasted centered on the given point');
   const again = pasteFragment(e, fr, 0, 0);
   assert(e.nodes.size === 4 && again.every(n => !added.includes(n)), 'Pasting twice gives two independent copies');
   assert(copyFragment(d, []) === null, 'Copying nothing gives nothing');
@@ -1757,7 +1757,7 @@ log('\n=== M1d: The Choi matrix of a process ===');
   const same = (A, B) => A && B && A.rows === B.rows && A.cols === B.cols && Tensor.equal(A, B, 1e-9);
   const one = { in: ['q'], out: ['q'] };
   const chan = c => contractIR(c.toIR()).tensor;
-  // the identity channel: Λ = |Φ⁺⟩⟨Φ⁺| (unnormalised), rank 1
+  // the identity channel: Λ = |Φ⁺⟩⟨Φ⁺| (unnormalized), rank 1
   const id = choiOf(Tensor.identity(4), one);
   assert(same(id, R([[1, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 1]])), 'The identity channel’s Choi matrix is |Φ⁺⟩⟨Φ⁺| = Σᵢⱼ |ii⟩⟨jj|');
   assert(matRank(id) === 1, '…of rank 1: one Kraus operator');
@@ -1901,7 +1901,7 @@ log('\n=== M1f: Boolean View — parity matrices, phase polynomials, truth table
   assert(synthCNOT([[1, 1], [1, 1]]).why, 'A parity matrix that is not invertible has no circuit');
 }
 
-log('\n=== M1g: Optimiser — simplify as a ZX-diagram, extract a circuit (PQS §3.4, ch. 5) ===');
+log('\n=== M1g: Optimizer — simplify as a ZX-diagram, extract a circuit (PQS §3.4, ch. 5) ===');
 {
   const C2 = (n, cols) => ({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols });
   const g = (gate, param) => (param ? { gate, param } : { gate });
@@ -1958,7 +1958,7 @@ log('\n=== M1g: Optimiser — simplify as a ZX-diagram, extract a circuit (PQS �
   assert(!lc.why && sameMap(C2(2, [[g('H'), g('H')], [g('ctrl'), g('Z')], [g('S'), g('S')], [g('ctrl'), g('Z')], [g('H'), g('H')]]), C2(2, gatesToColumns(lc.gates, 2))), 'Clifford simplification (local complementation, pivoting) keeps the map');
 }
 
-log('\n=== M1h: Stabiliser View — tableaux and stabiliser states (PQS ch. 6) ===');
+log('\n=== M1h: Stabilizer View — tableaux and stabilizer states (PQS ch. 6) ===');
 {
   const pauliMatrix = P => {
     const X = Tensor.fromRows([[0, 1], [1, 0]]), Zm = Tensor.fromRows([[1, 0], [0, -1]]);
@@ -1984,9 +1984,9 @@ log('\n=== M1h: Stabiliser View — tableaux and stabiliser states (PQS ch. 6) =
   }
   assert(ok === 40, `40 random Clifford circuits (H, S, S†, Paulis, CNOT, CZ, CY, anti-controls): U P U† from the tableau is U P U† in matrices (${ok}/40)`);
   const ghz = Stab.stabilisersOf({ nQubits: 3, inputs: ['0', '0', '0'], columns: [[{ gate: 'H' }, null, null], [{ gate: 'ctrl' }, { gate: 'X' }, null], [null, { gate: 'ctrl' }, { gate: 'X' }]] });
-  assert(ghz.generators.map(Stab.pauliText).join() === '+XXX,+ZZI,+IZZ', 'GHZ (H, then two CNOTs, on |000⟩) is stabilised by +XXX, +ZZI, +IZZ');
+  assert(ghz.generators.map(Stab.pauliText).join() === '+XXX,+ZZI,+IZZ', 'GHZ (H, then two CNOTs, on |000⟩) is stabilized by +XXX, +ZZI, +IZZ');
   const minus = Stab.stabilisersOf({ nQubits: 1, inputs: ['1'], columns: [[{ gate: 'H' }]] });
-  assert(Stab.pauliText(minus.generators[0]) === '−X', 'H|1⟩ = |−⟩ is stabilised by −X');
+  assert(Stab.pauliText(minus.generators[0]) === '−X', 'H|1⟩ = |−⟩ is stabilized by −X');
   assert(Stab.pauliText(Stab.parsePauli('-iZY', 2)) === '−iZY' && Stab.pauliText(Stab.parsePauli('Y', 1)) === '+Y', 'Pauli strings read and write back, phases and Y included');
   assert(Stab.pauliText(Stab.parsePauli('IZXZ', 4)) === '+IZXZ' && Stab.pauliText(Stab.parsePauli('-IY', 2)) === '−IY' && Stab.pauliText(Stab.parsePauli('iIY', 2)) === '+iIY',
     'a Pauli string starting with I reads the I as a letter (not the phase i)');
@@ -2077,7 +2077,7 @@ log('\n=== M1k: The inputs |±i⟩ and the magic state |T⟩ (PQS §3.3.1, §6.5
   const amp = (s, k) => circuitTensor(one(s)).get(k, 0);
   const near = (z, re, im) => Math.abs(z[0] - re) < 1e-9 && Math.abs(z[1] - im) < 1e-9;
   assert(near(amp('+i', 0), r, 0) && near(amp('+i', 1), 0, r) && near(amp('-i', 1), 0, -r) && near(amp('T', 1), r * w[0], r * w[1]),
-    '|±i⟩ = (|0⟩ ± i|1⟩)/√2 and |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2, normalised');
+    '|±i⟩ = (|0⟩ ± i|1⟩)/√2 and |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2, normalized');
   for (const s of ['+i', '-i', 'T']) {
     const c = one(s), via = SyncController.check(c, circuitToDirac(c).latex);
     assert(via.exact, `|${s}⟩: the generated Dirac formula is exactly the circuit (its diagram has the right spider)`);
@@ -2085,9 +2085,9 @@ log('\n=== M1k: The inputs |±i⟩ and the magic state |T⟩ (PQS §3.3.1, §6.5
   let threw = false; try { new CircuitDocument('o', 1).setOutput(0, 'T'); } catch { threw = true; }
   assert(threw, 'The new states are inputs only: an output cannot post-select |T⟩');
   const stab = ins => Stab.stabilisersOf({ nQubits: ins.length, inputs: ins, columns: [] });
-  assert(stab(['+i', '-i']).generators.map(Stab.pauliText).join(' ') === '+YI −IY', '|+i⟩ is stabilised by +Y and |−i⟩ by −Y');
+  assert(stab(['+i', '-i']).generators.map(Stab.pauliText).join(' ') === '+YI −IY', '|+i⟩ is stabilized by +Y and |−i⟩ by −Y');
   const m = stab(['0', 'T']);
-  assert(m.why && m.magic === 1 && /not a stabiliser state/.test(m.why), '|T⟩ is not a stabiliser state, and the reason names it');
+  assert(m.why && m.magic === 1 && /not a stabilizer state/.test(m.why), '|T⟩ is not a stabilizer state, and the reason names it');
   // magic state injection (PQS (3.85)): CNOT onto |T⟩, measure it, S controlled by the outcome
   const inj = corr => { const c = new CircuitDocument('Injection', 2); c.setInput(1, 'T'); c.setOutput(1, 'discard');
     c._edit(() => { c.columns = [[{ gate: 'ctrl' }, { gate: 'X' }], [null, { gate: 'measure' }], ...(corr ? [[{ gate: corr }, { gate: 'ctrl' }]] : [])]; }); return c; };
@@ -2118,7 +2118,7 @@ log('\n=== M1l: The Clifford hierarchy, level 3 (PQS Def. 6.5.1) ===');
   assert(/limited/.test(Stab.levelThree(c(5, [[{ gate: 'T' }]])).why) && /measures/.test(Stab.levelThree(c(1, [[{ gate: 'measure' }]])).why), 'Too many qubits, or a measurement: said why');
 }
 
-log('\n=== M1n: Measuring every qubit of a stabiliser state: strong and weak simulation (PQS §5.4.2) ===');
+log('\n=== M1n: Measuring every qubit of a stabilizer state: strong and weak simulation (PQS §5.4.2) ===');
 {
   let seed = 11; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
   const G1 = ['H', 'S', 'Sdg', 'X', 'Y', 'Z'], INS = ['0', '1', '+', '-', '+i', '-i'];
@@ -2140,7 +2140,7 @@ log('\n=== M1n: Measuring every qubit of a stabiliser state: strong and weak sim
     const drawn = Stab.sampleOutcomes(out, 20, () => rnd(1000) / 1000).every(x => support.includes(x));
     if (JSON.stringify(Stab.allOutcomes(out, 64)) === JSON.stringify(support) && sameP && marg && drawn) ok++;
   }
-  assert(ok === 60, `Outcomes from the stabilisers match the state vector: the support, equal probabilities, each qubit’s marginal, and samples in the support (${ok}/60 random Clifford states)`);
+  assert(ok === 60, `Outcomes from the stabilizers match the state vector: the support, equal probabilities, each qubit’s marginal, and samples in the support (${ok}/60 random Clifford states)`);
   const ghz = Stab.outcomesOf(Stab.stabilisersOf({ nQubits: 3, inputs: ['0', '0', '0'], columns: [[{ gate: 'H' }, null, null], [{ gate: 'ctrl' }, { gate: 'X' }, null], [null, { gate: 'ctrl' }, { gate: 'X' }]] }));
   const shots = Stab.sampleOutcomes(ghz, 2000);
   const zeros = shots.filter(x => x === '000').length;
@@ -2200,7 +2200,7 @@ log('\n=== M1n: Grading measurement outcomes (the outcomes check, PQS §5.4.2) =
   assert(!ghz.ok && /111/.test(ghz.detail), 'GHZ instead: it can give 111, and the feedback names it');
   assert(grade({ kind: 'outcomes', doc: 'GHZ', count: 2 }).ok && /4 are wanted/.test(grade({ kind: 'outcomes', doc: 'GHZ', count: 4 }).detail), 'count: GHZ has 2 outcomes');
   assert(grade({ kind: 'outcomes', doc: 'Even', marginal: [0.5, 0.5, 0.5] }).ok && !grade({ kind: 'outcomes', doc: 'Even', marginal: [null, null, 0] }).ok, 'marginal: each qubit of Even gives 1 half the time');
-  assert(/not a stabiliser state/.test(grade({ kind: 'outcomes', doc: 'Magic', count: 1 }).detail), 'A |T⟩ input: its outcomes cannot be read off, and it says why');
+  assert(/not a stabilizer state/.test(grade({ kind: 'outcomes', doc: 'Magic', count: 1 }).detail), 'A |T⟩ input: its outcomes cannot be read off, and it says why');
   assert(/does not allow/.test(grade({ kind: 'outcomes', doc: 'Even', support: EVEN, only: ['H'] }).detail), 'only: the gate rules apply too');
   DocumentStore.clear();
 }
@@ -2225,27 +2225,27 @@ log('\n=== M1o: Graph-like rewrites: local complementation, pivoting, gadget fus
     return { d, vs };
   };
   const hCount = d => [...d.nodes.values()].filter(n => n.type === NT.HADAMARD).length;
-  // a star: centre 1 (π/2) joined to 0, 2, 3; removing it joins 0, 2 and 3 in a triangle, each with −π/2
+  // a star: center 1 (π/2) joined to 0, 2, 3; removing it joins 0, 2 and 3 in a triangle, each with −π/2
   {
     const { d, vs } = graph(4, [[0, 1], [1, 2], [1, 3], [2, 3]], ['', 'π/2', 'π/4', '']);
     const r = rulesFor(d, [vs[1].id]).find(x => x.id === 'lc-remove');
     assert(r && r.group === 'graph', 'Local complementation applies to an internal π/2 spider, in the Graph-like group');
     const res = applyRewrite(d, r);
     assert(res.ok && !d.nodes.has(vs[1].id) && hCount(d) === 2, `…it checks, the spider goes, and the edges among 0, 2, 3 are complemented (2–3 goes, 0–2 and 0–3 come): ${hCount(d)} H edges`);
-    assert(vs[0].label === '-π/2' && vs[2].label === '-π/4' && vs[3].label === '-π/2', `…and each neighbour gets −π/2 (${vs[0].label}, ${vs[2].label}, ${vs[3].label})`);
+    assert(vs[0].label === '-π/2' && vs[2].label === '-π/4' && vs[3].label === '-π/2', `…and each neighbor gets −π/2 (${vs[0].label}, ${vs[2].label}, ${vs[3].label})`);
     assert(!rulesFor(d, [vs[0].id]).some(x => x.id === 'lc-remove'), 'A boundary spider (with an input) is not removed');
   }
   {
     const { d, vs } = graph(4, [[0, 1], [1, 2], [2, 3]], ['', 'π/4', '', '']);
     assert(!rulesFor(d, [vs[1].id]).some(x => x.id === 'lc-remove'), 'A π/4 spider is not removed by local complementation');
   }
-  // pivoting: 1 (π) and 2 (0) joined, with neighbours 0 (only 1’s), 3 (only 2’s), 4 (both)
+  // pivoting: 1 (π) and 2 (0) joined, with neighbors 0 (only 1’s), 3 (only 2’s), 4 (both)
   {
     const { d, vs } = graph(5, [[0, 1], [1, 2], [2, 3], [1, 4], [2, 4], [3, 4]], ['', 'π', '', 'π/2', 'α']);
     const r = rulesFor(d, [vs[1].id, vs[2].id]).find(x => x.id === 'pivot-remove');
     const res = r && applyRewrite(d, r);
     assert(res && res.ok && !d.nodes.has(vs[1].id) && !d.nodes.has(vs[2].id), 'Pivoting removes two joined internal spiders with phases π and 0, and checks');
-    assert(vs[0].label === '' && vs[3].label === '-π/2' && vs[4].label === 'α', `…only 1’s neighbours get kπ = 0, only 2’s get jπ = π, both get (j+k+1)π = 0 (${vs[0].label || 0}, ${vs[3].label}, ${vs[4].label})`);
+    assert(vs[0].label === '' && vs[3].label === '-π/2' && vs[4].label === 'α', `…only 1’s neighbors get kπ = 0, only 2’s get jπ = π, both get (j+k+1)π = 0 (${vs[0].label || 0}, ${vs[3].label}, ${vs[4].label})`);
   }
   // random graph-like diagrams: every removal the rules offer checks (the checker refuses any that would change the map)
   let seed = 5; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
@@ -2848,7 +2848,7 @@ log('\n=== K1: Rewrite rules on a selection ===');
   let d = new DiagramDocument('f');
   let a = addN(d, NT.Z_SPIDER, 100, 200, { label: 'α', inputs: 1, outputs: 1 }), b = addN(d, NT.Z_SPIDER, 100, 100, { label: 'β', inputs: 1, outputs: 2 });
   w(d, a, 0, b, 0);
-  assert(rulesFor(d, [a.id]).some(r => r.id === 'fuse'), 'Selecting one spider offers fusion with its same-colour neighbour');
+  assert(rulesFor(d, [a.id]).some(r => r.id === 'fuse'), 'Selecting one spider offers fusion with its same-color neighbor');
   let r = go(d, [a], 'fuse');
   assert(r.ok && r.relation === '=' && desc(d) === 'z-spider(α+β)' && [...d.nodes.values()][0].outputs === 2, 'Spider fusion: Z(α);Z(β) = Z(α+β), legs kept');
   d = new DiagramDocument('f2');
@@ -2871,11 +2871,11 @@ log('\n=== K1: Rewrite rules on a selection ===');
   d = new DiagramDocument('idopen');
   const os = addN(d, NT.STATE, 100, 300, { label: 'ψ' }), ow = addN(d, NT.IDENTITY, 100, 220); w(d, os, 0, ow, 0);
   assert(!rulesFor(d, [ow.id]).some(x => x.id === 'identity-box'), 'An identity box with an open end (the diagram’s own output wire) is not offered');
-  // colour change there and back
+  // color change there and back
   d = new DiagramDocument('cc');
   const zc = addN(d, NT.Z_SPIDER, 100, 200, { label: 'α', inputs: 1, outputs: 2 });
   r = go(d, [zc], 'colour');
-  assert(r.ok && r.relation === '=' && desc(d) === 'hadamard hadamard hadamard x-spider(α)', 'Colour change: Z(α) = X(α) with H on all three legs');
+  assert(r.ok && r.relation === '=' && desc(d) === 'hadamard hadamard hadamard x-spider(α)', 'Color change: Z(α) = X(α) with H on all three legs');
   const xc = [...d.nodes.values()].find(n => n.type.key === 'x-spider');
   assert(rulesFor(d, [xc.id]).find(x => x.id === 'colour').name.includes('remove'), 'Back again is offered when every leg has an H');
   assert(go(d, [xc], 'colour').ok && desc(d) === 'z-spider(α)', 'and gives Z(α) back');
@@ -2899,10 +2899,10 @@ log('\n=== K1: Rewrite rules on a selection ===');
   w(d, z2, 0, x2, 0); w(d, z2, 1, x2, 1);
   r = go(d, [z2, x2], 'hopf');
   assert(r.ok && d.wires.length === 0 && r.scalar === '1/2', 'Complementarity: two wires between Z and X disconnect (scalar 1/2)');
-  // a rule that would be wrong is refused (here: forcing fusion on spiders of different colours)
+  // a rule that would be wrong is refused (here: forcing fusion on spiders of different colors)
   d = new DiagramDocument('no');
   const za = addN(d, NT.Z_SPIDER, 100, 200, { label: 'π', inputs: 1, outputs: 1 }), xa = addN(d, NT.X_SPIDER, 100, 100, { label: 'π', inputs: 1, outputs: 1 }); w(d, za, 0, xa, 0);
-  assert(!rulesFor(d, [za.id, xa.id]).some(x => x.id === 'fuse'), 'Fusion is not offered for different colours');
+  assert(!rulesFor(d, [za.id, xa.id]).some(x => x.id === 'fuse'), 'Fusion is not offered for different colors');
   const bad = applyRewrite(d, { id: 'fuse', ctx: { a: za, b: xa } });
   assert(!bad.ok && d.nodes.size === 2, 'and forcing it (Z(π)·X(π) is not Z(2π)) is caught by the check — the diagram is left as it was');
 }
@@ -2920,7 +2920,7 @@ log('\n=== X1: Number labels are numbers (PQP §3.4.1) ===');
   assert(parseScalarLabel('λ') === null && parseScalarLabel('s') === null && parseScalarLabel('2λ') === null && parseScalarLabel('1/0') === null && parseScalarLabel('') === null, 'λ, s, 2λ, 1/0 and empty are not numbers');
   const d = new DiagramDocument('n'); addN(d, NT.SCALAR, 100, 100, { label: '1/2' });
   const t = contractIR(diagramToIR(d)).tensor;
-  assert(t && C.eq(t.get(0, 0), C.real(0.5)), 'A number node labelled 1/2 is the number ½');
+  assert(t && C.eq(t.get(0, 0), C.real(0.5)), 'A number node labeled 1/2 is the number ½');
   // the labels the Playground writes for numbers (a rewrite's scalar) read back as the same number
   let rt = 0, rtBad = [];
   for (const k of [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4]) for (let n = 0; n < 16; n++) {
@@ -3235,7 +3235,7 @@ log('\n=== X9: LaTeX in labels ===');
   // A label typed as \psi_1 is the symbol ψ₁, and a formula may write it either way
   const d = new DiagramDocument('t');
   const s = new DiagramNode(NT.STATE, 0, 0); s.label = latexToUnicode('\\psi_1'); d.nodes.set(s.id, s);
-  for (const f of ['|\\psi_1\\rangle', '|ψ₁\\rangle']) assert(SyncController.check(d, f).exact, `${f} verifies against a state labelled ψ₁`);
+  for (const f of ['|\\psi_1\\rangle', '|ψ₁\\rangle']) assert(SyncController.check(d, f).exact, `${f} verifies against a state labeled ψ₁`);
 }
 
 log('\n=== X10: The exercise grader ===');
@@ -3423,9 +3423,9 @@ log('\n=== X12: Matrix facts for the Numbers Editor (LinAlg) ===');
 log('\n=== X13: States and effects on several wires (PQP Def. 4.2) ===');
 {
   const mk = (type, label, legs) => { const d = new DiagramDocument('w'); const n = new DiagramNode(type, 200, 200); n.label = label; if (type === NT.STATE) n.outputs = legs; else n.inputs = legs; d.nodes.set(n.id, n); return { d, n }; };
-  assert(SyncController.check(mk(NT.STATE, '01', 2).d, '|01\\rangle').exact, 'A two-leg state labelled 01 is |01⟩ (left leg first)');
+  assert(SyncController.check(mk(NT.STATE, '01', 2).d, '|01\\rangle').exact, 'A two-leg state labeled 01 is |01⟩ (left leg first)');
   assert(SyncController.check(mk(NT.STATE, '+0', 2).d, '|+\\rangle \\otimes |0\\rangle').exact, 'one basis symbol per leg: +0 is |+⟩ ⊗ |0⟩');
-  assert(SyncController.check(mk(NT.EFFECT, '10', 2).d, '\\langle 10|').exact, 'A two-leg effect labelled 10 is ⟨10|');
+  assert(SyncController.check(mk(NT.EFFECT, '10', 2).d, '\\langle 10|').exact, 'A two-leg effect labeled 10 is ⟨10|');
   assert(SyncController.check(mk(NT.STATE, 'ψ', 2).d, '|\\psi\\rangle').exact, 'A symbolic two-leg ψ is checked with a random two-qubit state');
   assert(mk(NT.STATE, '0', 2).n && SyncController.check(mk(NT.STATE, '0', 2).d, '|00\\rangle').status !== 'equivalent', 'A label with the wrong number of symbols is a name, not a basis state');
   const { d, n } = mk(NT.STATE, 'ψ', 2); d.flipNode(n, 'adj');
@@ -3459,7 +3459,7 @@ log('\n=== T3: Pulling taut a selection; inserting a snake (Exercise 4.3, PQP’
   // Pulling the whole of D₂ taut takes the snake out again: back to D₁, f upright
   const whole = twin(d);
   assert(pullTautChecked(whole).ok && !whole.nodes.get(f.id).flip.v && [...whole.nodes.values()].filter(n => n.type.key === 'cap').length === 1, 'Pulling all of D₂ taut: back to f on the left leg (D₁)');
-  // Pulling taut only the big cap, f and the snake's cup: fᵀ on the right leg (Def. 4.23 recognised)
+  // Pulling taut only the big cap, f and the snake's cup: fᵀ on the right leg (Def. 4.23 recognized)
   const part = twin(d);
   const r = pullTautChecked(part, { only: new Set([k.id, f.id, cup.id]) });
   const fT = part.nodes.get(f.id), caps = [...part.nodes.values()].filter(n => n.type.key === 'cap');
@@ -3507,7 +3507,7 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   const cap = captureFormula(answer);
   assert(cap.latex && SyncController.check(answer, cap.latex).exact && !SyncController.check(starterDoc, cap.latex).exact, `Capture gives the answer’s exact formula (${cap.latex})`);
   assert(captureFormula(new DiagramDocument('empty')).error, 'Capturing from an empty diagram says why not');
-  assert(JSON.stringify(captureNodes(answer)) === JSON.stringify({ state: ['1'] }), 'Capture the pieces: one state labelled 1');
+  assert(JSON.stringify(captureNodes(answer)) === JSON.stringify({ state: ['1'] }), 'Capture the pieces: one state labeled 1');
 
   const c = { ...newCheck('diagram', [answer]), equals: cap.latex };
   assert(c.doc === 'Flip it' && c.label === '“Flip it” is right', 'A new check names the first diagram, with a label that says so');
@@ -4036,7 +4036,7 @@ log('\n=== X14: Writing an exercise (ExerciseAuthoring) ===');
   fill(0, 'H'); fill(1, 'X'); c.setCell(2, 0, { gate: 'ctrl' }); c.setCell(2, 1, { gate: 'Z' }); fill(3, 'X'); fill(4, 'H');
   const before = circuitTensor(c);
   const g = c.groupSteps(1, 3);
-  assert(g && g.start === 1 && g.end === 3 && g.collapsed && g.label === 'G1', 'Steps 2–4 grouped, collapsed, labelled G1');
+  assert(g && g.start === 1 && g.end === 3 && g.collapsed && g.label === 'G1', 'Steps 2–4 grouped, collapsed, labeled G1');
   assert(Tensor.equal(circuitTensor(c), before), 'Grouping changes only the drawing: the circuit means the same');
   assert(c.groupAt(2) === c.group(g.id) && c.groupAt(0) === null && c.groupQubits(g).join() === '0,1' && c.groupCells(g).length === 6, 'Which steps, qubits and cells it holds');
   c.renameGroup(g.id, 'D');
@@ -4447,7 +4447,7 @@ log('\n=== SUM: Weighted sums of circuits and diagrams (mix / superpose) ===');
   const v = sZ.evaluate();
   assert(sZ.check().pure && v.kinds === null && Tensor.equal(v.tensor, Tensor.fromRows([[[1 / Math.SQRT2, 0]], [[1 / Math.SQRT2, 0]]]), 1e-9), 'Superpose (|0⟩ + |1⟩)/√2: the vector |+⟩, not a density matrix');
   const sHalf = sum('superpose', [[z0, '1/2'], [z1, '1/2']]);
-  assert(sHalf.check().ok && sHalf.check().hints.some(h => h.kind === 'mix'), 'Superpose with ½, ½ is fine (unnormalised), with a hint that a mix would differ');
+  assert(sHalf.check().ok && sHalf.check().hints.some(h => h.kind === 'mix'), 'Superpose with ½, ½ is fine (unnormalized), with a hint that a mix would differ');
   const mFromS = sum('mix', [[z0, '1/2'], [z1, '1/2']]);
   sHalf.mode = 'mix';
   assert(!Tensor.equal(liftPure(sZ.evaluate().tensor, 1, 0), mFromS.evaluate().tensor, 1e-9), 'Superposed then doubled ≠ mixed: the cross terms (coherences)');
@@ -4459,7 +4459,7 @@ log('\n=== SUM: Weighted sums of circuits and diagrams (mix / superpose) ===');
   const neg = sum('mix', [[z0, '1/2'], [z1, '-1/2']]);
   assert(!neg.check().ok && neg.check().hints.some(h => h.kind === 'superpose'), 'A negative probability is a problem, with the hint that it is an amplitude');
   const sub = sum('mix', [[z0, '1/4'], [z1, '1/4']]);
-  assert(sub.check().ok && sub.check().hints.some(h => h.kind === 'subnormalised'), 'Probabilities adding up to ½: allowed, flagged as sub-normalised');
+  assert(sub.check().ok && sub.check().hints.some(h => h.kind === 'subnormalised'), 'Probabilities adding up to ½: allowed, flagged as sub-normalized');
 
   // symbolic weights
   const sym = sum('mix', [[z0, 'p'], [z1, '1-p']]);
@@ -4596,7 +4596,7 @@ log('\n=== SUM2: Sums in the views; compare; sliders ===');
   u.removeTerm(2);
   assert(u.terms.map(t => t.weight).join() === '1/2,1/2', 'Removing one: ½ each again');
   u.setMode('superpose');
-  assert(u.terms.map(t => t.weight).join() === '1/√2,1/√2' && Math.abs(u.evaluate().tensor.normSq() - 1) < 1e-9, 'Switching to superpose: 1/√2 each, normalised');
+  assert(u.terms.map(t => t.weight).join() === '1/√2,1/√2' && Math.abs(u.evaluate().tensor.normSq() - 1) < 1e-9, 'Switching to superpose: 1/√2 each, normalized');
   u.setMode('mix');
   u.setWeight(0, '3/4');
   u.addTerm(z2.id);
@@ -4684,7 +4684,7 @@ log('\n=== M1u: Clifford+T — exact synthesis over 𝔻[ω], spider nests and R
     'Example 11.1.4: U = (1/δ³)·(2 + 3ω + 2ω², −1 − ω + ω³; −ω − ω² − ω³, −2 − 3ω − 2ω²)');
   const r = ExactSyn.synthesise(U);
   assert(r.steps.map(s => `${s.l}:${s.lde}`).join() === '1:2,3:0' && r.flip && r.fix === 3, '…Algorithm 5: H·T lowers the lde to 2, H·T³ to 0, then X and T³ (as PQS does it)');
-  // random one-qubit Clifford+T circuits: synthesised again, the same map up to a phase, and the lde always falls
+  // random one-qubit Clifford+T circuits: synthesized again, the same map up to a phase, and the lde always falls
   let seed = 3; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % n; };
   const G = ['H', 'T', 'S', 'X', 'Y', 'Z', 'Sdg', 'Tdg', 'P', 'XP'];
   const one = cols => ({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: cols.map(c => [c]) });
@@ -4760,7 +4760,7 @@ log('\n=== M1v: Part II Chapter 11 — its exercises solved, and sameAs in the g
     const r = gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers: answers(ex) }).results[1];
     assert(!r.ok && /9 T gates/.test(r.detail), `…a copy of Given is the right map, but has nine T gates (${r.detail})`);
     setC('Mine', word(s.gates.map(g => g.gate)));
-    assert(grade(ex, answers(ex)).every(ok => ok), '…the synthesised circuit, five T gates, passes, and so does the answer k');
+    assert(grade(ex, answers(ex)).every(ok => ok), '…the synthesized circuit, five T gates, passes, and so does the answer k');
     setC('Mine', word([...s.gates.map(g => g.gate), 'X', 'T', 'X', 'T']));
     assert(!grade(ex, answers(ex))[1], '…with a global phase it is still the map, but has seven T gates');
     DocumentStore.remove(mine.id);
@@ -4801,7 +4801,7 @@ log('\n=== M1v: Part II Chapter 11 — its exercises solved, and sameAs in the g
   }
 }
 
-log('\n=== M1w: Code Editor — stabiliser codes, decoding, transversal gates and encoders (PQS ch. 12) ===');
+log('\n=== M1w: Code Editor — stabilizer codes, decoding, transversal gates and encoders (PQS ch. 12) ===');
 {
   const pre = key => SCode.readCode({ gens: SCode.PRESETS[key].gens.join('\n'), logicals: SCode.PRESETS[key].logicals.join('\n') });
   const params = key => { const r = pre(key), d = SCode.distance(r.code); return `${r.code.n},${r.code.k},${d.d}`; };
@@ -4898,7 +4898,7 @@ log('\n=== M1w: Code Editor — stabiliser codes, decoding, transversal gates an
     const shor = ['ZZIIIIIII', 'IZZIIIIII', 'IIIZZIIII', 'IIIIZZIII', 'IIIIIIZZI', 'IIIIIIIZZ', 'XXXXXXIII', 'IIIXXXXXX'];
     assert(g({ n: 7, k: 1, d: 3, css: true }, [st('steane')]).ok && /distance is 2/.test(g({ d: 3 }, [st('422')]).detail) && /no Code Editor/.test(g({ d: 3 }, []).detail), 'code check: Steane is a ⟦7,1,3⟧ CSS code; ⟦4,2,2⟧ has distance 2; no Code Editor is reported');
     assert(g({ group: shor }, [{ gens: [...shor].reverse().join('\n') }]).ok && g({ group: shor }, [{ gens: ['ZZIIIIIII', 'ZIZIIIIII', ...shor.slice(2)].join('\n') }]).ok && !g({ group: shor }, [{ gens: ['−ZZIIIIIII', ...shor.slice(1)].join('\n') }]).ok,
-      '…group: the same stabiliser group from other generators passes, a sign changed does not');
+      '…group: the same stabilizer group from other generators passes, a sign changed does not');
     assert(!g({ ownLogicals: true }, [{ gens: 'XXXX\nZZZZ' }]).ok && g({ ownLogicals: true }, [st('422')]).ok, '…ownLogicals: found ones do not count, typed ones that are right do');
     const e = c => g({ error: { maxWeight: 2, decoder: 'matching', logical: true } }, [{ ...st('surface3'), error: c }]);
     assert(e('XXIIIIIII').ok && !e('XIIIIIIII').ok && !e('XXXIIIIII').ok, '…error: X1X2 on the d = 3 surface code fools matching; X1 is corrected, and X1X2X3 is too heavy');
@@ -5046,7 +5046,7 @@ log('\n=== M1z: fixes from the review of PR #11 ===');
   ref._edit(() => { ref.columns = [[{ gate: 'H' }, { gate: 'S' }], [{ gate: 'Sdg' }, { gate: 'H' }], [{ gate: 'H' }, { gate: 'Sdg' }], [{ gate: 'Z' }, { gate: 'H' }]]; });
   const tr = Stab.tableauOf(ref);
   assert(!tb.why && JSON.stringify([tb.X, tb.Z]) === JSON.stringify([tr.X, tr.Z]) && Stab.tableauOf({ ...cl.toJSON(), columns: [[{ gate: 'P', param: 'π/4' }, null]] }).why,
-    'Stabiliser View: Z(kπ/2) and X(kπ/2) are Clifford, with the tableau of the S and H gates they are; Z(π/4) is still not');
+    'Stabilizer View: Z(kπ/2) and X(kπ/2) are Clifford, with the tableau of the S and H gates they are; Z(π/4) is still not');
   const v = l => parseScalarLabel(l), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-12;
   assert(near(v('1/2√2'), [1 / (2 * Math.SQRT2), 0]) && near(v('1/2i'), [0, 0.5]) && near(v('1/2 e^(iπ/4)'), [0.5 * Math.SQRT1_2, 0.5 * Math.SQRT1_2]),
     'Number labels: 1/2√2 is 1/(2√2), as older versions wrote it, but 1/2i is still i/2 and 1/2 e^(iπ/4) still e^(iπ/4)/2');
@@ -5108,8 +5108,16 @@ log('\n=== M1z: fixes from the review of PR #11 ===');
     const cvd = [NT.Z_SPIDER.color, NT.X_SPIDER.color, NT.HADAMARD.color];
     setPalette('classic');
     assert(JSON.stringify(cvd) === JSON.stringify(['#2b88cc', '#d55e00', '#f0e442']) && NT.Z_SPIDER.color === '#6a9955' && textOn('#f0e442') !== '#fff' && textOn('#cca700') === '#fff',
-      'Palette: the colour-blind-safe set recolours Z, X and H, and back; an H on light yellow is written in dark ink');
+      'Palette: the color-blind-safe set recolours Z, X and H, and back; an H on light yellow is written in dark ink');
     setPalette(start);
+  }
+  assert(EditorRegistry.canonical('Stabili' + 'ser View') === 'Stabilizer View' && EditorRegistry.canonical('Optimi' + 'ser') === 'Optimizer',
+    'Saved layouts that name the Stabiliser View or the Optimiser (British spelling) open the renamed editors');
+  {
+    const n = q => searchRules(q).map(r => r.id).join();
+    const brit = ['col' + 'our', 'neighb' + 'our', 'gr' + 'ey'], us = ['color', 'neighbor', 'gray'];
+    assert(brit.every((b, k) => n(b) === n(us[k])) && n('color') !== '' && n('raise') === n('raise'),
+      'Rule Reference search: British spellings find the same rules as American ones (the rules are written in American spelling)');
   }
   const tall = new CircuitDocument('tall', 3);
   tall._edit(() => { tall.columns = [[{ gate: 'ctrl' }, { gate: 'ctrl' }, { gate: 'X' }], [{ gate: 'measure' }, null, null], [{ gate: 'X' }, null, null]]; });

@@ -403,7 +403,7 @@
      "It is 2πi x₀y₀, and e^{2πi x₀y₀} = 1 for any bits x₀ and y₀",
      "It is a global phase, the same for every x and y",
      "The Hadamard on q0 cancels it",
-     "It is a Clifford phase, so the Optimiser removes it"
+     "It is a Clifford phase, so the Optimizer removes it"
     ],
     "answer": 0,
     "explain": "Every term whose coefficient is a whole multiple of 2π contributes e^{2πik} = 1, whatever the bits are. The terms left are 2x₀y₁ and 2x₁y₀ (Hadamard-like, π) and x₁y₁ (a controlled phase π/2).",
@@ -411,7 +411,7 @@
      null,
      "It depends on x₀ and y₀, so it is not the same for every basis state. Try a different reason.",
      "Write out the term’s phase for x₀ = y₀ = 1 first.",
-     "The Optimiser does not come into it: this is about the formula itself."
+     "The Optimizer does not come into it: this is about the formula itself."
     ]
    },
    {

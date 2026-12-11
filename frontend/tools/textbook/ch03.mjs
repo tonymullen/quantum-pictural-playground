@@ -186,7 +186,7 @@ exercises.push({
   features: ['diagram-doc-select', 'diagram-add-node', 'diagram-draw-wire', 'diagram-label', 'node-state',
     'node-effect', 'dirac-linked', 'dirac-generate', 'numbers-linked', 'numbers-matrix', 'exercise-submit',
     'exercise-choice'],
-  statement: 'A state or effect labelled **0**, **1**, **+** or **−** is that basis vector, $|0\\rangle$, $|1\\rangle$, '
+  statement: 'A state or effect labeled **0**, **1**, **+** or **−** is that basis vector, $|0\\rangle$, $|1\\rangle$, '
     + '$|+\\rangle$ or $|-\\rangle$ (any other label is a symbol). Build three small diagrams, each a state wired '
     + 'into an effect: $\\langle 0|0\\rangle$, $\\langle 1|0\\rangle$ and $\\langle +|0\\rangle$ (use ＋ New in the Diagram '
     + 'Editor\'s bar for each).\n\n'
@@ -405,7 +405,7 @@ exercises.push({
       ],
       answer: 1,
       explain: 'μ disappears into the 0 (zero eats everything), whatever it is. λ must be non-zero: with λ = 0, λ·f = 0 holds for every f, and nothing follows about f.',
-      why: ['μ is eaten by the 0 before anything needs cancelling.', null, 'Zero eats every number, 0 included.', 'f ≈ 0 means λ f = μ 0 for some non-zero λ, μ; getting from there to f = 0 is the proof.'] },
+      why: ['μ is eaten by the 0 before anything needs canceling.', null, 'Zero eats every number, 0 included.', 'f ≈ 0 means λ f = μ 0 for some non-zero λ, μ; getting from there to f = 0 is the proof.'] },
   ],
   ungraded: [],
   build() {
@@ -434,7 +434,7 @@ exercises.push({
   statement: 'The two proofs look alike: **H twice is nothing** checks, **f twice is nothing?** does not.\n\n'
     + '- (a) The Playground interprets every diagram in one process theory: linear maps on qubits (PQP Chapter 5). A box with a symbol for a label, like f, stands for *any* such map, and the checker tries random ones. Explain both results.\n'
     + '- (b) PQP §3.1.4 distinguishes *diagram equations*, true in every process theory just by deforming the picture, from *process equations*, true in a particular theory. Which kind is each claim? Is either a diagram equation?\n'
-    + '- (c) Build one proof of each kind yourself: a diagram equation with symbolic boxes, and a process equation with concrete ones (a state labelled 0 or +, an H box, a number).',
+    + '- (c) Build one proof of each kind yourself: a diagram equation with symbolic boxes, and a process equation with concrete ones (a state labeled 0 or +, an H box, a number).',
   done: 'You have answered (a) and (b) in the proofs\' rule notes or on paper, and your two proofs from (c) show ✓.',
   mayFail: ['f twice is nothing?'],
   checks: [

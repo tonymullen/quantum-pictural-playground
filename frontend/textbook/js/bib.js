@@ -16,8 +16,8 @@ export const BIB = {
     publisher: 'Preprint', year: 2024,
     url: 'https://zxcalc.github.io/book/html/main_html.html',
     note: 'Cited from the online HTML edition, Preprint Version 1.4.0 (13 October 2026), by section and by numbered result, '
-      + 'algorithm and exercise. The book is published under the Creative Commons Attribution-NonCommercial 4.0 licence (github.com/zxcalc/book).',
-    checked: 'The HTML edition’s title page and contents; Chapter 4’s sections and numbered items (read 2026-12-08); the citation and licence in the github.com/zxcalc/book README. '
+      + 'algorithm and exercise. The book is published under the Creative Commons Attribution-NonCommercial 4.0 license (github.com/zxcalc/book).',
+    checked: 'The HTML edition’s title page and contents; Chapter 4’s sections and numbered items (read 2026-12-08); the citation and license in the github.com/zxcalc/book README. '
       + '§4.1.3 (Eq. (4.4), Theorem 4.1.7, Algorithm 1) also against the PDF of Preprint Version 1.1.0, October 2024 (ir.cwi.nl/pub/34646), which eliminates by columns where Version 1.4.0 eliminates by rows.',
   },
   pqp: {
@@ -119,7 +119,7 @@ export const BIB = {
     authors: 'G. C. Ghirardi, A. Rimini and T. Weber',
     title: 'A general argument against superluminal transmission through the quantum mechanical measurement process',
     journal: 'Lettere al Nuovo Cimento', volume: '27', pages: '293–298', year: 1980, doi: '10.1007/BF02817189',
-    note: 'No-signalling in quantum theory.',
+    note: 'No-signaling in quantum theory.',
     checked: 'The publisher’s record (Crossref, doi:10.1007/BF02817189), 2026-12-03.',
   },
   // ---- Chapter 7: measurement ----

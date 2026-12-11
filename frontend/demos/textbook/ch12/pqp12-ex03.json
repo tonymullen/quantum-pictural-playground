@@ -267,7 +267,7 @@
   "number": "12.3",
   "title": "An oracle, and phase kickback",
   "level": 1,
-  "statement": "PQP §12.2.1 turns a function f into a unitary, the **oracle** $U_f$ (Prop. 12.15): copy the input with a Z spider, feed one copy to f, and XOR f’s answer into a second input with an X spider. The diagram **U_f** is this oracle for the one-bit function f(x) = NOT x (the box f holds its matrix).\n\n- (a) In **U_f on 0 and 0**, plug the states 0 and 0 into the two inputs of a copy of U_f. Which number does the second output carry?\n- (b) In **U_f on + and −**, plug in + and − instead. Verify in the Dirac editor what comes out: where has f’s value gone?\n- (c) Why must the two spiders be of different colours? Answer below.",
+  "statement": "PQP §12.2.1 turns a function f into a unitary, the **oracle** $U_f$ (Prop. 12.15): copy the input with a Z spider, feed one copy to f, and XOR f’s answer into a second input with an X spider. The diagram **U_f** is this oracle for the one-bit function f(x) = NOT x (the box f holds its matrix).\n\n- (a) In **U_f on 0 and 0**, plug the states 0 and 0 into the two inputs of a copy of U_f. Which number does the second output carry?\n- (b) In **U_f on + and −**, plug in + and − instead. Verify in the Dirac editor what comes out: where has f’s value gone?\n- (c) Why must the two spiders be of different colors? Answer below.",
   "done": "Both diagrams are U_f with the asked-for states plugged in, and (c) is answered.",
   "book": "textbook/ch12.html#ex-12-3",
   "checks": [

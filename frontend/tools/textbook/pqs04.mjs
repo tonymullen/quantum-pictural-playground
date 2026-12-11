@@ -56,7 +56,7 @@ demos.push({
   description: 'PQS §4.1: a CNOT circuit sends each basis state to one basis state, |x⟩ ↦ |Ax⟩, with A a parity matrix over 𝔽₂ '
     + '(Prop. 4.1.3). The Boolean View writes A out, with each output as the parity of some inputs; the Numbers Editor '
     + 'shows the same circuit as its 8 × 8 matrix, a permutation of the basis states (PQS Remark 4.1.5: two matrices '
-    + 'for one circuit). Add a CNOT and watch both change; Synthesise as CNOTs builds a circuit back from A.',
+    + 'for one circuit). Add a CNOT and watch both change; Synthesize as CNOTs builds a circuit back from A.',
   features: ['boolean-view', 'boolean-parity', 'boolean-truth-table', 'boolean-synthesise', 'circuit-control', 'gate-x',
     'circuit-place-gates', 'numbers-linked', 'numbers-matrix'],
   build() {
@@ -91,7 +91,7 @@ demos.push({
   anchor: 'sec-4-4',
   name: '4.2 CNOTs on a line',
   description: 'PQS §4.4: on hardware where qubit 0 can only talk to qubit 1, and qubit 1 to qubit 2, a CNOT from q0 to q2 '
-    + 'has to be built from CNOTs between neighbours. Swap insertion (PQS (4.20)) does it with seven: swap q1 and q2 '
+    + 'has to be built from CNOTs between neighbors. Swap insertion (PQS (4.20)) does it with seven: swap q1 and q2 '
     + '(three CNOTs), a CNOT from q0 to q1, and swap back. The two Boolean Views show the same parity matrix. Exercise 4.5 '
     + 'asks for a cheaper way.',
   features: ['boolean-view', 'boolean-parity', 'circuit-control', 'gate-x', 'circuit-place-gates'],
@@ -167,12 +167,12 @@ exercises.push({
   },
 });
 
-// 4.2: a long circuit, synthesised again by Algorithm 1
+// 4.2: a long circuit, synthesized again by Algorithm 1
 const GIVEN = [[1, 2], [1, 0], [2, 0], [0, 1], [1, 0], [0, 1], [2, 1]];
 const GIVEN_A = (() => { const c = new CircuitDocument('g', 3); c._edit(() => { c.columns = cnots(GIVEN).reduce((cols, [t, q, gate]) => { while (cols.length <= t) cols.push(Array(3).fill(null)); cols[t][q] = { gate }; return cols; }, []); }); return analyse(c).affine.A; })();
 const GIVEN_SYNTH = algorithm1(GIVEN_A).length;
 exercises.push({
-  title: 'Synthesise it again',
+  title: 'Synthesize it again',
   level: 2,
   summary: `A circuit of ${GIVEN.length} CNOTs has a parity matrix that Gaussian elimination builds with ${GIVEN_SYNTH}: find it (PQS Exercise 4.1(b), Algorithm 1).`,
   statement: `The circuit **Given** has ${GIVEN.length} CNOTs. Every invertible parity matrix is a CNOT circuit, and PQS Algorithm 1 `
@@ -266,21 +266,21 @@ exercises.push({
   },
 });
 
-// 4.5: a CNOT across a line of three, from CNOTs between neighbours
+// 4.5: a CNOT across a line of three, from CNOTs between neighbors
 exercises.push({
   title: 'A CNOT across a line',
   level: 3,
-  summary: 'Build a CNOT from q0 to q2 out of CNOTs between neighbouring qubits only, with four of them (PQS §4.4).',
+  summary: 'Build a CNOT from q0 to q2 out of CNOTs between neighboring qubits only, with four of them (PQS §4.4).',
   statement: 'On a line of three qubits, q0 can talk only to q1, and q1 only to q0 and q2 (PQS §4.4). Swap insertion '
-    + 'makes a CNOT from q0 to q2 with seven neighbouring CNOTs (demo 4.2). PQS shows a cheaper way, by thinking of '
+    + 'makes a CNOT from q0 to q2 with seven neighboring CNOTs (demo 4.2). PQS shows a cheaper way, by thinking of '
     + 'what each CNOT does to the parities (§4.4, (4.21)–(4.23)).\n\n'
-    + '- (a) In the circuit **On a line**, build a CNOT from q0 to q2 using only CNOTs between neighbours (q0–q1 and '
-    + 'q1–q2), at most four of them. Every step may act on two neighbouring qubits only.\n',
-  done: '“On a line” is a CNOT from q0 to q2, made of at most four CNOTs between neighbours.',
+    + '- (a) In the circuit **On a line**, build a CNOT from q0 to q2 using only CNOTs between neighbors (q0–q1 and '
+    + 'q1–q2), at most four of them. Every step may act on two neighboring qubits only.\n',
+  done: '“On a line” is a CNOT from q0 to q2, made of at most four CNOTs between neighbors.',
   features: ['boolean-view', 'boolean-parity', 'circuit-control', 'circuit-place-gates', 'gate-x'],
   checks: [
     { kind: 'diagram', doc: 'On a line', equals: mapFormula(3, cnots([[0, 2]])), only: ['ctrl', 'X'], maxGates: 4, adjacent: true,
-      label: '(a) “On a line” is a CNOT from q0 to q2, in at most four CNOTs between neighbours' },
+      label: '(a) “On a line” is a CNOT from q0 to q2, in at most four CNOTs between neighbors' },
   ],
   ungraded: [],
   build() {

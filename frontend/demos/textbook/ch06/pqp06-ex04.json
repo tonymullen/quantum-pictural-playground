@@ -232,7 +232,7 @@
     "question": "At p = ½, where is the mix of |0⟩ and |+⟩ in the Bloch ball?",
     "options": [
      "On the surface, halfway along the arc from |0⟩ to |+⟩",
-     "At the centre",
+     "At the center",
      "At the midpoint of the straight line from |0⟩ to |+⟩, inside the ball: its Bloch vector has length about 0.71",
      "At |+⟩"
     ],
@@ -240,7 +240,7 @@
     "explain": "Mixing adds the Bloch vectors with the weights: ½(0, 0, 1) + ½(1, 0, 0) = (½, 0, ½), of length 1/√2 ≈ 0.71 (PQP p. 333).",
     "why": [
      "A point on the surface is pure; a mixture of two different pure states is not.",
-     "The centre needs opposite states, such as |0⟩ and |1⟩, mixed half and half.",
+     "The center needs opposite states, such as |0⟩ and |1⟩, mixed half and half.",
      null,
      "That is p = 0."
     ]
@@ -249,19 +249,19 @@
     "kind": "choice",
     "id": "superpose",
     "label": "(c) Superposing instead",
-    "question": "Superposing the same two states, ½|0⟩ + ½|+⟩ (normalised), instead of mixing them: what do you get?",
+    "question": "Superposing the same two states, ½|0⟩ + ½|+⟩ (normalized), instead of mixing them: what do you get?",
     "options": [
      "The same point: the weights are the same",
      "A pure state, on the surface of the ball",
-     "The centre of the ball",
+     "The center of the ball",
      "Nothing: |0⟩ and |+⟩ cannot be superposed"
     ],
     "answer": 1,
-    "explain": "A superposition is a sum before doubling (PQP §6.1.5.2): it is still one vector, so once normalised it is a pure state on the surface. The mix is the sum after doubling, and drops the cross terms.",
+    "explain": "A superposition is a sum before doubling (PQP §6.1.5.2): it is still one vector, so once normalized it is a pure state on the surface. The mix is the sum after doubling, and drops the cross terms.",
     "why": [
      "Superposing keeps the cross terms that mixing drops: compare the two density matrices.",
      null,
-     "The centre is maximally mixed; a single vector is pure.",
+     "The center is maximally mixed; a single vector is pure.",
      "Any two states of one qubit can be added."
     ]
    }

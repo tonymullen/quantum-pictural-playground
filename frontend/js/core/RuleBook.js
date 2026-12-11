@@ -99,10 +99,10 @@ export const RULES = [
     how: '＋ Line ▾ → From a line, by taking the adjoint.' },
   // ---- spiders ----
   { id: 'fuse', pqs: 'sp', family: 'spiders', name: 'Fuse spiders', ref: 'PQP Thm 8.34 (8.42); with phases Thm 9.15 (9.19)', chapter: 8, theory: 'linear', check: 'op',
-    statement: 'Two spiders of the same colour joined by a wire are one spider; their phases add. White dots fuse the same way, whether the wire between them is thin or thick, and each other leg stays as thick as it was (Thm 8.72). A strict proof may fuse phase-free spiders and white dots: spiders fuse by definition in every theory that has them, relations and Spekkens’ toy theory included (PQP §11.2). Phases add differently from theory to theory, so fusing spiders with phases is for linear maps.', strictWhen: 'phase-free spiders or white dots', how: 'Select the spiders, then the rewrite.' },
+    statement: 'Two spiders of the same color joined by a wire are one spider; their phases add. White dots fuse the same way, whether the wire between them is thin or thick, and each other leg stays as thick as it was (Thm 8.72). A strict proof may fuse phase-free spiders and white dots: spiders fuse by definition in every theory that has them, relations and Spekkens’ toy theory included (PQP §11.2). Phases add differently from theory to theory, so fusing spiders with phases is for linear maps.', strictWhen: 'phase-free spiders or white dots', how: 'Select the spiders, then the rewrite.' },
   { id: 'identity', pqs: 'id', family: 'spiders', name: 'Remove identity (spider)', ref: 'PQP (8.39)', chapter: 8, theory: 'linear', check: 'op',
     statement: 'A phase-free spider with one leg in and one out is a plain wire. So is a white dot with one thin leg in and one thin leg out; with thick legs it is decoherence, not a wire. A strict proof may use it.', strictWhen: 'always (the spider is phase-free)', how: 'Select it, then the rewrite.' },
-  { id: 'colour', pqs: 'cc', family: 'spiders', name: 'Colour change', ref: 'PQP (9.125)', chapter: 9, theory: 'linear', check: 'op',
+  { id: 'colour', pqs: 'cc', family: 'spiders', name: 'Color change', ref: 'PQP (9.125)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Z(α) = H X(α) H on every leg.', how: 'Select the spider, then the rewrite.' },
   { id: 'picopy', pqs: 'π', family: 'spiders', name: 'π-copy', ref: 'PQP Prop. 9.116, (9.119)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'X(π) passes through Z(α), which becomes Z(−α).', how: 'Select the X(π) and the spider, then the rewrite.' },
@@ -115,16 +115,16 @@ export const RULES = [
     statement: 'A phase-free Z spider and a phase-free X spider joined by one wire are a complete bipartite graph: an X spider for each of the Z spider’s other legs and a Z spider for each of the X spider’s, every new X joined to every new Z (up to a non-zero number).',
     how: 'Select the two spiders, then the rewrite.' },
   { id: 'euler', pqs: 'eu', family: 'spiders', name: 'Euler decomposition of H', ref: 'PQP (9.120), Prop. 9.117', chapter: 9, theory: 'linear', check: 'op',
-    statement: 'The Hadamard is three phase spiders in a row, Z(π/2), X(π/2), Z(π/2), up to a non-zero number (PQP’s colour changer); and three such spiders are H.',
+    statement: 'The Hadamard is three phase spiders in a row, Z(π/2), X(π/2), Z(π/2), up to a non-zero number (PQP’s color changer); and three such spiders are H.',
     how: 'Select the H (or the three spiders), then the rewrite.' },
   { id: 'hopf', family: 'spiders', name: 'Disconnect (complementarity)', ref: 'PQP (9.30)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Two wires between a Z and an X spider disconnect. A strict proof may use it on phase-free spiders: the copy and parity spiders of relations are complementary too (PQP §11.2.1).', strictWhen: 'phase-free spiders', how: 'Select the two spiders, then the rewrite.' },
   // ---- graph-like diagrams (PQS ch. 5, 7): in the Diagram Editor's Graph-like ▾ menu ----
   { id: 'lc-remove', pqs: 'lc', family: 'graphlike', name: 'Remove by local complementation (5.10)', ref: 'PQS Lemma 5.2.9, (5.10); Remark 5.2.10', chapter: 9, theory: 'linear', check: 'op',
-    statement: 'In a graph-like diagram (Z spiders joined by Hadamard edges), an internal spider with phase ±π/2 can be removed: the edges among its neighbours are complemented, and each neighbour gets ∓π/2 (up to a non-zero number).',
+    statement: 'In a graph-like diagram (Z spiders joined by Hadamard edges), an internal spider with phase ±π/2 can be removed: the edges among its neighbors are complemented, and each neighbor gets ∓π/2 (up to a non-zero number).',
     how: 'Select the ±π/2 spider, then choose Remove by local complementation in the Graph-like menu of the row of rewrites.' },
   { id: 'pivot-remove', pqs: 'p', family: 'graphlike', name: 'Remove by pivoting (Lemma 5.2.11)', ref: 'PQS Lemma 5.2.11, Def. 5.2.6', chapter: 9, theory: 'linear', check: 'op',
-    statement: 'Two internal spiders u, v with phases jπ and kπ, joined by a Hadamard edge, can be removed: the edges between their other neighbours are complemented across the three sets (only u’s, only v’s, both), which get kπ, jπ and (j + k + 1)π (up to a non-zero number).',
+    statement: 'Two internal spiders u, v with phases jπ and kπ, joined by a Hadamard edge, can be removed: the edges between their other neighbors are complemented across the three sets (only u’s, only v’s, both), which get kπ, jπ and (j + k + 1)π (up to a non-zero number).',
     how: 'Select the two spiders, then choose Remove by pivoting in the Graph-like menu of the row of rewrites.' },
   { id: 'gadget-fuse', pqs: 'gf', family: 'graphlike', name: 'Fuse phase gadgets (gf)', ref: 'PQS §7.1.2, (gf)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Two phase gadgets (a Z phase on a phase-free X hub) joined to the same spiders are one gadget, with the two phases added.',
@@ -137,7 +137,7 @@ export const RULES = [
     statement: 'Two H-boxes joined by a Hadamard edge are one H-box with all their other legs, if one of them is phase-free; the other one’s phase is kept. (Spiders fuse along a plain wire; H-boxes fuse along a Hadamard.)',
     how: 'Select the two H-boxes, then choose Fuse H-boxes in the H-box menu of the row of rewrites.' },
   { id: 'hbox-spider', pqs: '(10.20)', family: 'hbox', name: 'One-legged H-box ↔ Z spider (10.20)', ref: 'PQS (10.20), (10.21)', chapter: 9, theory: 'linear', check: 'op',
-    statement: 'An H-box with one leg and phase α is 1/√2 times a Z spider with one leg and phase α. So a one-legged H-box labelled 0 is |+⟩ and a phase-free one is |−⟩, up to a number (10.21).',
+    statement: 'An H-box with one leg and phase α is 1/√2 times a Z spider with one leg and phase α. So a one-legged H-box labeled 0 is |+⟩ and a phase-free one is |−⟩, up to a number (10.21).',
     how: 'Select the one-legged H-box (or, in a diagram with H-boxes, the one-legged Z spider), then choose it in the H-box menu.' },
   { id: 'hbox-had', pqs: '(10.11)', family: 'hbox', name: 'H-box ↔ Hadamard (10.11)', ref: 'PQS (10.10), (10.11)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'An H-box with no label has phase π, and a phase-free H-box with one input and one output is the Hadamard gate.',
@@ -194,8 +194,14 @@ export function ruleNamed(note) {
 }
 
 /** Rules matching a search: every word must appear in the name, statement, reference or family. */
+/** A search word in American spelling, as the rules are written (color → color, stabilize → stabilize, gray → gray, …). */
+const americanWord = w => w.replace(/our(?=s?$|ed|ing|hood)/, 'or')
+  .replace(/^(stabil|optim|normal|general|synthes|character|recogn|summar|minim|maxim|organ|real|special|visual|symbol|factor|linear|diagonal|parametr|random|local|emphas)is(?=e|es|ed|er|ers|ing|ation|ations)/, '$1iz')
+  .replace(/^analys(e|ed|ing)$/, 'analyz$1')
+  .replace(/^gr[e]y/, 'gray').replace(/^cent[r]e/, 'center')   // (bracketed, so a spelling sweep leaves the British patterns alone).replace(/^(label|model|cancel|signal)l(ed|ing)$/, '$1$2');
+
 export function searchRules(q) {
-  const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+  const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean).map(americanWord);
   const fam = new Map(FAMILIES);
   return RULES.filter(r => {
     const text = `${r.name} ${r.statement} ${r.ref} ${r.pqs ? `pqs (${r.pqs})` : ''} ${fam.get(r.family)} ${r.theory === 'any' ? 'any theory strict' : 'linear maps'}`.toLowerCase();

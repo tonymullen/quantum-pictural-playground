@@ -49,7 +49,7 @@ rendered PDF pages (gs → SCRATCH/pqp13png/). Printed page numbers below.
 | (p. 815) | maximally mixed state is the unique unital (free) state, because discarding is the unique causal effect | 815 |
 | (13.4) | the noise map ρ ↦ (1−p)ρ + p·1/D, free | 816 |
 | Remark 13.15 | the noise map is the depolarizing channel | 816 |
-| (pp. 816–817) | on the Bloch ball: noise shrinks toward the centre, unitaries rotate, so ρ ≽ ρ′ iff ρ′ no further from centre (qubits) | 816–817 |
+| (pp. 816–817) | on the Bloch ball: noise shrinks toward the center, unitaries rotate, so ρ ≽ ρ′ iff ρ′ no further from center (qubits) | 816–817 |
 | Def. 13.16, (13.5) | majorisation: partial sums of the decreasingly sorted entries | 817 |
 | (p. 818) | (½,½,0) and (¾,⅛,⅛) incomparable; point distributions equivalent | 818 |
 | Ex. 13.17 | the probability triangle | 818 |
@@ -87,7 +87,7 @@ rendered PDF pages (gs → SCRATCH/pqp13png/). Printed page numbers below.
 | Ex. 13.43 | maximum rank = non-degenerate; cup has max rank; rank 1 = separable; SLOCC order = rank order | 843 |
 | (pp. 843–844) | two-qubit SLOCC classes: non-separable ≽ separable | 843–844 |
 | Thm 13.44 | three-qubit SLOCC classes: GHZ and W at the top, incomparable; three biseparable; separable | 844–845 |
-| Ex. 13.45 | the triangle of grey spiders with white π/3 phases ≈ |011⟩+|101⟩+|110⟩ | 845 |
+| Ex. 13.45 | the triangle of gray spiders with white π/3 phases ≈ |011⟩+|101⟩+|110⟩ | 845 |
 | (p. 845) | discarding one system of GHZ disentangles the rest; for W it does not | 845 |
 | Remark 13.46 | from 4 qubits, infinitely many SLOCC classes | 845 |
 | Prop. 13.47 | the 3-leg state of any qubit spider is SLOCC-equivalent to GHZ | 846 |
@@ -104,9 +104,9 @@ rendered PDF pages (gs → SCRATCH/pqp13png/). Printed page numbers below.
 | Ex.* 13.51, (13.44) | no double loops: the three-wire loop is 0 (D > 1) | 849 |
 | Thm 13.52 | the 3-leg state of any qubit anti-spider family is SLOCC-equivalent to W | 850 |
 | Thm 13.53 | any fusing (leg-swapping, fusion) family on C² is isomorphic to spiders or anti-spiders | 851–852 |
-| (p. 853) | on generalised phase states (1, λ): spiders multiply, anti-spiders add | 853 |
-| (p. 854) | generalised phase gates; copy law = times distributes over plus; with π, universal for matrices(Z); a complete calculus exists | 854 |
-| §13.5 | Thm 13.25 from Alberti & Uhlmann (1982); Thm 13.35 from Nielsen (1999); Prop. 13.30 from Lo & Popescu (2001); SLOCC classification Dür, Vidal & Cirac (2000); W in ZX from Coecke & Edwards (2010); anti-spiders Coecke & Kissinger (2010); mixture of unitaries unital generalises one direction of Birkhoff's theorem | 860–861 |
+| (p. 853) | on generalized phase states (1, λ): spiders multiply, anti-spiders add | 853 |
+| (p. 854) | generalized phase gates; copy law = times distributes over plus; with π, universal for matrices(Z); a complete calculus exists | 854 |
+| §13.5 | Thm 13.25 from Alberti & Uhlmann (1982); Thm 13.35 from Nielsen (1999); Prop. 13.30 from Lo & Popescu (2001); SLOCC classification Dür, Vidal & Cirac (2000); W in ZX from Coecke & Edwards (2010); anti-spiders Coecke & Kissinger (2010); mixture of unitaries unital generalizes one direction of Birkhoff's theorem | 860–861 |
 
 ## Other works (checked)
 

@@ -5,7 +5,7 @@
  * "password" (backend AUTH_MODE=password); the dialog says so. Real sign-in
  * (Google, GitHub) will replace this dialog's form, not its callers.
  *
- *   openLoginDialog(Account) → Promise<user | null>   (null if cancelled)
+ *   openLoginDialog(Account) → Promise<user | null>   (null if canceled)
  */
 export function openLoginDialog(account) {
   if (document.querySelector('.login-backdrop')) return Promise.resolve(null);

@@ -4,7 +4,7 @@
  *   nQubits   number of wires; qubit 0 is the leftmost tensor factor
  *   inputs[q]  'open' | '0' | '1' | '+' | '-' | '+i' | '-i' | 'T'
  *              (|±i⟩ = (|0⟩ ± i|1⟩)/√2, Y's eigenstates; |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2, the
- *              magic state of PQS §3.3.1, normalised)
+ *              magic state of PQS §3.3.1, normalized)
  *   outputs[q] 'open' | '0' | '1' | '+' | '-' | 'discard'   (fixed = post-selected effect; ⏚)
  *   columns[t][q]  Cell | null,  Cell = { gate, param? }
  *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP','RY')
@@ -16,7 +16,7 @@
  *              among the steps as steps are inserted or removed.
  *   shownBookmark  the bookmark whose state the views show (null: the whole circuit)
  *   groups     [{ id, start, end, q0, q1, label, collapsed }]: consecutive
- *              steps start…end, on qubits q0…q1, drawn as one labelled gate
+ *              steps start…end, on qubits q0…q1, drawn as one labeled gate
  *              when collapsed. Only the drawing: the circuit means the same.
  *              Groups do not overlap; a group keeps its steps as steps come
  *              and go. Beside a group (on its steps, off its qubits):
@@ -557,7 +557,7 @@ export default class CircuitDocument {
 
   /**
    * Insert a QFT or QFT† on k qubits from q0, as new steps before step t: a
-   * collapsed group labelled QFT / QFT† that can be resized (one undo step).
+   * collapsed group labeled QFT / QFT† that can be resized (one undo step).
    * Adds qubits if it needs more. @returns the group
    */
   insertMacro(kind, t, q0, k) {

@@ -71,16 +71,16 @@ export const KNOWN_LIBRARY = [
   { name: '|1⟩', latex: '|1\\rangle', tensor: KET1, nQubits: 1 },
   { name: '|+⟩', latex: '|+\\rangle', tensor: KET_PLUS, nQubits: 1 },
   { name: '|−⟩', latex: '|-\\rangle', tensor: KET_MINUS, nQubits: 1 },
-  // The cup and the cap: PQP's (unnormalised) Bell state and effect, Σᵢ|ii⟩ and Σᵢ⟨ii| (PQP Remark 5.57)
+  // The cup and the cap: PQP's (unnormalized) Bell state and effect, Σᵢ|ii⟩ and Σᵢ⟨ii| (PQP Remark 5.57)
   { name: 'the cup, Σᵢ|ii⟩', latex: '(\\sum_{i} |ii\\rangle)', tensor: BELL_PHI_PLUS, nQubits: 2 },
   { name: 'the cap, Σᵢ⟨ii|', latex: '(\\sum_{i} \\langle ii|)', tensor: BELL_BRA_PHI_PLUS, nQubits: 2 },
-  // The normalised Bell state and effect
+  // The normalized Bell state and effect
   { name: '|Φ⁺⟩', latex: '|\\Phi^+\\rangle', tensor: BELL_PHI_PLUS_NORM, nQubits: 2 },
   { name: '⟨Φ⁺|', latex: '\\langle\\Phi^+|', tensor: BELL_BRA_PHI_PLUS_NORM, nQubits: 2 },
 ];
 
 /**
- * Try to recognise a tensor in the known library.
+ * Try to recognize a tensor in the known library.
  * Returns { match, name, latex, phase } or null.
  */
 export function recognise(tensor) {

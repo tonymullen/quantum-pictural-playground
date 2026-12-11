@@ -86,11 +86,11 @@ bookLink.classList.add('app-book');
 bookLink.href = 'textbook/index.html'; bookLink.target = '_blank'; bookLink.rel = 'noopener';
 const classesBtn = barBtn('button', '👥', 'Classes', 'join a class, or teach one (opens in the focused panel)');
 const accountEl = el('span', 'app-account');
-// 🎨 Colours: green/red spiders, or a colour-blind-safe set (core/Palette.js); kept in this browser, the textbook too
-const paletteBtn = barBtn('button', '🎨', 'Colours', '');
+// 🎨 Colors: green/red spiders, or a color-blind-safe set (core/Palette.js); kept in this browser, the textbook too
+const paletteBtn = barBtn('button', '🎨', 'Colors', '');
 const showPalette = () => {
   const p = palette(), other = PALETTES[p.key === 'classic' ? 'cvd' : 'classic'];
-  paletteBtn.title = `Spider colours: ${p.name}. Click for ${other.name.replace(/^./, c => c.toLowerCase())}`;
+  paletteBtn.title = `Spider colors: ${p.name}. Click for ${other.name.replace(/^./, c => c.toLowerCase())}`;
   paletteBtn.classList.toggle('on', p.key !== 'classic');
 };
 paletteBtn.addEventListener('click', () => { setPalette(palette().key === 'classic' ? 'cvd' : 'classic'); showPalette(); });

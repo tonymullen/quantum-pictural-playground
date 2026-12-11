@@ -1,5 +1,5 @@
 /**
- * Stabiliser — Clifford circuits as stabiliser tableaux (Picturing Quantum
+ * Stabilizer — Clifford circuits as stabilizer tableaux (Picturing Quantum
  * Software ch. 6; Aaronson and Gottesman 2004).
  *
  * A Pauli on n qubits is { x: bits, z: bits, e } meaning i^e · ⊗_q X^{x_q} Z^{z_q}
@@ -9,7 +9,7 @@
  *   tableauOf(circ)        → { images: { X: Pauli[], Z: Pauli[] } } | { why }
  *   stabilisersOf(circ)    → the generators of the state the circuit makes from
  *                            its fixed inputs (|0⟩, |1⟩, |+⟩, |−⟩, |±i⟩)  | { why }
- *                            (an input |T⟩: { why, magic: q } — not a stabiliser state)
+ *                            (an input |T⟩: { why, magic: q } — not a stabilizer state)
  *   push(tableau, P)       → U P U†
  *   parsePauli(text, n), pauliText(P)
  *   bitString(P)           → { z, x, sign }: PQS's (z⃗ | x⃗) with the sign in
@@ -249,16 +249,16 @@ export function push(tab, P) {
   return R;
 }
 
-/** Each fixed input's own stabiliser: |0⟩ Z, |1⟩ −Z, |+⟩ X, |−⟩ −X, |+i⟩ Y, |−i⟩ −Y (as i^e X^x Z^z, Y = i X Z). */
+/** Each fixed input's own stabilizer: |0⟩ Z, |1⟩ −Z, |+⟩ X, |−⟩ −X, |+i⟩ Y, |−i⟩ −Y (as i^e X^x Z^z, Y = i X Z). */
 const OWN = { '0': [0, 1, 0], '1': [0, 1, 2], '+': [1, 0, 0], '-': [1, 0, 2], '+i': [1, 1, 1], '-i': [1, 1, 3] };
 
-/** The stabilisers of the state made from fixed inputs: U g U† for the inputs' own. */
+/** The stabilizers of the state made from fixed inputs: U g U† for the inputs' own. */
 export function stabilisersOf(circ) {
   const n = circ.nQubits, ins = circ.inputs || [];
   const open = [...Array(n).keys()].filter(q => (ins[q] || 'open') === 'open');
   if (open.length) return { why: `qubit ${open[0]} has an open input: the circuit is a map, not a state` };
   const magic = [...Array(n).keys()].find(q => !OWN[ins[q]]);
-  if (magic !== undefined) return { why: `qubit ${magic} starts in |${ins[magic]}⟩, which is not a stabiliser state: no Pauli string fixes it`, magic };
+  if (magic !== undefined) return { why: `qubit ${magic} starts in |${ins[magic]}⟩, which is not a stabilizer state: no Pauli string fixes it`, magic };
   const tab = tableauOf(circ);
   if (tab.why) return tab;
   const gens = ins.map((s, q) => {
@@ -292,8 +292,8 @@ export function reduce(gens) {
 /* ---------------- Measuring every qubit: strong and weak simulation (PQS §5.4.2) ---------------- */
 
 /**
- * What measuring every qubit of a stabiliser state gives (PQS §5.4.2, Prop. 5.4.10).
- * The stabilisers with no X part are ±Z^a, and each says a·x = 0 (for +) or 1 (for −)
+ * What measuring every qubit of a stabilizer state gives (PQS §5.4.2, Prop. 5.4.10).
+ * The stabilizers with no X part are ±Z^a, and each says a·x = 0 (for +) or 1 (for −)
  * of every outcome x: together, A x = b. The outcomes are the solutions, all equally
  * likely: a particular solution plus any combination of a basis of A's kernel.
  *   → { n, parities: [{ a, b }], particular, kernel, count: 2^|kernel|,

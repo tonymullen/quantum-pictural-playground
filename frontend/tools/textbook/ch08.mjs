@@ -51,7 +51,7 @@ const BELL_DAG = Tensor.mul(Tensor.kron(KG.H, I2), KG.CNOT);
 /**
  * Û, the classically controlled X (PQP §8.4.2), from spiders: the bit is encoded
  * (a thin-in, thick-out dot) into a leg of a thick X spider on the quantum wire;
- * the number 2 normalises it. Returns the encode dot (its input is the control)
+ * the number 2 normalizes it. Returns the encode dot (its input is the control)
  * and the spider (input 1 is the quantum input, output 0 the quantum output).
  */
 const controlledX = (d, x, y) => {
@@ -170,7 +170,7 @@ demos.push({
     const cp = diagram('Copy', copy);
     diagram('Delete', del);
     diagram('Match', d => dot(d, 200, 220, ['c', 'c'], ['c']));
-    diagram('The uniform state (unnormalised)', d => dot(d, 200, 220, [], ['c']));
+    diagram('The uniform state (unnormalized)', d => dot(d, 200, 220, [], ['c']));
     diagram('Correlate: the cup as a spider', d => dot(d, 200, 220, [], ['c', 'c']));
     diagram('A spider with two inputs and three outputs', d => dot(d, 200, 220, ['c', 'c'], ['c', 'c', 'c']));
     const p = forAllProof('Copying a basis state (8.21)', ['i'], [
@@ -312,16 +312,16 @@ exercises.push({
       explain: 'Copy is linear, so it copies |0⟩ and |1⟩ separately and adds: (|00⟩ + |11⟩)/√2. That is entangled, and not |+⟩ ⊗ |+⟩.',
       why: ['That is what a cloner would give; D₁ ≠ D₂ in (b) says copy does not.', null, 'Only |0⟩ copies to that.', 'Generate D₁’s formula: it is not zero.'] },
     { kind: 'choice', id: 'p2', label: '(c) Why only basis states',
-      question: 'PQP’s proof of Theorem 8.18 uses that copy is an isometry (8.22). Why does that rule out copying any normalised state other than a basis state?',
+      question: 'PQP’s proof of Theorem 8.18 uses that copy is an isometry (8.22). Why does that rule out copying any normalized state other than a basis state?',
       options: [
         'Because an isometry cannot change the norm.',
         'Because copy is not linear on superpositions.',
-        'An isometry can clone two normalised states only if they are equal or orthogonal (Thm 4.85); a state copied as well as every basis state would have to be orthogonal to all of them, so it would be 0.',
-        'Because |+⟩ is not normalised.',
+        'An isometry can clone two normalized states only if they are equal or orthogonal (Thm 4.85); a state copied as well as every basis state would have to be orthogonal to all of them, so it would be 0.',
+        'Because |+⟩ is not normalized.',
       ],
       answer: 2,
       explain: 'Copying is an isometry, and isometries clone only orthogonal (or equal) states. A non-zero state orthogonal to a whole basis does not exist.',
-      why: ['True of isometries, but it does not say which states can be copied.', 'Copy is a linear map: that is exactly why it cannot copy superpositions.', null, '|+⟩ is normalised.'] },
+      why: ['True of isometries, but it does not say which states can be copied.', 'Copy is a linear map: that is exactly why it cannot copy superpositions.', null, '|+⟩ is normalized.'] },
   ],
   ungraded: [],
   build() {
@@ -406,7 +406,7 @@ exercises.push({
       question: 'What does decoherence do to the density matrix of a state, written in its basis?',
       options: ['Nothing: it is causal, so it keeps the state.', 'It keeps the diagonal (the outcome probabilities) and sets every off-diagonal entry to 0.', 'It replaces the state by the maximally mixed state, whatever it was.', 'It transposes the matrix.'],
       answer: 1,
-      explain: 'PQP §8.3.2: measuring keeps only ρᵢᵢ = P(i|ρ), and encoding puts them back on the diagonal. On the Bloch ball, every state drops onto the axis through |0⟩ and |1⟩ (8.65). |+⟩ has no Z component, so it lands in the centre.',
+      explain: 'PQP §8.3.2: measuring keeps only ρᵢᵢ = P(i|ρ), and encoding puts them back on the diagonal. On the Bloch ball, every state drops onto the axis through |0⟩ and |1⟩ (8.65). |+⟩ has no Z component, so it lands in the center.',
       why: ['Causal means it preserves the trace (discarding), not that it does nothing: (c) shows it changes states.', null, 'That is true of |+⟩ only; |0⟩ decoheres to itself.', 'Transposing is a different map; check it on |+⟩ with a phase.'] },
   ],
   ungraded: [],
@@ -555,7 +555,7 @@ exercises.push({
   statement: 'PQP §8.4.3 draws teleportation with spiders (8.88): Aleks measures his qubit and his half of a Bell pair '
     + 'in the Bell basis (a unitary, then measuring), and Bob applies a correction controlled by the two outcomes.\n\n'
     + '- (a) The circuit **Teleportation** has Aleks’s part: the Bell pair on q1, q2, then CNOT and H, then the two measurements; his outcomes are deleted at the end. Add Bob’s two corrections on q2, each controlled by one of the measured wires, so that the whole circuit is the identity channel from q0 to q2.\n'
-    + '- (b) Without any correction, PQP (8.92) says Bob is left with noise. Prove it in **Without the correction (8.92)**: ρ is any state, B is the unitary CNOT-then-H, and the ½ normalises the cup. Use that measuring then deleting is discarding (8.60), and that a doubled unitary is causal.\n'
+    + '- (b) Without any correction, PQP (8.92) says Bob is left with noise. Prove it in **Without the correction (8.92)**: ρ is any state, B is the unitary CNOT-then-H, and the ½ normalizes the cup. Use that measuring then deleting is discarding (8.60), and that a doubled unitary is causal.\n'
     + '- (c) PQP (8.91) keeps a copy of Aleks’s outcomes. In your circuit from (a), set the outputs of q0 and q1 to open (keep the outcomes), look at their probabilities in the Numbers Editor, then answer the question below. Set them back to ⏚ before you Submit.',
   done: 'Your circuit teleports, the proof of (b) is solved, and the question answered.',
   checks: [
@@ -719,12 +719,12 @@ exercises.push({
       answer: [0, 1, 2, 5],
       explain: 'Discarding or deleting every output of a single white dot fuses into one dot on its inputs alone. That is the discard (or delete) of the inputs exactly when there is one input.',
       why: [null, null, null, 'Fuse the discard into it: you get one dot joining two inputs, a comparison, not two discards.', 'Discarding its output gives the dot with no legs, the number 2, not 1.', null] },
-    { kind: 'choice', id: 'p2', label: '(d) Normalising',
+    { kind: 'choice', id: 'p2', label: '(d) Normalizing',
       question: 'Which white dots can be made causal by multiplying by a number?',
       options: ['All of them.', 'Those with one input are causal already; those with no inputs become causal times 1/D; those with two or more inputs cannot be fixed by any number.', 'None of the non-causal ones.', 'Only those with no thin legs.'],
       answer: 1,
       explain: 'With no inputs, discarding the outputs gives the spider with no legs, D; dividing by D fixes it. With two inputs the result is a connected comparison of the inputs, which is 0 on |i⟩|j⟩ for i ≠ j while the discards give 1: no number helps (PQP Exercise 8.38).',
-      why: ['Try the comparison on two different basis states.', null, 'The normalised uniform state is causal.', 'Thin or thick legs make no difference to the count.'] },
+      why: ['Try the comparison on two different basis states.', null, 'The normalized uniform state is causal.', 'Thin or thick legs make no difference to the count.'] },
     { kind: 'choice', id: 'p3', label: '(d) Quantum and bastard spiders',
       question: 'The thick green spider (phase 0) with one input and one output, and the white dot with one thick input and one thick output: what are they?',
       options: ['Both the thick wire.', 'Both decoherence.', 'The green one is a quantum spider (a doubled spider), the thick wire; the white one is a bastard spider, decoherence (Def. 8.71).', 'The green one is decoherence and the white one the wire.'],
@@ -787,7 +787,7 @@ exercises.push({
       why: ['C sends |0⟩ to |00⟩ and |+⟩ to |++⟩: both symmetric, so C is symmetric.', null, 'C has a counit, as (a) suggests.', 'Theorem 8.41: if it were a spider, its copied states would be an ONB.'] },
     { kind: 'choice', id: 'p2', label: '(d) Why no candidate can work',
       question: 'Why can no linear map copy both |0⟩ and |+⟩ and also satisfy all the spider equations?',
-      options: ['Because |+⟩ is a superposition.', 'The spider equations make copy an isometry, and an isometry can clone two normalised states only if they are equal or orthogonal (Thm 4.85); |0⟩ and |+⟩ are neither.', 'Because the matrix of C has irrational entries.', 'Because C is not self-conjugate.'],
+      options: ['Because |+⟩ is a superposition.', 'The spider equations make copy an isometry, and an isometry can clone two normalized states only if they are equal or orthogonal (Thm 4.85); |0⟩ and |+⟩ are neither.', 'Because the matrix of C has irrational entries.', 'Because C is not self-conjugate.'],
       answer: 1,
       explain: 'This is the argument of Theorem 8.18, and why the copiable states of any family of spiders are orthonormal (PQP Exercise 8.44).',
       why: ['|0⟩ is a superposition in the X basis: what matters is the pair.', null, 'The entries are not the problem: any non-orthogonal pair would do.', 'Conjugation is not what goes wrong here.'] },

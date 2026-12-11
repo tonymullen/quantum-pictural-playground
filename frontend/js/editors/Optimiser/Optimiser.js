@@ -1,5 +1,5 @@
 /**
- * Optimiser — simplify a circuit as a ZX-diagram and extract a new one
+ * Optimizer — simplify a circuit as a ZX-diagram and extract a new one
  * (Picturing Quantum Software §3.4, ch. 5 and 11; js/core/ZXOptimise.js).
  *
  * Linked to a circuit, it reads the circuit's gates (Toffolis and controlled
@@ -36,7 +36,7 @@ function el(tag, cls, text) {
 }
 
 export default class Optimiser {
-  static get typeName() { return 'Optimiser'; }
+  static get typeName() { return 'Optimizer'; }
   static get foldsTools() { return true; }
 
   constructor(containerEl, options = {}) {
@@ -50,7 +50,7 @@ export default class Optimiser {
     for (const [v, t] of [['clifford', 'Clifford simplification'], ['fuse', 'Spider fusion only']]) {
       const o = el('option', '', t); o.value = v; this.levelEl.appendChild(o);
     }
-    this.levelEl.title = 'Clifford simplification: spider fusion, identity removal, local complementation and pivoting (PQS §5.2). Spider fusion only: just merge neighbouring spiders';
+    this.levelEl.title = 'Clifford simplification: spider fusion, identity removal, local complementation and pivoting (PQS §5.2). Spider fusion only: just merge neighboring spiders';
     this.level = st.level === 'fuse' ? 'fuse' : 'clifford';
     this.levelEl.value = this.level;
     this.levelEl.addEventListener('change', () => { this.level = this.levelEl.value; this.render(); });
@@ -82,17 +82,17 @@ export default class Optimiser {
 
   _scheduleRender() {
     clearTimeout(this._timer);
-    this._timer = setTimeout(() => this.render(), 120);    // a long circuit is not re-optimised on every keystroke
+    this._timer = setTimeout(() => this.render(), 120);    // a long circuit is not re-optimized on every keystroke
   }
 
   render() {
     this.bodyEl.innerHTML = '';
-    if (!this.doc) { this._note('Link a circuit to optimise it'); return; }
+    if (!this.doc) { this._note('Link a circuit to optimize it'); return; }
     const circ = this.doc, n = circ.nQubits;
     if (!circ.columns.some(col => col.some(Boolean))) { this._note('The circuit has no gates yet'); return; }
     let res;
-    try { res = optimise(circ, { level: this.level }); } catch (e) { this._note(`Could not optimise it: ${e.message}`); return; }
-    if (res.why) { this._note(`Not optimised: ${res.why}. The optimiser reads unitary circuits of H, Pauli, S, T and phase gates (Z(θ), X(θ), Ry(θ) with θ a multiple of π), CNOTs, CZs, controlled phases, Toffolis and swaps.`); return; }
+    try { res = optimise(circ, { level: this.level }); } catch (e) { this._note(`Could not optimize it: ${e.message}`); return; }
+    if (res.why) { this._note(`Not optimized: ${res.why}. The optimizer reads unitary circuits of H, Pauli, S, T and phase gates (Z(θ), X(θ), Ry(θ) with θ a multiple of π), CNOTs, CZs, controlled phases, Toffolis and swaps.`); return; }
     this.result = res;
 
     const head = el('div', 'optimiser-head');
@@ -131,12 +131,12 @@ export default class Optimiser {
     if (n <= MAX_CHECK) {
       const A = circuitTensor({ ...out, columns: circ.columns }), B = circuitTensor({ ...out, columns });
       const same = A && B && Tensor.equalUpToPhase(A, B, 1e-8).equal;
-      this.bodyEl.appendChild(el('div', same ? 'optimiser-badge' : 'optimiser-badge bad',
+      this.bodyEl.appendChild(el('div', same ? 'optimiser-badge' : 'optimizer-badge bad',
         same ? 'the same map as the original, up to a global phase' : 'NOT the same map as the original — please report this circuit'));
     } else this._note(`Not compared as matrices: more than ${MAX_CHECK} qubits.`);
 
     const btn = el('button', 'optimiser-btn', 'Open as a new circuit');
-    btn.title = 'Add the optimised circuit to the workbook, with the original’s inputs and outputs, and open it in a Circuit Editor';
+    btn.title = 'Add the optimized circuit to the workbook, with the original’s inputs and outputs, and open it in a Circuit Editor';
     btn.addEventListener('click', () => this._open(columns));
     const actions = el('div', 'optimiser-actions'); actions.appendChild(btn);
     this.bodyEl.appendChild(actions);
@@ -166,9 +166,9 @@ export default class Optimiser {
     const columns = r.gates.map(g => [g]);
     const A = circuitTensor({ ...circ, inputs: ['open'], outputs: ['open'] }), B = circuitTensor({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns });
     const same = A && B && Tensor.equalUpToPhase(A, B, 1e-9).equal;
-    this.bodyEl.appendChild(el('div', same ? 'optimiser-badge' : 'optimiser-badge bad',
+    this.bodyEl.appendChild(el('div', same ? 'optimiser-badge' : 'optimizer-badge bad',
       same ? `the same map, up to a global phase · T-count ${r.tCount} (the ZX route above: ${res.after.t})` : 'NOT the same map — please report this circuit'));
-    const btn = el('button', 'optimiser-btn', 'Open the synthesised circuit');
+    const btn = el('button', 'optimiser-btn', 'Open the synthesized circuit');
     btn.title = 'Add the circuit Algorithm 5 gives to the workbook and open it in a Circuit Editor';
     btn.addEventListener('click', () => this._open(columns, 'synthesised'));
     const actions = el('div', 'optimiser-actions'); actions.appendChild(btn); this.bodyEl.appendChild(actions);
@@ -177,7 +177,7 @@ export default class Optimiser {
   _note(text) { this.bodyEl.appendChild(el('div', 'optimiser-note', text)); }
   _section(title, sub) { const s = el('div', 'optimiser-section'); s.append(el('span', '', title), el('span', 'optimiser-dim', sub)); this.bodyEl.appendChild(s); }
 
-  /** The optimised circuit as a document of the workbook, opened beside this panel. */
+  /** The optimized circuit as a document of the workbook, opened beside this panel. */
   _open(columns, what = 'optimised') {
     const src = this.doc, n = src.nQubits;
     const c = DocumentStore.add(CircuitDocument.fresh(`${src.name} · ${what}`, n));

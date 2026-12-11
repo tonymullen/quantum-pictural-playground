@@ -250,7 +250,7 @@
   "number": "9.5",
   "title": "CNOT twice is nothing",
   "level": 2,
-  "statement": "PQP §9.2.3: the CNOT is a Z spider on the control and an X spider on the target, joined by one wire, times √2 (Exercise 9.49). PQP Proposition 9.50 shows that the √D-scaled white–grey map is unitary exactly when the two colours are complementary; for qubits that is CNOT ∘ CNOT = 1.\n\n- (a) Prove **CNOT ∘ CNOT = 1**, keeping every number: the claim is =, not ≈. Every step can be a one-click rewrite (select pieces, then the rewrite under the diagram).\n- (b) Answer the questions below.",
+  "statement": "PQP §9.2.3: the CNOT is a Z spider on the control and an X spider on the target, joined by one wire, times √2 (Exercise 9.49). PQP Proposition 9.50 shows that the √D-scaled white–gray map is unitary exactly when the two colors are complementary; for qubits that is CNOT ∘ CNOT = 1.\n\n- (a) Prove **CNOT ∘ CNOT = 1**, keeping every number: the claim is =, not ≈. Every step can be a one-click rewrite (select pieces, then the rewrite under the diagram).\n- (b) Answer the questions below.",
   "done": "The proof is solved and the questions are answered.",
   "book": "textbook/ch09.html#ex-9-5",
   "checks": [
@@ -274,7 +274,7 @@
     "explain": "Encode-then-measure in complementary bases is a delete followed by the uniform distribution (PQP Def. 9.27).",
     "why": [
      null,
-     "That is fusion of one colour, not complementarity.",
+     "That is fusion of one color, not complementarity.",
      "No-cloning forbids it; CNOT copies basis states only.",
      "They do not: that is why the CNOT is not just a swap of two spiders."
     ]
@@ -283,7 +283,7 @@
     "kind": "choice",
     "id": "p2",
     "label": "(b) Self-inverse",
-    "question": "PQP Lemma 9.48: the white–grey map is self-adjoint. Why does that, with unitarity, make CNOT its own inverse?",
+    "question": "PQP Lemma 9.48: the white–gray map is self-adjoint. Why does that, with unitarity, make CNOT its own inverse?",
     "options": [
      "Because every gate is its own inverse",
      "Because CNOT† = CNOT and CNOT† ∘ CNOT = 1, so CNOT ∘ CNOT = 1",

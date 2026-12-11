@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "9.2 Two corrections at once",
- "description": "Work out a gflow’s correction sets with odd neighbourhoods, and see one that is not a causal flow (PQS Defs 9.2.1, 9.2.2).",
+ "description": "Work out a gflow’s correction sets with odd neighborhoods, and see one that is not a causal flow (PQS Defs 9.2.1, 9.2.2).",
  "summary": {
   "circuits": 0,
   "diagrams": 0,
@@ -74,7 +74,7 @@
   "number": "9.2",
   "title": "Two corrections at once",
   "level": 2,
-  "statement": "The Pattern Editor holds an open graph with two inputs, vertices 0 and 1, and two outputs, vertices 2 and 3. Vertex 0 is joined to both outputs, and vertex 1 only to vertex 3. Select a vertex to see its number in the bar above the canvas; the small number beside a measured vertex is its round, not its number. The **odd neighbourhood** Odd(A) of a set of vertices A is the set of vertices joined to an odd number of vertices in A (PQS Definition 9.2.1). A correction set g(u) must have u in Odd(g(u)), and everything else in g(u) and Odd(g(u)) must come after u (Definition 9.2.2).\n\n- (a) Work out Odd({2, 3}) by hand.\n- (b) Answer the three questions below, then hover over the vertices to check.",
+  "statement": "The Pattern Editor holds an open graph with two inputs, vertices 0 and 1, and two outputs, vertices 2 and 3. Vertex 0 is joined to both outputs, and vertex 1 only to vertex 3. Select a vertex to see its number in the bar above the canvas; the small number beside a measured vertex is its round, not its number. The **odd neighborhood** Odd(A) of a set of vertices A is the set of vertices joined to an odd number of vertices in A (PQS Definition 9.2.1). A correction set g(u) must have u in Odd(g(u)), and everything else in g(u) and Odd(g(u)) must come after u (Definition 9.2.2).\n\n- (a) Work out Odd({2, 3}) by hand.\n- (b) Answer the three questions below, then hover over the vertices to check.",
   "done": "The questions are answered.",
   "book": "textbook/pqs09.html#ex-9-2",
   "checks": [
@@ -93,9 +93,9 @@
     "explain": "Vertex 0 is joined to both 2 and 3, an even number; vertex 1 only to 3, an odd number. Equivalently, Odd({2, 3}) = N(2) Δ N(3) = {0} Δ {0, 1} = {1} (PQS Exercise 9.2).",
     "why": [
      null,
-     "Count vertex 0’s neighbours in {2, 3}: there are two.",
-     "Vertex 0 has two neighbours in {2, 3}, an even number.",
-     "Vertex 1 has one neighbour in {2, 3}."
+     "Count vertex 0’s neighbors in {2, 3}: there are two.",
+     "Vertex 0 has two neighbors in {2, 3}, an even number.",
+     "Vertex 1 has one neighbor in {2, 3}."
     ]
    },
    {
@@ -110,11 +110,11 @@
      "A correction set always has two vertices"
     ],
     "answer": 0,
-    "explain": "Flipping vertex 3 flips both of its neighbours, 0 and 1. Vertex 0 would need to be in the future of vertex 1, but the inputs are minimal in the order (Definition 9.2.2, condition 1).",
+    "explain": "Flipping vertex 3 flips both of its neighbors, 0 and 1. Vertex 0 would need to be in the future of vertex 1, but the inputs are minimal in the order (Definition 9.2.2, condition 1).",
     "why": [
      null,
      "Outputs are allowed: g maps to the non-inputs, V ∖ I.",
-     "Vertex 1 is a neighbour of 3, so it is in Odd({3}).",
+     "Vertex 1 is a neighbor of 3, so it is in Odd({3}).",
      "Vertex 0’s correction set, {2}, has one."
     ]
    },

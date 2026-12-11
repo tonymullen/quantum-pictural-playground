@@ -1,7 +1,7 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "4.2 Synthesise it again",
+ "name": "4.2 Synthesize it again",
  "description": "A circuit of 7 CNOTs has a parity matrix that Gaussian elimination builds with 3: find it (PQS Exercise 4.1(b), Algorithm 1).",
  "summary": {
   "circuits": 2,
@@ -538,7 +538,7 @@
   "id": "pqs04-ex02",
   "chapter": "4",
   "number": "4.2",
-  "title": "Synthesise it again",
+  "title": "Synthesize it again",
   "level": 2,
   "statement": "The circuit **Given** has 7 CNOTs. Every invertible parity matrix is a CNOT circuit, and PQS Algorithm 1 (CNOT-SYNTH) finds one by Gauss–Jordan elimination: reduce A to the identity with row operations, and each operation “add row c to row t” is a CNOT with control c and target t (Theorem 4.1.7).\n\n- (a) Find the parity matrix of **Given** (the Boolean View will tell you).\n- (b) Run Algorithm 1 on it by hand, and build the CNOTs it gives in the circuit **Yours**: at most 3, with the same parity matrix as Given.\n- (c) Answer the question below.",
   "done": "“Yours” has the same parity matrix as “Given”, with at most 3 CNOTs, and the question is answered.",

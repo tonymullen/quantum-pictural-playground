@@ -50,7 +50,7 @@ let _proofId = 0;
 /** Properties a proof may assume about a symbol (see ProofCheck). */
 export const ASSUMPTIONS = {
   unitary: 'unitary',
-  isometry: 'an isometry (normalised, for a state)',
+  isometry: 'an isometry (normalized, for a state)',
   causal: 'causal (discarding the outputs = discarding the inputs)',
   nonzero: 'not zero (a number)',
 };
@@ -63,7 +63,7 @@ export const FORMS = {
   witness: 'Witness: concrete diagrams that show a claim (an example, or a counterexample)',
 };
 
-/** Relabel basis variables in a copy of a diagram: a state or effect labelled with them gets their values ("ij" → "01"). */
+/** Relabel basis variables in a copy of a diagram: a state or effect labeled with them gets their values ("ij" → "01"). */
 function instantiate(doc, assign) {
   const vars = Object.keys(assign);
   if (!vars.length) return doc;
@@ -757,7 +757,7 @@ function orthonormalNotBasis(docs) {
   const dot = (u, v) => { let re = 0, im = 0; for (let i = 0; i < u.rows; i++) { const [a, b] = u.get(i, 0), [c, e] = v.get(i, 0); re += a * c + b * e; im += a * e - b * c; } return [re, im]; };
   for (let i = 0; i < vecs.length; i++) {
     const [n] = dot(vecs[i], vecs[i]);
-    if (Math.abs(n - 1) > 1e-9) return { ok: false, message: `state ${i + 1} is not normalised (⟨ψ|ψ⟩ = ${n.toFixed(3)})` };
+    if (Math.abs(n - 1) > 1e-9) return { ok: false, message: `state ${i + 1} is not normalized (⟨ψ|ψ⟩ = ${n.toFixed(3)})` };
     for (let j = 0; j < i; j++) { const [re, im] = dot(vecs[j], vecs[i]); if (Math.hypot(re, im) > 1e-9) return { ok: false, message: `states ${j + 1} and ${i + 1} are not orthogonal` }; }
   }
   if (vecs.length >= dim) return { ok: false, message: `${vecs.length} orthonormal states on ${Math.log2(dim)} wire${dim > 2 ? 's' : ''} are a basis (the dimension is ${dim}): leave some out` };

@@ -8,7 +8,7 @@
  *                   by wires fuse: one index for the whole cluster)
  *   a discard ⏚   = Σⱼ ⟨j| on the pair (the trace)
  * Removing them leaves a pure (thin) diagram K with basis states/effects
- * labelled i, j, …, and the process is
+ * labeled i, j, …, and the process is
  *   familiar:  ρ ↦ Σᵢⱼ K ρ K†        (classical wires: the diagonal |i⟩⟨i|)
  *   PQP:       Σᵢⱼ K̂                 (K̂ = K̄ ⊗ K, wire by wire; classical legs single)
  *
@@ -26,7 +26,7 @@ import { seededRandom, evaluateWithRandomSymbols, symbolValues } from './ProofCh
 
 const INDEX_NAMES = ['i', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 'u', 'v', 'w'];
 
-/** Contract a graph, summing over its Σ indices (states/effects so labelled take 0 and 1). */
+/** Contract a graph, summing over its Σ indices (states/effects so labeled take 0 and 1). */
 export function evaluateDiagram(ir) {
   if (ir.evaluated) return ir.evaluated;          // already added up (a sum of diagrams: Subject.js)
   const idx = ir.sumIndices || [];
@@ -48,7 +48,7 @@ export function evaluateDiagram(ir) {
 
 /**
  * The Kraus diagram of a doubled diagram: dots and discards replaced by
- * basis states/effects labelled with sum indices, everything else made thin.
+ * basis states/effects labeled with sum indices, everything else made thin.
  * @returns {{ ok: true, kraus: DiagramDocument, indices: string[], classical: Set<string> }
  *          | { ok: false, why: string }}
  *   classical: ids (in kraus) of the basis nodes standing on classical boundary legs

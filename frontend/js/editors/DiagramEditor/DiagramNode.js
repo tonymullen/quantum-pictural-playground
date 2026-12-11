@@ -4,7 +4,7 @@
  * Components follow the "Quantum Picturalism" paper (Coecke, 0908.1787):
  *   - Z Spider (green)   — observable / copying / phase spider
  *   - X Spider (red)     — complementary observable spider
- *   - Hadamard (yellow)  — colour-change gate (box)
+ *   - Hadamard (yellow)  — color-change gate (box)
  *   - Morphism Box       — generic labeled process f : A⊗n → A⊗m
  *   - Cup (∪ / η)        — Bell-state, U-turn wire (0 inputs, 2 outputs)
  *   - Cap (∩ / ε)        — Bell-effect, inverted U-turn (2 inputs, 0 outputs)
@@ -68,7 +68,7 @@ export const NODE_TYPES = {
   H_BOX:     { key: 'h-box',     label: 'H-box (PQS)', color: '#e3c44a', shape: 'hbox', defIn: 1, defOut: 1, variableArity: true, toolbar: false },
 };
 
-/** Z, X, Hadamard and H-box colours follow the palette (core/Palette.js), now and after every switch. */
+/** Z, X, Hadamard and H-box colors follow the palette (core/Palette.js), now and after every switch. */
 function applyPalette(p) {
   NODE_TYPES.Z_SPIDER.color = p.z; NODE_TYPES.X_SPIDER.color = p.x;
   NODE_TYPES.HADAMARD.color = p.h; NODE_TYPES.H_BOX.color = p.hbox;

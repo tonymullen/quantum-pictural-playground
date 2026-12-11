@@ -6,8 +6,8 @@
  * selected — what is on those wires: everything that flows into them; see
  * Subject.js), it shows:
  *   · the matrix, written out (exact where it can be: 1/√2 · [[1, 1], [1, −1]]),
- *     or as a colour map: brightness = magnitude, hue = phase
- *     (red 0, green π/2, cyan π, violet 3π/2), rows and columns labelled by basis states
+ *     or as a color map: brightness = magnitude, hue = phase
+ *     (red 0, green π/2, cyan π, violet 3π/2), rows and columns labeled by basis states
  *   · for a state: its state vector or its density matrix ρ = |ψ⟩⟨ψ| (a switch
  *     picks which); a mixed state has only ρ, unless ρ is pure (rank 1)
  *   · for one qubit: the Bloch sphere (a pure state on the surface, a mixed one inside)
@@ -358,14 +358,14 @@ export default class NumbersView {
   }
 
   /**
-   * A matrix section: its numbers written out, or its colour map (a switch in
+   * A matrix section: its numbers written out, or its color map (a switch in
    * the heading picks which; the choice is kept for every matrix in the panel).
    */
   _matrix(title, M, rowLabels, colLabels, sub = '') {
     const s = document.createElement('div'); s.className = 'numbers-section';
     const t = document.createElement('span'); t.textContent = title;
     const sw = document.createElement('span'); sw.className = 'numbers-switch';
-    for (const [key, label, tip] of [['numbers', 'Numbers', 'The entries, written out'], ['colour', 'Colour map', 'Brightness: size · colour: phase (red 0, green π/2, cyan π, violet 3π/2)']]) {
+    for (const [key, label, tip] of [['numbers', 'Numbers', 'The entries, written out'], ['colour', 'Color map', 'Brightness: size · color: phase (red 0, green π/2, cyan π, violet 3π/2)']]) {
       const b = document.createElement('button');
       b.textContent = label; b.title = tip;
       b.className = this.matrixView === key ? 'on' : '';
@@ -375,8 +375,8 @@ export default class NumbersView {
     const tooBig = M.cols > MAX_NUM_COLS || M.rows > MAX_NUM_ROWS;
     const numbers = this.matrixView === 'numbers' && !tooBig;
     const d = document.createElement('span'); d.className = 'numbers-dim';
-    d.textContent = [sub, numbers ? `${POINT} an entry for its size and phase` : `brightness: size · colour: phase (${POINT} a cell)`,
-      this.matrixView === 'numbers' && tooBig ? `too large to write out (up to ${MAX_NUM_COLS} columns), so as a colour map` : ''].filter(Boolean).join(' · ');
+    d.textContent = [sub, numbers ? `${POINT} an entry for its size and phase` : `brightness: size · color: phase (${POINT} a cell)`,
+      this.matrixView === 'numbers' && tooBig ? `too large to write out (up to ${MAX_NUM_COLS} columns), so as a color map` : ''].filter(Boolean).join(' · ');
     const ex = exportButton(() => matrixSource(M, rowLabels, colLabels, { title: `${title}${this.doc ? ` · ${this.doc.name}` : ''}`, view: numbers ? 'numbers' : 'colour', owner: this }),
       { className: 'mini', text: '⤓', title: `Export this ${M.cols === 1 ? 'vector' : 'matrix'} — PNG, JPEG, PDF, LaTeX (opens Export Options)` });
     s.append(t, sw, ex, d); this.bodyEl.appendChild(s);
@@ -402,7 +402,7 @@ export default class NumbersView {
     return `${named}${sep}${niceComplex(z)}${C.abs(z) > 1e-9 ? ` · size ${niceComplex([C.abs(z), 0])}, phase ${nicePhase(z)}` : ''}`;
   }
 
-  /** A matrix written out: rows labelled by kets, columns by bras, a common factor in front. */
+  /** A matrix written out: rows labeled by kets, columns by bras, a common factor in front. */
   _numbers(M, rowLabels, colLabels) {
     const { factor, cells } = niceMatrix(M);
     const wrap = document.createElement('div'); wrap.className = 'numbers-scroll numbers-matrix';
@@ -436,7 +436,7 @@ export default class NumbersView {
     this.bodyEl.appendChild(wrap);
   }
 
-  /** A colour map of a complex matrix (hue = phase, lightness = magnitude). */
+  /** A color map of a complex matrix (hue = phase, lightness = magnitude). */
   _heatmap(M, rowLabels, colLabels) {
     if (M.rows > MAX_DIM || M.cols > MAX_DIM) { this._note(`${M.rows} × ${M.cols}: too large to draw (up to ${MAX_DIM} × ${MAX_DIM})`); return; }
     const max = Math.max(1e-12, ...M.d.map(z => C.abs(z)));
@@ -492,12 +492,12 @@ export default class NumbersView {
   /** A Bloch sphere with the state's vector (x, y, z). */
   /**
    * The Bloch ball, in a true (orthographic) projection you can turn by
-   * dragging (double-click: back to the usual view). The vector is coloured
+   * dragging (double-click: back to the usual view). The vector is colored
    * by its length |r| — green 1 (pure), yellow ½, red 0 (maximally mixed) —
    * and the dashed circle through its tip is the sphere of radius |r|: in an
    * orthographic view a sphere is always a circle, so the length can be
    * read off from any angle. A dashed drop line to the equator separates
-   * height from direction; what is behind the centre is drawn dimmer, and a
+   * height from direction; what is behind the center is drawn dimmer, and a
    * vector pointing away from you has a hollow tip.
    */
   _bloch({ x, y, z }, caption) {
@@ -537,7 +537,7 @@ export default class NumbersView {
         }
         ctx.stroke(); ctx.setLineDash([]);
       }
-      // axes (both directions), labelled at the + ends and at |1⟩
+      // axes (both directions), labeled at the + ends and at |1⟩
       for (const [a, label] of [[[0, 0, 1], '|0⟩'], [[0, 0, -1], '|1⟩'], [[1, 0, 0], '|+⟩'], [[-1, 0, 0], ''], [[0, 1, 0], '|+i⟩'], [[0, -1, 0], '']]) {
         const back = P(a).d < -1e-9;
         line([0, 0, 0], a, back ? '#3e3e3e' : '#5a5a5a');
@@ -556,7 +556,7 @@ export default class NumbersView {
         ctx.beginPath(); ctx.arc(cx, cy, R * r, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]); ctx.globalAlpha = 1;
       }
-      // drop line: tip → its shadow on the equator plane → centre
+      // drop line: tip → its shadow on the equator plane → center
       const tip = [x, y, z], foot = [x, y, 0];
       if (Math.abs(z) > 0.02 && Math.hypot(x, y) > 0.02) {
         line(tip, foot, '#8a8a8a', 1, [2, 2]);
@@ -600,7 +600,7 @@ export default class NumbersView {
     const l0 = document.createElement('span'); l0.textContent = '0 maximally mixed';
     const l1 = document.createElement('span'); l1.textContent = '1 pure';
     scale.append(l0, bar, l1);
-    scale.title = 'The length of the Bloch vector: 1 on the surface (a pure state), less inside (mixed), 0 at the centre (I/2)';
+    scale.title = 'The length of the Bloch vector: 1 on the surface (a pure state), less inside (mixed), 0 at the center (I/2)';
     wrap.append(cv, cap, scale);
     this.bodyEl.appendChild(wrap);
   }
@@ -634,13 +634,13 @@ const choiLabels = kinds => {
 /** The usual view of the Bloch ball: z up, x toward the viewer (a little to the left), y to the right. */
 const BLOCH_VIEW = { az: 25 * Math.PI / 180, el: 18 * Math.PI / 180 };
 
-/** A Bloch vector's colour by its length: red 0 → yellow ½ → green 1 (hue 0° → 60° → 120°). */
+/** A Bloch vector's color by its length: red 0 → yellow ½ → green 1 (hue 0° → 60° → 120°). */
 export function blochColour(r) {
   const t = Math.max(0, Math.min(1, r));
   return `hsl(${Math.round(120 * t)}, 80%, ${Math.round(52 - 6 * Math.abs(t - 0.5))}%)`;
 }
 
-/** Bloch vector of a one-qubit (possibly unnormalised) density matrix. */
+/** Bloch vector of a one-qubit (possibly unnormalized) density matrix. */
 function blochOf(rho) {
   const tr = Tensor.trace(rho)[0] || 1;
   const r01 = rho.get(0, 1);

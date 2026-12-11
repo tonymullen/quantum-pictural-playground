@@ -85,7 +85,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Stabiliser View",
+      "editorType": "Stabilizer View",
       "state": {
        "docId": "circ-1"
       }
@@ -100,7 +100,7 @@
   "number": "6.8",
   "title": "Cliffords as matrices of bits",
   "level": 2,
-  "statement": "PQS writes a Pauli string as a bit string (z⃗ | x⃗), with the Z bits first and the X bits second, so X = (0|1), Y = (1|1) and Z = (1|0) (PQS (6.19), (6.20)). A Clifford U then becomes a matrix of bits Ŝ(U), whose columns are the bit strings of where it sends each $Z_q$ and then each $X_q$ (§6.4.4). The Stabiliser View shows both under As bit strings.\n\n- (a) Work out the bit string of X ⊗ Y by hand, and answer the first question below.\n- (b) The circuit **U** is a single H. Work out Ŝ(H) and Ŝ(S) by hand, then check them by changing the gate in **U** and opening As bit strings, and answer the second question.\n- (c) Answer the third question.",
+  "statement": "PQS writes a Pauli string as a bit string (z⃗ | x⃗), with the Z bits first and the X bits second, so X = (0|1), Y = (1|1) and Z = (1|0) (PQS (6.19), (6.20)). A Clifford U then becomes a matrix of bits Ŝ(U), whose columns are the bit strings of where it sends each $Z_q$ and then each $X_q$ (§6.4.4). The Stabilizer View shows both under As bit strings.\n\n- (a) Work out the bit string of X ⊗ Y by hand, and answer the first question below.\n- (b) The circuit **U** is a single H. Work out Ŝ(H) and Ŝ(S) by hand, then check them by changing the gate in **U** and opening As bit strings, and answer the second question.\n- (c) Answer the third question.",
   "done": "The three questions are answered.",
   "book": "textbook/pqs06.html#ex-6-8",
   "checks": [

@@ -12,7 +12,7 @@
  *
  * The circuit of the tour and of Exercise 7.2 is PQS (7.4) with every phase
  * π/4. Exercise 7.6's Given (Toffoli, CNOT, Toffoli) is two CNOTs; the build
- * checks that, and that the Optimiser's circuit for it is the same map up to a
+ * checks that, and that the Optimizer's circuit for it is the same map up to a
  * global phase.
  */
 import { circuit, leaf, split, withExercise, derivedDiagram, CircuitDocument, goalProof, add, wire, inWire, NT } from '../demo-kit.mjs';
@@ -82,16 +82,16 @@ const V_MAP = formulaOf(3, V);
 demos.push({
   id: 'pqs07-tour',
   anchor: 'playground',
-  name: '7.0 Phase polynomials and the Optimiser',
+  name: '7.0 Phase polynomials and the Optimizer',
   description: 'PQS §7.1.1: a circuit of CNOTs and Z-phase gates sends each basis state |x⟩ to e^{iφ(x)}|Ax⟩. Here it is PQS’s '
     + 'circuit (7.4), with every phase a T. The Boolean View reads off its parity matrix A and its phase polynomial φ, a '
     + 'sum of phases on parities of the inputs. Two of the four T gates sit on the same parity, x₁ ⊕ x₂, so they fold into '
-    + 'one π/2. The Optimiser, below, simplifies the circuit as a ZX-diagram and counts the T gates before and after.',
+    + 'one π/2. The Optimizer, below, simplifies the circuit as a ZX-diagram and counts the T gates before and after.',
   features: ['boolean-view', 'boolean-phase-polynomial', 'boolean-parity', 'optimiser-view', 'optimiser-level', 'gate-t', 'circuit-control', 'gate-x'],
   build() {
     const c = C('CNOT+phase circuit', 3, V, OPEN3);
     return split('vertical', 0.4, leaf('Circuit Editor', { docId: c.id }),
-      split('horizontal', 0.5, leaf('Boolean View', { docId: c.id }), leaf('Optimiser', { docId: c.id })));
+      split('horizontal', 0.5, leaf('Boolean View', { docId: c.id }), leaf('Optimizer', { docId: c.id })));
   },
 });
 
@@ -171,7 +171,7 @@ demos.push({
 
 /* ---------------- Exercises ---------------- */
 
-// 7.1: reading a phase polynomial by labelling wires (PQS §7.1.1)
+// 7.1: reading a phase polynomial by labeling wires (PQS §7.1.1)
 const READ = [...cx(0, 0, 1), [1, 1, 'T'], ...cx(2, 1, 2), [3, 2, 'Tdg'], ...cx(4, 0, 1), [5, 1, 'T']];
 const READ_FOLDED = [...READ, [6, 2, 'T']];
 exercises.push({
@@ -180,7 +180,7 @@ exercises.push({
   summary: 'Label the wires of a CNOT+phase circuit with parities, read off its parity map and phase polynomial, and fold one term away (PQS §7.1.1).',
   statement: 'A circuit of CNOTs and Z-phase gates sends each basis state to $e^{i\\varphi(x)}|Ax\\rangle$ (PQS §7.1.1). To '
     + 'find A and φ, label each input wire with its variable x₀, x₁, x₂ and push the labels through. A CNOT leaves its '
-    + 'control’s label alone and puts the XOR of both labels on its target. A Z(α) gate on a wire labelled y adds the term '
+    + 'control’s label alone and puts the XOR of both labels on its target. A Z(α) gate on a wire labeled y adds the term '
     + 'α · y to φ. Work these out by hand first, and use the Boolean View to check.\n\n'
     + '- (a) Answer the first question below, about the circuit **Given**.\n'
     + '- (b) Answer the second question below.\n'
@@ -201,7 +201,7 @@ exercises.push({
       explain: 'The first CNOT puts x₀ ⊕ x₁ on q1, where the first T sits. The second puts x₀ ⊕ x₁ ⊕ x₂ on q2, under the T†. '
         + 'The third CNOT adds x₀ to q1 again, so the last T sits on x₁.',
       why: [null,
-        'When the T† acts, q2 is no longer labelled x₂: the CNOT before it has added the label of q1 to it.',
+        'When the T† acts, q2 is no longer labeled x₂: the CNOT before it has added the label of q1 to it.',
         'Each CNOT changes its target’s label as you go: label the wires step by step, not from the inputs.',
         'The third CNOT adds x₀ to q1 a second time, and x₀ ⊕ x₀ = 0.'] },
     { kind: 'choice', id: 'parity', label: '(b) The parity map',
@@ -227,7 +227,7 @@ const PHASE_GATES = ['ctrl', 'X', 'T', 'Tdg', 'S', 'Sdg', 'Z', 'P'];
 exercises.push({
   title: 'Phase folding',
   level: 2,
-  summary: 'Re-synthesise PQS’s CNOT+phase circuit (7.4) from its phase polynomial, folding two T gates into one phase (PQS §7.1.1, (7.6)).',
+  summary: 'Re-synthesize PQS’s CNOT+phase circuit (7.4) from its phase polynomial, folding two T gates into one phase (PQS §7.1.1, (7.6)).',
   statement: 'The circuit **Given** is PQS’s circuit (7.4), with all four phases equal to π/4. It has six CNOTs and four '
     + 'T gates. Two phases on the same parity add up in the phase polynomial, wherever they are in the circuit, so they '
     + 'can be done by a single phase gate. This is **phase folding** (PQS §7.1.1).\n\n'
@@ -242,7 +242,7 @@ exercises.push({
       question: 'In Given, counting the T gates from the left, which two act on the same parity of the inputs?',
       options: ['The first and the third', 'The first and the second', 'The second and the fourth', 'None: each T acts on a different parity'],
       answer: 0,
-      explain: 'Both sit on a wire labelled x₁ ⊕ x₂, so their phases add to π/2 in the phase polynomial, which a single S gate gives.',
+      explain: 'Both sit on a wire labeled x₁ ⊕ x₂, so their phases add to π/2 in the phase polynomial, which a single S gate gives.',
       why: [null, 'Label the wires: the second T sits on x₀ ⊕ x₁, the first on x₁ ⊕ x₂.',
         'The fourth T sits on x₁ alone; the second on x₀ ⊕ x₁.', 'Look at the Boolean View: φ has three terms, not four.'] },
     { kind: 'diagram', doc: 'Yours', equals: V_MAP, only: PHASE_GATES, maxGates: 6, upToPhase: true,
@@ -360,13 +360,13 @@ exercises.push({
         'It is 2πi x₀y₀, and e^{2πi x₀y₀} = 1 for any bits x₀ and y₀',
         'It is a global phase, the same for every x and y',
         'The Hadamard on q0 cancels it',
-        'It is a Clifford phase, so the Optimiser removes it',
+        'It is a Clifford phase, so the Optimizer removes it',
       ],
       answer: 0,
       explain: 'Every term whose coefficient is a whole multiple of 2π contributes e^{2πik} = 1, whatever the bits are. The '
         + 'terms left are 2x₀y₁ and 2x₁y₀ (Hadamard-like, π) and x₁y₁ (a controlled phase π/2).',
       why: [null, 'It depends on x₀ and y₀, so it is not the same for every basis state. Try a different reason.',
-        'Write out the term’s phase for x₀ = y₀ = 1 first.', 'The Optimiser does not come into it: this is about the formula itself.'] },
+        'Write out the term’s phase for x₀ = y₀ = 1 first.', 'The Optimizer does not come into it: this is about the formula itself.'] },
     { kind: 'choice', id: 'count', label: '(c) How the circuit grows',
       question: 'The QFT on n qubits is built from n Hadamards, a controlled phase between every pair of qubits, and swaps (PQS Exercise 7.5). How many controlled phases does it need?',
       options: ['n(n − 1)/2', 'n − 1', 'n²', '2ⁿ'],
@@ -388,7 +388,7 @@ exercises.push({
   },
 });
 
-// 7.6: what the Optimiser can and cannot do (PQS §7.6): Toffoli · CNOT · Toffoli is two CNOTs
+// 7.6: what the Optimizer can and cannot do (PQS §7.6): Toffoli · CNOT · Toffoli is two CNOTs
 const TCT = [...tof(0, 0, 1, 2), ...cx(1, 0, 1), ...tof(2, 0, 1, 2)];
 const TWO_CNOTS = [...cx(0, 0, 1), ...cx(1, 0, 2)];
 const TCT_MAP = formulaOf(3, TCT);
@@ -397,24 +397,24 @@ const TCT_OPT = (() => {
   const g = detached(3, TCT, OPEN3), A = circuitTensor(g), out = {};
   for (const level of ['fuse', 'clifford']) {
     const res = optimise(g, { level });
-    if (res.why) throw new Error(`pqs07: the Optimiser refuses Exercise 7.6’s Given: ${res.why}`);
+    if (res.why) throw new Error(`pqs07: the Optimizer refuses Exercise 7.6’s Given: ${res.why}`);
     const B = circuitTensor({ ...g, columns: gatesToColumns(res.gates, 3) });
-    if (!Tensor.equalUpToPhase(A, B, 1e-9).equal) throw new Error('pqs07: the Optimiser’s circuit for Exercise 7.6 is not Given’s map');
+    if (!Tensor.equalUpToPhase(A, B, 1e-9).equal) throw new Error('pqs07: the Optimizer’s circuit for Exercise 7.6 is not Given’s map');
     out[level] = res;
   }
   const { fuse, clifford } = out;
-  if (clifford.after.t === 0) throw new Error('pqs07: the Optimiser now removes every T gate from Exercise 7.6’s Given: rewrite the exercise');
+  if (clifford.after.t === 0) throw new Error('pqs07: the Optimizer now removes every T gate from Exercise 7.6’s Given: rewrite the exercise');
   if (!(clifford.after.t < fuse.after.t && fuse.after.t < fuse.before.t)) throw new Error('pqs07: Exercise 7.6’s T counts no longer fall at each level: rewrite part (a)');
   return { before: fuse.before.t, fuse: fuse.after.t, clifford: clifford.after.t };
 })();
 exercises.push({
-  title: 'What the Optimiser can and cannot do',
+  title: 'What the Optimizer can and cannot do',
   level: 3,
-  summary: `Count the T gates the Optimiser keeps in a Clifford+T circuit, see why it keeps ${TCT_OPT.clifford} of ${TCT_OPT.before}, and find that the circuit needs none (PQS §7.6).`,
-  statement: 'The circuit **Given** is a Toffoli, a CNOT and another Toffoli. The Optimiser beside it reads each Toffoli '
+  summary: `Count the T gates the Optimizer keeps in a Clifford+T circuit, see why it keeps ${TCT_OPT.clifford} of ${TCT_OPT.before}, and find that the circuit needs none (PQS §7.6).`,
+  statement: 'The circuit **Given** is a Toffoli, a CNOT and another Toffoli. The Optimizer beside it reads each Toffoli '
     + `as seven T gates and some CNOTs, so it starts from ${TCT_OPT.before} T gates. It then simplifies the circuit as a `
     + 'ZX-diagram (PQS §7.6) and extracts a circuit again.\n\n'
-    + '- (a) Try both settings of the Optimiser’s **Simplify by** menu, and answer the first question below.\n'
+    + '- (a) Try both settings of the Optimizer’s **Simplify by** menu, and answer the first question below.\n'
     + '- (b) Answer the second question below.\n'
     + '- (c) Now look at Given’s truth table in the Boolean View. In the circuit **Yours**, build a circuit of at most two '
     + 'gates that is exactly the same map as Given.',
@@ -440,15 +440,15 @@ exercises.push({
         'Local complementation and pivoting only remove spiders whose phases are multiples of π/2; a T phase goes only when two spiders fuse and their phases add up to such a multiple',
         `${TCT_OPT.clifford} T gates is the fewest that any circuit for this map can have`,
         'Extracting a circuit from the simplified diagram adds T gates back',
-        'The Optimiser keeps T gates on purpose, to keep the circuit shallow',
+        'The Optimizer keeps T gates on purpose, to keep the circuit shallow',
       ],
       answer: 0,
       explain: 'This is PQS’s observation in §7.6: none of the Clifford rewrites removes a spider with a non-Clifford phase. '
         + 'PQS adds phase-gadget rules (Lemmas 7.6.1, 7.6.2) and gadget fusion (Lemma 7.6.8) to go further; the '
-        + 'Playground’s Optimiser does not have them.',
+        + 'Playground’s Optimizer does not have them.',
       why: [null, 'Part (c) shows otherwise.',
         'Extraction turns the phases of the spiders that are left into Z(α) gates, one per spider; it does not make new ones.',
-        'The Optimiser does not look at depth at all.'] },
+        'The Optimizer does not look at depth at all.'] },
     { kind: 'diagram', doc: 'Yours', equals: TCT_MAP, only: ['ctrl', 'X'], maxGates: 2,
       label: '(c) “Yours” is exactly Given, in at most two gates' },
   ],
@@ -457,7 +457,7 @@ exercises.push({
     const g = C('Given', 3, TCT, OPEN3), y = C('Yours', 3, [], OPEN3);
     g._undoStack = []; y._undoStack = [];
     return withExercise(split('vertical', 0.5,
-      split('horizontal', 0.5, leaf('Circuit Editor', { docId: g.id }), leaf('Optimiser', { docId: g.id })),
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: g.id }), leaf('Optimizer', { docId: g.id })),
       split('horizontal', 0.5, leaf('Boolean View', { docId: g.id }), leaf('Circuit Editor', { docId: y.id }))));
   },
 });

@@ -14,7 +14,7 @@
  *   3. extract: from the outputs back to the inputs. Phases on the frontier
  *      become Z(α) gates, Hadamard edges between frontier spiders CZs, and
  *      Gaussian elimination over 𝔽₂ on the edges from the frontier to the
- *      next spiders gives CNOTs; a frontier spider with one neighbour left
+ *      next spiders gives CNOTs; a frontier spider with one neighbor left
  *      moves the frontier on (an H gate). What is left is a permutation:
  *      swaps.
  *
@@ -72,7 +72,7 @@ export function circuitGates(circ) {
   };
   for (let t = 0; t < circ.columns.length; t++) {
     const a = analyzeColumn(circ.columns[t] || []);
-    if (a.measures.length) return { why: `step ${t + 1} measures a qubit: the optimiser works on unitary circuits` };
+    if (a.measures.length) return { why: `step ${t + 1} measures a qubit: the optimizer works on unitary circuits` };
     const ctl = a.controls;
     for (const { q, anti } of ctl) if (anti) Xp(q, PI);             // an anti-control is a control between two X gates
     if (a.swaps.length === 2) {
@@ -93,7 +93,7 @@ export function circuitGates(circ) {
         if (cell.gate === 'X') H(q);
         CCZ(cs[0], cs[1], q);
         if (cell.gate === 'X') H(q);
-      } else return { why: `step ${t + 1} has a gate with ${cs.length} controls: the optimiser decomposes up to Toffoli and CCZ` };
+      } else return { why: `step ${t + 1} has a gate with ${cs.length} controls: the optimizer decomposes up to Toffoli and CCZ` };
     }
     for (const { q, anti } of ctl) if (anti) Xp(q, PI);
   }
@@ -227,7 +227,7 @@ function separate(g, b) {
   return z1;
 }
 
-/** Pivot two joined interior spiders u, v with phases 0 or π: both go, their neighbourhoods are complemented. */
+/** Pivot two joined interior spiders u, v with phases 0 or π: both go, their neighborhoods are complemented. */
 function pivot(g, u, v) {
   const Nu = new Set(g.nbrs(u).filter(w => w !== v)), Nv = new Set(g.nbrs(v).filter(w => w !== u));
   const both = [...Nu].filter(w => Nv.has(w)), onlyU = [...Nu].filter(w => !Nv.has(w)), onlyV = [...Nv].filter(w => !Nu.has(w));
@@ -282,7 +282,7 @@ function extract(g, ins, outs) {
     // H-edges between frontier spiders: CZs
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (g.edge(front[i], front[j]) === 'H') { rev.push({ g: 'CZ', a: i, b: j }); g.setEdge(front[i], front[j], null); }
     if (done()) break;
-    // a frontier spider (not an input's) with one neighbour left beyond it: the frontier moves on (an H gate)
+    // a frontier spider (not an input's) with one neighbor left beyond it: the frontier moves on (an H gate)
     const move = () => {
       let moved = false;
       for (let q = 0; q < n; q++) {
@@ -336,7 +336,7 @@ function extract(g, ins, outs) {
   return { gates: rev.reverse() };
 }
 
-/* ---------------- The whole: optimise ---------------- */
+/* ---------------- The whole: optimize ---------------- */
 
 /**
  * @param {{ nQubits, columns }} circ
@@ -411,7 +411,7 @@ export function circuitFromGraph({ phases, edges, inputs, outputs, leaves = [] }
   return ex.why ? ex : { gates: tidy(ex.gates) };
 }
 
-/** Merge neighbouring Z phases on a wire, and cancel H·H; then H·CZ·H into CNOTs, until nothing changes. */
+/** Merge neighboring Z phases on a wire, and cancel H·H; then H·CZ·H into CNOTs, until nothing changes. */
 function tidy(gates) {
   let cur = gates, size = -1;
   while (cur.length !== size) { size = cur.length; cur = czToCnot(merge(cur)); }

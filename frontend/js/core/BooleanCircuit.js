@@ -20,7 +20,7 @@
  * φ(x) = α₀ + Σ_S β_S Π_{i∈S} xᵢ: the pseudo-Boolean Fourier transform of PQS
  * §10.1.3, using ⊕_{i∈T} xᵢ = Σ_{∅≠S⊆T} (−2)^{|S|−1} Π_{i∈S} xᵢ.
  *
- * oracleOf(table, n) recognises a classical oracle (PQS Def. 10.3.2): some wires
+ * oracleOf(table, n) recognizes a classical oracle (PQS Def. 10.3.2): some wires
  * are left alone (x) and each other wire q is XORed with a function of them,
  * |x, y⟩ ↦ |x, y ⊕ f(x)⟩. Each f_q is given as an XOR of ANDs of the x wires (its
  * algebraic normal form).
@@ -122,7 +122,7 @@ export function analyse(circ, { maxTable = 10 } = {}) {
     for (const { q, cell } of a.targets) {
       const d = diagonalPhase(cell);
       if (d === undefined || d === null) continue;
-      // θ · Π fᵢ, with Π fᵢ = 2^{1−k} Σ_{∅≠T⊆S} (−1)^{|T|−1} ⊕_{i∈T} fᵢ  (PQS (10.4), generalised)
+      // θ · Π fᵢ, with Π fᵢ = 2^{1−k} Σ_{∅≠T⊆S} (−1)^{|T|−1} ⊕_{i∈T} fᵢ  (PQS (10.4), generalized)
       const fs = [{ m: wires[q].m, c: wires[q].c }, ...a.controls.map(fac)], k = fs.length;
       for (let T = 1; T < (1 << k); T++) {
         let m = 0, c = 0, size = 0;

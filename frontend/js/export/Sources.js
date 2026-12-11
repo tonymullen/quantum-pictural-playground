@@ -122,7 +122,7 @@ export function proofSource(proof, orientation, owner) {
 /* Circuits                                                            */
 /* ------------------------------------------------------------------ */
 
-// gate colours follow the palette (core/Palette.js), read when a picture is drawn
+// gate colors follow the palette (core/Palette.js), read when a picture is drawn
 const familyColour = f => { const p = palette(); return { h: p.h, x: p.x, z: p.z, y: '#7a6aa8' }[f]; };
 const gateFamily = cell => {
   const g = GATES[cell.gate];
@@ -392,7 +392,7 @@ export function circlesSource(state, cols, title, owner) {
   };
 }
 
-/** A state as a list: a row per basis state — amplitude, probability bar (coloured by phase), probability, phase. */
+/** A state as a list: a row per basis state — amplitude, probability bar (colored by phase), probability, phase. */
 export function ampListSource(state, title, owner) {
   const names = basisLabels(state.n);
   const rows = state.amps.map((z, i) => ({ z, i, p: C.abs2(z) })).filter(r => state.amps.length <= 32 || r.p > 1e-12);
@@ -467,7 +467,7 @@ export function niceToLatex(t) {
 
 /**
  * A matrix or vector from the Numbers Editor: written out (a common factor
- * in front, rows and columns labelled by basis states) or as its colour map.
+ * in front, rows and columns labeled by basis states) or as its color map.
  */
 export function matrixSource(M, rowLabels, colLabels, { title = 'Matrix', view = 'numbers', owner } = {}) {
   const nice = niceMatrix(M);

@@ -138,7 +138,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Stabiliser View",
+      "editorType": "Stabilizer View",
       "state": {
        "docId": "circ-1"
       }
@@ -153,7 +153,7 @@
   "number": "5.7",
   "title": "Sampling outcomes",
   "level": 2,
-  "statement": "When you measure every qubit of a Clifford state, the outcomes are the solutions of a system of parity equations A x = b over 𝔽₂, and every solution is equally likely (PQS §5.4.2, Proposition 5.4.10). The Stabiliser View beside the circuit lists those equations under **Measuring every qubit**, with the exact probability of each outcome, and **Sample outcomes** draws shots from the same distribution.\n\n- (a) In the circuit **Yours**, which starts from |0000⟩, build a circuit from H, S, CNOT and X gates whose outcomes, written q0 first, are exactly 0001, 0010, 1101 and 1110, each with probability ¼.\n- (b) and (c) Answer the questions below.",
+  "statement": "When you measure every qubit of a Clifford state, the outcomes are the solutions of a system of parity equations A x = b over 𝔽₂, and every solution is equally likely (PQS §5.4.2, Proposition 5.4.10). The Stabilizer View beside the circuit lists those equations under **Measuring every qubit**, with the exact probability of each outcome, and **Sample outcomes** draws shots from the same distribution.\n\n- (a) In the circuit **Yours**, which starts from |0000⟩, build a circuit from H, S, CNOT and X gates whose outcomes, written q0 first, are exactly 0001, 0010, 1101 and 1110, each with probability ¼.\n- (b) and (c) Answer the questions below.",
   "done": "Yours gives exactly the four outcomes, and both questions are answered.",
   "book": "textbook/pqs05.html#ex-5-7",
   "checks": [
@@ -198,7 +198,7 @@
     "kind": "choice",
     "id": "strong",
     "label": "(c) Strong and weak",
-    "question": "The Stabiliser View also lists each outcome’s exact probability and each qubit’s probability of giving 1. In PQS’s terms, what is that?",
+    "question": "The Stabilizer View also lists each outcome’s exact probability and each qubit’s probability of giving 1. In PQS’s terms, what is that?",
     "options": [
      "Strong simulation: it computes probabilities, marginals included, rather than drawing samples",
      "Weak simulation: it draws bit strings with the right distribution",

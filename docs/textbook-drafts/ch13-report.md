@@ -28,7 +28,7 @@ The chapter covers PQP §13.1–13.3:
 Left out:
 - Remark* 13.8;
 - Exercises* 13.32 and 13.36;
-- the step-by-step diagrammatic proofs of Lemma 13.24 and Theorem 13.35 (summarised in prose only);
+- the step-by-step diagrammatic proofs of Lemma 13.24 and Theorem 13.35 (summarized in prose only);
 - the general proof of Prop. 13.50.
 
 Demos:
@@ -70,7 +70,7 @@ Levels: ★ 3, ★★ 4, ★★★ 3.
 - **Outline 6 (GHZ and W as diagrams)** is 13.7, adapted from PQP Exercise 13.45 (the triangle).
 - **Outline 8 (not SLOCC-equivalent)** is 13.8. PQP gives no proof, only the discarding contrast on p. 845, so the exercise uses a short standard argument that the Playground can check piece by piece: GHZ's class has two independent one-qubit effects that leave a product, and W has one. The discarding contrast is checked too.
 - **Outline 9 (exploding spiders)** is 13.9: the loop contrast (13.41) and the double loop (13.44, PQP Ex.* 13.51) as builds with matrix checks.
-- **Outline 10 (arithmetic)** is 13.10: × and + on generalised phase states, plus a goal proof of distributivity (p. 854).
+- **Outline 10 (arithmetic)** is 13.10: × and + on generalized phase states, plus a goal proof of distributivity (p. 854).
 
 ## 3. Features used
 
@@ -153,7 +153,7 @@ No `new:` ids were needed.
    - Wanted by: 13.7 and 13.8, which would like "Schmidt rank 2 across every cut of three qubits".
    - Suggestion: `schmidtRank: { cut: k, rank: r }` using `schmidtCoefficients(T, k)` for any n.
 6. **Students cannot type a box's or a state's matrix.**
-   - The W state, the anti-spiders A (13.36) and the generalised phase states λ: are set in code in the starters.
+   - The W state, the anti-spiders A (13.36) and the generalized phase states λ: are set in code in the starters.
    - Wanted by: 13.8, 13.9, 13.10, and any exercise where students build their own anti-spider or try other λ.
    - Suggestion: the inspector matrix field planned in curriculum-outline §5, item 7.
 7. **No anti-spider (W) node and no rewrite rules for it.**
@@ -221,4 +221,4 @@ Not cited, though PQP §13.5 names them: Alberti & Uhlmann 1982 and Lo & Popescu
 2. **The non-equivalence argument in 13.8.** It is a standard one, but not PQP's (PQP gives no proof of Thm 13.44). Is it OK as a ★★★?
 3. **The W triangle.** Its exact form is described in the book and the statement, because PQP shows it. Should the figure be drawn in the book? I left it out so that the exercise is still a build.
 4. **13.6 gives a fair amount of structure.** The hints name X(π/3), the CNOT to the ancilla, the correction and the phase fix. Is that the right level for ★★, or should it be ★★★ with fewer hints?
-5. **Labels for the anti-spiders.** They are all labelled `A` whatever their arity, with PQP's grey triangle not available. Should a W/anti-spider node (Gap 7) come before this chapter ships?
+5. **Labels for the anti-spiders.** They are all labeled `A` whatever their arity, with PQP's gray triangle not available. Should a W/anti-spider node (Gap 7) come before this chapter ships?

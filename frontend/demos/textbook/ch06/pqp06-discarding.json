@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "6.2 Discarding and causality",
- "description": "PQP §6.2: discarding a normalised pure state gives 1 (Prop. 6.30) — unfold ⏚ into a cap and it is ⟨+|+⟩; and the doubled CNOT is causal, ⏚ ⏚ ∘ CNOT̂ = ⏚ ⏚ (Def. 6.52, Cor. 6.57). The Numbers Editor shows the causality badge for a doubled map.",
+ "description": "PQP §6.2: discarding a normalized pure state gives 1 (Prop. 6.30) — unfold ⏚ into a cap and it is ⟨+|+⟩; and the doubled CNOT is causal, ⏚ ⏚ ∘ CNOT̂ = ⏚ ⏚ (Def. 6.52, Cor. 6.57). The Numbers Editor shows the causality badge for a doubled map.",
  "summary": {
   "circuits": 0,
   "diagrams": 1,
@@ -14,7 +14,7 @@
    "kind": "diagram",
    "id": "doc-1",
    "data": {
-    "name": "Discarding a normalised pure state (6.15) step",
+    "name": "Discarding a normalized pure state (6.15) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -60,7 +60,7 @@
    "kind": "diagram",
    "id": "doc-2",
    "data": {
-    "name": "Discarding a normalised pure state (6.15) step",
+    "name": "Discarding a normalized pure state (6.15) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -105,7 +105,7 @@
    "kind": "diagram",
    "id": "doc-3",
    "data": {
-    "name": "Discarding a normalised pure state (6.15) step",
+    "name": "Discarding a normalized pure state (6.15) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -517,7 +517,7 @@
    "kind": "proof",
    "id": "proof-1",
    "data": {
-    "name": "Discarding a normalised pure state (6.15)",
+    "name": "Discarding a normalized pure state (6.15)",
     "assumptions": {},
     "steps": [
      {
@@ -535,7 +535,7 @@
      {
       "diagram": "doc-3",
       "relation": "=",
-      "note": "|+⟩ is normalised",
+      "note": "|+⟩ is normalized",
       "source": null
      }
     ]

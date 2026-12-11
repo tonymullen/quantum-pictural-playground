@@ -36,7 +36,7 @@
   "number": "12.1",
   "title": "Counting qubits and errors",
   "level": 1,
-  "statement": "A stabiliser code on n qubits with m independent generators encodes k = n − m logical qubits, and its distance d is the weight of the lightest Pauli that commutes with every generator but is not a stabiliser (PQS Definition 12.1.3). The Code Editor holds the GHZ code of §12.1.2. Try errors on it before you answer.",
+  "statement": "A stabilizer code on n qubits with m independent generators encodes k = n − m logical qubits, and its distance d is the weight of the lightest Pauli that commutes with every generator but is not a stabilizer (PQS Definition 12.1.3). The Code Editor holds the GHZ code of §12.1.2. Try errors on it before you answer.",
   "done": "All three questions are answered.",
   "book": "textbook/pqs12.html#ex-12-1",
   "checks": [
@@ -44,7 +44,7 @@
     "kind": "choice",
     "id": "k",
     "label": "(a) Logical qubits",
-    "question": "A stabiliser code on 10 qubits has 6 independent, commuting generators. How many logical qubits does it encode?",
+    "question": "A stabilizer code on 10 qubits has 6 independent, commuting generators. How many logical qubits does it encode?",
     "options": [
      "4",
      "6",
@@ -72,7 +72,7 @@
      "1"
     ],
     "answer": 0,
-    "explain": "Errors on up to ⌊(d − 1)/2⌋ = 2 qubits are fixed by their syndrome, up to a stabiliser. Errors on up to d − 1 = 4 qubits are detected.",
+    "explain": "Errors on up to ⌊(d − 1)/2⌋ = 2 qubits are fixed by their syndrome, up to a stabilizer. Errors on up to d − 1 = 4 qubits are detected.",
     "why": [
      null,
      "Up to 4 errors are detected, but two different errors of weight 3 can share a syndrome.",
@@ -86,7 +86,7 @@
     "label": "(c) The GHZ code",
     "question": "The GHZ code has generators ZZI and IZZ. Why is its distance 1?",
     "options": [
-     "A Z on one qubit commutes with both generators and is not a stabiliser",
+     "A Z on one qubit commutes with both generators and is not a stabilizer",
      "An X on one qubit commutes with both generators",
      "It has only two generators",
      "Its logical X̄ = XXX has weight 3"

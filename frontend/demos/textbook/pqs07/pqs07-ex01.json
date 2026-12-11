@@ -606,7 +606,7 @@
   "number": "7.1",
   "title": "Reading a phase polynomial",
   "level": 1,
-  "statement": "A circuit of CNOTs and Z-phase gates sends each basis state to $e^{i\\varphi(x)}|Ax\\rangle$ (PQS §7.1.1). To find A and φ, label each input wire with its variable x₀, x₁, x₂ and push the labels through. A CNOT leaves its control’s label alone and puts the XOR of both labels on its target. A Z(α) gate on a wire labelled y adds the term α · y to φ. Work these out by hand first, and use the Boolean View to check.\n\n- (a) Answer the first question below, about the circuit **Given**.\n- (b) Answer the second question below.\n- (c) The circuit **Fold** starts as a copy of Given. Add a single T gate to it, and nothing else, so that the term in x₀ ⊕ x₁ ⊕ x₂ disappears from its phase polynomial.",
+  "statement": "A circuit of CNOTs and Z-phase gates sends each basis state to $e^{i\\varphi(x)}|Ax\\rangle$ (PQS §7.1.1). To find A and φ, label each input wire with its variable x₀, x₁, x₂ and push the labels through. A CNOT leaves its control’s label alone and puts the XOR of both labels on its target. A Z(α) gate on a wire labeled y adds the term α · y to φ. Work these out by hand first, and use the Boolean View to check.\n\n- (a) Answer the first question below, about the circuit **Given**.\n- (b) Answer the second question below.\n- (c) The circuit **Fold** starts as a copy of Given. Add a single T gate to it, and nothing else, so that the term in x₀ ⊕ x₁ ⊕ x₂ disappears from its phase polynomial.",
   "done": "Both questions are answered, and “Fold” has lost its term in x₀ ⊕ x₁ ⊕ x₂, with one gate more than Given at most.",
   "book": "textbook/pqs07.html#ex-7-1",
   "checks": [
@@ -625,7 +625,7 @@
     "explain": "The first CNOT puts x₀ ⊕ x₁ on q1, where the first T sits. The second puts x₀ ⊕ x₁ ⊕ x₂ on q2, under the T†. The third CNOT adds x₀ to q1 again, so the last T sits on x₁.",
     "why": [
      null,
-     "When the T† acts, q2 is no longer labelled x₂: the CNOT before it has added the label of q1 to it.",
+     "When the T† acts, q2 is no longer labeled x₂: the CNOT before it has added the label of q1 to it.",
      "Each CNOT changes its target’s label as you go: label the wires step by step, not from the inputs.",
      "The third CNOT adds x₀ to q1 a second time, and x₀ ⊕ x₀ = 0."
     ]

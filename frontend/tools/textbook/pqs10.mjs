@@ -223,13 +223,13 @@ demos.push({
   description: 'PQS (10.6): a CCZ built from CNOTs and seven T and T† gates, one phase gadget for each term of its phase '
     + 'polynomial. Three T gates put π/4 on x₀, x₁ and x₂; three pairs of CNOTs with a T† between them put −π/4 on '
     + 'each XOR of two inputs; the last ladder puts π/4 on x₀ ⊕ x₁ ⊕ x₂. The Boolean View confirms that its phase '
-    + 'function as ANDs is just π·x₀x₁x₂, so this circuit is the CCZ gate of demo 10.0. The Optimiser keeps all seven '
+    + 'function as ANDs is just π·x₀x₁x₂, so this circuit is the CCZ gate of demo 10.0. The Optimizer keeps all seven '
     + 'T gates, and it cannot do better: seven is the fewest a unitary circuit for CCZ can have (PQS §10.8).',
   features: ['boolean-view', 'boolean-phase-polynomial', 'boolean-and-form', 'optimiser-view', 'gate-t', 'circuit-control', 'gate-x'],
   build() {
     const c = C('CCZ from T gates', 3, CCZ_T);
     return split('vertical', 0.4, leaf('Circuit Editor', { docId: c.id }),
-      split('horizontal', 0.5, leaf('Boolean View', { docId: c.id }), leaf('Optimiser', { docId: c.id })));
+      split('horizontal', 0.5, leaf('Boolean View', { docId: c.id }), leaf('Optimizer', { docId: c.id })));
   },
 });
 demos.push({
@@ -275,7 +275,7 @@ demos.push({
   name: '10.4 A classical oracle for majority',
   description: 'PQS (10.57): the oracle |x₀x₁x₂, z⟩ ↦ |x₀x₁x₂, z ⊕ MAJ(x)⟩ with a single Toffoli. It uses '
     + 'MAJ(x) = x₁ ⊕ (x₀ ⊕ x₁)(x₁ ⊕ x₂) (PQS (10.56)): two CNOTs put x₀ ⊕ x₁ and x₁ ⊕ x₂ on q0 and q1, the Toffoli adds '
-    + 'their AND to z, two more CNOTs undo the first two, and a last CNOT adds x₁. The Boolean View recognises the '
+    + 'their AND to z, two more CNOTs undo the first two, and a last CNOT adds x₁. The Boolean View recognizes the '
     + 'circuit as a classical oracle and writes MAJ in its algebraic normal form, x₀x₁ ⊕ x₀x₂ ⊕ x₁x₂: three ANDs, though '
     + 'the circuit needs only one Toffoli.',
   features: ['boolean-view', 'boolean-oracle', 'boolean-truth-table', 'circuit-control', 'gate-x'],

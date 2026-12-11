@@ -1,7 +1,7 @@
 /**
  * DiagramDocument — Shared data model for a single diagram.
  * Holds nodes, wires, undo/redo stacks, and fires change events
- * so multiple editor views can stay synchronised.
+ * so multiple editor views can stay synchronized.
  */
 import DiagramNode, { NODE_TYPES } from './DiagramNode.js';
 import DiagramWire from './DiagramWire.js';
@@ -22,7 +22,7 @@ export default class DiagramDocument {
     this.derivedFrom = null;
     /** Which wire is the first ⊗ factor — see IR.TENSOR_ORDERS. */
     this.tensorOrder = 'big-endian';
-    /** Σ over these labels (PQP's sums over a basis), e.g. ['i']: states/effects labelled i range over the basis. */
+    /** Σ over these labels (PQP's sums over a basis), e.g. ['i']: states/effects labeled i range over the basis. */
     this.sumIndices = [];
     this.nodes = new Map();
     this.wires = [];
@@ -523,7 +523,7 @@ export default class DiagramDocument {
   /**
    * A wire a loose box could be dropped into (Blender's auto-insert): the box
    * has a first input and a first output and nothing wired to it yet, its
-   * centre is over the wire (within tol), and its legs match the wire
+   * center is over the wire (within tol), and its legs match the wire
    * (thick with thick, thin with thin).
    * @returns {DiagramWire|null}
    */

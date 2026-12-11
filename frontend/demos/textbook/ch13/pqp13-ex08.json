@@ -206,7 +206,7 @@
   "number": "13.8",
   "title": "GHZ and W are not SLOCC-equivalent",
   "level": 3,
-  "statement": "PQP Theorem 13.44 says GHZ and W are SLOCC-incomparable, and p. 845 shows one difference: discard a qubit of GHZ and the other two are no longer entangled; discard one of W and they still are. Here you find that difference, and one that gives a proof. The diagram **W** holds W = |001⟩ + |010⟩ + |100⟩ as a box (unnormalised); **GHZ** is the spider.\n\n- (a) **GHZ, one discarded** and **W, one discarded**: copy each state, make it thick (the Thick box in the inspector), and discard one leg. Compare what is left in the Numbers Editor.\n- (b) Test the first qubit instead with an effect. Build **GHZ after ⟨0|**, **GHZ after ⟨1|** and **W after ⟨+|**: the effect on the first leg, the other two legs open. Which are products (Schmidt rank 1)?\n- (c) Answer the questions below: they make (b) into a proof that W is not GHZ up to local invertible maps (PQP Theorem 13.39 and Exercise 13.40: SLOCC conversion is by local maps alone).",
+  "statement": "PQP Theorem 13.44 says GHZ and W are SLOCC-incomparable, and p. 845 shows one difference: discard a qubit of GHZ and the other two are no longer entangled; discard one of W and they still are. Here you find that difference, and one that gives a proof. The diagram **W** holds W = |001⟩ + |010⟩ + |100⟩ as a box (unnormalized); **GHZ** is the spider.\n\n- (a) **GHZ, one discarded** and **W, one discarded**: copy each state, make it thick (the Thick box in the inspector), and discard one leg. Compare what is left in the Numbers Editor.\n- (b) Test the first qubit instead with an effect. Build **GHZ after ⟨0|**, **GHZ after ⟨1|** and **W after ⟨+|**: the effect on the first leg, the other two legs open. Which are products (Schmidt rank 1)?\n- (c) Answer the questions below: they make (b) into a proof that W is not GHZ up to local invertible maps (PQP Theorem 13.39 and Exercise 13.40: SLOCC conversion is by local maps alone).",
   "done": "All five diagrams are right, and the questions are answered.",
   "book": "textbook/ch13.html#ex-13-8",
   "checks": [
@@ -300,7 +300,7 @@
     "label": "(c) The proof",
     "question": "Suppose W = (A ⊗ B ⊗ C)(|000⟩ + |111⟩) with A, B, C invertible (SLOCC-equivalence, Thm 13.39). Which argument gives a contradiction?",
     "options": [
-     "Then W would be normalised like GHZ.",
+     "Then W would be normalized like GHZ.",
      "Then discarding a qubit of W would leave a separable state, because discarding commutes with B and C.",
      "Then W would have Schmidt rank 1 across some cut.",
      "Then the effects ⟨0|A⁻¹ and ⟨1|A⁻¹, which are not multiples of each other, would both leave W in a product state — but only multiples of ⟨1| do."
@@ -308,7 +308,7 @@
     "answer": 3,
     "explain": "⟨i|A⁻¹ on the first leg undoes A and picks the GHZ term |ii⟩, leaving (B ⊗ C)|ii⟩, a product. Two independent splitting effects for any state in GHZ’s class; one for W.",
     "why": [
-     "SLOCC maps need not preserve normalisation at all.",
+     "SLOCC maps need not preserve normalization at all.",
      "A, B, C need not be causal (SLOCC maps can fail), so discarding does not pass through them.",
      "Every cut of W has Schmidt rank 2, as you saw for the triangle.",
      null

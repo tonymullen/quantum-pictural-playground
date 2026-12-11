@@ -158,7 +158,7 @@ export default class BooleanView {
       this._parityTable(A, b, xs, ys);
       const lines = A.map((row, i) => `${ys[i]} = ${parityText(row.reduce((m, v, j) => m | (v << j), 0), xs)}${b[i] ? ' ⊕ 1' : ''}`);
       this.bodyEl.appendChild(el('div', 'boolean-formulas', lines.join('\n')));
-      const btn = el('button', 'boolean-btn', 'Synthesise as CNOTs');
+      const btn = el('button', 'boolean-btn', 'Synthesize as CNOTs');
       btn.title = 'A new circuit of CNOTs (and X gates) with this parity matrix, by Gaussian elimination over 𝔽₂ (PQS §4.1.3, Algorithm 1)' + (hasPhase ? ' — the parity part only: the phases are left out' : '');
       btn.addEventListener('click', () => this._synthesise(A, b));
       const row = el('div', 'boolean-actions'); row.append(btn);

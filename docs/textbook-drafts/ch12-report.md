@@ -13,7 +13,7 @@ The chapter follows PQP §12.1–12.3 (printed pp. 741–799).
 
 **§12.1, the circuit model**
 - A circuit is a ZX diagram made of gate pieces.
-- CZ from a CNOT by colour change (Def. 12.3).
+- CZ from a CNOT by color change (Def. 12.3).
 - The α-box and CZ(α) (Props 12.4–12.7, (12.9)), CX(α), controlled-U and the multiplexor ((12.10)–(12.12)).
 - Universality (Thm 12.14).
 
@@ -29,7 +29,7 @@ The chapter follows PQP §12.1–12.3 (printed pp. 741–799).
 - Feed-forward ((12.34)–(12.35)), classical wires ((12.36)–(12.39)).
 - Brickwork universality (Thm 12.29).
 
-**Left out or only summarised**
+**Left out or only summarized**
 - The cosine–sine decomposition (Prop. 12.12) and the Toffoli and controlled-U constructions: described, not built.
 - The group-theoretic encodings (12.22)–(12.25) and Lemma 12.19: described; only the smallest Simon case is done.
 - The brickwork state is not built.
@@ -54,7 +54,7 @@ The chapter follows PQP §12.1–12.3 (printed pp. 741–799).
 | # | Title | ★ | Machine-checked | Not checked | Features |
 |---|---|---|---|---|---|
 | 1 | A circuit as a ZX diagram | 1 | goal proof: CNOT∘CNOT (generated diagram) = two wires; choice: the missing rule is strong complementarity | — | circuit-show-diagram, link-circuit-diagram, proof-goal, proof-edit-step, proof-add-step, diagram-rewrite-buttons, rewrite-fuse, rewrite-hopf, rewrite-identity-spider, rewrite-numbers, exercise-choice |
-| 2 | CZ from a CNOT | 1 | the circuit is CZ; its diagram has the CNOT's X spider and 2 H's; goal proof H·CNOT·H = Def. 12.3 CZ, with `stepHas` forcing the colour-change route; choice: CZ is symmetric | — | circuit-place-gates, gate-h, dirac-verify, proof-goal, diagram-rewrite-buttons, rewrite-colour-change, rewrite-hh, proof-edit-step, exercise-choice |
+| 2 | CZ from a CNOT | 1 | the circuit is CZ; its diagram has the CNOT's X spider and 2 H's; goal proof H·CNOT·H = Def. 12.3 CZ, with `stepHas` forcing the color-change route; choice: CZ is symmetric | — | circuit-place-gates, gate-h, dirac-verify, proof-goal, diagram-rewrite-buttons, rewrite-color-change, rewrite-hh, proof-edit-step, exercise-choice |
 | 3 | An oracle, and phase kickback | 1 | two diagrams: U_f (f = NOT) on 0,0 and on +,−, with the states and the box f fixed; choice: Prop. 12.15 | (a) and (b): the readings | diagram-copy-paste, node-state, diagram-draw-wire, diagram-label, node-box, dirac-verify, numbers-matrix, exercise-choice |
 | 4 | Any one-qubit gate from phases | 2 | the circuit is ρ ↦ HρH; its diagram has no H box (so it is made of X/Z phases); choice: Thm 12.14 needs CNOT | (b): a zero angle, why three | circuit-place-gates, gate-x-phase, gate-z-phase, diagram-label, circuit-outputs, dirac-verify, dirac-familiar-pqp, exercise-choice |
 | 5 | Deutsch–Jozsa on two bits | 2 | three circuits give 00, 11, 01 with certainty; choice: which is constant | (c): the classical query count | circuit-place-gates, gate-h, circuit-measure, circuit-outputs, circuit-group, circuit-select-copy, circuit-doc-select, numbers-outcomes, exercise-choice |
@@ -70,7 +70,7 @@ Levels: three ★, five ★★, two ★★★, as in the outline.
 - Every exercise is 0/n on its starter and n/n when solved.
 - The proofs in Exercises 1 and 2 are solved with the app's own one-click rewrites:
   - Ex. 1: fuse ×2, then hopf, identity ×2, numbers;
-  - Ex. 2: colour, then hh ×2.
+  - Ex. 2: color, then hh ×2.
 - Wrong answers fail:
   - Ex. 9 without the correction;
   - Ex. 10 with only the X correction;
@@ -85,7 +85,7 @@ Levels: three ★, five ★★, two ★★★, as in the outline.
 - **7 Simon's problem.** f(x) = x₀ on two bits, H = {00, 01}, H^⊥ = {00, 10}. I chose this H so that H ≠ H^⊥ and the student must actually take the annihilator.
 - **8 "Build a linear cluster state and a graph state".**
   - The line of three is done as a circuit.
-  - The triangle is done as a ZX diagram, because its Def. 9.120 diagram happens to be exactly normalised (the line's needs a factor 1/√2).
+  - The triangle is done as a ZX diagram, because its Def. 9.120 diagram happens to be exactly normalized (the line's needs a factor 1/√2).
 - **9–10 MBQC.**
   - Done in the Circuit Editor with measurement and classical control. An Xα-measurement is Z(α), H, measure.
   - Ex. 10 is X(β)∘Z(α): Z(α) first. The outline wrote "Z(α)∘X(β)"; the measurement order fixes which comes first, and I state it explicitly.
@@ -134,7 +134,7 @@ Levels: three ★, five ★★, two ★★★, as in the outline.
 | rewrite-hopf | — | 1 |
 | rewrite-identity-spider | — | 1 |
 | rewrite-numbers | — | 1 |
-| rewrite-colour-change | — | 2 |
+| rewrite-color-change | — | 2 |
 | rewrite-hh | — | 2 |
 | proof-check | gates | — |
 | proof-goal | — | 1, 2 |
@@ -161,14 +161,14 @@ Two existing features carry more weight than their tags suggest:
    - Plus a RuleBook entry so that strict proofs can name it.
 2. **Simplify** (outline §9 item 2).
    - It bit for: PQP Ex. 12.26 and the feed-forward derivations ((12.34)–(12.39)) on generated MBQC diagrams. A 3-qubit pattern's doubled diagram has dozens of nodes, and doing it by hand step by step is impractical, so Ex. 9–10 are checked semantically instead of proved.
-   - Suggestion: a "Simplify" button on a proof step that repeatedly applies fuse, identity, hh, colour change toward a graph-like form and π-copy, and appends each rewrite as a recorded step. It could be disabled per exercise.
+   - Suggestion: a "Simplify" button on a proof step that repeatedly applies fuse, identity, hh, color change toward a graph-like form and π-copy, and appends each rewrite as a recorded step. It could be disabled per exercise.
 3. **A grader check of a circuit's contents.**
    - Wanted by: Ex. 2(a) and 4(a). Without one, the student could place a ready-made CZ or H.
    - The workaround: a `diagram` check with `nodes` on the circuit's generated diagram (`"<circuit> · diagram"`, which follows the circuit and is relinked when a workbook opens). It is fragile: it depends on the derived name and on how gates are drawn.
    - Suggestion: a `circuit` check field `gates: { XP: '≥1', H: 0 }` or `only: ['P', 'XP']` counting cells.
 4. **An opaque gate in a circuit (an oracle box with a matrix).**
    - Wanted by: Ex. 5–7. Oracles are groups, which a student can expand.
-   - Suggestion: a "custom gate" cell type holding a unitary tensor (set in code, or later from the inspector), drawn as a labelled box and generated as a box in the ZX diagram. Alternatively, a `locked` flag on groups for exercises.
+   - Suggestion: a "custom gate" cell type holding a unitary tensor (set in code, or later from the inspector), drawn as a labeled box and generated as a box in the ZX diagram. Alternatively, a `locked` flag on groups for exercises.
 5. **Classically controlled phases with a parameter computed from an outcome** (adapting the next angle, PQP p. 791).
    - Wanted by: Ex. 10(c), which is ungraded. The circuit can only do it as an extra classically controlled Z(−2β) before the measurement.
    - Suggestion: a measurement-angle cell `Xα` with a "sign from bit s" option. This is low priority.

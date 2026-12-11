@@ -5,7 +5,7 @@
  *
  * Labels are kept as Unicode because that is what the diagrams draw and what
  * the checkers compare (the Dirac evaluator maps \psi in a formula to the same
- * ψ). Anything not recognised is left exactly as typed.
+ * ψ). Anything not recognized is left exactly as typed.
  */
 
 export const GREEK = {

@@ -63,10 +63,10 @@ export const WORKSPACES = [
   },
   {
     id: 'compilation', name: 'Compilation', icon: '⚙',
-    description: 'A circuit, the Optimiser beside it, and its Boolean and stabiliser readings below (Picturing Quantum Software)',
+    description: 'A circuit, the Optimizer beside it, and its Boolean and stabilizer readings below (Picturing Quantum Software)',
     build: d => col(0.5,
-      row(0.55, leaf('Circuit Editor', { docId: id(d.circuit) }), leaf('Optimiser', { docId: id(d.circuit) })),
-      row(0.5, leaf('Boolean View', { docId: id(d.circuit) }), leaf('Stabiliser View', { docId: id(d.circuit) }))),
+      row(0.55, leaf('Circuit Editor', { docId: id(d.circuit) }), leaf('Optimizer', { docId: id(d.circuit) })),
+      row(0.5, leaf('Boolean View', { docId: id(d.circuit) }), leaf('Stabilizer View', { docId: id(d.circuit) }))),
   },
 ];
 

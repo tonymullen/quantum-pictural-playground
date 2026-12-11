@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>6 · Stabiliser theory — Learning Quantum Picturalism</title>
+  <title>6 · Stabilizer theory — Learning Quantum Picturalism</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex0.16.9/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="css/book.css?v=e54c5785">
+  <link rel="stylesheet" href="css/book.css?v=aa470809">
   <script src="../config.js"></script>
   <!-- module versions (tools/stamp-assets.mjs) -->
-  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=0b84d111","../js/core/Account.js":"../js/core/Account.js?v=c9d0b3cd","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=923c5a20","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=b76beb42","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=61a33285","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=5110816f","../js/core/Classify.js":"../js/core/Classify.js?v=d7bfc8b1","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=f0cefc57","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=c1f46f71","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=86783abd","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=3858256a","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=2133ed1d","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=a8edbfe5","../js/core/ExactSynthesis.js":"../js/core/ExactSynthesis.js?v=fbc97fbb","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=48d212d6","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=f3662bc7","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=eb38cc79","../js/core/Interpret.js":"../js/core/Interpret.js?v=0504b67c","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=0eeb9650","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=b0e66120","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=a6aa96e4","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/Palette.js":"../js/core/Palette.js?v=a1ae2010","../js/core/Pattern.js":"../js/core/Pattern.js?v=b31ab8fa","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=fbd22482","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=f6c284b7","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=a5495b38","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=bf79cbec","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=e3c0fd82","../js/core/SpiderNest.js":"../js/core/SpiderNest.js?v=28b7759a","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=c60a4f53","../js/core/StabiliserCode.js":"../js/core/StabiliserCode.js?v=9368ea38","../js/core/StateParts.js":"../js/core/StateParts.js?v=1f1f3cda","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=a0aa4416","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=3364f708","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=a3d10676","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=f206888a","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=70286340","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=0186a8f9","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=1de1d9ff","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=12902b5e","../js/editors/CodeEditor/CodeEditor.js":"../js/editors/CodeEditor/CodeEditor.js?v=9c082b48","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=a020b7b1","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=4cec298c","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=1b560067","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=b4a4a055","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=51cd1b6d","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=2d518d04","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=3d5b4f5a","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=a11b9fe6","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=d792cbf1","../js/editors/DiagramEditor/PauliBox.js":"../js/editors/DiagramEditor/PauliBox.js?v=462d0ab3","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=dbbab646","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=8293520e","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=d5744d51","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=16c263df","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=c1c4bf23","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=399af29c","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=dad1388b","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=d64d8080","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=2d999471","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=2bb0bae9","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=7635e18f","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=f50fd51c","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=728836d9","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=d3573f84","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=4f627149","../js/editors/Subject.js":"../js/editors/Subject.js?v=500cd100","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=c4029cbd","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=3b6f41f5","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=5f146341","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=34d1ee02","../js/export/Sources.js":"../js/export/Sources.js?v=14529293","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=dea70d74","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=1dc188a7","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=f52d36f1","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=32defe09","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/LoginDialog.js":"../js/ui/LoginDialog.js?v=56a02343","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=9f7ad37e","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=853de87c","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=0e89fdfc","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=869bae71","./js/book.js":"./js/book.js?v=e843906a","./js/chapters.js":"./js/chapters.js?v=2d3c2a0d","./js/cheatsheets.js":"./js/cheatsheets.js?v=3f4dec11"}}</script>
+  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=6e5aaae2","../js/core/Account.js":"../js/core/Account.js?v=c9d0b3cd","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=8f6162a6","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=5858ba8d","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=61a33285","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=99326511","../js/core/Classify.js":"../js/core/Classify.js?v=8e27ca1b","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=40a529b0","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=f7682f56","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=a46d824b","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=8d70d150","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=2133ed1d","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=a8edbfe5","../js/core/ExactSynthesis.js":"../js/core/ExactSynthesis.js?v=fbc97fbb","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=48d212d6","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=2886ef7c","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=eb38cc79","../js/core/Interpret.js":"../js/core/Interpret.js?v=49520d39","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=27e45cd1","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=28b6f07f","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=d69f7800","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/Palette.js":"../js/core/Palette.js?v=7c202bc2","../js/core/Pattern.js":"../js/core/Pattern.js?v=8980d1d1","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=fbd22482","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=20bd2751","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=86f80da7","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=cb3c5264","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=e3c0fd82","../js/core/SpiderNest.js":"../js/core/SpiderNest.js?v=28b7759a","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=46013516","../js/core/StabiliserCode.js":"../js/core/StabiliserCode.js?v=4ee5337d","../js/core/StateParts.js":"../js/core/StateParts.js?v=80777dc1","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=a0aa4416","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=209023c8","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=ea4e62e3","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=574926ff","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=e8144ce5","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=c7b0dd6c","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=1de1d9ff","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=cb740ccd","../js/editors/CodeEditor/CodeEditor.js":"../js/editors/CodeEditor/CodeEditor.js?v=5fc77077","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=f0ec885f","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=8db658dd","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=72590ac7","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=74f165c7","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=51cd1b6d","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=2d518d04","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=b195282b","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=5d37f942","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=b0442a70","../js/editors/DiagramEditor/PauliBox.js":"../js/editors/DiagramEditor/PauliBox.js?v=462d0ab3","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=ce50c174","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=7909226c","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=d5744d51","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=7e6dde90","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=78b81d9e","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=c59d5e36","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=5933733b","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=d64d8080","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=2d999471","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=2bb0bae9","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=5421ff28","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=12d2abe7","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=728836d9","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=d3573f84","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=80918456","../js/editors/Subject.js":"../js/editors/Subject.js?v=500cd100","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=a0818534","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=f7c34101","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=5f146341","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=8e049fb4","../js/export/Sources.js":"../js/export/Sources.js?v=67c3fb83","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=152d9fe8","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=e4ce72ed","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=38d60e43","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=877e6157","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/LoginDialog.js":"../js/ui/LoginDialog.js?v=35fc264d","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=9f7ad37e","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=853de87c","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=0e89fdfc","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=f9aa534d","./js/book.js":"./js/book.js?v=e843906a","./js/chapters.js":"./js/chapters.js?v=895b0685","./js/cheatsheets.js":"./js/cheatsheets.js?v=3f4dec11"}}</script>
   <script type="module" src="js/book.js?v=e843906a"></script>
 </head>
 <body>
@@ -19,15 +19,15 @@
   <nav id="book-nav" aria-label="Chapters"></nav>
   <main>
     <p class="chapter-kicker">Part II · Chapter 6</p>
-    <h1>Stabiliser theory</h1>
+    <h1>Stabilizer theory</h1>
     <p class="chapter-pqp">Follows <em>Picturing Quantum Software</em> Chapter 6, §6.1–§6.5 <a class="cite" data-key="pqs" data-loc="Ch. 6"></a>,
       and the magic state injection of §3.3.1.</p>
 
     <p class="lead">There are two ways to get a handle on a Clifford circuit. PQS Chapter 5 works with the diagram itself,
       simplifying it with the rules of the ZX-calculus. Chapter 6 takes a different route. Instead of looking at a state, it
-      looks at the Pauli strings that leave the state alone, its <em>stabilisers</em>. And instead of looking at a
+      looks at the Pauli strings that leave the state alone, its <em>stabilizers</em>. And instead of looking at a
       Clifford unitary, it looks at where the unitary sends each Pauli string. A state on n qubits has 2ⁿ amplitudes, but it
-      takes only n Pauli strings to pin down a stabiliser state, and only 2n to pin down a Clifford. This is what lets a
+      takes only n Pauli strings to pin down a stabilizer state, and only 2n to pin down a Clifford. This is what lets a
       computer simulate Clifford circuits efficiently, and it is the language that quantum error correction is written
       in.</p>
 
@@ -41,13 +41,13 @@
     </div>
 
     <!-- ============================================================ -->
-    <h2 id="playground" data-nav="In the Playground">In the Playground: the Stabiliser View</h2>
-    <p><a class="demo-link" data-demo="pqs06-tour">Open “6.0 Stabilisers and tableaux” ↗</a></p>
-    <p>The Stabiliser View is in the editor menu under <span class="ui">Compilation (PQS)</span>. You link it to a
+    <h2 id="playground" data-nav="In the Playground">In the Playground: the Stabilizer View</h2>
+    <p><a class="demo-link" data-demo="pqs06-tour">Open “6.0 Stabilizers and tableaux” ↗</a></p>
+    <p>The Stabilizer View is in the editor menu under <span class="ui">Compilation (PQS)</span>. You link it to a
       circuit, and what it shows depends on the circuit’s inputs.</p>
     <ul>
       <li><strong>Every input fixed.</strong> If each input is |0⟩, |1⟩, |+⟩, |−⟩, |+i⟩ or |−i⟩, the circuit makes a
-        state, and the view lists its stabilisers. It also lists them <em>row-reduced</em>, which is the same group with its generators
+        state, and the view lists its stabilizers. It also lists them <em>row-reduced</em>, which is the same group with its generators
         made as simple as Gaussian elimination can make them. Under <span class="ui">Measuring every qubit</span>, it
         shows what measuring the state would give, and <span class="ui">Sample outcomes</span> draws shots (Chapter 5,
         §5.4.2).</li>
@@ -60,14 +60,14 @@
     </ul>
     <p>The view reads circuits of H, S, S†, the Paulis, CNOT, CZ, CY and swaps. If the circuit has any other gate, such as
       a T, a rotation or a Toffoli, the view tells you which one and why it can’t go on. The demo has two circuits, one
-      for each case. The Bell state above has stabilisers XX and ZZ, and the CNOT below shows its tableau, with XY pushed
+      for each case. The Bell state above has stabilizers XX and ZZ, and the CNOT below shows its tableau, with XY pushed
       through it to YZ.</p>
 
     <!-- ============================================================ -->
-    <h2 id="sec-6-1" data-nav="Paulis and stabilisers">Paulis and stabilisers <small>(PQS §6.1)</small></h2>
-    <p>A linear map A <strong>stabilises</strong> a state |ψ⟩ when A|ψ⟩ = |ψ⟩, so that |ψ⟩ is an eigenvector of A with
-      eigenvalue +1 (PQS Definition 6.1.1). Each of the six states at the ends of the Bloch sphere’s axes is stabilised
-      by a Pauli matrix, up to sign. |0⟩, |+⟩ and |+i⟩ are stabilised by Z, X and Y, and |1⟩, |−⟩ and |−i⟩ by −Z, −X and
+    <h2 id="sec-6-1" data-nav="Paulis and stabilizers">Paulis and stabilizers <small>(PQS §6.1)</small></h2>
+    <p>A linear map A <strong>stabilizes</strong> a state |ψ⟩ when A|ψ⟩ = |ψ⟩, so that |ψ⟩ is an eigenvector of A with
+      eigenvalue +1 (PQS Definition 6.1.1). Each of the six states at the ends of the Bloch sphere’s axes is stabilized
+      by a Pauli matrix, up to sign. |0⟩, |+⟩ and |+i⟩ are stabilized by Z, X and Y, and |1⟩, |−⟩ and |−i⟩ by −Z, −X and
       −Y. Notice that the sign matters. It is what tells |0⟩ from |1⟩.</p>
     <p>The Pauli matrices multiply in a cycle: XY = iZ, YZ = iX and ZX = iY, and going the other way round gives −i
       instead (PQS (6.2)). So two different Paulis <em>anti-commute</em>, PQ = −QP. With the phases 1, i, −1 and −i, they
@@ -84,17 +84,17 @@
       of these three gates, so that is all there is to it. In the Playground, this is what
       <span class="ui">Push a Pauli through</span> does.</p>
 
-    <h3 id="sec-6-1-2">Stabiliser subspaces <small>(PQS §6.1.2)</small></h3>
-    <p>If two maps stabilise a state, so does their product, and so the stabilisers of a state form a group. In the other
-      direction, the states fixed by a group S of Pauli strings form a subspace, Stab(S), and S is a <strong>stabiliser
+    <h3 id="sec-6-1-2">Stabilizer subspaces <small>(PQS §6.1.2)</small></h3>
+    <p>If two maps stabilize a state, so does their product, and so the stabilizers of a state form a group. In the other
+      direction, the states fixed by a group S of Pauli strings form a subspace, Stab(S), and S is a <strong>stabilizer
       group</strong> when that subspace is more than just zero (Definition 6.1.7). This puts strong limits on S. It can’t
       contain −I, every element squares to I, and all its elements commute (Proposition 6.1.8). In fact, keeping out −I
       is enough to guarantee the other two (Remark 6.1.9). A set of Pauli strings is <strong>independent</strong> when
-      none of them is a product of the others, even up to a phase (Definition 6.1.10). A stabiliser group can always be
-      described by a list of independent generators, and that is how the Stabiliser View describes one.</p>
+      none of them is a product of the others, even up to a phase (Definition 6.1.10). A stabilizer group can always be
+      described by a list of independent generators, and that is how the Stabilizer View describes one.</p>
 
     <!-- ============================================================ -->
-    <h2 id="sec-6-2" data-nav="Stabiliser measurements">Stabiliser measurements <small>(PQS §6.2)</small></h2>
+    <h2 id="sec-6-2" data-nav="Stabilizer measurements">Stabilizer measurements <small>(PQS §6.2)</small></h2>
     <p>A self-adjoint Pauli string P has eigenvalues +1 and −1, so measuring it has two outcomes. Their projectors are
       $\Pi^{(0)}_P = \tfrac12(I + P)$ and $\Pi^{(1)}_P = \tfrac12(I - P)$ (Definition 6.2.1), and |ψ⟩ is fixed by
       $\Pi^{(k)}_P$ exactly when P|ψ⟩ = (−1)<sup>k</sup>|ψ⟩ (Proposition 6.2.2). PQS builds these projectors as
@@ -131,52 +131,52 @@
     <p>Each non-trivial Pauli string cuts the space exactly in half, so its projectors each keep 2ⁿ⁻¹ of the 2ⁿ
       dimensions (Proposition 6.2.9). PQS shows this by finding a Clifford that turns P into a single $Z$, which is easy
       to split. Commuting, independent Pauli strings keep on halving, and this is the <strong>Fundamental Theorem of
-      Stabiliser Theory</strong> (Theorem 6.2.11). If S is generated by k independent, commuting, self-adjoint Pauli
+      Stabilizer Theory</strong> (Theorem 6.2.11). If S is generated by k independent, commuting, self-adjoint Pauli
       strings on n qubits, then Stab(S) has dimension 2ⁿ⁻ᵏ. Two consequences follow quickly. There can be at most n such
-      strings (Corollary 6.2.13), and any set of them generates a stabiliser group (Corollary 6.2.15).</p>
+      strings (Corollary 6.2.13), and any set of them generates a stabilizer group (Corollary 6.2.15).</p>
     <p><a class="demo-link" data-demo="pqs06-projectors">Open “6.1 Pauli projectors” ↗</a> to see the projectors for ZZ and
       XX side by side, with their matrices in the Numbers Editor. Exercise 6.2 asks you to draw them yourself.</p>
 
     <!-- ============================================================ -->
-    <h2 id="sec-6-3" data-nav="Stabiliser states">Stabiliser states and the Clifford group <small>(PQS §6.3)</small></h2>
+    <h2 id="sec-6-3" data-nav="Stabilizer states">Stabilizer states and the Clifford group <small>(PQS §6.3)</small></h2>
     <p>When k = n, the Fundamental Theorem leaves a space of dimension 2⁰ = 1, which is a single state, up to a scalar
-      (Corollary 6.3.1). A stabiliser group is <em>maximal</em> when no larger stabiliser group contains it
+      (Corollary 6.3.1). A stabilizer group is <em>maximal</em> when no larger stabilizer group contains it
       (Definition 6.3.2), and on n qubits the following are the same thing: being maximal, having n generators, and
-      stabilising a unique state (Corollary 6.3.4). A state fixed by a maximal stabiliser group is a
-      <strong>stabiliser state</strong> (Definition 6.3.5), and so a state is a stabiliser state exactly when n independent
-      Pauli strings stabilise it (Proposition 6.3.6). The Bell state $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$, for
-      example, is stabilised by ZZ and XX (Example 6.3.7).</p>
+      stabilizing a unique state (Corollary 6.3.4). A state fixed by a maximal stabilizer group is a
+      <strong>stabilizer state</strong> (Definition 6.3.5), and so a state is a stabilizer state exactly when n independent
+      Pauli strings stabilize it (Proposition 6.3.6). The Bell state $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$, for
+      example, is stabilized by ZZ and XX (Example 6.3.7).</p>
     <p><strong>Graph states</strong> are another example. Start with |+⟩ on each vertex of a graph and apply a CZ for each
-      edge. For each vertex v, the Pauli string with an X on v and a Z on each of v’s neighbours stabilises the result
+      edge. For each vertex v, the Pauli string with an X on v and a Z on each of v’s neighbors stabilizes the result
       (Example 6.3.8). PQS shows this by pushing the X into the diagram with the (π) and (cc) rules.</p>
     <figure class="qpp-figure" data-demo="pqs06-graph" data-diagram="Graph state on a line · diagram">
-      <figcaption>The graph state of a line 0 — 1 — 2: three |+⟩ states and two CZs. Its stabilisers are XZI, ZXZ and IZX (PQS Example 6.3.8).</figcaption>
+      <figcaption>The graph state of a line 0 — 1 — 2: three |+⟩ states and two CZs. Its stabilizers are XZI, ZXZ and IZX (PQS Example 6.3.8).</figcaption>
     </figure>
-    <p>A Clifford unitary sends a stabiliser state to another one: if P stabilises |ψ⟩, then U P U† stabilises U|ψ⟩
-      (Proposition 6.3.10). This is exactly how the Stabiliser View works out a circuit’s stabilisers. Each input starts
+    <p>A Clifford unitary sends a stabilizer state to another one: if P stabilizes |ψ⟩, then U P U† stabilizes U|ψ⟩
+      (Proposition 6.3.10). This is exactly how the Stabilizer View works out a circuit’s stabilizers. Each input starts
       with its own (Z for |0⟩, −Z for |1⟩, X for |+⟩ and −X for |−⟩), and the view pushes each of them through the
-      circuit. Putting this together with Chapter 5, the stabiliser states are exactly the Clifford states, the ones a
+      circuit. Putting this together with Chapter 5, the stabilizer states are exactly the Clifford states, the ones a
       Clifford circuit can make from |0⋯0⟩ (Proposition 6.3.11, Theorem 6.3.18).</p>
     <p><a class="demo-link" data-demo="pqs06-graph">Open “6.3 A graph state” ↗</a> to see the line’s graph state with its
-      stabilisers. If you add a CZ between q0 and q2, closing the triangle, the stabilisers change just as the rule
+      stabilizers. If you add a CZ between q0 and q2, closing the triangle, the stabilizers change just as the rule
       says.</p>
 
     <h3 id="sec-6-3-3">The Clifford group <small>(PQS §6.3.3)</small></h3>
-    <p>A unitary is <strong>Pauli normalising</strong> when it sends every Pauli string to a Pauli string under conjugation
+    <p>A unitary is <strong>Pauli normalizing</strong> when it sends every Pauli string to a Pauli string under conjugation
       (Definition 6.3.12). Every Clifford unitary is (Example 6.3.13), and PQS proves the converse too. Its argument
-      bends the unitary into a state, its Choi state, and shows that the Choi state is a stabiliser state (Lemma 6.3.15,
-      Proposition 6.3.16). So being Pauli normalising, being a Clifford diagram and being a circuit of H, S and CNOT are
+      bends the unitary into a state, its Choi state, and shows that the Choi state is a stabilizer state (Lemma 6.3.15,
+      Proposition 6.3.16). So being Pauli normalizing, being a Clifford diagram and being a circuit of H, S and CNOT are
       all the same thing (Theorem 6.3.17). Phase gates show where the line falls. Conjugating X by
       $Z(\alpha) = \mathrm{diag}(1, e^{i\alpha})$ gives a Pauli only when α is a multiple of π/2, so S and S† are Clifford
-      but T is not. This is why the Stabiliser View stops at a T gate.</p>
+      but T is not. This is why the Stabilizer View stops at a T gate.</p>
 
     <section class="two-notations">
       <p class="box-title">Two descriptions of one Clifford circuit</p>
       <div class="table-scroll"><table>
         <thead><tr><th class="familiar">Familiar: vectors and matrices</th><th class="pqp">PQS: Pauli strings</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>a state on n qubits: 2ⁿ complex amplitudes</td><td>a stabiliser state: n independent stabilisers</td>
-            <td class="source">PQS Prop. 6.3.6; in the Playground, the Numbers Editor and the Stabiliser View</td></tr>
+          <tr><td>a state on n qubits: 2ⁿ complex amplitudes</td><td>a stabilizer state: n independent stabilizers</td>
+            <td class="source">PQS Prop. 6.3.6; in the Playground, the Numbers Editor and the Stabilizer View</td></tr>
           <tr><td>a unitary on n qubits: a 2ⁿ × 2ⁿ matrix</td><td>a Clifford: its tableau, 2n Pauli strings</td>
             <td class="source">PQS §6.4.2</td></tr>
           <tr><td>equal as matrices</td><td>equal up to a global phase</td>
@@ -186,10 +186,10 @@
     </section>
 
     <!-- ============================================================ -->
-    <h2 id="sec-6-4" data-nav="Tableaux">Stabiliser tableaux <small>(PQS §6.4)</small></h2>
+    <h2 id="sec-6-4" data-nav="Tableaux">Stabilizer tableaux <small>(PQS §6.4)</small></h2>
     <p>You don’t need to check every Pauli string to know what a Clifford does to them all. The $X_q$ and $Z_q$ generate the
       Pauli group, and conjugation preserves products, so it is enough to know where each $X_q$ and $Z_q$ goes. That is
-      2n Pauli strings for n qubits, and the table of them is the Clifford’s <strong>stabiliser tableau</strong>
+      2n Pauli strings for n qubits, and the table of them is the Clifford’s <strong>stabilizer tableau</strong>
       (§6.4.2). For a CNOT from the first qubit to the second, PQS writes it as follows (6.17), with one column for each of
       $Z_1$, $Z_2$, $X_1$ and $X_2$, a row of signs, and then the Pauli the column’s string has on each qubit.</p>
     <div class="table-scroll"><table>
@@ -200,7 +200,7 @@
         <tr><th>2</th><td>I</td><td>Z</td><td>X</td><td>X</td></tr>
       </tbody>
     </table></div>
-    <p>The Stabiliser View lists the same information one string per line, with the sign in front: X₀ ↦ +XX, Z₀ ↦ +ZI,
+    <p>The Stabilizer View lists the same information one string per line, with the sign in front: X₀ ↦ +XX, Z₀ ↦ +ZI,
       X₁ ↦ +IX and Z₁ ↦ +ZZ. The signs matter, because they are what tell the four single-qubit Paulis apart. The
       identity sends Z to +Z and X to +X, X sends them to −Z and +X, Z to +Z and −X, and Y to −Z and −X (PQS (6.18)).</p>
     <p>To push any other Pauli string through, write it as a product of $X_q$’s and $Z_q$’s and multiply their images,
@@ -233,10 +233,10 @@
       is V times a Pauli string and a global phase (Proposition 6.4.7). In the other direction, every symplectic matrix
       is Ŝ(U) for some Clifford U (Proposition 6.4.8). To get the signs back, you add a row for them, and what you get
       is the tableau again, with its rows regrouped (§6.4.5, (6.23)).</p>
-    <p>In the Stabiliser View, open <span class="ui">As bit strings</span> under a Clifford’s tableau. It shows Ŝ(U), with
-      its columns labelled by the Paulis whose images they are and its rows by the bits, says whether it is symplectic,
+    <p>In the Stabilizer View, open <span class="ui">As bit strings</span> under a Clifford’s tableau. It shows Ŝ(U), with
+      its columns labeled by the Paulis whose images they are and its rows by the bits, says whether it is symplectic,
       and writes the Pauli string you push through as bit strings on both sides. For a state, the same section lists the
-      stabilisers as bit strings. Qubits are numbered from 0 there, as everywhere in the Playground.</p>
+      stabilizers as bit strings. Qubits are numbered from 0 there, as everywhere in the Playground.</p>
     <p><a class="demo-link" data-demo="pqs06-bits">Open “6.5 Bit strings and a symplectic matrix” ↗</a> to see the CNOT’s
       matrix, with Y ⊗ X pushed through it.</p>
 
@@ -247,7 +247,7 @@
       Cliffords. The T gate is in level 3, since $TZT^\dagger = Z$ and $TXT^\dagger \propto SX$, which are both Clifford.
       More generally, $Z(2\pi/2^k)$ is in level k. Level 3 is a strange set. Unlike the Paulis and the Cliffords, it is
       not closed under multiplication, so two level-3 gates in a row need not be in level 3.</p>
-    <p>For a circuit that is not Clifford, the Stabiliser View checks whether it is in level 3, under the heading
+    <p>For a circuit that is not Clifford, the Stabilizer View checks whether it is in level 3, under the heading
       <span class="ui">Clifford hierarchy</span>. It is enough to check where $X_q$ and $Z_q$ go, since every Pauli string
       is a product of them and the Cliffords are closed under products. The view works this out from the circuit’s matrix,
       so it is limited to circuits of up to four qubits. T, the Toffoli and controlled-S are in level 3, and Z(π/8) and
@@ -267,9 +267,9 @@
       T†|ψ⟩, and S fixes that, because S T† = T. The trick works for any unitary that is a Clifford, then a diagonal
       gate, then a Clifford, which PQS calls semi-Clifford.</p>
     <p>A circuit’s input menu has the states this needs. Besides |0⟩, |1⟩, |+⟩ and |−⟩, it offers |+i⟩ and |−i⟩, the
-      eigenstates of Y, and the magic state |T⟩. The Playground normalises |T⟩ to $(|0\rangle + e^{i\pi/4}|1\rangle)/\sqrt2$,
-      so that a circuit using it is still a channel. PQS leaves it unnormalised, which only changes a number. |±i⟩ are
-      stabiliser states, stabilised by ±Y, so the Stabiliser View handles them. |T⟩ is not: no Pauli string fixes it, so
+      eigenstates of Y, and the magic state |T⟩. The Playground normalizes |T⟩ to $(|0\rangle + e^{i\pi/4}|1\rangle)/\sqrt2$,
+      so that a circuit using it is still a channel. PQS leaves it unnormalized, which only changes a number. |±i⟩ are
+      stabilizer states, stabilized by ±Y, so the Stabilizer View handles them. |T⟩ is not: no Pauli string fixes it, so
       the view says so and shows the circuit’s gates as a map instead.</p>
     <p><a class="demo-link" data-demo="pqs06-inputs">Open “6.6 The inputs |±i⟩ and |T⟩” ↗</a> to see both, and try magic
       state injection yourself in Exercise 6.9.</p>
@@ -277,7 +277,7 @@
     <!-- ============================================================ -->
     <h2 id="exercises" data-nav="Exercises">Exercises</h2>
     <p>Each exercise has a starter workbook. You can open it with the button, or find it under
-      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 6 · Stabiliser theory ▸ Exercises</span>.</p>
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 6 · Stabilizer theory ▸ Exercises</span>.</p>
 
     <section class="exercise" data-exercise="pqs06-ex01">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
@@ -307,7 +307,7 @@
     <section class="exercise" data-exercise="pqs06-ex04">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
         <p>H on q0 and then CNOTs from q0 to q1 and from q1 to q2 make $\tfrac{1}{\sqrt2}(|000\rangle + |111\rangle)$, which is
-          stabilised by XXX, ZZI and IZZ. Check it in the Stabiliser View.</p></details>
+          stabilized by XXX, ZZI and IZZ. Check it in the Stabilizer View.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
         <p>Now you need one more gate that turns XXX into −XXX and leaves ZZI and IZZ alone. Which Pauli on a single qubit
           anti-commutes with X and commutes with Z?</p></details>
@@ -370,22 +370,22 @@
     <table class="summary">
       <thead><tr><th>Idea</th><th>PQS</th><th>In the Playground</th></tr></thead>
       <tbody>
-        <tr><td>A stabiliser of |ψ⟩ fixes it: A|ψ⟩ = |ψ⟩</td><td>Def. 6.1.1</td><td>Stabiliser View: Stabilisers; Exercise 6.1</td></tr>
+        <tr><td>A stabilizer of |ψ⟩ fixes it: A|ψ⟩ = |ψ⟩</td><td>Def. 6.1.1</td><td>Stabilizer View: Stabilizers; Exercise 6.1</td></tr>
         <tr><td>Pauli strings form the Pauli group, with 4ⁿ⁺¹ elements</td><td>Def. 6.1.2, (6.2)</td><td>Pauli strings typed in Push a Pauli through</td></tr>
         <tr><td>A Clifford sends Pauli strings to Pauli strings</td><td>Prop. 6.1.3</td><td>Push a Pauli through</td></tr>
-        <tr><td>A stabiliser group has no −I, and it commutes</td><td>Def. 6.1.7, Prop. 6.1.8</td><td>Exercise 6.1</td></tr>
+        <tr><td>A stabilizer group has no −I, and it commutes</td><td>Def. 6.1.7, Prop. 6.1.8</td><td>Exercise 6.1</td></tr>
         <tr><td>Pauli projectors ½(I ± P), some of them single spiders</td><td>Def. 6.2.1, (6.10)</td><td>Exercise 6.2</td></tr>
         <tr><td>A Pauli box gives both projectors: plug ⟨k| into its outcome</td><td>Def. 6.2.3, Prop. 6.2.4, (6.8)</td><td>Diagram Editor: Pauli box (PQS); demo 6.2; Exercise 6.3</td></tr>
         <tr><td>Measure boxes: the projectors add up to I, and measuring again repeats the outcome</td><td>Def. 6.2.6, Prop. 6.2.7</td><td>Exercise 6.3</td></tr>
         <tr><td>k independent commuting strings fix a space of dimension 2ⁿ⁻ᵏ</td><td>Prop. 6.2.9, Thm 6.2.11</td><td>The projectors’ rank in the Numbers Editor</td></tr>
-        <tr><td>n strings fix a stabiliser state, up to a phase</td><td>Cor. 6.3.1, 6.3.4, Def. 6.3.5</td><td>Exercise 6.4</td></tr>
-        <tr><td>Graph states: X on a vertex, Z on its neighbours</td><td>Example 6.3.8</td><td>Exercise 6.5</td></tr>
-        <tr><td>Stabiliser states are Clifford states; Cliffords are Pauli normalising</td><td>Thms 6.3.17, 6.3.18</td><td>The view’s stabilisers, pushed from the inputs’</td></tr>
-        <tr><td>The tableau: where each X<sub>q</sub> and Z<sub>q</sub> goes</td><td>(6.17), (6.18)</td><td>Stabiliser View: Tableau; Exercise 6.6</td></tr>
+        <tr><td>n strings fix a stabilizer state, up to a phase</td><td>Cor. 6.3.1, 6.3.4, Def. 6.3.5</td><td>Exercise 6.4</td></tr>
+        <tr><td>Graph states: X on a vertex, Z on its neighbors</td><td>Example 6.3.8</td><td>Exercise 6.5</td></tr>
+        <tr><td>Stabilizer states are Clifford states; Cliffords are Pauli normalizing</td><td>Thms 6.3.17, 6.3.18</td><td>The view’s stabilizers, pushed from the inputs’</td></tr>
+        <tr><td>The tableau: where each X<sub>q</sub> and Z<sub>q</sub> goes</td><td>(6.17), (6.18)</td><td>Stabilizer View: Tableau; Exercise 6.6</td></tr>
         <tr><td>Equal tableaux, equal Cliffords up to a global phase</td><td>Prop. 6.4.3</td><td>Exercise 6.7</td></tr>
-        <tr><td>Pauli strings as bit strings; commuting is a symplectic inner product of 0</td><td>(6.19)–(6.22), Def. 6.4.4, Prop. 6.4.5</td><td>Stabiliser View: As bit strings; Exercise 6.8</td></tr>
+        <tr><td>Pauli strings as bit strings; commuting is a symplectic inner product of 0</td><td>(6.19)–(6.22), Def. 6.4.4, Prop. 6.4.5</td><td>Stabilizer View: As bit strings; Exercise 6.8</td></tr>
         <tr><td>Cliffords as symplectic matrices, up to a Pauli</td><td>Def. 6.4.6, Props 6.4.7, 6.4.8, (6.23)</td><td>Ŝ(U) under As bit strings; demo 6.5; Exercise 6.8</td></tr>
-        <tr><td>The Clifford hierarchy: T is in level 3, Z(π/8) in level 4</td><td>Def. 6.5.1</td><td>Stabiliser View: Clifford hierarchy; Exercise 6.10</td></tr>
+        <tr><td>The Clifford hierarchy: T is in level 3, Z(π/8) in level 4</td><td>Def. 6.5.1</td><td>Stabilizer View: Clifford hierarchy; Exercise 6.10</td></tr>
         <tr><td>Gate teleportation: the correction is one level down</td><td>§6.5, (6.24)</td><td>—</td></tr>
         <tr><td>Magic state injection: |T⟩, a CNOT, a measurement and S make T</td><td>§3.3.1, (3.85)</td><td>Inputs |±i⟩ and |T⟩; demo 6.6; Exercise 6.9</td></tr>
       </tbody>

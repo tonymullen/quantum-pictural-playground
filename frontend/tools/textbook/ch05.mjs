@@ -134,7 +134,7 @@ exercises.push({
   features: ['diagram-add-node', 'diagram-label', 'node-state', 'node-effect', 'diagram-sum-over', 'dirac-generate',
     'dirac-sum', 'numbers-linked', 'numbers-matrix', 'node-cup', 'node-cap', 'proof-form-witness', 'proof-relation',
     'proof-insert', 'proof-goal', 'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
-  statement: "PQP Theorem 5.31, the **resolution of the identity** (5.17), says that for an orthonormal basis, the plain wire is equal to the sum over i of the basis effect i followed by the basis state i. In this exercise, you will build that sum yourself.\n\n- (a) In the diagram **Σᵢ |i⟩⟨i|**, put an effect labelled i below a state labelled i, without connecting them, and type i in **Σ over** in the Diagram Editor’s bar. Generate its Dirac form, and check in the Numbers Editor that it is the identity.\n- (b) In **The circle**, close a cup with a cap. According to PQP Corollary 5.33, the circle is the dimension of the wire. What number is it here?\n- (c) The theorem needs a *basis*, and this part shows why. In the proof **Not a basis**, show that the sum over an orthonormal set that is not a basis, just |0⟩⟨0|, is not the plain wire. Draw |0⟩⟨0| as D₁ and the plain wire as D₂, and set the relation between them to ≠ (a counterexample, worked out exactly). Then answer the question below.",
+  statement: "PQP Theorem 5.31, the **resolution of the identity** (5.17), says that for an orthonormal basis, the plain wire is equal to the sum over i of the basis effect i followed by the basis state i. In this exercise, you will build that sum yourself.\n\n- (a) In the diagram **Σᵢ |i⟩⟨i|**, put an effect labeled i below a state labeled i, without connecting them, and type i in **Σ over** in the Diagram Editor’s bar. Generate its Dirac form, and check in the Numbers Editor that it is the identity.\n- (b) In **The circle**, close a cup with a cap. According to PQP Corollary 5.33, the circle is the dimension of the wire. What number is it here?\n- (c) The theorem needs a *basis*, and this part shows why. In the proof **Not a basis**, show that the sum over an orthonormal set that is not a basis, just |0⟩⟨0|, is not the plain wire. Draw |0⟩⟨0| as D₁ and the plain wire as D₂, and set the relation between them to ≠ (a counterexample, worked out exactly). Then answer the question below.",
   done: 'Σᵢ |i⟩⟨i| is the identity, the circle is a number, and the counterexample in (c) is solved.',
   checks: [
     { kind: 'diagram', doc: 'Σᵢ |i⟩⟨i|', equals: 'I', nodes: { state: ['i'], effect: ['i'] }, label: '(a) “Σᵢ |i⟩⟨i|” is a sum of |i⟩⟨i|, and the identity' },
@@ -216,7 +216,7 @@ exercises.push({
   summary: "The cup is the column (1, 0, 0, 1), and a box bent into a state is its matrix laid out as a column.",
   features: ['diagram-doc-select', 'diagram-copy-paste', 'diagram-draw-wire', 'node-cup', 'node-cap',
     'numbers-linked', 'numbers-matrix', 'exercise-submit', 'exercise-choice'],
-  statement: "PQP Remark 5.57 points out that in the basis |0⟩, |1⟩, the cup is $|00\\rangle + |11\\rangle$, which is the column (1, 0, 0, 1), unnormalised, and the cap is the row (1 0 0 1).\n\n- (a) Look at **The cup** in the Numbers Editor. Bend one of its legs back up with a cap. Which process do you get, and what is its matrix?\n- (b) In **M as a state**, bend M’s input down and round to the left with a cup (this is process–state duality, from Chapter 4). Compare its column of four amplitudes with M’s matrix. Which entry goes where?\n- (c) PQP Exercise 5.58 asks how the cup’s and the cap’s matrices relate to the identity matrix. Answer it using what you found in (a) and (b). *Adapted from PQP Exercise 5.58.*",
+  statement: "PQP Remark 5.57 points out that in the basis |0⟩, |1⟩, the cup is $|00\\rangle + |11\\rangle$, which is the column (1, 0, 0, 1), unnormalized, and the cap is the row (1 0 0 1).\n\n- (a) Look at **The cup** in the Numbers Editor. Bend one of its legs back up with a cap. Which process do you get, and what is its matrix?\n- (b) In **M as a state**, bend M’s input down and round to the left with a cup (this is process–state duality, from Chapter 4). Compare its column of four amplitudes with M’s matrix. Which entry goes where?\n- (c) PQP Exercise 5.58 asks how the cup’s and the cap’s matrices relate to the identity matrix. Answer it using what you found in (a) and (b). *Adapted from PQP Exercise 5.58.*",
   done: '“M as a state” is M with its input bent round by a cup.',
   checks: [
     { kind: 'matrix', doc: 'M as a state', of: 'M', op: 'state', nodes: { cup: [''], morphism: ['M'] }, label: '(b) “M as a state” is M with its input bent left by a cup' },
@@ -251,13 +251,13 @@ exercises.push({
       question: 'Why does ⟨+|−⟩ = 0 make |+⟩, |−⟩ an orthonormal basis (Def. 5.5)?',
       options: [
         'It doesn’t need anything else: orthogonal states are always a basis.',
-        'With ⟨+|+⟩ = ⟨−|−⟩ = 1 too (each is normalised), they are orthonormal; and two orthonormal states on one wire, whose dimension is 2, are a basis.',
+        'With ⟨+|+⟩ = ⟨−|−⟩ = 1 too (each is normalized), they are orthonormal; and two orthonormal states on one wire, whose dimension is 2, are a basis.',
         'Because ⟨+|−⟩ = ⟨−|+⟩.',
         'Because H is its own adjoint.',
       ],
       answer: 1,
-      explain: 'Orthonormal means ⟨i|j⟩ = 1 for i = j and 0 otherwise: the proof gives the 0; normalising gives the 1s. As many orthonormal states as the dimension make a basis.',
-      why: ['Orthogonal is not enough: they must be normalised, and there must be as many as the dimension.', null, 'That is true (both are 0), but it says nothing about ⟨+|+⟩ or ⟨−|−⟩.', 'True, but it is how the proof goes, not what orthonormal means.'] },
+      explain: 'Orthonormal means ⟨i|j⟩ = 1 for i = j and 0 otherwise: the proof gives the 0; normalizing gives the 1s. As many orthonormal states as the dimension make a basis.',
+      why: ['Orthogonal is not enough: they must be normalized, and there must be as many as the dimension.', null, 'That is true (both are 0), but it says nothing about ⟨+|+⟩ or ⟨−|−⟩.', 'True, but it is how the proof goes, not what orthonormal means.'] },
   ],
   ungraded: ['(c) the circularity'],
   build() {

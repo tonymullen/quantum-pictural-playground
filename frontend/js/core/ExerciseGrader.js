@@ -16,7 +16,7 @@
  *       already passes can insist on them). A measured circuit can be checked
  *       against its outcome distribution: `equals` ½|00⟩ + ½|11⟩ (as in Ch. 12).
  *       For a circuit, `only` (gate ids, e.g. ['ctrl', 'X']), `maxGates` and
- *       `adjacent` (two-qubit gates on neighbouring wires), `maxT` say what it may be
+ *       `adjacent` (two-qubit gates on neighboring wires), `maxT` say what it may be
  *       built from (PQS ch. 4: CNOT circuits, on a line). upToPhase: true
  *       also accepts it times a global phase e^{iα} (PQS ch. 6), and upToScalar: true
  *       times any non-zero number (PQP's “equal up to a number”). sameAs (a document
@@ -64,20 +64,20 @@
  *       map, the branch where every outcome is 0, in any of the three planes,
  *       is that map up to a number). The patterns come in ctx.patterns.
  *   { kind: 'code', n?, k?, d?, css?, group?, ownLogicals?, tGate?, error?: { maxWeight?, decoder?, logical?, undetected? }, label }
- *       Some stabiliser code in a Code Editor of the workbook (PQS ch. 12): its generators
+ *       Some stabilizer code in a Code Editor of the workbook (PQS ch. 12): its generators
  *       commute and are independent; n, k, d — those parameters (d as the editor finds it);
  *       css — it is a CSS code (or not); group — the group its generators make is the one
  *       these Pauli strings make, signs and all; ownLogicals — logical operators were typed
  *       in, and they are right (Exercise 12.5); error — the editor's error E: at most
  *       maxWeight qubits, and with decoder 'least' or 'matching' (logical: true), correcting
  *       E as that decoder says leaves a logical error; undetected: E has syndrome 0 and is not a
- *       stabiliser. tGate — the editor's powers of T on the qubits make that logical gate
+ *       stabilizer. tGate — the editor's powers of T on the qubits make that logical gate
  *       ('CCZ', 'T†', …, as the editor names it). The codes come in ctx.codes.
  *   { kind: 'outcomes', doc, support?, count?, marginal?, only?, maxGates?, label }
  *       Measuring every qubit of the state the circuit `doc` makes (its inputs
- *       fixed; a Clifford circuit, so it is a stabiliser state, PQS §5.4.2)
+ *       fixed; a Clifford circuit, so it is a stabilizer state, PQS §5.4.2)
  *       gives exactly the bit strings in `support` (q0 first), all equally
- *       likely as for any stabiliser state; `count` — that many outcomes;
+ *       likely as for any stabilizer state; `count` — that many outcomes;
  *       `marginal` — each qubit's probability of giving 1 (0, ½ or 1, or null
  *       for any). `only` / `maxGates` as for 'diagram'.
  *   { kind: 'choice', id, question, options: string[], answer: number|number[], explain?, why?: (string|null)[], label }
@@ -125,7 +125,7 @@ export function gradeExercise(checks, ctx) {
   return { results, passed: results.filter(r => r.ok).length, total: results.length };
 }
 
-/** The patterns held by Pattern Editors in a layout tree (a workbook's, or the session's, serialised). */
+/** The patterns held by Pattern Editors in a layout tree (a workbook's, or the session's, serialized). */
 export function patternsInLayout(tree) {
   const out = [];
   const walk = n => {
@@ -180,7 +180,7 @@ function gatesMatch(doc, spec) {
  * What a circuit may be built from (a check's `only`, `maxGates`, `adjacent`):
  *   only      the gate ids its cells may use (e.g. ['ctrl', 'X'] — CNOTs and NOTs)
  *   maxGates  at most this many gates (a control is part of its gate, not one of its own)
- *   adjacent  every gate on two or more qubits acts on neighbouring wires only
+ *   adjacent  every gate on two or more qubits acts on neighboring wires only
  *   maxControls  no gate has more controls than this (e.g. 2: Toffolis, but no bigger, PQS §10.4)
  *   maxToffolis  at most this many gates with two or more controls (PQS §10.3: an AND costs a Toffoli)
  *   controlledGates  the gates a control may act on (e.g. ['X']: CNOTs, but no controlled H)
@@ -275,7 +275,7 @@ const GRADERS = {
       else if (c.group) {
         const want = parseCode(c.group.join('\n'));
         const ok = want.n === code.n && want.gens.every(P => inGroup(P, code.gens, code.n) === 1) && code.gens.every(P => inGroup(P, want.gens, code.n) === 1);
-        if (!ok) wrong = 'its generators make a different stabiliser group';
+        if (!ok) wrong = 'its generators make a different stabilizer group';
       }
       if (!wrong && c.d != null) { const d = distance(code); if (d.d !== c.d) wrong = d.d ? `its distance is ${d.d}` : 'its distance could not be found'; }
       if (!wrong && c.ownLogicals) {
@@ -290,7 +290,7 @@ const GRADERS = {
           if (!E.x && !E.z) wrong = 'E is the identity';
           else if (c.error.maxWeight != null && pauliWeight(E) > c.error.maxWeight) wrong = `E acts on ${pauliWeight(E)} qubits, and at most ${c.error.maxWeight} are wanted`;
           else if (c.error.undetected && (syndrome(code, E).some(Boolean) || codeOutcome(code, r.Lok ? r.L : null, E, { x: 0, z: 0, e: 0 }).kind !== 'logical'))
-            wrong = syndrome(code, E).some(Boolean) ? 'the code detects E: some generator anti-commutes with it' : 'E is a stabiliser, so it does no harm';
+            wrong = syndrome(code, E).some(Boolean) ? 'the code detects E: some generator anti-commutes with it' : 'E is a stabilizer, so it does no harm';
           else if (c.error.decoder) {
             const s = syndrome(code, E);
             const D = c.error.decoder === 'matching' ? matchingDecode(code, s) : decodeMinWeight(code, s);
@@ -405,7 +405,7 @@ const GRADERS = {
     for (const d of docs) {
       if (d.nodes && !d.nodes.size) continue;
       const r = SyncController.check(d, c.equals);
-      // upToPhase: a global phase e^{iα} does not count (PQS ch. 6: a stabiliser state, or a Clifford, is fixed up to one)
+      // upToPhase: a global phase e^{iα} does not count (PQS ch. 6: a stabilizer state, or a Clifford, is fixed up to one)
       if (c.upToPhase && !r.exact && r.status === 'equivalent' && r.scalar && Math.abs(Math.hypot(r.scalar[0], r.scalar[1]) - 1) < 1e-9) r.exact = true;
       // upToScalar: any non-zero number does not count (PQP's ≈, equal up to a number)
       if (c.upToScalar && !r.exact && r.status === 'equivalent') r.exact = true;
@@ -585,6 +585,6 @@ const GRADERS = {
     if (right.length) return { detail: want === 'ok' ? 'You have a proof of this kind, but not every step checks yet' : 'You have a proof of this kind, but its check does not fail yet' };
     return { detail: c.symbolic
       ? 'None of your proofs uses only symbols (boxes, states and effects named like f, ψ) and plain wires'
-      : 'None of your proofs uses a concrete piece (a state labelled 0 or +, an H box, a number)' };
+      : 'None of your proofs uses a concrete piece (a state labeled 0 or +, an H box, a number)' };
   },
 };

@@ -1,21 +1,21 @@
 /**
- * Palette — the colours of Z spiders, X spiders and Hadamards, everywhere the Playground draws them: diagrams, the
+ * Palette — the colors of Z spiders, X spiders and Hadamards, everywhere the Playground draws them: diagrams, the
  * textbook's figures, circuit gates, the Code Editor's lattice and exported pictures.
  *
- *   classic  green Z, red X, yellow H (PQS's colours; the default)
- *   cvd      blue Z, vermillion X, light yellow H: Okabe and Ito's colour-blind-safe set, which stays
- *            distinguishable with red–green colour blindness (the X and H also differ in lightness)
+ *   classic  green Z, red X, yellow H (PQS's colors; the default)
+ *   cvd      blue Z, vermillion X, light yellow H: Okabe and Ito's color-blind-safe set, which stays
+ *            distinguishable with red–green color blindness (the X and H also differ in lightness)
  *
  * The choice is kept in this browser (localStorage 'qpp.palette'), so the textbook follows the app.
  *
  *   palette()            → { key, name, z, x, h, hbox }
  *   setPalette(key)      switch, store, and tell every listener
  *   onPalette(fn)        fn(palette) after each switch
- *   textOn(colour)       '#fff' or a dark ink, whichever reads on that fill
+ *   textOn(color)       '#fff' or a dark ink, whichever reads on that fill
  */
 export const PALETTES = {
   classic: { key: 'classic', name: 'Green and red (PQS)', z: '#6a9955', x: '#ce4a4a', h: '#cca700', hbox: '#e3c44a', zFired: 'rgba(130, 200, 100, 0.85)', xFired: 'rgba(240, 90, 90, 0.85)' },
-  cvd: { key: 'cvd', name: 'Blue and vermillion (colour-blind safe)', z: '#2b88cc', x: '#d55e00', h: '#f0e442', hbox: '#f0e442', zFired: 'rgba(86, 180, 233, 0.9)', xFired: 'rgba(240, 130, 50, 0.9)' },
+  cvd: { key: 'cvd', name: 'Blue and vermillion (color-blind safe)', z: '#2b88cc', x: '#d55e00', h: '#f0e442', hbox: '#f0e442', zFired: 'rgba(86, 180, 233, 0.9)', xFired: 'rgba(240, 130, 50, 0.9)' },
 };
 const KEY = 'qpp.palette';
 const listeners = new Set();

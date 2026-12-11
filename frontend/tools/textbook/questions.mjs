@@ -883,10 +883,10 @@ export const QUESTIONS = {
      "$1/2$"
     ],
     "answer": 2,
-    "explain": "The cup is |00⟩ + |11⟩, unnormalised (length √2); B₀ = (|00⟩ + |11⟩)/√2 is the cup normalised.",
+    "explain": "The cup is |00⟩ + |11⟩, unnormalized (length √2); B₀ = (|00⟩ + |11⟩)/√2 is the cup normalized.",
     "why": [
-     "That makes the cup longer, not normalised: B₀ has length 1.",
-     "PQP's cup is unnormalised, so it is not B₀ itself.",
+     "That makes the cup longer, not normalized: B₀ has length 1.",
+     "PQP's cup is unnormalized, so it is not B₀ itself.",
      null,
      "The cup has length √2, so it takes 1/√2, not 1/2."
     ]
@@ -938,7 +938,7 @@ export const QUESTIONS = {
      "A unitary must have the same labels on its inputs and outputs.",
      "A unitary has an inverse, so it cannot send two different inputs to the same output; but a map into fewer dimensions must send some non-zero state to 0, so it cannot be undone.",
      "Its adjoint would have more outputs than inputs, which is not allowed.",
-     "It can be unitary, if it is normalised."
+     "It can be unitary, if it is normalized."
     ],
     "answer": 1,
     "explain": "Counting dimensions: n inputs span 2ⁿ, fewer outputs span less, so some non-zero vector maps to 0 (rank–nullity). U†U = 1 forbids that: a unitary keeps every state's length.",
@@ -946,7 +946,7 @@ export const QUESTIONS = {
      "Labels do not matter; dimensions do.",
      null,
      "Adjoints with more outputs than inputs are fine: an isometry's adjoint is one.",
-     "Normalising rescales; it cannot add the dimensions that are missing."
+     "Normalizing rescales; it cannot add the dimensions that are missing."
     ]
    }
   ]

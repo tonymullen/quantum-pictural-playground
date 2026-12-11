@@ -13,7 +13,7 @@ correction. All of them fail with useful messages.
 The chapter covers PQP §6.1–6.4 (printed pp. 278–367):
 - **Doubling:** the Born rule, global phases, the Bloch sphere, pure quantum maps, and what doubling does not keep (sums become mixing).
 - **Discarding and causality:** discarding, impurity and the maximally mixed state, weight and causality, quantum maps and purification, unitarity from causality, Stinespring, Kraus and mixing, and no-broadcasting.
-- **Relativity:** causal structure and non-signalling.
+- **Relativity:** causal structure and non-signaling.
 - **Quantum processes:** non-deterministic processes, ONB measurement, controlled processes, and teleportation in detail.
 
 It has three "Two notations" boxes and one insight box.
@@ -34,20 +34,20 @@ Left out:
 | 6.5 | Causality makes unitaries | 2 | goal proof ⏚∘Û = ⏚ (U isometry, minSteps 2, `stepHas: {cap:1}` forces the unfolded picture); 2 choices | — | diagram-slide, rewrite-identity-region, proof-assumptions, numbers-process |
 | 6.6 | A bit-flip channel | 2 | circuit = ρ ↦ ¾ρ + ¼XρX; the student's own formula verifies; choice (Kraus operators) | building the same channel as a mix | circuit-control, circuit-outputs, gate-x-phase, dirac-familiar-pqp |
 | 6.7 | Purifying a mixed state | 2 | circuit with q1 discarded = ¾ 0̂ + ¼ 1̂ in PQP form (this rejects a measured, classical output); 2 choices | (b) product or entangled | circuit-*, mix-editor, numbers-schmidt |
-| 6.8 | No signalling | 2 | two goal proofs (Φ causal, Ψ causal); choice (which assumption was used) | — | diagram-process-kind, proof-assumptions, proof-goal |
+| 6.8 | No signaling | 2 | two goal proofs (Φ causal, Ψ causal); choice (which assumption was used) | — | diagram-process-kind, proof-assumptions, proof-goal |
 | 6.9 | No broadcasting | 3 | strict contradiction (H₁, H₂, H₃ given, premise P₁) solved; goal proof that Δ̃ with one output discarded is Σᵢ î î†; choice | — | proof-form-contradiction, proof-strict, proof-hypotheses, proof-premises, diagram-sum-over |
 | 6.10 | Teleportation in detail | 3 | circuit = ρ ↦ ρ; the student's formula for "No correction" verifies; "One correction" = ½ρ + ½ZρZ; 2 choices | — | circuit-classical-control, circuit-measure, dirac-verify |
 
 **Redesigns against the outline:**
 - **Ex. 1.** PQP has no exercise on this, so it uses Prop. 6.6. Part (b) adds the relative phase and is adapted from PQP Exercise 6.7 (Bloch positions), which makes it more than one step.
 - **Ex. 2.** The outline's "Numbers bars" appear only for mixed classical and quantum outputs. The text points instead to the diagonal of ρ for a measured qubit. I used a non-trivial X(π/3) so the probabilities are ¾ and ¼, not ½.
-- **Ex. 3.** As planned. The check fixes the cup and the discard but accepts either way of normalising (thick 1/√2 or thin ½).
+- **Ex. 3.** As planned. The check fixes the cup and the discard but accepts either way of normalizing (thick 1/√2 or thin ½).
 - **Ex. 4.** Uses the Mix & Superpose Editor as asked. There is no check for sums, so it has a circuit check plus two choice questions (Gap 1).
 - **Ex. 5.** Assumes U is an isometry rather than unitary, which matches Thm 6.56. A one-step numeric proof would be trivial, so the proof must pass through PQP's unfolded picture (6.33) (`stepHas: { cap: 1 }`). The app checks a thin unfolded step against a thick one. Added: a non-isometry M̂ with its causality badge, and Thm 6.54.
 - **Ex. 6.** The channel is built as a Stinespring circuit, using an environment qubit and (6.38). That is the only way to give a checkable "Kraus" construction, because sums of circuits cannot be graded. The two forms are covered by Generate/Verify plus a choice on the Kraus operators. Only one formula check is possible, since the grader cannot tell familiar from PQP forms (Gap 3).
 - **Ex. 7.** As planned. Purity is enforced through the PQP-form check, which a classical output fails. A "no measurement" check is not possible (Gap 4).
 - **Ex. 8.** Done as two goal proofs with general process boxes and causal assumptions, following PQP (6.61). The choice asks which assumption is actually needed.
-- **Ex. 9.** Prop. 6.80 is not an equational step, so it is supplied as given hypothesis H₃ and labelled as such. The rest of PQP's proof of Thm 6.81 is done strictly by hypothesis rewrites. Added: part (b), adapted from PQP Exercise 6.78 as a numerically checked proof with Σ over i.
+- **Ex. 9.** Prop. 6.80 is not an equational step, so it is supplied as given hypothesis H₃ and labeled as such. The rest of PQP's proof of Thm 6.81 is done strictly by hypothesis rewrites. Added: part (b), adapted from PQP Exercise 6.78 as a numerically checked proof with Σ over i.
 - **Ex. 10.**
   - Part (a) is as planned: the student adds the classically controlled corrections.
   - Part (b) covers §6.4.4 (noise) through a formula check.
@@ -79,10 +79,10 @@ No `new:` ids were needed.
    - It would compare `SumDocument.evaluate()` against a Dirac formula via `evalProcess` (the same path as `diagram`), and optionally require a mode, a number of terms, or a param value.
    - `numbersOf` / `byName` could simply accept kind `'sum'`.
 2. **No named rule or rewrite for causality or discarding** (Ex. 5, 8, 9b).
-   - Steps like "⏚∘Φ = ⏚ (Φ causal)", "⏚ after a normalised state = 1 (6.15)" and "⏚ is the cap on the pair (unfold)" check only numerically, so these proofs cannot be strict.
+   - Steps like "⏚∘Φ = ⏚ (Φ causal)", "⏚ after a normalized state = 1 (6.15)" and "⏚ is the cap on the pair (unfold)" check only numerically, so these proofs cannot be strict.
    - Suggestion: RuleBook entries
      - `causal` (op): select Φ and the discards on all its outputs, and replace them with discards on its inputs. It needs the assumption.
-     - `discard-pure` (op): a normalised pure doubled state into ⏚ becomes nothing.
+     - `discard-pure` (op): a normalized pure doubled state into ⏚ becomes nothing.
      - `undouble` (op): expand a thick node or wire into its thin pair, using the same expansion as DiagramToIR. This would make PQP's (6.33) proof strict.
 3. **The formula check cannot ask for a particular notation** (Ex. 6, 3).
    - It has only `tensor: true/false`.

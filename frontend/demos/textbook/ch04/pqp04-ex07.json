@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "4.7 Positive processes",
- "description": "g†∘g is positive and self-adjoint (Def. 4.60, Prop. 4.61); a projector from a normalised state.",
+ "description": "g†∘g is positive and self-adjoint (Def. 4.60, Prop. 4.61); a projector from a normalized state.",
  "summary": {
   "circuits": 0,
   "diagrams": 3,
@@ -464,7 +464,7 @@
   "number": "4.7",
   "title": "Positive processes",
   "level": 2,
-  "statement": "PQP Definition 4.60: a process is **positive** if it is g† ∘ g for some g. Proposition 4.61: every positive process is self-adjoint. The box g here has numbers in it.\n\n- (a) In the diagram **g†∘g**, build g† ∘ g: g first, then g turned over top to bottom (**†**). In the Numbers Editor, check that it is self-adjoint and positive, and look at its eigenvalues.\n- (b) Why is g† ∘ g self-adjoint, from the picture alone? Prove it in the proof **g†∘g is self-adjoint**. Its first diagram is (g† ∘ g)†: g† ∘ g folded into a box, and the box turned over (†). What does † do to a diagram, PQP (4.28)? (Unfold the box.) The proof is *strict*: it holds in every process theory, so each step is checked picture for picture, with no numbers.\n- (c) In the diagram **A projector**, build |+⟩⟨+|: the effect + (a state labelled + turned over with **†**) below the state +. PQP (4.52): for a normalised state ψ, ψ ∘ ψ† is a projector. Check it in the Numbers Editor.\n- (d) Is g itself positive? Can you tell from its matrix entries? Answer below.",
+  "statement": "PQP Definition 4.60: a process is **positive** if it is g† ∘ g for some g. Proposition 4.61: every positive process is self-adjoint. The box g here has numbers in it.\n\n- (a) In the diagram **g†∘g**, build g† ∘ g: g first, then g turned over top to bottom (**†**). In the Numbers Editor, check that it is self-adjoint and positive, and look at its eigenvalues.\n- (b) Why is g† ∘ g self-adjoint, from the picture alone? Prove it in the proof **g†∘g is self-adjoint**. Its first diagram is (g† ∘ g)†: g† ∘ g folded into a box, and the box turned over (†). What does † do to a diagram, PQP (4.28)? (Unfold the box.) The proof is *strict*: it holds in every process theory, so each step is checked picture for picture, with no numbers.\n- (c) In the diagram **A projector**, build |+⟩⟨+|: the effect + (a state labeled + turned over with **†**) below the state +. PQP (4.52): for a normalized state ψ, ψ ∘ ψ† is a projector. Check it in the Numbers Editor.\n- (d) Is g itself positive? Can you tell from its matrix entries? Answer below.",
   "done": "The Numbers Editor shows g†∘g as positive and the projector as a projector, and the proof of (b) is solved.",
   "book": "textbook/ch04.html#ex-4-7",
   "checks": [

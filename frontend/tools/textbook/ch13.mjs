@@ -4,11 +4,11 @@
  * Text: textbook/ch13.html. PQP numbers are checked against the authors' PDF
  * (printed pages 804–861); the citation sheet is SCRATCH/pqp-ch13-notes.md.
  *
- * Conventions. PQP draws the Z spider white and the X spider grey; the
+ * Conventions. PQP draws the Z spider white and the X spider gray; the
  * Playground draws them green and red. PQP's W-shaped state of Exercise 13.45
  * is |011⟩ + |101⟩ + |110⟩, which is X ⊗ X ⊗ X applied to the usual
  * W = |001⟩ + |010⟩ + |100⟩; the two are locally equivalent. The anti-spiders
- * (13.36) are given here as boxes labelled A with their matrices set in code:
+ * (13.36) are given here as boxes labeled A with their matrices set in code:
  * a box's matrix cannot be typed in the app yet.
  *
  * Mixed states are checked with `kind: 'diagram'`: the grader verifies a
@@ -43,12 +43,12 @@ export function antiSpider(m, n) {
 }
 const A12 = antiSpider(1, 2), A21 = antiSpider(2, 1), A13 = antiSpider(1, 3), A31 = antiSpider(3, 1);
 const A02 = antiSpider(0, 2), A20 = antiSpider(2, 0);
-/** W = |001⟩ + |010⟩ + |100⟩, unnormalised (the usual form; PQP's is X⊗X⊗X of it). */
+/** W = |001⟩ + |010⟩ + |100⟩, unnormalized (the usual form; PQP's is X⊗X⊗X of it). */
 const W = col([0, 1, 1, 0, 1, 0, 0, 0]);
-/** A generalised phase state λ: = (1, λ), PQP p. 853. */
+/** A generalized phase state λ: = (1, λ), PQP p. 853. */
 const lam = v => col([1, v]);
 const s3 = Math.sqrt(3), s2 = Math.SQRT2;
-/** P: rank 1, normalised as a state: P bent into a state is (|0⟩ + 2|1⟩)(|0⟩ + 2|1⟩)/5. */
+/** P: rank 1, normalized as a state: P bent into a state is (|0⟩ + 2|1⟩)(|0⟩ + 2|1⟩)/5. */
 const P = mat([[0.2, 0.4], [0.4, 0.8]]);
 /** Q = H · diag(√3/2, 1/2): singular values √3/2 and 1/2, but no entry shows them. */
 const Q = mat([[s3 / 2 / s2, 0.5 / s2], [s3 / 2 / s2, -0.5 / s2]]);
@@ -56,7 +56,7 @@ const Q = mat([[s3 / 2 / s2, 0.5 / s2], [s3 / 2 / s2, -0.5 / s2]]);
 /* ---------------- Little diagrams ---------------- */
 
 const boxOnWire = (label, tensor) => d => { const i = inWire(d, 200, 320), b = add(d, NT.MORPHISM, 200, 220, { label, tensor }); wire(d, i, 0, b, 0); };
-/** The maximally mixed state, unnormalised: a white dot with one thick leg (PQP draws ⏚ turned over; the app cannot turn ⏚ into a state). */
+/** The maximally mixed state, unnormalized: a white dot with one thick leg (PQP draws ⏚ turned over; the app cannot turn ⏚ into a state). */
 const mixed = (d, x, y) => dot(d, x, y, [], ['q']);
 /** A general (process) box with thin and thick legs. */
 const procBox = (d, label, x, y, ins, outs) => {
@@ -65,7 +65,7 @@ const procBox = (d, label, x, y, ins, outs) => {
   n.legThick = { in: ins.map(t => t === 'q'), out: outs.map(t => t === 'q') };
   return n;
 };
-/** The 3-legged Z spider state: GHZ, unnormalised (PQP's white spider). */
+/** The 3-legged Z spider state: GHZ, unnormalized (PQP's white spider). */
 const ghz = (thick = false) => d => { const z = add(d, NT.Z_SPIDER, 200, 300, { i: 0, o: 3 }); if (thick) z.thick = true; return z; };
 const wState = (d, x = 200, y = 300, thick = false) => { const s = add(d, NT.STATE, x, y, { o: 3, label: 'W', tensor: W }); if (thick) s.thick = true; return s; };
 /** Anti-spider boxes. */
@@ -254,14 +254,14 @@ demos.push({
   id: 'pqp13-arith',
   anchor: 'sec-13-3-4',
   name: '13.6 Spiders multiply',
-  description: 'PQP §13.3.4: generalised phase states λ: = |0⟩ + λ|1⟩ (here 2: and 3:, boxes with their numbers). '
+  description: 'PQP §13.3.4: generalized phase states λ: = |0⟩ + λ|1⟩ (here 2: and 3:, boxes with their numbers). '
     + 'Fed into a Z spider they multiply: 2: and 3: make 6: (p. 853).',
   features: ['node-state', 'node-z-spider', 'proof-check', 'dirac-generate', 'numbers-matrix'],
   build() {
     const m = diagram('2: and 3: into a Z spider', twoInto(zHigh));
     const p = proof('Spiders multiply', [
       { build: twoInto(zHigh) },
-      { build: d => add(d, NT.STATE, 200, 260, { label: '6:', tensor: lam(6) }), relation: '=', note: 'a Z spider multiplies generalised phases: 2 · 3 = 6 (PQP p. 853)' },
+      { build: d => add(d, NT.STATE, 200, 260, { label: '6:', tensor: lam(6) }), relation: '=', note: 'a Z spider multiplies generalized phases: 2 · 3 = 6 (PQP p. 853)' },
     ]);
     return split('horizontal', 0.5,
       split('vertical', 0.5, leaf('Diagram Editor', { docId: m.id, orientation: 'pqp', view: { fitted: true } }), leaf('Dirac Formula Editor', { docId: m.id })),
@@ -343,7 +343,7 @@ exercises.push({
     + 'maps that send the maximally mixed state to the maximally mixed state, equation (13.3) (Def. 13.12). The only free '
     + 'state is the maximally mixed state itself (p. 815).\n\n'
     + '- (a) In the circuit **Half a Bell pair**, make a Bell state and discard the second qubit (its output picker: ⏚). '
-    + 'Check in the Numbers Editor that what is left is $\\tfrac12 I$: at the centre of the Bloch ball, with purity ½.\n'
+    + 'Check in the Numbers Editor that what is left is $\\tfrac12 I$: at the center of the Bloch ball, with purity ½.\n'
     + '- (b) Going further: make the same state in the Mix & Superpose Editor, as ½ |0⟩ mixed with ½ |1⟩ (＋ New, mode Mix). '
     + 'Compare the two in the Numbers Editor.\n'
     + '- (c) Answer the questions below.',
@@ -361,7 +361,7 @@ exercises.push({
         'Add a second qubit in |0⟩: ρ ↦ ρ ⊗ |0⟩⟨0|.',
       ],
       answer: [0, 2, 3, 4],
-      explain: 'Each of these sends ½ I to ½ I and is causal. A pure unital map is unitary (Cor. 13.14); the others are mixtures and measurements that keep the centre of the Bloch ball where it is.',
+      explain: 'Each of these sends ½ I to ½ I and is causal. A pure unital map is unitary (Cor. 13.14); the others are mixtures and measurements that keep the center of the Bloch ball where it is.',
       why: [null, 'Reset sends ½ I to |0⟩⟨0|: it creates purity from nothing.', null, null, null,
         'It sends ½ I to ½ I ⊗ |0⟩⟨0|, which is not the maximally mixed state of two qubits.'] },
     { kind: 'choice', id: 'q2', label: '(c) Why only one free state',
@@ -391,7 +391,7 @@ exercises.push({
   level: 1,
   summary: 'Rotate a mixed qubit with a unitary, read Bloch radii and purity, and decide which conversions purity theory allows.',
   statement: 'PQP pp. 816–817: for a qubit, unitaries rotate the Bloch ball and the noise map (13.4) shrinks it toward the '
-    + 'centre. So a free process can take ρ to ρ′ exactly when ρ′ is no further from the centre than ρ.\n\n'
+    + 'center. So a free process can take ρ to ρ′ exactly when ρ′ is no further from the center than ρ.\n\n'
     + '- (a) The circuit **ρ** makes a mixed qubit: an X(π/3) rotation, a CNOT, and the copy discarded. Find its Bloch vector, '
     + 'its length, and its purity tr ρ² in the Numbers Editor.\n'
     + '- (b) The circuit **ρ along x** starts as a copy of ρ. Add one gate so that its Bloch vector points along +x instead '
@@ -410,7 +410,7 @@ exercises.push({
       question: 'How long is the Bloch vector of Noisy |+⟩, for weight p of noise?',
       options: ['p', '1 − p/2', '1 − p', '(1 − p)²'],
       answer: 2,
-      explain: 'The maximally mixed state is the centre, so mixing in a fraction p of it scales the vector by 1 − p.',
+      explain: 'The maximally mixed state is the center, so mixing in a fraction p of it scales the vector by 1 − p.',
       why: ['At p = 0 there is no noise and the state is pure, length 1.', 'At p = 1 it is all noise, so the length should be 0.', null, 'Mixing is linear in p: the vector scales by 1 − p, not its square.'] },
     { kind: 'choice', id: 'q3', label: '(c) Which conversions are free',
       question: 'In purity theory, which of these is possible with a free (unital) process?',
@@ -421,7 +421,7 @@ exercises.push({
         'None of them: ρ is already mixed.',
       ],
       answer: 2,
-      explain: 'At p = ¾ the noisy state has length ¼ < ½: turn ρ toward x, then add noise. At p = ¼ its length is ¾ > ½, further from the centre than ρ.',
+      explain: 'At p = ¾ the noisy state has length ¼ < ½: turn ρ toward x, then add noise. At p = ¼ its length is ¾ > ½, further from the center than ρ.',
       why: ['At p = ¼ the noisy state has Bloch length ¾, longer than ρ’s ½: that would create purity.', '|0⟩ is pure, length 1: no free process gets there from a mixed state.', null, 'Free processes can always make a state more mixed.'] },
   ],
   ungraded: [],
@@ -596,8 +596,8 @@ exercises.push({
   level: 2,
   summary: 'The GHZ state as one spider; PQP’s W state as a triangle of spiders (Exercise 13.45).',
   statement: 'PQP Theorem 13.44: for three qubits there are two incomparable kinds of entanglement at the top, the **GHZ** '
-    + 'and the **W** classes. GHZ is a spider with three legs. PQP draws a W-type state as a triangle: three grey spiders '
-    + 'at the corners, each with one open leg, and a white spider with phase π/3 on each edge. In the Playground grey is '
+    + 'and the **W** classes. GHZ is a spider with three legs. PQP draws a W-type state as a triangle: three gray spiders '
+    + 'at the corners, each with one open leg, and a white spider with phase π/3 on each edge. In the Playground gray is '
     + 'the X spider (red) and white the Z spider (green).\n\n'
     + '- (a) In **GHZ**, build the state $|000\\rangle + |111\\rangle$ from one Z spider.\n'
     + '- (b) In **W from spiders**, build PQP’s triangle. Verify it in the Dirac editor against $|011\\rangle + |101\\rangle + |110\\rangle$: '
@@ -613,7 +613,7 @@ exercises.push({
       options: ['1', '−i√6/4', '1/√3', 'i√6/4'],
       answer: 3,
       explain: 'The Dirac editor’s Verify reports the factor between the two sides. It is non-zero, so the two are equal up to a number, ≈, as PQP says.',
-      why: ['Then Verify would say equal, not equal up to a number.', 'Close: mind which side the factor is on, and its sign.', 'That would normalise the sum, but the spiders give a different factor.', null] },
+      why: ['Then Verify would say equal, not equal up to a number.', 'Close: mind which side the factor is on, and its sign.', 'That would normalize the sum, but the spiders give a different factor.', null] },
     { kind: 'choice', id: 'q2', label: '(c) Cuts do not tell them apart',
       question: 'What does the Numbers Editor say about the cuts of GHZ and of the triangle?',
       options: [
@@ -644,7 +644,7 @@ exercises.push({
   summary: 'Discard or test one qubit: GHZ falls apart two ways, W only one way, and local maps cannot change that.',
   statement: 'PQP Theorem 13.44 says GHZ and W are SLOCC-incomparable, and p. 845 shows one difference: discard a qubit of GHZ '
     + 'and the other two are no longer entangled; discard one of W and they still are. Here you find that difference, and '
-    + 'one that gives a proof. The diagram **W** holds W = |001⟩ + |010⟩ + |100⟩ as a box (unnormalised); **GHZ** is the spider.\n\n'
+    + 'one that gives a proof. The diagram **W** holds W = |001⟩ + |010⟩ + |100⟩ as a box (unnormalized); **GHZ** is the spider.\n\n'
     + '- (a) **GHZ, one discarded** and **W, one discarded**: copy each state, make it thick (the Thick box in the inspector), '
     + 'and discard one leg. Compare what is left in the Numbers Editor.\n'
     + '- (b) Test the first qubit instead with an effect. Build **GHZ after ⟨0|**, **GHZ after ⟨1|** and **W after ⟨+|**: '
@@ -668,14 +668,14 @@ exercises.push({
     { kind: 'choice', id: 'q2', label: '(c) The proof',
       question: 'Suppose W = (A ⊗ B ⊗ C)(|000⟩ + |111⟩) with A, B, C invertible (SLOCC-equivalence, Thm 13.39). Which argument gives a contradiction?',
       options: [
-        'Then W would be normalised like GHZ.',
+        'Then W would be normalized like GHZ.',
         'Then discarding a qubit of W would leave a separable state, because discarding commutes with B and C.',
         'Then W would have Schmidt rank 1 across some cut.',
         'Then the effects ⟨0|A⁻¹ and ⟨1|A⁻¹, which are not multiples of each other, would both leave W in a product state — but only multiples of ⟨1| do.',
       ],
       answer: 3,
       explain: '⟨i|A⁻¹ on the first leg undoes A and picks the GHZ term |ii⟩, leaving (B ⊗ C)|ii⟩, a product. Two independent splitting effects for any state in GHZ’s class; one for W.',
-      why: ['SLOCC maps need not preserve normalisation at all.', 'A, B, C need not be causal (SLOCC maps can fail), so discarding does not pass through them.', 'Every cut of W has Schmidt rank 2, as you saw for the triangle.', null] },
+      why: ['SLOCC maps need not preserve normalization at all.', 'A, B, C need not be causal (SLOCC maps can fail), so discarding does not pass through them.', 'Every cut of W has Schmidt rank 2, as you saw for the triangle.', null] },
   ],
   ungraded: [],
   features: ['diagram-copy-paste', 'diagram-thick', 'node-discard', 'node-effect', 'node-z-spider', 'node-state',
@@ -695,7 +695,7 @@ exercises.push({
   level: 3,
   summary: 'A spider loop is a wire; an anti-spider loop falls apart, and a double loop is zero (13.41, 13.44).',
   statement: 'PQP §13.3.3: the W class comes from **anti-spiders**, a family like the spiders that fuses along one wire (13.38) '
-    + 'but **explodes** when two wires join two of them (13.40). The diagram **Anti-spiders** holds them as boxes labelled A, '
+    + 'but **explodes** when two wires join two of them (13.40). The diagram **Anti-spiders** holds them as boxes labeled A, '
     + 'with the matrices of (13.36): one with one input and two outputs, one with two inputs and one output, one with one '
     + 'input and three outputs, and one with three inputs and one output.\n\n'
     + '- (a) In **Spider loop**, join a Z spider with one input and two outputs to one with two inputs and one output by both wires. '
@@ -730,16 +730,16 @@ exercises.push({
       explain: 'Explosion leaves stubs ⟨0| and |1⟩ facing each other on the same wire, and that number is 0. A spider double loop would just be a wire.',
       why: ['The numbers are complex: 2 + 2 is 4.', 'Not being unitary does not make a map zero.', null, 'It draws fine: you built it.'] },
     { kind: 'choice', id: 'q3', label: '(c) Why W needs anti-spiders',
-      question: 'Why can the W state not be the three-legged state of any spider, white, grey or any other ONB’s (PQP Prop. 13.47)?',
+      question: 'Why can the W state not be the three-legged state of any spider, white, gray or any other ONB’s (PQP Prop. 13.47)?',
       options: [
         'Because a spider’s three-legged state is Σᵢ |iii⟩ for its ONB, and a local unitary takes that to GHZ: every spider gives the GHZ class.',
         'Because spiders only have phases 0 and π.',
-        'Because W is not normalised.',
+        'Because W is not normalized.',
         'Because spiders cannot have three legs.',
       ],
       answer: 0,
       explain: 'Every spider is the copy map of some ONB (Thm 8.41), so its three-legged state is GHZ in another basis. W is in the other class.',
-      why: [null, 'Spiders can have any phase.', 'Normalisation is a number, and SLOCC ignores numbers.', 'Spiders can have any number of legs.'] },
+      why: [null, 'Spiders can have any phase.', 'Normalization is a number, and SLOCC ignores numbers.', 'Spiders can have any number of legs.'] },
   ],
   ungraded: [],
   features: ['diagram-copy-paste', 'node-z-spider', 'node-box', 'diagram-legs', 'diagram-draw-wire', 'numbers-matrix',
@@ -758,8 +758,8 @@ exercises.push({
 exercises.push({
   title: 'Spiders multiply, anti-spiders add',
   level: 3,
-  summary: 'Feed generalised phase states to a spider and an anti-spider (×, +), and prove that × distributes over + (§13.3.4).',
-  statement: 'PQP §13.3.4: write λ: for the state $|0\\rangle + \\lambda|1\\rangle$, a **generalised phase state** (p. 853). '
+  summary: 'Feed generalized phase states to a spider and an anti-spider (×, +), and prove that × distributes over + (§13.3.4).',
+  statement: 'PQP §13.3.4: write λ: for the state $|0\\rangle + \\lambda|1\\rangle$, a **generalized phase state** (p. 853). '
     + 'Two of them fed into a Z spider give their product, (λλ′):; fed into an anti-spider, their sum. Theorem 13.53: '
     + 'up to an invertible map, spiders and anti-spiders are the only fusing families on a qubit. The diagram '
     + '**Pieces** holds the states 2: and 3: (boxes with their numbers) and the two-input anti-spider A.\n\n'
@@ -776,10 +776,10 @@ exercises.push({
     { kind: 'diagram', doc: 'Add', equals: '|0\\rangle + 5|1\\rangle', nodes: { state: ['2:', '3:'], morphism: ['A'] }, label: '(b) “Add” feeds 2: and 3: into the anti-spider: 5:' },
     { kind: 'goal', proof: 'Times distributes over plus', label: '(c) Times distributes over plus: the proof is solved' },
     { kind: 'choice', id: 'q1', label: '(d) Why only two',
-      question: 'Theorem 13.53 says a family of qubit maps that swaps legs and fuses is, up to an invertible map f, either the spiders or the anti-spiders. On generalised phase states, what does that say?',
+      question: 'Theorem 13.53 says a family of qubit maps that swaps legs and fuses is, up to an invertible map f, either the spiders or the anti-spiders. On generalized phase states, what does that say?',
       options: [
         'That every way of combining two numbers is a spider.',
-        'That a fusing family on a qubit, read on generalised phase states, is multiplication or addition — the two operations you would try first.',
+        'That a fusing family on a qubit, read on generalized phase states, is multiplication or addition — the two operations you would try first.',
         'That spiders and anti-spiders are the same up to f.',
         'That anti-spiders do not fuse.',
       ],

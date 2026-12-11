@@ -3,11 +3,11 @@
  *
  * Text: textbook/ch09.html. PQP numbers are checked against the authors' PDF
  * (printed pages 560–682). PQP draws the Z basis as white dots and the X basis
- * as grey ones; the Playground keeps its own colours, a green Z spider and a
+ * as gray ones; the Playground keeps its own colors, a green Z spider and a
  * red X spider. PQP's §9.1–9.3 mostly use doubled (thick) spiders; §9.4 and
  * the Playground's spider rewrites work on single (thin) wires (PQP Remark 9.97).
  *
- * The Playground's spiders are unnormalised, as in PQP (9.100)–(9.101): a Z
+ * The Playground's spiders are unnormalized, as in PQP (9.100)–(9.101): a Z
  * spider is |0…0⟩⟨0…0| + e^{iα}|1…1⟩⟨1…1|, and an X spider is the same in the
  * X basis, so the CNOT is a Z and an X spider times √2 (PQP Exercise 9.49).
  *
@@ -123,7 +123,7 @@ const demos = [];
 demos.push({
   id: 'pqp09-tour',
   anchor: 'playground',
-  name: '9.0 Phases and two colours',
+  name: '9.0 Phases and two colors',
   description: 'The workbook for Chapter 9’s walkthrough: Z (green) and X (red) spiders with phases, symbolic or '
     + 'numbers; phase fusion as a one-click rewrite (PQP Thm 9.15); and a circuit of phase gates, S, T and Z(θ), '
     + 'beside the ZX diagram it generates (PQP Def. 9.22).',
@@ -253,17 +253,17 @@ demos.push({
   id: 'pqp09-zx',
   anchor: 'sec-9-4',
   name: '9.5 The ZX-calculus',
-  description: 'PQP §9.4: colour change with H on every leg, for any phase ((9.125), (9.132)); the colour changer '
+  description: 'PQP §9.4: color change with H on every leg, for any phase ((9.125), (9.132)); the color changer '
     + 'Z(π/2) X(π/2) Z(π/2) is the Hadamard up to a global phase ((9.120), p. 655); π-copy (9.119); the Euler '
     + 'decomposition of a qubit unitary (Prop. 9.99); and a graph state (Def. 9.120).',
   features: ['node-z-spider', 'node-x-spider', 'node-hadamard', 'rewrite-colour-change', 'rewrite-copy-state', 'rule-colour',
     'rule-copy', 'proof-check', 'proof-relation', 'dirac-verify', 'dirac-linked'],
   build() {
-    const cc = stepProof('Colour change (9.125)', d => {
+    const cc = stepProof('Color change (9.125)', d => {
       const a = inWire(d, 200, 400), h1 = H(d, 200, 330), z = Z(d, 200, 250, 'α', 1, 2), h2 = H(d, 150, 160), h3 = H(d, 250, 160);
       wire(d, a, 0, h1, 0); wire(d, h1, 0, z, 0); wire(d, z, 0, h2, 0); wire(d, z, 1, h3, 0);
     }, [rw('colour', d => all(d, ofType('z-spider')))]);
-    proof('The colour changer is H (9.120)', [
+    proof('The color changer is H (9.120)', [
       { build: column([hg()]) },
       { relation: '≈', note: 'up to the global phase e^{iπ/4} (PQP p. 655) — checked with numbers', build: column([zg('π/2'), xg('π/2'), zg('π/2')]) },
     ]);
@@ -292,8 +292,8 @@ exercises.push({
   features: ['node-z-spider', 'diagram-label', 'rewrite-fuse', 'rule-fuse', 'diagram-rewrite-buttons',
     'proof-goal', 'proof-rule-note', 'proof-check', 'node-white-dot', 'diagram-thick', 'exercise-choice',
     'new:rewrite-measure-phase'],
-  statement: 'PQP Theorem 9.15: two spiders of the same colour joined by a wire fuse into one, and their phases add, '
-    + 'equation (9.19). Corollary 9.16: a connected diagram of phase spiders of one colour is a single phase spider '
+  statement: 'PQP Theorem 9.15: two spiders of the same color joined by a wire fuse into one, and their phases add, '
+    + 'equation (9.19). Corollary 9.16: a connected diagram of phase spiders of one color is a single phase spider '
     + 'carrying the sum of all the phases. The checker gives each symbol (α, β, …) random values.\n\n'
     + '- (a) Prove **α and β fuse**: select the two green spiders and use the **Fuse spiders** rewrite.\n'
     + '- (b) Prove **α, β and −α make β**, one rewrite a step.\n'
@@ -378,9 +378,9 @@ exercises.push({
   summary: '|+i⟩ = Z(π/2) phase state: unbiased for Z and for X, in numbers and in pictures (Def. 9.1, (9.45)).',
   features: ['node-z-spider', 'node-effect', 'node-scalar', 'diagram-label', 'diagram-copy-paste', 'numbers-matrix',
     'numbers-bloch', 'exercise-choice'],
-  statement: 'PQP Definition 9.1: a normalised state is **unbiased** for a basis when measuring it gives every outcome '
+  statement: 'PQP Definition 9.1: a normalized state is **unbiased** for a basis when measuring it gives every outcome '
     + 'with the same probability, 1/D; by Exercise 9.2 that means $|\\langle i|\\psi\\rangle|^2 = 1/D$ for each basis '
-    + 'state $|i\\rangle$. Dropping the normalisation gives a phase state (Def. 9.4). The Y-basis state '
+    + 'state $|i\\rangle$. Dropping the normalization gives a phase state (Def. 9.4). The Y-basis state '
     + '$|{+i}\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + i|1\\rangle)$ is the Z phase state with phase π/2, times 1/√2 '
     + '(PQP (9.45)); the diagram **|+i⟩** has it.\n\n'
     + '- (a) Build **⟨0|+i⟩** and **⟨1|+i⟩**: copy |+i⟩ and put the effect 0 (or 1) on top. No state triangles: use the spider.\n'
@@ -395,14 +395,14 @@ exercises.push({
       question: 'From your three numbers (and ⟨−|+i⟩ = (1−i)/2), for which bases is |+i⟩ unbiased?',
       options: ['Only Z', 'Only X', 'Both Z and X: every probability is 1/2', 'Neither: the amplitudes are complex'],
       answer: 2,
-      explain: '|1/√2|² = |i/√2|² = 1/2 and |(1±i)/2|² = 1/2: no outcome is favoured in either basis (PQP Example 9.44).',
+      explain: '|1/√2|² = |i/√2|² = 1/2 and |(1±i)/2|² = 1/2: no outcome is favored in either basis (PQP Example 9.44).',
       why: ['Work out |⟨+|+i⟩|² too.', 'Work out |⟨0|+i⟩|² too.', null, 'Unbiasedness is about the size of the amplitudes, not their phase.'] },
     { kind: 'choice', id: 'p2', label: '(c) Where the Z phase states live',
       question: 'PQP (9.13): where on the Bloch sphere are the states that are unbiased for Z?',
-      options: ['At the poles', 'On the equator', 'At the centre', 'Anywhere in the northern half'],
+      options: ['At the poles', 'On the equator', 'At the center', 'Anywhere in the northern half'],
       answer: 1,
       explain: 'They are (|0⟩ + e^{iα}|1⟩)/√2: the polar angle is π/2, and α is the longitude.',
-      why: ['The poles are |0⟩ and |1⟩: the most biased states of all.', null, 'The centre is the maximally mixed state, not a pure state.',
+      why: ['The poles are |0⟩ and |1⟩: the most biased states of all.', null, 'The center is the maximally mixed state, not a pure state.',
         'Northern states are more likely to give 0.'] },
   ],
   ungraded: [],
@@ -416,17 +416,17 @@ exercises.push({
 });
 
 exercises.push({
-  title: 'Colour change, and back again',
+  title: 'Color change, and back again',
   level: 1,
   summary: 'H on every leg turns a Z spider into an X spider (9.125); H itself is three phase gates, up to a phase (9.120).',
   features: ['node-hadamard', 'node-z-spider', 'node-x-spider', 'rewrite-colour-change', 'rewrite-hh', 'rewrite-fuse',
     'rule-colour', 'rule-hh', 'proof-goal', 'proof-check', 'dirac-verify', 'diagram-label', 'exercise-choice'],
-  statement: 'PQP’s colour-change rule (9.125), Theorem 9.119: an X spider with phase α is a Z spider with phase α '
-    + 'with a Hadamard on every leg, and it holds for every α (9.132). In the Playground it is the **Colour change** '
+  statement: 'PQP’s color-change rule (9.125), Theorem 9.119: an X spider with phase α is a Z spider with phase α '
+    + 'with a Hadamard on every leg, and it holds for every α (9.132). In the Playground it is the **Color change** '
     + 'rewrite, which works both ways.\n\n'
     + '- (a) Prove **H Z(α) H = X(α)**.\n'
     + '- (b) Prove **Back again**: H X(α) H, then H X(β) H, is Z(α+β). There is more than one route.\n'
-    + '- (c) PQP builds its colour changer from phase gates, (9.120): Z(π/2), then X(π/2), then Z(π/2). In the diagram '
+    + '- (c) PQP builds its color changer from phase gates, (9.120): Z(π/2), then X(π/2), then Z(π/2). In the diagram '
     + '**Three phase gates**, build it (no H box), and verify `e^{i\\pi/4} H` against it in the Dirac editor. '
     + 'Then answer the question below.',
   done: 'Both proofs are solved, the three phase gates are e^{iπ/4} H, and the question is answered.',
@@ -435,7 +435,7 @@ exercises.push({
     { kind: 'goal', proof: 'Back again', label: '(b) Back again: the proof is solved' },
     { kind: 'diagram', doc: 'Three phase gates', equals: 'e^{i\\pi/4} H', nodes: { hadamard: [] }, label: '(c) “Three phase gates” is e^{iπ/4} H, with no H box' },
     { kind: 'choice', id: 'p1', label: '(c) Equal up to what',
-      question: 'Z(π/2) X(π/2) Z(π/2) = e^{iπ/4} H. In which sense are the colour changer and H “the same” (PQP p. 655)?',
+      question: 'Z(π/2) X(π/2) Z(π/2) = e^{iπ/4} H. In which sense are the color changer and H “the same” (PQP p. 655)?',
       options: ['They are equal as linear maps', 'They differ by a global phase, so they are equal as quantum maps (after doubling)',
         'They differ by a sign on |1⟩', 'They agree only on the Z basis'],
       answer: 1,
@@ -462,8 +462,8 @@ exercises.push({
     'rewrite-numbers', 'rule-fuse', 'rule-hopf', 'rule-identity', 'rule-numbers', 'proof-goal', 'proof-check',
     'diagram-rewrite-buttons', 'exercise-choice'],
   statement: 'PQP §9.2.3: the CNOT is a Z spider on the control and an X spider on the target, joined by one wire, '
-    + 'times √2 (Exercise 9.49). PQP Proposition 9.50 shows that the √D-scaled white–grey map is unitary exactly when '
-    + 'the two colours are complementary; for qubits that is CNOT ∘ CNOT = 1.\n\n'
+    + 'times √2 (Exercise 9.49). PQP Proposition 9.50 shows that the √D-scaled white–gray map is unitary exactly when '
+    + 'the two colors are complementary; for qubits that is CNOT ∘ CNOT = 1.\n\n'
     + '- (a) Prove **CNOT ∘ CNOT = 1**, keeping every number: the claim is =, not ≈. Every step can be a one-click '
     + 'rewrite (select pieces, then the rewrite under the diagram).\n'
     + '- (b) Answer the questions below.',
@@ -476,10 +476,10 @@ exercises.push({
         'Measuring in Z twice gives the same answer', 'A CNOT can copy any state', 'Z and X spiders commute'],
       answer: 0,
       explain: 'Encode-then-measure in complementary bases is a delete followed by the uniform distribution (PQP Def. 9.27).',
-      why: [null, 'That is fusion of one colour, not complementarity.', 'No-cloning forbids it; CNOT copies basis states only.',
+      why: [null, 'That is fusion of one color, not complementarity.', 'No-cloning forbids it; CNOT copies basis states only.',
         'They do not: that is why the CNOT is not just a swap of two spiders.'] },
     { kind: 'choice', id: 'p2', label: '(b) Self-inverse',
-      question: 'PQP Lemma 9.48: the white–grey map is self-adjoint. Why does that, with unitarity, make CNOT its own inverse?',
+      question: 'PQP Lemma 9.48: the white–gray map is self-adjoint. Why does that, with unitarity, make CNOT its own inverse?',
       options: ['Because every gate is its own inverse', 'Because CNOT† = CNOT and CNOT† ∘ CNOT = 1, so CNOT ∘ CNOT = 1',
         'Because H ∘ H = 1', 'Because the spiders have no phases'],
       answer: 1,
@@ -500,7 +500,7 @@ exercises.push({
   features: ['node-z-spider', 'node-x-spider', 'rewrite-pi-copy', 'rewrite-fuse', 'rule-picopy', 'rule-fuse',
     'proof-goal', 'proof-check', 'proof-add-step', 'proof-edit-step', 'exercise-choice'],
   statement: 'A NOT gate is the X spider with phase π (one input, one output); a Z gate is the Z spider with phase π. '
-    + 'For qubits π is a basis state of the other colour, up to a number, so it is copied (PQP (9.85), Example 9.79). '
+    + 'For qubits π is a basis state of the other color, up to a number, so it is copied (PQP (9.85), Example 9.79). '
     + 'PQP Example 9.81 uses this to push a NOT gate through a CNOT. The **π-copy** rewrite does the copying: an X(π) '
     + 'next to a Z spider passes through it onto all its other legs.\n\n'
     + '- (a) Prove **X on the control**: an X before the CNOT’s control is an X on both outputs after it. You will need '
@@ -544,7 +544,7 @@ exercises.push({
   features: ['circuit-inputs', 'circuit-place-gates', 'gate-h', 'circuit-control', 'gate-x', 'circuit-measure', 'circuit-qubits',
     'numbers-outcomes', 'numbers-linked', 'mix-editor', 'mix-mode-mix', 'mix-result', 'exercise-choice'],
   statement: 'PQP §9.2.6: in BB84 Aleks encodes each bit in Z or in X at random, and Bob measures in Z or X at '
-    + 'random; when their colours agree Bob gets the bit, when they differ he gets noise, because the bases are '
+    + 'random; when their colors agree Bob gets the bit, when they differ he gets noise, because the bases are '
     + 'complementary. A circuit encodes a bit b in Z by the input |b⟩, and in X by |b⟩ then H; it measures in X by H '
     + 'then measure. With measured outputs the Numbers Editor shows the probabilities of the outcomes.\n\n'
     + '- (a) In **Same basis**, Aleks X-encodes the bit 1 and Bob X-measures. In **Different bases**, Aleks X-encodes 1 '
@@ -619,7 +619,7 @@ exercises.push({
       options: ['The CNOT is not unitary', 'The Z measurement fuses into the CNOT’s Z spider and the X measurement into its X spider, and the two come apart: the measurement is still separable',
         'Measuring in X is impossible on a qubit', 'Bob’s corrections are in the wrong order'],
       answer: 1,
-      explain: 'Same-colour spiders fuse, then the complementarity rule (9.31) disconnects them: the CNOT has done nothing, so nothing gets through to Bob except classically.',
+      explain: 'Same-color spiders fuse, then the complementarity rule (9.31) disconnects them: the CNOT has done nothing, so nothing gets through to Bob except classically.',
       why: ['It is unitary (Prop. 9.50).', null, 'It is H, then a Z measurement.', 'X and Z corrections commute up to a global phase, which the doubled picture ignores.'] },
   ],
   ungraded: [],
@@ -704,11 +704,11 @@ exercises.push({
   checks: [
     { kind: 'goal', proof: 'Graph form', label: '(a) Graph form: the proof is solved' },
     { kind: 'choice', id: 'p1', label: '(b) Local complementation',
-      question: 'Local complementation at v (Def. 9.123) toggles the edges between v’s neighbours. Take the path a — v — b and complement at v. What graph do you get?',
+      question: 'Local complementation at v (Def. 9.123) toggles the edges between v’s neighbors. Take the path a — v — b and complement at v. What graph do you get?',
       options: ['a — v — b again', 'The triangle: a, v and b all joined', 'a — b only', 'v alone, with a and b disconnected'],
       answer: 1,
-      explain: 'a and b are v’s neighbours and are not joined, so the edge a — b is added; the edges to v never change.',
-      why: ['The pair a, b of neighbours gets its edge toggled.', null, 'The edges from v to its neighbours stay.', 'Only edges between neighbours change.'] },
+      explain: 'a and b are v’s neighbors and are not joined, so the edge a — b is added; the edges to v never change.',
+      why: ['The pair a, b of neighbors gets its edge toggled.', null, 'The edges from v to its neighbors stay.', 'Only edges between neighbors change.'] },
     { kind: 'choice', id: 'p2', label: '(b) What completeness buys',
       question: 'PQP Theorem 9.128: the ZX-calculus is complete for Clifford maps. Two Clifford circuits have the same matrix up to a number in the Numbers Editor. What follows?',
       options: ['Nothing: matrices and diagrams are unrelated', 'There is a proof that one diagram equals the other, up to a number, using only the ZX rules',

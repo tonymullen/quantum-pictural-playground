@@ -8,7 +8,7 @@
  * The boundary is the single source of truth for wire order; if it is
  * missing or inconsistent with the open ports, openPorts() order is used.
  *
- * Strategy: every generator becomes a labelled tensor (one axis per port;
+ * Strategy: every generator becomes a labeled tensor (one axis per port;
  * the two ports of a wire share a label). Tensors are merged pairwise,
  * summing over shared labels, in a greedy order that keeps intermediate
  * results small. Cost depends on the widest intermediate, not on the total
@@ -86,7 +86,7 @@ export default function contractIR(graph) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Labelled tensors: { labels: number[], re: Float64Array, im: Float64Array }
+/* Labeled tensors: { labels: number[], re: Float64Array, im: Float64Array }
  * All axes have dimension 2; axis k of an r-axis tensor is bit (r-1-k)
  * of the flat index (axis 0 = most significant). */
 
@@ -141,7 +141,7 @@ function _traceSelfLoops(T) {
   }
 }
 
-/** Merge two labelled tensors, summing over every label they share. */
+/** Merge two labeled tensors, summing over every label they share. */
 function _contractPair(A, B) {
   const ra = A.labels.length, rb = B.labels.length;
   const inB = new Map(B.labels.map((l, i) => [l, i]));
@@ -191,7 +191,7 @@ function _boundaryLabels(graph, final, labelOf) {
   return { outLabels, inLabels };
 }
 
-/** Lay a labelled tensor out as a matrix: rows from outLabels, cols from inLabels. */
+/** Lay a labeled tensor out as a matrix: rows from outLabels, cols from inLabels. */
 function _toMatrix(T, outLabels, inLabels) {
   const r = T.labels.length;
   const pos = new Map(T.labels.map((l, i) => [l, _bitPos(r, i)]));

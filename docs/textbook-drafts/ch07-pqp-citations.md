@@ -53,7 +53,7 @@ so diagrammatic equations were read from the text extraction and from their surr
 | Thm 7.9 | 'observing' is not a quantum process | 397 |
 | (7.13), Lemma 7.10 | no process has, for each pure state, a branch that fires with certainty exactly on that state; proof with the Z and X bases | 397–398 |
 | Exercise* 7.11 | two states are perfectly distinguishable iff orthogonal | 398 |
-| (7.14), (7.15) | Section 6.4.2's realisation of any map by an ONB measurement; teleportation by a demolition Bell measurement | 399 |
+| (7.14), (7.15) | Section 6.4.2's realization of any map by an ONB measurement; teleportation by a demolition Bell measurement | 399 |
 | Def. 7.12 | backaction: the instant transition caused by a demolition measurement on part of a composite system | 401 |
 | §7.2.1 | Bell state, Aleks measures one half, Bob's state becomes the effect Aleks saw; comparison with Bayesian updating of two envelopes (p. 402) | 401–402 |
 | §7.2.2 | gate teleportation: encode Φ as a bipartite state by process–state duality; the error B̂ᵢ is stuck behind Φ and can be corrected if Φ∘B̂ᵢ = β̂ᵢ∘Φ for unitaries β̂ᵢ; basis of MBQC (§12.3) | 403–404 |

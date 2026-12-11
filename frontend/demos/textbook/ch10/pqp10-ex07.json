@@ -563,7 +563,7 @@
      1,
      4
     ],
-    "explain": "A is a doubled unitary, B a measurement and E discard-and-prepare a normalised state: each, discarded, is ⏚. C and D succeed only sometimes: discarding C’s output leaves ⟨0|ρ|0⟩, not tr ρ.",
+    "explain": "A is a doubled unitary, B a measurement and E discard-and-prepare a normalized state: each, discarded, is ⏚. C and D succeed only sometimes: discarding C’s output leaves ⟨0|ρ|0⟩, not tr ρ.",
     "why": [
      null,
      null,
@@ -584,8 +584,8 @@
     "question": "Post-selecting on ⟨0| is a perfectly good cq-map (10.30). Why can it not be a quantum process, one that happens with certainty?",
     "options": [
      "Because it is not linear.",
-     "Because it only happens with probability ⟨0|ρ|0⟩: if it were causal, throwing away its output would always give 1, and with it one could make Bob’s side depend on what Aleks chose, which non-signalling (§10.2.1) forbids.",
-     "Because ⟨0| is not normalised.",
+     "Because it only happens with probability ⟨0|ρ|0⟩: if it were causal, throwing away its output would always give 1, and with it one could make Bob’s side depend on what Aleks chose, which non-signaling (§10.2.1) forbids.",
+     "Because ⟨0| is not normalized.",
      "Because it has no classical output."
     ],
     "answer": 1,
@@ -593,7 +593,7 @@
     "why": [
      "It is linear, like every cq-map.",
      null,
-     "⟨0|0⟩ = 1: it is normalised.",
+     "⟨0|0⟩ = 1: it is normalized.",
      "Doubled unitaries have no classical output, and are causal."
     ]
    }

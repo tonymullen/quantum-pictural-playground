@@ -31,7 +31,7 @@ const diag = z => Tensor.fromRows([[C.ONE, C.ZERO], [C.ZERO, z]]);
 /**
  * Gate descriptors.
  *   label  — short text drawn on the circuit
- *   latex  — Dirac form (a function of the phase LaTeX for parametrised gates)
+ *   latex  — Dirac form (a function of the phase LaTeX for parametrized gates)
  *   zx     — ZX translation: { spider: 'z'|'x', phase } | { h: true } | { y: true }
  *   param  — true if the gate takes a phase parameter (a Phase.parse string);
  *            'angle' if it takes a rotation angle: a multiple of π, a decimal
@@ -92,7 +92,7 @@ export function wireKinds(circ) {
   return { classicalBefore: before, measuredAt };
 }
 
-/** Phase of a parametrised cell (null if symbolic, e.g. "α"). */
+/** Phase of a parametrized cell (null if symbolic, e.g. "α"). */
 export function cellPhase(cell) {
   return Phase.parse(cell.param ?? '');
 }

@@ -19,9 +19,9 @@ PQP ch. 10 is a recap with **no numbered definitions, propositions or exercises*
 - **§10.1 the diagrams**, by layer: circuit, string, doubled, spider and ZX. Each layer has a Playground figure.
 - **§10.2 the processes**:
   - quantum theory as cq-maps (10.30) and causality (10.31);
-  - non-signalling;
+  - non-signaling;
   - decompositions and no-broadcasting (10.32)–(10.37);
-  - the catalogue of classical, quantum and cq examples.
+  - the catalog of classical, quantum and cq examples.
 - **§10.3 the laws**: complementarity, strong complementarity and the ZX-calculus.
 - **§10.4 history**, as a short paragraph.
 
@@ -31,13 +31,13 @@ Left out:
 - the details of §10.4 and its full reference list;
 - the Y-rule presentation of the ZX-calculus (mentioned only);
 - the GHZ / strong-complementarity consequences (10.61)–(10.64) (mentioned only);
-- grey (X) bastard spiders. The Playground has only the white classical spider, so an X measurement is drawn as Ĥ followed by a white dot (see Gaps).
+- gray (X) bastard spiders. The Playground has only the white classical spider, so an X measurement is drawn as Ĥ followed by a white dot (see Gaps).
 
 Demos:
 - `pqp10-tour`: the five layers, the Bell circuit, and the Bell state as a sum;
 - `pqp10-diagrams`: yanking, (10.12), fusion, phases adding, and (10.28);
-- `pqp10-processes`: non-signalling with Φ causal; measuring is causal; half a Bell pair is ½I; the maximally mixed state as a mix (Bloch ball); the teleportation circuit;
-- `pqp10-laws`: complementarity, κ-copy, CNOT twice, π-commute (≈), colour change, strong complementarity (numeric), and an X error spreading through a CNOT.
+- `pqp10-processes`: non-signaling with Φ causal; measuring is causal; half a Bell pair is ½I; the maximally mixed state as a mix (Bloch ball); the teleportation circuit;
+- `pqp10-laws`: complementarity, κ-copy, CNOT twice, π-commute (≈), color change, strong complementarity (numeric), and an X error spreading through a CNOT.
 
 ## 2. Exercises
 
@@ -63,11 +63,11 @@ Levels: 3 × ★, 5 × ★★, 2 × ★★★.
 3. **Match the laws to the demos**: matching proofs in other workbooks cannot be checked, so the five one-step proofs are in the starter itself. A choice question per proof is backed by a `notes` check that the student names the rule.
 4. **Dirac → diagram** uses channels (decoherence, X measurement, measure and prepare, one-time pad) instead of a whole teleportation formula, which is unwieldy in familiar notation. The one-time pad has a "find the simpler diagram" twist.
 5. **Diagram → Dirac**: three formula checks, one of them a circuit with classical control.
-6. **Find the error**: a goal proof whose ends are locked. Its two middle steps are given, D₃ wrong (a colour-mismatched fusion), so the checker shows two red arrows. The student fixes the diagram, not the claim. The build needs `mayFail` for it.
+6. **Find the error**: a goal proof whose ends are locked. Its two middle steps are given, D₃ wrong (a color-mismatched fusion), so the checker shows two red arrows. The student fixes the diagram, not the claim. The build needs `mayFail` for it.
 7. **Causality checks**: a tick-all question driven by the Numbers Editor's causal badge (a `matrix` check cannot read doubled diagrams: Gap), plus one goal proof.
 8. **"Find the no-broadcasting step inside a protocol"** became PQP's own no-broadcasting proof, done as a strict contradiction, with the "inside a protocol" part as a teleportation question. PQP §10.2.2 gives the proof in exactly this form, and it is machine-checkable.
 9. **"Design a protocol for a stated task"** became entanglement swapping: a concrete task with a checkable output (the Bell ρ on qubits 0 and 3). The locality constraint is in the statement but not checked (Gap).
-10. **"Explain one result"** became non-signalling (PQP §10.2.1). The explanation is a choice question backed by three graded pieces: the general proof, two numeric instances, and a counterexample without causality.
+10. **"Explain one result"** became non-signaling (PQP §10.2.1). The explanation is a choice question backed by three graded pieces: the general proof, two numeric instances, and a counterexample without causality.
     - The proof has Φ then Ψ, because a goal proof needs at least one diagram between its ends (`minSteps` cannot be 0). A one-rule claim would have forced a redundant redraw step.
 
 ## 3. Features used
@@ -151,8 +151,8 @@ There are no `new:` ids. The other workspaces (circuits, circuit-analysis, diagr
    - Suggest letting a `goal` check fix the witness's pieces, e.g. `nodes` for D₁ / D₂ as in the `diagram` check, or `stepHas` applying to the whole witness when it has only two steps.
 6. **`goal.minSteps` cannot be 0** (`|| 1` in `_chainStatus`). Wanted by: 10.10(a). One-rule claims need a redundant middle diagram, so the exercise was redesigned with two causal processes.
    - Suggest allowing `minSteps: 0` for a goal whose single step names its rule.
-7. **No grey (X-basis) classical spider.** PQP draws X measurement, encoding and the bastard spiders of (10.18)–(10.20) in both colours. In the Playground only the white (Z) dot exists, so an X measurement is Ĥ then a white dot. Wanted by: 10.4(b), and the §10.2.3.3 text.
-   - Suggest a "basis" option on white dots (Z / X / Y), or a grey dot node type.
+7. **No gray (X-basis) classical spider.** PQP draws X measurement, encoding and the bastard spiders of (10.18)–(10.20) in both colors. In the Playground only the white (Z) dot exists, so an X measurement is Ĥ then a white dot. Wanted by: 10.4(b), and the §10.2.3.3 text.
+   - Suggest a "basis" option on white dots (Z / X / Y), or a gray dot node type.
 8. **No strong-complementarity (bialgebra) rewrite or named rule** (already known). The demo's (10.58) step is non-strict and checked with numbers. A strict ZX version of 10.6 or a GHZ exercise would need it.
 9. **No "causality" rewrite**: "⏚ after a process assumed causal = ⏚" is checked only numerically, under the assumption. The rule notes in 10.7 and 10.10 are free text.
    - Suggest a named `causal` rule in `RuleBook` with a one-click rewrite when the selection is an assumed-causal box followed by discards.
@@ -201,5 +201,5 @@ Until the three cited keys are merged, `book.js` renders them as `[? key]`.
 1. **Bib entries:** should the history paragraph cite the three proposed papers, or only PQP (§10.4 already gives them)? If only PQP, drop the three `cite` tags.
 2. **10.9 locality:** acceptable unchecked for now, or should it wait for a locality check (Gap 4)?
 3. **"Bastard spiders":** PQP's term is used once, in quotation-free paraphrase. Should the book prefer a neutral name ("mixed-leg spiders")?
-4. **Spider numbers:** the Playground's spiders are unnormalised, so complementarity has ½ rather than PQP's 1/D and κ-copy has 1/√2. This is noted in a figure caption and in the dictionary. Should the Playground offer PQP's normalisation as an option?
-5. **Chapter 6–9 cross-references:** the text says "Chapter 6 did it in detail" (non-signalling) and names Chapters 7–8 for white dots. Please confirm these match the chapters as written.
+4. **Spider numbers:** the Playground's spiders are unnormalized, so complementarity has ½ rather than PQP's 1/D and κ-copy has 1/√2. This is noted in a figure caption and in the dictionary. Should the Playground offer PQP's normalization as an option?
+5. **Chapter 6–9 cross-references:** the text says "Chapter 6 did it in detail" (non-signaling) and names Chapters 7–8 for white dots. Please confirm these match the chapters as written.

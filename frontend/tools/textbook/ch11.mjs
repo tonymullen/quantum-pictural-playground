@@ -2,12 +2,12 @@
  * Chapter 11 — Quantum foundations (PQP ch. 11): its demos and exercise starters.
  *
  * Text: textbook/ch11.html. PQP numbers are checked against the authors' PDF
- * (printed pages 714–740). PQP draws its GHZ–Mermin argument with the *grey*
- * spider: the GHZ state is a grey (X) spider, the measurement settings are grey
+ * (printed pages 714–740). PQP draws its GHZ–Mermin argument with the *gray*
+ * spider: the GHZ state is a gray (X) spider, the measurement settings are gray
  * phases (0 for "Z", π/2 for "Y"), and the outcomes are read by white (Z basis)
- * measurement. In the Playground grey is red. The familiar GHZ state
+ * measurement. In the Playground gray is red. The familiar GHZ state
  * (|000⟩ + |111⟩)/√2 measured in X and Y is the same picture with H on every
- * wire (colour change, Chapter 9).
+ * wire (color change, Chapter 9).
  *
  * The refined (local) model of §11.1.3 lives on thin wires: six predetermined
  * values in PQP's order (11.1) z_A, y_A, z_B, y_B, z_C, y_C — here a, p, b, q, c, r —
@@ -239,7 +239,7 @@ exercises.push({
   statement: 'The circuit **GHZ** (H on the top wire, then two CNOTs, on |000⟩) prepares the GHZ state '
     + '$\\tfrac{1}{\\sqrt2}(|000\\rangle + |111\\rangle)$, on which PQP §11.1.2 builds its argument. Chapter 9 drew each CNOT '
     + 'as a green and a red spider.\n\n'
-    + '- (a) In the proof **GHZ is a spider**, simplify the circuit’s diagram to one green spider with three outputs and the number 1/√2. Select pieces and use the rewrites (colour change, fuse, remove identity); each rewrite adds the number it needs.\n'
+    + '- (a) In the proof **GHZ is a spider**, simplify the circuit’s diagram to one green spider with three outputs and the number 1/√2. Select pieces and use the rewrites (color change, fuse, remove identity); each rewrite adds the number it needs.\n'
     + '- (b) Answer the question below.',
   done: 'The proof is solved.',
   checks: [
@@ -353,7 +353,7 @@ exercises.push({
     + 'α, β, γ. Phase 0 is PQP’s Z-measurement and π/2 its Y-measurement (p. 718).\n\n'
     + '- (a) In the proof **The phases fuse**, fuse the three phases into the GHZ spider.\n'
     + '- (b) The diagram **Scenario ZYY** is scenario ZZZ for now. Make it ZYY: type π/2 (as `π/2` or `pi/2`) as the phase of the second and third legs. Verify in the Dirac editor that only odd outcomes occur: '
-    + '$\\tfrac12(|001\\rangle\\langle001| + |010\\rangle\\langle010| + |100\\rangle\\langle100| + |111\\rangle\\langle111|)$ (the doubled GHZ spider is not normalised).\n'
+    + '$\\tfrac12(|001\\rangle\\langle001| + |010\\rangle\\langle010| + |100\\rangle\\langle100| + |111\\rangle\\langle111|)$ (the doubled GHZ spider is not normalized).\n'
     + '- (c) Answer the question below.',
   done: 'The proof is solved, Scenario ZYY gives only odd outcomes, and the question is answered.',
   checks: [
@@ -472,7 +472,7 @@ exercises.push({
   statement: 'PQP §11.1.3. A local model’s state is a probability distribution λ over the six values (11.2). Suppose it '
     + 'agrees with quantum theory:\n\n'
     + '- **H₁**: the four scenarios’ parities, computed from the copied values, are even, odd, odd, odd: |0⟩|1⟩|1⟩|1⟩ (quantum theory predicts these with certainty);\n'
-    + '- **H₂**: λ is normalised: deleting all six values gives the number 1.\n\n'
+    + '- **H₂**: λ is normalized: deleting all six values gives the number 1.\n\n'
     + '- (a) In the proof **Drawing a contradiction**, start from the first line, the state |1⟩ (the overall parity is odd, Exercise 11.3), and reach |0⟩, which the premise says cannot be: write |1⟩ as the overall parity of |0⟩|1⟩|1⟩|1⟩ (with the number 2√2), use H₁ backwards (select the four states, Use H₁ ←), then use Exercise 11.6 (a step checked with numbers, named), and finally H₂.\n'
     + '- (b) Answer the questions below.',
   done: 'The contradiction is reached and both questions are answered.',
@@ -520,7 +520,7 @@ exercises.push({
     'numbers-linked', 'numbers-colour-map', 'numbers-matrix', 'proof-goal', 'rewrite-hopf', 'rule-hopf',
     'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'PQP §11.2.1: in the theory of relations there is only one ONB on a two-element set, yet there are spiders '
-    + 'of two colours. The grey (here red) one relates bit strings with an **even** number of 1s. The Playground computes '
+    + 'of two colors. The gray (here red) one relates bit strings with an **even** number of 1s. The Playground computes '
     + 'only with complex matrices, but going beyond PQP: the phase-free red spider’s matrix has non-negative entries, '
     + 'non-zero exactly where PQP’s relation holds.\n\n'
     + '- (a) In **XOR**, put a red spider with two inputs and one output. Look at its matrix: which entries are non-zero?\n'
