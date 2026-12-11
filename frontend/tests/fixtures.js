@@ -65,6 +65,8 @@ import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundar
 import * as ExactSyn from '../js/core/ExactSynthesis.js';
 import * as Nest from '../js/core/SpiderNest.js';
 import * as SCode from '../js/core/StabiliserCode.js';
+import * as SM from '../js/core/ScratchMath.js';
+import * as MF from '../js/core/MatrixFunctions.js';
 import { palette as currentPalette, setPalette, textOn } from '../js/core/Palette.js';
 import { encoderDiagram } from '../js/editors/CodeEditor/CodeEditor.js';
 
@@ -5123,6 +5125,52 @@ log('\n=== M1z: fixes from the review of PR #11 ===');
   tall._edit(() => { tall.columns = [[{ gate: 'ctrl' }, { gate: 'ctrl' }, { gate: 'X' }], [{ gate: 'measure' }, null, null], [{ gate: 'X' }, null, null]]; });
   tall.controlStyle = 'hbox';
   assert(circuitToIR(tall).diagnostics.some(d => /^Step 3:/.test(d.message || d.text || String(d))), 'After a tall H-box step, a message still names the circuit’s own step (3, not 4)');
+}
+
+log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in Dirac LaTeX; the calculator ===');
+{
+  const ev = t => evalDirac(parseDirac(t));
+  const M = rows => Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
+  const eq = (a, b) => a && b && Tensor.equal(a, b, 1e-9);
+  const I2 = Tensor.identity(2), X = M([[0, 1], [1, 0]]), Y = M([[0, [0, -1]], [[0, 1], 0]]), Z = M([[1, 0], [0, -1]]);
+  assert(eq(ev('\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}'), M([[1, 2], [3, 4]])) && eq(ev('\\begin{bmatrix} i & \\frac{1}{2} \\end{bmatrix}'), M([[[0, 1], 0.5]])),
+    'Matrices: pmatrix and bmatrix, entries any expression');
+  assert(eq(ev('\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}^{-1}'), M([[-2, 1], [1.5, -0.5]])) && eq(ev('H^2'), I2) && eq(ev('X^{-1}'), X)
+    && Math.abs(ev('\\det \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}').get(0, 0)[0] + 2) < 1e-12,
+    'Inverse, powers and the determinant');
+  assert(eq(ev('[X, Y]'), Tensor.scale([0, 2], Z)) && eq(ev('\\{X, Y\\}'), Tensor.zeros(2, 2)) && eq(ev('\\{X, X\\}'), Tensor.scale([2, 0], I2)),
+    'Commutator [X, Y] = 2iZ and anticommutators {X, Y} = 0, {X, X} = 2I');
+  assert(eq(ev('e^{-i \\pi X/2}'), Tensor.scale([0, -1], X)) && eq(ev('e^{i \\pi Z}'), Tensor.scale([-1, 0], I2))
+    && Math.abs(ev('\\cos(\\pi/3)').get(0, 0)[0] - 0.5) < 1e-12,
+    'Matrix exponentials (e^{-iπX/2} = −iX, e^{iπZ} = −I) and cos of a number');
+  let threw = false; try { ev('(|0\\rangle\\langle 0|)^{-1}'); } catch (e) { threw = /no inverse/.test(e.message); }
+  assert(threw, 'A singular matrix has no inverse, and says so');
+  // eigenvalues of any square matrix
+  const evs = m => MF.eigenvalues(m).map(z => z.map(x => +x.toFixed(9)));
+  assert(JSON.stringify(evs(X)) === '[[1,0],[-1,0]]' && JSON.stringify(evs(ev('S'))) === '[[1,0],[0,1]]' && JSON.stringify(evs(ev('T \\otimes Z'))).includes('[0.707106781,0.707106781]'),
+    'Eigenvalues of X, S and T ⊗ Z (complex ones too)');
+  // the calculator
+  const lines = ['A := \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}', '|\\psi\\rangle := \\frac{1}{\\sqrt{2}}(|0\\rangle + i|1\\rangle)', '\\theta := \\pi/4'];
+  const defs = SM.definitionsBefore(lines, 3);
+  assert(SM.runOperation('evaluate', 'H|0\\rangle', defs).line === 'H|0\\rangle = \\frac{1}{\\sqrt{2}}|0\\rangle + \\frac{1}{\\sqrt{2}}|1\\rangle'
+    && SM.runOperation('evaluate', 'H', defs).line === 'H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}',
+    'Scratchpad: H|0⟩ is written as a ket, H as a matrix with its factor 1/√2 taken out');
+  assert(SM.runOperation('det', 'A', defs).line === '\\det A = -1' && /1,\\ -1/.test(SM.runOperation('eigenvalues', 'A', defs).line)
+    && /\(0,\\ 1,\\ 0\)/.test(SM.runOperation('bloch', '|\\psi\\rangle', defs).line),
+    '…definitions carry to the lines below: det A, eigenvalues of A, the Bloch vector of |ψ⟩ = (|0⟩ + i|1⟩)/√2 is (0, 1, 0)');
+  assert(/P\(00\) = \\frac\{1\}\{2\},\\ P\(11\) = \\frac\{1\}\{2\}/.test(SM.runOperation('probabilities', 'CNOT (H \\otimes I)|00\\rangle', defs).line),
+    '…CNOT and iZ are read as physicists write them: a Bell state measures 00 or 11 with probability 1/2');
+  const v = c => SM.checkEquation(c, new SM.Defs()).verdict;
+  assert(v(['XY', 'iZ']) === 'true' && v(['XY', 'Z']) === 'up-to' && v(['HZ', 'X']) === 'false' && v(['HXH', 'Z', 'SXS^\\dagger S^\\dagger S^\\dagger \\cdot i']) !== 'unknown',
+    '…equations: XY = iZ is true, XY = Z is true up to a factor, HZ = X is false');
+  assert(v(['e^{i\\alpha Z}', '\\cos\\alpha I + i\\sin\\alpha Z']) === 'true' && v(['e^{i\\alpha Z}', '\\cos\\alpha I + \\sin\\alpha Z']) === 'false'
+    && v(['U^\\dagger U', 'I']) === 'unknown',
+    '…an identity in α is checked at random values; an undefined operator U must be defined first');
+  assert(JSON.stringify(SM.operationsFor(ev('|0\\rangle')).map(o => o.id)) === JSON.stringify(['evaluate', 'matrix', 'norm', 'normalize', 'probabilities', 'bloch', 'transpose', 'dagger'])
+    && SM.operationsFor(ev('X')).some(o => o.id === 'eigenvalues') && !SM.operationsFor(ev('X')).some(o => o.id === 'bloch'),
+    '…the operations offered fit the value: a qubit ket has a Bloch vector, a matrix has eigenvalues');
+  assert(JSON.stringify([SM.readLine('A := X').kind, SM.readLine('a = b = c').sides, SM.readLine('A \\coloneqq X').kind, SM.readLine('H|0\\rangle').kind]) === JSON.stringify(['def', ['a', 'b', 'c'], 'def', 'expr']),
+    '…a line is a definition (:=), an equation (any number of sides) or an expression');
 }
 
 // === Summary ===

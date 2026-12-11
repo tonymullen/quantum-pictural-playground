@@ -16,6 +16,7 @@ import { GREEK, latexToUnicode } from './LatexSymbols.js';
 import C from './Complex.js';
 import Tensor from './Tensor.js';
 import * as Gates from './KnownGates.js';
+import * as MF from './MatrixFunctions.js';
 
 export class DiracEvalError extends Error {}
 
@@ -183,8 +184,41 @@ function _eval(node) {
       return v && _scalarToTensor(C.sqrt(v));
     }
     case 'exp': {
-      const v = _evalScalar(node.operand, 'exponent');
-      return v && _scalarToTensor(C.scale(Math.exp(v[0]), C.phase(v[1])));
+      const t = _eval(node.operand);
+      if (!t) return null;
+      if (!_isScalar(t)) return _matrixOp(() => MF.expm(t), 'e^{…}');        // e^{-iθX/2}: the matrix exponential
+      const v = t.get(0, 0);
+      return _scalarToTensor(C.scale(Math.exp(v[0]), C.phase(v[1])));
+    }
+    case 'matrix': {
+      const vals = node.rows.map(r => r.map(cell => _evalScalar(cell, 'matrix entry')));
+      return vals.some(r => r.some(v => v === null)) ? null : Tensor.fromRows(vals);
+    }
+    case 'power': {
+      const t = _eval(node.operand);
+      if (!t) return null;
+      if (_isScalar(t)) {
+        const z = t.get(0, 0);
+        if (node.n < 0 && C.isZero(z)) throw new DiracEvalError('Division by zero');
+        let out = C.ONE; for (let k = 0; k < Math.abs(node.n); k++) out = C.mul(out, z);
+        return _scalarToTensor(node.n < 0 ? C.div(C.ONE, out) : out);
+      }
+      return _matrixOp(() => MF.power(t, node.n), node.n < 0 ? 'inverse' : 'power');
+    }
+    case 'det': {
+      const t = _eval(node.operand);
+      return t && _matrixOp(() => _scalarToTensor(MF.det(t)), 'determinant');
+    }
+    case 'func': {
+      const v = _evalScalar(node.operand, `argument of ${node.name}`);
+      return v && _scalarToTensor(_func(node.name, v));
+    }
+    case 'commutator': {
+      const A = _eval(node.a), B = _eval(node.b);
+      if (!A || !B) return null;
+      if (A.rows !== B.rows || A.cols !== B.cols || A.rows !== A.cols)
+        throw new DiracEvalError(`A ${node.anti ? 'n anticommutator' : ' commutator'} needs two square matrices of one size, not ${_shape(A)} and ${_shape(B)}`);
+      return Tensor.add(Tensor.mul(A, B), Tensor.scale(node.anti ? C.ONE : [-1, 0], Tensor.mul(B, A)));
     }
     default: return null;
   }
@@ -250,6 +284,23 @@ function _evalBraket(braLabel, ketLabel) {
   const bra = _evalBra(braLabel), ket = _evalKet(ketLabel);
   if (!bra || !ket) return null;
   return _mul(bra, ket);
+}
+
+/** Run a MatrixFunctions operation, turning its errors into DiracEvalErrors. */
+function _matrixOp(fn, what) {
+  try { return fn(); } catch (e) {
+    throw new DiracEvalError(e.message === 'singular' ? 'This matrix has no inverse (its determinant is 0)' : `The ${what}: ${e.message}`);
+  }
+}
+
+/** cos, sin, tan, ln (log is the natural logarithm too) of a complex number. */
+function _func(name, [a, b]) {
+  const cos = [Math.cos(a) * Math.cosh(b), -Math.sin(a) * Math.sinh(b)], sin = [Math.sin(a) * Math.cosh(b), Math.cos(a) * Math.sinh(b)];
+  if (name === 'cos') return cos;
+  if (name === 'sin') return sin;
+  if (name === 'tan') return C.div(sin, cos);
+  if (a === 0 && b === 0) throw new DiracEvalError('The logarithm of 0 is not defined');
+  return [Math.log(Math.hypot(a, b)), Math.atan2(b, a)];
 }
 
 function _scalarToTensor(value) {
