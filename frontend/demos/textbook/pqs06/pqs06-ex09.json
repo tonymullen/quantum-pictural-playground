@@ -1,0 +1,247 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.9 Teleporting a T gate",
+ "description": "Finish PQS’s magic state injection (3.85): a |T⟩ input, a CNOT, a measurement and a classically controlled S make a T gate (§6.5).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Injection",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "T"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "measure"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Injection · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 520,
+      "label": "π/4",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-5",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 1,
+      "toNodeId": "node-3",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex09",
+  "chapter": "6",
+  "number": "6.9",
+  "title": "Teleporting a T gate",
+  "level": 3,
+  "statement": "PQS shows a cheap way to apply a T gate without applying it to your qubit: use up a magic state $|T\\rangle \\propto |0\\rangle + e^{i\\pi/4}|1\\rangle$ instead (§3.3.1, (3.85)), a small gate teleportation (§6.5).\n\n- (a) The circuit **Injection** has your qubit on q0 and the magic state |T⟩ on q1. A CNOT from q0 to q1 is followed by a measurement of q1, whose outcome is discarded at the end. Add the correction: an S gate on q0, controlled by the measured wire q1, so that the whole circuit is the channel $\\rho \\mapsto T\\rho T^\\dagger$. You may use CNOTs, measurements and S gates, but not a T gate.\n- (b) Answer the question below.",
+  "done": "“Injection” is the channel ρ ↦ TρT†, without a T gate, and the question is answered.",
+  "book": "textbook/pqs06.html#ex-6-9",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Injection",
+    "equals": "\\rho \\mapsto T \\rho T^\\dagger",
+    "only": [
+     "ctrl",
+     "X",
+     "measure",
+     "S"
+    ],
+    "label": "(a) “Injection” is the channel ρ ↦ TρT†, from CNOTs, a measurement and S"
+   },
+   {
+    "kind": "choice",
+    "id": "why",
+    "label": "(b) Why an S fixes it",
+    "question": "Without the correction, outcome 1 leaves T†|ψ⟩ on q0 instead of T|ψ⟩. Why is an S gate the right fix?",
+    "options": [
+     "S T† = T, since T² = S. And S is a Clifford, which is cheap, as it must be for T, a gate in level 3 of the Clifford hierarchy",
+     "S = T, so applying it again gives T",
+     "S cancels the measurement",
+     "Any Clifford gate would do"
+    ],
+    "answer": 0,
+    "explain": "T† = Z(−π/4) and S = Z(π/2), so S T† = Z(π/4) = T. In general a gate teleportation leaves a Pauli error, and the correction is U P U†, which for U in level k is in level k − 1 (PQS §6.5). For T that is a Clifford.",
+    "why": [
+     null,
+     "S = Z(π/2) and T = Z(π/4): S = T², not T.",
+     "A measurement cannot be undone; the S acts on q0.",
+     "It has to turn T† into T, which only S does among these."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

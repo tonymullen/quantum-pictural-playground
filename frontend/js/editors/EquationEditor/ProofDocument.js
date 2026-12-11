@@ -43,6 +43,7 @@ import contractIR from '../../core/ContractIR.js';
 import { samePicture } from '../../core/Picture.js';
 import { ruleById, ruleNamed, strictAllows } from '../../core/RuleBook.js';
 import { verifyOps, deriveEnds, matchesPremise, SUB } from './ProofLogic.js';
+import { parseScalarLabel } from '../../core/ScalarLabel.js';
 
 let _proofId = 0;
 
@@ -451,6 +452,7 @@ export default class ProofDocument {
     for (const st of this.parts.flatMap(p => p.steps))
       for (const n of st.diagram.nodes.values())
         if ((n.isOrientable() || n.type.key === 'scalar') && n.label && !/^[01+\-−]+$/.test(n.label) && !/^[-−]?[\d./√ i()]+$/.test(n.label)
+          && !(n.type.key === 'scalar' && parseScalarLabel(n.label))     // a number, as the checker reads it (1/2·e^(iπ/4), …)
           && !(st.diagram.sumIndices || []).includes(n.label) && !this.forAll.includes(n.label)) out.add(n.label);
     return [...out].sort();
   }

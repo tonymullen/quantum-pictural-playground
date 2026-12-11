@@ -1,0 +1,340 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.1 Clifford states",
+ "description": "Build three Clifford states from |0⋯0⟩ with H, S and CNOT gates only (PQS Exercise 5.2 (c)–(e)).",
+ "summary": {
+  "circuits": 3,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Bell",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-2",
+   "data": {
+    "name": "Other Bell",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-3",
+   "data": {
+    "name": "GHZ",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Bell · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Other Bell · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-2",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "GHZ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-3",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/(2√2)",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.3535533905932737,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Amplitude Viewer",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs05-ex01",
+  "chapter": "5",
+  "number": "5.1",
+  "title": "Clifford states",
+  "level": 1,
+  "statement": "A **Clifford circuit** is made of CNOT, Hadamard and S gates (PQS Definition 5.1.2), and a **Clifford state** is one that a Clifford circuit makes from |0⋯0⟩ (Definition 5.1.3). Each circuit below starts from |0⋯0⟩. Build each state using only H, S and CNOT gates (an X with a control on another wire is a CNOT).\n\n- (a) In **Bell**, make $\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$.\n- (b) In **Other Bell**, make $\\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)$.\n- (c) In **GHZ**, make $\\frac{1}{\\sqrt{2}}(|000\\rangle + |111\\rangle)$.",
+  "done": "All three circuits make their states, with H, S and CNOT gates only.",
+  "book": "textbook/pqs05.html#ex-5-1",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Bell",
+    "equals": "\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)",
+    "only": [
+     "H",
+     "S",
+     "ctrl",
+     "X"
+    ],
+    "label": "(a) “Bell” makes the Bell state, from H, S and CNOTs"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Other Bell",
+    "equals": "\\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)",
+    "only": [
+     "H",
+     "S",
+     "ctrl",
+     "X"
+    ],
+    "label": "(b) “Other Bell” makes (|01⟩ + |10⟩)/√2, from H, S and CNOTs"
+   },
+   {
+    "kind": "diagram",
+    "doc": "GHZ",
+    "equals": "\\frac{1}{\\sqrt{2}}(|000\\rangle + |111\\rangle)",
+    "only": [
+     "H",
+     "S",
+     "ctrl",
+     "X"
+    ],
+    "label": "(c) “GHZ” makes the GHZ state, from H, S and CNOTs"
+   }
+  ],
+  "ungraded": []
+ }
+}

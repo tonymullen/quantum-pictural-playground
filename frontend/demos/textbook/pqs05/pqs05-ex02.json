@@ -1,0 +1,307 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.2 Two Hadamard edges cancel",
+ "description": "Prove that two spiders joined by two Hadamard edges come apart (PQS Lemma 5.1.5), keeping track of the number.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Two Hadamard edges cancel step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "hadamard",
+      "x": 150,
+      "y": 270,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "hadamard",
+      "x": 250,
+      "y": 270,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 180,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-2",
+      "fromPort": 1,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Two Hadamard edges cancel step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-7",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 180,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-11",
+      "typeKey": "scalar",
+      "x": 300,
+      "y": 270,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-9",
+      "fromPort": 0,
+      "toNodeId": "node-10",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-1",
+   "data": {
+    "name": "Two Hadamard edges cancel",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-2",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 4,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-1",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Rule Reference",
+      "state": {
+       "q": "colour"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs05-ex02",
+  "chapter": "5",
+  "number": "5.2",
+  "title": "Two Hadamard edges cancel",
+  "level": 2,
+  "statement": "In a graph-like diagram every wire between spiders carries a Hadamard, a **Hadamard edge** (PQS Definition 5.1.4). Two Hadamard edges between the same two spiders cancel, so there is never a need for more than one (Lemma 5.1.5). PQS ignores the number this introduces; the Playground keeps it.\n\n- (a) In the Proof Editor, the first step is two Z spiders joined by two Hadamard edges, and the last is the two spiders apart, times ½. Fill in the steps between, each one rewrite. You will need a colour change, H·H cancellation and complementarity (disconnect).\n",
+  "done": "The proof is solved: every step checks, and each is one rule.",
+  "book": "textbook/pqs05.html#ex-5-2",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Two Hadamard edges cancel",
+    "label": "(a) The two Hadamard edges are gone: the proof is solved"
+   }
+  ],
+  "ungraded": []
+ }
+}

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-123",
+   "id": "circ-1",
    "data": {
     "name": "S, T and Z(θ)",
     "nQubits": 1,
@@ -48,7 +48,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1197",
+   "id": "doc-1",
    "data": {
     "name": "Two phase spiders",
     "tensorOrder": "big-endian",
@@ -57,7 +57,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-4528",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -68,7 +68,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4529",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
@@ -79,7 +79,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4530",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 260,
       "y": 160,
@@ -92,18 +92,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2958",
-      "fromNodeId": "node-4528",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-4529",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2959",
-      "fromNodeId": "node-4529",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-4530",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -112,16 +112,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1199",
+   "id": "doc-2",
    "data": {
     "name": "Phase spiders fuse (9.19) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-190",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4534",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -132,7 +132,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4535",
+      "id": "node-5",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
@@ -143,7 +143,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4536",
+      "id": "node-6",
       "typeKey": "z-spider",
       "x": 250,
       "y": 160,
@@ -156,18 +156,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2962",
-      "fromNodeId": "node-4534",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-4535",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2963",
-      "fromNodeId": "node-4535",
+      "id": "wire-4",
+      "fromNodeId": "node-5",
       "fromPort": 1,
-      "toNodeId": "node-4536",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -176,16 +176,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1200",
+   "id": "doc-3",
    "data": {
     "name": "Phase spiders fuse (9.19) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-190",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-4537",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -196,7 +196,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4543",
+      "id": "node-8",
       "typeKey": "z-spider",
       "x": 225,
       "y": 210,
@@ -209,10 +209,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2968",
-      "fromNodeId": "node-4537",
+      "id": "wire-5",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-4543",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -221,16 +221,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1204",
+   "id": "doc-4",
    "data": {
     "name": "S, T and Z(θ) · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-123",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-4554",
+      "id": "node-9",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -241,7 +241,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4555",
+      "id": "node-10",
       "typeKey": "z-spider",
       "x": 120,
       "y": 360,
@@ -252,7 +252,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-4556",
+      "id": "node-11",
       "typeKey": "z-spider",
       "x": 120,
       "y": 280,
@@ -265,18 +265,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2976",
-      "fromNodeId": "node-4554",
+      "id": "wire-6",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-4555",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2977",
-      "fromNodeId": "node-4555",
+      "id": "wire-7",
+      "fromNodeId": "node-10",
       "fromPort": 0,
-      "toNodeId": "node-4556",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -285,19 +285,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-190",
+   "id": "proof-1",
    "data": {
     "name": "Phase spiders fuse (9.19)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1199",
+      "diagram": "doc-2",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1200",
+      "diagram": "doc-3",
       "relation": "=",
       "note": "Fuse spiders: the phases add (PQP Thm 9.15)",
       "source": null,
@@ -330,7 +330,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-1197",
+       "docId": "doc-1",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -341,7 +341,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-190",
+       "proofId": "proof-1",
        "selected": 1
       }
      }
@@ -356,14 +356,14 @@
       "type": "leaf",
       "editorType": "Circuit Editor",
       "state": {
-       "docId": "circ-123"
+       "docId": "circ-1"
       }
      },
      {
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-1204",
+       "docId": "doc-4",
        "orientation": "pqp",
        "view": {
         "fitted": true

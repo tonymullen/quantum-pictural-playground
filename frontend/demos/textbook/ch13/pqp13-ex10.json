@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1994",
+   "id": "doc-1",
    "data": {
     "name": "Pieces",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8745",
+      "id": "node-1",
       "typeKey": "state",
       "x": 100,
       "y": 300,
@@ -45,7 +45,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8746",
+      "id": "node-2",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -69,7 +69,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8747",
+      "id": "node-3",
       "typeKey": "morphism",
       "x": 320,
       "y": 280,
@@ -122,7 +122,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1995",
+   "id": "doc-2",
    "data": {
     "name": "Multiply",
     "tensorOrder": "big-endian",
@@ -135,7 +135,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1996",
+   "id": "doc-3",
    "data": {
     "name": "Add",
     "tensorOrder": "big-endian",
@@ -148,16 +148,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1998",
+   "id": "doc-4",
    "data": {
     "name": "Times distributes over plus step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-326",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-8752",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 150,
       "y": 380,
@@ -168,7 +168,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8753",
+      "id": "node-5",
       "typeKey": "identity",
       "x": 250,
       "y": 380,
@@ -179,7 +179,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8754",
+      "id": "node-6",
       "typeKey": "morphism",
       "x": 200,
       "y": 280,
@@ -227,7 +227,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8755",
+      "id": "node-7",
       "typeKey": "z-spider",
       "x": 200,
       "y": 170,
@@ -240,26 +240,26 @@
     ],
     "wires": [
      {
-      "id": "wire-6125",
-      "fromNodeId": "node-8752",
+      "id": "wire-1",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-8754",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6126",
-      "fromNodeId": "node-8753",
+      "id": "wire-2",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-8754",
+      "toNodeId": "node-6",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6127",
-      "fromNodeId": "node-8754",
+      "id": "wire-3",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-8755",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -268,16 +268,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-2000",
+   "id": "doc-5",
    "data": {
     "name": "Times distributes over plus step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-326",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-8761",
+      "id": "node-8",
       "typeKey": "identity",
       "x": 150,
       "y": 380,
@@ -288,7 +288,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8762",
+      "id": "node-9",
       "typeKey": "identity",
       "x": 250,
       "y": 380,
@@ -299,7 +299,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8763",
+      "id": "node-10",
       "typeKey": "z-spider",
       "x": 150,
       "y": 290,
@@ -310,7 +310,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8764",
+      "id": "node-11",
       "typeKey": "z-spider",
       "x": 250,
       "y": 290,
@@ -321,7 +321,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8765",
+      "id": "node-12",
       "typeKey": "morphism",
       "x": 200,
       "y": 170,
@@ -371,34 +371,34 @@
     ],
     "wires": [
      {
-      "id": "wire-6132",
-      "fromNodeId": "node-8761",
+      "id": "wire-4",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-8763",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6133",
-      "fromNodeId": "node-8762",
+      "id": "wire-5",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-8764",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6134",
-      "fromNodeId": "node-8763",
+      "id": "wire-6",
+      "fromNodeId": "node-10",
       "fromPort": 0,
-      "toNodeId": "node-8765",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-6135",
-      "fromNodeId": "node-8764",
+      "id": "wire-7",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-8765",
+      "toNodeId": "node-12",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -407,19 +407,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-326",
+   "id": "proof-1",
    "data": {
     "name": "Times distributes over plus",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1998",
+      "diagram": "doc-4",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-2000",
+      "diagram": "doc-5",
       "relation": "=",
       "note": "",
       "source": null
@@ -456,7 +456,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1994",
+         "docId": "doc-1",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -467,7 +467,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-1994"
+         "docId": "doc-1"
         }
        }
       ]
@@ -476,7 +476,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-326",
+       "proofId": "proof-1",
        "selected": 0
       }
      }
@@ -486,7 +486,7 @@
  },
  "exercise": {
   "id": "pqp13-ex10",
-  "chapter": 13,
+  "chapter": "13",
   "number": "13.10",
   "title": "Spiders multiply, anti-spiders add",
   "level": 3,

@@ -1,0 +1,383 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.7 Two gadgets cancel",
+ "description": "Prove that phase gadgets with opposite phases on the same wires cancel: gadget fusion (gf), then the phase-free gadget comes apart (PQS §7.1.2).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Two gadgets cancel step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 320,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 320,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 220,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "z-spider",
+      "x": 320,
+      "y": 220,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "x-spider",
+      "x": 190,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "z-spider",
+      "x": 190,
+      "y": 420,
+      "label": "π/4",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "x-spider",
+      "x": 250,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 420,
+      "label": "-π/4",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-8",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-7",
+      "fromPort": 1,
+      "toNodeId": "node-6",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-10",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-9",
+      "fromNodeId": "node-9",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-10",
+      "fromNodeId": "node-9",
+      "fromPort": 1,
+      "toNodeId": "node-6",
+      "toPort": 2,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Two gadgets cancel step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-11",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-12",
+      "typeKey": "identity",
+      "x": 320,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-13",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-14",
+      "typeKey": "identity",
+      "x": 320,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-15",
+      "typeKey": "scalar",
+      "x": 420,
+      "y": 310,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-11",
+      "fromNodeId": "node-11",
+      "fromPort": 0,
+      "toNodeId": "node-13",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-12",
+      "fromNodeId": "node-12",
+      "fromPort": 0,
+      "toNodeId": "node-14",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-1",
+   "data": {
+    "name": "Two gadgets cancel",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-2",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 4,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-1",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Rule Reference",
+      "state": {
+       "q": "gadget"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs07-ex07",
+  "chapter": "7",
+  "number": "7.7",
+  "title": "Two gadgets cancel",
+  "level": 2,
+  "statement": "A **phase gadget** is a Z spider with phase α joined to a phase-free X spider, the hub, whose other legs go to the wires (PQS (7.10)). Two gadgets on exactly the same wires fuse into one, and their phases add: this is **gadget fusion** (gf). In the Playground it is one rewrite, under **Graph-like ▾**, when you select the two gadgets’ phase spiders.\n\n- (a) In the Proof Editor, the first step has two gadgets on the same two wires, with phases π/4 and −π/4. The last step is the two wires on their own, times ½ (PQS leaves this number out, but the Playground keeps it). Fill in the steps between. Start with gadget fusion. A gadget with phase 0 then comes apart: its phase spider is a state that copies through the hub, and what is left fuses into the wires.\n",
+  "done": "The proof is solved: every step checks, and each is one rule.",
+  "book": "textbook/pqs07.html#ex-7-7",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Two gadgets cancel",
+    "label": "(a) The gadgets are gone: the proof is solved"
+   }
+  ],
+  "ungraded": []
+ }
+}

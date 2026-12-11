@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1062",
+   "id": "doc-1",
    "data": {
     "name": "A tangle is one spider step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-160",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3887",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 420,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3888",
+      "id": "node-2",
       "typeKey": "dot",
       "x": 200,
       "y": 360,
@@ -52,7 +52,7 @@
       }
      },
      {
-      "id": "node-3889",
+      "id": "node-3",
       "typeKey": "dot",
       "x": 160,
       "y": 260,
@@ -72,7 +72,7 @@
       }
      },
      {
-      "id": "node-3890",
+      "id": "node-4",
       "typeKey": "dot",
       "x": 240,
       "y": 180,
@@ -94,34 +94,34 @@
     ],
     "wires": [
      {
-      "id": "wire-2517",
-      "fromNodeId": "node-3887",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-3888",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2518",
-      "fromNodeId": "node-3888",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-3889",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2519",
-      "fromNodeId": "node-3888",
+      "id": "wire-3",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-3890",
+      "toNodeId": "node-4",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2520",
-      "fromNodeId": "node-3889",
+      "id": "wire-4",
+      "fromNodeId": "node-3",
       "fromPort": 1,
-      "toNodeId": "node-3890",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -130,16 +130,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1064",
+   "id": "doc-2",
    "data": {
     "name": "A tangle is one spider step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-160",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3893",
+      "id": "node-5",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -150,7 +150,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3894",
+      "id": "node-6",
       "typeKey": "dot",
       "x": 200,
       "y": 230,
@@ -172,10 +172,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2522",
-      "fromNodeId": "node-3893",
+      "id": "wire-5",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-3894",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -184,16 +184,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1066",
+   "id": "doc-3",
    "data": {
     "name": "Yanking is spider fusion step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-161",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3898",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 140,
       "y": 340,
@@ -204,7 +204,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3899",
+      "id": "node-8",
       "typeKey": "dot",
       "x": 170,
       "y": 200,
@@ -222,7 +222,7 @@
       }
      },
      {
-      "id": "node-3900",
+      "id": "node-9",
       "typeKey": "dot",
       "x": 230,
       "y": 290,
@@ -242,18 +242,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2525",
-      "fromNodeId": "node-3898",
+      "id": "wire-6",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-3899",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2526",
-      "fromNodeId": "node-3900",
+      "id": "wire-7",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-3899",
+      "toNodeId": "node-8",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -262,16 +262,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1068",
+   "id": "doc-4",
    "data": {
     "name": "Yanking is spider fusion step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-161",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3902",
+      "id": "node-10",
       "typeKey": "identity",
       "x": 200,
       "y": 250,
@@ -287,7 +287,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1069",
+   "id": "doc-5",
    "data": {
     "name": "The spider with no legs",
     "tensorOrder": "big-endian",
@@ -300,19 +300,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-160",
+   "id": "proof-1",
    "data": {
     "name": "A tangle is one spider",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1062",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1064",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -326,19 +326,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-161",
+   "id": "proof-2",
    "data": {
     "name": "Yanking is spider fusion",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1066",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1068",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "",
       "source": null
@@ -365,7 +365,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-160",
+     "proofId": "proof-1",
      "selected": 0
     }
    }
@@ -373,7 +373,7 @@
  },
  "exercise": {
   "id": "pqp08-ex02",
-  "chapter": 8,
+  "chapter": "8",
   "number": "8.2",
   "title": "Spiders fuse",
   "level": 1,

@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-49",
+   "id": "doc-1",
    "data": {
     "name": "2·f and f step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-14",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-139",
+      "id": "node-1",
       "typeKey": "scalar",
       "x": 120,
       "y": 220,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-140",
+      "id": "node-2",
       "typeKey": "identity",
       "x": 220,
       "y": 320,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-141",
+      "id": "node-3",
       "typeKey": "morphism",
       "x": 220,
       "y": 220,
@@ -56,10 +56,10 @@
     ],
     "wires": [
      {
-      "id": "wire-78",
-      "fromNodeId": "node-140",
+      "id": "wire-1",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-141",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -68,16 +68,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-50",
+   "id": "doc-2",
    "data": {
     "name": "2·f and f step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-14",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-142",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 220,
       "y": 320,
@@ -88,7 +88,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-143",
+      "id": "node-5",
       "typeKey": "morphism",
       "x": 220,
       "y": 220,
@@ -101,10 +101,10 @@
     ],
     "wires": [
      {
-      "id": "wire-79",
-      "fromNodeId": "node-142",
+      "id": "wire-2",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-143",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -113,16 +113,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-52",
+   "id": "doc-3",
    "data": {
     "name": "0·f and 0·g step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-15",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-147",
+      "id": "node-6",
       "typeKey": "scalar",
       "x": 120,
       "y": 220,
@@ -133,7 +133,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-148",
+      "id": "node-7",
       "typeKey": "identity",
       "x": 220,
       "y": 320,
@@ -144,7 +144,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-149",
+      "id": "node-8",
       "typeKey": "morphism",
       "x": 220,
       "y": 220,
@@ -157,10 +157,10 @@
     ],
     "wires": [
      {
-      "id": "wire-81",
-      "fromNodeId": "node-148",
+      "id": "wire-3",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-149",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -169,16 +169,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-54",
+   "id": "doc-4",
    "data": {
     "name": "0·f and 0·g step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-15",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-153",
+      "id": "node-9",
       "typeKey": "scalar",
       "x": 120,
       "y": 220,
@@ -189,7 +189,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-154",
+      "id": "node-10",
       "typeKey": "identity",
       "x": 220,
       "y": 320,
@@ -200,7 +200,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-155",
+      "id": "node-11",
       "typeKey": "morphism",
       "x": 220,
       "y": 220,
@@ -213,10 +213,10 @@
     ],
     "wires": [
      {
-      "id": "wire-83",
-      "fromNodeId": "node-154",
+      "id": "wire-4",
+      "fromNodeId": "node-10",
       "fromPort": 0,
-      "toNodeId": "node-155",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -225,19 +225,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-14",
+   "id": "proof-1",
    "data": {
     "name": "2·f and f",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-49",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-50",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -247,19 +247,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-15",
+   "id": "proof-2",
    "data": {
     "name": "0·f and 0·g",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-52",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-54",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "",
       "source": null
@@ -286,7 +286,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-14",
+     "proofId": "proof-1",
      "selected": 1
     }
    }
@@ -294,7 +294,7 @@
  },
  "exercise": {
   "id": "pqp03-ex05",
-  "chapter": 3,
+  "chapter": "3",
   "number": "3.5",
   "title": "Equal up to a number",
   "level": 2,

@@ -122,6 +122,10 @@
   border: 2px solid currentColor;
   flex-shrink: 0;
 }
+.palette-item .swatch.palette-pauli {
+  border-radius: 2px; border-color: #5b7eaa; background: rgba(91,126,170,0.35);
+  font-size: 11px; font-weight: 600; line-height: 14px; text-align: center; font-style: italic;
+}
 /* Selection inspector (in the document bar) */
 .diagram-inspector {
   display: flex;
@@ -273,6 +277,12 @@
   padding: 1px 7px; font-size: 11px; cursor: pointer;
 }
 .diagram-inspector .insp-rules button:hover { background: rgba(204,167,0,0.12); border-color: #cca700; }
+.diagram-inspector .insp-rules .insp-rules-menu { flex: 0 0 auto; width: auto; max-width: max-content; }
+.diagram-inspector .insp-rules .insp-rules-menu {
+  background: transparent; color: #cca700; border: 1px solid #806a00; border-radius: 3px;
+  padding: 0 4px; font-size: 11px; cursor: pointer;
+}
+.diagram-inspector .insp-rules .insp-rules-menu option { color: var(--text-primary, #ddd); background: var(--bg-panel, #222); }
 
 /* Naming documents in place (InlineRename) */
 .rename-btn { font-size: 12px; }

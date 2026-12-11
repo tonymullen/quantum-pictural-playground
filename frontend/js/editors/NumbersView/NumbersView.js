@@ -23,12 +23,12 @@
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, sumNote } from '../Subject.js';
-import { densityOf, pureVector, basisLabels } from '../../core/DensityMatrix.js';
+import { densityOf, pureVector, basisLabels, choiOf } from '../../core/DensityMatrix.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
-import { matrixKinds, rank, singularValues, schmidtCoefficients } from '../../core/LinAlg.js';
+import { matrixKinds, rank, singularValues, schmidtCoefficients, hermitianEigenvalues } from '../../core/LinAlg.js';
 import { exportButton } from '../../export/ExportHub.js';
 import { matrixSource } from '../../export/Sources.js';
 
@@ -260,6 +260,7 @@ export default class NumbersView {
       const causal = isCausal(T, kinds);
       this._badge(causal ? 'causal: discarding the output = discarding the input' : 'not causal (discarding its output ≠ discarding its input)');
       this._matrix('As a doubled matrix', T, pairLabels(kinds.out), pairLabels(kinds.in), 'each quantum wire is a pair (conjugate, plain) — PQP’s f̂ = f̄ ⊗ f');
+      this._choi(T, kinds);
       return;
     }
     // A state: its density operator (classical wires on the diagonal)
@@ -288,6 +289,25 @@ export default class NumbersView {
   }
 
   /* ---------------- Drawing ---------------- */
+
+  /**
+   * The Choi matrix Λ = Σᵢⱼ |i⟩⟨j| ⊗ Φ(|i⟩⟨j|), with what it says at a glance:
+   * Φ is completely positive exactly when Λ ≥ 0, and its rank is the fewest
+   * Kraus operators Φ can be written with.
+   */
+  _choi(T, kinds) {
+    const L = choiOf(T, kinds);
+    const eig = hermitianEigenvalues(L);
+    const cp = eig && eig.every(x => x > -1e-9);
+    this._badge(cp ? 'completely positive: its Choi matrix Λ ≥ 0'
+      : eig ? 'not completely positive: its Choi matrix has a negative eigenvalue'
+        : 'not completely positive: its Choi matrix is not self-adjoint');
+    const r = rank(L);
+    if (cp) this._badge(r === 1 ? 'Choi rank 1: one Kraus operator (a pure map, doubled)' : `Choi rank ${r}: at least ${r} Kraus operators`);
+    const labels = choiLabels(kinds);
+    this._matrix('Choi matrix Λ', L, labels, labels.map(bra),
+      'Λ = Σᵢⱼ |i⟩⟨j| ⊗ Φ(|i⟩⟨j|): rows and columns are input ⊗ output — in PQP’s picture, the process with its input bent round a doubled cup');
+  }
 
   _note(text) { const p = document.createElement('div'); p.className = 'numbers-note'; p.textContent = text; this.bodyEl.appendChild(p); }
   _head(text, side) {
@@ -361,7 +381,7 @@ export default class NumbersView {
       { className: 'mini', text: '⤓', title: `Export this ${M.cols === 1 ? 'vector' : 'matrix'} — PNG, JPEG, PDF, LaTeX (opens Export Options)` });
     s.append(t, sw, ex, d); this.bodyEl.appendChild(s);
     // the symbol the hover tip names an entry with: ⟨0|M|1⟩, ⟨0|ψ⟩, ⟨0|ρ|1⟩
-    this._entrySym = /ρ/.test(title) ? 'ρ' : /ψ/.test(title) ? 'ψ' : 'M';
+    this._entrySym = /Λ/.test(title) ? 'Λ' : /ρ/.test(title) ? 'ρ' : /ψ/.test(title) ? 'ψ' : 'M';
     if (numbers) this._numbers(M, rowLabels, colLabels); else this._heatmap(M, rowLabels, colLabels);
   }
 
@@ -603,6 +623,12 @@ const pairLabels = kinds => {
   let labels = [''];
   for (const k of kinds) labels = labels.flatMap(l => (k === 'q' ? ['00', '01', '10', '11'].map(p => l + (l ? ' ' : '') + p) : ['0', '1'].map(b => l + (l ? ' ' : '') + b)));
   return labels.map(l => l || '·');
+};
+
+/** The Choi matrix's basis: input bits, then output bits, |i r⟩ (a space between them). */
+const choiLabels = kinds => {
+  const bits = n => Array.from({ length: 1 << n }, (_, k) => (n ? k.toString(2).padStart(n, '0') : ''));
+  return bits(kinds.in.length).flatMap(i => bits(kinds.out.length).map(r => `|${[i, r].filter(Boolean).join(' ')}⟩`));
 };
 
 /** The usual view of the Bloch ball: z up, x toward the viewer (a little to the left), y to the right. */

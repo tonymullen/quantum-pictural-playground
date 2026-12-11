@@ -1,0 +1,376 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.6 Measuring a stabiliser safely",
+ "description": "Why measuring ZZZZ with one ancilla is not fault-tolerant, and what a cat state fixes (PQS §12.3.3, (12.58)–(12.60), Exercise 12.17).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Naive ZZZZ measurement",
+    "nQubits": 5,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open",
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      null,
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      null,
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Naive ZZZZ measurement · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "x-spider",
+      "x": 560,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "x-spider",
+      "x": 560,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "x-spider",
+      "x": 560,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "x-spider",
+      "x": 560,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "z-spider",
+      "x": 450,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "x-spider",
+      "x": 560,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "scalar",
+      "x": 670,
+      "y": 520,
+      "label": "2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         2.8284271247461907,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 1,
+      "toNodeId": "node-3",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-4",
+      "fromPort": 1,
+      "toNodeId": "node-5",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-6",
+      "fromPort": 1,
+      "toNodeId": "node-7",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-8",
+      "fromPort": 1,
+      "toNodeId": "node-9",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-1"
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs12-ex06",
+  "chapter": "12",
+  "number": "12.6",
+  "title": "Measuring a stabiliser safely",
+  "level": 1,
+  "statement": "The naive way to measure Z ⊗ Z ⊗ Z ⊗ Z prepares one ancilla in |0⟩, applies a CNOT from each data qubit onto it, and measures it (PQS (12.58)). The circuit beside the Exercise Area does this for four data qubits q0–q3 and the ancilla q4.",
+  "done": "All three questions are answered.",
+  "book": "textbook/pqs12.html#ex-12-6",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "spread",
+    "label": "(a) What goes wrong",
+    "question": "Which single fault on the ancilla can put errors on more than one data qubit?",
+    "options": [
+     "A Z error on the ancilla between the CNOTs",
+     "An X error on the ancilla between the CNOTs",
+     "An X error on the ancilla just before it is measured",
+     "None: a single fault never spreads"
+    ],
+    "answer": 0,
+    "explain": "A Z on the target of a CNOT is copied onto its control, so a Z on the ancilla after the second CNOT comes out as Z errors on the data qubits of the remaining CNOTs. It does not change the outcome either, so nobody notices.",
+    "why": [
+     null,
+     "An X on the ancilla only flips the outcome, a wrong syndrome bit. It cannot reach the data qubits.",
+     "That flips the outcome, but touches no data qubit.",
+     "Try a Z error on the ancilla: CNOTs copy Z from target to control."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "cat",
+    "label": "(b) The cat state",
+    "question": "Shor’s measurement (12.59) uses a cat state, |+⟩⊗⁴ + |−⟩⊗⁴, with one CNOT from each data qubit to its own ancilla. What does it fix?",
+    "options": [
+     "A single Z on an ancilla now reaches at most one data qubit",
+     "The outcome can no longer be flipped by an X error",
+     "It no longer needs repeating",
+     "It needs no ancilla qubits at all"
+    ],
+    "answer": 0,
+    "explain": "Each ancilla touches one data qubit, so a Z on it can only reach that one. X errors still flip the outcome, so the measurement is repeated and the majority taken, and the cat state itself must be checked as it is made.",
+    "why": [
+     null,
+     "X errors on the ancillas still flip the XOR of the outcomes; that is why PQS repeats it d times.",
+     "Because X errors can still flip the outcome, it is repeated and the majority taken.",
+     "It uses four ancillas, one for each data qubit."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "small",
+    "label": "(c) Exercise 12.17",
+    "question": "For which weights do the naive circuits already keep every single fault to at most one data error (PQS Exercise 12.17)?",
+    "options": [
+     "Weights 2 and 3",
+     "Weight 2 only",
+     "Weights up to 4",
+     "Every weight"
+    ],
+    "answer": 0,
+    "explain": "With three CNOTs, a Z on the ancilla reaches at most the two data qubits after it, and a ZZ on two of the three is the stabiliser ZZZ times a single Z. With two CNOTs it reaches one. So weight 4 is the smallest that needs a cat state.",
+    "why": [
+     null,
+     "A weight-3 measurement also works: two data errors from the ancilla are a stabiliser times one error.",
+     "At weight 4 a Z between the second and third CNOT gives two data errors that are not a stabiliser times one.",
+     "The point of the cat state is that large weights need it."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

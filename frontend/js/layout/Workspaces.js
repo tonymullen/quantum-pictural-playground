@@ -61,6 +61,13 @@ export const WORKSPACES = [
       col(0.55, leaf('Mix & Superpose Editor', { docId: id(d.sum) }), leaf('Circuit Editor', { docId: id(d.sumCircuit || d.circuit) })),
       col(0.6, leaf('Numbers Editor', { docId: id(d.sum), stateView: 'density' }), leaf('Amplitude Viewer', { docId: id(d.sum) }))),
   },
+  {
+    id: 'compilation', name: 'Compilation', icon: '⚙',
+    description: 'A circuit, the Optimiser beside it, and its Boolean and stabiliser readings below (Picturing Quantum Software)',
+    build: d => col(0.5,
+      row(0.55, leaf('Circuit Editor', { docId: id(d.circuit) }), leaf('Optimiser', { docId: id(d.circuit) })),
+      row(0.5, leaf('Boolean View', { docId: id(d.circuit) }), leaf('Stabiliser View', { docId: id(d.circuit) }))),
+  },
 ];
 
 export const workspaceById = wid => WORKSPACES.find(w => w.id === wid) || null;

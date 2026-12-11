@@ -16,6 +16,14 @@
  *   ⏚ into a spider      ⏚ on a leg of a quantum spider (a thick Z spider) or a white dot: one white
  *                        dot, without that leg — a bastard spider               (PQP (8.70), Thm 8.72)
  *   ⏚ as a sum           ⏚ = Σᵢ doubled ⟨i| over a basis, and back              (PQP (6.37))
+ *   strong complementarity  a phase-free Z and X spider joined by one wire: a complete
+ *                        bipartite graph of X and Z spiders, one for each of their other legs
+ *                                                     (PQP Thm 9.70, (9.74); PQS (sc), §3.2.4)
+ *   Euler decomposition  H = Z(π/2) X(π/2) Z(π/2) up to a number, and back   (PQP (9.120); PQS (eu), §3.2.5)
+ *   graph-like (menu)    remove by local complementation / pivoting, fuse and walk phase gadgets (PQS ch. 5, 7)
+ *   H-boxes (menu)       fuse through a Hadamard (10.24), one leg ↔ Z spider (10.20), ↔ Hadamard (10.11),
+ *                        ZH bialgebra (10.29), double wire and Z(π) (10.34), |1⟩ (10.25) and |0⟩ (10.30),
+ *                        graphical Fourier transform into phase gadgets and back (PQS Theorem 10.2.2)
  *
  * Every rewrite is checked with the proof checker before it is kept, so a
  * rule can only ever give an equal diagram. Scalars are exact where they can
@@ -141,6 +149,215 @@ function bypass(doc, n) {
   if (wo) connect(doc, id, 0, doc.nodes.get(wo.toNodeId), wo.toPort);
   return id;
 }
+
+/* ---------------- Graph-like diagrams (PQS ch. 5, 7) ---------------- */
+
+const isZ = n => n && n.type === NODE_TYPES.Z_SPIDER && !n.thick;
+const isHEdge = n => n && n.type === NODE_TYPES.HADAMARD && !n.thick && n.inputs === 1 && n.outputs === 1;
+/** The far end of a wire leg of an H node: the node on its other side. */
+const acrossH = (doc, h, from) => {
+  for (const w of doc.wires) {
+    if (w.toNodeId === h.id && w.fromNodeId !== from.id) return doc.nodes.get(w.fromNodeId);
+    if (w.fromNodeId === h.id && w.toNodeId !== from.id) return doc.nodes.get(w.toNodeId);
+  }
+  return null;
+};
+/**
+ * A Z spider's neighbours in the graph, when every leg of it is a Hadamard edge to
+ * another (thin) Z spider, each neighbour reached once: [{ nb, h }]. Otherwise null
+ * (it has a boundary or another kind of leg: not an internal spider of a graph-like diagram).
+ */
+function hNeighbours(doc, s) {
+  const out = [];
+  for (const l of legs(doc, s)) {
+    if (!isHEdge(l.other)) return null;
+    const nb = acrossH(doc, l.other, s);
+    if (!isZ(nb) || nb === s || out.some(o => o.nb === nb)) return null;
+    out.push({ nb, h: l.other });
+  }
+  return out.length === s.inputs + s.outputs ? out : null;
+}
+/** The Hadamard edges between two spiders, and whether a plain wire joins them too. */
+function edgesBetween(doc, a, b) {
+  const hs = legs(doc, a).filter(l => isHEdge(l.other) && acrossH(doc, l.other, a) === b).map(l => l.other);
+  return { hs: [...new Set(hs)], plain: wireBetween(doc, a, b).length > 0 };
+}
+/** Every pair in `nodes` joined by at most one Hadamard edge and no plain wire (a simple graph there). */
+function simpleAmong(doc, nodes) {
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const e = edgesBetween(doc, nodes[i], nodes[j]);
+    if (e.plain || e.hs.length > 1) return false;
+  }
+  return true;
+}
+/** Remove a Hadamard edge: the H node, its two wires, and the legs they were on. */
+function removeHEdge(doc, h) {
+  const ends = doc.wires.filter(w => w.fromNodeId === h.id || w.toNodeId === h.id);
+  for (const w of ends) {
+    const s = doc.nodes.get(w.fromNodeId === h.id ? w.toNodeId : w.fromNodeId);
+    const dir = w.fromNodeId === h.id ? 'in' : 'out', port = w.fromNodeId === h.id ? w.toPort : w.fromPort;
+    if (s && s.isSpider()) doc.removeLeg(s, dir, port); else drop(doc, [w]);
+  }
+  doc.nodes.delete(h.id);
+}
+/** Add a Hadamard edge between two spiders: from the lower one's new output to the upper one's new input. */
+function addHEdge(doc, a, b) {
+  const [lo, hi] = a.y > b.y || (a.y === b.y && a.x < b.x) ? [a, b] : [b, a];
+  lo.outputs++; hi.inputs++;
+  if (lo.legThick && lo.legThick.out) lo.legThick.out.push(false);
+  if (hi.legThick && hi.legThick.in) hi.legThick.in.push(false);
+  const h = add(doc, NODE_TYPES.HADAMARD, (lo.x + hi.x) / 2 + 14, (lo.y + hi.y) / 2);
+  connect(doc, lo, lo.outputs - 1, h, 0); connect(doc, h, 0, hi, hi.inputs - 1);
+  return h;
+}
+/** Complement the edge between two spiders. */
+function toggleHEdge(doc, a, b) {
+  const { hs } = edgesBetween(doc, a, b);
+  if (hs.length) removeHEdge(doc, hs[0]); else addHEdge(doc, a, b);
+}
+/** A constant phase: its multiple of π/2 (0–3), or null for anything else. */
+const quarterOf = n => { const p = phaseOf(n.label); if (!p || Object.keys(p.symbols).length) return null; const c = p.constant.mod2(); const k = c.num * 2 / c.den; return Number.isInteger(k) ? k : null; };
+const addToPhase = (n, ph) => { n.label = labelOf(addPhases(phaseOf(n.label) || { constant: Phase.ZERO, symbols: {} }, { constant: ph, symbols: {} })); };
+/**
+ * A phase gadget's leaf (PQS (7.10)): a thin Z spider with a single leg, wired to a
+ * phase-free X hub whose other legs are plain wires to Z spiders. → { leaf, hub, on: Set of spiders } | null
+ */
+function gadgetOf(doc, leaf) {
+  if (!isZ(leaf) || leaf.inputs + leaf.outputs !== 1) return null;
+  const [l] = legs(doc, leaf);
+  const hub = l && l.other;
+  if (!hub || hub.type !== NODE_TYPES.X_SPIDER || hub.thick || !isZeroPhase(phaseOf(hub.label))) return null;
+  const rest = legs(doc, hub).filter(x => x.other !== leaf);
+  if (rest.length !== hub.inputs + hub.outputs - 1 || !rest.length) return null;
+  const on = new Set(rest.map(x => x.other));
+  if (on.size !== rest.length || ![...on].every(isZ)) return null;
+  return { leaf, hub, on };
+}
+
+/**
+ * A complete bipartite graph in place of two nodes joined by one wire `link` (strong complementarity and
+ * its ZH counterpart): a new node of type aType for each of a's other legs and one of type bType for each
+ * of b's, every new aType node joined to every new bType node by a plain wire.
+ */
+function bipartiteFrom(doc, z, x, link, aType, bType) {
+      // every leg of a spider but `link`, wired or open, in port order
+      const others = n => {
+        const out = [];
+        for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
+          const w = doc.wireOnPort(n.id, dir, i);
+          if (w === link) continue;
+          const other = w ? doc.nodes.get(dir === 'in' ? w.fromNodeId : w.toNodeId) : null;
+          out.push({ dir, w, other, otherPort: w ? (dir === 'in' ? w.fromPort : w.toPort) : null, at: n.port(dir, i) });
+        }
+        return out;
+      };
+      const zl = others(z), xl = others(x);
+      const zFirst = link.fromNodeId === z.id;              // the link runs z → x: the new X spiders feed the new Z spiders
+      // each new layer spread across the line from z to x, so the bipartite graph is drawn as a grid
+      const dx = x.x - z.x, dy = x.y - z.y, len = Math.hypot(dx, dy) || 1, px = -dy / len, py = dx / len;
+      const make = (type, leg, at, k, i, nBip, bipIn) => {
+        const legIn = leg.dir === 'in' ? 1 : 0, legOut = leg.dir === 'out' ? 1 : 0, off = (i - (k - 1) / 2) * 48;
+        return add(doc, type, at.x + px * off, at.y + py * off, { thick: !!z.thick, label: '',
+          inputs: legIn + (bipIn ? nBip : 0), outputs: legOut + (bipIn ? 0 : nBip) });
+      };
+      const xs = zl.map((leg, i) => make(aType, leg, z, zl.length, i, xl.length, !zFirst));
+      const zs = xl.map((leg, j) => make(bType, leg, x, xl.length, j, zl.length, zFirst));
+      drop(doc, [link, ...zl.map(l => l.w), ...xl.map(l => l.w)].filter(Boolean));
+      doc.nodes.delete(z.id); doc.nodes.delete(x.id);
+      const reattach = (n, leg) => {
+        if (!leg.w) {   // an open leg: a wire piece where it was keeps the diagram's boundary in its order
+          const id = add(doc, NODE_TYPES.IDENTITY, leg.at.x, leg.at.y + (leg.dir === 'in' ? 20 : -20), { thick: !!z.thick });
+          if (leg.dir === 'in') connect(doc, id, 0, n, 0); else connect(doc, n, 0, id, 0);
+          return;
+        }
+        if (leg.dir === 'in') connect(doc, leg.other, leg.otherPort, n, 0); else connect(doc, n, 0, leg.other, leg.otherPort);
+      };
+      zl.forEach((leg, i) => reattach(xs[i], leg));
+      xl.forEach((leg, j) => reattach(zs[j], leg));
+      // the bipartite wires: port 0 is a spider's own leg (in its direction), the rest come after it
+      xs.forEach((a, i) => zs.forEach((b, j) => {
+        const aLeg = zl[i].dir, bLeg = xl[j].dir;
+        if (zFirst) connect(doc, a, (aLeg === 'out' ? 1 : 0) + j, b, (bLeg === 'in' ? 1 : 0) + i);
+        else connect(doc, b, (bLeg === 'out' ? 1 : 0) + i, a, (aLeg === 'in' ? 1 : 0) + j);
+      }));
+  return { nodes: [...xs, ...zs] };
+}
+
+/* ---------------- H-boxes (PQS §10.2) ---------------- */
+
+const isHBox = n => n && n.type === NODE_TYPES.H_BOX && !n.thick;
+/** An H-box's phase ('' is π, PQS (10.10)). */
+const hPhaseOf = n => phaseOf((n.label || '').trim() || 'π');
+const isPhaseFreeH = n => isHBox(n) && isPiPhase(hPhaseOf(n));
+/** A phase back to an H-box label: π is written as nothing. */
+const hLabelOf = ph => (isPiPhase(ph) ? '' : labelOf(ph) || '0');
+/** A one-legged spider of a type and phase test (a state or effect drawn as a spider). */
+const oneLegged = (n, type, test) => n && n.type === type && !n.thick && n.inputs + n.outputs === 1 && test(phaseOf(n.label));
+/** A Hadamard edge between two nodes: a Hadamard box, or a phase-free H-box with one input and one output. */
+const isHEdgeLike = n => n && !n.thick && n.inputs === 1 && n.outputs === 1 && (n.type === NODE_TYPES.HADAMARD || isPhaseFreeH(n));
+/** Does the diagram use H-boxes at all? (rules into H-boxes are offered only then) */
+const usesHBoxes = doc => [...doc.nodes.values()].some(isHBox);
+
+/**
+ * Every leg of the nodes `ns` (wired or open), except the wires in `skip`, with where it goes:
+ * [{ dir, w, other, otherPort, at, from }]. A wire between two of the nodes is skipped too.
+ */
+function outerLegs(doc, ns, skip = new Set()) {
+  const ids = new Set(ns.map(n => n.id)), out = [];
+  for (const n of ns) for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
+    const w = doc.wireOnPort(n.id, dir, i);
+    if (w && (skip.has(w) || ids.has(dir === 'in' ? w.fromNodeId : w.toNodeId))) continue;
+    const other = w ? doc.nodes.get(dir === 'in' ? w.fromNodeId : w.toNodeId) : null;
+    out.push({ dir, w, other, otherPort: w ? (dir === 'in' ? w.fromPort : w.toPort) : null, at: n.port(dir, i), from: n });
+  }
+  return out;
+}
+/** Wire a leg (from outerLegs) onto port `port` of n; an open leg gets a wire piece, keeping the boundary. */
+function reattachLeg(doc, n, leg, port) {
+  if (!leg.w) {
+    const id = add(doc, NODE_TYPES.IDENTITY, leg.at.x, leg.at.y + (leg.dir === 'in' ? 20 : -20), { thick: false });
+    if (leg.dir === 'in') connect(doc, id, 0, n, port); else connect(doc, n, port, id, 0);
+    return;
+  }
+  if (leg.dir === 'in') connect(doc, leg.other, leg.otherPort, n, port); else connect(doc, n, port, leg.other, leg.otherPort);
+}
+/** Remove nodes and every wire touching them. */
+function removeNodes(doc, ns) {
+  const ids = new Set(ns.map(n => n.id));
+  doc.wires = doc.wires.filter(w => !ids.has(w.fromNodeId) && !ids.has(w.toNodeId));
+  for (const id of ids) doc.nodes.delete(id);
+}
+/** One new node in place of `ns`, carrying their outer legs (inputs then outputs, left to right). */
+function mergeInto(doc, ns, type, props, skip) {
+  const ls = outerLegs(doc, ns, skip);
+  const ins = ls.filter(l => l.dir === 'in').sort((a, b) => a.at.x - b.at.x), outs = ls.filter(l => l.dir === 'out').sort((a, b) => a.at.x - b.at.x);
+  const cx = ns.reduce((t, n) => t + n.x, 0) / ns.length, cy = ns.reduce((t, n) => t + n.y, 0) / ns.length;
+  removeNodes(doc, ns);
+  const m = add(doc, type, cx, cy, { label: '', ...props, inputs: ins.length, outputs: outs.length });
+  ins.forEach((l, i) => reattachLeg(doc, m, l, i));
+  outs.forEach((l, i) => reattachLeg(doc, m, l, i));
+  return m;
+}
+/** Put a one-legged spider (a state or an effect) on the end of a leg (from outerLegs) instead of what was there. */
+function capLeg(doc, leg, type, label) {
+  const at = leg.w ? (leg.dir === 'in' ? leg.other.port('out', leg.otherPort) : leg.other.port('in', leg.otherPort)) : leg.at;
+  // the leg's far end gets the new spider: an effect if the leg went up from it (into an input), else a state
+  if (!leg.w) {
+    // an open leg of the removed node: the boundary there is now a spider on a wire piece
+    const n = add(doc, type, leg.at.x, leg.at.y + (leg.dir === 'in' ? 24 : -24), { label, inputs: leg.dir === 'in' ? 1 : 0, outputs: leg.dir === 'in' ? 0 : 1 });
+    const id = add(doc, NODE_TYPES.IDENTITY, leg.at.x, leg.at.y + (leg.dir === 'in' ? 50 : -50));
+    if (leg.dir === 'in') connect(doc, id, 0, n, 0); else connect(doc, n, 0, id, 0);
+    return n;
+  }
+  const upward = leg.dir === 'in';     // the removed node's input: the far end feeds it, so the far end now feeds an effect
+  const n = add(doc, type, (at.x + leg.at.x) / 2, (at.y + leg.at.y) / 2, { label, inputs: upward ? 1 : 0, outputs: upward ? 0 : 1 });
+  if (upward) connect(doc, leg.other, leg.otherPort, n, 0); else connect(doc, n, 0, leg.other, leg.otherPort);
+  return n;
+}
+const scalePhase = (ph, num, den) => ({
+  constant: new Phase(ph.constant.num * num, ph.constant.den * den),
+  symbols: Object.fromEntries(Object.entries(ph.symbols).map(([k, r]) => { const g = gcd(r.num * num, r.den * den); return [k, { num: r.num * num / g, den: r.den * den / g }]; })),
+});
 
 /* ---------------- The rules ---------------- */
 
@@ -443,6 +660,9 @@ const RULES = [
     apply(doc, { s, k }) {
       const link = wireBetween(doc, s, k)[0];
       const added = [];
+      // its open legs, found before any wire is dropped (a dropped wire would leave its leg looking open)
+      const open = [];
+      for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? s.inputs : s.outputs); i++) if (!doc.wireOnPort(s.id, dir, i)) open.push({ dir, i });
       for (const l of legs(doc, s)) {
         if (l.w === link) continue;
         drop(doc, [l.w]);
@@ -454,8 +674,7 @@ const RULES = [
         added.push(c);
       }
       // open legs of s get a copy each, too
-      for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? s.inputs : s.outputs); i++) {
-        if (doc.wireOnPort(s.id, dir, i)) continue;
+      for (const { dir, i } of open) {
         const p = s.port(dir, i);
         added.push(add(doc, copyType(k, dir), p.x, p.y + (dir === 'out' ? -30 : 30), { label: k.label, thick: !!k.thick, inputs: dir === 'out' ? 0 : 1, outputs: dir === 'out' ? 1 : 0 }));
       }
@@ -535,6 +754,67 @@ const RULES = [
     },
   },
   {
+    // PQP Thm 9.70, (9.74) (PQS (sc)): phase-free spiders of the two colours, joined by one wire, are a
+    // complete bipartite graph: an X spider for each of the Z spider's other legs, a Z spider for each of the
+    // X spider's, every new X joined to every new Z. It holds up to a non-zero number (the check adds it).
+    id: 'bialgebra', name: 'Strong complementarity (bialgebra)', ref: 'a Z and an X spider joined by one wire become a complete bipartite graph of X and Z spiders (PQP Thm 9.70, (9.74))',
+    match(doc, sel) {
+      if (sel.length >= 3) return bipartiteOf(doc, sel);       // and back: a complete bipartite graph into two spiders
+      if (sel.length !== 2) return null;
+      const [a, b] = sel;
+      if (!isSpider(a) || !isSpider(b) || a.type === b.type || !!a.thick !== !!b.thick) return null;
+      if (!isZeroPhase(phaseOf(a.label)) || !isZeroPhase(phaseOf(b.label))) return null;
+      const between = wireBetween(doc, a, b);
+      if (between.length !== 1) return null;
+      const z = a.type === NODE_TYPES.Z_SPIDER ? a : b, x = z === a ? b : a;
+      return { z, x, link: between[0] };
+    },
+    apply(doc, ctx) {
+      if (ctx.back) return bipartiteBack(doc, ctx);
+      return bipartiteFrom(doc, ctx.z, ctx.x, ctx.link, NODE_TYPES.X_SPIDER, NODE_TYPES.Z_SPIDER);
+    },
+  },
+  {
+    // PQP (9.120), PQS (eu): the Hadamard is Z(π/2) X(π/2) Z(π/2), up to a number; and back
+    id: 'euler', name: 'Euler decomposition of H', ref: 'H = Z(π/2) X(π/2) Z(π/2) up to a number (PQP (9.120)); and three such spiders back into H',
+    match(doc, sel) {
+      if (sel.length === 1 && sel[0].type === NODE_TYPES.HADAMARD && sel[0].inputs === 1 && sel[0].outputs === 1) return { h: sel[0] };
+      if (sel.length !== 3) return null;
+      // three spiders in a row, each one wire in and one out, phase π/2, colours alternating
+      const half = n => isSpider(n) && n.inputs === 1 && n.outputs === 1 && phaseOf(n.label) && !Object.keys(phaseOf(n.label).symbols).length
+        && phaseOf(n.label).constant.mod2().equals(new Phase(1, 2));
+      if (!sel.every(half)) return null;
+      const next = n => { const w = doc.wireOnPort(n.id, 'out', 0); return w ? doc.nodes.get(w.toNodeId) : null; };
+      const first = sel.find(n => !sel.includes((() => { const w = doc.wireOnPort(n.id, 'in', 0); return w ? doc.nodes.get(w.fromNodeId) : null; })()));
+      if (!first) return null;
+      const chain = [first, next(first)]; chain.push(chain[1] && next(chain[1]));
+      if (!chain.every(n => n && sel.includes(n)) || new Set(chain).size !== 3) return null;
+      if (chain[0].type !== chain[2].type || chain[0].type === chain[1].type || !!chain[0].thick !== !!chain[1].thick || !!chain[1].thick !== !!chain[2].thick) return null;
+      return { chain };
+    },
+    apply(doc, { h, chain }) {
+      if (h) {
+        const wi = doc.wireOnPort(h.id, 'in', 0), wo = doc.wireOnPort(h.id, 'out', 0);
+        drop(doc, [wi, wo].filter(Boolean));
+        doc.nodes.delete(h.id);
+        const s = [NODE_TYPES.Z_SPIDER, NODE_TYPES.X_SPIDER, NODE_TYPES.Z_SPIDER]
+          .map((t, k) => add(doc, t, h.x, h.y + 24 - 24 * k, { label: 'π/2', thick: !!h.thick, inputs: 1, outputs: 1 }));
+        connect(doc, s[0], 0, s[1], 0); connect(doc, s[1], 0, s[2], 0);
+        if (wi) connect(doc, doc.nodes.get(wi.fromNodeId), wi.fromPort, s[0], 0);
+        if (wo) connect(doc, s[2], 0, doc.nodes.get(wo.toNodeId), wo.toPort);
+        return { nodes: s };
+      }
+      const [a, b, c] = chain;
+      const wi = doc.wireOnPort(a.id, 'in', 0), wo = doc.wireOnPort(c.id, 'out', 0);
+      drop(doc, [wi, wo, doc.wireOnPort(a.id, 'out', 0), doc.wireOnPort(b.id, 'out', 0)].filter(Boolean));
+      for (const n of chain) doc.nodes.delete(n.id);
+      const hh = add(doc, NODE_TYPES.HADAMARD, b.x, b.y, { thick: !!b.thick });
+      if (wi) connect(doc, doc.nodes.get(wi.fromNodeId), wi.fromPort, hh, 0);
+      if (wo) connect(doc, hh, 0, doc.nodes.get(wo.toNodeId), wo.toPort);
+      return { nodes: [hh] };
+    },
+  },
+  {
     id: 'hopf', name: 'Disconnect (complementarity)', ref: 'complementarity: two wires between a Z and an X spider disconnect (PQP (9.30))',
     match(doc, sel) {
       if (sel.length !== 2) return null;
@@ -548,7 +828,438 @@ const RULES = [
       return { nodes: [a, b] };
     },
   },
+  {
+    // PQS Lemma 5.2.9 (5.10): an internal ±π/2 spider goes, its neighbourhood is complemented, its neighbours get ∓π/2
+    id: 'lc-remove', group: 'graph', name: 'Remove by local complementation (5.10)',
+    ref: 'an internal Z spider with phase ±π/2, joined by Hadamard edges: remove it, complement the edges among its neighbours, and give each neighbour ∓π/2 (PQS Lemma 5.2.9; up to a number, Remark 5.2.10)',
+    match(doc, sel) {
+      if (sel.length !== 1 || !isZ(sel[0])) return null;
+      const u = sel[0], q = quarterOf(u);
+      if (q !== 1 && q !== 3) return null;
+      const nbs = hNeighbours(doc, u);
+      if (!nbs || !nbs.length || !simpleAmong(doc, nbs.map(o => o.nb))) return null;
+      return { u, nbs: nbs.map(o => o.nb), sign: q === 1 ? 1 : -1 };
+    },
+    apply(doc, { u, nbs, sign }) {
+      for (const h of hNeighbours(doc, u).map(o => o.h)) removeHEdge(doc, h);
+      doc.nodes.delete(u.id);
+      for (let i = 0; i < nbs.length; i++) for (let j = i + 1; j < nbs.length; j++) toggleHEdge(doc, nbs[i], nbs[j]);
+      for (const n of nbs) addToPhase(n, new Phase(-sign, 2));
+      return { nodes: nbs };
+    },
+  },
+  {
+    // PQS Lemma 5.2.11: two joined internal spiders with phases 0 or π go; the three neighbour sets are complemented
+    // against each other, and pick up phases (Duncan, Kissinger, Perdrix and van de Wetering 2020, Lemma 5.3)
+    id: 'pivot-remove', group: 'graph', name: 'Remove by pivoting (Lemma 5.2.11)',
+    ref: 'two internal Z spiders with phases 0 or π, joined by a Hadamard edge: remove both, complement the edges between their other neighbours (only u’s, only v’s, both), and give them kπ, jπ and (j+k+1)π (PQS Lemma 5.2.11; up to a number)',
+    match(doc, sel) {
+      if (sel.length !== 2 || !sel.every(isZ)) return null;
+      const [u, v] = sel, ju = quarterOf(u), jv = quarterOf(v);
+      if ((ju !== 0 && ju !== 2) || (jv !== 0 && jv !== 2)) return null;
+      const nu = hNeighbours(doc, u), nv = hNeighbours(doc, v);
+      if (!nu || !nv || !nu.some(o => o.nb === v)) return null;
+      const Nu = nu.map(o => o.nb).filter(n => n !== v), Nv = nv.map(o => o.nb).filter(n => n !== u);
+      const W = Nu.filter(n => Nv.includes(n)), U = Nu.filter(n => !W.includes(n)), V = Nv.filter(n => !W.includes(n));
+      if (!simpleAmong(doc, [...U, ...V, ...W])) return null;
+      return { u, v, U, V, W, j: ju / 2, k: jv / 2 };
+    },
+    apply(doc, { u, v, U, V, W, j, k }) {
+      for (const s of [u, v]) { for (const h of (hNeighbours(doc, s) || []).map(o => o.h)) if (doc.nodes.has(h.id)) removeHEdge(doc, h); }
+      doc.nodes.delete(u.id); doc.nodes.delete(v.id);
+      for (const [A, B] of [[U, V], [U, W], [V, W]]) for (const a of A) for (const b of B) toggleHEdge(doc, a, b);
+      for (const n of U) if (k) addToPhase(n, Phase.PI);
+      for (const n of V) if (j) addToPhase(n, Phase.PI);
+      for (const n of W) if ((j + k + 1) % 2) addToPhase(n, Phase.PI);
+      return { nodes: [...U, ...V, ...W] };
+    },
+  },
+  {
+    // PQS (gf), §7.1.2: two phase gadgets on the same set of qubits fuse, and their phases add
+    id: 'gadget-fuse', group: 'graph', name: 'Fuse phase gadgets (gf)',
+    ref: 'two phase gadgets (a Z phase on a phase-free X hub) joined to the same spiders fuse into one, and their phases add (PQS (gf), §7.1.2)',
+    match(doc, sel) {
+      if (sel.length !== 2) return null;
+      const [a, b] = sel.map(n => gadgetOf(doc, n));
+      if (!a || !b || a.hub === b.hub || a.on.size !== b.on.size || ![...a.on].every(n => b.on.has(n))) return null;
+      return { a, b };
+    },
+    apply(doc, { a, b }) {
+      a.leaf.label = labelOf(addPhases(phaseOf(a.leaf.label), phaseOf(b.leaf.label)));
+      doc.removeWires(doc.wires.filter(w => w.fromNodeId === b.hub.id || w.toNodeId === b.hub.id));
+      doc.nodes.delete(b.hub.id); doc.nodes.delete(b.leaf.id);
+      return { nodes: [a.leaf, a.hub] };
+    },
+  },
+  {
+    // PQS (7.14)–(7.16), §7.1.2: a phase gadget walks through a CNOT. Past the control (a Z spider) nothing
+    // changes (7.14); past the target (an X spider) it gains a leg on the control (7.15), or loses the one it had (7.16)
+    id: 'gadget-walk', group: 'graph', name: 'Walk a phase gadget through a CNOT (7.14)–(7.16)',
+    ref: 'a phase gadget on a spider beside one end of a CNOT moves to its other side: past the control it is unchanged (PQS (7.14)); past the target it gains a leg on the control (7.15), or loses it if it had one (7.16)',
+    match(doc, sel) {
+      if (sel.length !== 2 && sel.length !== 3) return null;
+      const gs = sel.map(n => gadgetOf(doc, n)).filter(Boolean);
+      if (gs.length !== 1) return null;
+      const g = gs[0], rest = sel.filter(n => n !== g.leaf);
+      const plain = (a, b) => wireBetween(doc, a, b).length === 1;
+      const three = n => isSpider(n) && !n.thick && isZeroPhase(phaseOf(n.label)) && n.inputs + n.outputs === 3 && legs(doc, n).length >= 2;
+      for (const s of rest) {
+        if (!three(s)) continue;
+        // the gadget's spider beside s: a phase-free Z with three legs (the hub, s, one more)
+        const as = [...g.on].filter(a => a !== s && plain(a, s) && three(a) && a.type === NODE_TYPES.Z_SPIDER && plain(a, g.hub));
+        if (as.length !== 1) continue;
+        const a = as[0];
+        // the CNOT's other end: a neighbour of s of the other colour, joined by one wire (named in the selection if two could be)
+        const ls = legs(doc, s).filter(l => l.other !== a);
+        const partners = ls.map(l => l.other).filter(o => o && o !== g.hub && isSpider(o) && !o.thick && o.type !== s.type && plain(o, s));
+        const named = rest.filter(n => n !== s);
+        const p = named.length ? (partners.includes(named[0]) ? named[0] : null) : partners.length === 1 ? partners[0] : null;
+        if (!p) continue;
+        const cont = ls.find(l => l.other !== p) || null;      // the leg of s that a moves onto (its wire, or none if open)
+        return { g, a, s, p, cont, target: s.type === NODE_TYPES.X_SPIDER };
+      }
+      return null;
+    },
+    apply(doc, { g, a, s, p, target }) {
+      // a and s trade their outer legs: a's leg off the wire goes to s, and s's leg beyond goes to a
+      const move = (w, from, to) => {
+        const dir = w.toNodeId === from.id ? 'in' : 'out', port = dir === 'in' ? w.toPort : w.fromPort;
+        const k = dir === 'in' ? to.inputs++ : to.outputs++;
+        if (dir === 'in') { w.toNodeId = to.id; w.toPort = k; } else { w.fromNodeId = to.id; w.fromPort = k; }
+        doc.removePort(from, dir, port);
+      };
+      const addOpen = (n, dir) => { if (dir === 'in') n.inputs++; else n.outputs++; };
+      const dropOpen = (n, dir) => { const c = dir === 'in' ? n.inputs : n.outputs; for (let i = c - 1; i >= 0; i--) if (!doc.wireOnPort(n.id, dir, i)) { doc.removePort(n, dir, i); return; } };
+      const openDir = n => { for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) if (!doc.wireOnPort(n.id, dir, i)) return dir; return null; };
+      const aOut = legs(doc, a).find(l => l.other !== g.hub && l.other !== s);
+      const sOut = legs(doc, s).find(l => l.other !== a && l.other !== p);
+      const aOpen = aOut ? null : openDir(a), sOpen = sOut ? null : openDir(s);
+      if (aOut) move(aOut.w, a, s); else { dropOpen(a, aOpen); addOpen(s, aOpen); }
+      if (sOut) move(sOut.w, s, a); else { dropOpen(s, sOpen); addOpen(a, sOpen); }
+      [a.x, a.y, s.x, s.y] = [s.x, s.y, a.x, a.y];
+      if (target) {
+        const ws = wireBetween(doc, g.hub, p);
+        if (ws.length) doc.removeWires([ws[0]]);
+        else {
+          const [lo, hi] = g.hub.y > p.y ? [g.hub, p] : [p, g.hub];
+          lo.outputs++; hi.inputs++;
+          connect(doc, lo, lo.outputs - 1, hi, hi.inputs - 1);
+        }
+      }
+      return { nodes: [g.leaf, g.hub, a, s, p] };
+    },
+  },
+  {
+    // PQS (10.24): two H-boxes joined through a Hadamard fuse, if one of them is phase-free; the other's phase is kept
+    id: 'hbox-fuse', group: 'hbox', name: 'Fuse H-boxes (10.24)',
+    ref: 'two H-boxes joined by a Hadamard edge are one H-box, if one of them is phase-free (PQS (10.24))',
+    match(doc, sel) {
+      const hs = sel.filter(isHBox);
+      if (hs.length !== 2 && !(hs.length === 3 && sel.length === 3)) return null;
+      // which two are the ends (the third, if selected, is the Hadamard edge between them)
+      for (const [a, b] of [[hs[0], hs[1]], [hs[0], hs[2]], [hs[1], hs[2]]]) {
+        if (!a || !b) continue;
+        if (sel.some(n => n !== a && n !== b && !isHEdgeLike(n))) continue;
+        if (wireBetween(doc, a, b).length) continue;
+        const cs = legs(doc, a).map(l => l.other).filter(o => isHEdgeLike(o) && o !== b && wireBetween(doc, o, b).length === 1 && wireBetween(doc, o, a).length === 1);
+        const c = [...new Set(cs)];
+        if (c.length !== 1) continue;
+        if (!isPhaseFreeH(a) && !isPhaseFreeH(b)) continue;
+        return { a, b, c: c[0] };
+      }
+      return null;
+    },
+    apply(doc, { a, b, c }) {
+      const label = isPhaseFreeH(a) ? b.label : a.label;
+      const m = mergeInto(doc, [a, b, c], NODE_TYPES.H_BOX, { label: (label || '').trim() && !isPiPhase(phaseOf(label)) ? label : '' });
+      return { nodes: [m] };
+    },
+  },
+  {
+    // PQS (10.20): an H-box with one leg is a Z spider with one leg, the same phase (and a number); and back
+    id: 'hbox-spider', group: 'hbox', name: 'One-legged H-box ↔ Z spider (10.20)',
+    ref: 'an H-box with one leg and phase α is 1/√2 times a Z spider with one leg and phase α (PQS (10.20))',
+    match(doc, sel) {
+      if (sel.length !== 1) return null;
+      const [n] = sel;
+      if (isHBox(n) && n.inputs + n.outputs === 1 && hPhaseOf(n)) return { n, toZ: true };
+      if (n.type === NODE_TYPES.Z_SPIDER && !n.thick && n.inputs + n.outputs === 1 && phaseOf(n.label) && usesHBoxes(doc)) return { n, toZ: false };
+      return null;
+    },
+    apply(doc, { n, toZ }) {
+      const ph = toZ ? hPhaseOf(n) : phaseOf(n.label);
+      const m = mergeInto(doc, [n], toZ ? NODE_TYPES.Z_SPIDER : NODE_TYPES.H_BOX, { label: toZ ? labelOf(ph) : hLabelOf(ph) });
+      return { nodes: [m] };
+    },
+  },
+  {
+    // PQS (10.11): a phase-free H-box with one input and one output is the Hadamard; and back
+    id: 'hbox-had', group: 'hbox', name: 'H-box ↔ Hadamard (10.11)',
+    ref: 'a phase-free H-box with two legs is the Hadamard gate (PQS (10.11))',
+    match(doc, sel) {
+      if (sel.length !== 1) return null;
+      const [n] = sel;
+      if (isPhaseFreeH(n) && n.inputs === 1 && n.outputs === 1) return { n, toH: true };
+      if (n.type === NODE_TYPES.HADAMARD && !n.thick && usesHBoxes(doc)) return { n, toH: false };
+      return null;
+    },
+    apply(doc, { n, toH }) {
+      const m = mergeInto(doc, [n], toH ? NODE_TYPES.HADAMARD : NODE_TYPES.H_BOX, { label: '' });
+      return { nodes: [m] };
+    },
+  },
+  {
+    // PQS (10.29): a phase-free H-box and a phase-free X spider joined by one wire are a complete bipartite
+    // graph: a Z spider for each of the H-box's other legs and a phase-free H-box for each of the X spider's
+    id: 'zh-bialgebra', group: 'hbox', name: 'ZH bialgebra (10.29)',
+    ref: 'a phase-free H-box and a phase-free X spider joined by one wire become a complete bipartite graph of Z spiders and H-boxes (PQS (10.29))',
+    match(doc, sel) {
+      if (sel.length !== 2) return null;
+      const h = sel.find(isPhaseFreeH), x = sel.find(n => n.type === NODE_TYPES.X_SPIDER && !n.thick && isZeroPhase(phaseOf(n.label)));
+      if (!h || !x) return null;
+      const between = wireBetween(doc, h, x);
+      return between.length === 1 ? { h, x, link: between[0] } : null;
+    },
+    apply(doc, { h, x, link }) {
+      return bipartiteFrom(doc, h, x, link, NODE_TYPES.Z_SPIDER, NODE_TYPES.H_BOX);
+    },
+  },
+  {
+    // PQS (10.34), first: a Z spider joined to an H-box by two (or more) wires — AND of a copied value is the value
+    id: 'hbox-double', group: 'hbox', name: 'Two wires from a Z spider into an H-box are one (10.34)',
+    ref: 'a Z spider joined to an H-box by several wires is joined by one (PQS (10.34): copying a value and taking the AND gives the value back)',
+    match(doc, sel) {
+      if (sel.length !== 2) return null;
+      const h = sel.find(isHBox), z = sel.find(n => n.type === NODE_TYPES.Z_SPIDER && !n.thick);
+      if (!h || !z) return null;
+      const ws = wireBetween(doc, h, z);
+      return ws.length >= 2 ? { h, z, ws } : null;
+    },
+    apply(doc, { h, z, ws }) {
+      // drop all but the first wire, and the legs they were on (highest ports first, so the others keep their numbers)
+      const ends = ws.slice(1).flatMap(w => [{ n: doc.nodes.get(w.fromNodeId), dir: 'out', port: w.fromPort }, { n: doc.nodes.get(w.toNodeId), dir: 'in', port: w.toPort }]);
+      drop(doc, ws.slice(1));
+      ends.sort((p, q) => q.port - p.port).forEach(e => doc.removePort(e.n, e.dir, e.port));
+      return { nodes: [h, z] };
+    },
+  },
+  {
+    // PQS (10.34), second: a phase-free H-box with a Z(π) on one leg is X(π) on each other leg — ⟨1| after AND is ⟨1…1|
+    id: 'hbox-pi', group: 'hbox', name: 'Z(π) on an H-box: X(π) on its other legs (10.34)',
+    ref: 'a phase-free H-box with a one-legged Z(π) on a leg is a one-legged X(π) on each of its other legs (PQS (10.34), (10.35))',
+    match(doc, sel) {
+      if (sel.length !== 2) return null;
+      const h = sel.find(isPhaseFreeH), p = sel.find(n => oneLegged(n, NODE_TYPES.Z_SPIDER, isPiPhase));
+      if (!h || !p || wireBetween(doc, h, p).length !== 1) return null;
+      return { h, p };
+    },
+    apply(doc, { h, p }) {
+      const ls = outerLegs(doc, [h, p]);
+      removeNodes(doc, [h, p]);
+      return { nodes: ls.map(l => capLeg(doc, l, NODE_TYPES.X_SPIDER, 'π')) };
+    },
+  },
+  {
+    // PQS (10.25): an H-box absorbs |1⟩ (a one-legged X(π)): that leg goes, the phase stays
+    id: 'hbox-one', group: 'hbox', name: 'H-box absorbs |1⟩ (10.25)',
+    ref: 'a one-legged X(π) (that is |1⟩, up to a number) on a leg of an H-box is absorbed: the leg goes (PQS (10.25))',
+    match(doc, sel) {
+      if (sel.length !== 2) return null;
+      const h = sel.find(isHBox), x = sel.find(n => oneLegged(n, NODE_TYPES.X_SPIDER, isPiPhase));
+      if (!h || !x || wireBetween(doc, h, x).length !== 1) return null;
+      return { h, x };
+    },
+    apply(doc, { h, x }) {
+      const m = mergeInto(doc, [h, x], NODE_TYPES.H_BOX, { label: h.label });
+      return { nodes: [m] };
+    },
+  },
+  {
+    // PQS (10.30): |0⟩ (a one-legged phase-free X spider) on a leg of an H-box explodes it: a one-legged Z on each other leg
+    id: 'hbox-zero', group: 'hbox', name: '|0⟩ into an H-box: Z on its other legs (10.30)',
+    ref: 'a one-legged phase-free X spider (|0⟩, up to a number) on a leg of an H-box is a one-legged Z spider on each of its other legs (PQS (10.30))',
+    match(doc, sel) {
+      if (sel.length !== 2) return null;
+      const h = sel.find(isHBox), x = sel.find(n => oneLegged(n, NODE_TYPES.X_SPIDER, isZeroPhase));
+      if (!h || !x || wireBetween(doc, h, x).length !== 1 || !hPhaseOf(h)) return null;
+      return { h, x };
+    },
+    apply(doc, { h, x }) {
+      const ls = outerLegs(doc, [h, x]);
+      removeNodes(doc, [h, x]);
+      return { nodes: ls.map(l => capLeg(doc, l, NODE_TYPES.Z_SPIDER, '')) };
+    },
+  },
+  {
+    // up to 4 legs: with 5 the 26 gadgets are more than the proof checker can contract
+    // PQS Theorem 10.2.2: an H-box with n legs and phase α is n Z spiders and a phase gadget on every non-empty
+    // subset of them, of size d, with phase (−1)^(d−1) α/2^(n−1) (a gadget on one spider is just its phase)
+    id: 'hbox-fourier', group: 'hbox', name: 'Graphical Fourier transform (Thm 10.2.2)',
+    ref: 'an H-box with n legs and phase α is n Z spiders with a phase gadget on every non-empty subset of size d, phase (−1)^(d−1) α/2^(n−1) (PQS Theorem 10.2.2)',
+    match(doc, sel) {
+      if (sel.length !== 1 || !isHBox(sel[0])) return null;
+      const h = sel[0], n = h.inputs + h.outputs;
+      return n >= 1 && n <= 4 && hPhaseOf(h) ? { h } : null;
+    },
+    apply(doc, { h }) {
+      const alpha = hPhaseOf(h), ls = outerLegs(doc, [h]), n = ls.length, cx = h.x, cy = h.y;
+      removeNodes(doc, [h]);
+      const unit = scalePhase(alpha, 1, 1 << (n - 1));
+      // one Z spider per leg, in a row; each keeps its leg (port 0) and gets one more leg per gadget it is in
+      const zs = ls.map((l, i) => {
+        const z = add(doc, NODE_TYPES.Z_SPIDER, cx + (i - (n - 1) / 2) * 60, cy, { label: '', inputs: l.dir === 'in' ? 1 : 0, outputs: l.dir === 'out' ? 1 : 0 });
+        reattachLeg(doc, z, l, 0);
+        return z;
+      });
+      const made = [...zs];
+      const G = (1 << n) - 1 - n;   // the gadgets (sets of two or more), in one row below the spiders, each leaf under its hub
+      let g = 0;
+      for (let mask = 1; mask < (1 << n); mask++) {
+        const members = zs.filter((_, i) => mask & (1 << i)), d = members.length;
+        const ph = d % 2 ? unit : negPhase(unit);
+        if (d === 1) { const z = members[0]; z.label = labelOf(addPhases(phaseOf(z.label) || { constant: Phase.ZERO, symbols: {} }, ph)); continue; }
+        // a phase gadget (PQS (7.10)): an X hub on the members, with a one-legged Z leaf carrying the phase
+        const hub = add(doc, NODE_TYPES.X_SPIDER, cx + (g++ - (G - 1) / 2) * 48, cy + 90, { label: '', inputs: 1, outputs: d });
+        const leaf = add(doc, NODE_TYPES.Z_SPIDER, hub.x, hub.y + 55, { label: labelOf(ph), inputs: 0, outputs: 1 });
+        connect(doc, leaf, 0, hub, 0);
+        members.forEach((z, j) => { z.inputs++; connect(doc, hub, j, z, z.inputs - 1); });
+        made.push(hub, leaf);
+      }
+      return { nodes: made };
+    },
+  },
+  {
+    // PQS Theorem 10.2.2 read backwards: n Z spiders with phase u each and a phase gadget on every subset of two or
+    // more of them, of size d, with phase (−1)^(d−1) u, are an H-box with phase 2^(n−1) u on their other legs
+    id: 'hbox-fourier-back', group: 'hbox', name: 'Graphical Fourier transform, back to an H-box (Thm 10.2.2)',
+    ref: 'n Z spiders of phase u, with a phase gadget of phase (−1)^(d−1) u on every subset of size d ≥ 2, are an H-box with phase 2^(n−1) u (PQS Theorem 10.2.2, backwards)',
+    match(doc, sel) { return fourierBackOf(doc, sel); },
+    apply(doc, ctx) { return fourierBack(doc, ctx); },
+  },
 ];
+
+/**
+ * The selection as the right-hand side of PQS Theorem 10.2.2: its Z spiders (the members), and phase gadgets
+ * (a hub and a leaf, both selected) on subsets of them. Gadgets on the same subset add up, and a gadget on one
+ * member adds to its phase. Every subset must end up with phase (−1)^(d−1) u for one u ≠ 0, and each member’s
+ * other legs must leave the selection. → { members, gadgets, u, n } | null
+ */
+function fourierBackOf(doc, sel) {
+  const ids = new Set(sel.map(x => x.id));
+  const gadgets = sel.map(x => gadgetOf(doc, x)).filter(g => g && ids.has(g.hub.id));
+  const parts = new Set(gadgets.flatMap(g => [g.leaf.id, g.hub.id]));
+  const members = sel.filter(x => !parts.has(x.id));
+  const n = members.length;
+  if (n < 2 || n > 4 || !gadgets.length || !members.every(isZ)) return null;
+  if (new Set(gadgets.map(g => g.hub.id)).size !== gadgets.length) return null;   // one leaf per hub
+  const index = new Map(members.map((m, i) => [m.id, i]));
+  const zero = { constant: Phase.ZERO, symbols: {} };
+  const total = new Map();                                                       // subset mask → its phase
+  for (const m of members) {
+    const ph = phaseOf(m.label || '0');
+    if (!ph) return null;
+    total.set(1 << index.get(m.id), ph);
+  }
+  for (const g of gadgets) {
+    if (![...g.on].every(z => index.has(z.id))) return null;
+    const mask = [...g.on].reduce((t, z) => t | (1 << index.get(z.id)), 0), ph = phaseOf(g.leaf.label || '0');
+    if (!ph) return null;
+    total.set(mask, addPhases(total.get(mask) || zero, ph));
+  }
+  const u = total.get(1);
+  if (!u || isZeroPhase(u)) return null;
+  for (let mask = 1; mask < (1 << n); mask++) {
+    let d = 0; for (let k = mask; k; k >>= 1) d += k & 1;
+    const want = d % 2 ? u : negPhase(u);
+    if (!isZeroPhase(addPhases(total.get(mask) || zero, negPhase(want)))) return null;
+  }
+  // each member's legs, other than to its gadgets' hubs, go out of the selection
+  const hubs = new Set(gadgets.map(g => g.hub.id));
+  for (const m of members) for (const l of legs(doc, m)) if (l.other && ids.has(l.other.id) && !hubs.has(l.other.id)) return null;
+  return { members, gadgets, u, n };
+}
+
+/** Replace the members and gadgets by one H-box; a member with other than one outside leg stays as a phase-free Z spider. */
+function fourierBack(doc, { members, gadgets, u, n }) {
+  const hubWires = new Set(doc.wires.filter(w => gadgets.some(g => w.fromNodeId === g.hub.id || w.toNodeId === g.hub.id)));
+  const plan = members.map(m => ({ m, ls: outerLegs(doc, [m], hubWires) }));
+  const cx = members.reduce((t, m) => t + m.x, 0) / n, cy = members.reduce((t, m) => t + m.y, 0) / n;
+  removeNodes(doc, [...members, ...gadgets.flatMap(g => [g.hub, g.leaf])]);
+  // each H-box leg: the member's one outside leg, or a link to the member kept as a spider (below the box: an input)
+  const hLegs = plan.map(({ m, ls }) => ({ m, ls, dir: ls.length === 1 ? ls[0].dir : (m.y >= cy ? 'in' : 'out'), x: m.x }));
+  const ins = hLegs.filter(l => l.dir === 'in').sort((a, b) => a.x - b.x), outs = hLegs.filter(l => l.dir === 'out').sort((a, b) => a.x - b.x);
+  const h = add(doc, NODE_TYPES.H_BOX, cx, cy, { label: hLabelOf(scalePhase(u, 1 << (n - 1), 1)), inputs: ins.length, outputs: outs.length });
+  const made = [h];
+  const wireUp = (l, port) => {
+    if (l.ls.length === 1) { reattachLeg(doc, h, l.ls[0], port); return; }
+    const li = l.ls.filter(x => x.dir === 'in'), lo = l.ls.filter(x => x.dir === 'out'), linkIn = l.dir === 'out';   // the box's output feeds the spider
+    const z = add(doc, NODE_TYPES.Z_SPIDER, l.m.x, l.m.y, { label: '', inputs: li.length + (linkIn ? 1 : 0), outputs: lo.length + (linkIn ? 0 : 1) });
+    li.forEach((x, i) => reattachLeg(doc, z, x, i));
+    lo.forEach((x, i) => reattachLeg(doc, z, x, i));
+    if (linkIn) connect(doc, h, port, z, li.length); else connect(doc, z, lo.length, h, port);
+    made.push(z);
+  };
+  ins.forEach((l, i) => wireUp(l, i));
+  outs.forEach((l, i) => wireUp(l, i));
+  return { nodes: made };
+}
+
+/**
+ * Strong complementarity read backwards: phase-free X spiders and Z spiders (the same thickness), each X
+ * joined to each Z by exactly one wire, none joined to its own colour, each with exactly one other leg.
+ * @returns {{ back: true, xs, zs }|null}
+ */
+function bipartiteOf(doc, sel) {
+  if (!sel.every(n => isSpider(n) && isZeroPhase(phaseOf(n.label)) && !!n.thick === !!sel[0].thick)) return null;
+  const xs = sel.filter(n => n.type === NODE_TYPES.X_SPIDER), zs = sel.filter(n => n.type === NODE_TYPES.Z_SPIDER);
+  if (!xs.length || !zs.length) return null;
+  for (const a of xs) for (const b of zs) if (wireBetween(doc, a, b).length !== 1) return null;
+  for (const group of [xs, zs]) for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) if (wireBetween(doc, group[i], group[j]).length) return null;
+  const others = n => (n.inputs + n.outputs) - (n.type === NODE_TYPES.X_SPIDER ? zs.length : xs.length);
+  if (!sel.every(n => others(n) === 1)) return null;
+  return { back: true, xs, zs };
+}
+
+/** The bipartite graph back into a Z spider (on the X spiders' other legs) and an X spider (on the Z spiders'), one wire between. */
+function bipartiteBack(doc, { xs, zs }) {
+  const sel = new Set([...xs, ...zs].map(n => n.id));
+  // each spider's one other leg: its direction, and what it is wired to (or open)
+  const leg = n => {
+    for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
+      const w = doc.wireOnPort(n.id, dir, i);
+      const other = w && (dir === 'in' ? w.fromNodeId : w.toNodeId);
+      if (w && sel.has(other)) continue;
+      return { dir, w, other: w ? doc.nodes.get(other) : null, otherPort: w ? (dir === 'in' ? w.fromPort : w.toPort) : null, at: n.port(dir, i) };
+    }
+    return null;
+  };
+  const xl = xs.map(leg), zl = zs.map(leg);
+  const mean = (ns, k) => ns.reduce((t, n) => t + n[k], 0) / ns.length;
+  const zFirst = mean(xs, 'y') >= mean(zs, 'y');                  // the new Z goes where the X spiders were: the link runs up from it
+  const make = (type, legs, at) => add(doc, type, mean(at, 'x'), mean(at, 'y'), { thick: !!xs[0].thick, label: '',
+    inputs: legs.filter(l => l.dir === 'in').length + (type === NODE_TYPES.Z_SPIDER ? (zFirst ? 0 : 1) : (zFirst ? 1 : 0)),
+    outputs: legs.filter(l => l.dir === 'out').length + (type === NODE_TYPES.Z_SPIDER ? (zFirst ? 1 : 0) : (zFirst ? 0 : 1)) });
+  const z = make(NODE_TYPES.Z_SPIDER, xl, xs), x = make(NODE_TYPES.X_SPIDER, zl, zs);
+  // drop the old spiders and every wire on them; reattach each other leg
+  doc.wires = doc.wires.filter(w => !sel.has(w.fromNodeId) && !sel.has(w.toNodeId));
+  for (const n of [...xs, ...zs]) doc.nodes.delete(n.id);
+  const attach = (n, legs) => {
+    let i = 0, o = 0;
+    for (const l of legs) {
+      const port = l.dir === 'in' ? i++ : o++;
+      if (!l.w) {   // an open leg: a wire piece where it was keeps the diagram's boundary in its order
+        const id = add(doc, NODE_TYPES.IDENTITY, l.at.x, l.at.y + (l.dir === 'in' ? 20 : -20), { thick: !!n.thick });
+        if (l.dir === 'in') connect(doc, id, 0, n, port); else connect(doc, n, port, id, 0);
+        continue;
+      }
+      if (l.dir === 'in') connect(doc, l.other, l.otherPort, n, port); else connect(doc, n, port, l.other, l.otherPort);
+    }
+    return { i, o };
+  };
+  const zp = attach(z, xl), xp = attach(x, zl);
+  if (zFirst) connect(doc, z, zp.o, x, xp.i); else connect(doc, x, xp.o, z, zp.i);
+  return { nodes: [z, x] };
+}
 
 /** A copy of a one-leg node k, pointing the way leg `dir` of the spider went (a spider copies as itself). */
 function copyType(k, dir) {
@@ -573,8 +1284,9 @@ export function rulesFor(doc, ids) {
     if (!ctx) continue;
     const name = r.id === 'colour' && ctx.back ? 'Colour change (remove the H’s)'
       : r.id === 'bend' && ctx.opt.via.type.key === 'cup' ? 'Bend round a cup (transpose)'
-      : r.id === 'identity-region' && ctx.because.length ? `${r.name} (${ctx.because.join(', ')})` : r.name;
-    out.push({ id: r.id, name, ref: r.ref, ctx });
+      : r.id === 'identity-region' && ctx.because.length ? `${r.name} (${ctx.because.join(', ')})`
+      : r.id === 'bialgebra' && ctx.back ? 'Strong complementarity (back to two spiders)' : r.name;
+    out.push({ id: r.id, name, ref: r.ref, ctx, ...(r.group ? { group: r.group } : {}) });
   }
   return out;
 }
@@ -620,7 +1332,7 @@ export function applyRewrite(doc, rule, ctx = rule.ctx) {
 }
 
 /** A scalar's label: 1/2, √2, -i, e^(iπ/4), √2·e^(iπ/4), … */
-function niceScalar(z) {
+export function niceScalar(z) {
   const mag = C.abs(z), arg = C.arg(z) / Math.PI;
   const m = scalarLabel([mag, 0]);
   for (const den of [1, 2, 4, 8]) {
@@ -631,7 +1343,8 @@ function niceScalar(z) {
     if (ph.isPI()) return m === '1' ? '-1' : '-' + m;
     if (ph.equals(new Phase(1, 2))) return m === '1' ? 'i' : 'i' + m;
     if (ph.equals(new Phase(3, 2))) return m === '1' ? '-i' : '-i' + m;
-    const e = `e^(i${ph.num / ph.den > 1 ? ph.sub(new Phase(2)).toString() : ph.toString()})`;
+    const neg = ph.num / ph.den > 1, t = (neg ? ph.sub(new Phase(2)).neg() : ph).toString();
+    const e = `e^(${neg ? '-' : ''}i${t})`;                // e^(-iπ/4), not e^(i-π/4) (which reads as i − π/4)
     return m === '1' ? e : `${m}·${e}`;
   }
   return scalarLabel(z);

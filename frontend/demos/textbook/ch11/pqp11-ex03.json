@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1730",
+   "id": "doc-1",
    "data": {
     "name": "The overall parity is odd step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-290",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-6805",
+      "id": "node-1",
       "typeKey": "x-spider",
       "x": 200,
       "y": 130,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6806",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 95,
       "y": 280,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6807",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 165,
       "y": 280,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6808",
+      "id": "node-4",
       "typeKey": "x-spider",
       "x": 235,
       "y": 280,
@@ -65,7 +65,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6809",
+      "id": "node-5",
       "typeKey": "x-spider",
       "x": 305,
       "y": 280,
@@ -78,34 +78,34 @@
     ],
     "wires": [
      {
-      "id": "wire-4629",
-      "fromNodeId": "node-6806",
+      "id": "wire-1",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-6805",
+      "toNodeId": "node-1",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4630",
-      "fromNodeId": "node-6807",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-6805",
+      "toNodeId": "node-1",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4631",
-      "fromNodeId": "node-6808",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-6805",
+      "toNodeId": "node-1",
       "toPort": 2,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4632",
-      "fromNodeId": "node-6809",
+      "id": "wire-4",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-6805",
+      "toNodeId": "node-1",
       "toPort": 3,
       "wireType": "qubit"
      }
@@ -114,16 +114,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1732",
+   "id": "doc-2",
    "data": {
     "name": "The overall parity is odd step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-290",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-6811",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 200,
       "y": 220,
@@ -139,19 +139,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-290",
+   "id": "proof-1",
    "data": {
     "name": "The overall parity is odd",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1730",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1732",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -178,7 +178,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-290",
+     "proofId": "proof-1",
      "selected": 0
     }
    }
@@ -186,7 +186,7 @@
  },
  "exercise": {
   "id": "pqp11-ex03",
-  "chapter": 11,
+  "chapter": "11",
   "number": "11.3",
   "title": "The overall parity is odd",
   "level": 1,

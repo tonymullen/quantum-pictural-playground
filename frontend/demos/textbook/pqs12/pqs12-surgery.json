@@ -1,0 +1,80 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.6 A CNOT by lattice surgery",
+ "description": "PQS §12.3.4 on the logical level: a Z split copies the control into two logical qubits, and an X merge joins one copy with the target. As a ZX-diagram that is a Z spider and an X spider, the CNOT of Chapter 3. The Numbers Editor shows it is the CNOT up to a number. On the surface code a split measures XX checks down a column and a merge measures checks across the seam, and a merge outcome of 1 adds a π, a Pauli to correct later.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Split, then merge",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 160,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 260,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 1,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.55,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Diagram Editor",
+    "state": {
+     "docId": "doc-1"
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Numbers Editor",
+    "state": {
+     "docId": "doc-1"
+    }
+   }
+  ]
+ }
+}

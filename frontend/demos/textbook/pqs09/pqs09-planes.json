@@ -1,0 +1,209 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.4 A phase gadget, measured",
+ "description": "PQS (9.29) and (9.33): a phase gadget on the output wire is a vertex measured in the YZ plane. Top left, the pattern with that vertex set to YZ in the inspector: it has a 3-plane gflow (PQS Def. 9.5.2), and the vertex is in its own correction set. Bottom left, the same open graph measured in the XY plane only: no gflow. On the right, the circuit ▭ As a circuit extracts from the YZ pattern: J(π/4), then a Z(π/3) phase from the gadget.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "The gadget pattern as a circuit",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "P",
+       "param": "π/3"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "The gadget pattern as a circuit · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 280,
+      "label": "π/3",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.55,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Pattern Editor",
+      "state": {
+       "pattern": {
+        "vertices": [
+         {
+          "x": 80,
+          "y": 90,
+          "input": true,
+          "angle": "π/4"
+         },
+         {
+          "x": 220,
+          "y": 90,
+          "output": true
+         },
+         {
+          "x": 220,
+          "y": 210,
+          "angle": "π/3",
+          "plane": "YZ"
+         }
+        ],
+        "edges": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          2
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Pattern Editor",
+      "state": {
+       "pattern": {
+        "vertices": [
+         {
+          "x": 80,
+          "y": 90,
+          "input": true,
+          "angle": "π/4"
+         },
+         {
+          "x": 220,
+          "y": 90,
+          "output": true
+         },
+         {
+          "x": 220,
+          "y": 210,
+          "angle": "π/3",
+          "plane": "XY"
+         }
+        ],
+        "edges": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          2
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-1"
+    }
+   }
+  ]
+ }
+}

@@ -9,6 +9,17 @@
  * was checked against. Nothing is cited from memory.
  */
 export const BIB = {
+  pqs: {
+    short: 'PQS',
+    authors: 'Aleks Kissinger and John van de Wetering',
+    title: 'Picturing Quantum Software: An Introduction to the ZX-Calculus and Quantum Compilation',
+    publisher: 'Preprint', year: 2024,
+    url: 'https://zxcalc.github.io/book/html/main_html.html',
+    note: 'Cited from the online HTML edition, Preprint Version 1.4.0 (13 October 2026), by section and by numbered result, '
+      + 'algorithm and exercise. The book is published under the Creative Commons Attribution-NonCommercial 4.0 licence (github.com/zxcalc/book).',
+    checked: 'The HTML edition’s title page and contents; Chapter 4’s sections and numbered items (read 2026-12-08); the citation and licence in the github.com/zxcalc/book README. '
+      + '§4.1.3 (Eq. (4.4), Theorem 4.1.7, Algorithm 1) also against the PDF of Preprint Version 1.1.0, October 2024 (ir.cwi.nl/pub/34646), which eliminates by columns where Version 1.4.0 eliminates by rows.',
+  },
   pqp: {
     short: 'PQP',
     authors: 'Bob Coecke and Aleks Kissinger',
@@ -235,6 +246,22 @@ export const BIB = {
     journal: 'Physical Review Letters', volume: '86', issue: '22', pages: '5188–5191', year: 2001, doi: '10.1103/PhysRevLett.86.5188',
     note: 'Measurement-based (one-way) quantum computation.',
     checked: 'The publisher’s record (Crossref, doi:10.1103/PhysRevLett.86.5188), 2026-12-03.',
+  },
+  backens2021: {
+    short: 'Backens et al. 2021',
+    authors: 'Miriam Backens, Hector Miller-Bakewell, Giovanni de Felice, Leo Lobski and John van de Wetering',
+    title: 'There and back again: A circuit extraction tale',
+    journal: 'Quantum', volume: '5', pages: '421', year: 2021, doi: '10.22331/q-2021-03-25-421',
+    note: 'Gflow in three measurement planes, and circuits extracted from patterns with it; PQS §9.5 is based on it.',
+    checked: 'The publisher’s record (Crossref, doi:10.22331/q-2021-03-25-421), 2026-12-10.',
+  },
+  backens2019: {
+    short: 'Backens & Kissinger 2019',
+    authors: 'Miriam Backens and Aleks Kissinger',
+    title: 'ZH: A complete graphical calculus for quantum computations involving classical non-linearity',
+    journal: 'Electronic Proceedings in Theoretical Computer Science', volume: '287', pages: '23–42', year: 2019, doi: '10.4204/EPTCS.287.2',
+    note: 'The H-box and the ZH-calculus; PQS §10.2 takes its H-boxes from it.',
+    checked: 'The publisher’s record (Crossref, doi:10.4204/EPTCS.287.2), 2026-12-10.',
   },
   hein2004: {
     short: 'Hein, Eisert & Briegel 2004',

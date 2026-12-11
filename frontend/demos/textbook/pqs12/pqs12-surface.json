@@ -1,0 +1,26 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.3 The surface code",
+ "description": "PQS §12.2.4: the rotated surface code on a 5 × 5 lattice, d = 5. Red tiles are X checks and green tiles Z checks, with the weight-2 blobs on the boundary, as in PQS (12.24). Two X errors have been put on the lattice: the Z checks they light up are outlined, and the dashed rings show the correction that minimum-weight perfect matching chooses (§12.2.4.1). Click any qubit to cycle its error through X, Z and Y, and watch the syndrome and the matching change.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [],
+ "layout": {
+  "type": "leaf",
+  "editorType": "Code Editor",
+  "state": {
+   "gens": "XXIIIXXIIIIIIIIIIIIIIIIII\nIIXXIIIXXIIIIIIIIIIIIIIII\nIIIIIIXXIIIXXIIIIIIIIIIII\nIIIIIIIIXXIIIXXIIIIIIIIII\nIIIIIIIIIIXXIIIXXIIIIIIII\nIIIIIIIIIIIIXXIIIXXIIIIII\nIIIIIIIIIIIIIIIIXXIIIXXII\nIIIIIIIIIIIIIIIIIIXXIIIXX\nIIIIXIIIIXIIIIIIIIIIIIIII\nIIIIIXIIIIXIIIIIIIIIIIIII\nIIIIIIIIIIIIIIXIIIIXIIIII\nIIIIIIIIIIIIIIIXIIIIXIIII\nIZZIIIZZIIIIIIIIIIIIIIIII\nIIIZZIIIZZIIIIIIIIIIIIIII\nIIIIIZZIIIZZIIIIIIIIIIIII\nIIIIIIIZZIIIZZIIIIIIIIIII\nIIIIIIIIIIIZZIIIZZIIIIIII\nIIIIIIIIIIIIIZZIIIZZIIIII\nIIIIIIIIIIIIIIIZZIIIZZIII\nIIIIIIIIIIIIIIIIIZZIIIZZI\nZZIIIIIIIIIIIIIIIIIIIIIII\nIIIIIIIIIIIIIIIIIIIIIZZII\nIIZZIIIIIIIIIIIIIIIIIIIII\nIIIIIIIIIIIIIIIIIIIIIIIZZ",
+   "logicals": "X = IIIIIIIIIIXXXXXIIIIIIIIII\nZ = IIZIIIIZIIIIZIIIIZIIIIZII",
+   "layout": {
+    "rows": 5,
+    "cols": 5
+   },
+   "error": "IIIIIIXIIIIIXIIIIIIIIIIII"
+  }
+ }
+}

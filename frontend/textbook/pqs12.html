@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 · Fault-tolerant quantum computation — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css?v=c3707204">
+  <script src="../config.js"></script>
+  <!-- module versions (tools/stamp-assets.mjs) -->
+  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=4454f5c7","../js/core/Account.js":"../js/core/Account.js?v=c9d0b3cd","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=923c5a20","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=b76beb42","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=61a33285","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=5110816f","../js/core/Classify.js":"../js/core/Classify.js?v=d7bfc8b1","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=f0cefc57","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=c1f46f71","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=86783abd","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=3858256a","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=2133ed1d","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=a8edbfe5","../js/core/ExactSynthesis.js":"../js/core/ExactSynthesis.js?v=fbc97fbb","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=48d212d6","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=ebe12490","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=eb38cc79","../js/core/Interpret.js":"../js/core/Interpret.js?v=0504b67c","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=0eeb9650","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=b0e66120","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=a6aa96e4","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/Pattern.js":"../js/core/Pattern.js?v=b31ab8fa","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=fbd22482","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=f6c284b7","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=a5495b38","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=aa26633e","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=e3c0fd82","../js/core/SpiderNest.js":"../js/core/SpiderNest.js?v=28b7759a","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=c60a4f53","../js/core/StabiliserCode.js":"../js/core/StabiliserCode.js?v=9368ea38","../js/core/StateParts.js":"../js/core/StateParts.js?v=1f1f3cda","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=a0aa4416","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=3364f708","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=a3d10676","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=f206888a","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=70286340","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=0186a8f9","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=1de1d9ff","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=12902b5e","../js/editors/CodeEditor/CodeEditor.js":"../js/editors/CodeEditor/CodeEditor.js?v=9c082b48","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=b6eaee62","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=4cec298c","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=1b560067","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=0b469f7a","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=0d7e95d6","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=2d518d04","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=3d5b4f5a","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=a11b9fe6","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=d792cbf1","../js/editors/DiagramEditor/PauliBox.js":"../js/editors/DiagramEditor/PauliBox.js?v=462d0ab3","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=dbbab646","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=a6a4b99b","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=d5744d51","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=16c263df","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=c1c4bf23","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=399af29c","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=e48fba83","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=66c626e9","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=2d999471","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=2bb0bae9","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=7635e18f","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=f50fd51c","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=728836d9","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=f293c723","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=4f627149","../js/editors/Subject.js":"../js/editors/Subject.js?v=500cd100","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=c4029cbd","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=3b6f41f5","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=5f146341","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=34d1ee02","../js/export/Sources.js":"../js/export/Sources.js?v=8c91700b","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=dea70d74","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=1dc188a7","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=f52d36f1","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=32defe09","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/LoginDialog.js":"../js/ui/LoginDialog.js?v=56a02343","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=9f7ad37e","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=853de87c","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=0e89fdfc","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=869bae71","./js/book.js":"./js/book.js?v=d285c639","./js/chapters.js":"./js/chapters.js?v=2d3c2a0d"}}</script>
+  <script type="module" src="js/book.js?v=d285c639"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Part II · Chapter 12</p>
+    <h1>Fault-tolerant quantum computation</h1>
+    <p class="chapter-pqp">Follows <em>Picturing Quantum Software</em> Chapter 12, §12.1–§12.5 <a class="cite" data-key="pqs" data-loc="Ch. 12"></a>.
+      The proofs are only sketched, as are the scalable notation for CSS codes (§12.2.5), the Clifford hierarchy gates of
+      §12.3.1.3, transversal measurements (§12.3.2) and CCZ distillation (§12.3.5.1). The numbers are those of PQS’s online
+      edition; in the October 2024 PDF this chapter is Chapter 11, and its numbers differ as the box below explains.</p>
+
+    <p class="lead">Every physical qubit is noisy, and a long computation on bare qubits would drown in errors. The cure is
+      to spread each logical qubit over many physical ones, so that an error leaves a trace you can find and undo without
+      ever looking at the information itself. This chapter builds the codes that do this, the stabiliser codes, and finds
+      that the CSS codes among them are exactly the phase-free ZX-diagrams of Chapter 4. Then it asks how to compute on
+      encoded qubits without letting one error become many. Transversal gates, careful measurements, lattice surgery and
+      magic state distillation together give a universal fault-tolerant computer, and the chapter closes with a sketch of
+      what such a machine would need to break RSA.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: the Code Editor</h2>
+    <p><a class="demo-link" data-demo="pqs12-tour">Open “12.0 The Steane code” ↗</a> — PQS’s Steane code in the Code
+      Editor, with an error on it and its encoder as a ZX-diagram.</p>
+    <p>The <span class="ui">Code Editor</span> is a panel of its own, in the <span class="ui">Compilation (PQS)</span> group
+      of the panel menu. You type a code’s generators into it, one Pauli string a line, and it tells you what the code is.</p>
+    <ul>
+      <li><strong>Codes and their parameters.</strong> The <span class="ui">Codes…</span> menu has the codes of this
+        chapter ready to load. For the code in the box the editor checks that the generators commute and are independent,
+        and reports ⟦n,k,d⟧. It finds the distance exactly, for a CSS code by searching its two classical codes and for any
+        other code up to 15 qubits. It also says whether the code is CSS and whether it is self-dual.</li>
+      <li><strong>Logical operators.</strong> Leave the second box empty and the editor finds a logical X̄ and Z̄ for every
+        logical qubit, as light as it can. Type your own, as <code>X1 = …</code> and <code>Z1 = …</code>, and it checks
+        that they commute with the code and pair up properly.</li>
+      <li><strong>Errors and decoding.</strong> Under <span class="ui">An error and its syndrome</span>, type a Pauli error.
+        The editor gives its syndrome, a least-weight decoding, and for the surface code the correction that
+        minimum-weight matching chooses. Then it says what is left, nothing, a stabiliser, or a logical error.</li>
+      <li><strong>The surface code’s lattice.</strong> For a surface code the editor draws its tiles and blobs, and you can
+        click a qubit to cycle its error through X, Z and Y.</li>
+      <li><strong>Transversal gates.</strong> For CNOT, H, S and T on every qubit the editor says whether the gate keeps
+        the code and, if it does, which logical gate it is. Under <span class="ui">Powers of T</span> you can give each
+        qubit its own power of T.</li>
+      <li><strong>Encoders.</strong> <span class="ui">◇ Encoder as diagram</span> draws a CSS code’s encoder as a ZX-diagram,
+        in X-form or Z-form, and <span class="ui">▭ Encoder as circuit</span> builds an encoder circuit for any stabiliser
+        code. Going the other way, the Stabiliser View finds the code of a circuit whose inputs are partly fixed, under
+        <span class="ui">As a code</span>, and <span class="ui">Open in the Code Editor</span> sends it over.</li>
+    </ul>
+    <div class="box caveat" id="conventions">
+      <p class="box-title">Two editions</p>
+      <p>The PDF of October 2024 numbers this chapter 11. Online §12.1.1 is its §11.1, and §12.1.2–§12.1.6 are its §11.2 and
+        §11.2.1–§11.2.4. Online §12.2 is its §11.3, §12.3 and §12.3.1 are its §11.4 and §11.4.1, the two sections §12.3.2
+        and §12.3.3 are together its §11.4.2, §12.3.4 is its §11.4.3, and §12.3.5 is its §11.5. Online §12.4, “Putting it
+        all together”, is new, and §12.5 is its §11.6.</p>
+      <p>Definition 12.1.1 is its 11.1.1, and 12.1.2–12.1.10 are its 11.2.1–11.2.9. Definition 12.2.1 and Example 12.2.2
+        are its 11.3.1 and 11.3.2, Theorem 12.2.4 and Example 12.2.5 its 11.3.3 and 11.3.4, and Theorem 12.2.3 has no
+        counterpart. In §12.3, Definitions 12.3.1–12.3.4 are its 11.4.1–11.4.4, Theorems 12.3.5 and 12.3.6 its 11.4.5 and
+        11.4.6, and items 12.3.7–12.3.12 its 11.4.7–11.4.12. The PDF then has a Remark 11.4.13, so Example 12.3.13 is its
+        11.4.14, and 12.3.14–12.3.16 are its 11.4.15–11.4.17. Remark 12.3.17 is its 11.5.1. Exercises 12.1–12.11 are its
+        11.1–11.11 and Exercises 12.13–12.15 its 11.12–11.14, while the starred Exercise 12.12 has no counterpart. The
+        equation numbers differ throughout.</p>
+      <p>PQS numbers qubits from 1 in Pauli strings, X1X5X6X7, and the Code Editor does too. Circuits number their wires
+        from 0, q0, q1, and so on.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-12-1" data-nav="Stabiliser codes">Quantum stabiliser codes <small>(PQS §12.1)</small></h2>
+    <p>A classical linear code protects k bits by writing them as n &gt; k bits, so that the codewords form a subspace of
+      𝔽₂ⁿ. A received word is checked with parity checks, and the pattern of checks that fail, the
+      <strong>syndrome</strong>, says where the error probably is. The code’s distance d is the least weight of a non-zero
+      codeword (Definition 12.1.1), which is the least number of bit flips that turns one codeword into another. PQS reminds you of this in §12.1.1, and the rest of the
+      chapter is the quantum version.</p>
+
+    <h3 id="sec-12-1-2">Defining stabiliser codes</h3>
+    <p>Take m independent, commuting Pauli strings on n qubits and the group S they generate. By the fundamental theorem
+      of Chapter 6, the states that every element of S fixes form a space of dimension 2ᵏ, with k = n − m. That space is a
+      <strong>stabiliser code</strong> holding k logical qubits in n physical ones. The generators play the part of parity
+      checks. Measuring them on a state of the code always gives 0, while a Pauli error that anti-commutes with a
+      generator flips its outcome to 1. So the syndrome is the list of generators the error anti-commutes with.</p>
+    <p>The simplest example is the <strong>GHZ code</strong>, with generators ZZI and IZZ. It holds one qubit, as
+      a|000⟩ + b|111⟩. A bit flip on any one qubit has its own syndrome, XII gives 10, IXI gives 11 and IIX gives 01, so
+      you can find it and flip it back. You do not have to undo the error exactly. A correction that differs from the error
+      by a stabiliser does just as well, since stabilisers do nothing to the code.</p>
+    <p><a class="demo-link" data-demo="pqs12-ghz">Open “12.1 Correcting a bit flip” ↗</a> — the whole cycle as a circuit.
+      A qubit is encoded, hit by an X error, and its syndrome is copied onto two ancillas. Each syndrome then fixes its own
+      qubit, and the encoding is undone. The Numbers Editor shows the qubit come back unharmed, and the Code Editor beside
+      it shows the same code and error.</p>
+    <p>The GHZ code has a weakness, though. A Z on one qubit commutes with both generators, so its syndrome is 00 and it
+      goes completely unnoticed.</p>
+
+    <h3 id="sec-12-1-3">Code distance</h3>
+    <p>That weakness is measured by the distance. The weight of a Pauli string is the number of qubits it acts on
+      (Definition 12.1.2), and the <strong>distance</strong> d of a stabiliser code is the least weight of a Pauli string
+      that commutes with all of S but is not in S (Definition 12.1.3). Such a string is invisible to every check, yet it
+      changes the encoded state. The GHZ code has d = 1, because ZII is one. A code with distance d is called an ⟦n,k,d⟧
+      code.</p>
+    <p>An error on fewer than d qubits always shows up in the syndrome. Better, if two errors of weight at most
+      ⌊(d − 1)/2⌋ have the same syndrome, they differ by a stabiliser (Theorem 12.1.4). So a distance-3 code corrects any
+      error on one qubit, and a distance-5 code any error on two. PQS’s examples are the Steane code, a ⟦7,1,3⟧ code with
+      three X checks and the same three as Z checks (Example 12.1.5), the ⟦4,2,2⟧ code with checks XXXX and ZZZZ
+      (Example 12.1.6), which detects one error but cannot correct it, and a ⟦5,1,3⟧ code whose four generators are cyclic
+      shifts of XZZXI (Example 12.1.7). All of them are in the Code Editor’s <span class="ui">Codes…</span> menu.</p>
+
+    <h3 id="sec-12-1-4">Detecting and correcting generic errors</h3>
+    <p>Real errors are not Paulis, but the Paulis are enough. Any error on a qubit is a sum of I, X, Y and Z, and measuring
+      the syndrome collapses that sum onto the Paulis that fit the outcome. So a code that corrects every Pauli error on t
+      qubits corrects every error on t qubits. Given a syndrome, a <strong>minimum-weight decoding</strong> is a Pauli of
+      least weight with that syndrome (Definition 12.1.9), the most likely error when errors are rare and independent.
+      Finding it is hard in general, which is why codes with structure, like the surface code below, matter.</p>
+
+    <h3 id="sec-12-1-5">Encoders and logical operators</h3>
+    <p>The code is a subspace, but to compute with it you need to know which state of the code is which logical state.
+      An <strong>encoder</strong> is an isometry E from k qubits onto the code. Fixing one comes to the same thing as fixing
+      <strong>logical operators</strong>, Pauli strings X̄ᵢ and Z̄ᵢ that commute with S, where X̄ᵢ and Z̄ᵢ anti-commute and every
+      other pair commutes (Exercise 12.5). The encoder then carries X on logical qubit i to X̄ᵢ and Z to Z̄ᵢ. A physical map
+      F implements a logical map f when F E = E f (Definition 12.1.10). For the Steane code PQS picks X̄ = X4X5X6 and
+      Z̄ = Z4Z5Z6.</p>
+    <p>An encoder can be built as a circuit, with the logical qubits coming in on some wires and the others starting in
+      |0⟩. Read the other way, any such circuit is an encoder. The code’s generators are the |0⟩ inputs’ Z pushed through
+      it, and the logical operators are the inputs’ X and Z pushed through.</p>
+    <p><a class="demo-link" data-demo="pqs12-encoder">Open “12.5 An encoder is a code” ↗</a> — an encoder circuit for the
+      ⟦5,1,3⟧ code, made by the Code Editor. The Stabiliser View reads it back as a ⟦5,1,3⟧ code.</p>
+
+    <h3 id="sec-12-1-6">The decoder</h3>
+    <p>The adjoint of the encoder is the <strong>decoder</strong>, which takes an encoded state back to k qubits. Run as a
+      circuit it would post-select its ancillas onto ⟨0|, which you cannot do on purpose. So you run the encoder circuit
+      backwards and measure the ancillas instead. Their outcomes are exactly the syndrome, so the same step decodes and
+      tells you which correction to make on the k qubits that are left. With post-selection on syndrome 0, the decoder
+      comes back in §12.3.5.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-12-2" data-nav="CSS codes">CSS codes <small>(PQS §12.2)</small></h2>
+    <p>A <strong>CSS code</strong> is a stabiliser code whose generators can be chosen so that each is all X or all Z
+      (Definition 12.2.1). Its X checks and Z checks come from two classical codes that are orthogonal to each other, so
+      the X errors and the Z errors can be found separately. The Steane code, the ⟦4,2,2⟧ code and the surface code are
+      all CSS codes. The ⟦5,1,3⟧ code is not.</p>
+    <p>CSS codes fit the ZX-calculus perfectly. An all-Z or all-X Pauli projector is a single spider (§12.2.1), and a CSS
+      code with no logical qubits is a phase-free state in the normal forms of Chapter 4 (Theorem 12.2.4). With logical
+      qubits, the encoder is a phase-free ZX-diagram, and conversely any phase-free isometry is the encoder of a CSS code.</p>
+
+    <h3 id="sec-12-2-3">Encoders as ZX-diagrams</h3>
+    <p>PQS gives a recipe for the <strong>X-form</strong> of a CSS encoder, built from the X checks and the X̄s alone. Put an
+      X spider on each of the n outputs. For each X̄, add a Z spider with an input, joined to the outputs where X̄ acts. For
+      each X check, add an internal Z spider joined to the outputs where it acts. The <strong>Z-form</strong> is built
+      the same way from the Z checks and the Z̄s, with the colours reversed. The two are the same map.</p>
+    <figure class="qpp-figure" data-demo="pqs12-tour" data-diagram="Steane encoder, X-form">
+      <figcaption>The Steane code’s encoder in X-form, PQS (12.21), as <span class="ui">◇ Encoder as diagram</span> draws
+        it. The input spider is joined to qubits 4, 5 and 6, the support of X̄, and the three internal spiders are the X
+        checks. Because the code is self-dual its Z-form is this same picture with the colours reversed, (12.22).</figcaption>
+    </figure>
+    <p>For the ⟦4,2,2⟧ code PQS chooses X̄₁ = XXII, Z̄₁ = ZIZI, X̄₂ = XIXI and Z̄₂ = ZZII (Example 12.2.5). Now the two forms
+      look different, since X̄₁ and Z̄₁ have different supports.</p>
+    <figure class="qpp-figure" data-demo="pqs12-css" data-diagram="⟦4,2,2⟧ encoder, X-form">
+      <figcaption>The ⟦4,2,2⟧ code’s encoder in X-form, (12.23), built from XXII, XIXI and the check XXXX.</figcaption>
+    </figure>
+    <figure class="qpp-figure" data-demo="pqs12-css" data-diagram="⟦4,2,2⟧ encoder, Z-form">
+      <figcaption>The same encoder in Z-form, built from ZIZI, ZZII and the check ZZZZ.</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs12-css">Open “12.2 Encoders of CSS codes” ↗</a> — both forms, with the code in the
+      Code Editor.</p>
+
+    <h3 id="sec-12-2-4">The surface code</h3>
+    <p>The <strong>surface code</strong> puts its qubits on the vertices of a d × e grid and colours the squares between
+      them like a chequerboard. Each red square is an X check on its four corners and each green one a Z check. Along the
+      boundary, every other edge gets a weight-2 check, a “blob”, coloured opposite to the square beside it. That makes
+      de − 1 checks, so the code holds one logical qubit, and its distance is min(d, e). A logical X̄ runs across the grid
+      from one X boundary to the other, and Z̄ runs across the other way. Every check touches at most four nearby qubits,
+      which suits hardware with qubits laid out in a plane.</p>
+    <p><a class="demo-link" data-demo="pqs12-surface">Open “12.3 The surface code” ↗</a> — the 5 × 5 surface code on the
+      Code Editor’s lattice, with two X errors and their correction.</p>
+
+    <h3 id="sec-12-2-4-1">Decoding the surface code</h3>
+    <p>An error lights up the checks at the ends of a chain of errors. So the syndrome of a string of Z errors is just the
+      two X checks at its ends, or one check if the string runs off a boundary. The likely error is then the shortest path
+      joining checks that fire in pairs, or joining a check to the right boundary. Paths that differ by stabilisers do
+      the same job. The <strong>minimum-weight perfect matching</strong> decoder makes this into an algorithm. It builds a
+      graph on the checks that fire, plus one node for the boundary, weights each edge by the length of the path, and
+      chooses a perfect matching of least total weight. It does this once for the X checks and the Z errors, and once for
+      the Z checks and the X errors. It does not always find the lightest error, but it comes close and is fast.</p>
+    <p>On the d = 3 code, matching fixes every single error, as it must. Some errors on two qubits fool it, though, and
+      Exercise 12.3 asks you to find one.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-12-3" data-nav="Fault tolerance">Fault tolerance <small>(PQS §12.3)</small></h2>
+    <p>Correcting errors is not enough if the computation itself spreads them. An operation on a code block is
+      <strong>fault-tolerant</strong> if, starting with errors on at most u qubits, v faults during the operation leave
+      errors on at most u + v qubits (Definition 12.3.1). A CNOT between two qubits of the same block fails this, since it
+      copies an X error from its control onto its target. If every component is fault-tolerant and the physical error
+      rate is below a <strong>threshold</strong> (Definition 12.3.3), making the code bigger makes the logical error rate
+      as small as you like.</p>
+
+    <h3 id="sec-12-3-1">Transversal gates</h3>
+    <p>A <strong>transversal</strong> gate acts on each physical qubit of a block separately, or on the i-th qubits of
+      several blocks together (Definition 12.3.4). It cannot spread an error within a block, so it is fault-tolerant. The
+      catch is the Eastin–Knill theorem (Theorem 12.3.5). No code that detects errors has a universal set of transversal
+      gates, so something else is always needed.</p>
+    <ul>
+      <li><strong>CNOT.</strong> CNOTs between matching qubits of two blocks are a logical CNOT on every CSS code
+        (Theorem 12.3.6).</li>
+      <li><strong>H.</strong> A CSS code is <strong>self-dual</strong> if its X checks and Z checks are the same
+        (Definition 12.3.7). H on every qubit swaps the X-form and the Z-form, so on a self-dual code it is a logical H,
+        up to a CNOT circuit on the logical qubits (Theorem 12.3.9). On the Steane code it is exactly H. On the ⟦4,2,2⟧ code
+        it is H on both logical qubits and then a swap. On the surface code it turns the lattice through 90°, which is a
+        different code.</li>
+      <li><strong>T.</strong> A CSS code has a transversal T, which turns out to be a logical T†, exactly when it is
+        <strong>strongly triorthogonal</strong>, that is, when the matrix with rows I L<sub>X</sub> over 0 S<sub>X</sub>,
+        built from the X̄s and the X checks, is strongly 3-even (Definition 12.3.10, Theorem 12.3.11). That is the
+        spider-nest condition of Chapter 11 again.
+        The ⟦15,1,3⟧ quantum Reed–Muller code of Example 12.3.12 is the classic case.</li>
+      <li><strong>Powers of T.</strong> More generally, T to different powers on different qubits can give diagonal gates
+        like CCZ (Theorem 12.3.14). PQS’s example is the ⟦8,3,2⟧ colour code, drawn as a cube, with three X̄s on three
+        faces and one X check on all eight corners (Example 12.3.15).</li>
+    </ul>
+    <p><a class="demo-link" data-demo="pqs12-transversal">Open “12.4 Transversal gates” ↗</a> — the ⟦15,1,3⟧ code and the
+      ⟦8,3,2⟧ code side by side, each with its transversal gates. Exercise 12.4 asks you to make a CCZ on the cube.</p>
+
+    <h3 id="sec-12-3-3">Fault-tolerant stabiliser measurements</h3>
+    <p>For CSS codes, measuring every qubit in the Z or X basis is a transversal logical measurement (§12.3.2). The checks
+      themselves are harder, because each one acts on several qubits at once. Unfusing the big spider of a ZZZZ projector
+      gives the naive circuit, an ancilla in |0⟩ with a CNOT onto it from each data qubit, then measured (12.58). An X
+      error on the ancilla flips the outcome, which repeating the measurement can fix. A Z error on the ancilla is worse.
+      The CNOTs copy it back onto the data qubits, and the outcome does not change, so one fault becomes several unseen
+      errors.</p>
+    <p>Unfusing in parallel instead gives Shor’s measurement (12.59). Each data qubit gets its own ancilla, the ancillas
+      start in a <strong>cat state</strong> |+⟩⊗ʷ + |−⟩⊗ʷ, and the outcome is the XOR of their measurements. A single Z on an
+      ancilla now reaches one data qubit at most. The difficulty moves into preparing the cat state, which a ladder of
+      CNOTs does (12.60). One spot in it can still put two errors on the cat state, so the state is tested with one of its
+      own stabilisers and thrown away if the test fails. Since X errors still flip outcomes, the whole measurement is
+      repeated d times. Exercise 12.6 looks at these circuits.</p>
+
+    <h3 id="sec-12-3-4">Lattice surgery</h3>
+    <p>A transversal CNOT between two surface-code patches needs long-range gates, which the planar layout was meant to
+      avoid. <strong>Lattice surgery</strong> works at the patches’ edges instead. A <strong>split</strong> measures XX checks
+      down a column of a wide patch, as if it were the boundary of two patches, and cuts it in two. On the logical level it
+      is a Z spider with one input and two outputs, an isometry, so it always succeeds. A <strong>merge</strong> measures
+      checks across the seam between two patches, as if they were one big patch. On the logical level it is an X spider
+      with two inputs and one output, a measurement that may add a π, a Pauli to correct later. Split the control, merge one
+      copy with the target, and the result is a CNOT.</p>
+    <figure class="qpp-figure" data-demo="pqs12-surgery" data-diagram="Split, then merge">
+      <figcaption>A CNOT by lattice surgery on the logical level. The Z spider is the split of the control, and the X spider
+        merges one copy with the target. The Numbers Editor in the demo shows it equals the CNOT up to a number.</figcaption>
+    </figure>
+
+    <h3 id="sec-12-3-5">Magic state distillation</h3>
+    <p>Clifford gates are now in hand, but the surface code has no transversal T. What it needs instead is a supply of
+      magic states |T⟩, since injection (Chapter 3) turns each one into a T gate. <strong>Magic state distillation</strong>
+      makes good |T⟩ states out of noisy ones. Suppose Clifford gates are perfect and each |T⟩ is wrong, Z|T⟩, with
+      probability p. Encode S|+⟩ in the ⟦15,1,3⟧ code, inject a T on each of the fifteen qubits, and decode,
+      keeping the result only if the syndrome is 0 (12.64). Because T on every qubit is a logical T†, a good run gives one
+      |T⟩.</p>
+    <p>A bad state survives only if at least three of the fifteen were faulty and their Z errors are invisible to the code.
+      Of the 455 triples of qubits, just 35 are, so the output is wrong with probability about 35p³. That beats p whenever
+      p &lt; 1/√35 ≈ 0.17. Starting from p = 10⁻², one round gives 3.5 · 10⁻⁵ and a second about 1.5 · 10⁻¹². From
+      p = 10⁻³, one round already gives 3.5 · 10⁻⁸. Exercise 12.5 checks these numbers in the Code Editor. Distilling
+      |CCZ⟩ states with the ⟦8,3,2⟧ code works in the same way (§12.3.5.1).</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-12-4" data-nav="Putting it together">Putting it all together <small>(PQS §12.4)</small></h2>
+    <p>PQS ends the chapter by sketching a machine that factors a 2048-bit number with Shor’s algorithm. The qubits sit on
+      a square grid with error rates around 10⁻³. The algorithm compiles, with the methods of Chapters 7, 10 and 11, to two
+      or three billion Toffoli gates. Each logical qubit is a patch of surface code, and patches talk by lattice surgery,
+      along long thin patches that act as buses. Clifford operations come from lattice surgery, the near-transversal H and
+      transversal measurements. Each Toffoli is a CCZ, injected from a |CCZ⟩ state made in dedicated <strong>magic state
+      factories</strong> by 15-to-1 distillation of |T⟩ followed by 8-to-1 distillation of |CCZ⟩.</p>
+    <p>About 10⁴ logical qubits must each survive some 10¹⁰ cycles of error correction, which needs distance d = 27. With
+      ancillas for the checks, that is roughly 1500 physical qubits a patch and about 20 million in all. Each check is
+      measured d times, so the machine runs at thousands of Toffolis a second rather than billions, and the whole
+      computation takes about 8 hours. It also produces measurement data at several terabytes a second, which a classical
+      computer beside it must decode as fast as it comes. PQS stresses that this is only one design, and that better codes,
+      factories and compilation keep bringing the numbers down.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. You can open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 12 · Fault-tolerant quantum computation ▸ Exercises</span>.
+      The Code Editor’s checks look at every Code Editor in the workbook.</p>
+
+    <section class="exercise" data-exercise="pqs12-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), each independent generator halves the dimension of the space. For (b), compare ⌊(d − 1)/2⌋ with d − 1,
+          and remember which one is about correcting.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), type ZII into the error box of the Code Editor and read its syndrome and what is left after
+          decoding.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs12-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Inside each block of three qubits, the inner GHZ code gives two Z checks, ZZ on qubits 1 and 2 and on 2 and 3,
+          and the same for the other blocks. That is six of the eight.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The outer code is a GHZ code in the X basis, with checks XXI and IXX on its three qubits. A logical X on one
+          inner block is XXX on its three qubits, so the last two checks have weight six. For (b), a logical Z on the outer
+          code is a Z on each of its qubits, and a logical Z on an inner block is a Z on one of its qubits.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs12-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>X̄ runs along the middle row, so a logical X error is three X errors across the lattice. Try putting two of
+          them on one row.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>With two of a row’s three X errors in place, the cheapest way to explain the syndrome may be the third one.
+          Click qubits along the top row and watch the rings.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs12-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), look at Definition 12.3.7 and at how many X checks and Z checks each code has. For (b), first leave the
+          powers empty and read what T on every qubit does.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Think of the eight qubits as the corners of a cube. The X̄s show how, since qubit i is the corner whose three
+          bits are i − 1 in binary. T on every qubit gives too much phase. Try T on the corners with an even number of 1s
+          and T† on the others.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs12-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), look at the four X checks. Qubit i’s column in them is i written in binary, so a Z error goes unseen
+          when the binary labels of its qubits add to zero, bit by bit. That happens for exactly 35 triples.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), multiply 35 by p³. For (c), solve 35p³ &lt; p.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs12-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A CNOT copies X from control to target and Z from target to control. Follow a Z placed on q4 between two of
+          the CNOTs.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), two errors on the data are harmless if, multiplied by the stabiliser being measured, they become one
+          error. Count how many data qubits a Z on the ancilla can reach when there are three CNOTs.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQS</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>A stabiliser code: m commuting checks on n qubits hold k = n − m logical qubits; the syndrome</td><td>§12.1.2</td><td>Code Editor; demo 12.1; Exercise 12.1</td></tr>
+        <tr><td>Distance, ⟦n,k,d⟧, and correcting up to ⌊(d − 1)/2⌋ errors</td><td>Defs 12.1.2, 12.1.3, Thm 12.1.4</td><td>Code Editor; Exercise 12.1</td></tr>
+        <tr><td>Pauli errors are enough; minimum-weight decoding</td><td>§12.1.4, Def. 12.1.9</td><td>Code Editor: An error and its syndrome</td></tr>
+        <tr><td>Encoders and logical operators</td><td>§12.1.5, Def. 12.1.10, Exercise 12.5</td><td>Code Editor; Stabiliser View: As a code; demo 12.5; Exercise 12.2</td></tr>
+        <tr><td>CSS codes, and their encoders as phase-free ZX-diagrams in X-form and Z-form</td><td>Def. 12.2.1, Thm 12.2.4, (12.21)–(12.23)</td><td>Code Editor: ◇ Encoder as diagram; demos 12.0, 12.2</td></tr>
+        <tr><td>The surface code and matching decoders</td><td>§12.2.4, §12.2.4.1</td><td>Code Editor’s lattice; demo 12.3; Exercise 12.3</td></tr>
+        <tr><td>Fault tolerance and thresholds</td><td>Defs 12.3.1–12.3.3</td><td>—</td></tr>
+        <tr><td>Transversal gates; no code has a universal set of them</td><td>Def. 12.3.4, Thm 12.3.5</td><td>Code Editor: Transversal gates</td></tr>
+        <tr><td>Transversal CNOT for CSS codes, H for self-dual codes, T for strongly triorthogonal codes</td><td>Thms 12.3.6, 12.3.9, 12.3.11</td><td>Code Editor; demo 12.4; Exercise 12.4</td></tr>
+        <tr><td>Powers of T and the ⟦8,3,2⟧ colour code’s CCZ</td><td>Thm 12.3.14, Example 12.3.15</td><td>Code Editor: Powers of T; Exercise 12.4</td></tr>
+        <tr><td>Measuring checks fault-tolerantly with cat states</td><td>§12.3.3, (12.58)–(12.60), Exercise 12.17</td><td>Exercise 12.6</td></tr>
+        <tr><td>Lattice surgery: split and merge make a CNOT</td><td>§12.3.4</td><td>Demo 12.6</td></tr>
+        <tr><td>15-to-1 distillation of |T⟩ states, with error about 35p³</td><td>§12.3.5, (12.64)</td><td>Exercise 12.5</td></tr>
+        <tr><td>A fault-tolerant computer for Shor’s algorithm</td><td>§12.4</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

@@ -6,23 +6,59 @@ import Tensor from './Tensor.js';
 import C from './Complex.js';
 import { rank } from './LinAlg.js';
 
+/**
+ * A doubled index as the operator |b⟩⟨a| it stands for: each quantum wire is a
+ * pair (conjugate a, plain b), each classical wire one bit (a = b). Wires in
+ * order, the first most significant. @returns {{ a: number, b: number }}
+ */
+function unpair(idx, kinds) {
+  const n = kinds.length, digits = [];
+  let rest = idx, a = 0, b = 0;
+  for (let w = n - 1; w >= 0; w--) { const base = kinds[w] === 'q' ? 4 : 2; digits[w] = rest % base; rest = Math.floor(rest / base); }
+  for (let w = 0; w < n; w++) {
+    const d = digits[w];
+    const [x, y] = kinds[w] === 'q' ? [d >> 1, d & 1] : [d, d];
+    a = (a << 1) | x; b = (b << 1) | y;
+  }
+  return { a, b };
+}
+
 /** The density operator of a doubled state (pairs (a, b) ↔ |b⟩⟨a|; a classical wire is diagonal). */
 export function densityOf(T, kinds) {
-  const n = kinds.length, N = 1 << n, rho = Tensor.zeros(N, N);
+  const N = 1 << kinds.length, rho = Tensor.zeros(N, N);
   for (let idx = 0; idx < T.rows; idx++) {
     const v = T.get(idx, 0);
     if (C.isZero(v)) continue;
-    let rest = idx, r = 0, c = 0;
-    const digits = [];
-    for (let w = n - 1; w >= 0; w--) { const base = kinds[w] === 'q' ? 4 : 2; digits[w] = rest % base; rest = Math.floor(rest / base); }
-    for (let w = 0; w < n; w++) {
-      const d = digits[w];
-      const [a, b] = kinds[w] === 'q' ? [d >> 1, d & 1] : [d, d];
-      r = (r << 1) | b; c = (c << 1) | a;
-    }
+    const { a: c, b: r } = unpair(idx, kinds);
     rho.set(r, c, C.add(rho.get(r, c), v));
   }
   return rho;
+}
+
+/**
+ * The Choi matrix of a doubled process T (its superoperator, in the
+ * doubled picture's index convention; kinds = { in, out }):
+ *
+ *   Λ = Σᵢⱼ |i⟩⟨j| ⊗ Φ(|i⟩⟨j|)       rows and columns: input ⊗ output
+ *
+ * the "col" convention of Wood, Biamonte and Cory (arXiv:1111.6950, (3.22)).
+ * It is T reshuffled: Λ(i r, j c) = T(c r, j i). In PQP's picture it is the
+ * process with its input bent round a doubled cup, a state. A classical wire
+ * counts as a qubit whose operators are diagonal.
+ */
+export function choiOf(T, kinds) {
+  const dIn = 1 << kinds.in.length, dOut = 1 << kinds.out.length, L = Tensor.zeros(dIn * dOut, dIn * dOut);
+  for (let row = 0; row < T.rows; row++) {
+    const { a: c, b: r } = unpair(row, kinds.out);
+    for (let col = 0; col < T.cols; col++) {
+      const v = T.get(row, col);
+      if (C.isZero(v)) continue;
+      const { a: j, b: i } = unpair(col, kinds.in);
+      const R = i * dOut + r, K = j * dOut + c;
+      L.set(R, K, C.add(L.get(R, K), v));
+    }
+  }
+  return L;
 }
 
 /**

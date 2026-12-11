@@ -1,0 +1,148 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.6 Design a pattern",
+ "description": "Build a measurement pattern of your own that implements a given single-qubit gate, as a line of measurements (PQS (9.7)).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Target",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "P",
+       "param": "π/4"
+      }
+     ],
+     [
+      {
+       "gate": "XP",
+       "param": "π/2"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Target · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 360,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Pattern Editor",
+      "state": {
+       "pattern": {
+        "vertices": [],
+        "edges": []
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs09-ex06",
+  "chapter": "9",
+  "number": "9.6",
+  "title": "Design a pattern",
+  "level": 3,
+  "statement": "The circuit **Target** is a Z(π/4) gate followed by an X(π/2) gate. Build a measurement pattern in the Pattern Editor that implements it: one input, one output, a gflow, and the right angles. Submit checks the pattern itself. It works out the map the pattern implements and compares it with Target up to a global phase.\n\n- (a) Build the pattern.\n",
+  "done": "The pattern has a gflow and implements Target.",
+  "book": "textbook/pqs09.html#ex-9-6",
+  "checks": [
+   {
+    "kind": "pattern",
+    "gflow": true,
+    "inputs": 1,
+    "outputs": 1,
+    "unitary": "Target",
+    "label": "(a) A pattern with a gflow that implements “Target”"
+   }
+  ],
+  "ungraded": []
+ }
+}

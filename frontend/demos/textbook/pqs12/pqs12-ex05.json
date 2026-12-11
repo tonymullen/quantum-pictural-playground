@@ -1,0 +1,94 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.5 Distilling magic states",
+ "description": "An error the ⟦15,1,3⟧ code cannot see, and what 35p³ means for distilling |T⟩ states (PQS §12.3.5).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Code Editor",
+    "state": {
+     "gens": "XIXIXIXIXIXIXIX\nIXXIIXXIIXXIIXX\nIIIXXXXIIIIXXXX\nIIIIIIIXXXXXXXX\nZIZIZIZIZIZIZIZ\nIZZIIZZIIZZIIZZ\nIIIZZZZIIIIZZZZ\nIIIIIIIZZZZZZZZ\nIIZIIIZIIIZIIIZ\nIIIIZIZIIIIIZIZ\nIIIIIIIIZIZIZIZ\nIIIIIZZIIIIIIZZ\nIIIIIIIIIZZIIZZ\nIIIIIIIIIIIZZZZ",
+     "logicals": "X = XXXXXXXXXXXXXXX\nZ = ZZZZZZZZZZZZZZZ"
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs12-ex05",
+  "chapter": "12",
+  "number": "12.5",
+  "title": "Distilling magic states",
+  "level": 2,
+  "statement": "In the 15-to-1 protocol of PQS §12.3.5, fifteen noisy |T⟩ states are injected into the ⟦15,1,3⟧ code and decoded. A faulty |T⟩ is Z|T⟩, a Z error, and the output is kept only when the syndrome is 0.\n\n- (a) In the Code Editor, type a Z error on three qubits that the code does not detect and that is not a stabiliser.\n- (b) Answer the questions below.",
+  "done": "The Code Editor holds an undetectable three-qubit Z error, and both questions are answered.",
+  "book": "textbook/pqs12.html#ex-12-5",
+  "checks": [
+   {
+    "kind": "code",
+    "error": {
+     "maxWeight": 3,
+     "undetected": true
+    },
+    "label": "(a) An undetected, harmful error on at most three qubits"
+   },
+   {
+    "kind": "choice",
+    "id": "rate",
+    "label": "(b) One round",
+    "question": "The fifteen |T⟩ states each have error rate p = 10⁻³. About what error rate does the distilled |T⟩ have?",
+    "options": [
+     "3.5 · 10⁻⁸",
+     "1.5 · 10⁻²",
+     "10⁻⁹",
+     "4.6 · 10⁻⁷"
+    ],
+    "answer": 0,
+    "explain": "Only 35 of the triples of Z errors go unseen, so the rate is about 35p³ = 35 · 10⁻⁹ = 3.5 · 10⁻⁸.",
+    "why": [
+     null,
+     "That is about 15p, the chance that the protocol sees an error and starts again.",
+     "That would be p³: it leaves out how many triples go unseen.",
+     "That is C(15, 3) p³ = 455p³, as if every triple went unseen."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "when",
+    "label": "(c) When it helps",
+    "question": "For which error rates p does one round of the protocol make |T⟩ states better?",
+    "options": [
+     "p < 1/√35 ≈ 0.17",
+     "p < 1/35 ≈ 0.03",
+     "p < 1/15 ≈ 0.07",
+     "Any p < 1"
+    ],
+    "answer": 0,
+    "explain": "The round helps when 35p³ < p, that is p² < 1/35, so p < 1/√35 ≈ 0.17.",
+    "why": [
+     null,
+     "Solve 35p³ < p: it is p², not p, that must be below 1/35.",
+     "Solve 35p³ < p.",
+     "For p near 1, 35p³ is far bigger than p."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

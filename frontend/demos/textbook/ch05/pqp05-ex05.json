@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "5.5 Cups and caps as matrices",
- "description": "The cup is the column (1, 0, 0, 1); a box bent into a state is its matrix laid out as a column.",
+ "description": "The cup is the column (1, 0, 0, 1), and a box bent into a state is its matrix laid out as a column.",
  "summary": {
   "circuits": 0,
   "diagrams": 3,
@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-267",
+   "id": "doc-1",
    "data": {
     "name": "The cup",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-685",
+      "id": "node-1",
       "typeKey": "cup",
       "x": 200,
       "y": 240,
@@ -37,7 +37,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-268",
+   "id": "doc-2",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -46,7 +46,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-686",
+      "id": "node-2",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -57,7 +57,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-687",
+      "id": "node-3",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -91,10 +91,10 @@
     ],
     "wires": [
      {
-      "id": "wire-383",
-      "fromNodeId": "node-686",
+      "id": "wire-1",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-687",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -103,7 +103,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-269",
+   "id": "doc-3",
    "data": {
     "name": "M as a state",
     "tensorOrder": "big-endian",
@@ -134,7 +134,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-267",
+       "docId": "doc-1",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -145,7 +145,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-267"
+       "docId": "doc-1"
       }
      }
     ]
@@ -154,11 +154,11 @@
  },
  "exercise": {
   "id": "pqp05-ex05",
-  "chapter": 5,
+  "chapter": "5",
   "number": "5.5",
   "title": "Cups and caps as matrices",
   "level": 2,
-  "statement": "PQP Remark 5.57: in the basis |0⟩, |1⟩ the cup is $|00\\rangle + |11\\rangle$, the column (1, 0, 0, 1), unnormalised; the cap is the row (1 0 0 1).\n\n- (a) Look at **The cup** in the Numbers Editor. Bend one of its legs back up with a cap: which process do you get, and what is its matrix? Answer below.\n- (b) In **M as a state**, bend M’s input down and round to the left with a cup (process–state duality, Chapter 4). Compare its column of four amplitudes with M’s matrix: which entry goes where?\n- (c) PQP Exercise 5.58 asks how the cup’s and the cap’s matrices relate to the identity matrix. Answer it below, from (a) and (b). *Adapted from PQP Exercise 5.58.*",
+  "statement": "PQP Remark 5.57 points out that in the basis |0⟩, |1⟩, the cup is $|00\\rangle + |11\\rangle$, which is the column (1, 0, 0, 1), unnormalised, and the cap is the row (1 0 0 1).\n\n- (a) Look at **The cup** in the Numbers Editor. Bend one of its legs back up with a cap. Which process do you get, and what is its matrix? Answer the question below.\n- (b) In **M as a state**, bend M’s input down and round to the left with a cup (this is process–state duality, from Chapter 4). Compare its column of four amplitudes with M’s matrix. Which entry goes where?\n- (c) PQP Exercise 5.58 asks how the cup’s and the cap’s matrices relate to the identity matrix. Answer it in the question below, using what you found in (a) and (b). *Adapted from PQP Exercise 5.58.*",
   "done": "“M as a state” is M with its input bent round by a cup.",
   "book": "textbook/ch05.html#ex-5-5",
   "checks": [

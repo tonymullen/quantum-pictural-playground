@@ -1,0 +1,282 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.1 H-boxes and the CCZ",
+ "description": "Read off an H-box’s matrix, find the phase function of a CCZ in AND form, and draw the CCZ with one H-box (PQS (10.8), (10.14), §10.1.3).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "CCZ",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 220,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "identity",
+      "x": 220,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "z-spider",
+      "x": 220,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "identity",
+      "x": 320,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "identity",
+      "x": 320,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "z-spider",
+      "x": 320,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "scalar",
+      "x": 470,
+      "y": 160,
+      "label": "√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-9",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.6,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs10-ex01",
+  "chapter": "10",
+  "number": "10.1",
+  "title": "H-boxes and the CCZ",
+  "level": 1,
+  "statement": "An H-box with m inputs, n outputs and phase α is the matrix with every entry $\\frac{1}{\\sqrt{2}}$, except the bottom-right one, which is $\\frac{1}{\\sqrt{2}}e^{i\\alpha}$ (PQS (10.8)). An H-box with no label has phase π. You will find it in the Diagram Editor’s palette, and the inspector sets its phase.\n\n- (a) Answer the first question below.\n- (b) Answer the second question below. The Boolean View can check your answer, with a CCZ in a circuit.\n- (c) The diagram **CCZ** has three wires, each with a Z spider on it, and the number √2. Add one H-box and join it to the three spiders, so that the diagram is exactly the CCZ gate (PQS (10.14)).",
+  "done": "Both questions are answered, and “CCZ” is exactly the CCZ gate.",
+  "book": "textbook/pqs10.html#ex-10-1",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "matrix",
+    "label": "(a) The matrix of an H-box",
+    "question": "Which is the matrix of a phase-free H-box with one input and one output?",
+    "options": [
+     "(1/√2) [[1, 1], [1, −1]], the Hadamard",
+     "(1/√2) [[1, 1], [1, 1]]",
+     "[[1, 0], [0, −1]], the Z gate",
+     "(1/√2) [[1, 0], [0, −1]]"
+    ],
+    "answer": 0,
+    "explain": "Every entry is 1/√2 except the bottom-right one, which is e^{iπ}/√2 = −1/√2. That is the Hadamard, which is why PQS calls these boxes H-boxes (10.11).",
+    "why": [
+     null,
+     "The phase π goes on the bottom-right entry: e^{iπ} = −1.",
+     "An H-box has 1/√2 in every entry but one, not zeros.",
+     "Only the bottom-right entry differs from the others; the off-diagonal ones are 1/√2 too."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "and-form",
+    "label": "(b) CCZ as ANDs",
+    "question": "Written as a sum of ANDs of the inputs (PQS §10.1.3), what is the phase function φ(x) of CCZ?",
+    "options": [
+     "π · x₀x₁x₂",
+     "π/4 (x₀ + x₁ + x₂) − π/4 (x₀x₁ + x₀x₂ + x₁x₂) + π/4 · x₀x₁x₂",
+     "π (x₀ ⊕ x₁ ⊕ x₂)",
+     "π/4 · x₀x₁x₂"
+    ],
+    "answer": 0,
+    "explain": "CCZ puts −1 = e^{iπ} on |111⟩ and nothing anywhere else, so φ(x) = π when every bit is 1 and 0 otherwise: that is π times the AND of the three bits. It is the XOR form, (10.6), that needs seven terms.",
+    "why": [
+     null,
+     "That mixes the two forms: the seven ±π/4 terms of (10.6) are on XORs, not ANDs.",
+     "π (x₀ ⊕ x₁ ⊕ x₂) is π on |100⟩ too, where CCZ does nothing.",
+     "At |111⟩ the phase is π, not π/4."
+    ]
+   },
+   {
+    "kind": "diagram",
+    "doc": "CCZ",
+    "equals": "|000\\rangle\\langle 000| + |001\\rangle\\langle 001| + |010\\rangle\\langle 010| + |011\\rangle\\langle 011| + |100\\rangle\\langle 100| + |101\\rangle\\langle 101| + |110\\rangle\\langle 110| + (-1)|111\\rangle\\langle 111|",
+    "label": "(c) “CCZ” is exactly the CCZ gate"
+   }
+  ],
+  "ungraded": []
+ }
+}

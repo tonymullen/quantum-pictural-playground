@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-239",
+   "id": "circ-1",
    "data": {
     "name": "|00⟩",
     "nQubits": 2,
@@ -33,7 +33,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-240",
+   "id": "circ-2",
    "data": {
     "name": "|01⟩",
     "nQubits": 2,
@@ -54,7 +54,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-241",
+   "id": "circ-3",
    "data": {
     "name": "|10⟩",
     "nQubits": 2,
@@ -75,16 +75,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1952",
+   "id": "doc-1",
    "data": {
     "name": "|00⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-239",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8677",
+      "id": "node-1",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -95,7 +95,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8678",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -106,7 +106,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8679",
+      "id": "node-3",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -131,16 +131,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1953",
+   "id": "doc-2",
    "data": {
     "name": "|01⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-240",
+    "derivedFrom": "circ-2",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8680",
+      "id": "node-4",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -151,7 +151,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8681",
+      "id": "node-5",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -162,7 +162,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8682",
+      "id": "node-6",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -187,16 +187,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1954",
+   "id": "doc-3",
    "data": {
     "name": "|10⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-241",
+    "derivedFrom": "circ-3",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-8683",
+      "id": "node-7",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -207,7 +207,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8684",
+      "id": "node-8",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -218,7 +218,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-8685",
+      "id": "node-9",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -243,17 +243,17 @@
   },
   {
    "kind": "sum",
-   "id": "sum-24",
+   "id": "sum-1",
    "data": {
     "name": "ρ",
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-239",
+      "ref": "circ-1",
       "weight": "1/2"
      },
      {
-      "ref": "circ-240",
+      "ref": "circ-2",
       "weight": "1/2"
      }
     ],
@@ -263,21 +263,21 @@
   },
   {
    "kind": "sum",
-   "id": "sum-25",
+   "id": "sum-2",
    "data": {
     "name": "σ",
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-239",
+      "ref": "circ-1",
       "weight": "3/4"
      },
      {
-      "ref": "circ-240",
+      "ref": "circ-2",
       "weight": "1/8"
      },
      {
-      "ref": "circ-241",
+      "ref": "circ-3",
       "weight": "1/8"
      }
     ],
@@ -305,14 +305,14 @@
       "type": "leaf",
       "editorType": "Mix & Superpose Editor",
       "state": {
-       "docId": "sum-24"
+       "docId": "sum-1"
       }
      },
      {
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "sum-24",
+       "docId": "sum-1",
        "stateView": "density"
       }
      }
@@ -322,7 +322,7 @@
  },
  "exercise": {
   "id": "pqp13-ex04",
-  "chapter": 13,
+  "chapter": "13",
   "number": "13.4",
   "title": "Majorisation, purity and entropy",
   "level": 2,

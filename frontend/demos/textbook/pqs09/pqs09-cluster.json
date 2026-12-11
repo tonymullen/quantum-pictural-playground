@@ -1,0 +1,270 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "9.3 Cluster states",
+ "description": "PQS §9.1.1: a 2D cluster state is a rectangular grid, and a family of them is a universal resource. On the left, the Pattern Editor’s 3 × 5 grid, with the left column as inputs and the right column as outputs: it has a gflow, measured in 4 rounds. On the right, the same grid carved down to one bent wire, as measurements in the YZ plane would carve it in PQS: a line of seven qubits, so a single-qubit gate. Both are in the editor’s Examples menu.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Pattern Editor",
+    "state": {
+     "pattern": {
+      "vertices": [
+       {
+        "x": 70,
+        "y": 70,
+        "input": true,
+        "angle": "0"
+       },
+       {
+        "x": 155,
+        "y": 70,
+        "angle": "0"
+       },
+       {
+        "x": 240,
+        "y": 70,
+        "angle": "0"
+       },
+       {
+        "x": 325,
+        "y": 70,
+        "angle": "0"
+       },
+       {
+        "x": 410,
+        "y": 70,
+        "output": true
+       },
+       {
+        "x": 70,
+        "y": 155,
+        "input": true,
+        "angle": "0"
+       },
+       {
+        "x": 155,
+        "y": 155,
+        "angle": "0"
+       },
+       {
+        "x": 240,
+        "y": 155,
+        "angle": "0"
+       },
+       {
+        "x": 325,
+        "y": 155,
+        "angle": "0"
+       },
+       {
+        "x": 410,
+        "y": 155,
+        "output": true
+       },
+       {
+        "x": 70,
+        "y": 240,
+        "input": true,
+        "angle": "0"
+       },
+       {
+        "x": 155,
+        "y": 240,
+        "angle": "0"
+       },
+       {
+        "x": 240,
+        "y": 240,
+        "angle": "0"
+       },
+       {
+        "x": 325,
+        "y": 240,
+        "angle": "0"
+       },
+       {
+        "x": 410,
+        "y": 240,
+        "output": true
+       }
+      ],
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        11
+       ],
+       [
+        7,
+        8
+       ],
+       [
+        7,
+        12
+       ],
+       [
+        8,
+        9
+       ],
+       [
+        8,
+        13
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        12
+       ],
+       [
+        12,
+        13
+       ],
+       [
+        13,
+        14
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Pattern Editor",
+    "state": {
+     "pattern": {
+      "vertices": [
+       {
+        "x": 70,
+        "y": 70,
+        "input": true,
+        "angle": "0"
+       },
+       {
+        "x": 155,
+        "y": 70,
+        "angle": "0"
+       },
+       {
+        "x": 240,
+        "y": 70,
+        "angle": "0"
+       },
+       {
+        "x": 240,
+        "y": 155,
+        "angle": "0"
+       },
+       {
+        "x": 240,
+        "y": 240,
+        "angle": "0"
+       },
+       {
+        "x": 325,
+        "y": 240,
+        "angle": "0"
+       },
+       {
+        "x": 410,
+        "y": 240,
+        "output": true
+       }
+      ],
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

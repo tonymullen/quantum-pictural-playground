@@ -11,6 +11,7 @@ import DiagramCanvas from './DiagramCanvas.js';
 import DiagramToolbar from './DiagramToolbar.js';
 import { rulesFor } from './Rewrites.js';
 import { isFolded } from './Fold.js';
+import { isPauliBox } from './PauliBox.js';
 import { NODE_TYPES } from './DiagramNode.js';
 import DocumentStore from '../DocumentStore.js';
 import { renderSumPicture } from './SumPicture.js';
@@ -468,15 +469,18 @@ export default class DiagramEditor {
     }
     this.inspType.textContent = sp && sel.length === 0
       ? `${n.type.label} — ${sp.dir === 'in' ? 'input' : 'output'} leg selected (🗑 to remove)`
+      : folded && isPauliBox(n) ? `Pauli box (PQS §6.2) · outputs: the outcome, then ${n.inputs} qubit${n.inputs === 1 ? '' : 's'} · ⟨k| on the outcome gives ½(I + (−1)ᵏP)`
       : folded ? `Folded box · ${n.definition.nodes.length} node${n.definition.nodes.length === 1 ? '' : 's'} inside · ${n.inputs} in, ${n.outputs} out`
-      : n.isOrientable() ? `${n.type.label} · ${orientedName(n)}` : n.type.label;
+      : n.isOrientable() ? `${n.type.label} · ${orientedName(n)}`
+      : n.type.key === 'h-box' ? `H-box (PQS (10.8)) · every entry 1/√2 but the all-ones one, e^{iα}/√2 · phase ${n.label || 'π (none written)'}`
+      : n.type.label;
     const legView = !!(sp && sel.length === 0);
     if (folded) {
       // its legs, thickness and orientation come from what is inside: only its name can change here
       this.inspIn.wrap.hidden = this.inspOut.wrap.hidden = this.inspOrient.hidden = this.inspThick.hidden = this.inspProcess.hidden = this.inspLeg.hidden = true;
       if (document.activeElement !== this.inspLabel || this._inspNodeId !== n.id) { this.inspLabel.value = n.label; this._showLabelPreview(); }
       this._inspNodeId = n.id;
-      this.inspLabel.placeholder = 'name';
+      this.inspLabel.placeholder = isPauliBox(n) ? 'Pauli string: XZ, IYY, …' : 'name';
       this._refreshRules([]);
       return;
     }
@@ -497,7 +501,7 @@ export default class DiagramEditor {
     }
     this._inspNodeId = n.id;
     const isSpider = n.type.key === 'z-spider' || n.type.key === 'x-spider';
-    this.inspLabel.placeholder = isSpider ? 'phase: π/2, α, …' : 'name';
+    this.inspLabel.placeholder = isSpider ? 'phase: π/2, α, …' : n.type.key === 'h-box' ? 'phase (blank is π): π/2, α, …' : 'name';
     this.inspIn.val.textContent = n.inputs;
     this.inspOut.val.textContent = n.outputs;
     // a state or effect keeps at least one leg
@@ -519,12 +523,28 @@ export default class DiagramEditor {
     if (!rules.length) return;
     const lab = document.createElement('span'); lab.textContent = 'Rewrite'; lab.className = 'insp-dim';
     this.inspRules.appendChild(lab);
-    for (const r of rules) {
+    const run = id => { this.canvas.rewrite(id); this.canvas.canvas.focus({ preventScroll: true }); };   // keys (Cmd+Z) go to the canvas
+    for (const r of rules.filter(x => !x.group)) {
       const b = document.createElement('button');
       b.textContent = r.name;
       b.title = `${r.ref} — checked before it is applied`;
-      b.addEventListener('click', () => { this.canvas.rewrite(r.id); this.canvas.canvas.focus({ preventScroll: true }); });   // keys (Cmd+Z) go to the canvas
+      b.addEventListener('click', () => run(r.id));
       this.inspRules.appendChild(b);
+    }
+    // the graph-like rules (PQS ch. 5, 7) and the H-box rules (PQS ch. 10) each share one menu, shown only when one of them applies
+    for (const [group, label, title] of [
+      ['graph', 'Graph-like ▾', 'Rewrites of graph-like diagrams (PQS ch. 5 and 7) that apply to the selection — checked before they are applied'],
+      ['hbox', 'H-box ▾', 'Rewrites with H-boxes (PQS §10.2) that apply to the selection — checked before they are applied'],
+    ]) {
+      const these = rules.filter(x => x.group === group);
+      if (!these.length) continue;
+      const m = document.createElement('select');
+      m.className = 'insp-rules-menu';
+      m.title = title;
+      m.appendChild(Object.assign(document.createElement('option'), { textContent: label, value: '', disabled: true, selected: true }));
+      for (const r of these) m.appendChild(Object.assign(document.createElement('option'), { textContent: r.name, value: r.id, title: r.ref }));
+      m.addEventListener('change', () => { const id = m.value; m.value = ''; if (id) run(id); });
+      this.inspRules.appendChild(m);
     }
   }
 
@@ -644,6 +664,7 @@ export default class DiagramEditor {
       swatch.style.background = t.color;
       // Adjust swatch shape per type
       if (t.shape === 'box') swatch.style.borderRadius = '3px';
+      else if (t.shape === 'hbox') { swatch.style.borderRadius = '0'; swatch.style.width = '11px'; swatch.style.height = '11px'; swatch.style.margin = '0 4px'; swatch.style.borderColor = '#1e1e1e'; }
       else if (t.shape === 'morphbox') {
         swatch.style.borderRadius = '0'; swatch.style.border = 'none'; swatch.style.width = '22px'; swatch.style.height = '13px';
         swatch.style.clipPath = 'polygon(0 0,100% 0,68% 100%,0 100%)';
@@ -700,6 +721,21 @@ export default class DiagramEditor {
       this.paletteEl.appendChild(item);
     }
 
+    // PQS §6.2: a Pauli box, a folded box that knows its Pauli string (PauliBox.js)
+    const pauli = document.createElement('div');
+    pauli.className = 'palette-item';
+    pauli.title = 'PQS §6.2: plug ⟨k| into its first output (the outcome) to get the Pauli projector ½(I + (−1)ᵏP). Rename it to change the string; U unfolds it';
+    const sw = document.createElement('div');
+    sw.className = 'swatch palette-pauli'; sw.textContent = 'P';
+    pauli.append(sw, Object.assign(document.createElement('span'), { textContent: 'Pauli box (PQS)' }));
+    const pauliType = { addTo: (x, y) => this.canvas.addPauliBox(x, y) };
+    pauli.addEventListener('pointerdown', e => this._paletteDrag(e, pauliType, pauli));
+    pauli.addEventListener('click', () => {
+      if (this._paletteDragged) { this._paletteDragged = false; return; }
+      this.canvas.addPauliBox();
+    });
+    this.paletteEl.appendChild(pauli);
+
     this.canvasWrap.appendChild(this.paletteEl);
   }
 
@@ -734,7 +770,7 @@ export default class DiagramEditor {
       const sx = ev.clientX - rect.left, sy = ev.clientY - rect.top;
       if (sx < 0 || sy < 0 || sx > rect.width || sy > rect.height) return;
       const wc = this.canvas._screenToWorld(sx, sy);
-      this.canvas.addNode(type, wc.x, wc.y);
+      if (type.addTo) type.addTo(wc.x, wc.y); else this.canvas.addNode(type, wc.x, wc.y);
     };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   }

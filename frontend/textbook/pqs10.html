@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 · Controlled gates and classical oracles — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css?v=c3707204">
+  <script src="../config.js"></script>
+  <!-- module versions (tools/stamp-assets.mjs) -->
+  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=4454f5c7","../js/core/Account.js":"../js/core/Account.js?v=c9d0b3cd","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=923c5a20","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=b76beb42","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=61a33285","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=5110816f","../js/core/Classify.js":"../js/core/Classify.js?v=d7bfc8b1","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=f0cefc57","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=c1f46f71","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=86783abd","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=3858256a","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=2133ed1d","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=a8edbfe5","../js/core/ExactSynthesis.js":"../js/core/ExactSynthesis.js?v=fbc97fbb","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=48d212d6","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=ebe12490","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=eb38cc79","../js/core/Interpret.js":"../js/core/Interpret.js?v=0504b67c","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=0eeb9650","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=b0e66120","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=a6aa96e4","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/Pattern.js":"../js/core/Pattern.js?v=b31ab8fa","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=fbd22482","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=f6c284b7","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=a5495b38","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=aa26633e","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=e3c0fd82","../js/core/SpiderNest.js":"../js/core/SpiderNest.js?v=28b7759a","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=c60a4f53","../js/core/StabiliserCode.js":"../js/core/StabiliserCode.js?v=9368ea38","../js/core/StateParts.js":"../js/core/StateParts.js?v=1f1f3cda","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=a0aa4416","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=3364f708","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=a3d10676","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=f206888a","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=70286340","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=0186a8f9","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=1de1d9ff","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=12902b5e","../js/editors/CodeEditor/CodeEditor.js":"../js/editors/CodeEditor/CodeEditor.js?v=9c082b48","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=b6eaee62","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=4cec298c","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=1b560067","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=0b469f7a","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=0d7e95d6","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=2d518d04","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=3d5b4f5a","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=a11b9fe6","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=d792cbf1","../js/editors/DiagramEditor/PauliBox.js":"../js/editors/DiagramEditor/PauliBox.js?v=462d0ab3","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=dbbab646","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=a6a4b99b","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=d5744d51","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=16c263df","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=c1c4bf23","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=399af29c","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=e48fba83","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=66c626e9","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=2d999471","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=2bb0bae9","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=7635e18f","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=f50fd51c","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=728836d9","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=f293c723","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=4f627149","../js/editors/Subject.js":"../js/editors/Subject.js?v=500cd100","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=c4029cbd","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=3b6f41f5","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=5f146341","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=34d1ee02","../js/export/Sources.js":"../js/export/Sources.js?v=8c91700b","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=dea70d74","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=1dc188a7","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=f52d36f1","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=32defe09","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/LoginDialog.js":"../js/ui/LoginDialog.js?v=56a02343","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=9f7ad37e","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=853de87c","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=0e89fdfc","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=869bae71","./js/book.js":"./js/book.js?v=d285c639","./js/chapters.js":"./js/chapters.js?v=2d3c2a0d"}}</script>
+  <script type="module" src="js/book.js?v=d285c639"></script>
+</head>
+<body>
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Part II · Chapter 10</p>
+    <h1>Controlled gates and classical oracles</h1>
+    <p class="chapter-pqp">Follows <em>Picturing Quantum Software</em> Chapter 10, §10.1–§10.4 <a class="cite" data-key="pqs" data-loc="Ch. 10"></a>.
+      The quantum tricks for cheaper Toffolis (§10.4.1), controls on other gates (§10.4.2) and the adders of §10.5 are only
+      summarised, and the starred material of §10.7 is left out. The numbers are those of PQS’s online edition; in the
+      October 2024 PDF this chapter is Chapter 9, and its numbers differ as the box below explains.</p>
+
+    <p class="lead">Chapter 7 built diagonal gates from phase gadgets, phases on XORs of the inputs. The CCZ gate needs
+      seven of them, although all it does is put a −1 on a single basis state. This chapter is about gates that are “on”
+      only when some bits are 1: controlled gates, the Toffoli, and the classical functions that quantum algorithms run as
+      <em>oracles</em>. PQS adds a new generator to ZX-diagrams for them, the H-box, which writes an AND as directly as an
+      X spider writes an XOR. With it the CCZ becomes one box, and a handful of rules, each a fact about AND, lets you
+      reason about Toffolis in pictures. The second half of the chapter turns to circuits: how to compute a classical
+      function reversibly, and how to build a Toffoli with many controls from ordinary ones.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: H-boxes, and two new readings in the Boolean View</h2>
+    <p><a class="demo-link" data-demo="pqs10-tour">Open “10.0 A CCZ gate, three ways” ↗</a> — a CCZ in the Circuit Editor and
+      the Boolean View, and the same gate as a diagram with one H-box, with its matrix in the Numbers Editor.</p>
+    <ul>
+      <li><strong>The H-box.</strong> It is in the Diagram Editor’s palette, as <span class="ui">H-box (PQS)</span>, and is
+        drawn as a small yellow square. Like a spider it takes any number of legs: drag from one of its handles to add a
+        wire. When an H-box is selected, the inspector’s phase field sets its phase α. Leave it blank for the default
+        phase π. The Numbers Editor, the Proof Editor’s checks and the Dirac readout all know what an H-box is, exactly as
+        PQS defines it, number included.</li>
+      <li><strong>The H-box ▾ menu.</strong> When you select pieces of a diagram that one of PQS’s H-box rules applies to,
+        an <span class="ui">H-box ▾</span> menu appears in the inspector, next to <span class="ui">Graph-like ▾</span>. It
+        holds every rule of PQS Figure 10.1 and the graphical Fourier transform, each with its equation number. The rules
+        that would turn a Z spider or a Hadamard into an H-box are only offered once the diagram already has an H-box, so
+        the menu stays out of the way in the earlier chapters. The Rule Reference lists the rules under
+        <span class="ui">H-boxes (PQS)</span>.</li>
+      <li><strong>Circuits drawn with H-boxes.</strong> The Circuit Editor has a <span class="ui">Controls</span> setting
+        beside <span class="ui">⊗ order</span>. With <span class="ui">Box</span>, the default, <span class="ui">◇ Diagram</span>
+        draws a gate with several controls as one box holding its matrix, as in Part I. With
+        <span class="ui">H-box (PQS)</span> it draws a controlled phase gate, such as CCZ, a controlled S or a controlled
+        Z(θ), as a Z spider on each of its wires, all joined to one H-box with the gate’s phase. A Toffoli is drawn as AND
+        then XOR, as in (10.15), with the H-box and a Hadamard feeding an X spider on the target. An anti-control has an
+        X(π) on its leg to the H-box. CNOTs and CZs keep their usual spider form.
+        Either way the diagram is the circuit exactly, number included.</li>
+      <li><strong>The phase function as ANDs.</strong> For a circuit with phases, the Boolean View now writes φ(x) a second
+        way, as a sum of products of the inputs (PQS §10.1.3), under the phase polynomial of Chapter 7. Each term is a
+        phase that fires only when all of its bits are 1, a multiply-controlled phase gate. This reading also works when
+        the circuit has Toffolis and so has no phase polynomial.</li>
+      <li><strong>Classical oracles.</strong> When a circuit of X gates, CNOTs and Toffolis leaves some wires alone and
+        XORs a function of them onto the others, the Boolean View says so, and writes each function as an XOR of ANDs, its
+        algebraic normal form (PQS Definition 10.3.2).</li>
+    </ul>
+    <div class="box caveat" id="conventions">
+      <p class="box-title">Two editions, and what an H-box’s label means</p>
+      <p>The online edition labels an H-box with a phase α. Its bottom-right entry is $e^{i\alpha}$, and an H-box with no
+        label has α = π (PQS (10.8), (10.10)). The October 2024 PDF labels the same box with the complex number
+        $a = e^{i\alpha}$ instead, so its unlabelled box is a = −1. Both editions put the factor $\frac{1}{\sqrt{2}}$ in
+        front, which makes a phase-free H-box with two legs exactly a Hadamard. The Playground follows the online edition.</p>
+      <p>The PDF numbers this chapter 9. Its equations (9.1)–(9.14) are (10.1)–(10.14) here. From (10.15) to (10.46) its
+        numbers are one higher, so the ZH bialgebra (10.29) is its (9.30). The PDF has no §10.2.4, the graphical Fourier
+        transform, so after that its numbers are lower: the majority oracle (10.57) is its (9.52), and the borrowed-bit
+        Toffoli (10.61) its (9.56). Exercises 10.1–10.7 are its 9.1–9.7, and Exercise 10.11 is its 9.8.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-10-1" data-nav="Controlled unitaries">Controlled unitaries <small>(PQS §10.1)</small></h2>
+    <p>A controlled unitary applies U to its target when the control is |1⟩ and does nothing when it is |0⟩. Conjugating the
+      target of a controlled X by Hadamards gives a controlled Z, so the Toffoli (Definition 10.1.4), an X with two
+      controls, and the CCZ gate, a Z with two controls, are the same gate up to a Hadamard on each side of the target
+      (Proposition 10.1.2). On basis states the Toffoli computes $|x, y, z\rangle \mapsto |x, y, z \oplus xy\rangle$, so it
+      is the AND of two bits added onto a third.</p>
+
+    <h3 id="sec-10-1-2">Diagonal gates and phase polynomials</h3>
+    <p>The CCZ is diagonal: $|x, y, z\rangle \mapsto (-1)^{xyz}|x, y, z\rangle$. Phase gadgets only put phases on XORs, so to
+      build it you need to write the product xyz with XORs. For two bits that is (10.3),
+      $x \cdot y = \frac{1}{2}(x + y - x \oplus y)$, which you met in Chapter 7 as the controlled phase. The same idea works
+      for three bits (10.5), and gives the phase polynomial of the CCZ (10.6):</p>
+    <p>$$\varphi(x) = \frac{\pi}{4}\big(x_0 + x_1 + x_2 - x_0 \oplus x_1 - x_0 \oplus x_2 - x_1 \oplus x_2 + x_0 \oplus x_1 \oplus x_2\big).$$</p>
+    <p>That is seven phase gadgets, each with phase ±π/4. In general a product of k bits takes $2^k - 1$ XOR terms, each
+      with a coefficient $\pm 1/2^{k-1}$, so a gate with many controls needs exponentially many, exponentially small
+      phases. Any diagonal unitary on n qubits can be built this way from $O(2^n)$ phase gadgets (Propositions 10.1.5 and
+      10.1.6), which is about as well as you can do in general.</p>
+    <p><a class="demo-link" data-demo="pqs10-phase-poly">Open “10.1 CCZ from phase gadgets” ↗</a> — (10.6) as a circuit of
+      CNOTs and seven T and T† gates. The Boolean View shows its seven-term phase polynomial, and, just below, the same
+      phase function as ANDs, where it is the single term π · x₀x₁x₂.</p>
+
+    <h3 id="sec-10-1-3">The Fourier transform of a phase function</h3>
+    <p>A <strong>pseudo-Boolean function</strong> takes bits to real numbers, and the phase function of a diagonal gate is
+      one. PQS writes it in two ways. As XORs, $f(\vec{x}) = \sum_{\vec{y}} \lambda_{\vec{y}}\, \vec{y} \cdot \vec{x}$ (10.7),
+      where $\vec{y} \cdot \vec{x}$ is the XOR of the bits of $\vec{x}$ picked out by $\vec{y}$. As ANDs, the same function
+      is a sum of products of bits, $f(\vec{x}) = \sum_{\vec{y}} \hat\lambda_{\vec{y}} \prod_{i : y_i = 1} x_i$. Going
+      from one form to the other is what PQS calls the <strong>Fourier transform</strong> of the function. From XOR to AND
+      it uses $x \oplus y = x + y - 2xy$ again and again, and from AND to XOR it uses (10.5). In the AND form each term is
+      a controlled phase gate, and the gate needs no NOT gates at all.</p>
+    <p>The Boolean View’s <span class="ui">Phase function as ANDs</span> is this transform. It computes the AND form from
+      the truth table, so it works for any classical circuit with phases, Toffolis included.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-10-2" data-nav="H-boxes">H-boxes <small>(PQS §10.2)</small></h2>
+    <p>The CCZ looks messy as phase gadgets because spiders can only make phases on XORs. PQS’s answer is a new generator,
+      the <strong>H-box</strong>. An H-box with m inputs, n outputs and phase α is the matrix whose entries are all
+      $\frac{1}{\sqrt{2}}$, except the bottom-right one, which is $\frac{1}{\sqrt{2}}e^{i\alpha}$ (10.8). Its default
+      phase is π, and then it is called phase-free (10.10). A phase-free H-box with one input and one output is the
+      Hadamard (10.11), which is where the name comes from. Like a spider, an H-box only cares about how many legs it has,
+      not which are inputs and which are outputs (10.12).</p>
+    <p>A phase-free H-box with three legs is the state $\frac{1}{\sqrt{2}}\sum (-1)^{xyz}|xyz\rangle$ (10.13), and joining
+      its legs to Z spiders on three wires gives the CCZ (10.14):</p>
+    <figure class="qpp-figure" data-demo="pqs10-tour" data-diagram="CCZ with an H-box">
+      <figcaption>PQS (10.14) in the Playground: a Z spider on each wire, one phase-free H-box joined to all three, and the
+        number √2. Its matrix is exactly the CCZ gate.</figcaption>
+    </figure>
+
+    <h3 id="sec-10-2-1">AND gates</h3>
+    <p>Conjugate the target of (10.14) by Hadamards and you get the Toffoli (10.15). Its picture shows the two halves of the
+      gate. The Z spiders copy the two controls into an H-box, the H-box and a Hadamard after it compute their AND, and the
+      X spider on the target XORs the result in. A two-input H-box followed by a Hadamard is exactly the AND gate,
+      $|0\rangle\langle 00| + |0\rangle\langle 01| + |0\rangle\langle 10| + |1\rangle\langle 11|$ (10.16). PQS explains why
+      it does not make an “AND-box” its generator instead: an AND gate is not flexsymmetric (Remark 10.2.1), and the H-box
+      is.</p>
+    <p><a class="demo-link" data-demo="pqs10-and">Open “10.2 AND, and the Toffoli” ↗</a> — (10.16) and (10.15) side by
+      side, each with its matrix.</p>
+
+    <h3 id="sec-10-2-2">Rules for the H-box</h3>
+    <p>Most of the new rules come from facts about AND. Two Hadamards cancel because an AND of one bit is that bit. Two
+      ANDs in a row are one bigger AND, which for H-boxes is <strong>H-box fusion</strong> (10.24): two H-boxes joined
+      through a Hadamard fuse into one. A |1⟩ on an input of an AND drops out, so H-boxes absorb |1⟩ (10.25). Copying and
+      then ANDing obeys the same strong complementarity as copying and XORing, from Chapter 4 (10.27), (10.28). With a
+      Hadamard pushed through, it becomes the <strong>ZH bialgebra</strong> between an X spider and an H-box (10.29), and
+      its smallest case says that a |0⟩ “explodes” an H-box into Z spiders on its
+      other legs (10.30). Two more rules, (10.34), say that ANDing a bit with a copy of itself does nothing, and that the
+      only way for an AND to give 1 is for both inputs to be 1. With these rules you can show that a |1⟩ on a control of a
+      Toffoli leaves a CNOT (10.26), and a |0⟩ leaves nothing at all (10.31). That is Exercise 10.2.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>PQS</th><th>What it says</th><th>Under H-box ▾</th></tr></thead>
+      <tbody>
+        <tr><td>(10.11)</td><td>a phase-free H-box with two legs is a Hadamard</td><td>H-box ↔ Hadamard</td></tr>
+        <tr><td>(10.20)</td><td>an H-box with one leg is a one-legged Z spider, up to a number</td><td>One-legged H-box ↔ Z spider</td></tr>
+        <tr><td>(10.24)</td><td>H-boxes joined through a Hadamard fuse, and their legs add</td><td>Fuse H-boxes</td></tr>
+        <tr><td>(10.25)</td><td>an H-box absorbs |1⟩</td><td>H-box absorbs |1⟩</td></tr>
+        <tr><td>(10.29)</td><td>a phase-free X spider and H-box joined by a wire become a complete bipartite graph</td><td>ZH bialgebra</td></tr>
+        <tr><td>(10.30)</td><td>|0⟩ into an H-box gives Z spiders on its other legs</td><td>|0⟩ into an H-box</td></tr>
+        <tr><td>(10.34)</td><td>two wires from one Z spider into an H-box are one; Z(π) on an H-box gives X(π) on its other legs</td><td>Two wires … are one; Z(π) on an H-box</td></tr>
+        <tr><td>Thm 10.2.2</td><td>an H-box is a pattern of phase gadgets</td><td>Graphical Fourier transform</td></tr>
+      </tbody>
+    </table></div>
+    <p>Every rewrite is checked numerically when you make it, and the Playground adds whatever number the rule leaves out,
+      so where PQS writes ∝ your proof stays exact. PQS notes how much these few rules can do. With phase-free H-boxes and
+      spiders whose phases are 0 or π, the diagrams are exactly the post-selected circuits of Toffoli and Hadamard gates,
+      already enough for universal quantum computing, and the rules of Figure 10.1 with those of Chapter 4 are complete for
+      them.</p>
+
+    <h3 id="sec-10-2-3">Constructing controlled unitaries</h3>
+    <p>H-boxes show you where to put a control. A CZ is two Z spiders and a two-legged H-box, and a CCZ is the same with one
+      more leg on the H-box (10.36). So to add a control, find the H-box that switches the gate on and give it one more
+      leg, to a Z spider on the control wire. Sometimes the H-box is hidden. A Z gate has one once you unfuse its phase
+      (10.37), and a CNOT has one once its X spider is turned into a Z spider with Hadamards (10.39). The Hadamards on the
+      wire itself must stay as they are. Adding a control to them gives a gate that is a Hadamard when the control is |1⟩
+      but not the identity when it is |0⟩ (10.40), (10.41).</p>
+    <p>A real controlled Hadamard comes from its Euler decomposition with each of its phases controlled, global phase
+      included (10.43). PQS then finds a far smaller one by controlling just the middle phase and repairing the rest by
+      trial and error (10.45), and Exercise 10.6 shrinks it further, to one CNOT and two T gates. The controlled swap
+      goes the same way: of the three CNOTs of a swap (10.46), only the middle one needs a control, because the outer two
+      cancel when it is off. Both are Exercise 10.3.</p>
+    <p><a class="demo-link" data-demo="pqs10-circuit-hbox">Open “10.5 Circuits drawn with H-boxes” ↗</a> — a CCZ, a
+      Toffoli with an anti-control and a controlled S, drawn by <span class="ui">◇ Diagram</span> with H-boxes. Each H-box
+      is the one that switches its gate on.</p>
+
+    <h3 id="sec-10-2-4">The graphical Fourier transform</h3>
+    <p>Since ZX-diagrams were already universal, an H-box must be some diagram of spiders. A two-legged H-box with phase α is
+      a controlled phase, which Chapter 7 built from spiders (10.47), (10.48), and adding one control at a time builds up
+      every H-box. The pattern that results is PQS’s <strong>graphical Fourier transform</strong> (Theorem 10.2.2):</p>
+    <p class="indent">an H-box with n legs and phase α is a Z spider on each leg, together with a phase gadget on every
+      non-empty set of those spiders, whose phase is $(-1)^{d-1}\alpha/2^{n-1}$ when the set has d spiders.</p>
+    <p>For the phase-free H-box with three legs that is π/4 on each spider, −π/4 on each pair and π/4 on all three, the
+      phase polynomial (10.6) of the CCZ drawn as gadgets (10.50). The <strong>inverse</strong> transform turns a phase
+      gadget on n legs into H-boxes, one on each non-empty set of the n legs with phase $(-2)^{d-1}\alpha$ (Theorem 10.2.3).
+      One form can be exponentially smaller than the other: a single H-box is many gadgets, and a single gadget is many
+      H-boxes.</p>
+    <p><a class="demo-link" data-demo="pqs10-fourier">Open “10.3 The graphical Fourier transform” ↗</a> — a proof of one
+      step, (10.14) turned into seven phase gadgets by <span class="ui">Graphical Fourier transform</span>, and a second
+      step that turns them back. The rewrite works on H-boxes with up to four legs.</p>
+    <p>The theorem can also be read from right to left. Select the Z spiders and every gadget’s two spiders, and
+      <span class="ui">Graphical Fourier transform, back to an H-box</span> checks that the phases follow the pattern above
+      and replaces them all by one H-box. Gadgets on the same set of spiders are added up first. So the seven T and T†
+      gates of (10.6), drawn as a diagram, can be proved to be a CCZ. This is not PQS’s inverse transform. That one,
+      Theorem 10.2.3, turns a single gadget into many H-boxes, and the Playground does not have it as a rewrite.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-10-3" data-nav="Classical oracles">Reversible logic synthesis <small>(PQS §10.3)</small></h2>
+    <p>Many quantum algorithms spend most of their gates on a classical function computed on a superposition: modular
+      exponentiation in Shor’s algorithm, or the oracle that marks the solutions in Grover’s. A function f that is not
+      reversible can still be computed reversibly by XORing its output onto extra bits. That is its
+      <strong>reversibilisation</strong>, $(\vec{x}, \vec{y}) \mapsto (\vec{x}, \vec{y} \oplus f(\vec{x}))$ (Definition 10.3.1),
+      and the unitary that does it is a <strong>classical oracle</strong> for f (Definition 10.3.2). The CNOT is the oracle
+      for NOT, and the Toffoli is the oracle for AND (Example 10.3.3).</p>
+    <p>To build one, write f as a network of ANDs, ORs and NOTs, give each intermediate result a fresh bit in state 0,
+      compute in order, and then undo the intermediate steps so that the helper bits go back to 0. That last step matters.
+      A helper bit left holding a value would be entangled with the rest, and spoil any interference the algorithm relies
+      on. Uncomputing early frees bits for reuse (10.55). A cheaper trick still uses the fact that an XOR costs a CNOT but
+      an AND costs a Toffoli. Majority, MAJ, has three ANDs in its algebraic normal form, x₀x₁ ⊕ x₀x₂ ⊕ x₁x₂, but
+      $\mathrm{MAJ}(x_0, x_1, x_2) = x_1 \oplus (x_0 \oplus x_1)(x_1 \oplus x_2)$ (10.56) has only one. (PQS numbers
+      the bits from 1, and the Playground from 0.) Its oracle is
+      a single Toffoli among CNOTs (10.57). The cost of an oracle built this way is set by the number of ANDs, the
+      function’s <em>multiplicative complexity</em>.</p>
+    <p><a class="demo-link" data-demo="pqs10-maj">Open “10.4 A classical oracle for majority” ↗</a> — (10.57), which the
+      Boolean View reads as the oracle for x₀x₁ ⊕ x₀x₂ ⊕ x₁x₂.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-10-4" data-nav="Many controls">Toffoli gates with many controls <small>(PQS §10.4)</small></h2>
+    <p>Most hardware does not offer Toffolis with many controls, so they have to be built from ordinary ones, and that needs at
+      least one extra bit (PQS proves this in §10.7.1). With a bit known to be 0 it is easy: put xy on it with one Toffoli,
+      use it as a control with z to flip the target, and undo the first Toffoli (10.59). The surprise is that the extra bit
+      does not have to be 0. If you do not know its state, flip the target twice, once before and once after changing the
+      extra bit, so that its unknown value cancels (10.60), and then put the bit back (10.61). That is a Toffoli with three
+      controls from four ordinary ones, with a <strong>borrowed bit</strong> that ends as it began. The same trick splits a
+      Toffoli with many controls into four with about half as many (10.62), and with the extra bits that this frees up,
+      fewer than 8k Toffolis make a gate with k controls (Proposition 10.4.1). You will build (10.61) in Exercise 10.5.</p>
+    <p>The rest of the chapter is summarised here. §10.4.1 uses ancillas and measurement to make Toffolis cheaper in T
+      gates: a unitary circuit for a Toffoli needs at least seven T gates, and with an ancilla and a measurement four are
+      enough. §10.4.2 adds controls to other gates, and §10.5 builds adders from the pieces of this chapter.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations: controlled gates and oracles</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th class="familiar">Familiar</th><th class="pqp">PQS</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>CCZ = diag(1, 1, 1, 1, 1, 1, 1, −1)</td>
+            <td>Z spiders on the three wires and one phase-free H-box, times √2</td>
+            <td class="source">PQS (10.14); <a class="cite" data-key="backens2019"></a></td></tr>
+          <tr><td>Toffoli, $|x, y, z\rangle \mapsto |x, y, z \oplus xy\rangle$</td>
+            <td>AND (an H-box and a Hadamard) into an XOR (an X spider)</td>
+            <td class="source">PQS (10.15), (10.16)</td></tr>
+          <tr><td>a phase polynomial in monomials, $\sum_S \hat\lambda_S \prod_{i\in S} x_i$</td>
+            <td>H-boxes, one per monomial, and the graphical Fourier transform to phase gadgets</td>
+            <td class="source">PQS §10.1.3, Thm 10.2.2</td></tr>
+          <tr><td>an oracle $U_f|x\rangle|y\rangle = |x\rangle|y \oplus f(x)\rangle$</td>
+            <td>a classical oracle, the reversibilisation of f</td>
+            <td class="source">PQS Defs 10.3.1, 10.3.2</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. You can open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 10 · Controlled gates and classical oracles ▸ Exercises</span>.
+      Where an exercise limits the gates you may use, Submit tells you which limit a correct circuit breaks.</p>
+
+    <section class="exercise" data-exercise="pqs10-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (b), ask on which basis states the CCZ puts a phase at all. A sum of ANDs is zero except where its
+          products are 1.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), add the H-box from the palette, then drag from each Z spider’s handle to the H-box. The H-box keeps
+          its default phase π, so leave its phase field blank. The Numbers Editor shows the matrix as you go.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs10-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Start the same way in both proofs: select the state and the Z spider on q0, and use
+          <span class="ui">Copy state</span>. One copy goes to q0’s output and one goes into the H-box.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>In (a), the H-box absorbs the |1⟩ (10.25), and what is left is two two-legged H-boxes, that is, two Hadamards
+          that cancel. In (b), the |0⟩ explodes the H-box (10.30). Then fuse each new Z spider into its neighbour, remove
+          the identities, and finish with <span class="ui">Multiply numbers</span>.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs10-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), take the swap’s three CNOTs, q2 → q1, q1 → q2, q2 → q1, and give only the middle one a control on q0.
+          When q0 is |0⟩ the outer two cancel.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), look for single-qubit gates A and B with A · A† = 1 and A X A† = H up to a phase. Then
+          A · CNOT · A† is the identity when the control is |0⟩ and H when it is |1⟩. Three gates on each side are enough, the
+          ones after the CNOT the inverses of those before it, in mirror order.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs10-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), split into the cases x₀ = x₂ and x₀ ≠ x₂, and check each option on 111 and on 100.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), put x₀ ⊕ x₁ on q0 and x₁ ⊕ x₂ on q1 with two CNOTs, add their AND onto q3 with the Toffoli, undo the
+          two CNOTs in reverse order, and add x₁ onto q3. The Boolean View of Yours should match Given’s.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs10-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Use two kinds of Toffoli: one with controls z and b and target t, and one with controls x and y and target b.
+          Then t picks up zb from the first kind and z(b ⊕ xy) after b has changed.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Alternate them, starting with the one onto t: t, b, t, b. The two flips of t leave t ⊕ xyz, and the second
+          Toffoli onto b puts b back. In the truth table, every row should keep q3 as it was.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs10-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Count the sets of spiders by size: four of size 1, six of size 2, four of size 3 and one of size 4.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A phase-free H-box has α = π. With n = 4 the denominator is 2³ = 8, and the sign is + when d is odd.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQS</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Toffoli and CCZ are the same up to Hadamards on the target</td><td>Prop. 10.1.2, Def. 10.1.4</td><td>Circuit Editor (controls on X or Z)</td></tr>
+        <tr><td>Products of bits as XORs: CCZ is seven ±π/4 phase gadgets</td><td>(10.3), (10.5), (10.6)</td><td>Boolean View: Phase polynomial; demo 10.1</td></tr>
+        <tr><td>Any diagonal unitary from O(2ⁿ) phase gadgets</td><td>Props 10.1.5, 10.1.6</td><td>—</td></tr>
+        <tr><td>Phase functions as XORs or as ANDs: the Fourier transform</td><td>§10.1.3, (10.7)</td><td>Boolean View: Phase function as ANDs; Exercise 10.1</td></tr>
+        <tr><td>The H-box: all entries 1/√2 but the last, e^{iα}/√2; a Hadamard when phase-free with two legs</td><td>(10.8)–(10.12)</td><td>Palette: H-box (PQS); Exercise 10.1</td></tr>
+        <tr><td>CCZ as one H-box; AND as an H-box and a Hadamard; the Toffoli as AND and XOR</td><td>(10.14)–(10.16)</td><td>Demos 10.0, 10.2; Circuit Editor: Controls ▸ H-box (PQS), demo 10.5</td></tr>
+        <tr><td>The H-box rules, each a fact about AND</td><td>(10.24), (10.25), (10.29), (10.30), (10.34), Fig. 10.1</td><td>H-box ▾ menu; Rule Reference; Exercise 10.2</td></tr>
+        <tr><td>Adding a control: give the right H-box one more leg</td><td>§10.2.3, (10.36)–(10.46)</td><td>Exercise 10.3</td></tr>
+        <tr><td>The graphical Fourier transform, and its inverse</td><td>Thms 10.2.2, 10.2.3</td><td>H-box ▾ ▸ Graphical Fourier transform, and back to an H-box (up to four legs); demo 10.3; Exercise 10.6</td></tr>
+        <tr><td>Classical oracles, and their cost in ANDs</td><td>Defs 10.3.1, 10.3.2, (10.56), (10.57)</td><td>Boolean View: Classical oracle; demo 10.4; Exercise 10.4</td></tr>
+        <tr><td>A Toffoli with many controls from ordinary ones and a borrowed bit</td><td>(10.59)–(10.62), Prop. 10.4.1</td><td>Exercise 10.5</td></tr>
+        <tr><td>Quantum tricks for fewer T gates; controls on other gates; adders</td><td>§10.4.1, §10.4.2, §10.5</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

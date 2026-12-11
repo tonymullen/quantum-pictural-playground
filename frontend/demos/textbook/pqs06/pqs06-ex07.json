@@ -1,0 +1,322 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.7 Same tableau, same Clifford",
+ "description": "Rebuild a Clifford from H, S and CNOT gates by matching its tableau, which fixes it up to a global phase (PQS Prop. 6.4.3, Thm 6.3.17).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Given",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "Y"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "Z"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-2",
+   "data": {
+    "name": "Yours",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Given · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 464,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 416,
+      "label": "π",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "hadamard",
+      "x": 175,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "i√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0,
+         1.4142135623730951
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 1,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-2",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-7",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.55,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-2"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Stabiliser View",
+        "state": {
+         "docId": "circ-2"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Stabiliser View",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex07",
+  "chapter": "6",
+  "number": "6.7",
+  "title": "Same tableau, same Clifford",
+  "level": 3,
+  "statement": "Every Clifford unitary is a circuit of H, S and CNOT gates (PQS Proposition 5.3.14, Theorem 6.3.17), and two Cliffords with the same tableau are equal up to a global phase (Proposition 6.4.3).\n\n- (a) The circuit **Given** is a Y gate on q0 followed by a CZ. In **Yours**, build a circuit with the same tableau, using only H, S and CNOT gates. Compare the two tableaux in the Stabiliser Views as you go.\n- (b) Answer the question below.",
+  "done": "“Yours” has the same tableau as “Given”, from H, S and CNOT gates, and the question is answered.",
+  "book": "textbook/pqs06.html#ex-6-7",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "|10\\rangle\\langle 00| - |11\\rangle\\langle 01| - |00\\rangle\\langle 10| - |01\\rangle\\langle 11|",
+    "upToPhase": true,
+    "only": [
+     "H",
+     "S",
+     "ctrl",
+     "X"
+    ],
+    "label": "(a) “Yours” is “Given” up to a global phase, from H, S and CNOT"
+   },
+   {
+    "kind": "choice",
+    "id": "phase",
+    "label": "(b) Only up to a phase",
+    "question": "Why can the checker only ask for “Given” up to a global phase?",
+    "options": [
+     "The tableau fixes a Clifford only up to a global phase, and H, S and CNOT may build it with a different one",
+     "H, S and CNOT cannot make any global phase at all",
+     "The Stabiliser View ignores the signs in the tableau",
+     "A global phase changes the tableau, so the checker cannot see it"
+    ],
+    "answer": 0,
+    "explain": "Conjugation cancels a global phase: (e^{iα}U) P (e^{iα}U)† = U P U†. Here Given is i times a circuit of the gates you are allowed, since Y = iXZ.",
+    "why": [
+     null,
+     "They can: (HS)³ is e^{iπ/4} times the identity.",
+     "The signs matter. They tell X, Y and Z apart (PQS (6.18)).",
+     "Conjugation cancels a global phase, so it leaves the tableau alone."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

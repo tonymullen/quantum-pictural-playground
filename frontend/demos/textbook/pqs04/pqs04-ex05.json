@@ -1,0 +1,142 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.5 A CNOT across a line",
+ "description": "Build a CNOT from q0 to q2 out of CNOTs between neighbouring qubits only, with four of them (PQS §4.4).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "On a line",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "On a line · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs04-ex05",
+  "chapter": "4",
+  "number": "4.5",
+  "title": "A CNOT across a line",
+  "level": 3,
+  "statement": "On a line of three qubits, q0 can talk only to q1, and q1 only to q0 and q2 (PQS §4.4). Swap insertion makes a CNOT from q0 to q2 with seven neighbouring CNOTs (demo 4.2). PQS shows a cheaper way, by thinking of what each CNOT does to the parities (§4.4, (4.21)–(4.23)).\n\n- (a) In the circuit **On a line**, build a CNOT from q0 to q2 using only CNOTs between neighbours (q0–q1 and q1–q2), at most four of them. Every step may act on two neighbouring qubits only.\n",
+  "done": "“On a line” is a CNOT from q0 to q2, made of at most four CNOTs between neighbours.",
+  "book": "textbook/pqs04.html#ex-4-5",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "On a line",
+    "equals": "|000\\rangle\\langle 000| + |101\\rangle\\langle 100| + |010\\rangle\\langle 010| + |111\\rangle\\langle 110| + |001\\rangle\\langle 001| + |100\\rangle\\langle 101| + |011\\rangle\\langle 011| + |110\\rangle\\langle 111|",
+    "only": [
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 4,
+    "adjacent": true,
+    "label": "(a) “On a line” is a CNOT from q0 to q2, in at most four CNOTs between neighbours"
+   }
+  ],
+  "ungraded": []
+ }
+}

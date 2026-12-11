@@ -61,6 +61,10 @@ export const NODE_TYPES = {
   // which also gives measure (thick in, thin out) and encode (thin in, thick out).
   DOT:       { key: 'dot',       label: 'White dot (classical spider)', color: '#f4f4f4', shape: 'dot', defIn: 1, defOut: 1, variableArity: true },
   DISCARD:   { key: 'discard',   label: 'Discard (⏚)', color: '#e0e0e0', shape: 'ground', defIn: 1, defOut: 0 },
+  // PQS (10.8): an H-box with phase α is (1/√2) Σ e^{iα·j₁…jₘk₁…kₙ} |k⟩⟨j|, every entry 1 but the all-ones
+  // one; with no label its phase is π (10.10), so a two-legged one is the Hadamard (10.11). In the palette
+  // only (toolbar: false), so the toolbar keeps its row of PQP pieces.
+  H_BOX:     { key: 'h-box',     label: 'H-box (PQS)', color: '#e3c44a', shape: 'hbox', defIn: 1, defOut: 1, variableArity: true, toolbar: false },
 };
 
 export default class DiagramNode {
@@ -119,6 +123,7 @@ export default class DiagramNode {
     if (s === 'swap') return 20;
     if (s === 'triangle-down' || s === 'triangle-up') return 18;
     if (s === 'scalar') return 14;
+    if (s === 'hbox') return 11;
     if (s === 'dot') return 8;
     if (s === 'ground') return 12;
     if (s === 'wire') return 14;
@@ -130,6 +135,7 @@ export default class DiagramNode {
     const dx = Math.abs(px - this.x), dy = Math.abs(py - this.y), pyy = py;
     const s = this.type.shape;
     if (s === 'box') return dx <= r && dy <= r;
+    if (s === 'hbox') return dx <= this._hboxHalfWidth() + 4 && dy <= r;
     if (s === 'morphbox') return dx <= this._boxWidth() / 2 + 4 && dy <= r;
     if (s === 'wire') return dx <= 7 && dy <= r;
     if (s === 'cup' || s === 'cap') {
@@ -150,7 +156,7 @@ export default class DiagramNode {
     if (!this.label) return;
     const s = this.type.shape;
     ctx.save();
-    ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif';
+    ctx.fillStyle = s === 'hbox' ? '#1e1e1e' : '#fff'; ctx.font = s === 'hbox' ? 'bold 11px sans-serif' : '12px sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const ly = s === 'triangle-down' ? this.y - 4 : s === 'triangle-up' ? this.y + 4 : this.y;
     uprightText(ctx, this.label, this.x, ly);
@@ -166,6 +172,7 @@ export default class DiagramNode {
       return { x0: this.x - hw, y0: Math.min(py, ey), x1: this.x + hw, y1: Math.max(py, ey) };
     }
     if (s === 'wire') return { x0: this.x - 7, y0: this.y - r, x1: this.x + 7, y1: this.y + r };
+    if (s === 'hbox') { const hw = this._hboxHalfWidth(); return { x0: this.x - hw, y0: this.y - r, x1: this.x + hw, y1: this.y + r }; }
     if (s === 'triangle-down' || s === 'triangle-up') { const hw = this._triHalfWidth(); return { x0: this.x - hw, y0: this.y - r, x1: this.x + hw, y1: this.y + r }; }
     return { x0: this.x - r, y0: this.y - r, x1: this.x + r, y1: this.y + r };
   }
@@ -211,7 +218,10 @@ export default class DiagramNode {
 
   /** Drawn with side legs when wired to another flexible node: spiders, and
    *  Hadamard boxes (H is symmetric, so e.g. the H on a CZ's leg sits in line). */
-  isFlexible() { return this.isSpider() || this.type.key === 'hadamard'; }
+  isFlexible() { return this.isSpider() || this.type.key === 'hadamard' || this.type.key === 'h-box'; }
+
+  /** An H-box is a small square, wide enough for its phase label (PQS draws the label inside). */
+  _hboxHalfWidth() { return this.label ? Math.max(this.radius, 4 + 3.6 * String(this.label).length) : this.radius; }
 
   /**
    * Port positions. Ports carrying a wire to another spider are "side legs":
@@ -263,6 +273,9 @@ export default class DiagramNode {
 
     if (s === 'circle') {
       ctx.beginPath(); ctx.arc(this.x, this.y, r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    } else if (s === 'hbox') {
+      const hw = this._hboxHalfWidth();
+      ctx.beginPath(); ctx.rect(this.x - hw, this.y - r, hw * 2, r * 2); ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke();
     } else if (s === 'box') {
       ctx.beginPath(); ctx.rect(this.x-r, this.y-r, r*2, r*2); ctx.fill(); ctx.stroke();
       if (!this.label) { ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif';
@@ -356,6 +369,8 @@ export default class DiagramNode {
       ctx.closePath();
     } else if (s === 'box') {
       ctx.rect(this.x - r, this.y - r, 2 * r, 2 * r);
+    } else if (s === 'hbox') {
+      const hw = this._hboxHalfWidth(); ctx.rect(this.x - hw, this.y - r, 2 * hw, 2 * r);
     } else if (s === 'cup' || s === 'cap') {
       const [p0, p1] = s === 'cup' ? [this.getOutputPort(0), this.getOutputPort(1)] : [this.getInputPort(0), this.getInputPort(1)];
       const cy = this.bendControlY();

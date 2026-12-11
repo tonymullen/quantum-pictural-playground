@@ -20,7 +20,7 @@ import { circuitTensor, circuitChannel } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
-import { rulesFor, applyRewrite, setProofLookup } from '../js/editors/DiagramEditor/Rewrites.js';
+import { rulesFor, applyRewrite, setProofLookup, niceScalar } from '../js/editors/DiagramEditor/Rewrites.js';
 import CircuitDocument, { subCircuit, copyCells, macroSteps } from '../js/editors/CircuitEditor/CircuitDocument.js';
 import { circleGrid } from '../js/editors/AmplitudeViewer/AmplitudeViewer.js';
 import { stateParts, outer } from '../js/core/StateParts.js';
@@ -30,6 +30,15 @@ import { subjectOf, bookmarkName } from '../js/editors/Subject.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
+import { ruleById } from '../js/core/RuleBook.js';
+import { analyse as booleanOf, synthesise as synthCNOT, subspaceOf, andForm, andFormOfTable, oracleOf } from '../js/core/BooleanCircuit.js';
+import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
+import * as Stab from '../js/core/Stabiliser.js';
+import { gflow, asGraph, patternTensor, qubitOrder } from '../js/core/Pattern.js';
+import { PATTERN_EXAMPLES } from '../js/editors/PatternEditor/PatternEditor.js';
+import { zxNormalForm } from '../js/editors/BooleanView/BooleanView.js';
+import { addPauliBox, rebuildPauliBox, isPauliBox, isPauliString } from '../js/editors/DiagramEditor/PauliBox.js';
+import { circuitFromGraph } from '../js/core/ZXOptimise.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import DocumentStore from '../js/editors/DocumentStore.js';
@@ -40,7 +49,7 @@ import { parseScalarLabel } from '../js/core/ScalarLabel.js';
 import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
 import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
-import { gradeExercise } from '../js/core/ExerciseGrader.js';
+import { gradeExercise, patternsInLayout, codesInLayout, namesUsedBy } from '../js/core/ExerciseGrader.js';
 import { niceReal, niceComplex, niceMatrix, nicePhase, phaseDegrees } from '../js/core/NiceNumbers.js';
 import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
 import { foldRegion, unfoldBox, unfoldAll, isFolded } from '../js/editors/DiagramEditor/Fold.js';
@@ -49,9 +58,14 @@ import { diagramSource, matrixSource, quantikz, niceToLatex, THEMES } from '../j
 import { jpegToPdf } from '../js/export/Pdf.js';
 import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../js/workbooks/ShareLink.js';
 import SumDocument, { liftPure, reverseWires, weightValue, weightSymbols, weightLatex } from '../js/editors/SumEditor/SumDocument.js';
-import { densityOf } from '../js/core/DensityMatrix.js';
+import { densityOf, choiOf } from '../js/core/DensityMatrix.js';
+import { rank as matRank } from '../js/core/LinAlg.js';
 import { WORKSPACES, workspaceSpec, currentDocs, applyWorkspace, specHas } from '../js/layout/Workspaces.js';
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
+import * as ExactSyn from '../js/core/ExactSynthesis.js';
+import * as Nest from '../js/core/SpiderNest.js';
+import * as SCode from '../js/core/StabiliserCode.js';
+import { encoderDiagram } from '../js/editors/CodeEditor/CodeEditor.js';
 
 const out = document.getElementById('out');
 let passed = 0, failed = 0;
@@ -1736,6 +1750,854 @@ log('\n=== M1b: Rotations R_y(θ) and channels of chosen strength ===');
   }
 }
 
+log('\n=== M1d: The Choi matrix of a process ===');
+{
+  const R = rows => Tensor.fromRows(rows.map(r => r.map(v => [v, 0])));
+  const same = (A, B) => A && B && A.rows === B.rows && A.cols === B.cols && Tensor.equal(A, B, 1e-9);
+  const one = { in: ['q'], out: ['q'] };
+  const chan = c => contractIR(c.toIR()).tensor;
+  // the identity channel: Λ = |Φ⁺⟩⟨Φ⁺| (unnormalised), rank 1
+  const id = choiOf(Tensor.identity(4), one);
+  assert(same(id, R([[1, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 1]])), 'The identity channel’s Choi matrix is |Φ⁺⟩⟨Φ⁺| = Σᵢⱼ |ii⟩⟨jj|');
+  assert(matRank(id) === 1, '…of rank 1: one Kraus operator');
+  // amplitude damping with γ = ¼, from its dilation (a controlled R_y(π/3), then a CNOT back)
+  const ad = new CircuitDocument('ad', 2);
+  ad.setInput(1, '0');
+  ad.setCell(0, 0, { gate: 'ctrl' }); ad.setCell(0, 1, { gate: 'RY', param: 'π/3' });
+  ad.setCell(1, 1, { gate: 'ctrl' }); ad.setCell(1, 0, { gate: 'X' }); ad.setOutput(1, 'discard');
+  const g = 1 / 4, Lad = choiOf(chan(ad), one);
+  assert(same(Lad, R([[1, 0, 0, Math.sqrt(1 - g)], [0, 0, 0, 0], [0, 0, g, 0], [Math.sqrt(1 - g), 0, 0, 1 - g]])),
+    'Amplitude damping (γ = ¼): Λ = [[1, 0, 0, √(1−γ)], [0, 0, 0, 0], [0, 0, γ, 0], [√(1−γ), 0, 0, 1−γ]] in |i r⟩ order');
+  assert(matRank(Lad) === 2 && hermitianEigenvalues(Lad).every(x => x > -1e-9), '…positive, of rank 2: two Kraus operators');
+  // the trace over the output is the identity on the input exactly when the process is causal
+  const trOut = L => R([0, 1].map(i => [0, 1].map(j => L.get(2 * i, 2 * j)[0] + L.get(2 * i + 1, 2 * j + 1)[0])));
+  assert(same(trOut(Lad), Tensor.identity(2)), 'Tr over the output of Λ is 1 on the input: causal (trace-preserving)');
+  // full dephasing (the white dot): Λ = |00⟩⟨00| + |11⟩⟨11|
+  const deph = new CircuitDocument('deph', 2);
+  deph.setInput(1, '0'); deph.setCell(0, 0, { gate: 'ctrl' }); deph.setCell(0, 1, { gate: 'X' }); deph.setOutput(1, 'discard');
+  assert(same(choiOf(chan(deph), one), R([[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1]])), 'Decoherence: Λ = |00⟩⟨00| + |11⟩⟨11|');
+  // the transpose map ρ ↦ ρᵀ is not completely positive: its Choi matrix is the swap, eigenvalue −1
+  const S = Tensor.zeros(4, 4);
+  for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) S.set(b * 2 + a, a * 2 + b, [1, 0]);   // |b⟩⟨a| ↦ |a⟩⟨b|
+  const Lt = choiOf(S, one);
+  assert(same(Lt, R([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])) && hermitianEigenvalues(Lt).some(x => x < -0.5),
+    'The transpose map’s Choi matrix is the swap, with eigenvalue −1: not completely positive');
+  // two wires in, one out: Λ is 8 × 8, input bits first
+  const two = choiOf(Tensor.zeros(4, 16), { in: ['q', 'q'], out: ['q'] });
+  assert(two.rows === 8 && two.cols === 8, 'Two qubits in, one out: Λ is 8 × 8');
+}
+
+log('\n=== M1e: Strong complementarity (sc) and Euler decomposition (eu) ===');
+{
+  const of = (d, k) => [...d.nodes.values()].filter(n => n.type.key === k);
+  const apply = (d, nodes, id) => { const r = rulesFor(d, nodes.map(n => n.id)).find(x => x.id === id); return r ? applyRewrite(d, r) : { ok: false, why: `${id} does not apply` }; };
+  const tensorOf = d => contractIR(diagramToIR(d)).tensor;
+  // a CNOT: a Z spider (control) joined by one wire to an X spider (target), with open legs
+  const cnot = (zBelow = true) => {
+    const d = new DiagramDocument('cnot');
+    const z = addN(d, NT.Z_SPIDER, 150, 250, { inputs: 1, outputs: 2 }), x = addN(d, NT.X_SPIDER, 250, 250, { inputs: 2, outputs: 1 });
+    if (zBelow) w(d, z, 1, x, 1); else { z.inputs = 2; z.outputs = 1; x.inputs = 1; x.outputs = 2; w(d, x, 1, z, 1); }
+    return { d, z, x };
+  };
+  for (const zBelow of [true, false]) {
+    const { d, z, x } = cnot(zBelow), before = tensorOf(d);
+    const r = apply(d, [z, x], 'bialgebra');
+    assert(r.ok, `(sc) applies to a phase-free Z and X spider joined by one wire (${zBelow ? 'Z → X' : 'X → Z'})`);
+    const kind = id => d.nodes.get(id).type.key, bip = d.wires.filter(w => new Set([kind(w.fromNodeId), kind(w.toNodeId)]).size === 2 && [kind(w.fromNodeId), kind(w.toNodeId)].every(k => /spider/.test(k)));
+    assert(of(d, 'x-spider').length === 2 && of(d, 'z-spider').length === 2 && bip.length === 4,
+      '…giving two X spiders and two Z spiders, each X joined to each Z (a 2 × 2 complete bipartite graph)');
+    const after = tensorOf(d);
+    // the same map up to a non-zero number (the check that made the step kept it)
+    const k = before.d.findIndex(z => C.abs(z) > 1e-9), lam = C.div(after.d[k], before.d[k]);
+    assert(!C.isZero(lam) && Tensor.equal(after, Tensor.scale(lam, before), 1e-9), `…the same map up to the number ${C.str(lam)}`);
+  }
+  // and back: the 2 × 2 bipartite graph of a CNOT's (sc) into one Z and one X spider again
+  {
+    const { d, z, x } = cnot(true), before = tensorOf(d);
+    apply(d, [z, x], 'bialgebra');
+    const four = [...of(d, 'x-spider'), ...of(d, 'z-spider')];
+    const r = rulesFor(d, four.map(n => n.id)).find(q => q.id === 'bialgebra');
+    assert(r && r.name === 'Strong complementarity (back to two spiders)', '(sc) backwards is offered on the complete bipartite graph');
+    const res = applyRewrite(d, r);
+    const after = tensorOf(d), k = before.d.findIndex(v => C.abs(v) > 1e-9), lam = C.div(after.d[k], before.d[k]);
+    assert(res.ok && of(d, 'z-spider').length === 1 && of(d, 'x-spider').length === 1 && Tensor.equal(after, Tensor.scale(lam, before), 1e-9),
+      '…giving one Z and one X spider joined by one wire: the CNOT again (up to a number)');
+    assert(!rulesFor(d, [...of(d, 'x-spider'), ...of(d, 'z-spider'), ...of(d, 'scalar')].map(n => n.id)).some(q => q.id === 'bialgebra' && q.ctx.back), '…not offered when the selection is not a bipartite graph');
+  }
+  // GHZ-like: a Z state with three legs, one into an X spider with two more outputs — the bipartite graph is 2 × 2 again
+  const d2 = new DiagramDocument('sc2');
+  const z2 = addN(d2, NT.Z_SPIDER, 200, 300, { inputs: 0, outputs: 3 }), x2 = addN(d2, NT.X_SPIDER, 260, 220, { inputs: 1, outputs: 2 });
+  w(d2, z2, 2, x2, 0);
+  assert(apply(d2, [z2, x2], 'bialgebra').ok, '(sc) with open legs only (a state into a spider)');
+  const ph = new DiagramDocument('sc3');
+  const z3 = addN(ph, NT.Z_SPIDER, 150, 250, { inputs: 1, outputs: 2, label: 'π/2' }), x3 = addN(ph, NT.X_SPIDER, 250, 250, { inputs: 2, outputs: 1 });
+  w(ph, z3, 1, x3, 1);
+  assert(!rulesFor(ph, [z3.id, x3.id]).some(r => r.id === 'bialgebra'), '…but not with a phase on a spider');
+  // Euler: H → Z(π/2) X(π/2) Z(π/2), then back to H
+  const e = new DiagramDocument('eu');
+  const i0 = addN(e, NT.IDENTITY, 200, 330), h = addN(e, NT.HADAMARD, 200, 250), o0 = addN(e, NT.IDENTITY, 200, 170);
+  w(e, i0, 0, h, 0); w(e, h, 0, o0, 0);
+  const H = tensorOf(e);
+  let r = apply(e, [h], 'euler');
+  const sp = [...of(e, 'z-spider'), ...of(e, 'x-spider')];
+  assert(r.ok && r.relation === '=' && sp.length === 3 && sp.every(n => n.label === 'π/2') && of(e, 'hadamard').length === 0,
+    '(eu) H becomes Z(π/2) X(π/2) Z(π/2), with the number that makes it exact');
+  assert(Tensor.equal(tensorOf(e), H, 1e-9), '…the same matrix as H');
+  r = apply(e, sp, 'euler');
+  assert(r.ok && of(e, 'hadamard').length === 1 && of(e, 'z-spider').length === 0, '…and the three spiders back into H');
+  assert(ruleById('bialgebra').pqs === 'sc' && ruleById('euler').pqs === 'eu' && ruleById('fuse').pqs === 'sp', 'PQS’s rule names: (sc), (eu), (sp)…');
+}
+
+log('\n=== M1f: Boolean View — parity matrices, phase polynomials, truth tables (PQS §4.1, §7.1) ===');
+{
+  const circ = (n, cells) => { const c = new CircuitDocument('b', n); c._edit(() => { for (const [t, q, gate, param] of cells) { while (c.columns.length <= t) c.columns.push(Array(n).fill(null)); c.columns[t][q] = param ? { gate, param } : { gate }; } }); return c; };
+  const eqM = (A, B) => JSON.stringify(A) === JSON.stringify(B);
+  let a = booleanOf(circ(2, [[0, 0, 'ctrl'], [0, 1, 'X']]));
+  assert(eqM(a.affine.A, [[1, 0], [1, 1]]) && a.affine.isCNOT && a.phase.terms.length === 0, 'CNOT (control q0): parity matrix [[1,0],[1,1]] — y₁ = x₀ ⊕ x₁');
+  a = booleanOf(circ(2, [[0, 0, 'ctrl'], [0, 1, 'X'], [1, 1, 'ctrl'], [1, 0, 'X'], [2, 0, 'ctrl'], [2, 1, 'X']]));
+  assert(eqM(a.affine.A, [[0, 1], [1, 0]]), 'Three CNOTs: the parity matrix of a swap');
+  assert(eqM(booleanOf(circ(2, [[0, 0, 'swap'], [0, 1, 'swap']])).affine.A, [[0, 1], [1, 0]]), '…the same as the swap gate’s');
+  a = booleanOf(circ(2, [[0, 0, 'X']]));
+  assert(eqM(a.affine.b, [1, 0]) && !a.affine.isCNOT, 'X on q0: affine, b = (1, 0)');
+  a = booleanOf(circ(1, [[0, 0, 'T']]));
+  assert(a.phase.terms.length === 1 && a.phase.terms[0].phase.equals(new Phase(1, 4)), 'T: φ(x) = π/4 · x₀');
+  a = booleanOf(circ(2, [[0, 0, 'ctrl'], [0, 1, 'Z']]));
+  const byMask = new Map(a.phase.terms.map(t => [t.mask, t.phase]));
+  assert(byMask.get(1).equals(new Phase(1, 2)) && byMask.get(2).equals(new Phase(1, 2)) && byMask.get(3).equals(new Phase(3, 2)),
+    'CZ: φ = π/2 x₀ + π/2 x₁ − π/2 (x₀ ⊕ x₁), as x·y = ½(x + y − x⊕y) (PQS (10.4))');
+  a = booleanOf(circ(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'X']]));
+  assert(!a.affine && a.table.find(r => r.x === 3).y === 7 && a.table.find(r => r.x === 7).y === 3 && a.table.filter(r => r.x !== r.y).length === 2,
+    'Toffoli: not affine; its truth table swaps 110 and 111 (x₀ = x₁ = 1)');
+  assert(/H on qubit 0/.test(booleanOf(circ(1, [[0, 0, 'H']])).why), 'H is not classical, and is named');
+  assert(booleanOf(circ(1, [[0, 0, 'P', 'α']])).symbolic, 'A symbolic phase: the phase polynomial is not written out');
+  // property: on random circuits of X, CNOT, swaps and (controlled) phases, A x ⊕ b and φ(x) agree with the truth table
+  let seed = 7; const rnd = k => (seed = (seed * 1103515245 + 12345) % 2147483648) % k;
+  const PH = ['Z', 'S', 'Sdg', 'T', 'Tdg'];
+  let agree = true, synthOk = true;
+  for (let trial = 0; trial < 40; trial++) {
+    const n = 2 + rnd(3), cells = [];
+    for (let t = 0; t < 8; t++) {
+      const kind = rnd(4), q = rnd(n), c = (q + 1 + rnd(n - 1)) % n;
+      if (kind === 0) cells.push([t, q, 'X']);
+      else if (kind === 1) cells.push([t, c, rnd(2) ? 'ctrl' : 'actrl'], [t, q, 'X']);
+      else if (kind === 2) cells.push([t, q, 'swap'], [t, c, 'swap']);
+      else { if (rnd(2)) cells.push([t, c, rnd(2) ? 'ctrl' : 'actrl']); cells.push([t, q, PH[rnd(PH.length)]]); }
+    }
+    const r = booleanOf(circ(n, cells));
+    for (const row of r.table) {
+      let y = 0;
+      r.affine.A.forEach((Ar, i) => { let v = r.affine.b[i]; Ar.forEach((x, j) => { v ^= x & ((row.x >> j) & 1); }); y |= v << i; });
+      let ph = r.phase.constant;
+      for (const t of r.phase.terms) { let p = 0, m = t.mask & row.x; while (m) { p ^= m & 1; m >>= 1; } if (p) ph = ph.add(t.phase); }
+      if (y !== row.y || !ph.mod2().equals(row.phase)) agree = false;
+    }
+    const s2 = synthCNOT(r.affine.A, r.affine.b);
+    const back = booleanOf(circ(n, s2.columns.flatMap((col, t) => col.map((c, q) => c && [t, q, c.gate]).filter(Boolean))));
+    if (!eqM(back.affine.A, r.affine.A) || !eqM(back.affine.b, r.affine.b)) synthOk = false;
+  }
+  assert(agree, 'On 40 random circuits: A x ⊕ b and e^{iφ(x)} agree with the truth table, for every x');
+  assert(synthOk, '…and Gaussian elimination gives back a CNOT circuit with the same parity matrix (and X gates for b)');
+  assert(synthCNOT([[1, 1], [1, 1]]).why, 'A parity matrix that is not invertible has no circuit');
+}
+
+log('\n=== M1g: Optimiser — simplify as a ZX-diagram, extract a circuit (PQS §3.4, ch. 5) ===');
+{
+  const C2 = (n, cols) => ({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols });
+  const g = (gate, param) => (param ? { gate, param } : { gate });
+  const sameMap = (a, b) => { const A = circuitTensor(a), B = circuitTensor(b); return A && B && Tensor.equalUpToPhase(A, B, 1e-8).equal; };
+  // random Clifford+T circuits with CNOTs, CZs and Toffolis: the extracted circuit is the same map, up to a global phase
+  let seed = 11; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const G1 = ['H', 'S', 'T', 'Tdg', 'Z', 'X', 'Sdg', 'Y'];
+  let all = 0, same = 0, before = 0, after = 0, tb = 0, ta = 0;
+  for (let trial = 0; trial < 40; trial++) {
+    const n = 2 + rnd(3), cols = [];
+    for (let t = 0; t < 4 + rnd(14); t++) {
+      const c = Array(n).fill(null), k = rnd(6), q = rnd(n), r = (q + 1 + rnd(n - 1)) % n;
+      if (k < 3) c[q] = g(G1[rnd(G1.length)]);
+      else if (k === 3) { c[r] = g(rnd(4) ? 'ctrl' : 'actrl'); c[q] = g('X'); }
+      else if (k === 4) { c[r] = g('ctrl'); c[q] = g(rnd(2) ? 'Z' : 'T'); }
+      else { const s = [0, 1, 2, 3].slice(0, n).find(x => x !== q && x !== r); if (s !== undefined) { c[r] = g('ctrl'); c[s] = g('ctrl'); c[q] = g('X'); } else c[q] = g('H'); }
+      cols.push(c);
+    }
+    const circ = C2(n, cols), res = zxOptimise(circ);
+    all++;
+    if (!res.why && sameMap(circ, C2(n, gatesToColumns(res.gates, n)))) same++;
+    if (!res.why) { before += res.before.total; after += res.after.total; tb += res.before.nonClifford; ta += res.after.nonClifford; }
+  }
+  assert(same === all, `40 random Clifford+T circuits (with CNOT, CZ, controlled T, Toffoli): every extracted circuit is the same map up to a global phase (${same}/${all})`);
+  assert(after < before && ta <= tb, `…and smaller: ${before} gates → ${after}; non-Clifford phases ${tb} → ${ta} (never more)`);
+  // Extraction's Gauss–Jordan step must leave input spiders' rows alone (a plain wire to an input is not in the matrix):
+  // with seed 7, circuit 280 was refused ("no gflow") before that was fixed
+  seed = 7; let refused = 0, wrong = 0;
+  for (let trial = 0; trial < 300; trial++) {
+    const n = 2 + rnd(3), cols = [];
+    for (let t = 0; t < 4 + rnd(18); t++) {
+      const c = Array(n).fill(null), k = rnd(6), q = rnd(n), r = (q + 1 + rnd(n - 1)) % n;
+      if (k < 3) c[q] = g(G1[rnd(G1.length)]);
+      else if (k === 3) { c[r] = g(rnd(4) ? 'ctrl' : 'actrl'); c[q] = g('X'); }
+      else if (k === 4) { c[r] = g('ctrl'); c[q] = g(rnd(2) ? 'Z' : 'T'); }
+      else { const s = [0, 1, 2, 3].slice(0, n).find(x => x !== q && x !== r); if (s !== undefined) { c[r] = g('ctrl'); c[s] = g('ctrl'); c[q] = g('X'); } else c[q] = g('H'); }
+      cols.push(c);
+    }
+    const circ = C2(n, cols), res = zxOptimise(circ);
+    if (res.why) refused++; else if (!sameMap(circ, C2(n, gatesToColumns(res.gates, n)))) wrong++;
+  }
+  assert(!refused && !wrong, `300 more random circuits: none refused, none wrong (refused ${refused}, wrong ${wrong})`);
+  // what it reads
+  const tof = zxOptimise(C2(3, [[g('ctrl'), g('ctrl'), g('X')]]));
+  assert(tof.before.t === 7, 'A Toffoli is read as Clifford+T with seven T gates');
+  const swap3 = zxOptimise(C2(2, [[g('ctrl'), g('X')], [g('X'), g('ctrl')], [g('ctrl'), g('X')]]));
+  assert(swap3.gates.every(x => x.g === 'CNOT' || x.g === 'SWAP') && sameMap(C2(2, [[g('swap'), g('swap')]]), C2(2, gatesToColumns(swap3.gates, 2))), 'Three CNOTs come back as CNOTs (or a swap): the same map as a swap');
+  const tt = zxOptimise(C2(1, [[g('T')], [g('T')]]));
+  assert(tt.gates.length === 1 && tt.gates[0].phase.equals(new Phase(1, 2)) && tt.after.t === 0, 'T·T fuses into one Z(π/2) = S: T-count 2 → 0');
+  assert(/measures/.test(zxOptimise(C2(1, [[g('measure')]])).why), 'A measurement is refused, with a reason');
+  assert(/symbol/.test(zxOptimise(C2(1, [[g('P', 'α')]])).why), '…and so is a symbolic phase');
+  assert(/controls/.test(zxOptimise(C2(4, [[g('ctrl'), g('ctrl'), g('ctrl'), g('X')]])).why), '…and a gate with three controls');
+  const lc = zxOptimise(C2(2, [[g('H'), g('H')], [g('ctrl'), g('Z')], [g('S'), g('S')], [g('ctrl'), g('Z')], [g('H'), g('H')]]), { level: 'clifford' });
+  assert(!lc.why && sameMap(C2(2, [[g('H'), g('H')], [g('ctrl'), g('Z')], [g('S'), g('S')], [g('ctrl'), g('Z')], [g('H'), g('H')]]), C2(2, gatesToColumns(lc.gates, 2))), 'Clifford simplification (local complementation, pivoting) keeps the map');
+}
+
+log('\n=== M1h: Stabiliser View — tableaux and stabiliser states (PQS ch. 6) ===');
+{
+  const pauliMatrix = P => {
+    const X = Tensor.fromRows([[0, 1], [1, 0]]), Zm = Tensor.fromRows([[1, 0], [0, -1]]);
+    let M = null;
+    P.x.forEach((x, q) => { let m = Tensor.identity(2); if (x) m = X; if (P.z[q]) m = Tensor.mul(m, Zm); M = M ? Tensor.kron(M, m) : m; });
+    return Tensor.scale([[1, 0], [0, 1], [-1, 0], [0, -1]][P.e], M);
+  };
+  let seed = 5; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const G1 = ['H', 'S', 'Sdg', 'X', 'Y', 'Z'];
+  let ok = 0;
+  for (let trial = 0; trial < 40; trial++) {
+    const n = 1 + rnd(3), cols = [];
+    for (let t = 0; t < 2 + rnd(10); t++) {
+      const c = Array(n).fill(null), q = rnd(n);
+      if (rnd(5) < 3 || n === 1) c[q] = { gate: G1[rnd(6)] };
+      else { const r = (q + 1 + rnd(n - 1)) % n; c[r] = { gate: rnd(3) ? 'ctrl' : 'actrl' }; c[q] = { gate: ['X', 'Z', 'Y'][rnd(3)] }; }
+      cols.push(c);
+    }
+    const circ = { nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols };
+    const tab = Stab.tableauOf(circ), U = circuitTensor(circ);
+    const P = { x: Array.from({ length: n }, () => rnd(2)), z: Array.from({ length: n }, () => rnd(2)), e: rnd(4) };
+    if (Tensor.equal(Tensor.mul(U, Tensor.mul(pauliMatrix(P), Tensor.dagger(U))), pauliMatrix(Stab.push(tab, P)), 1e-9)) ok++;
+  }
+  assert(ok === 40, `40 random Clifford circuits (H, S, S†, Paulis, CNOT, CZ, CY, anti-controls): U P U† from the tableau is U P U† in matrices (${ok}/40)`);
+  const ghz = Stab.stabilisersOf({ nQubits: 3, inputs: ['0', '0', '0'], columns: [[{ gate: 'H' }, null, null], [{ gate: 'ctrl' }, { gate: 'X' }, null], [null, { gate: 'ctrl' }, { gate: 'X' }]] });
+  assert(ghz.generators.map(Stab.pauliText).join() === '+XXX,+ZZI,+IZZ', 'GHZ (H, then two CNOTs, on |000⟩) is stabilised by +XXX, +ZZI, +IZZ');
+  const minus = Stab.stabilisersOf({ nQubits: 1, inputs: ['1'], columns: [[{ gate: 'H' }]] });
+  assert(Stab.pauliText(minus.generators[0]) === '−X', 'H|1⟩ = |−⟩ is stabilised by −X');
+  assert(Stab.pauliText(Stab.parsePauli('-iZY', 2)) === '−iZY' && Stab.pauliText(Stab.parsePauli('Y', 1)) === '+Y', 'Pauli strings read and write back, phases and Y included');
+  assert(Stab.pauliText(Stab.parsePauli('IZXZ', 4)) === '+IZXZ' && Stab.pauliText(Stab.parsePauli('-IY', 2)) === '−IY' && Stab.pauliText(Stab.parsePauli('iIY', 2)) === '+iIY',
+    'a Pauli string starting with I reads the I as a letter (not the phase i)');
+  // bit strings and symplectic matrices (PQS §6.4.3–6.4.4)
+  assert(Stab.bitText(Stab.parsePauli('X', 1)) === '(0|1)+' && Stab.bitText(Stab.parsePauli('Y', 1)) === '(1|1)+' && Stab.bitText(Stab.parsePauli('Z', 1)) === '(1|0)+', 'X, Y, Z as bit strings: (0|1), (1|1), (1|0), as PQS (6.19)');
+  assert(Stab.bitText(Stab.parsePauli('YX', 2)) === '(10|11)+' && Stab.bitText(Stab.parsePauli('-iZY', 2)) === '(11|01)−i', 'Y ⊗ X is (10|11), as in PQS after (6.23); a sign stays in front');
+  const cnotTab = Stab.tableauOf({ nQubits: 2, columns: [[{ gate: 'ctrl' }, { gate: 'X' }]] });
+  const SC = Stab.symplecticOf(cnotTab);
+  assert(JSON.stringify(SC) === '[[1,1,0,0],[0,1,0,0],[0,0,1,0],[0,0,1,1]]' && Stab.isSymplectic(SC), 'Ŝ(CNOT) is PQS’s matrix after (6.23), and it is symplectic');
+  const mulBits = (M, v) => M.map(r => r.reduce((s, b, j) => s ^ (b & v[j]), 0));
+  const yx = Stab.parsePauli('YX', 2), img = Stab.push(cnotTab, yx);
+  assert(JSON.stringify(mulBits(SC, [...yx.z, ...yx.x])) === JSON.stringify([...img.z, ...img.x]) && JSON.stringify([...img.z, ...img.x]) === '[1,0,1,0]', 'Ŝ(CNOT) times S(Y ⊗ X) is S(CNOT (Y ⊗ X) CNOT) = (1, 0, 1, 0), as PQS computes');
+  const cliff = Stab.tableauOf({ nQubits: 3, columns: [[{ gate: 'H' }, { gate: 'S' }, null], [{ gate: 'ctrl' }, null, { gate: 'X' }], [null, { gate: 'ctrl' }, { gate: 'Z' }], [{ gate: 'swap' }, { gate: 'swap' }, { gate: 'H' }]] });
+  assert(Stab.isSymplectic(Stab.symplecticOf(cliff)), 'A three-qubit Clifford circuit’s matrix is symplectic');
+  assert(!Stab.isSymplectic([[1, 1, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]]), 'CNOT on both halves the same way round is not symplectic');
+  assert(/not a Clifford gate/.test(Stab.tableauOf({ nQubits: 1, columns: [[{ gate: 'T' }]] }).why), 'T is not Clifford, and is named');
+  assert(/open input/.test(Stab.stabilisersOf({ nQubits: 1, inputs: ['open'], columns: [] }).why), 'An open input: a map, not a state');
+}
+
+log('\n=== M1i: Pattern Editor — gflow and circuits from measurement patterns (PQS ch. 9) ===');
+{
+  const prop = (A, B) => { const k = A.d.findIndex(z => C.abs(z) > 1e-9); if (k < 0) return false; return Tensor.equal(B, Tensor.scale(C.div(B.d[k], A.d[k]), A), 1e-8); };
+  const asCirc = (gates, n) => circuitTensor({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: gatesToColumns(gates, n) });
+  const line = { vertices: [{ input: true, angle: 'π/4' }, { angle: 'π/2' }, { output: true }], edges: [[0, 1], [1, 2]] };
+  const f = gflow(line);
+  assert(!f.why && JSON.stringify(f.layers) === '[[2],[1],[0]]' && JSON.stringify([...f.g]) === '[[1,[2]],[0,[1]]]', 'A line of three: a gflow, g(v₁) = {v₂}, g(v₀) = {v₁}, measured v₀ then v₁');
+  const ex = circuitFromGraph(asGraph(line));
+  const want = circuitTensor({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: [[{ gate: 'P', param: 'π/4' }], [{ gate: 'H' }], [{ gate: 'P', param: 'π/2' }], [{ gate: 'H' }]] });
+  assert(!ex.why && prop(want, asCirc(ex.gates, 1)), '…and it computes J(π/2) J(π/4), J(θ) = H Z(θ) (up to a number)');
+  const two = { vertices: [{ input: true, angle: '0' }, { output: true }, { input: true, angle: '0' }, { output: true }], edges: [[0, 1], [2, 3], [1, 3]] };
+  const e2 = circuitFromGraph(asGraph(two));
+  const cz = circuitTensor({ nQubits: 2, inputs: ['open', 'open'], outputs: ['open', 'open'], columns: [[{ gate: 'H' }, { gate: 'H' }], [{ gate: 'ctrl' }, { gate: 'Z' }]] });
+  assert(!gflow(two).why && !e2.why && prop(cz, asCirc(e2.gates, 2)), 'Two lines and a rung: (H ⊗ H) then CZ');
+  assert(/no gflow/.test(gflow({ vertices: [{ input: true, angle: '0' }, { angle: '0' }, { output: true }], edges: [[0, 2], [1, 2]] }).why), 'A pattern whose outcomes cannot all be corrected has no gflow');
+  assert(/as many/.test(circuitFromGraph(asGraph({ vertices: [{ input: true, angle: '0' }, { output: true }, { output: true }], edges: [[0, 1], [0, 2]] })).why), 'One input and two outputs: no circuit (as many of each are needed)');
+  // the pattern's map by simulation agrees with the extracted circuit
+  assert(prop(patternTensor(line), asCirc(ex.gates, 1)), 'patternTensor: the line’s map is the extracted circuit’s, up to a number');
+  // three planes (PQS §9.5): a phase gadget on the output is a YZ vertex (PQS (9.29), (9.33))
+  const gad = plane => ({ vertices: [{ input: true, angle: 'π/4', y: 0 }, { output: true, y: 0 }, { angle: 'π/3', plane, y: 1 }], edges: [[0, 1], [1, 2]] });
+  const gY = gflow(gad('YZ'));
+  assert(/no gflow/.test(gflow(gad('XY')).why || '') && !gY.why && gY.g.get(2).includes(2) && gY.layerOf[2] === 1,
+    'A gadget on the output: as an XY vertex no gflow, as a YZ vertex a 3-plane gflow with v ∈ g(v), corrected in the first round');
+  const wantG = circuitTensor({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: [[{ gate: 'P', param: 'π/4' }], [{ gate: 'H' }], [{ gate: 'P', param: 'π/3' }]] });
+  assert(prop(wantG, patternTensor(gad('YZ'))), '…and its map is J(π/4) then Z(π/3): the gadget is a phase gate on the output wire');
+  const exG = circuitFromGraph(asGraph(gad('YZ'), qubitOrder(gad('YZ'))));
+  assert(!exG.why && prop(wantG, asCirc(exG.gates, 1)), '…and ▭ As a circuit extracts that circuit (the YZ vertex a phase gadget, PQS (9.33))');
+  assert(/no gflow/.test(gflow({ vertices: [{ input: true, angle: '0', plane: 'YZ' }, { output: true }], edges: [[0, 1]] }).why || ''), 'An input measured in the YZ plane: no gflow (g(v) has no inputs, and YZ needs v ∈ g(v))');
+  // random 3-plane patterns: each with a 3-plane gflow is an isometry (up to a number)
+  {
+    let s = 21; const rnd = k => { s = (s * 1103515245 + 12345) % 2147483648; return (s >>> 16) % k; };
+    const A = ['π/4', 'π/2', '-π/4', '3π/4', 'π/8', 'π/3'], PL = ['XY', 'XZ', 'YZ'];
+    const iso = T => { const Cn = T.cols, R = T.rows, G = (i, j) => { let re = 0, im = 0; for (let r = 0; r < R; r++) { const a = T.d[r * Cn + i], b = T.d[r * Cn + j]; re += a[0] * b[0] + a[1] * b[1]; im += a[0] * b[1] - a[1] * b[0]; } return [re, im]; };
+      const n0 = G(0, 0)[0]; if (n0 < 1e-9) return false;
+      for (let i = 0; i < Cn; i++) for (let j = 0; j < Cn; j++) { const z = G(i, j); if (Math.abs(z[0] - (i === j ? n0 : 0)) > 1e-6 * n0 || Math.abs(z[1]) > 1e-6 * n0) return false; } return true; };
+    // PQS Def. 9.5.2: g(u) has no inputs; u ∈ g(u) iff Z ∈ λ(u); u ∈ Odd(g(u)) iff X ∈ λ(u); every other vertex of g(u) and Odd(g(u)) is later
+    const valid = (p, f) => {
+      const adj = p.vertices.map(() => new Set()); for (const [a, b] of p.edges) { adj[a].add(b); adj[b].add(a); }
+      for (const [u, gu] of f.g) {
+        const pl = p.vertices[u].plane || 'XY', odd = new Set();
+        for (const w of gu) for (const x of adj[w]) { if (odd.has(x)) odd.delete(x); else odd.add(x); }
+        if (gu.some(w => p.vertices[w].input) || gu.includes(u) !== (pl !== 'XY') || odd.has(u) !== (pl !== 'YZ')) return false;
+        if ([...gu, ...odd].some(w => w !== u && !(f.layerOf[w] < f.layerOf[u]))) return false;
+      }
+      return true;
+    };
+    let found = 0, ok = 0, xz = 0, extracted = 0;
+    for (let t = 0; t < 3000 && found < 60; t++) {
+      const k = 1 + rnd(2), n = 2 * k + rnd(5);
+      const vertices = Array.from({ length: n }, (_, i) => ({ x: i, y: i, angle: A[rnd(A.length)], plane: PL[rnd(3)] }));
+      for (let i = 0; i < k; i++) { vertices[i].input = true; vertices[i].plane = 'XY'; vertices[n - 1 - i] = { x: n - 1 - i, y: n - 1 - i, output: true }; }
+      const edges = []; for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (rnd(3) === 0) edges.push([a, b]);
+      const p = { vertices, edges };
+      if (gflow(p).why || !vertices.some(v => !v.output && v.plane !== 'XY')) continue;
+      found++; if (iso(patternTensor(p)) && valid(p, gflow(p))) ok++;
+      const ex3 = circuitFromGraph(asGraph(p, qubitOrder(p)));
+      if (!ex3.why && prop(patternTensor(p), asCirc(ex3.gates, k))) extracted++;
+      if (vertices.some(v => v.plane === 'XZ' && !v.output)) xz++;
+    }
+    assert(found >= 30 && xz >= 10 && ok === found, `${found} random patterns with XZ or YZ vertices (${xz} with XZ) and a 3-plane gflow: each gflow meets PQS Def. 9.5.2, and each pattern is an isometry, up to a number (${ok}/${found})`);
+    assert(extracted === found, `…and each gives a circuit, its XZ and YZ vertices read as phase gadgets, with the pattern’s map up to a number (${extracted}/${found})`);
+  }
+}
+
+log('\n=== M1k: The inputs |±i⟩ and the magic state |T⟩ (PQS §3.3.1, §6.5) ===');
+{
+  const r = 1 / Math.sqrt(2), w = [Math.cos(Math.PI / 4), Math.sin(Math.PI / 4)];
+  const one = s => { const c = new CircuitDocument('s', 1); c.setInput(0, s); return c; };
+  const amp = (s, k) => circuitTensor(one(s)).get(k, 0);
+  const near = (z, re, im) => Math.abs(z[0] - re) < 1e-9 && Math.abs(z[1] - im) < 1e-9;
+  assert(near(amp('+i', 0), r, 0) && near(amp('+i', 1), 0, r) && near(amp('-i', 1), 0, -r) && near(amp('T', 1), r * w[0], r * w[1]),
+    '|±i⟩ = (|0⟩ ± i|1⟩)/√2 and |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2, normalised');
+  for (const s of ['+i', '-i', 'T']) {
+    const c = one(s), via = SyncController.check(c, circuitToDirac(c).latex);
+    assert(via.exact, `|${s}⟩: the generated Dirac formula is exactly the circuit (its diagram has the right spider)`);
+  }
+  let threw = false; try { new CircuitDocument('o', 1).setOutput(0, 'T'); } catch { threw = true; }
+  assert(threw, 'The new states are inputs only: an output cannot post-select |T⟩');
+  const stab = ins => Stab.stabilisersOf({ nQubits: ins.length, inputs: ins, columns: [] });
+  assert(stab(['+i', '-i']).generators.map(Stab.pauliText).join(' ') === '+YI −IY', '|+i⟩ is stabilised by +Y and |−i⟩ by −Y');
+  const m = stab(['0', 'T']);
+  assert(m.why && m.magic === 1 && /not a stabiliser state/.test(m.why), '|T⟩ is not a stabiliser state, and the reason names it');
+  // magic state injection (PQS (3.85)): CNOT onto |T⟩, measure it, S controlled by the outcome
+  const inj = corr => { const c = new CircuitDocument('Injection', 2); c.setInput(1, 'T'); c.setOutput(1, 'discard');
+    c._edit(() => { c.columns = [[{ gate: 'ctrl' }, { gate: 'X' }], [null, { gate: 'measure' }], ...(corr ? [[{ gate: corr }, { gate: 'ctrl' }]] : [])]; }); return c; };
+  const Tch = '\\rho \\mapsto T \\rho T^\\dagger';
+  assert(SyncController.check(inj('S'), Tch).exact, 'Injection with the classically controlled S is the channel ρ ↦ TρT†');
+  assert(!SyncController.check(inj(null), Tch).exact && SyncController.check(inj(null), '\\rho \\mapsto \\frac{1}{2} T \\rho T^\\dagger + \\frac{1}{2} T^\\dagger \\rho T').exact,
+    'Without it: half the time T, half the time T†');
+  DocumentStore.clear();
+  const doc = DocumentStore.add(inj('S'));
+  const chk = { kind: 'diagram', doc: 'Injection', equals: Tch, only: ['ctrl', 'X', 'measure', 'S'] };
+  assert(gradeExercise([chk], { store: DocumentStore, formulas: [] }).passed === 1, 'The grader passes the injection circuit');
+  doc._edit(() => { doc.columns = [[{ gate: 'T' }, null]]; });
+  assert(gradeExercise([chk], { store: DocumentStore, formulas: [] }).passed === 0, '…and refuses a plain T gate');
+  DocumentStore.clear();
+}
+
+log('\n=== M1l: The Clifford hierarchy, level 3 (PQS Def. 6.5.1) ===');
+{
+  const c = (n, cols) => ({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols });
+  const L3 = x => Stab.levelThree(x).level3;
+  assert(L3(c(1, [[{ gate: 'T' }]])) && L3(c(3, [[{ gate: 'ctrl' }, { gate: 'ctrl' }, { gate: 'X' }]])) && L3(c(2, [[{ gate: 'ctrl' }, { gate: 'S' }]])),
+    'T, the Toffoli and controlled-S are in level 3');
+  assert(L3(c(1, [[{ gate: 'H' }]])) && L3(c(1, [[{ gate: 'H' }], [{ gate: 'T' }]])), 'A Clifford is in level 3 too, and so is T after a Clifford');
+  const z8 = Stab.levelThree(c(1, [[{ gate: 'P', param: 'π/8' }]]));
+  assert(z8.level3 === false && z8.witness === 'X0', 'Z(π/8) is not in level 3 (it is in level 4): X is the witness');
+  assert(!L3(c(2, [[{ gate: 'ctrl' }, { gate: 'T' }]])) && !L3(c(1, [[{ gate: 'RY', param: 'π/3' }]])), 'Controlled-T and Ry(π/3) are not in level 3');
+  assert(!L3(c(1, [[{ gate: 'T' }], [{ gate: 'H' }], [{ gate: 'T' }]])), 'T H T is not, although T and H are: level 3 is not closed under products');
+  assert(/limited/.test(Stab.levelThree(c(5, [[{ gate: 'T' }]])).why) && /measures/.test(Stab.levelThree(c(1, [[{ gate: 'measure' }]])).why), 'Too many qubits, or a measurement: said why');
+}
+
+log('\n=== M1n: Measuring every qubit of a stabiliser state: strong and weak simulation (PQS §5.4.2) ===');
+{
+  let seed = 11; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const G1 = ['H', 'S', 'Sdg', 'X', 'Y', 'Z'], INS = ['0', '1', '+', '-', '+i', '-i'];
+  let ok = 0;
+  for (let trial = 0; trial < 60; trial++) {
+    const n = 1 + rnd(4), cols = [];
+    for (let t = 0; t < 2 + rnd(12); t++) {
+      const c = Array(n).fill(null), q = rnd(n);
+      if (rnd(5) < 3 || n === 1) c[q] = { gate: G1[rnd(6)] };
+      else { const r = (q + 1 + rnd(n - 1)) % n; c[r] = { gate: rnd(3) ? 'ctrl' : 'actrl' }; c[q] = { gate: ['X', 'Z', 'Y'][rnd(3)] }; }
+      cols.push(c);
+    }
+    const circ = { nQubits: n, inputs: Array.from({ length: n }, () => INS[rnd(6)]), outputs: Array(n).fill('open'), columns: cols };
+    const out = Stab.outcomesOf(Stab.stabilisersOf(circ)), p = circuitTensor(circ).d.map(([re, im]) => re * re + im * im);
+    const bits = i => i.toString(2).padStart(n, '0');
+    const support = p.map((v, i) => [v, i]).filter(([v]) => v > 1e-9).map(([, i]) => bits(i));
+    const sameP = support.every(x => Math.abs(p[parseInt(x, 2)] - 1 / out.count) < 1e-9);
+    const marg = out.marginal.every((m, q) => Math.abs(m - p.reduce((s, v, i) => s + (bits(i)[q] === '1' ? v : 0), 0)) < 1e-9);
+    const drawn = Stab.sampleOutcomes(out, 20, () => rnd(1000) / 1000).every(x => support.includes(x));
+    if (JSON.stringify(Stab.allOutcomes(out, 64)) === JSON.stringify(support) && sameP && marg && drawn) ok++;
+  }
+  assert(ok === 60, `Outcomes from the stabilisers match the state vector: the support, equal probabilities, each qubit’s marginal, and samples in the support (${ok}/60 random Clifford states)`);
+  const ghz = Stab.outcomesOf(Stab.stabilisersOf({ nQubits: 3, inputs: ['0', '0', '0'], columns: [[{ gate: 'H' }, null, null], [{ gate: 'ctrl' }, { gate: 'X' }, null], [null, { gate: 'ctrl' }, { gate: 'X' }]] }));
+  const shots = Stab.sampleOutcomes(ghz, 2000);
+  const zeros = shots.filter(x => x === '000').length;
+  assert(JSON.stringify(Stab.allOutcomes(ghz)) === '["000","111"]' && ghz.marginal.every(m => m === 0.5) && zeros + shots.filter(x => x === '111').length === 2000 && zeros > 850 && zeros < 1150,
+    'GHZ: outcomes 000 and 111, each ½, every qubit ½; 2000 shots split roughly evenly');
+  const demo = Stab.outcomesOf(Stab.stabilisersOf({ nQubits: 4, inputs: ['0', '0', '0', '0'], columns: [[{ gate: 'H' }, { gate: 'H' }, null, { gate: 'X' }], [{ gate: 'ctrl' }, null, { gate: 'X' }, null], [null, { gate: 'ctrl' }, { gate: 'X' }, null], [null, { gate: 'S' }, null, null]] }));
+  assert(JSON.stringify(demo.parities) === '[{"a":[1,1,1,0],"b":0},{"a":[0,0,0,1],"b":1}]' && demo.count === 4 && JSON.stringify(demo.marginal) === '[0.5,0.5,0.5,1]',
+    'Demo 5.3’s state: x₀ ⊕ x₁ ⊕ x₂ = 0 and x₃ = 1, four outcomes each ¼, x₃ always 1');
+  assert(Stab.allOutcomes(Stab.outcomesOf(Stab.stabilisersOf({ nQubits: 5, inputs: Array(5).fill('+'), columns: [] }))) === null, '32 outcomes are too many to list');
+}
+
+log('\n=== M1m: Cluster states in the Pattern Editor’s examples (PQS §9.1.1) ===');
+{
+  const grid = PATTERN_EXAMPLES.cluster, carved = PATTERN_EXAMPLES.carved;
+  const count = (p, k) => p.vertices.filter(v => v[k]).length;
+  assert(grid.vertices.length === 15 && grid.edges.length === 22 && count(grid, 'input') === 3 && count(grid, 'output') === 3, 'The cluster state is a 3 × 5 grid: 15 vertices, 22 edges, a column of inputs and one of outputs');
+  assert(gflow(grid).depth === 4 && !circuitFromGraph(asGraph(grid)).why, 'It has a gflow, measured in 4 rounds, and extracts to a circuit');
+  const deg = carved.vertices.map((_, i) => carved.edges.filter(e => e.includes(i)).length);
+  assert(carved.vertices.length === 7 && carved.edges.length === 6 && deg.filter(d => d === 1).length === 2 && !gflow(carved).why, 'Carved: a line of seven, one input and one output, with a gflow');
+}
+
+log('\n=== M1j: Grading a measurement pattern (the pattern check) ===');
+{
+  DocumentStore.clear();
+  const t = DocumentStore.add(new CircuitDocument('Target', 1));
+  t._edit(() => { t.columns = [[{ gate: 'P', param: 'π/4' }], [{ gate: 'XP', param: 'π/2' }]]; });
+  const lineOf = angles => ({ vertices: [...angles.map((a, k) => ({ x: k * 90, y: 100, angle: a, ...(k ? {} : { input: true }) })), { x: angles.length * 90, y: 100, output: true }], edges: angles.map((_, k) => [k, k + 1]) });
+  const pass = (c, ps) => gradeExercise([c], { store: DocumentStore, formulas: [], patterns: ps }).results[0];
+  const want = { kind: 'pattern', gflow: true, inputs: 1, outputs: 1, unitary: 'Target' };
+  assert(pass(want, [lineOf(['π/4', 'π/2'])]).ok, 'A line measured at π/4 then π/2 implements Z(π/4) then X(π/2), up to a global phase');
+  const swapped = pass(want, [lineOf(['π/2', 'π/4'])]);
+  assert(!swapped.ok && /does not implement/.test(swapped.detail), 'The angles the other way round: a different gate, and the feedback says so');
+  assert(pass(want, [{ vertices: [], edges: [] }, lineOf(['π/4', 'π/2'])]).ok, 'An empty pattern beside a right one: the right one counts');
+  assert(/no measurement pattern/.test(pass(want, []).detail), 'No pattern at all: said so');
+  const twoIn = { vertices: [{ x: 0, y: 0, input: true, angle: '0' }, { x: 0, y: 100, input: true, angle: '0' }, { x: 90, y: 50, angle: '0' }, { x: 180, y: 50, output: true }], edges: [[0, 2], [1, 2], [2, 3]] };
+  assert(pass({ kind: 'pattern', gflow: false }, [twoIn]).ok && /no gflow/.test(pass({ kind: 'pattern', gflow: true }, [twoIn]).detail), 'gflow: false passes a pattern with none; gflow: true says it has none');
+  const long = lineOf(['0', '0', '0', '0']);
+  assert(pass({ kind: 'pattern', maxRounds: 4 }, [long]).ok && /4 rounds/.test(pass({ kind: 'pattern', maxRounds: 3 }, [long]).detail), 'maxRounds: a line of four measurements takes 4 rounds');
+  assert(/2 inputs/.test(pass({ kind: 'pattern', inputs: 1 }, [twoIn]).detail), 'inputs: the count is checked');
+  const tree = { type: 'split', children: [{ type: 'leaf', editorType: 'Pattern Editor', state: { pattern: long } }, { type: 'leaf', editorType: 'Circuit Editor', state: {} }] };
+  assert(patternsInLayout(tree).length === 1 && patternsInLayout(tree)[0] === long && patternsInLayout(null).length === 0, 'patternsInLayout finds the Pattern Editors’ patterns in a layout');
+  DocumentStore.clear();
+}
+
+log('\n=== M1n: Grading measurement outcomes (the outcomes check, PQS §5.4.2) ===');
+{
+  DocumentStore.clear();
+  const mk = (name, cols, ins) => { const c = DocumentStore.add(new CircuitDocument(name, 3)); c._edit(() => { c.columns = cols; }); ins.forEach((s, q) => c.setInput(q, s)); return c; };
+  const g = (gate, param) => (param ? { gate, param } : { gate });
+  mk('Even', [[g('H'), g('H'), null], [g('ctrl'), null, g('X')], [null, g('ctrl'), g('X')]], ['0', '0', '0']);
+  mk('GHZ', [[g('H'), null, null], [g('ctrl'), g('X'), null], [g('ctrl'), null, g('X')]], ['0', '0', '0']);
+  mk('Magic', [], ['0', '0', 'T']);
+  const grade = c => gradeExercise([c], { store: DocumentStore, formulas: [], answers: {} }).results[0];
+  const EVEN = ['000', '011', '101', '110'];
+  assert(grade({ kind: 'outcomes', doc: 'Even', support: EVEN }).ok, 'H, H and two CNOTs onto q2: the outcomes are exactly the even-parity strings');
+  const ghz = grade({ kind: 'outcomes', doc: 'GHZ', support: EVEN });
+  assert(!ghz.ok && /111/.test(ghz.detail), 'GHZ instead: it can give 111, and the feedback names it');
+  assert(grade({ kind: 'outcomes', doc: 'GHZ', count: 2 }).ok && /4 are wanted/.test(grade({ kind: 'outcomes', doc: 'GHZ', count: 4 }).detail), 'count: GHZ has 2 outcomes');
+  assert(grade({ kind: 'outcomes', doc: 'Even', marginal: [0.5, 0.5, 0.5] }).ok && !grade({ kind: 'outcomes', doc: 'Even', marginal: [null, null, 0] }).ok, 'marginal: each qubit of Even gives 1 half the time');
+  assert(/not a stabiliser state/.test(grade({ kind: 'outcomes', doc: 'Magic', count: 1 }).detail), 'A |T⟩ input: its outcomes cannot be read off, and it says why');
+  assert(/does not allow/.test(grade({ kind: 'outcomes', doc: 'Even', support: EVEN, only: ['H'] }).detail), 'only: the gate rules apply too');
+  DocumentStore.clear();
+}
+
+log('\n=== M1o: Graph-like rewrites: local complementation, pivoting, gadget fusion (PQS ch. 5, 7) ===');
+{
+  // a graph-like diagram: Z spiders on a grid, Hadamard edges, an input on vertex 0 and an output on the last
+  const graph = (nV, edges, phases) => {
+    const d = new DiagramDocument('g');
+    const pos = i => ({ x: 120 + (i % 3) * 110, y: 520 - Math.floor(i / 3) * 120 });
+    const nd = (type, x, y, i, o, label = '') => { const n = new DiagramNode(type, x, y); n.inputs = i; n.outputs = o; n.label = label; d.nodes.set(n.id, n); return n; };
+    const deg = Array.from({ length: nV }, () => ({ i: 0, o: 0 }));
+    const dirE = edges.map(([a, b]) => (pos(a).y > pos(b).y || (pos(a).y === pos(b).y && pos(a).x < pos(b).x) ? [a, b] : [b, a]));
+    for (const [a, b] of dirE) { deg[a].o++; deg[b].i++; }
+    deg[0].i++; deg[nV - 1].o++;
+    const vs = Array.from({ length: nV }, (_, i) => nd(NT.Z_SPIDER, pos(i).x, pos(i).y, deg[i].i, deg[i].o, phases[i]));
+    const used = vs.map(() => ({ i: 0, o: 0 }));
+    const w = (a, ap, b, bp) => d.wires.push(new DiagramWire(a.id, ap, b.id, bp));
+    for (const [a, b] of dirE) { const h = nd(NT.HADAMARD, (pos(a).x + pos(b).x) / 2 + 10, (pos(a).y + pos(b).y) / 2, 1, 1); w(vs[a], used[a].o++, h, 0); w(h, 0, vs[b], used[b].i++); }
+    const i0 = nd(NT.IDENTITY, pos(0).x, pos(0).y + 60, 1, 1), o0 = nd(NT.IDENTITY, pos(nV - 1).x, pos(nV - 1).y - 60, 1, 1);
+    w(i0, 0, vs[0], used[0].i++); w(vs[nV - 1], used[nV - 1].o++, o0, 0);
+    return { d, vs };
+  };
+  const hCount = d => [...d.nodes.values()].filter(n => n.type === NT.HADAMARD).length;
+  // a star: centre 1 (π/2) joined to 0, 2, 3; removing it joins 0, 2 and 3 in a triangle, each with −π/2
+  {
+    const { d, vs } = graph(4, [[0, 1], [1, 2], [1, 3], [2, 3]], ['', 'π/2', 'π/4', '']);
+    const r = rulesFor(d, [vs[1].id]).find(x => x.id === 'lc-remove');
+    assert(r && r.group === 'graph', 'Local complementation applies to an internal π/2 spider, in the Graph-like group');
+    const res = applyRewrite(d, r);
+    assert(res.ok && !d.nodes.has(vs[1].id) && hCount(d) === 2, `…it checks, the spider goes, and the edges among 0, 2, 3 are complemented (2–3 goes, 0–2 and 0–3 come): ${hCount(d)} H edges`);
+    assert(vs[0].label === '-π/2' && vs[2].label === '-π/4' && vs[3].label === '-π/2', `…and each neighbour gets −π/2 (${vs[0].label}, ${vs[2].label}, ${vs[3].label})`);
+    assert(!rulesFor(d, [vs[0].id]).some(x => x.id === 'lc-remove'), 'A boundary spider (with an input) is not removed');
+  }
+  {
+    const { d, vs } = graph(4, [[0, 1], [1, 2], [2, 3]], ['', 'π/4', '', '']);
+    assert(!rulesFor(d, [vs[1].id]).some(x => x.id === 'lc-remove'), 'A π/4 spider is not removed by local complementation');
+  }
+  // pivoting: 1 (π) and 2 (0) joined, with neighbours 0 (only 1’s), 3 (only 2’s), 4 (both)
+  {
+    const { d, vs } = graph(5, [[0, 1], [1, 2], [2, 3], [1, 4], [2, 4], [3, 4]], ['', 'π', '', 'π/2', 'α']);
+    const r = rulesFor(d, [vs[1].id, vs[2].id]).find(x => x.id === 'pivot-remove');
+    const res = r && applyRewrite(d, r);
+    assert(res && res.ok && !d.nodes.has(vs[1].id) && !d.nodes.has(vs[2].id), 'Pivoting removes two joined internal spiders with phases π and 0, and checks');
+    assert(vs[0].label === '' && vs[3].label === '-π/2' && vs[4].label === 'α', `…only 1’s neighbours get kπ = 0, only 2’s get jπ = π, both get (j+k+1)π = 0 (${vs[0].label || 0}, ${vs[3].label}, ${vs[4].label})`);
+  }
+  // random graph-like diagrams: every removal the rules offer checks (the checker refuses any that would change the map)
+  let seed = 5; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const PH = ['', 'π/2', 'π', '-π/2', 'π/4', 'α'];
+  let offered = 0, ok = 0;
+  for (let t = 0; t < 60; t++) {
+    const nV = 4 + rnd(4), edges = [];
+    for (let a = 0; a < nV; a++) for (let b = a + 1; b < nV; b++) if (rnd(3) === 0) edges.push([a, b]);
+    const { d, vs } = graph(nV, edges, Array.from({ length: nV }, () => PH[rnd(PH.length)]));
+    const pairs = [...vs.map(u => [u.id]), ...vs.flatMap(u => vs.filter(v => v !== u).map(v => [u.id, v.id]))];
+    const hit = pairs.map(ids => [ids, rulesFor(d, ids).find(x => x.group === 'graph')]).find(([, r]) => r);
+    if (!hit) continue;
+    offered++; if (applyRewrite(d, hit[1]).ok) ok++;
+  }
+  assert(offered > 30 && ok === offered, `60 random graph-like diagrams: every local complementation or pivot offered checks (${ok}/${offered})`);
+  // gadget fusion: two gadgets on the same two spiders
+  {
+    const d = new DiagramDocument('gadgets');
+    const nd = (type, x, y, i, o, label = '') => { const n = new DiagramNode(type, x, y); n.inputs = i; n.outputs = o; n.label = label; d.nodes.set(n.id, n); return n; };
+    const w = (a, ap, b, bp) => d.wires.push(new DiagramWire(a.id, ap, b.id, bp));
+    const q0 = nd(NT.Z_SPIDER, 100, 300, 1, 3), q1 = nd(NT.Z_SPIDER, 300, 300, 1, 3);
+    const i0 = nd(NT.IDENTITY, 100, 400, 1, 1), i1 = nd(NT.IDENTITY, 300, 400, 1, 1), o0 = nd(NT.IDENTITY, 100, 150, 1, 1), o1 = nd(NT.IDENTITY, 300, 150, 1, 1);
+    w(i0, 0, q0, 0); w(i1, 0, q1, 0); w(q0, 0, o0, 0); w(q1, 0, o1, 0);
+    const gad = (x, label, port) => { const hub = nd(NT.X_SPIDER, x, 230, 2, 1); const leaf = nd(NT.Z_SPIDER, x, 170, 1, 0, label); w(q0, port, hub, 0); w(q1, port, hub, 1); w(hub, 0, leaf, 0); return leaf; };
+    const a = gad(180, 'α', 1), b = gad(230, 'β', 2);
+    const r = rulesFor(d, [a.id, b.id]).find(x => x.id === 'gadget-fuse');
+    const res = r && applyRewrite(d, r);
+    assert(res && res.ok && a.label === 'α+β' && !d.nodes.has(b.id) && q0.outputs === 2 && q1.outputs === 2, `Two gadgets on the same qubits fuse, phases adding, and it checks (${a.label}; relation ${res && res.relation})`);
+    assert(!rulesFor(d, [a.id, q0.id]).some(x => x.id === 'gadget-fuse'), 'A gadget and a wire spider: no gadget fusion');
+  }
+  // gadget walking (PQS (7.14)–(7.16)): a CNOT from q0 to q1, a gadget on a spider beside its target (or control),
+  // perhaps also on the control wire and on a third wire q2
+  {
+    const walk = ({ label, onC = false, onQ2 = false, side = 'target' }) => {
+      const d = new DiagramDocument('walk');
+      const nd = (type, x, y, l = '') => { const n = new DiagramNode(type, x, y); n.inputs = 0; n.outputs = 0; n.label = l; d.nodes.set(n.id, n); return n; };
+      // a wire from a's next output to b's next input (identity wires: their one port)
+      const w = (a, b) => { const ap = a.type === NT.IDENTITY ? 0 : a.outputs++, bp = b.type === NT.IDENTITY ? 0 : b.inputs++; d.wires.push(new DiagramWire(a.id, ap, b.id, bp)); };
+      const id = (x, y) => { const n = nd(NT.IDENTITY, x, y); n.inputs = 1; n.outputs = 1; return n; };
+      const [i0, o0, i1, o1, i2, o2] = [id(100, 460), id(100, 120), id(220, 460), id(220, 120), id(340, 460), id(340, 120)];
+      const t = nd(NT.X_SPIDER, 220, 260), c = nd(NT.Z_SPIDER, 100, 260), e = nd(NT.Z_SPIDER, 340, 330);
+      const hub = nd(NT.X_SPIDER, 260, 380), leaf = nd(NT.Z_SPIDER, 300, 420, label);
+      const a = nd(NT.Z_SPIDER, side === 'target' ? 220 : 100, 330);
+      if (side === 'target') { w(i1, a); w(a, t); w(i0, c); } else { w(i0, a); w(a, c); w(i1, t); }
+      w(c, t); w(t, o1); w(c, o0); w(i2, e); w(e, o2);
+      w(a, hub); w(hub, leaf);
+      if (onC) w(hub, c);
+      if (onQ2) w(e, hub);
+      return { d, leaf, hub, a, t, c };
+    };
+    const wireBetween = (d, x, y) => d.wires.some(v => (v.fromNodeId === x.id && v.toNodeId === y.id) || (v.fromNodeId === y.id && v.toNodeId === x.id));
+    const hubLegs = (d, hub) => d.wires.filter(x => x.fromNodeId === hub.id || x.toNodeId === hub.id).length;
+    {
+      const { d, leaf, hub, t, c } = walk({ label: 'π/4' });
+      const r = rulesFor(d, [leaf.id, t.id]).find(x => x.id === 'gadget-walk');
+      const res = r && applyRewrite(d, r);
+      assert(res && res.ok && hubLegs(d, hub) === 3 && wireBetween(d, hub, c), `(7.15): a gadget on the target walks through and gains a leg on the control, and it checks (relation ${res && res.relation}${res && res.scalar ? ', number ' + res.scalar : ''})`);
+    }
+    {
+      const { d, leaf, hub, t, c } = walk({ label: 'π/4', onC: true });
+      const r = rulesFor(d, [leaf.id, t.id]).find(x => x.id === 'gadget-walk');
+      const res = r && applyRewrite(d, r);
+      assert(res && res.ok && hubLegs(d, hub) === 2 && !wireBetween(d, hub, c), `(7.16): a gadget on both qubits loses its leg on the control, and it checks (relation ${res && res.relation}${res && res.scalar ? ', number ' + res.scalar : ''})`);
+    }
+    {
+      const { d, leaf, hub, c } = walk({ label: 'α', side: 'control' });
+      const r = rulesFor(d, [leaf.id, c.id]).find(x => x.id === 'gadget-walk');
+      const res = r && applyRewrite(d, r);
+      assert(res && res.ok && res.relation === '=' && hubLegs(d, hub) === 2, `(7.14): past the control it is unchanged, exactly (relation ${res && res.relation})`);
+    }
+    // every variant: phases, a third leg on q2, on the control or not, either side
+    let tries = 0, good = 0;
+    for (const label of ['π/4', '-π/2', 'π', 'α', 'π/8'])
+      for (const onQ2 of [false, true]) for (const onC of [false, true]) for (const side of ['target', 'control']) {
+        if (side === 'control' && onC) continue;
+        const { d, leaf, t, c } = walk({ label, onC, onQ2, side });
+        const r = rulesFor(d, [leaf.id, side === 'target' ? t.id : c.id]).find(x => x.id === 'gadget-walk');
+        tries++; if (r && applyRewrite(d, r).ok) good++;
+      }
+    assert(good === tries, `Gadget walking in ${tries} variants (phases, a leg on a third wire, on the control or not, either end): each is offered and checks (${good}/${tries})`);
+  }
+  // copying a state through a spider whose other legs are wired (it once gave those legs a second, open copy)
+  {
+    const d = new DiagramDocument('copy');
+    const nd = (type, x, y, i, o, label = '') => { const n = new DiagramNode(type, x, y); n.inputs = i; n.outputs = o; n.label = label; d.nodes.set(n.id, n); return n; };
+    const w = (a, ap, b, bp) => d.wires.push(new DiagramWire(a.id, ap, b.id, bp));
+    const k = nd(NT.Z_SPIDER, 200, 400, 0, 1), x = nd(NT.X_SPIDER, 200, 340, 1, 2), o0 = nd(NT.IDENTITY, 150, 260, 1, 1), o1 = nd(NT.IDENTITY, 250, 260, 1, 1);
+    w(k, 0, x, 0); w(x, 0, o0, 0); w(x, 1, o1, 0);
+    const res = applyRewrite(d, rulesFor(d, [k.id, x.id]).find(r => r.id === 'copy'));
+    const states = [...d.nodes.values()].filter(n => n.type === NT.Z_SPIDER);
+    assert(res.ok && states.length === 2 && states.every(n => n.outputs === 1 && n.inputs === 0), `A Z(0) state copies through an X spider with two wired legs: two states, one per leg (${states.length})`);
+  }
+}
+
+log('\n=== M1p: Phase-free states as subspaces of 𝔽₂ⁿ (PQS §4.3) ===');
+{
+  const g = gate => ({ gate });
+  const C3 = (ins, cols) => ({ nQubits: 3, inputs: ins, outputs: ['open', 'open', 'open'], columns: cols });
+  // |+⟩|+⟩|0⟩, CNOT 0→1, CNOT 1→2: (x₀, x₀⊕x₁, x₀⊕x₁) — S = {000, 011, 100, 111}
+  const c = C3(['+', '+', '0'], [[g('ctrl'), g('X'), null], [null, g('ctrl'), g('X')]]);
+  const sp = subspaceOf(c, booleanOf(c));
+  assert(JSON.stringify(sp.elements) === '["000","011","100","111"]' && sp.basis.length === 2, `A CNOT circuit on |+⟩|+⟩|0⟩: S has the four strings it should (${sp.elements})`);
+  assert(JSON.stringify(sp.perp) === '[[0,1,1]]', 'S⊥ = Span{011}: one parity check, x₁ ⊕ x₂ = 0');
+  // the state really is the uniform superposition over S, and so is the Z-X normal form, up to a number
+  const uniform = els => { const T = Tensor.zeros(8, 1); for (const e of els) T.set(parseInt(e, 2), 0, [1, 0]); return T; };
+  const want = uniform(sp.elements);
+  assert(Tensor.equalUpToPhase(circuitTensor(c), want).equal, 'The circuit’s state is the sum of |x⟩ over S, up to a number (Thm 4.3.2)');
+  const nf = zxNormalForm(new DiagramDocument('nf'), sp.basis, 3);
+  assert(Tensor.equalUpToPhase(evaluateDiagram(nf.toIR()).tensor, want).equal, 'The Z-X normal form drawn from S’s basis is the same state up to a number (Def. 4.3.1)');
+  assert(/π phase/.test(subspaceOf(C3(['1', '+', '0'], []), booleanOf(C3(['1', '+', '0'], []))).why), 'A |1⟩ input: a state, but not phase-free, and it says why');
+  assert(subspaceOf(C3(['open', '+', '0'], []), booleanOf(C3(['open', '+', '0'], []))) === null, 'An open input: a map, so no subspace');
+  const ghz = C3(['+', '0', '0'], [[g('ctrl'), g('X'), null], [g('ctrl'), null, g('X')]]);
+  const sg = subspaceOf(ghz, booleanOf(ghz));
+  assert(JSON.stringify(sg.basis) === '[[1,1,1]]' && sg.perp.length === 2, 'GHZ: S = Span{111}, and S⊥ has two vectors (PQS’s example in §4.3.2)');
+}
+
+log('\n=== M1q: Pauli boxes (PQS §6.2, Definition 6.2.3, (6.8)) ===');
+{
+  const PM = { I: [[1, 0], [0, 1]], X: [[0, 1], [1, 0]], Z: [[1, 0], [0, -1]], Y: [[[0, 0], [0, -1]], [[0, 1], [0, 0]]] };
+  const pm = p => Tensor.fromRows(PM[p].map(r => r.map(x => (Array.isArray(x) ? x : [x, 0]))));
+  const L = ['I', 'X', 'Y', 'Z'];
+  const strs = [...L, ...L.flatMap(a => L.map(b => a + b)), 'XYZ', 'ZIZ', 'III', 'YYX'];
+  const wrong = strs.filter(s => {
+    const d = new DiagramDocument('p'); addPauliBox(d, s, 0, 0);
+    const T = evaluateDiagram(d.toIR()).tensor, N = 1 << s.length;
+    const P = [...s].map(pm).reduce((a, b) => Tensor.kron(a, b));
+    if (T.rows !== 2 * N || T.cols !== N) return true;
+    for (const k of [0, 1]) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const got = T.d[(k * N + r) * N + c], p = P.d[r * N + c], sg = k ? -1 : 1;
+      if (Math.abs(got[0] - ((r === c) + sg * p[0]) / 2) > 1e-9 || Math.abs(got[1] - sg * p[1] / 2) > 1e-9) return true;
+    }
+    return false;
+  });
+  assert(!wrong.length, `⟨k| on a Pauli box's outcome is exactly ½(I + (−1)ᵏP), for ${strs.length} strings (Prop. 6.2.4)${wrong.length ? ': not ' + wrong : ''}`);
+  // renamed in place: the wires on the legs it keeps stay
+  const d = new DiagramDocument('r'); const box = addPauliBox(d, 'XZ', 300, 300);
+  const a = addN(d, NT.IDENTITY, 280, 400), b = addN(d, NT.IDENTITY, 320, 400), o = addN(d, NT.IDENTITY, 330, 200);
+  w(d, a, 0, box, 0); w(d, b, 0, box, 1); w(d, box, 2, o, 0);
+  rebuildPauliBox(d, box, 'Y');
+  assert(box.inputs === 1 && box.outputs === 2 && box.label === 'Y' && d.wires.length === 1 && d.wires[0].fromNodeId === a.id,
+    'Renaming a Pauli box rebuilds it: XZ → Y keeps the wire on input 0 and drops those on legs it no longer has');
+  const back = DiagramDocument.fromJSON(JSON.parse(JSON.stringify(d.toJSON())));
+  const nb = [...back.nodes.values()].find(n => n.label === 'Y');
+  assert(isPauliBox(nb) && nb.definition.pauli === 'Y', 'A Pauli box is still one after saving and loading');
+  assert(!isPauliString('XA') && !isPauliString('') && isPauliString('IXYZ'), 'Only strings of I, X, Y, Z are Pauli strings');
+}
+
+log('\n=== M1r: H-boxes and their rules (PQS §10.2, Figure 10.1) ===');
+{
+  const ev = d => evaluateDiagram(d.toIR()).tensor;
+  const close = (T, rows) => { const R = Tensor.fromRows(rows.map(r => r.map(x => (Array.isArray(x) ? x : [x, 0])))); return T && T.rows === R.rows && T.cols === R.cols && Tensor.equal(T, R, 1e-9); };
+  const s = Math.SQRT1_2;
+  // (10.9): two inputs, one output, phase α: every entry 1/√2 but the all-ones one, e^{iα}/√2
+  let d = new DiagramDocument('h'); let h = addN(d, NT.H_BOX, 0, 0, { inputs: 2, outputs: 1, label: 'π/2' });
+  assert(close(ev(d), [[s, s, s, s], [s, s, s, [0, s]]]), 'An H-box is (1/√2) Σ e^{iα·j₁j₂k} |k⟩⟨j₁j₂| (PQS (10.8), (10.9))');
+  h.label = ''; h.inputs = 1;
+  assert(close(ev(d), [[s, s], [s, -s]]), 'With no label its phase is π, and with two legs it is the Hadamard (PQS (10.10), (10.11))');
+  h.inputs = 0; h.outputs = 0; h.label = 'π/2';
+  assert(close(ev(d), [[[0, s]]]), 'With no legs it is the number e^{iα}/√2');
+  // (10.16): AND is a phase-free H-box with two inputs, then a Hadamard
+  d = new DiagramDocument('and'); h = addN(d, NT.H_BOX, 0, 0, { inputs: 2, outputs: 1 }); const hd = addN(d, NT.HADAMARD, 0, -50); w(d, h, 0, hd, 0);
+  assert(close(ev(d), [[1, 1, 1, 0], [0, 0, 0, 1]]), 'A phase-free H-box then a Hadamard is AND (PQS (10.16))');
+  // (10.14): CCZ = √2 · three Z spiders on a three-legged phase-free H-box
+  d = new DiagramDocument('ccz'); h = addN(d, NT.H_BOX, 0, 0, { inputs: 3, outputs: 0 });
+  [0, 1, 2].forEach(i => { const z = addN(d, NT.Z_SPIDER, i * 60, 50, { inputs: 1, outputs: 2 }); w(d, z, 1, h, i); });
+  const ccz = ev(d), want = Array.from({ length: 8 }, (_, r) => Array.from({ length: 8 }, (_, c) => (r === c ? (r === 7 ? -s : s) : 0)));
+  assert(close(ccz, want), 'CCZ is √2 times three Z spiders joined to a phase-free H-box (PQS (10.14))');
+  // a symbolic phase stays a symbol; saving and loading keeps an H-box
+  d = new DiagramDocument('sym'); addN(d, NT.H_BOX, 0, 0, { inputs: 1, outputs: 1, label: 'α' });
+  assert(!ev(d), 'An H-box with phase α has no matrix of its own (α is a symbol)');
+  const back = DiagramDocument.fromJSON(JSON.parse(JSON.stringify(d.toJSON())));
+  assert([...back.nodes.values()][0].type === NT.H_BOX, 'An H-box is still one after saving and loading');
+  // every H-box rewrite, on random small diagrams: kept only if it checks, and the numbers agree exactly afterwards
+  let seed = 23; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  const PH = ['', '0', 'π', 'π/2', '-π/2', 'π/4', '3π/4'];
+  const tally = {}, bad = [];
+  const run = (rule, build) => {
+    const dd = new DiagramDocument('fz'); const sel = build(dd);
+    const r = rulesFor(dd, sel.map(n => n.id)).find(x => x.id === rule);
+    if (!r) { bad.push(rule + ' (did not apply)'); return; }
+    const before = ev(dd), res = applyRewrite(dd, r), after = ev(dd);
+    if (!res.ok || !after || !Tensor.equal(before, after, 1e-8)) bad.push(rule); else tally[rule] = (tally[rule] || 0) + 1;
+  };
+  for (let t = 0; t < 8; t++) {
+    run('hbox-fuse', dd => {
+      const a = addN(dd, NT.H_BOX, 0, 100, { inputs: rnd(3), outputs: 1 + rnd(2), label: rnd(2) ? '' : PH[rnd(PH.length)] });
+      const c = rnd(2) ? addN(dd, NT.HADAMARD, 0, 50) : addN(dd, NT.H_BOX, 0, 50, { inputs: 1, outputs: 1 });
+      const b = addN(dd, NT.H_BOX, 0, 0, { inputs: 1 + rnd(2), outputs: rnd(3), label: a.label ? '' : PH[rnd(PH.length)] });
+      w(dd, a, 0, c, 0); w(dd, c, 0, b, 0); return [a, b];
+    });
+    run('zh-bialgebra', dd => { const a = addN(dd, NT.H_BOX, 0, 100, { inputs: rnd(3), outputs: 1 }); const x = addN(dd, NT.X_SPIDER, 0, 0, { inputs: 1, outputs: rnd(3) }); w(dd, a, 0, x, 0); return [a, x]; });
+    run('hbox-double', dd => {
+      const k = 2 + rnd(2), z = addN(dd, NT.Z_SPIDER, 0, 100, { inputs: rnd(2), outputs: k, label: PH[rnd(PH.length)] }), a = addN(dd, NT.H_BOX, 0, 0, { inputs: k, outputs: rnd(3), label: PH[rnd(PH.length)] });
+      for (let i = 0; i < k; i++) w(dd, z, i, a, i); return [z, a];
+    });
+    run('hbox-pi', dd => { const p = addN(dd, NT.Z_SPIDER, 0, 100, { inputs: 0, outputs: 1, label: 'π' }); const a = addN(dd, NT.H_BOX, 0, 0, { inputs: 1 + rnd(2), outputs: 1 + rnd(2) }); w(dd, p, 0, a, 0); return [p, a]; });
+    run('hbox-one', dd => { const x = addN(dd, NT.X_SPIDER, 0, 100, { inputs: 0, outputs: 1, label: 'π' }); const a = addN(dd, NT.H_BOX, 0, 0, { inputs: 1 + rnd(2), outputs: rnd(3), label: PH[rnd(PH.length)] }); w(dd, x, 0, a, 0); return [x, a]; });
+    run('hbox-zero', dd => { const x = addN(dd, NT.X_SPIDER, 0, 100, { inputs: 0, outputs: 1 }); const a = addN(dd, NT.H_BOX, 0, 0, { inputs: 1 + rnd(2), outputs: rnd(3), label: PH[rnd(PH.length)] }); w(dd, x, 0, a, 0); return [x, a]; });
+    run('hbox-fourier', dd => { const n = 1 + rnd(4), i = rnd(n + 1); return [addN(dd, NT.H_BOX, 0, 0, { inputs: i, outputs: n - i, label: PH[rnd(PH.length)] })]; });
+    run('hbox-spider', dd => [addN(dd, NT.H_BOX, 0, 0, { inputs: 0, outputs: 1, label: PH[rnd(PH.length)] })]);
+    run('hbox-had', dd => [addN(dd, NT.H_BOX, 0, 0, { inputs: 1, outputs: 1 })]);
+  }
+  assert(!bad.length, `Every H-box rewrite keeps the numbers exactly, on 72 random diagrams (${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(', ')})${bad.length ? ': not ' + bad.join(', ') : ''}`);
+  // the Fourier transform there and back (PQS Thm 10.2.2), 2–4 legs: the same numbers, and one H-box with the phase it started with
+  {
+    const trips = [], fails = [];
+    for (let t = 0; t < 12; t++) {
+      const n = 2 + (t % 3), i = rnd(n + 1), lab = ['', 'π/2', '-π/2', 'π/4', '3π/4'][rnd(5)];
+      const dd = new DiagramDocument('ft'); const h0 = addN(dd, NT.H_BOX, 0, 0, { inputs: i, outputs: n - i, label: lab });
+      const start = ev(dd), fwd = applyRewrite(dd, rulesFor(dd, [h0.id]).find(r => r.id === 'hbox-fourier'));
+      const sel = fwd.nodes.map(x => x.id), r = rulesFor(dd, sel).find(x => x.id === 'hbox-fourier-back');
+      const res = r && applyRewrite(dd, r), hs = [...dd.nodes.values()].filter(x => x.type === NT.H_BOX);
+      const same = hs.length === 1 && (hs[0].label || 'π') === (lab || 'π');
+      if (fwd.ok && res && res.ok && Tensor.equal(start, ev(dd), 1e-8) && same) trips.push(n); else fails.push(`${n} legs, ${lab || 'π'}`);
+    }
+    assert(!fails.length, `Fourier transform and back: an H-box with 2–4 legs comes back with its phase and numbers (${trips.length} diagrams)${fails.length ? '; not ' + fails.join(', ') : ''}`);
+    // seven ±π/4 gadgets on three wires (PQS (10.6)) are CCZ: the spiders stay, as they have an input and an output each
+    const dd = new DiagramDocument('ccz-back');
+    const zs = [0, 1, 2].map(k => addN(dd, NT.Z_SPIDER, k * 80, 0, { inputs: 1, outputs: 1, label: 'π/4' }));
+    const gad = (on, label) => { const hub = addN(dd, NT.X_SPIDER, 0, 90, { inputs: 1, outputs: on.length }), leaf = addN(dd, NT.Z_SPIDER, 0, 140, { inputs: 0, outputs: 1, label });
+      w(dd, leaf, 0, hub, 0); on.forEach((z, j) => { z.inputs++; w(dd, hub, j, z, z.inputs - 1); }); return [hub, leaf]; };
+    const parts = [...gad([zs[0], zs[1]], '-π/4'), ...gad([zs[0], zs[2]], '-π/4'), ...gad([zs[1], zs[2]], '-π/4'), ...gad(zs, 'π/4')];
+    const all = [...zs, ...parts].map(x => x.id), start = ev(dd);
+    const r = rulesFor(dd, all).find(x => x.id === 'hbox-fourier-back'), res = r && applyRewrite(dd, r);
+    const hs = [...dd.nodes.values()].filter(x => x.type === NT.H_BOX);
+    assert(res && res.ok && hs.length === 1 && hs[0].label === '' && Tensor.equal(start, ev(dd), 1e-8),
+      'Seven ±π/4 gadgets on three wires go back to one phase-free H-box on three Z spiders, a CCZ (PQS (10.6), (10.14))');
+    // one gadget with the wrong sign, or one missing, and it is not offered
+    const dd2 = new DiagramDocument('no-back');
+    const z2 = [0, 1].map(k => addN(dd2, NT.Z_SPIDER, k * 80, 0, { inputs: 1, outputs: 1, label: 'π/2' }));
+    const hub = addN(dd2, NT.X_SPIDER, 40, 90, { inputs: 1, outputs: 2 }), leaf = addN(dd2, NT.Z_SPIDER, 40, 140, { inputs: 0, outputs: 1, label: 'π/2' });
+    w(dd2, leaf, 0, hub, 0); z2.forEach((z, j) => { z.inputs++; w(dd2, hub, j, z, 1); });
+    const offeredBack = ids => rulesFor(dd2, ids).some(x => x.id === 'hbox-fourier-back');
+    assert(!offeredBack([...z2, hub, leaf].map(x => x.id)) && !offeredBack(z2.map(x => x.id)), 'A gadget with the wrong sign, or none at all, is not offered as an H-box');
+    leaf.label = '-π/2';
+    assert(offeredBack([...z2, hub, leaf].map(x => x.id)), '…and with the sign put right it is (a CZ-like H-box with phase π)');
+  }
+  // a wrong one is refused: a two-legged H-box with phase π/2 is not the Hadamard
+  d = new DiagramDocument('no'); h = addN(d, NT.H_BOX, 0, 0, { inputs: 1, outputs: 1, label: 'π/2' });
+  assert(!rulesFor(d, [h.id]).some(r => r.id === 'hbox-had') && !applyRewrite(d, { id: 'hbox-had', ctx: { n: h, toH: true } }).ok,
+    'An H-box with phase π/2 is not offered as a Hadamard, and forcing it is refused');
+  // Z spider ↔ H-box is offered only in a diagram that has H-boxes
+  d = new DiagramDocument('z'); const z1 = addN(d, NT.Z_SPIDER, 0, 0, { inputs: 0, outputs: 1, label: 'π/4' });
+  const offered = () => rulesFor(d, [z1.id]).some(r => r.id === 'hbox-spider');
+  const without = offered(); addN(d, NT.H_BOX, 90, 0);
+  assert(!without && offered(), 'A one-legged Z spider is offered as an H-box only once the diagram has H-boxes');
+}
+
+log('\n=== M1s: Phase functions as ANDs and classical oracles (PQS §10.1.3, §10.3) ===');
+{
+  const circ = (n, cells) => { const c = new CircuitDocument('b', n); c._edit(() => { for (const [t, q, gate, param] of cells) { while (c.columns.length <= t) c.columns.push(Array(n).fill(null)); c.columns[t][q] = param ? { gate, param } : { gate }; } }); return c; };
+  const str = ts => ts.map(t => t.mask + ':' + t.phase).join(' ');
+  const ccz = booleanOf(circ(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z']]));
+  assert(ccz.phase.terms.length === 7 && str(andForm(ccz.phase.terms)) === '7:π', '(10.6) CCZ: seven ±π/4 parities are the one AND term π·x0x1x2');
+  assert(str(andFormOfTable(ccz.table).terms) === '7:π', '…and the truth table gives the same AND form');
+  const cs = booleanOf(circ(2, [[0, 0, 'ctrl'], [0, 1, 'S']]));
+  assert(str(andFormOfTable(cs.table).terms) === '3:π/2', 'CS: φ = (π/2)·x0x1');
+  const tt = booleanOf(circ(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'X'], [1, 2, 'T'], [2, 0, 'Z']]));
+  assert(!tt.affine && str(andFormOfTable(tt.table).terms) === '1:π 4:π/4 3:π/4 7:3π/2', 'A Toffoli then T: φ = π x0 + π/4 x2 + π/4 x0x1 − π/2 x0x1x2, though f is not affine');
+  // random diagonal/CNOT circuits: the AND form from the parities equals the one from the truth table
+  const G = ['Z', 'S', 'T', 'Sdg', 'Tdg']; let rnd = 7, ok = 0, all = 0;
+  const R = k => { rnd = (rnd * 1103515245 + 12345) % 2147483648; return rnd % k; };
+  for (let k = 0; k < 120; k++) {
+    const n = 2 + R(3), cells = [];
+    for (let t = 0; t < 4; t++) { const g = R(n); cells.push([t, g, G[R(5)]]); for (let q = 0; q < n; q++) if (q !== g && R(3) === 0) cells.push([t, q, 'ctrl']); }
+    const a = booleanOf(circ(n, cells)); if (!a.phase) continue; all++;
+    const f = andFormOfTable(a.table);
+    if (str(andForm(a.phase.terms)) === str(f.terms) && f.constant.equals(a.phase.constant.mod2())) ok++;
+  }
+  assert(all > 50 && ok === all, `The two routes to the AND form agree on ${ok}/${all} random circuits`);
+  const tof = booleanOf(circ(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'X']]));
+  assert(JSON.stringify(oracleOf(tof.table, 3)) === '{"xs":[0,1],"targets":[{"q":2,"anf":[3]}]}', 'Toffoli is the classical oracle for AND (PQS Example 10.3.3)');
+  const maj = booleanOf(circ(4, [[0, 0, 'X'], [0, 1, 'ctrl'], [1, 1, 'X'], [1, 2, 'ctrl'], [2, 0, 'ctrl'], [2, 1, 'ctrl'], [2, 3, 'X'], [3, 1, 'X'], [3, 2, 'ctrl'], [4, 0, 'X'], [4, 1, 'ctrl'], [5, 1, 'ctrl'], [5, 3, 'X']]));
+  assert(JSON.stringify(oracleOf(maj.table, 4).targets) === '[{"q":3,"anf":[3,5,6]}]', 'A majority circuit is the oracle for x0x1 ⊕ x0x2 ⊕ x1x2');
+  assert(oracleOf(booleanOf(circ(2, [[0, 0, 'swap'], [0, 1, 'swap']])).table, 2) === null, 'A swap is not an oracle: no wire is left alone');
+  assert(oracleOf(ccz.table, 3) === null, '…nor is a circuit with phases');
+}
+
+log('\n=== M1t: Part II Chapter 10 — its exercises solved, and the gate rules of its grader (PQS §10.2–10.4) ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const store = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  const open = async id => { DocumentStore.clear(); const wb = await store.load(id); openWorkbookDocuments(wb); return wb.exercise; };
+  const results = ex => gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers: {} }).results.map(r => !!r.ok);
+  const setC = (name, cells) => { const c = DocumentStore.list('circuit').find(x => x.name === name); c._edit(() => { c.columns = []; for (const [t, q, gate] of cells) { while (c.columns.length <= t) c.columns.push(Array(c.nQubits).fill(null)); c.columns[t][q] = { gate }; } }); };
+  const cx = (t, c, x) => [[t, c, 'ctrl'], [t, x, 'X']], tof = (t, a, b, x) => [[t, a, 'ctrl'], [t, b, 'ctrl'], [t, x, 'X']];
+  // 10.2: (10.26) and (10.31), rule by rule
+  {
+    const ex = await open('pqs10-ex02');
+    const by = (d, k) => [...d.nodes.values()].filter(n => n.type.key === k);
+    const adj = (d, a, b) => d.wires.some(w => (w.fromNodeId === a.id && w.toNodeId === b.id) || (w.fromNodeId === b.id && w.toNodeId === a.id));
+    const state = d => by(d, 'x-spider').find(n => n.inputs + n.outputs === 1);
+    const hb = (d, k) => by(d, 'h-box').filter(n => n.inputs + n.outputs === k);
+    const onH = d => { const h = hb(d, 3)[0]; return [by(d, 'x-spider').find(n => n.inputs + n.outputs === 1 && adj(d, n, h)), h]; };
+    const run = (name, moves) => {
+      const p = DocumentStore.list('proof').find(x => x.name === name);
+      let at = 0;
+      for (const [rule, pick] of moves) {
+        at = p.duplicateStep(at); const d = p.steps[at].diagram;
+        const r = rulesFor(d, pick(d).map(n => n.id)).find(x => x.id === rule);
+        if (!r) return `${rule} is not offered`;
+        const res = applyRewrite(d, r); if (!res.ok) return res.why;
+        p.steps[at].relation = res.relation; p.steps[at].note = r.name; p.steps[at].ops = [{ op: 'rewrite', rule, sel: [] }];
+      }
+      return p.goalStatus().solved ? 'solved' : p.goalStatus().message;
+    };
+    assert(results(ex).every(ok => !ok), 'Exercise 10.2: neither proof is solved on the starter');
+    const one = run('Control set to |1⟩', [['copy', d => [state(d), by(d, 'z-spider').find(n => n.x === 120)]], ['hbox-one', onH],
+      ['hbox-had', d => [hb(d, 2)[0]]], ['hbox-had', d => [hb(d, 2)[0]]], ['hh', d => by(d, 'hadamard')], ['numbers', d => by(d, 'scalar')]]);
+    assert(one === 'solved', `(10.26) |1⟩ on a Toffoli's control leaves a CNOT: copy, H-box absorbs |1⟩, two Hadamards cancel (${one})`);
+    const zero = run('Control set to |0⟩', [['copy', d => [state(d), by(d, 'z-spider').find(n => n.x === 120)]], ['hbox-zero', onH],
+      ['fuse', d => { const z = by(d, 'z-spider').find(n => n.x === 220 && n.inputs + n.outputs === 3); return [z, by(d, 'z-spider').find(n => n !== z && n.inputs + n.outputs === 1 && adj(d, n, z))]; }],
+      ['identity', d => [by(d, 'z-spider').find(n => n.inputs + n.outputs === 2)]], ['hbox-had', d => [hb(d, 2)[0]]],
+      ['colour', d => [by(d, 'z-spider').find(n => n.inputs + n.outputs === 1)]],
+      ['fuse', d => { const x = by(d, 'x-spider').find(n => n.inputs + n.outputs === 3); return [x, by(d, 'x-spider').find(n => n !== x && n.inputs + n.outputs === 1 && adj(d, n, x))]; }],
+      ['identity', d => [by(d, 'x-spider').find(n => n.inputs + n.outputs === 2)]], ['numbers', d => by(d, 'scalar')]]);
+    assert(zero === 'solved', `(10.31) |0⟩ on a control leaves the identity: copy, |0⟩ explodes the H-box, then fusion (${zero})`);
+    assert(results(ex).every(ok => ok), '…and Exercise 10.2 grades both proofs as solved');
+  }
+  // 10.3: one Toffoli for a controlled swap; a controlled H from T gates, not a controlled-H gate
+  {
+    const ex = await open('pqs10-ex03');
+    setC('Controlled swap', [...cx(0, 2, 1), ...tof(1, 0, 1, 2), ...cx(2, 2, 1)]);
+    setC('Controlled H', [[0, 1, 'S'], [1, 1, 'H'], [2, 1, 'T'], ...cx(3, 0, 1), [4, 1, 'Tdg'], [5, 1, 'H'], [6, 1, 'Sdg']]);
+    assert(results(ex).join() === 'true,true', 'Exercise 10.3: CNOT·Toffoli·CNOT is a controlled swap, S H T · CNOT · T† H S† a controlled H (PQS Exercise 10.6)');
+    setC('Controlled swap', [...tof(0, 0, 2, 1), ...tof(1, 0, 1, 2), ...tof(2, 0, 2, 1)]);
+    setC('Controlled H', [[0, 0, 'ctrl'], [0, 1, 'H']]);
+    assert(results(ex).join() === 'false,false', '…three Toffolis (maxToffolis) and a controlled-H gate (controlledGates) are refused');
+  }
+  // 10.4: the majority oracle with one Toffoli
+  {
+    const ex = await open('pqs10-ex04'), maj = ex.checks.find(c => c.kind === 'diagram');
+    const ok = () => gradeExercise([maj], { store: DocumentStore, formulas: [] }).passed === 1;
+    setC('Yours', [...cx(0, 1, 0), ...cx(1, 2, 1), ...tof(2, 0, 1, 3), ...cx(3, 2, 1), ...cx(4, 1, 0), ...cx(5, 1, 3)]);
+    const one = ok();
+    setC('Yours', [...tof(0, 0, 1, 3), ...tof(1, 0, 2, 3), ...tof(2, 1, 2, 3)]);
+    assert(one && !ok(), 'Exercise 10.4: PQS (10.57) passes with one Toffoli; the normal form’s three Toffolis do not');
+  }
+  // 10.5: (10.61), a 3-controlled Toffoli from four Toffolis and a borrowed bit
+  {
+    const ex = await open('pqs10-ex05');
+    setC('Borrowed', [...tof(0, 2, 3, 4), ...tof(1, 0, 1, 3), ...tof(2, 2, 3, 4), ...tof(3, 0, 1, 3)]);
+    const a = results(ex)[0];
+    setC('Borrowed', [...tof(0, 0, 1, 3), ...tof(1, 2, 3, 4), ...tof(2, 0, 1, 3)]);
+    const b = results(ex)[0];
+    setC('Borrowed', [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'ctrl'], [0, 4, 'X']]);
+    assert(a && !b && !results(ex)[0], 'Exercise 10.5: (10.61) passes; (10.59), which needs b = 0, and one 3-controlled gate (maxControls) do not');
+  }
+}
+
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
 {
   // The dephasing dilation: a CNOT onto an environment in |0⟩, which is discarded
@@ -2058,6 +2920,25 @@ log('\n=== X1: Number labels are numbers (PQP §3.4.1) ===');
   const d = new DiagramDocument('n'); addN(d, NT.SCALAR, 100, 100, { label: '1/2' });
   const t = contractIR(diagramToIR(d)).tensor;
   assert(t && C.eq(t.get(0, 0), C.real(0.5)), 'A number node labelled 1/2 is the number ½');
+  // the labels the Playground writes for numbers (a rewrite's scalar) read back as the same number
+  let rt = 0, rtBad = [];
+  for (const k of [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4]) for (let n = 0; n < 16; n++) {
+    const r = Math.SQRT2 ** k, th = n * Math.PI / 8, z = [r * Math.cos(th), r * Math.sin(th)], s = niceScalar(z), v = parseScalarLabel(s);
+    rt++; if (!v || Math.hypot(v[0] - z[0], v[1] - z[1]) > 1e-9) rtBad.push(s);
+  }
+  assert(!rtBad.length, `Every number label the Playground writes reads back as that number (${rt - rtBad.length}/${rt}${rtBad.length ? '; not: ' + rtBad.slice(0, 4).join(', ') : ''})`);
+  assert(niceScalar([0.5, -0.5]) === '1/√2·e^(-iπ/4)' && niceScalar([Math.SQRT1_2 / 2, 0]) === '1/(2√2)', `…written e^(-iπ/4) and 1/(2√2) (${niceScalar([0.5, -0.5])}, ${niceScalar([Math.SQRT1_2 / 2, 0])})`);
+  assert(near(parseScalarLabel('e^(i-π/4)'), Math.SQRT1_2, -Math.SQRT1_2) && near(parseScalarLabel('1/2√2'), Math.SQRT1_2 / 2), 'Labels older versions wrote, e^(i-π/4) and 1/2√2, keep their meaning: e^(-iπ/4) and 1/(2√2)');
+  // a proof's symbols (the Assume menu) leave numbers out, whatever form they are written in
+  {
+    const p = DocumentStore.add(new ProofDocument('nums'));
+    const dn = new DiagramDocument('n');
+    for (const [k, l] of ['1/2·e^(iπ/4)', 'e^(-iπ/4)', '1/(2√2)', 'λ'].entries()) addN(dn, NT.SCALAR, 60 + 50 * k, 100, { label: l });
+    p.insertDiagram(dn);
+    const syms = p.symbols();
+    assert(syms.length === 1 && syms[0] === 'λ', `A proof's symbols leave out numbers such as 1/2·e^(iπ/4) (symbols: ${syms.join(', ')})`);
+    DocumentStore.remove ? DocumentStore.remove(p.id) : null;
+  }
 }
 
 log('\n=== X2: Numbers in proofs: = , ≈ and zero (PQP §3.4.2–3.4.3) ===');
@@ -3790,6 +4671,388 @@ log('\n=== HYPBY: A hypothesis that follows from another by a cited result ===')
     assert(/from H1 \(and H2, which follows from it\)/.test(msg), 'The summary names only what is supposed: ' + msg);
   }
   DocumentStore.clear();
+}
+
+log('\n=== M1u: Clifford+T — exact synthesis over 𝔻[ω], spider nests and Reed–Muller decoding (PQS §11.1–11.3) ===');
+{
+  // Example 11.1.4: lde 3, the ℤ[ω] matrix PQS prints, H·T then H·T³, an X and T³
+  const Zw = (a, b, c, d) => [BigInt(a), BigInt(b), BigInt(c), BigInt(d)], half = z => ({ z, m: 1 });
+  const U = [[half(Zw(1, 0, 0, -1)), half(Zw(-1, 1, 0, 0))], [half(Zw(0, 0, -1, 1)), half(Zw(-1, 0, 0, 1))]];
+  const { k, M } = ExactSyn.overDelta(U);
+  assert(k === 3 && M.flat().map(ExactSyn.zText).join(' | ') === '2 + 3ω + 2ω² | −1 − ω + ω³ | −ω − ω² − ω³ | −2 − 3ω − 2ω²',
+    'Example 11.1.4: U = (1/δ³)·(2 + 3ω + 2ω², −1 − ω + ω³; −ω − ω² − ω³, −2 − 3ω − 2ω²)');
+  const r = ExactSyn.synthesise(U);
+  assert(r.steps.map(s => `${s.l}:${s.lde}`).join() === '1:2,3:0' && r.flip && r.fix === 3, '…Algorithm 5: H·T lowers the lde to 2, H·T³ to 0, then X and T³ (as PQS does it)');
+  // random one-qubit Clifford+T circuits: synthesised again, the same map up to a phase, and the lde always falls
+  let seed = 3; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % n; };
+  const G = ['H', 'T', 'S', 'X', 'Y', 'Z', 'Sdg', 'Tdg', 'P', 'XP'];
+  const one = cols => ({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: cols.map(c => [c]) });
+  let same = 0, falls = 0, all = 0;
+  for (let t = 0; t < 120; t++) {
+    const cols = [];
+    for (let i = 0; i < 1 + rnd(30); i++) { const g = G[rnd(G.length)]; cols.push(g === 'P' || g === 'XP' ? { gate: g, param: `${rnd(8)}π/4` } : { gate: g }); }
+    const m = ExactSyn.matrixOf(one(cols)), s = ExactSyn.synthesise(m.U);
+    all++;
+    if (!s.why && Tensor.equalUpToPhase(circuitTensor(one(cols)), circuitTensor(one(s.gates)), 1e-9).equal) same++;
+    let kk = s.start; if (s.steps.every(st => { const ok = st.lde < kk; kk = st.lde; return ok; })) falls++;
+  }
+  assert(same === all && falls === all, `120 random one-qubit Clifford+T circuits: Algorithm 5 gives the same map every time, and each H·Tˡ lowers the lde (${same}/${all})`);
+  const ht = [], gates = c => ExactSyn.synthesise(ExactSyn.matrixOf(one(c)).U);
+  for (let i = 0; i < 5; i++) ht.push({ gate: 'H' }, { gate: 'T' });
+  assert(gates(ht).tCount === 5 && ExactSyn.matrixOf(one([{ gate: 'P', param: 'π/8' }])).why, '(HT)⁵ comes back with five T gates; Z(π/8) is not over 𝔻[ω]');
+
+  // spider nests: (11.9), all + gadgets (Exercise 11.7), the 16 gadgets of (11.18)
+  const pc = m => m.toString(2).replace(/0/g, '').length;
+  const nest = (n, keep, c) => new Map([...Array((1 << n) - 1).keys()].map(i => i + 1).filter(keep).map(m => [m, c(m)]));
+  assert(Nest.stronglyThreeEven(nest(4, () => true, m => (pc(m) % 2 ? 1 : 7)), 4).ok, '(11.9): the 15 four-qubit gadgets, odd ones π/4 and even ones −π/4, are strongly 3-even: the identity');
+  assert(Nest.stronglyThreeEven(nest(5, () => true, () => 1), 5).ok && Nest.stronglyThreeEven(nest(5, m => m & 1, () => 1), 5).ok,
+    'all 31 five-qubit gadgets at +π/4 (Exercise 11.7), and the 16 that touch the first qubit (11.18), are the identity');
+  const f15 = Nest.indicatorANF([...nest(4, () => true, () => 1).keys()], 4), f16 = Nest.indicatorANF([...nest(5, m => m & 1, () => 1).keys()], 5);
+  assert(f15.degree === 0 && f16.degree === 1 && f16.monomials.join() === '1', '…their indicator polynomials are 1 (degree 0) and y₀ (degree 1), at most n − 4 (§11.2.3)');
+  assert(!Nest.threeEven([1, 2, 3], 2).ok && Nest.threeEven([], 3).ok, 'three gadgets on two qubits are not 3-even');
+  // dense random gadget sets on 4–5 qubits: 3-even exactly when the degree is at most n − 4 (Thm 11.2.10); decoding
+  // never adds T gates, and the circuit it builds is the same map
+  const I = n => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => +(i === j)));
+  let agree = 0, ok = 0, fewer = 0, tries = 0;
+  for (let t = 0; t < 60; t++) {
+    const n = 4 + rnd(2), N = 1 << n, kk = 4 + rnd(N - 5), pool = [...Array(N - 1).keys()].map(i => i + 1);
+    for (let i = pool.length - 1; i > 0; i--) { const j = rnd(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const counts = new Map(pool.slice(0, kk).map(m => [m, 1 + rnd(7)]));
+    const cols = [];
+    for (const [m, c] of counts) for (let rep = 0; rep < c; rep++) cols.push(...Nest.reduce(new Map([[m, 1]]), [m], I(n), Array(n).fill(0), n).columns);
+    const circ = { nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols };
+    const a = booleanOf(circ), g = Nest.gadgetsOf(a.phase.terms);
+    tries++;
+    if (Nest.threeEven(g.odd, n).ok === (!g.odd.length || Nest.indicatorANF(g.odd, n).degree <= n - 4)) agree++;
+    const dec = Nest.decode(g.odd, n), red = Nest.reduce(g.counts, dec.masks, a.affine.A, a.affine.b, n);
+    if (!red.why && red.tCount <= g.odd.length && Tensor.equalUpToPhase(circuitTensor(circ), circuitTensor({ ...circ, columns: red.columns }), 1e-9).equal) ok++;
+    if (!red.why && red.tCount < g.odd.length) fewer++;
+  }
+  assert(agree === tries, `60 random π/4 gadget sets: 3-even exactly when the indicator polynomial has degree ≤ n − 4 (${agree}/${tries})`);
+  assert(ok === tries && fewer > 10, `…and Reed–Muller decoding builds the same map with no more T gates every time, fewer in ${fewer}`);
+}
+
+log('\n=== M1v: Part II Chapter 11 — its exercises solved, and sameAs in the grader (PQS §11.1–11.4) ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const store = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  const open = async id => { DocumentStore.clear(); const wb = await store.load(id); openWorkbookDocuments(wb); return wb.exercise; };
+  const grade = (ex, answers = {}) => gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers }).results.map(r => !!r.ok);
+  const circ = name => DocumentStore.list('circuit').find(x => x.name === name);
+  const setC = (name, cells) => { const c = circ(name); c._edit(() => { c.columns = []; for (const [t, q, gate] of cells) { while (c.columns.length <= t) c.columns.push(Array(c.nQubits).fill(null)); c.columns[t][q] = { gate }; } }); };
+  const answers = ex => Object.fromEntries(ex.checks.filter(c => c.kind === 'choice').map(c => [c.id, c.answer]));
+  const wrong = ex => Object.fromEntries(ex.checks.filter(c => c.kind === 'choice').map(c => [c.id, (c.answer + 1) % c.options.length]));
+  const word = gates => gates.map((g, t) => [t, 0, g]);
+  // 11.1: exact synthesis, five T gates, in a new circuit (sameAs with no doc: any circuit of the workbook)
+  {
+    const ex = await open('pqs11-ex01');
+    assert(grade(ex).every(ok => !ok) && grade(ex, wrong(ex)).every(ok => !ok), 'Exercise 11.1: nothing passes on the starter, or with a wrong answer');
+    const given = circ('Given'), s = ExactSyn.synthesise(ExactSyn.matrixOf(given).U);
+    const mine = DocumentStore.add(new CircuitDocument('Mine', 1));
+    setC('Mine', word(['H', 'T']));
+    assert(!grade(ex, answers(ex))[1], '…a circuit that is a different map does not pass');
+    const copy = given.columns.map(col => col[0].gate);
+    setC('Mine', word(copy));
+    const r = gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers: answers(ex) }).results[1];
+    assert(!r.ok && /9 T gates/.test(r.detail), `…a copy of Given is the right map, but has nine T gates (${r.detail})`);
+    setC('Mine', word(s.gates.map(g => g.gate)));
+    assert(grade(ex, answers(ex)).every(ok => ok), '…the synthesised circuit, five T gates, passes, and so does the answer k');
+    setC('Mine', word([...s.gates.map(g => g.gate), 'X', 'T', 'X', 'T']));
+    assert(!grade(ex, answers(ex))[1], '…with a global phase it is still the map, but has seven T gates');
+    DocumentStore.remove(mine.id);
+  }
+  // 11.2: (11.9) — the eleven gadgets are T† on every wire
+  {
+    const ex = await open('pqs11-ex02');
+    assert(grade(ex).every(ok => !ok), 'Exercise 11.2: nothing passes on the starter');
+    setC('Four', [[0, 0, 'T'], [0, 1, 'T'], [0, 2, 'T'], [0, 3, 'T']]);
+    assert(!grade(ex, answers(ex))[1], '…T on every wire is not it (the signs matter: it is T†)');
+    setC('Four', [[0, 0, 'Tdg'], [0, 1, 'Tdg'], [0, 2, 'Tdg'], [0, 3, 'Tdg']]);
+    assert(grade(ex, answers(ex)).every(ok => ok) && !grade(ex, wrong(ex))[0], '…T† on every wire passes, with the 3-even answer');
+  }
+  // 11.3: catalysis (11.30)
+  {
+    const ex = await open('pqs11-ex03');
+    assert(grade(ex).every(ok => !ok), 'Exercise 11.3: the empty circuit is not a T');
+    setC('Catalysis', [[0, 0, 'T']]);
+    assert(!grade(ex)[0], '…a T gate is the map, but T gates are not allowed');
+    setC('Catalysis', [[0, 1, 'ctrl'], [0, 0, 'X'], [1, 0, 'ctrl'], [1, 1, 'S']]);
+    assert(!grade(ex)[0], '…a CNOT the wrong way round does not do it');
+    setC('Catalysis', [[0, 0, 'ctrl'], [0, 1, 'X'], [1, 0, 'ctrl'], [1, 1, 'S']]);
+    assert(grade(ex).every(ok => ok), '…a CNOT from q0 to q1 and a controlled S: T on q0, |T⟩ given back, exactly');
+  }
+  // 11.4: the choices
+  {
+    const ex = await open('pqs11-ex04');
+    assert(grade(ex, answers(ex)).every(ok => ok) && grade(ex, wrong(ex)).every(ok => !ok), 'Exercise 11.4: the right answers pass and wrong ones fail');
+  }
+  // sameAs: a missing document, and upToPhase
+  {
+    DocumentStore.clear();
+    const a = DocumentStore.add(new CircuitDocument('A', 1)), b = DocumentStore.add(new CircuitDocument('B', 1));
+    a._edit(() => { a.columns = [[{ gate: 'S' }]]; }); b._edit(() => { b.columns = [[{ gate: 'X' }], [{ gate: 'T' }], [{ gate: 'X' }], [{ gate: 'T' }], [{ gate: 'S' }]]; });
+    const g = c => gradeExercise([{ kind: 'diagram', ...c }], { store: DocumentStore, formulas: [], answers: {} }).results[0];
+    assert(!g({ doc: 'B', sameAs: 'A' }).ok && g({ doc: 'B', sameAs: 'A', upToPhase: true }).ok, 'sameAs: S and ω·S are the same map only up to a phase');
+    assert(/no diagram called “C”/.test(g({ doc: 'B', sameAs: 'C' }).detail), 'sameAs: a missing target is reported');
+  }
+}
+
+log('\n=== M1w: Code Editor — stabiliser codes, decoding, transversal gates and encoders (PQS ch. 12) ===');
+{
+  const pre = key => SCode.readCode({ gens: SCode.PRESETS[key].gens.join('\n'), logicals: SCode.PRESETS[key].logicals.join('\n') });
+  const params = key => { const r = pre(key), d = SCode.distance(r.code); return `${r.code.n},${r.code.k},${d.d}`; };
+  const want = { ghz: '3,1,1', '422': '4,2,2', '513': '5,1,3', steane: '7,1,3', color8: '8,3,2', rm15: '15,1,3', surface3: '9,1,3', surface5: '25,1,5', surface35: '15,1,3' };
+  assert(Object.entries(want).every(([k, v]) => params(k) === v), `the codes of PQS ch. 12 have their ⟦n,k,d⟧: ${Object.keys(want).map(k => `⟦${params(k)}⟧`).join(' ')}`);
+  assert(Object.keys(SCode.PRESETS).every(k => pre(k).Lok), '…and the logical operators they come with pass Exercise 12.5’s conditions');
+  // PQS's compact notation, signs, labels; problems named
+  const a = SCode.parseCode('X1 := X1X5X6X7\nX2X4X6X7\n# a comment\nX3X4X5X7'), b = SCode.parseCode('XIIIXXX\nIXIXIXX\nIIXXXIX');
+  assert(a.n === 7 && a.gens.every((g, i) => g.x === b.gens[i].x && g.z === 0), 'compact X1X5X6X7 (with a label, and a comment line) reads as XIIIXXX');
+  const bad = SCode.analyse(SCode.parseCode('XX\nZI\nXX').gens, 2);
+  assert(!bad.ok && bad.anticommute.length === 2 && bad.dependent.join() === '2', 'XX, ZI, XX: XX and ZI anti-commute, and the third is the first again');
+  const y = SCode.parsePauliText('−iY');
+  assert(y.P.e === 0 && !SCode.isHermitian(SCode.parsePauliText('iZ').P), '−iY = −i·iXZ = XZ, and iZ is not self-adjoint');
+  const r422 = pre('422');
+  assert(/should anti-commute/.test(SCode.checkLogicals(r422.code, SCode.parseLogicals('X1 = XXII\nZ1 = ZZII\nX2 = XIXI\nZ2 = ZIZI', 4))[0]), '⟦4,2,2⟧: X̄₁ = XXII and Z̄₁ = ZZII commute, which logical operators of one qubit must not');
+  // found logical operators: CSS ones pure, and the others right
+  const fs = SCode.findLogicals(pre('steane').code), f5 = SCode.findLogicals(pre('513').code);
+  assert(fs.X[0].z === 0 && fs.Z[0].x === 0 && SCode.weight(fs.X[0]) === 3 && !SCode.checkLogicals(pre('513').code, f5).length, 'found: the Steane code’s X̄ all X and of weight 3; the ⟦5,1,3⟧ code’s pass the checks');
+  // decoding: every one-qubit error corrected; matching on the surface codes; d = 5 matching corrects all weight-2 errors
+  const corrects = (key, decode) => {
+    const r = pre(key), n = r.code.n; let ok = 0, all = 0;
+    for (let q = 0; q < n; q++) for (const [x, z] of [[1, 0], [0, 1], [1, 1]]) {
+      const E = SCode.plain(x << q, z << q), D = decode(r.code, SCode.syndrome(r.code, E));
+      all++; if (D && D.Q && SCode.outcome(r.code, r.L, E, D.Q).kind === 'corrected') ok++;
+    }
+    return ok === all;
+  };
+  assert(['ghz', '513', 'steane', 'rm15', 'surface3', 'surface5'].filter(k => k !== 'ghz').every(k => corrects(k, SCode.decodeMinWeight)), 'least-weight decoding (Def. 12.1.9) corrects every one-qubit error of the ⟦5,1,3⟧, Steane, ⟦15,1,3⟧ and surface codes');
+  assert(corrects('surface3', SCode.matchingDecode) && corrects('surface5', SCode.matchingDecode) && SCode.matchingDecode(pre('steane').code, [1, 0, 0, 0, 0, 0]).why, '…and so does matching on the surface codes; the Steane code’s checks are no graph, so matching says so');
+  {
+    const r = pre('surface5'), n = 25; let ok = 0, all = 0;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (const [x, z] of [[1, 0], [0, 1]]) {
+      const E = x ? SCode.plain((1 << i) | (1 << j), 0) : SCode.plain(0, (1 << i) | (1 << j));
+      all++; const M = SCode.matchingDecode(r.code, SCode.syndrome(r.code, E));
+      if (M.Q && SCode.outcome(r.code, r.L, E, M.Q).kind === 'corrected') ok++;
+    }
+    assert(ok === all, `the d = 5 surface code: matching corrects all ${all} two-qubit X and Z errors (it corrects ⌊(5 − 1)/2⌋ = 2)`);
+    const r3 = pre('surface3'); let fails = 0;
+    for (let i = 0; i < 9; i++) for (let j = i + 1; j < 9; j++) { const E = SCode.plain((1 << i) | (1 << j), 0); const M = SCode.matchingDecode(r3.code, SCode.syndrome(r3.code, E)); if (SCode.outcome(r3.code, r3.L, E, M.Q).kind === 'logical') fails++; }
+    assert(fails > 0 && SCode.outcome(r3.code, r3.L, SCode.plain(0b11, 0), SCode.matchingDecode(r3.code, SCode.syndrome(r3.code, SCode.plain(0b11, 0))).Q).logical === 'X̄', `the d = 3 surface code: ${fails} two-qubit X errors become a logical X̄ under matching (X1X2 among them)`);
+  }
+  // the surface code's shape: d e − 1 checks, distance min(d, e)
+  assert([[2, 2], [3, 3], [3, 4], [4, 3], [5, 5], [4, 6]].every(([d, e]) => { const s = SCode.surfaceCode(d, e), c = SCode.analyse(s.gens, d * e); return c.ok && c.gens.length === d * e - 1 && SCode.distance(c).d === Math.min(d, e) && !SCode.checkLogicals(c, s).length; }),
+    'rotated surface codes of 2 × 2 to 4 × 6 qubits: d e − 1 commuting, independent checks, distance min(d, e), and X̄, Z̄ along a row and a column');
+  // transversal gates
+  const tr = key => { const r = pre(key); return SCode.transversal(r.code, r.L); };
+  const ts = tr('steane'), t4 = tr('422'), t15 = tr('rm15'), t5 = tr('513');
+  assert(ts.H.name === 'H' && ts.S.name === 'S†' && t4.H.name === 'H on both logical qubits, then a swap', 'Steane: H on every qubit is a logical H, S a logical S†; ⟦4,2,2⟧: H on every qubit is H on both then a swap (PQS after Thm 12.3.9)');
+  assert(t15.T.name === 'T†' && t15.triorthogonal.strong && !ts.T.keeps && !ts.triorthogonal.three && !t5.H.keeps && !t5.cnot, '⟦15,1,3⟧: T on every qubit is a logical T†, and the code is strongly triorthogonal (Example 12.3.12, Thm 12.3.11); not so for Steane; ⟦5,1,3⟧ is not CSS');
+  // encoders as circuits: random codes, random signs, given and found logical operators
+  {
+    let seed = 5; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % n; };
+    const masks = P => ({ x: P.x.reduce((m, b, q) => m | (b << q), 0), z: P.z.reduce((m, b, q) => m | (b << q), 0), e: P.e });
+    const encodes = (code, L, enc) => ['0', '+'].every(st => {
+      const c = JSON.parse(JSON.stringify(enc.circuit)); enc.logicalWires.forEach(w => { c.inputs[w] = st; });
+      const r = Stab.stabilisersOf(c); if (r.why) return false;
+      const T = r.generators.map(masks);
+      return [...code.gens, ...(st === '0' ? L.Z : L.X)].every(P => SCode.inGroup(P, T, code.n) === 1);
+    });
+    let ok = 0, all = 0, parity = 0;
+    for (let t = 0; t < 240; t++) {
+      const n = 2 + rnd(6), k = rnd(Math.min(3, n)), css = t % 2 === 0, cols = [], plus = new Set();
+      for (let i = 0; i < 4 + rnd(16); i++) {
+        const col = Array(n).fill(null), g = css ? 'CX' : ['H', 'S', 'CX', 'CX'][rnd(4)];
+        if (g === 'CX') { const p = rnd(n); let q = rnd(n - 1); if (q >= p) q++; col[p] = { gate: 'ctrl' }; col[q] = { gate: 'X' }; } else col[rnd(n)] = { gate: g };
+        cols.push(col);
+      }
+      if (css) for (let q = k; q < n; q++) if (rnd(2)) plus.add(q);
+      const tab = Stab.tableauOf({ nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols });
+      const X = tab.X.map(masks), Z = tab.Z.map(masks);
+      const gens = []; for (let q = k; q < n; q++) { const P = plus.has(q) ? X[q] : Z[q]; gens.push({ ...P, e: (P.e + 2 * rnd(2)) % 4 }); }
+      const code = SCode.analyse(gens, n), L = { X: X.slice(0, k), Z: Z.slice(0, k) }, F = SCode.findLogicals(code);
+      for (const LL of [L, F]) { all++; const e = SCode.encoderCircuit(code, LL); if (!e.why && encodes(code, LL, e)) ok++; if (e.form === 'parity') parity++; }
+    }
+    assert(ok === all && parity > 50, `encoders as circuits: ${all} random codes (CSS or not, random signs; given and found logical operators) — each encodes the code, signs and all, and each logical operator (${ok}/${all}; ${parity} in parity form)`);
+  }
+  // encoders as diagrams: the generators fix the image, and X̄ᵢ, Z̄ᵢ act as X, Z on input i
+  {
+    const pm = (P, n) => { const N = 1 << n, M = Tensor.zeros(N, N); for (let r = 0; r < N; r++) { let o = r, ph = P.e; for (let q = 0; q < n; q++) { if ((P.z >>> q) & 1 && (r >> (n - 1 - q)) & 1) ph += 2; if ((P.x >>> q) & 1) o ^= 1 << (n - 1 - q); } M.set(o, r, [[1, 0], [0, 1], [-1, 0], [0, -1]][ph % 4]); } return M; };
+    const near = (A, B) => A.d.every((v, i) => Math.hypot(v[0] - B.d[i][0], v[1] - B.d[i][1]) < 1e-8);
+    const good = (key, form) => {
+      const r = pre(key), doc = new DiagramDocument('enc'); encoderDiagram(doc, r.code, r.L, form);
+      const E = evaluateDiagram(diagramToIR(doc)).tensor, n = r.code.n, k = r.code.k;
+      if (!E || E.rows !== 1 << n || E.cols !== 1 << k) return false;
+      const lg = (t, i) => pm({ x: t === 'X' ? 1 << i : 0, z: t === 'Z' ? 1 << i : 0, e: 0 }, k);
+      return r.code.gens.every(g => near(Tensor.mul(pm(g, n), E), E)) && [...Array(k).keys()].every(i => ['X', 'Z'].every(t => near(Tensor.mul(pm(r.L[t][i], n), E), Tensor.mul(E, lg(t, i)))));
+    };
+    assert(['steane', '422', 'surface3', 'color8'].every(key => good(key, 'X') && good(key, 'Z')), 'encoders as ZX-diagrams, X-form and Z-form (PQS (12.21)–(12.23), (12.25)): Steane, ⟦4,2,2⟧, the d = 3 surface code and ⟦8,3,2⟧ — the generators fix the image and X̄ᵢ, Z̄ᵢ act as X, Z on input i');
+  }
+  // the 'code' check
+  {
+    const st = key => ({ gens: SCode.PRESETS[key].gens.join('\n'), logicals: SCode.PRESETS[key].logicals.join('\n') });
+    const g = (c, codes) => gradeExercise([{ kind: 'code', label: 'c', ...c }], { store: DocumentStore, formulas: [], codes }).results[0];
+    const shor = ['ZZIIIIIII', 'IZZIIIIII', 'IIIZZIIII', 'IIIIZZIII', 'IIIIIIZZI', 'IIIIIIIZZ', 'XXXXXXIII', 'IIIXXXXXX'];
+    assert(g({ n: 7, k: 1, d: 3, css: true }, [st('steane')]).ok && /distance is 2/.test(g({ d: 3 }, [st('422')]).detail) && /no Code Editor/.test(g({ d: 3 }, []).detail), 'code check: Steane is a ⟦7,1,3⟧ CSS code; ⟦4,2,2⟧ has distance 2; no Code Editor is reported');
+    assert(g({ group: shor }, [{ gens: [...shor].reverse().join('\n') }]).ok && g({ group: shor }, [{ gens: ['ZZIIIIIII', 'ZIZIIIIII', ...shor.slice(2)].join('\n') }]).ok && !g({ group: shor }, [{ gens: ['−ZZIIIIIII', ...shor.slice(1)].join('\n') }]).ok,
+      '…group: the same stabiliser group from other generators passes, a sign changed does not');
+    assert(!g({ ownLogicals: true }, [{ gens: 'XXXX\nZZZZ' }]).ok && g({ ownLogicals: true }, [st('422')]).ok, '…ownLogicals: found ones do not count, typed ones that are right do');
+    const e = c => g({ error: { maxWeight: 2, decoder: 'matching', logical: true } }, [{ ...st('surface3'), error: c }]);
+    assert(e('XXIIIIIII').ok && !e('XIIIIIIII').ok && !e('XXXIIIIII').ok, '…error: X1X2 on the d = 3 surface code fools matching; X1 is corrected, and X1X2X3 is too heavy');
+    const tree = { type: 'split', children: [{ type: 'leaf', editorType: 'Code Editor', state: st('steane') }, { type: 'leaf', editorType: 'Pattern Editor', state: {} }] };
+    assert(codesInLayout(tree).length === 1 && codesInLayout(null).length === 0, 'codesInLayout finds the Code Editors in a layout');
+  }
+}
+
+log('\n=== M1x: Part II Chapter 12 — its exercises solved, and the code check’s undetected errors and powers of T (PQS §12.1–12.3) ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const store = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  let codes = [];
+  const open = async id => { DocumentStore.clear(); const wb = await store.load(id); openWorkbookDocuments(wb); codes = codesInLayout(wb.layout); return wb.exercise; };
+  const grade = (ex, answers = {}, cs = codes) => gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers, codes: cs }).results.map(r => !!r.ok);
+  const answers = ex => Object.fromEntries(ex.checks.filter(c => c.kind === 'choice').map(c => [c.id, c.answer]));
+  const wrong = ex => Object.fromEntries(ex.checks.filter(c => c.kind === 'choice').map(c => [c.id, (c.answer + 1) % c.options.length]));
+  const st = (key, extra = {}) => ({ gens: SCode.PRESETS[key].gens.join('\n'), logicals: SCode.PRESETS[key].logicals.join('\n'), ...extra });
+  const nothing = ex => grade(ex).every(ok => !ok) && grade(ex, wrong(ex)).every(ok => !ok);
+  // 12.1 and 12.6: choices only
+  for (const id of ['pqs12-ex01', 'pqs12-ex06']) {
+    const ex = await open(id);
+    assert(nothing(ex) && grade(ex, answers(ex)).every(Boolean), `Exercise ${ex.number}: nothing passes on the starter or with wrong answers; the right answers pass`);
+  }
+  // 12.2: the doubled GHZ code, with logical operators typed in
+  {
+    const ex = await open('pqs12-ex02');
+    const shor = ['ZZIIIIIII', 'IZZIIIIII', 'IIIZZIIII', 'IIIIZZIII', 'IIIIIIZZI', 'IIIIIIIZZ', 'XXXXXXIII', 'IIIXXXXXX'];
+    assert(nothing(ex), 'Exercise 12.2: the empty Code Editor passes nothing');
+    assert(grade(ex, {}, [{ gens: shor.join('\n'), logicals: '' }]).join() === 'true,false', '…the generators alone pass (a) but not (b), which wants logical operators typed in');
+    assert(grade(ex, {}, [{ gens: shor.join('\n'), logicals: 'X = XXXIIIIII\nZ = ZIIZIIZII' }]).every(Boolean), '…with X̄ = X1X2X3 and Z̄ = Z1Z4Z7 both pass');
+    assert(!grade(ex, {}, [{ gens: shor.join('\n'), logicals: 'X = XXXIIIIII\nZ = ZIIIIIIII' }])[1], '…a Z̄ that commutes with X̄ is turned down');
+  }
+  // 12.3: an error that fools matching, and a choice
+  {
+    const ex = await open('pqs12-ex03');
+    assert(nothing(ex), 'Exercise 12.3: nothing passes on the starter');
+    assert(grade(ex, answers(ex), [st('surface3', { error: 'XXIIIIIII' })]).every(Boolean) && !grade(ex, answers(ex), [st('surface3', { error: 'XIIIIIIII' })])[0],
+      '…X1X2 with the right answer passes; a single X does not fool matching');
+  }
+  // 12.4: transversal H, and powers of T that make a CCZ on the ⟦8,3,2⟧ code
+  {
+    const ex = await open('pqs12-ex04');
+    assert(nothing(ex), 'Exercise 12.4: nothing passes on the starter (T on every qubit is not quite a CCZ)');
+    assert(grade(ex, answers(ex), [st('color8', { tPowers: '1 7 7 1 7 1 1 7' })]).every(Boolean), '…T on the even corners of the cube and T† on the odd ones is a logical CCZ');
+    assert(grade(ex, answers(ex), [st('color8', { tPowers: '7 1 1 7 1 7 7 1' })])[1] && grade(ex, answers(ex), [st('color8', { tPowers: 'T T† T† T T† T T T†' })])[1]
+      && !grade(ex, answers(ex), [st('color8', { tPowers: '1 1 1 1 1 1 1' })])[1],
+      '…the opposite pattern is CCZ† = CCZ and passes too, as do T and T† written out; seven powers for eight qubits do not');
+  }
+  // 12.5: an undetected Z error on three qubits, and the distillation numbers
+  {
+    const ex = await open('pqs12-ex05');
+    assert(nothing(ex), 'Exercise 12.5: nothing passes on the starter');
+    const z = qs => SCode.pauliString(SCode.plain(0, qs.reduce((m, q) => m | (1 << (q - 1)), 0)), 15);
+    const e = qs => grade(ex, answers(ex), [st('rm15', { error: z(qs) })]);
+    assert(e([1, 2, 3]).every(Boolean) && e([5, 9, 12]).every(Boolean), '…Z on qubits 1, 2, 3 or 5, 9, 12 (binary labels adding to 0) is undetected and logical');
+    assert(!e([1, 2, 4])[0] && !e([1, 2])[0] && !e([1, 2, 3, 4, 5, 6, 7, 8])[0], '…Z1Z2Z4 is detected, Z1Z2 is detected, and an eight-qubit error is too heavy');
+  }
+  // the grader's new options on their own
+  {
+    const g = (c, cs) => gradeExercise([{ kind: 'code', label: 'c', ...c }], { store: DocumentStore, formulas: [], codes: cs }).results[0];
+    assert(!g({ error: { maxWeight: 3, undetected: true } }, [st('steane', { error: 'ZZIIIII' })]).ok && g({ error: { maxWeight: 3, undetected: true } }, [st('steane', { error: 'IIIZZZI' })]).ok
+      && !g({ error: { maxWeight: 3, undetected: true } }, [st('steane', { error: 'IIIIIII' })]).ok,
+      'code check, error.undetected: on the Steane code Z1Z2 is seen, Z4Z5Z6 is not and is logical, and no error is no answer');
+    assert(g({ tGate: 'T†' }, [st('rm15')]).ok && !g({ tGate: 'CCZ' }, [st('rm15')]).ok && /not one for each/.test(g({ tGate: 'T†' }, [st('rm15', { tPowers: '1 1' })]).detail),
+      '…tGate: with no powers typed, T on every qubit of the ⟦15,1,3⟧ code is a T†, not a CCZ; too few powers are reported');
+  }
+}
+
+log('\n=== M1y: controlled gates as H-boxes in a circuit’s diagram, and the Fourier transform there and back (PQS §10.2) ===');
+{
+  const mkC = (n, cells, style = 'hbox') => {
+    const c = new CircuitDocument('h', n);
+    c._edit(() => { for (const [t, q, gate, param] of cells) { while (c.columns.length <= t) c.columns.push(Array(n).fill(null)); c.columns[t][q] = param ? { gate, param } : { gate }; } });
+    c.controlStyle = style;
+    return c;
+  };
+  const viaIR = c => evaluateDiagram(circuitToIR(c)).tensor;
+  const viaDiagram = c => evaluateDiagram(diagramToIR(c.doubledDiagram())).tensor;
+  const kinds = c => [...circuitToIR(c).nodes.values()].map(x => x.kind);
+  // CCZ, Toffoli, controlled S, an anti-controlled T and a C-C-Z(θ): the diagram is the circuit exactly, with one H-box
+  const cases = {
+    CCZ: mkC(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z']]),
+    Toffoli: mkC(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'X']]),
+    CS: mkC(2, [[0, 0, 'ctrl'], [0, 1, 'S']]),
+    'anti-controlled T': mkC(3, [[0, 0, 'actrl'], [0, 2, 'ctrl'], [0, 1, 'T']]),
+    'CCCZ(π/3)': mkC(4, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 3, 'ctrl'], [0, 2, 'P', 'π/3']]),
+  };
+  const bad = Object.entries(cases).filter(([, c]) => !(Tensor.equal(viaIR(c), circuitTensor(c), 1e-9) && Tensor.equal(viaDiagram(c), circuitTensor(c), 1e-9)
+    && kinds(c).filter(k => k === 'h-box').length === 1 && !kinds(c).includes('morphism'))).map(([k]) => k);
+  assert(!bad.length, `CCZ, Toffoli, CS, an anti-controlled T and CCCZ(π/3) are drawn as Z spiders on one H-box, exactly the circuit${bad.length ? ': not ' + bad.join(', ') : ''}`);
+  assert(kinds(mkC(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z']], 'box')).includes('morphism') && !kinds(mkC(2, [[0, 0, 'ctrl'], [0, 1, 'X']])).includes('h-box'),
+    '…the default is still one box, and a plain CNOT keeps its spider form');
+  // random circuits of controlled gates, several in a row
+  let seed = 41; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  let ok = 0; const fails = [];
+  for (let t = 0; t < 30; t++) {
+    const n = 3 + rnd(2), cells = [];
+    for (let s = 0; s < 3; s++) {
+      const qs = [...Array(n).keys()].sort(() => rnd(3) - 1), k = 1 + rnd(n - 1);
+      qs.slice(0, k).forEach(q => cells.push([s, q, rnd(3) ? 'ctrl' : 'actrl']));
+      cells.push([s, qs[k], ['Z', 'X', 'S', 'Sdg', 'T', 'Tdg', 'H'][rnd(7)]]);
+    }
+    const c = mkC(n, cells);
+    if (Tensor.equal(viaIR(c), circuitTensor(c), 1e-9)) ok++; else fails.push(t);
+  }
+  assert(!fails.length, `30 random circuits of (anti-)controlled gates drawn with H-boxes are the circuit exactly (${ok})`);
+  // saved only when it is 'hbox', so other circuits save exactly as before
+  const c0 = mkC(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z']]);
+  assert(CircuitDocument.fromJSON(c0.toJSON()).controlStyle === 'hbox' && !('controlStyle' in mkC(2, [], 'box').toJSON()),
+    'controlStyle is saved and loaded, and left out of the saved circuit when it is the default box');
+  // the whole pipeline: a CCZ circuit's diagram, its H-box Fourier-transformed into seven ±π/4 phases, and back again
+  {
+    const d = cases.CCZ.doubledDiagram(), start = evaluateDiagram(diagramToIR(d)).tensor;
+    const h = [...d.nodes.values()].find(x => x.type === NT.H_BOX);
+    const f = applyRewrite(d, rulesFor(d, [h.id]).find(r => r.id === 'hbox-fourier'));
+    const leaves = [...d.nodes.values()].filter(x => x.type === NT.Z_SPIDER && x.inputs + x.outputs === 1 && /π\/4/.test(x.label || '')).length;
+    const back = f.ok && rulesFor(d, f.nodes.map(x => x.id)).find(r => r.id === 'hbox-fourier-back');
+    const b = back && applyRewrite(d, back);
+    assert(f.ok && leaves === 4 && b && b.ok && Tensor.equal(start, evaluateDiagram(diagramToIR(d)).tensor, 1e-9),
+      'A CCZ circuit’s diagram: its H-box becomes three π/4 spiders and four ±π/4 gadgets, and goes back to one H-box (PQS (10.6), Thm 10.2.2)');
+  }
+}
+
+log('\n=== M1z: fixes from the review of PR #11 ===');
+{
+  const pat = { kind: 'pattern', unitary: 'Target', label: 'p' };
+  assert(namesUsedBy([pat]).has('Target') && renameInChecks([pat], 'Target', 'Goal')[0].unitary === 'Goal',
+    'A pattern check’s target circuit (unitary) blocks a rename in the workbook, and follows a rename in a draft (keeping its label, where it used to crash)');
+  const mk = cols => { const c = DocumentStore.add(new CircuitDocument('Adj', 4)); c._edit(() => { c.columns = cols.map(col => { const a = Array(4).fill(null); for (const [q, g] of col) a[q] = { gate: g }; return a; }); }); return c; };
+  DocumentStore.clear();
+  mk([[[0, 'X'], [2, 'X']], [[0, 'ctrl'], [1, 'X']]]);
+  const adj = () => gradeExercise([{ kind: 'diagram', doc: 'Adj', sameAs: 'Adj', adjacent: true, label: 'a' }], { store: DocumentStore, formulas: [], answers: {} }).results[0];
+  assert(adj().ok, 'adjacent: X on q0 and X on q2 in one step are two one-qubit gates, not a gate on far-apart wires');
+  DocumentStore.clear();
+  mk([[[0, 'ctrl'], [2, 'X']]]);
+  assert(/not next to each other/.test(adj().detail || ''), '…while a CNOT from q0 to q2 still is');
+  DocumentStore.clear();
+  const cl = new CircuitDocument('lc', 2);
+  cl._edit(() => { cl.columns = [[{ gate: 'XP', param: '-π/2' }, { gate: 'P', param: 'π/2' }], [{ gate: 'P', param: 'π' }, { gate: 'XP', param: '3π/2' }]]; });
+  const tb = Stab.tableauOf(cl), ref = new CircuitDocument('ref', 2);
+  ref._edit(() => { ref.columns = [[{ gate: 'H' }, { gate: 'S' }], [{ gate: 'Sdg' }, { gate: 'H' }], [{ gate: 'H' }, { gate: 'Sdg' }], [{ gate: 'Z' }, { gate: 'H' }]]; });
+  const tr = Stab.tableauOf(ref);
+  assert(!tb.why && JSON.stringify([tb.X, tb.Z]) === JSON.stringify([tr.X, tr.Z]) && Stab.tableauOf({ ...cl.toJSON(), columns: [[{ gate: 'P', param: 'π/4' }, null]] }).why,
+    'Stabiliser View: Z(kπ/2) and X(kπ/2) are Clifford, with the tableau of the S and H gates they are; Z(π/4) is still not');
+  const v = l => parseScalarLabel(l), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-12;
+  assert(near(v('1/2√2'), [1 / (2 * Math.SQRT2), 0]) && near(v('1/2i'), [0, 0.5]) && near(v('1/2 e^(iπ/4)'), [0.5 * Math.SQRT1_2, 0.5 * Math.SQRT1_2]),
+    'Number labels: 1/2√2 is 1/(2√2), as older versions wrote it, but 1/2i is still i/2 and 1/2 e^(iπ/4) still e^(iπ/4)/2');
+  const tall = new CircuitDocument('tall', 3);
+  tall._edit(() => { tall.columns = [[{ gate: 'ctrl' }, { gate: 'ctrl' }, { gate: 'X' }], [{ gate: 'measure' }, null, null], [{ gate: 'X' }, null, null]]; });
+  tall.controlStyle = 'hbox';
+  assert(circuitToIR(tall).diagnostics.some(d => /^Step 3:/.test(d.message || d.text || String(d))), 'After a tall H-box step, a message still names the circuit’s own step (3, not 4)');
 }
 
 // === Summary ===

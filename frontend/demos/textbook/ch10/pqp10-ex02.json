@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-153",
+   "id": "circ-1",
    "data": {
     "name": "Bell circuit",
     "nQubits": 2,
@@ -33,16 +33,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1564",
+   "id": "doc-1",
    "data": {
     "name": "Bell circuit · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-153",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5981",
+      "id": "node-1",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -53,7 +53,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5982",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -64,7 +64,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5983",
+      "id": "node-3",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -89,7 +89,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1565",
+   "id": "doc-2",
    "data": {
     "name": "Bell as spiders",
     "tensorOrder": "big-endian",
@@ -102,7 +102,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1566",
+   "id": "doc-3",
    "data": {
     "name": "Bell, doubled",
     "tensorOrder": "big-endian",
@@ -115,7 +115,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1567",
+   "id": "doc-4",
    "data": {
     "name": "|00⟩",
     "tensorOrder": "big-endian",
@@ -124,7 +124,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5984",
+      "id": "node-4",
       "typeKey": "state",
       "x": 170,
       "y": 240,
@@ -135,7 +135,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5985",
+      "id": "node-5",
       "typeKey": "state",
       "x": 230,
       "y": 240,
@@ -151,7 +151,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1568",
+   "id": "doc-5",
    "data": {
     "name": "|11⟩",
     "tensorOrder": "big-endian",
@@ -160,7 +160,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-5986",
+      "id": "node-6",
       "typeKey": "state",
       "x": 170,
       "y": 240,
@@ -171,7 +171,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5987",
+      "id": "node-7",
       "typeKey": "state",
       "x": 230,
       "y": 240,
@@ -187,17 +187,17 @@
   },
   {
    "kind": "sum",
-   "id": "sum-16",
+   "id": "sum-1",
    "data": {
     "name": "Bell as a sum",
     "mode": "superpose",
     "terms": [
      {
-      "ref": "doc-1567",
+      "ref": "doc-4",
       "weight": "1"
      },
      {
-      "ref": "doc-1568",
+      "ref": "doc-5",
       "weight": "1"
      }
     ],
@@ -230,14 +230,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-153"
+         "docId": "circ-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "circ-153",
+         "docId": "circ-1",
          "autoGenerate": false
         }
        }
@@ -252,14 +252,14 @@
         "type": "leaf",
         "editorType": "Mix & Superpose Editor",
         "state": {
-         "docId": "sum-16"
+         "docId": "sum-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "sum-16",
+         "docId": "sum-1",
          "stateView": "density"
         }
        }
@@ -271,7 +271,7 @@
  },
  "exercise": {
   "id": "pqp10-ex02",
-  "chapter": 10,
+  "chapter": "10",
   "number": "10.2",
   "title": "One state, five ways",
   "level": 1,

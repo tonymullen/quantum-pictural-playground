@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-155",
+   "id": "doc-1",
    "data": {
     "name": "tr(g∘f) = tr(f∘g) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-44",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-441",
+      "id": "node-1",
       "typeKey": "cup",
       "x": 180,
       "y": 380,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-442",
+      "id": "node-2",
       "typeKey": "cap",
       "x": 180,
       "y": 100,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-443",
+      "id": "node-3",
       "typeKey": "morphism",
       "x": 210,
       "y": 300,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-444",
+      "id": "node-4",
       "typeKey": "morphism",
       "x": 210,
       "y": 210,
@@ -67,34 +67,34 @@
     ],
     "wires": [
      {
-      "id": "wire-236",
-      "fromNodeId": "node-441",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 1,
-      "toNodeId": "node-443",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-237",
-      "fromNodeId": "node-443",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-444",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-238",
-      "fromNodeId": "node-444",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-442",
+      "toNodeId": "node-2",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-239",
-      "fromNodeId": "node-441",
+      "id": "wire-4",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-442",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -103,16 +103,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-156",
+   "id": "doc-2",
    "data": {
     "name": "tr(g∘f) = tr(f∘g) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-44",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-445",
+      "id": "node-5",
       "typeKey": "cup",
       "x": 180,
       "y": 380,
@@ -123,7 +123,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-446",
+      "id": "node-6",
       "typeKey": "cap",
       "x": 180,
       "y": 100,
@@ -134,7 +134,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-447",
+      "id": "node-7",
       "typeKey": "morphism",
       "x": 210,
       "y": 300,
@@ -145,7 +145,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-448",
+      "id": "node-8",
       "typeKey": "morphism",
       "x": 210,
       "y": 210,
@@ -158,34 +158,34 @@
     ],
     "wires": [
      {
-      "id": "wire-240",
-      "fromNodeId": "node-445",
+      "id": "wire-5",
+      "fromNodeId": "node-5",
       "fromPort": 1,
-      "toNodeId": "node-447",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-241",
-      "fromNodeId": "node-447",
+      "id": "wire-6",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-448",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-242",
-      "fromNodeId": "node-448",
+      "id": "wire-7",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-446",
+      "toNodeId": "node-6",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-243",
-      "fromNodeId": "node-445",
+      "id": "wire-8",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-446",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -194,19 +194,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-44",
+   "id": "proof-1",
    "data": {
     "name": "tr(g∘f) = tr(f∘g)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-155",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-156",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -233,7 +233,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-44",
+     "proofId": "proof-1",
      "selected": 0
     }
    }
@@ -241,7 +241,7 @@
  },
  "exercise": {
   "id": "pqp04-ex05",
-  "chapter": 4,
+  "chapter": "4",
   "number": "4.5",
   "title": "The trace goes round",
   "level": 2,

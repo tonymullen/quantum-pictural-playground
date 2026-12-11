@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1367",
+   "id": "doc-1",
    "data": {
     "name": "α and β fuse step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-208",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5086",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5087",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5088",
+      "id": "node-3",
       "typeKey": "z-spider",
       "x": 250,
       "y": 160,
@@ -56,18 +56,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3345",
-      "fromNodeId": "node-5086",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-5087",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3346",
-      "fromNodeId": "node-5087",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-5088",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -76,16 +76,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1369",
+   "id": "doc-2",
    "data": {
     "name": "α and β fuse step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-208",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5091",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 200,
       "y": 340,
@@ -96,7 +96,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5092",
+      "id": "node-5",
       "typeKey": "z-spider",
       "x": 200,
       "y": 230,
@@ -109,10 +109,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3348",
-      "fromNodeId": "node-5091",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-5092",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -121,16 +121,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1371",
+   "id": "doc-3",
    "data": {
     "name": "α, β and −α make β step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-209",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-5097",
+      "id": "node-6",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -141,7 +141,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5098",
+      "id": "node-7",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -152,7 +152,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5099",
+      "id": "node-8",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -163,7 +163,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5100",
+      "id": "node-9",
       "typeKey": "z-spider",
       "x": 200,
       "y": 120,
@@ -176,26 +176,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3352",
-      "fromNodeId": "node-5097",
+      "id": "wire-4",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-5098",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3353",
-      "fromNodeId": "node-5098",
+      "id": "wire-5",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-5099",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3354",
-      "fromNodeId": "node-5099",
+      "id": "wire-6",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-5100",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -204,16 +204,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1373",
+   "id": "doc-4",
    "data": {
     "name": "α, β and −α make β step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-209",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-5103",
+      "id": "node-10",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -224,7 +224,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5104",
+      "id": "node-11",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -237,10 +237,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3356",
-      "fromNodeId": "node-5103",
+      "id": "wire-7",
+      "fromNodeId": "node-10",
       "fromPort": 0,
-      "toNodeId": "node-5104",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -249,16 +249,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1375",
+   "id": "doc-5",
    "data": {
     "name": "Measuring kills the phase step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-210",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-5108",
+      "id": "node-12",
       "typeKey": "z-spider",
       "x": 200,
       "y": 340,
@@ -270,7 +270,7 @@
       "thick": true
      },
      {
-      "id": "node-5109",
+      "id": "node-13",
       "typeKey": "z-spider",
       "x": 200,
       "y": 260,
@@ -282,7 +282,7 @@
       "thick": true
      },
      {
-      "id": "node-5110",
+      "id": "node-14",
       "typeKey": "dot",
       "x": 200,
       "y": 170,
@@ -303,18 +303,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3359",
-      "fromNodeId": "node-5108",
+      "id": "wire-8",
+      "fromNodeId": "node-12",
       "fromPort": 0,
-      "toNodeId": "node-5109",
+      "toNodeId": "node-13",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3360",
-      "fromNodeId": "node-5109",
+      "id": "wire-9",
+      "fromNodeId": "node-13",
       "fromPort": 0,
-      "toNodeId": "node-5110",
+      "toNodeId": "node-14",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -323,16 +323,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1377",
+   "id": "doc-6",
    "data": {
     "name": "Measuring kills the phase step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-210",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-5112",
+      "id": "node-15",
       "typeKey": "dot",
       "x": 200,
       "y": 240,
@@ -354,19 +354,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-208",
+   "id": "proof-1",
    "data": {
     "name": "α and β fuse",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1367",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1369",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -380,19 +380,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-209",
+   "id": "proof-2",
    "data": {
     "name": "α, β and −α make β",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1371",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1373",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "",
       "source": null
@@ -406,19 +406,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-210",
+   "id": "proof-3",
    "data": {
     "name": "Measuring kills the phase",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1375",
+      "diagram": "doc-5",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1377",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "",
       "source": null
@@ -445,7 +445,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-208",
+     "proofId": "proof-1",
      "selected": 0
     }
    }
@@ -453,7 +453,7 @@
  },
  "exercise": {
   "id": "pqp09-ex01",
-  "chapter": 9,
+  "chapter": "9",
   "number": "9.1",
   "title": "Phases add up",
   "level": 1,

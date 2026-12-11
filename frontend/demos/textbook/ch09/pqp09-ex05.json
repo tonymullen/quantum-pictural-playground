@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1421",
+   "id": "doc-1",
    "data": {
     "name": "CNOT ∘ CNOT = 1 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-222",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5215",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 150,
       "y": 360,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5216",
+      "id": "node-2",
       "typeKey": "identity",
       "x": 250,
       "y": 360,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5217",
+      "id": "node-3",
       "typeKey": "z-spider",
       "x": 150,
       "y": 280,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5218",
+      "id": "node-4",
       "typeKey": "x-spider",
       "x": 250,
       "y": 280,
@@ -65,7 +65,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5219",
+      "id": "node-5",
       "typeKey": "z-spider",
       "x": 150,
       "y": 160,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5220",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 250,
       "y": 160,
@@ -87,7 +87,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5221",
+      "id": "node-7",
       "typeKey": "scalar",
       "x": 340,
       "y": 300,
@@ -98,7 +98,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5222",
+      "id": "node-8",
       "typeKey": "scalar",
       "x": 340,
       "y": 170,
@@ -111,50 +111,50 @@
     ],
     "wires": [
      {
-      "id": "wire-3424",
-      "fromNodeId": "node-5217",
+      "id": "wire-1",
+      "fromNodeId": "node-3",
       "fromPort": 1,
-      "toNodeId": "node-5218",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3425",
-      "fromNodeId": "node-5215",
+      "id": "wire-2",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-5217",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3426",
-      "fromNodeId": "node-5216",
+      "id": "wire-3",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-5218",
+      "toNodeId": "node-4",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3427",
-      "fromNodeId": "node-5219",
+      "id": "wire-4",
+      "fromNodeId": "node-5",
       "fromPort": 1,
-      "toNodeId": "node-5220",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3428",
-      "fromNodeId": "node-5217",
+      "id": "wire-5",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-5219",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3429",
-      "fromNodeId": "node-5218",
+      "id": "wire-6",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-5220",
+      "toNodeId": "node-6",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -163,16 +163,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1423",
+   "id": "doc-2",
    "data": {
     "name": "CNOT ∘ CNOT = 1 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-222",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5225",
+      "id": "node-9",
       "typeKey": "identity",
       "x": 150,
       "y": 240,
@@ -183,7 +183,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5226",
+      "id": "node-10",
       "typeKey": "identity",
       "x": 250,
       "y": 240,
@@ -199,19 +199,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-222",
+   "id": "proof-1",
    "data": {
     "name": "CNOT ∘ CNOT = 1",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1421",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1423",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -238,7 +238,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-222",
+     "proofId": "proof-1",
      "selected": 0
     }
    }
@@ -246,7 +246,7 @@
  },
  "exercise": {
   "id": "pqp09-ex05",
-  "chapter": 9,
+  "chapter": "9",
   "number": "9.5",
   "title": "CNOT twice is nothing",
   "level": 2,

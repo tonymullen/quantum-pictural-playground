@@ -1,0 +1,268 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "4.1 Reading a parity matrix",
+ "description": "Work out the parity matrix of a three-CNOT circuit by hand (PQS Exercise 4.1(a)), then check it in the Boolean View.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Three CNOTs",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      null,
+      {
+       "gate": "ctrl"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Three CNOTs · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "2√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         2.8284271247461907,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 1,
+      "toNodeId": "node-2",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 1,
+      "toNodeId": "node-4",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-5",
+      "fromPort": 1,
+      "toNodeId": "node-6",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-1"
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs04-ex01",
+  "chapter": "4",
+  "number": "4.1",
+  "title": "Reading a parity matrix",
+  "level": 1,
+  "statement": "A CNOT circuit sends a basis state |x⟩ to |Ax⟩, where A is its **parity matrix**: row i says which inputs output i is the parity of (PQS Definition 4.1.2, Proposition 4.1.3). A CNOT from qubit i to qubit j is the identity matrix with one extra 1, $E_{ij}$ (Example 4.1.6), and a circuit’s parity matrix is the product of its gates’ — the last gate on the left.\n\n- (a) The circuit **Three CNOTs** has a CNOT from q0 to q1, then from q2 to q0, then from q1 to q2. Work out its parity matrix by hand: follow the parities x₀, x₁, x₂ along the wires.\n- (b) Answer the question below, then check your answer in the Boolean View (open it from any panel’s editor menu).",
+  "done": "The question is answered.",
+  "book": "textbook/pqs04.html#ex-4-1",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "matrix",
+    "label": "(b) Its parity matrix",
+    "question": "Rows y₀, y₁, y₂; columns x₀, x₁, x₂. Which is the parity matrix of Three CNOTs?",
+    "options": [
+     "(1 0 1) (1 1 0) (1 1 1)",
+     "(1 0 1) (1 1 0) (0 1 1)",
+     "(1 1 1) (1 0 1) (0 1 1)",
+     "(1 1 1) (0 1 1) (1 0 1)"
+    ],
+    "answer": 0,
+    "explain": "After the first CNOT, q1 holds x₀ ⊕ x₁; after the second, q0 holds x₀ ⊕ x₂; the third adds q1’s parity to q2: x₀ ⊕ x₁ ⊕ x₂.",
+    "why": [
+     null,
+     "That is each CNOT acting on the inputs as they were: the third CNOT sees q1 after the first has changed it.",
+     "That is the gates in the opposite order.",
+     "That is the transpose (PQS Remark 4.1.5: the transpose is not the inverse, nor the same matrix)."
+    ]
+   }
+  ],
+  "ungraded": [
+   "(a) the working by hand"
+  ]
+ }
+}

@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1522",
+   "id": "doc-1",
    "data": {
     "name": "Complementarity (10.48) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-248",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5783",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5784",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5785",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 200,
       "y": 160,
@@ -56,26 +56,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3842",
-      "fromNodeId": "node-5783",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-5784",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3843",
-      "fromNodeId": "node-5784",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-5785",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3844",
-      "fromNodeId": "node-5784",
+      "id": "wire-3",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-5785",
+      "toNodeId": "node-3",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -84,16 +84,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1523",
+   "id": "doc-2",
    "data": {
     "name": "Complementarity (10.48) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-248",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-5786",
+      "id": "node-4",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -104,7 +104,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5787",
+      "id": "node-5",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -115,7 +115,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5788",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 200,
       "y": 160,
@@ -126,7 +126,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5789",
+      "id": "node-7",
       "typeKey": "scalar",
       "x": 300,
       "y": 220,
@@ -139,10 +139,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3845",
-      "fromNodeId": "node-5786",
+      "id": "wire-4",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-5787",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -151,16 +151,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1524",
+   "id": "doc-3",
    "data": {
     "name": "The κ-copy rule (10.56) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-249",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-5790",
+      "id": "node-8",
       "typeKey": "x-spider",
       "x": 200,
       "y": 300,
@@ -171,7 +171,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5791",
+      "id": "node-9",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -184,10 +184,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3846",
-      "fromNodeId": "node-5790",
+      "id": "wire-5",
+      "fromNodeId": "node-8",
       "fromPort": 0,
-      "toNodeId": "node-5791",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -196,16 +196,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1525",
+   "id": "doc-4",
    "data": {
     "name": "The κ-copy rule (10.56) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-249",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-5792",
+      "id": "node-10",
       "typeKey": "x-spider",
       "x": 170,
       "y": 200,
@@ -216,7 +216,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5793",
+      "id": "node-11",
       "typeKey": "x-spider",
       "x": 230,
       "y": 200,
@@ -227,7 +227,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5794",
+      "id": "node-12",
       "typeKey": "scalar",
       "x": 300,
       "y": 200,
@@ -243,16 +243,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1526",
+   "id": "doc-5",
    "data": {
     "name": "CNOT twice is nothing (10.54) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-250",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-5795",
+      "id": "node-13",
       "typeKey": "identity",
       "x": 150,
       "y": 430,
@@ -263,7 +263,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5796",
+      "id": "node-14",
       "typeKey": "identity",
       "x": 250,
       "y": 430,
@@ -274,7 +274,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5797",
+      "id": "node-15",
       "typeKey": "z-spider",
       "x": 150,
       "y": 340,
@@ -285,7 +285,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5798",
+      "id": "node-16",
       "typeKey": "x-spider",
       "x": 250,
       "y": 290,
@@ -296,7 +296,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5799",
+      "id": "node-17",
       "typeKey": "z-spider",
       "x": 150,
       "y": 200,
@@ -307,7 +307,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5800",
+      "id": "node-18",
       "typeKey": "x-spider",
       "x": 250,
       "y": 150,
@@ -318,7 +318,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5801",
+      "id": "node-19",
       "typeKey": "identity",
       "x": 150,
       "y": 80,
@@ -329,7 +329,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5802",
+      "id": "node-20",
       "typeKey": "identity",
       "x": 250,
       "y": 80,
@@ -340,7 +340,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5803",
+      "id": "node-21",
       "typeKey": "scalar",
       "x": 340,
       "y": 260,
@@ -353,66 +353,66 @@
     ],
     "wires": [
      {
-      "id": "wire-3847",
-      "fromNodeId": "node-5795",
+      "id": "wire-6",
+      "fromNodeId": "node-13",
       "fromPort": 0,
-      "toNodeId": "node-5797",
+      "toNodeId": "node-15",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3848",
-      "fromNodeId": "node-5796",
+      "id": "wire-7",
+      "fromNodeId": "node-14",
       "fromPort": 0,
-      "toNodeId": "node-5798",
+      "toNodeId": "node-16",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3849",
-      "fromNodeId": "node-5797",
+      "id": "wire-8",
+      "fromNodeId": "node-15",
       "fromPort": 1,
-      "toNodeId": "node-5798",
+      "toNodeId": "node-16",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3850",
-      "fromNodeId": "node-5797",
+      "id": "wire-9",
+      "fromNodeId": "node-15",
       "fromPort": 0,
-      "toNodeId": "node-5799",
+      "toNodeId": "node-17",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3851",
-      "fromNodeId": "node-5798",
+      "id": "wire-10",
+      "fromNodeId": "node-16",
       "fromPort": 0,
-      "toNodeId": "node-5800",
+      "toNodeId": "node-18",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3852",
-      "fromNodeId": "node-5799",
+      "id": "wire-11",
+      "fromNodeId": "node-17",
       "fromPort": 1,
-      "toNodeId": "node-5800",
+      "toNodeId": "node-18",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3853",
-      "fromNodeId": "node-5799",
+      "id": "wire-12",
+      "fromNodeId": "node-17",
       "fromPort": 0,
-      "toNodeId": "node-5801",
+      "toNodeId": "node-19",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3854",
-      "fromNodeId": "node-5800",
+      "id": "wire-13",
+      "fromNodeId": "node-18",
       "fromPort": 0,
-      "toNodeId": "node-5802",
+      "toNodeId": "node-20",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -421,16 +421,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1527",
+   "id": "doc-6",
    "data": {
     "name": "CNOT twice is nothing (10.54) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-250",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-5804",
+      "id": "node-22",
       "typeKey": "identity",
       "x": 150,
       "y": 240,
@@ -441,7 +441,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5805",
+      "id": "node-23",
       "typeKey": "identity",
       "x": 250,
       "y": 240,
@@ -457,16 +457,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1528",
+   "id": "doc-7",
    "data": {
     "name": "π-commute (10.70) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-251",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-5806",
+      "id": "node-24",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -477,7 +477,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5807",
+      "id": "node-25",
       "typeKey": "x-spider",
       "x": 200,
       "y": 280,
@@ -488,7 +488,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5808",
+      "id": "node-26",
       "typeKey": "z-spider",
       "x": 200,
       "y": 180,
@@ -501,18 +501,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3855",
-      "fromNodeId": "node-5806",
+      "id": "wire-14",
+      "fromNodeId": "node-24",
       "fromPort": 0,
-      "toNodeId": "node-5807",
+      "toNodeId": "node-25",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3856",
-      "fromNodeId": "node-5807",
+      "id": "wire-15",
+      "fromNodeId": "node-25",
       "fromPort": 0,
-      "toNodeId": "node-5808",
+      "toNodeId": "node-26",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -521,16 +521,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1529",
+   "id": "doc-8",
    "data": {
     "name": "π-commute (10.70) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-251",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-5809",
+      "id": "node-27",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -541,7 +541,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5810",
+      "id": "node-28",
       "typeKey": "z-spider",
       "x": 200,
       "y": 280,
@@ -552,7 +552,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5811",
+      "id": "node-29",
       "typeKey": "x-spider",
       "x": 200,
       "y": 180,
@@ -565,18 +565,18 @@
     ],
     "wires": [
      {
-      "id": "wire-3857",
-      "fromNodeId": "node-5809",
+      "id": "wire-16",
+      "fromNodeId": "node-27",
       "fromPort": 0,
-      "toNodeId": "node-5810",
+      "toNodeId": "node-28",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3858",
-      "fromNodeId": "node-5810",
+      "id": "wire-17",
+      "fromNodeId": "node-28",
       "fromPort": 0,
-      "toNodeId": "node-5811",
+      "toNodeId": "node-29",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -585,16 +585,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1530",
+   "id": "doc-9",
    "data": {
     "name": "Colour change (10.66) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-252",
+    "ownerProof": "proof-5",
     "nodes": [
      {
-      "id": "node-5812",
+      "id": "node-30",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -605,7 +605,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5813",
+      "id": "node-31",
       "typeKey": "x-spider",
       "x": 200,
       "y": 240,
@@ -618,10 +618,10 @@
     ],
     "wires": [
      {
-      "id": "wire-3859",
-      "fromNodeId": "node-5812",
+      "id": "wire-18",
+      "fromNodeId": "node-30",
       "fromPort": 0,
-      "toNodeId": "node-5813",
+      "toNodeId": "node-31",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -630,16 +630,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1531",
+   "id": "doc-10",
    "data": {
     "name": "Colour change (10.66) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-252",
+    "ownerProof": "proof-5",
     "nodes": [
      {
-      "id": "node-5814",
+      "id": "node-32",
       "typeKey": "identity",
       "x": 200,
       "y": 360,
@@ -650,7 +650,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5815",
+      "id": "node-33",
       "typeKey": "hadamard",
       "x": 200,
       "y": 300,
@@ -661,7 +661,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5816",
+      "id": "node-34",
       "typeKey": "z-spider",
       "x": 200,
       "y": 220,
@@ -672,7 +672,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5817",
+      "id": "node-35",
       "typeKey": "hadamard",
       "x": 200,
       "y": 140,
@@ -685,26 +685,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3860",
-      "fromNodeId": "node-5814",
+      "id": "wire-19",
+      "fromNodeId": "node-32",
       "fromPort": 0,
-      "toNodeId": "node-5815",
+      "toNodeId": "node-33",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3861",
-      "fromNodeId": "node-5815",
+      "id": "wire-20",
+      "fromNodeId": "node-33",
       "fromPort": 0,
-      "toNodeId": "node-5816",
+      "toNodeId": "node-34",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3862",
-      "fromNodeId": "node-5816",
+      "id": "wire-21",
+      "fromNodeId": "node-34",
       "fromPort": 0,
-      "toNodeId": "node-5817",
+      "toNodeId": "node-35",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -713,16 +713,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1532",
+   "id": "doc-11",
    "data": {
     "name": "Strong complementarity (10.58) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-253",
+    "ownerProof": "proof-6",
     "nodes": [
      {
-      "id": "node-5818",
+      "id": "node-36",
       "typeKey": "identity",
       "x": 150,
       "y": 380,
@@ -733,7 +733,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5819",
+      "id": "node-37",
       "typeKey": "identity",
       "x": 250,
       "y": 380,
@@ -744,7 +744,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5820",
+      "id": "node-38",
       "typeKey": "x-spider",
       "x": 200,
       "y": 300,
@@ -755,7 +755,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5821",
+      "id": "node-39",
       "typeKey": "z-spider",
       "x": 200,
       "y": 200,
@@ -768,26 +768,26 @@
     ],
     "wires": [
      {
-      "id": "wire-3863",
-      "fromNodeId": "node-5818",
+      "id": "wire-22",
+      "fromNodeId": "node-36",
       "fromPort": 0,
-      "toNodeId": "node-5820",
+      "toNodeId": "node-38",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3864",
-      "fromNodeId": "node-5819",
+      "id": "wire-23",
+      "fromNodeId": "node-37",
       "fromPort": 0,
-      "toNodeId": "node-5820",
+      "toNodeId": "node-38",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3865",
-      "fromNodeId": "node-5820",
+      "id": "wire-24",
+      "fromNodeId": "node-38",
       "fromPort": 0,
-      "toNodeId": "node-5821",
+      "toNodeId": "node-39",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -796,16 +796,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1533",
+   "id": "doc-12",
    "data": {
     "name": "Strong complementarity (10.58) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-253",
+    "ownerProof": "proof-6",
     "nodes": [
      {
-      "id": "node-5822",
+      "id": "node-40",
       "typeKey": "identity",
       "x": 150,
       "y": 380,
@@ -816,7 +816,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5823",
+      "id": "node-41",
       "typeKey": "identity",
       "x": 250,
       "y": 380,
@@ -827,7 +827,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5824",
+      "id": "node-42",
       "typeKey": "z-spider",
       "x": 150,
       "y": 300,
@@ -838,7 +838,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5825",
+      "id": "node-43",
       "typeKey": "z-spider",
       "x": 250,
       "y": 300,
@@ -849,7 +849,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5826",
+      "id": "node-44",
       "typeKey": "x-spider",
       "x": 150,
       "y": 200,
@@ -860,7 +860,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5827",
+      "id": "node-45",
       "typeKey": "x-spider",
       "x": 250,
       "y": 200,
@@ -871,7 +871,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5828",
+      "id": "node-46",
       "typeKey": "scalar",
       "x": 330,
       "y": 250,
@@ -884,50 +884,50 @@
     ],
     "wires": [
      {
-      "id": "wire-3866",
-      "fromNodeId": "node-5822",
+      "id": "wire-25",
+      "fromNodeId": "node-40",
       "fromPort": 0,
-      "toNodeId": "node-5824",
+      "toNodeId": "node-42",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3867",
-      "fromNodeId": "node-5823",
+      "id": "wire-26",
+      "fromNodeId": "node-41",
       "fromPort": 0,
-      "toNodeId": "node-5825",
+      "toNodeId": "node-43",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3868",
-      "fromNodeId": "node-5824",
+      "id": "wire-27",
+      "fromNodeId": "node-42",
       "fromPort": 0,
-      "toNodeId": "node-5826",
+      "toNodeId": "node-44",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3869",
-      "fromNodeId": "node-5824",
+      "id": "wire-28",
+      "fromNodeId": "node-42",
       "fromPort": 1,
-      "toNodeId": "node-5827",
+      "toNodeId": "node-45",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3870",
-      "fromNodeId": "node-5825",
+      "id": "wire-29",
+      "fromNodeId": "node-43",
       "fromPort": 0,
-      "toNodeId": "node-5826",
+      "toNodeId": "node-44",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3871",
-      "fromNodeId": "node-5825",
+      "id": "wire-30",
+      "fromNodeId": "node-43",
       "fromPort": 1,
-      "toNodeId": "node-5827",
+      "toNodeId": "node-45",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -936,16 +936,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1534",
+   "id": "doc-13",
    "data": {
     "name": "An X error spreads through a CNOT step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-254",
+    "ownerProof": "proof-7",
     "nodes": [
      {
-      "id": "node-5829",
+      "id": "node-47",
       "typeKey": "identity",
       "x": 150,
       "y": 430,
@@ -956,7 +956,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5830",
+      "id": "node-48",
       "typeKey": "identity",
       "x": 260,
       "y": 430,
@@ -967,7 +967,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5831",
+      "id": "node-49",
       "typeKey": "x-spider",
       "x": 150,
       "y": 370,
@@ -978,7 +978,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5832",
+      "id": "node-50",
       "typeKey": "z-spider",
       "x": 150,
       "y": 300,
@@ -989,7 +989,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5833",
+      "id": "node-51",
       "typeKey": "x-spider",
       "x": 260,
       "y": 220,
@@ -1000,7 +1000,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5834",
+      "id": "node-52",
       "typeKey": "identity",
       "x": 150,
       "y": 110,
@@ -1011,7 +1011,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5835",
+      "id": "node-53",
       "typeKey": "identity",
       "x": 260,
       "y": 110,
@@ -1024,50 +1024,50 @@
     ],
     "wires": [
      {
-      "id": "wire-3872",
-      "fromNodeId": "node-5829",
+      "id": "wire-31",
+      "fromNodeId": "node-47",
       "fromPort": 0,
-      "toNodeId": "node-5831",
+      "toNodeId": "node-49",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3873",
-      "fromNodeId": "node-5831",
+      "id": "wire-32",
+      "fromNodeId": "node-49",
       "fromPort": 0,
-      "toNodeId": "node-5832",
+      "toNodeId": "node-50",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3874",
-      "fromNodeId": "node-5832",
+      "id": "wire-33",
+      "fromNodeId": "node-50",
       "fromPort": 0,
-      "toNodeId": "node-5834",
+      "toNodeId": "node-52",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3875",
-      "fromNodeId": "node-5832",
+      "id": "wire-34",
+      "fromNodeId": "node-50",
       "fromPort": 1,
-      "toNodeId": "node-5833",
+      "toNodeId": "node-51",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3876",
-      "fromNodeId": "node-5830",
+      "id": "wire-35",
+      "fromNodeId": "node-48",
       "fromPort": 0,
-      "toNodeId": "node-5833",
+      "toNodeId": "node-51",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3877",
-      "fromNodeId": "node-5833",
+      "id": "wire-36",
+      "fromNodeId": "node-51",
       "fromPort": 0,
-      "toNodeId": "node-5835",
+      "toNodeId": "node-53",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1076,16 +1076,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1535",
+   "id": "doc-14",
    "data": {
     "name": "An X error spreads through a CNOT step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-254",
+    "ownerProof": "proof-7",
     "nodes": [
      {
-      "id": "node-5836",
+      "id": "node-54",
       "typeKey": "identity",
       "x": 150,
       "y": 430,
@@ -1096,7 +1096,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5837",
+      "id": "node-55",
       "typeKey": "identity",
       "x": 260,
       "y": 430,
@@ -1107,7 +1107,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5838",
+      "id": "node-56",
       "typeKey": "z-spider",
       "x": 150,
       "y": 300,
@@ -1118,7 +1118,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5839",
+      "id": "node-57",
       "typeKey": "x-spider",
       "x": 260,
       "y": 220,
@@ -1129,7 +1129,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5840",
+      "id": "node-58",
       "typeKey": "x-spider",
       "x": 150,
       "y": 190,
@@ -1140,7 +1140,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5841",
+      "id": "node-59",
       "typeKey": "identity",
       "x": 150,
       "y": 110,
@@ -1151,7 +1151,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5842",
+      "id": "node-60",
       "typeKey": "x-spider",
       "x": 205,
       "y": 260,
@@ -1162,7 +1162,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5843",
+      "id": "node-61",
       "typeKey": "identity",
       "x": 260,
       "y": 110,
@@ -1175,58 +1175,58 @@
     ],
     "wires": [
      {
-      "id": "wire-3878",
-      "fromNodeId": "node-5836",
+      "id": "wire-37",
+      "fromNodeId": "node-54",
       "fromPort": 0,
-      "toNodeId": "node-5838",
+      "toNodeId": "node-56",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3879",
-      "fromNodeId": "node-5838",
+      "id": "wire-38",
+      "fromNodeId": "node-56",
       "fromPort": 0,
-      "toNodeId": "node-5840",
+      "toNodeId": "node-58",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3880",
-      "fromNodeId": "node-5840",
+      "id": "wire-39",
+      "fromNodeId": "node-58",
       "fromPort": 0,
-      "toNodeId": "node-5841",
+      "toNodeId": "node-59",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3881",
-      "fromNodeId": "node-5838",
+      "id": "wire-40",
+      "fromNodeId": "node-56",
       "fromPort": 1,
-      "toNodeId": "node-5842",
+      "toNodeId": "node-60",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3882",
-      "fromNodeId": "node-5842",
+      "id": "wire-41",
+      "fromNodeId": "node-60",
       "fromPort": 0,
-      "toNodeId": "node-5839",
+      "toNodeId": "node-57",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3883",
-      "fromNodeId": "node-5837",
+      "id": "wire-42",
+      "fromNodeId": "node-55",
       "fromPort": 0,
-      "toNodeId": "node-5839",
+      "toNodeId": "node-57",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3884",
-      "fromNodeId": "node-5839",
+      "id": "wire-43",
+      "fromNodeId": "node-57",
       "fromPort": 0,
-      "toNodeId": "node-5843",
+      "toNodeId": "node-61",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1235,16 +1235,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1536",
+   "id": "doc-15",
    "data": {
     "name": "An X error spreads through a CNOT step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-254",
+    "ownerProof": "proof-7",
     "nodes": [
      {
-      "id": "node-5844",
+      "id": "node-62",
       "typeKey": "identity",
       "x": 150,
       "y": 430,
@@ -1255,7 +1255,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5845",
+      "id": "node-63",
       "typeKey": "identity",
       "x": 260,
       "y": 430,
@@ -1266,7 +1266,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5846",
+      "id": "node-64",
       "typeKey": "z-spider",
       "x": 150,
       "y": 300,
@@ -1277,7 +1277,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5847",
+      "id": "node-65",
       "typeKey": "x-spider",
       "x": 260,
       "y": 220,
@@ -1288,7 +1288,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5848",
+      "id": "node-66",
       "typeKey": "x-spider",
       "x": 150,
       "y": 190,
@@ -1299,7 +1299,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5849",
+      "id": "node-67",
       "typeKey": "identity",
       "x": 150,
       "y": 110,
@@ -1310,7 +1310,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5850",
+      "id": "node-68",
       "typeKey": "identity",
       "x": 260,
       "y": 110,
@@ -1323,50 +1323,50 @@
     ],
     "wires": [
      {
-      "id": "wire-3885",
-      "fromNodeId": "node-5844",
+      "id": "wire-44",
+      "fromNodeId": "node-62",
       "fromPort": 0,
-      "toNodeId": "node-5846",
+      "toNodeId": "node-64",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3886",
-      "fromNodeId": "node-5846",
+      "id": "wire-45",
+      "fromNodeId": "node-64",
       "fromPort": 0,
-      "toNodeId": "node-5848",
+      "toNodeId": "node-66",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3887",
-      "fromNodeId": "node-5848",
+      "id": "wire-46",
+      "fromNodeId": "node-66",
       "fromPort": 0,
-      "toNodeId": "node-5849",
+      "toNodeId": "node-67",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3888",
-      "fromNodeId": "node-5846",
+      "id": "wire-47",
+      "fromNodeId": "node-64",
       "fromPort": 1,
-      "toNodeId": "node-5847",
+      "toNodeId": "node-65",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3889",
-      "fromNodeId": "node-5845",
+      "id": "wire-48",
+      "fromNodeId": "node-63",
       "fromPort": 0,
-      "toNodeId": "node-5847",
+      "toNodeId": "node-65",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3890",
-      "fromNodeId": "node-5847",
+      "id": "wire-49",
+      "fromNodeId": "node-65",
       "fromPort": 0,
-      "toNodeId": "node-5850",
+      "toNodeId": "node-68",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1375,16 +1375,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1537",
+   "id": "doc-16",
    "data": {
     "name": "An X error spreads through a CNOT step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-254",
+    "ownerProof": "proof-7",
     "nodes": [
      {
-      "id": "node-5851",
+      "id": "node-69",
       "typeKey": "identity",
       "x": 150,
       "y": 430,
@@ -1395,7 +1395,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5852",
+      "id": "node-70",
       "typeKey": "identity",
       "x": 260,
       "y": 430,
@@ -1406,7 +1406,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5853",
+      "id": "node-71",
       "typeKey": "z-spider",
       "x": 150,
       "y": 300,
@@ -1417,7 +1417,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5854",
+      "id": "node-72",
       "typeKey": "x-spider",
       "x": 260,
       "y": 220,
@@ -1428,7 +1428,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5855",
+      "id": "node-73",
       "typeKey": "x-spider",
       "x": 150,
       "y": 190,
@@ -1439,7 +1439,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5856",
+      "id": "node-74",
       "typeKey": "identity",
       "x": 150,
       "y": 110,
@@ -1450,7 +1450,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5857",
+      "id": "node-75",
       "typeKey": "x-spider",
       "x": 260,
       "y": 160,
@@ -1461,7 +1461,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-5858",
+      "id": "node-76",
       "typeKey": "identity",
       "x": 260,
       "y": 110,
@@ -1474,58 +1474,58 @@
     ],
     "wires": [
      {
-      "id": "wire-3891",
-      "fromNodeId": "node-5851",
+      "id": "wire-50",
+      "fromNodeId": "node-69",
       "fromPort": 0,
-      "toNodeId": "node-5853",
+      "toNodeId": "node-71",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3892",
-      "fromNodeId": "node-5853",
+      "id": "wire-51",
+      "fromNodeId": "node-71",
       "fromPort": 0,
-      "toNodeId": "node-5855",
+      "toNodeId": "node-73",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3893",
-      "fromNodeId": "node-5855",
+      "id": "wire-52",
+      "fromNodeId": "node-73",
       "fromPort": 0,
-      "toNodeId": "node-5856",
+      "toNodeId": "node-74",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3894",
-      "fromNodeId": "node-5853",
+      "id": "wire-53",
+      "fromNodeId": "node-71",
       "fromPort": 1,
-      "toNodeId": "node-5854",
+      "toNodeId": "node-72",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3895",
-      "fromNodeId": "node-5852",
+      "id": "wire-54",
+      "fromNodeId": "node-70",
       "fromPort": 0,
-      "toNodeId": "node-5854",
+      "toNodeId": "node-72",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3896",
-      "fromNodeId": "node-5854",
+      "id": "wire-55",
+      "fromNodeId": "node-72",
       "fromPort": 0,
-      "toNodeId": "node-5857",
+      "toNodeId": "node-75",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-3897",
-      "fromNodeId": "node-5857",
+      "id": "wire-56",
+      "fromNodeId": "node-75",
       "fromPort": 0,
-      "toNodeId": "node-5858",
+      "toNodeId": "node-76",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -1534,19 +1534,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-248",
+   "id": "proof-1",
    "data": {
     "name": "Complementarity (10.48)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1522",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1523",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "complementarity: no data flows from Z to X (10.48)",
       "source": null
@@ -1556,19 +1556,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-249",
+   "id": "proof-2",
    "data": {
     "name": "The κ-copy rule (10.56)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1524",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1525",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "κ-copy: an X phase state copies through a Z spider (10.56)",
       "source": null
@@ -1578,19 +1578,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-250",
+   "id": "proof-3",
    "data": {
     "name": "CNOT twice is nothing (10.54)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1526",
+      "diagram": "doc-5",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1527",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "fuse, complementarity, fuse again (10.54)",
       "source": null
@@ -1600,19 +1600,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-251",
+   "id": "proof-4",
    "data": {
     "name": "π-commute (10.70)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1528",
+      "diagram": "doc-7",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1529",
+      "diagram": "doc-8",
       "relation": "≈",
       "note": "π-copy: the π passes through and negates α, up to a global phase (10.70)",
       "source": null
@@ -1622,19 +1622,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-252",
+   "id": "proof-5",
    "data": {
     "name": "Colour change (10.66)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1530",
+      "diagram": "doc-9",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1531",
+      "diagram": "doc-10",
       "relation": "=",
       "note": "colour change: H on every leg (10.66)",
       "source": null
@@ -1644,19 +1644,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-253",
+   "id": "proof-6",
    "data": {
     "name": "Strong complementarity (10.58)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1532",
+      "diagram": "doc-11",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1533",
+      "diagram": "doc-12",
       "relation": "=",
       "note": "strong complementarity (bialgebra), checked with numbers: there is no rewrite for it",
       "source": null
@@ -1666,31 +1666,31 @@
   },
   {
    "kind": "proof",
-   "id": "proof-254",
+   "id": "proof-7",
    "data": {
     "name": "An X error spreads through a CNOT",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1534",
+      "diagram": "doc-13",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1535",
+      "diagram": "doc-14",
       "relation": "=",
       "note": "π-copy through the Z spider (10.68)",
       "source": null
      },
      {
-      "diagram": "doc-1536",
+      "diagram": "doc-15",
       "relation": "=",
       "note": "spider fusion (10.29)",
       "source": null
      },
      {
-      "diagram": "doc-1537",
+      "diagram": "doc-16",
       "relation": "=",
       "note": "spider fusion (10.29), read backwards",
       "source": null
@@ -1708,7 +1708,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-248",
+     "proofId": "proof-1",
      "selected": 1
     }
    },

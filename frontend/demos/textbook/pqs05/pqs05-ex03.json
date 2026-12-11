@@ -1,0 +1,262 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "5.3 Graph states",
+ "description": "Build a graph state from its graph, and the GHZ state from a graph state and Hadamards (PQS §5.1.2, Exercise 5.4, (5.3)).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Triangle",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-2",
+   "data": {
+    "name": "GHZ from a graph",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Triangle · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/(2√2)",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.3535533905932737,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "GHZ from a graph · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-2",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-5",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/(2√2)",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.3535533905932737,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Amplitude Viewer",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs05-ex03",
+  "chapter": "5",
+  "number": "5.3",
+  "title": "Graph states",
+  "level": 1,
+  "statement": "The **graph state** of a graph G is $|+\\rangle$ on every vertex followed by a CZ for every edge (PQS §5.1.2). As a ZX-diagram, each vertex is a phase-free Z spider with an output, and each edge a Hadamard edge (5.2). In the Playground, a CZ is a Z gate with a control on the other wire. Both circuits start from |000⟩.\n\n- (a) In **Triangle**, make the graph state of the triangle, the graph with all three edges q0–q1, q1–q2 and q0–q2, using only H and CZ gates. (Like PQS Exercise 5.4, this shows that a graph state is a Clifford state.)\n- (b) The GHZ state is not a graph state, but it is one away from a graph state by a few Hadamards (PQS (5.3)). In **GHZ from a graph**, make $\\frac{1}{\\sqrt{2}}(|000\\rangle + |111\\rangle)$, again with only H and CZ gates.\n",
+  "done": "Both circuits make their states, with H and CZ gates only.",
+  "book": "textbook/pqs05.html#ex-5-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Triangle",
+    "equals": "\\frac{1}{2\\sqrt{2}}|000\\rangle + \\frac{1}{2\\sqrt{2}}|001\\rangle + \\frac{1}{2\\sqrt{2}}|010\\rangle + \\frac{1}{2\\sqrt{2}}(-1)|011\\rangle + \\frac{1}{2\\sqrt{2}}|100\\rangle + \\frac{1}{2\\sqrt{2}}(-1)|101\\rangle + \\frac{1}{2\\sqrt{2}}(-1)|110\\rangle + \\frac{1}{2\\sqrt{2}}(-1)|111\\rangle",
+    "only": [
+     "H",
+     "ctrl",
+     "Z"
+    ],
+    "label": "(a) “Triangle” makes the triangle’s graph state, from H and CZs"
+   },
+   {
+    "kind": "diagram",
+    "doc": "GHZ from a graph",
+    "equals": "\\frac{1}{\\sqrt{2}}(|000\\rangle + |111\\rangle)",
+    "only": [
+     "H",
+     "ctrl",
+     "Z"
+    ],
+    "label": "(b) “GHZ from a graph” makes the GHZ state, from H and CZs"
+   }
+  ],
+  "ungraded": []
+ }
+}

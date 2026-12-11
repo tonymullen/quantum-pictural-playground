@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1037",
+   "id": "doc-1",
    "data": {
     "name": "i is copied step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-156",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3835",
+      "id": "node-1",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3836",
+      "id": "node-2",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
@@ -54,10 +54,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2500",
-      "fromNodeId": "node-3835",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-3836",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -66,16 +66,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1039",
+   "id": "doc-2",
    "data": {
     "name": "i is copied step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-156",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3839",
+      "id": "node-3",
       "typeKey": "state",
       "x": 170,
       "y": 250,
@@ -86,7 +86,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3840",
+      "id": "node-4",
       "typeKey": "state",
       "x": 230,
       "y": 250,
@@ -102,16 +102,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1045",
+   "id": "doc-3",
    "data": {
     "name": "Is + copied? step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-157",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3851",
+      "id": "node-5",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -122,7 +122,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3852",
+      "id": "node-6",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
@@ -144,10 +144,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2504",
-      "fromNodeId": "node-3851",
+      "id": "wire-2",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-3852",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -156,19 +156,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-156",
+   "id": "proof-1",
    "data": {
     "name": "i is copied",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1037",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1039",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -184,13 +184,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1037",
+        "diagram": "doc-1",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-1039",
+        "diagram": "doc-2",
         "relation": "=",
         "note": "",
         "source": null
@@ -206,13 +206,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-157",
+   "id": "proof-2",
    "data": {
     "name": "Is + copied?",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1045",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
@@ -228,7 +228,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1045",
+        "diagram": "doc-3",
         "relation": "≈",
         "note": "",
         "source": null
@@ -259,7 +259,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-156",
+       "proofId": "proof-1",
        "selected": 0
       }
      },
@@ -274,7 +274,7 @@
  },
  "exercise": {
   "id": "pqp08-ex01",
-  "chapter": 8,
+  "chapter": "8",
   "number": "8.1",
   "title": "Copying basis states",
   "level": 1,

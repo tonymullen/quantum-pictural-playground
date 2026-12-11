@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "5.0 Sums and matrices",
- "description": "The workbook for Chapter 5’s walkthrough: a box M with numbers in it, one of its matrix entries ⟨1|M|0⟩ (PQP Def. 5.16), and the resolution of the identity Σᵢ |i⟩⟨i| = 1 as a proof with a sum (Thm 5.31).",
+ "description": "The workbook for Chapter 5’s walkthrough. It holds a box M with numbers in it, one of M’s matrix entries, ⟨1|M|0⟩ (PQP Def. 5.16), and the resolution of the identity, Σᵢ |i⟩⟨i| = 1, as a proof with a sum in it (Thm 5.31).",
  "summary": {
   "circuits": 0,
   "diagrams": 2,
@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-219",
+   "id": "doc-1",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-591",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-592",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -66,10 +66,10 @@
     ],
     "wires": [
      {
-      "id": "wire-326",
-      "fromNodeId": "node-591",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-592",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -78,7 +78,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-220",
+   "id": "doc-2",
    "data": {
     "name": "⟨1|M|0⟩",
     "tensorOrder": "big-endian",
@@ -87,7 +87,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-593",
+      "id": "node-3",
       "typeKey": "state",
       "x": 200,
       "y": 320,
@@ -98,7 +98,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-594",
+      "id": "node-4",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -130,7 +130,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-595",
+      "id": "node-5",
       "typeKey": "effect",
       "x": 200,
       "y": 120,
@@ -143,18 +143,18 @@
     ],
     "wires": [
      {
-      "id": "wire-327",
-      "fromNodeId": "node-593",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-594",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-328",
-      "fromNodeId": "node-594",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-595",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -163,16 +163,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-221",
+   "id": "doc-3",
    "data": {
     "name": "Resolution of the identity (5.17) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-60",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-596",
+      "id": "node-6",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -188,7 +188,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-222",
+   "id": "doc-4",
    "data": {
     "name": "Resolution of the identity (5.17) step",
     "tensorOrder": "big-endian",
@@ -196,10 +196,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-60",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-597",
+      "id": "node-7",
       "typeKey": "effect",
       "x": 200,
       "y": 300,
@@ -210,7 +210,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-598",
+      "id": "node-8",
       "typeKey": "state",
       "x": 200,
       "y": 150,
@@ -226,19 +226,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-60",
+   "id": "proof-1",
    "data": {
     "name": "Resolution of the identity (5.17)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-221",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-222",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "resolution of the identity (PQP Thm 5.31)",
       "source": null
@@ -261,7 +261,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-219",
+       "docId": "doc-1",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -272,7 +272,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-219"
+       "docId": "doc-1"
       }
      }
     ]
@@ -286,7 +286,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-60",
+       "proofId": "proof-1",
        "selected": 1
       }
      },
@@ -294,7 +294,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "doc-219"
+       "docId": "doc-1"
       }
      }
     ]

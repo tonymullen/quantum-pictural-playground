@@ -6,7 +6,7 @@
  * the parts it cannot (`ungraded`: explanations, proofs on paper). Each check
  * is one of:
  *
- *   { kind: 'diagram', doc?, equals, nodes?, gates?, label }
+ *   { kind: 'diagram', doc?, equals, nodes?, gates?, only?, maxGates?, adjacent?, label }
  *       The diagram named `doc` (or, without `doc`, some diagram) is exactly
  *       the Dirac formula `equals`. `nodes` ({ state: ['0'], effect: ['0'] })
  *       also fixes the labels on nodes of those types, so a diagram that
@@ -15,6 +15,12 @@
  *       come from the gates asked for (a check that the untouched starter
  *       already passes can insist on them). A measured circuit can be checked
  *       against its outcome distribution: `equals` ½|00⟩ + ½|11⟩ (as in Ch. 12).
+ *       For a circuit, `only` (gate ids, e.g. ['ctrl', 'X']), `maxGates` and
+ *       `adjacent` (two-qubit gates on neighbouring wires), `maxT` say what it may be
+ *       built from (PQS ch. 4: CNOT circuits, on a line). upToPhase: true
+ *       also accepts it times a global phase e^{iα} (PQS ch. 6). sameAs (a document
+ *       name) in place of `equals`: the same map as that document (without `doc`:
+ *       some other circuit of the workbook is).
  *   { kind: 'formula', doc, tensor?, orderMatters?, label }
  *       A formula the student wrote (in a Dirac Formula Editor linked to the
  *       document, or saved in any editor's list) is exactly the document.
@@ -27,11 +33,13 @@
  *       relation '=' every step claims =; `first` is a formula the first step
  *       must still equal; `last` names a diagram the last step must be; with
  *       notes every step after the first has a rule note (one that only redraws the step before needs none).
- *   { kind: 'goal', proof, stepHas?, stepHint?, label }       a goal proof is solved
+ *   { kind: 'goal', proof, stepHas?, stepHint?, notRules?, label }       a goal proof is solved
  *       stepHas ({ cup: 1 }): and one of the student's own steps (between the
  *       given first and last) has at least that many pieces of each type — so
  *       the proof was done a given way (e.g. through a snake). stepHint says,
- *       when none has, what the step should show.
+ *       when none has, what the step should show. notRules (['gadget-walk']):
+ *       and no step was made by one of these one-click rewrites (the exercise
+ *       asks for the rule to be proved, so it may not be used).
  *   { kind: 'matrix', doc, of?, op?, kronOf?, is?, isNot?, diagNonNeg?, rank?, schmidtRank?, notEqual?, nodes?, label }
  *       (a diagram or a circuit; op also 'state': M with its input bent round by a cup)
  *       The diagram's matrix (it must have numbers, no symbols): `of` + `op`
@@ -46,6 +54,31 @@
  *       ≥ 2 steps: symbolic → every box, state, effect and number is a symbol;
  *       otherwise → at least one concrete piece (a basis state, H, a spider, a
  *       number).
+ *   { kind: 'pattern', gflow?, maxRounds?, inputs?, outputs?, maxVertices?, unitary?, label }
+ *       Some measurement pattern in a Pattern Editor of the workbook (PQS ch. 9):
+ *       gflow true / false — it has a gflow, or has none; maxRounds — with a
+ *       gflow, it is measured in at most that many rounds; inputs / outputs —
+ *       that many of each; maxVertices — at most that many vertices; unitary —
+ *       the name of a circuit or diagram whose map the pattern implements (its
+ *       map, the branch where every outcome is 0, in any of the three planes,
+ *       is that map up to a number). The patterns come in ctx.patterns.
+ *   { kind: 'code', n?, k?, d?, css?, group?, ownLogicals?, tGate?, error?: { maxWeight?, decoder?, logical?, undetected? }, label }
+ *       Some stabiliser code in a Code Editor of the workbook (PQS ch. 12): its generators
+ *       commute and are independent; n, k, d — those parameters (d as the editor finds it);
+ *       css — it is a CSS code (or not); group — the group its generators make is the one
+ *       these Pauli strings make, signs and all; ownLogicals — logical operators were typed
+ *       in, and they are right (Exercise 12.5); error — the editor's error E: at most
+ *       maxWeight qubits, and with decoder 'least' or 'matching' (logical: true), correcting
+ *       E as that decoder says leaves a logical error; undetected: E has syndrome 0 and is not a
+ *       stabiliser. tGate — the editor's powers of T on the qubits make that logical gate
+ *       ('CCZ', 'T†', …, as the editor names it). The codes come in ctx.codes.
+ *   { kind: 'outcomes', doc, support?, count?, marginal?, only?, maxGates?, label }
+ *       Measuring every qubit of the state the circuit `doc` makes (its inputs
+ *       fixed; a Clifford circuit, so it is a stabiliser state, PQS §5.4.2)
+ *       gives exactly the bit strings in `support` (q0 first), all equally
+ *       likely as for any stabiliser state; `count` — that many outcomes;
+ *       `marginal` — each qubit's probability of giving 1 (0, ½ or 1, or null
+ *       for any). `only` / `maxGates` as for 'diagram'.
  *   { kind: 'choice', id, question, options: string[], answer: number|number[], explain?, why?: (string|null)[], label }
  *       A multiple-choice question, answered in the Exercise Area (answers are
  *       kept in the workbook: exercise.answers[id]). answer: the index of the
@@ -61,8 +94,13 @@ import { checkStep, diagramSymbols } from './ProofCheck.js';
 import { samePictureStep as samePicture } from '../editors/EquationEditor/ProofDocument.js';
 import { evaluateDiagram } from './ProcessDirac.js';
 import Tensor from './Tensor.js';
+import Phase from './Phase.js';
 import C from './Complex.js';
 import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
+import { gflow, angleProblem, patternTensor } from './Pattern.js';
+import { stabilisersOf, outcomesOf, allOutcomes } from './Stabiliser.js';
+import { ruleById } from './RuleBook.js';
+import { readCode, distance, inGroup, parseCode, parsePauliText, weight as pauliWeight, syndrome, decodeMinWeight, matchingDecode, outcome as codeOutcome, transversal as transversalOf, parseTPowers } from './StabiliserCode.js';
 
 const toIR = doc => (typeof doc.toIR === 'function' ? doc.toIR() : diagramToIR(doc));
 const STRUCTURAL = new Set(['cup', 'cap', 'swap', 'identity']);
@@ -72,7 +110,8 @@ const hasTensor = latex => /\\otimes|⊗/.test(latex);
  * @param {object[]} checks — the exercise's checks
  * @param {{ store: object, formulas: {docId: string|null, text: string}[], answers?: object }} ctx
  *   store: the DocumentStore; formulas: what the student has written in Dirac editors;
- *   answers: the multiple-choice answers, by question id
+ *   answers: the multiple-choice answers, by question id; patterns: the Pattern
+ *   Editors' patterns (patternsInLayout)
  * @returns {{ results: {label: string, ok: boolean, detail: string}[], passed: number, total: number }}
  */
 export function gradeExercise(checks, ctx) {
@@ -85,11 +124,43 @@ export function gradeExercise(checks, ctx) {
   return { results, passed: results.filter(r => r.ok).length, total: results.length };
 }
 
+/** The patterns held by Pattern Editors in a layout tree (a workbook's, or the session's, serialised). */
+export function patternsInLayout(tree) {
+  const out = [];
+  const walk = n => {
+    if (!n) return;
+    if (n.type === 'split') { (n.children || []).forEach(walk); return; }
+    if (n.editorType === 'Pattern Editor' && n.state && n.state.pattern) out.push(n.state.pattern);
+  };
+  walk(tree);
+  return out;
+}
+
+/** The codes held by Code Editors in a layout tree (their states). */
+export function codesInLayout(tree) {
+  const out = [];
+  const walk = n => {
+    if (!n) return;
+    if (n.type === 'split') { (n.children || []).forEach(walk); return; }
+    if (n.editorType === 'Code Editor' && n.state) out.push(n.state);
+  };
+  walk(tree);
+  return out;
+}
+
+/** A unitary is B times a non-zero number (so the same map up to a global phase, for unitaries). */
+function proportional(A, B) {
+  if (!A || !B || A.rows !== B.rows || A.cols !== B.cols) return false;
+  const k = A.d.findIndex(z => C.abs(z) > 1e-9);
+  if (k < 0 || C.abs(B.d[k]) < 1e-12) return false;
+  return Tensor.equal(B, Tensor.scale(C.div(B.d[k], A.d[k]), A), 1e-8);
+}
+
 /** The document names an exercise's checks refer to (renaming one would break them). */
 export function namesUsedBy(checks) {
   const out = new Set();
   for (const c of checks || []) {
-    for (const k of ['doc', 'proof', 'last']) if (typeof c[k] === 'string') out.add(c[k]);
+    for (const k of ['doc', 'proof', 'last', 'sameAs', 'unitary']) if (typeof c[k] === 'string') out.add(c[k]);
     for (const n of c.exclude || []) out.add(n);
   }
   return out;
@@ -102,6 +173,62 @@ function gatesMatch(doc, spec) {
   if (!spec || doc.kind !== 'circuit') return true;
   const count = g => doc.columns.reduce((k, col) => k + col.filter(cell => cell && cell.gate === g).length, 0);
   return Object.entries(spec).every(([g, n]) => count(g) >= n);
+}
+
+/**
+ * What a circuit may be built from (a check's `only`, `maxGates`, `adjacent`):
+ *   only      the gate ids its cells may use (e.g. ['ctrl', 'X'] — CNOTs and NOTs)
+ *   maxGates  at most this many gates (a control is part of its gate, not one of its own)
+ *   adjacent  every gate on two or more qubits acts on neighbouring wires only
+ *   maxControls  no gate has more controls than this (e.g. 2: Toffolis, but no bigger, PQS §10.4)
+ *   maxToffolis  at most this many gates with two or more controls (PQS §10.3: an AND costs a Toffoli)
+ *   controlledGates  the gates a control may act on (e.g. ['X']: CNOTs, but no controlled H)
+ *   maxT      at most this many T gates: T, T†, and Z(θ) or X(θ) with θ an odd multiple of π/4 (PQS ch. 11)
+ * @returns {string|null} what is wrong, or null
+ */
+const GATE_NAME = { ctrl: 'a control', actrl: 'an anti-control', swap: 'a swap', measure: 'a measurement' };
+function circuitRule(doc, c) {
+  if (doc.kind !== 'circuit' || !(c.only || c.maxGates || c.adjacent || c.maxControls != null || c.maxToffolis != null || c.controlledGates || c.maxT != null)) return null;
+  const cells = doc.columns.flatMap(col => col.map((cell, q) => cell && { ...cell, q })).filter(Boolean);
+  if (c.only) {
+    const bad = cells.find(x => !c.only.includes(x.gate));
+    if (bad) return `it uses ${GATE_NAME[bad.gate] || `a ${bad.gate} gate`}, which this exercise does not allow`;
+  }
+  if (c.maxGates) {
+    const n = doc.columns.reduce((k, col) => k + col.filter(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl').length - (col.filter(x => x && x.gate === 'swap').length === 2 ? 1 : 0), 0);
+    if (n > c.maxGates) return `it has ${n} gates, and this can be done with ${c.maxGates}`;
+  }
+  if (c.controlledGates) {
+    for (const [t, col] of doc.columns.entries()) {
+      if (!col.some(x => x && (x.gate === 'ctrl' || x.gate === 'actrl'))) continue;
+      const bad = col.find(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl' && !c.controlledGates.includes(x.gate));
+      if (bad) return `step ${t + 1} has a controlled ${bad.gate}, and only a controlled ${c.controlledGates.join(' or ')} is allowed`;
+    }
+  }
+  if (c.maxControls != null || c.maxToffolis != null) {
+    let toffolis = 0;
+    for (const [t, col] of doc.columns.entries()) {
+      const k = col.filter(x => x && (x.gate === 'ctrl' || x.gate === 'actrl')).length;
+      if (c.maxControls != null && k > c.maxControls) return `step ${t + 1} has ${k} controls, and at most ${c.maxControls} are allowed`;
+      if (k >= 2) toffolis += Math.max(1, col.filter(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl').length - (col.filter(x => x && x.gate === 'swap').length === 2 ? 1 : 0));
+    }
+    if (c.maxToffolis != null && toffolis > c.maxToffolis) return `it has ${toffolis} gates with two or more controls, and this can be done with ${c.maxToffolis}`;
+  }
+  if (c.maxT != null) {
+    const odd = x => { const p = Phase.parse(x.param ?? ''); return p && Number.isInteger((4 * p.num) / p.den) && ((4 * p.num) / p.den) % 2 !== 0; };
+    const t = cells.filter(x => x.gate === 'T' || x.gate === 'Tdg' || ((x.gate === 'P' || x.gate === 'XP') && odd(x))).length;
+    if (t > c.maxT) return `it has ${t} T gate${t === 1 ? '' : 's'}, and this can be done with ${c.maxT}`;
+  }
+  if (c.adjacent) {
+    for (const [t, col] of doc.columns.entries()) {
+      // a step with no control and no swap is one-qubit gates side by side: each on its own wire, nothing to join
+      if (!col.some(x => x && (x.gate === 'ctrl' || x.gate === 'actrl' || x.gate === 'swap'))) continue;
+      const qs = col.map((x, q) => (x ? q : -1)).filter(q => q >= 0);
+      if (qs.length > 1 && Math.max(...qs) - Math.min(...qs) > qs.length - 1) return `step ${t + 1} acts on wires that are not next to each other`;
+      if (qs.length > 2) return `step ${t + 1} acts on more than two wires`;
+    }
+  }
+  return null;
 }
 
 /** Labels on the nodes of each type in `spec` match it exactly (as multisets). */
@@ -133,14 +260,157 @@ const OPS = {
 const PROP_NAMES = { selfAdjoint: 'self-adjoint', positive: 'positive', projector: 'a projector', isometry: 'an isometry', unitary: 'unitary' };
 
 const GRADERS = {
+  code(c, { codes = [] }) {
+    if (!codes.length) return { detail: 'There is no Code Editor with a code in it yet' };
+    let best = null;
+    for (const st of codes) {
+      const r = readCode(st), code = r.code;
+      let wrong = null;
+      if (!code) wrong = r.parsed.errors.length ? 'some generator cannot be read' : 'there are no generators';
+      else if (!code.ok) wrong = 'its generators are not commuting and independent';
+      else if (c.n != null && code.n !== c.n) wrong = `it is on ${code.n} qubits, and ${c.n} are wanted`;
+      else if (c.k != null && code.k !== c.k) wrong = `it has ${code.k} logical qubit${code.k === 1 ? '' : 's'}, and ${c.k} ${c.k === 1 ? 'is' : 'are'} wanted`;
+      else if (c.css != null && !!code.css !== c.css) wrong = c.css ? 'it is not a CSS code' : 'it is a CSS code';
+      else if (c.group) {
+        const want = parseCode(c.group.join('\n'));
+        const ok = want.n === code.n && want.gens.every(P => inGroup(P, code.gens, code.n) === 1) && code.gens.every(P => inGroup(P, want.gens, code.n) === 1);
+        if (!ok) wrong = 'its generators make a different stabiliser group';
+      }
+      if (!wrong && c.d != null) { const d = distance(code); if (d.d !== c.d) wrong = d.d ? `its distance is ${d.d}` : 'its distance could not be found'; }
+      if (!wrong && c.ownLogicals) {
+        if (r.Lsource !== 'given') wrong = 'no logical operators have been typed in';
+        else if (!r.Lok) wrong = `the logical operators are not right: ${r.Lproblems[0] || 'some cannot be read'}`;
+      }
+      if (!wrong && c.error) {
+        const pe = st.error ? parsePauliText(st.error, code.n) : null;
+        if (!pe || pe.why || (pe.n != null && pe.n !== code.n)) wrong = 'there is no error E (or it cannot be read)';
+        else {
+          const E = pe.P;
+          if (!E.x && !E.z) wrong = 'E is the identity';
+          else if (c.error.maxWeight != null && pauliWeight(E) > c.error.maxWeight) wrong = `E acts on ${pauliWeight(E)} qubits, and at most ${c.error.maxWeight} are wanted`;
+          else if (c.error.undetected && (syndrome(code, E).some(Boolean) || codeOutcome(code, r.Lok ? r.L : null, E, { x: 0, z: 0, e: 0 }).kind !== 'logical'))
+            wrong = syndrome(code, E).some(Boolean) ? 'the code detects E: some generator anti-commutes with it' : 'E is a stabiliser, so it does no harm';
+          else if (c.error.decoder) {
+            const s = syndrome(code, E);
+            const D = c.error.decoder === 'matching' ? matchingDecode(code, s) : decodeMinWeight(code, s);
+            const o = D && D.Q ? codeOutcome(code, r.Lok ? r.L : null, E, D.Q) : null;
+            if (!o) wrong = 'the decoder cannot correct this code';
+            else if (c.error.logical && o.kind !== 'logical') wrong = 'the decoder still corrects E';
+          }
+        }
+      }
+      if (!wrong && c.tGate) {
+        // no powers typed means T on every qubit, as the editor shows it
+        const p = st.tPowers && st.tPowers.trim() ? parseTPowers(st.tPowers, code.n) : Array(code.n).fill(1);
+        const T = p && r.Lok ? transversalOf(code, r.L, { tPowers: p }).T : null;
+        if (!p) wrong = `the powers of T are not one for each of the ${code.n} qubits`;
+        else if (!T || T.why || !T.keeps) wrong = 'those powers of T do not keep the code';
+        else if (T.name !== c.tGate) wrong = 'those powers of T make another logical gate';
+      }
+      if (!wrong) return { ok: true };
+      best = best || wrong;
+    }
+    return { detail: codes.length === 1 ? `Not yet: ${best}` : `None of the codes is right yet (one: ${best})` };
+  },
+
+  pattern(c, { store, patterns = [] }) {
+    const ps = patterns.filter(p => p && p.vertices && p.vertices.length);
+    if (!ps.length) return { detail: 'There is no measurement pattern yet' };
+    let target = null;
+    if (c.unitary) {
+      const doc = byName(store, 'circuit', c.unitary) || byName(store, 'diagram', c.unitary);
+      if (!doc) return { detail: `There is no circuit called “${c.unitary}” any more` };
+      target = numbersOf(doc);
+      if (!target) return { detail: `“${c.unitary}” has no matrix to compare with` };
+    }
+    let best = null;
+    for (const p of ps) {
+      const count = k => p.vertices.filter(v => v[k]).length;
+      const f = gflow(p);
+      let wrong = null;
+      if (c.inputs != null && count('input') !== c.inputs) wrong = `it has ${count('input')} input${count('input') === 1 ? '' : 's'}, and ${c.inputs} are wanted`;
+      else if (c.outputs != null && count('output') !== c.outputs) wrong = `it has ${count('output')} output${count('output') === 1 ? '' : 's'}, and ${c.outputs} are wanted`;
+      else if (c.maxVertices != null && p.vertices.length > c.maxVertices) wrong = `it has ${p.vertices.length} vertices, and ${c.maxVertices} are enough`;
+      else if (c.gflow === true && f.why) wrong = 'it has no gflow, so not every outcome can be corrected';
+      else if (c.gflow === false && !f.why) wrong = 'it has a gflow';
+      else if (c.maxRounds != null && !f.why && f.depth > c.maxRounds) wrong = `it is measured in ${f.depth} rounds, and ${c.maxRounds} are enough`;
+      else if (target) {
+        // its map: the branch where every outcome is 0, which with a gflow is what it computes (in any plane)
+        const bad = f.why ? 'it has no gflow' : angleProblem(p);
+        const U = bad ? null : patternTensor(p);
+        if (!U) wrong = `its map cannot be found: ${bad || 'it is too big'}`;
+        else if (!proportional(target, U)) wrong = `it does not implement “${c.unitary}”`;
+      }
+      if (!wrong) return { ok: true };
+      best = best || wrong;
+    }
+    return { detail: ps.length === 1 ? `Not yet: ${best}` : `None of the patterns is right yet (one: ${best})` };
+  },
+
+  outcomes(c, { store }) {
+    const doc = byName(store, 'circuit', c.doc);
+    if (!doc) return { detail: `There is no circuit called “${c.doc}” any more` };
+    const rule = circuitRule(doc, c);
+    if (rule) return { detail: `Not yet: ${rule}` };
+    const st = stabilisersOf(doc);
+    if (st.why) return { detail: `Its outcomes cannot be read off: ${st.why}` };
+    const out = outcomesOf(st);
+    if (c.count != null && out.count !== c.count) return { detail: `Not yet: it gives ${out.count} outcome${out.count === 1 ? '' : 's'}, and ${c.count} are wanted` };
+    if (c.support) {
+      const have = allOutcomes(out, 1 << 12);
+      if (!have) return { detail: 'Not yet: it gives far too many outcomes' };
+      const want = new Set(c.support), extra = have.find(x => !want.has(x)), lacking = c.support.find(x => !have.includes(x));
+      if (extra) return { detail: `Not yet: it can give ${extra}, which should never come up` };
+      if (lacking) return { detail: `Not yet: it never gives ${lacking}` };
+    }
+    if (c.marginal) {
+      const q = c.marginal.findIndex((m, k) => m != null && Math.abs(out.marginal[k] - m) > 1e-9);
+      if (q >= 0) return { detail: `Not yet: qubit ${q} gives 1 with probability ${out.marginal[q]}` };
+    }
+    return { ok: true };
+  },
+
   diagram(c, { store }) {
+    // sameAs: the same map as another document of the workbook (with upToPhase, up to a global phase) — for a
+    // target whose formula would be unwieldy, such as a Clifford+T matrix (PQS ch. 11)
+    if (c.sameAs) {
+      const t = byName(store, 'diagram', c.sameAs) || byName(store, 'circuit', c.sameAs);
+      if (!t) return { detail: `There is no diagram called “${c.sameAs}” any more` };
+      const named = c.doc ? byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc) : null;
+      if (c.doc && !named) return { detail: `There is no diagram called “${c.doc}” any more` };
+      const docs = named ? [named] : store.list('circuit').filter(d => d !== t);     // (not diagrams: a circuit's own diagram is the same map)
+      const B = numbersOf(t);
+      if (!B) return { detail: `The matrix of “${t.name}” cannot be worked out` };
+      let near = null;
+      for (const d of docs) {
+        const A = numbersOf(d);
+        if (!A) continue;
+        let same = A.rows === B.rows && A.cols === B.cols && Tensor.equal(A, B, 1e-8);
+        if (!same && c.upToPhase && proportional(B, A)) {
+          const k = A.d.findIndex(z => C.abs(z) > 1e-9);
+          same = Math.abs(C.abs(A.d[k]) - C.abs(B.d[k])) < 1e-8;
+        }
+        if (!same) continue;
+        const wrong = circuitRule(d, c) || (gatesMatch(d, c.gates) ? null : 'it does not have the gates asked for');
+        if (!wrong) return { ok: true, detail: named ? '' : `“${d.name}”` };
+        near = near || `“${d.name}” is the right map, but ${wrong}`;
+      }
+      if (near) return { detail: near };
+      return { detail: named ? `“${named.name}” is not the same map as “${t.name}” yet` : `No circuit is the same map as “${t.name}” yet` };
+    }
     const docs = c.doc ? [byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc)].filter(Boolean) : store.list('diagram');
     if (c.doc && !docs.length) return { detail: `There is no diagram called “${c.doc}” any more` };
     let near = null;
     for (const d of docs) {
       if (d.nodes && !d.nodes.size) continue;
       const r = SyncController.check(d, c.equals);
-      if (r.exact && nodesMatch(d, c.nodes) && gatesMatch(d, c.gates)) return { ok: true, detail: c.doc ? '' : `“${d.name}”` };
+      // upToPhase: a global phase e^{iα} does not count (PQS ch. 6: a stabiliser state, or a Clifford, is fixed up to one)
+      if (c.upToPhase && !r.exact && r.status === 'equivalent' && r.scalar && Math.abs(Math.hypot(r.scalar[0], r.scalar[1]) - 1) < 1e-9) r.exact = true;
+      if (r.exact && nodesMatch(d, c.nodes) && gatesMatch(d, c.gates)) {
+        const wrong = circuitRule(d, c);
+        if (wrong) return { detail: `“${d.name}” is the right map, but ${wrong}` };
+        return { ok: true, detail: c.doc ? '' : `“${d.name}”` };
+      }
       if (r.exact) near = d;   // the right value, built from other pieces
     }
     if (c.doc && docs[0].nodes && !docs[0].nodes.size) return { detail: `“${c.doc}” is still empty` };
@@ -256,6 +526,10 @@ const GRADERS = {
     if (!p) return { detail: `There is no proof called “${c.proof}” any more` };
     const st = p.goalStatus();
     if (!st || !st.solved) return { detail: st ? st.message : 'This proof has no goal' };
+    if (c.notRules) {
+      const used = p.steps.flatMap(s => (s.ops || []).filter(o => o.op === 'rewrite' && c.notRules.includes(o.rule)).map(o => o.rule));
+      if (used.length) return { detail: `Solved, but with the rewrite this exercise asks you to prove (${[...new Set(used)].map(id => (ruleById(id) || { name: id }).name).join(', ')}): do it with the other rules instead` };
+    }
     if (c.stepHas) {
       const count = (d, type) => [...d.nodes.values()].filter(n => n.type.key === type).length;
       const own = p.steps.slice(1, -1);

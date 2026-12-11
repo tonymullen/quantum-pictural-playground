@@ -1,0 +1,137 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.2 Pauli projectors as spiders",
+ "description": "Draw the projectors ½(I + ZZ), ½(I − ZZ) and ½(I + XX) as small ZX-diagrams, and find the dimension of what they keep (PQS Def. 6.2.1, (6.10), Prop. 6.2.9).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 3,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "ZZ, outcome 0",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "XX, outcome 0",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "ZZ, outcome 1",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex02",
+  "chapter": "6",
+  "number": "6.2",
+  "title": "Pauli projectors as spiders",
+  "level": 2,
+  "statement": "Measuring a self-adjoint Pauli string P has two outcomes, with projectors $\\Pi^{(0)}_P = \\tfrac12(I + P)$ and $\\Pi^{(1)}_P = \\tfrac12(I - P)$ (PQS Definition 6.2.1). For two qubits, several of these are very small ZX-diagrams (PQS (6.10), Exercise 6.7).\n\n- (a) In the diagram **ZZ, outcome 0**, draw $\\Pi^{(0)}_{ZZ} = \\tfrac12(I \\otimes I + Z \\otimes Z)$, with two inputs and two outputs. One spider is enough.\n- (b) In **XX, outcome 0**, draw $\\Pi^{(0)}_{XX} = \\tfrac12(I \\otimes I + X \\otimes X)$.\n- (c) In **ZZ, outcome 1**, draw $\\Pi^{(1)}_{ZZ} = \\tfrac12(I \\otimes I - Z \\otimes Z)$.\n- (d) Answer the question below.",
+  "done": "The three diagrams are the three projectors, and the question is answered.",
+  "book": "textbook/pqs06.html#ex-6-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "ZZ, outcome 0",
+    "equals": "\\frac{1}{2}(I \\otimes I + Z \\otimes Z)",
+    "label": "(a) “ZZ, outcome 0” is ½(I + ZZ)"
+   },
+   {
+    "kind": "diagram",
+    "doc": "XX, outcome 0",
+    "equals": "\\frac{1}{2}(I \\otimes I + X \\otimes X)",
+    "label": "(b) “XX, outcome 0” is ½(I + XX)"
+   },
+   {
+    "kind": "diagram",
+    "doc": "ZZ, outcome 1",
+    "equals": "\\frac{1}{2}(I \\otimes I - Z \\otimes Z)",
+    "label": "(c) “ZZ, outcome 1” is ½(I − ZZ)"
+   },
+   {
+    "kind": "choice",
+    "id": "dim",
+    "label": "(d) How much it keeps",
+    "question": "On n qubits, P is a self-adjoint Pauli string other than ±I. What is the dimension of the subspace that Π⁽⁰⁾_P projects onto?",
+    "options": [
+     "2ⁿ⁻¹",
+     "n − 1",
+     "1",
+     "2ⁿ"
+    ],
+    "answer": 0,
+    "explain": "P has eigenvalues +1 and −1 on subspaces of equal size, so each projector keeps half of the 2ⁿ dimensions (PQS Proposition 6.2.9). For two qubits that is 2: the rank the Numbers Editor shows.",
+    "why": [
+     null,
+     "Count for ZZ on two qubits: |00⟩ and |11⟩ are both kept, and that is already 2 = 2².",
+     "That would be a state, fixed by n independent Pauli strings, not one (PQS Corollary 6.3.4).",
+     "That would be the identity, and P ≠ I."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

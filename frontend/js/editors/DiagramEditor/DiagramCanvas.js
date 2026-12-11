@@ -31,6 +31,7 @@ import DiagramDocument from './DiagramDocument.js';
 import { pullTautChecked, stringPaths, resample, insertSnake, spanBetween } from './PullTaut.js';
 import { rulesFor, applyRewrite } from './Rewrites.js';
 import { foldRegion, unfoldBox, isFolded, cannotFold } from './Fold.js';
+import { addPauliBox, rebuildPauliBox, isPauliBox, isPauliString } from './PauliBox.js';
 import Ink from './Ink.js';
 import Highlight from '../../core/Highlight.js';
 
@@ -439,9 +440,32 @@ export default class DiagramCanvas {
   setLabel(node, label) {
     if (this._locked()) return null;
     if (label === node.label) return;
+    if (isPauliBox(node)) {                       // a Pauli box's name is its Pauli string: a new one rebuilds it
+      const s = label.toUpperCase();
+      if (!isPauliString(s)) { this._showToast('A Pauli box is named by its Pauli string: I, X, Y and Z, one letter per qubit (up to 8)', 'warn'); this._selectionChanged(); return; }
+      this.doc.pushUndo();
+      rebuildPauliBox(this.doc, node, s);
+      this._commit(); this.draw(); this._selectionChanged();
+      return;
+    }
     this.doc.pushUndo();
     node.label = label;
     this._commit();
+  }
+
+  /** Add a Pauli box (PQS §6.2, PauliBox.js), for the string Z, at (x, y) or in the middle of the view. */
+  addPauliBox(x, y) {
+    if (this._locked()) return null;
+    if (x === undefined) {
+      const r = this.canvas.getBoundingClientRect();
+      ({ x, y } = this._screenToWorld(r.width / 2, r.height / 2));
+    }
+    this.doc.pushUndo();
+    const box = addPauliBox(this.doc, 'Z', x, y);
+    this._deselectAll(); box.selected = true;
+    this._commit(); this.draw(); this._selectionChanged();
+    this._showToast('Pauli box Z · rename it to another Pauli string (XZ, IYY, …) in the inspector; U unfolds it', 'info');
+    return box;
   }
 
   /** Selected nodes (array). */

@@ -1,0 +1,21 @@
+/* Optimiser — a circuit simplified as a ZX-diagram and extracted again (PQS) */
+.optimiser { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text-primary); font-size: 12px; }
+.optimiser-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+.optimiser-dim { color: var(--text-secondary); font-size: 11px; font-weight: normal; }
+.optimiser-btn { background: none; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 2px 9px; font-size: 11px; cursor: pointer; }
+.optimiser-btn:hover { border-color: var(--accent); }
+.optimiser-body { flex: 1; overflow: auto; padding: 8px 12px 16px; }
+.optimiser-note { color: var(--text-secondary); padding: 6px 0; line-height: 1.45; max-width: 72ch; }
+.optimiser-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; margin-bottom: 8px; }
+.optimiser-section { display: flex; gap: 8px; align-items: baseline; margin: 14px 0 2px; font-weight: 600; flex-wrap: wrap; }
+.optimiser-scroll { overflow-x: auto; }
+.optimiser-table { border-collapse: collapse; font-family: var(--font-mono, monospace); margin: 2px 0 4px; }
+.optimiser-table th { color: var(--text-secondary); font-weight: normal; padding: 2px 10px; text-align: right; }
+.optimiser-table td { padding: 2px 10px; text-align: right; }
+.optimiser-table td.down { color: #8fcf74; }
+.optimiser-table td.up { color: #e0a040; }
+.optimiser-badge { display: inline-block; margin: 8px 0 4px; padding: 1px 8px; border-radius: 10px; font-size: 11px;
+  background: rgba(106, 153, 85, 0.18); color: #8fcf74; border: 1px solid rgba(106, 153, 85, 0.5); }
+.optimiser-badge.bad { background: rgba(200, 60, 60, 0.18); color: #f08080; border-color: rgba(200, 60, 60, 0.5); }
+.optimiser-actions { margin: 6px 0; }
+.optimiser-formulas { white-space: pre; font-family: var(--font-mono, monospace); margin: 6px 0; line-height: 1.5; overflow-x: auto; }

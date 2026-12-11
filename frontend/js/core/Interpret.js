@@ -22,7 +22,7 @@ export function generatorTensor(node) {
   const nIn = node.totalIn, nOut = node.totalOut;
 
   // Spider with a symbolic (non-numeric) phase has no concrete tensor
-  if ((node.kind === GenKind.Z_SPIDER || node.kind === GenKind.X_SPIDER) && node.phaseSymbolic)
+  if ((node.kind === GenKind.Z_SPIDER || node.kind === GenKind.X_SPIDER || node.kind === GenKind.H_BOX) && node.phaseSymbolic)
     return null;
 
   switch (node.kind) {
@@ -32,6 +32,8 @@ export function generatorTensor(node) {
       return xSpiderTensor(nIn, nOut, _phase(node));
     case GenKind.HADAMARD:
       return hadamardTensor();
+    case GenKind.H_BOX:
+      return hBoxTensor(nIn, nOut, node.phase ? _phase(node) : Phase.PI);
     case GenKind.CUP:
       return cupTensor();
     case GenKind.CAP:
@@ -94,6 +96,18 @@ function xSpiderTensor(nIn, nOut, phase) {
   let hOut = Tensor.identity(1);
   for (let i = 0; i < nOut; i++) hOut = Tensor.kron(hOut, H);
   return Tensor.mul(hOut, Tensor.mul(z, hIn));
+}
+
+/**
+ * H-box (PQS (10.8)): (1/√2) Σ e^{iα·j₁…jₘk₁…kₙ} |k₁…kₙ⟩⟨j₁…jₘ| — every entry 1/√2 except the all-ones one,
+ * e^{iα}/√2. With no legs it is the number e^{iα}/√2 (the empty product is 1).
+ */
+export function hBoxTensor(nIn, nOut, phase) {
+  const dIn = 1 << nIn, dOut = 1 << nOut, s = 1 / Math.sqrt(2);
+  const t = Tensor.zeros(dOut, dIn);
+  for (let r = 0; r < dOut; r++) for (let c = 0; c < dIn; c++) t.set(r, c, C.real(s));
+  t.set(dOut - 1, dIn - 1, C.scale(s, phase.toComplex()));
+  return t;
 }
 
 function hadamardTensor() {

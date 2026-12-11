@@ -1,0 +1,44 @@
+/* Code Editor — stabiliser codes, PQS ch. 12: generators, ⟦n,k,d⟧, syndromes, decoding, the surface code's lattice */
+.code-editor { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text-primary); font-size: 12px; }
+.code-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+.code-btn { background: none; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 7px; font-size: 11px; cursor: pointer; }
+.code-btn:hover:not(:disabled) { border-color: var(--accent); }
+.code-btn:disabled { opacity: 0.4; cursor: default; }
+.code-body { flex: 1; display: flex; flex-wrap: wrap; gap: 10px 16px; overflow: auto; padding: 8px 10px 14px; align-content: flex-start; }
+.code-left { flex: 1 1 240px; min-width: 200px; max-width: 460px; display: flex; flex-direction: column; gap: 4px; }
+.code-report { flex: 2 1 300px; min-width: 240px; }
+.code-dim { color: var(--text-secondary); font-size: 11px; }
+.code-text { font-family: var(--font-mono, monospace); font-size: 12px; background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 4px 6px; min-height: 120px; resize: vertical; white-space: pre; }
+.code-text-short { min-height: 54px; }
+.code-input { font-family: var(--font-mono, monospace); background: var(--bg-input, #2a2a2a); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 5px; flex: 1; min-width: 10ch; }
+.code-row { display: flex; align-items: center; gap: 6px; margin: 2px 0 4px; }
+.code-sec { margin-bottom: 10px; }
+.code-head { font-weight: 600; margin-bottom: 3px; color: var(--text-primary); }
+.code-big { font-size: 20px; font-family: var(--font-mono, monospace); margin-bottom: 4px; }
+.code-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+.code-chip { font-size: 10px; border-radius: 9px; padding: 1px 7px; border: 1px solid var(--border-color); }
+.code-chip.ok { color: #8fcf74; border-color: #4f7a3f; }
+.code-chip.bad { color: #e07070; border-color: #8a3a3a; }
+.code-line { line-height: 1.45; margin: 1px 0; }
+.code-line.mono, .code-mono { font-family: var(--font-mono, monospace); }
+.code-line.dim { color: var(--text-secondary); }
+.code-line.bad { color: #e07070; }
+.code-line.ok { color: #8fcf74; }
+.code-status { padding: 4px 8px; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-size: 11px; line-height: 1.4; min-height: 1.4em; }
+.code-lattice { margin-top: 6px; }
+.code-lattice-svg { display: block; max-width: 100%; height: auto; background: #1e1e1e; border-radius: 3px; }
+.code-check { stroke: #1e1e1e; stroke-width: 1.5; }
+.code-check.x { fill: rgba(206, 74, 74, 0.55); }
+.code-check.z { fill: rgba(106, 153, 85, 0.55); }
+.code-check.mixed { fill: rgba(160, 160, 160, 0.4); }
+.code-check.fired { stroke: #e0b040; stroke-width: 3; }
+.code-check.x.fired { fill: rgba(240, 90, 90, 0.85); }
+.code-check.z.fired { fill: rgba(130, 200, 100, 0.85); }
+.code-fix { fill: none; stroke: var(--accent, #4fc1ff); stroke-width: 2; stroke-dasharray: 3 2; pointer-events: none; }
+.code-qubit { cursor: pointer; }
+.code-qubit circle { fill: #2a2a2a; stroke: #d0d0d0; stroke-width: 1.5; }
+.code-qubit circle.err.x { fill: #ce4a4a; }
+.code-qubit circle.err.z { fill: #6a9955; }
+.code-qubit circle.err.y { fill: #c08a30; }
+.code-qubit text { fill: #fff; font-size: 11px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.code-qubit text.num { fill: #9aa; font-size: 9px; font-weight: normal; }

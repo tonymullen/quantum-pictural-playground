@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-107",
+   "id": "circ-1",
    "data": {
     "name": "Dephasing, as a dilation",
     "nQubits": 2,
@@ -42,7 +42,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-945",
+   "id": "doc-1",
    "data": {
     "name": "Decoherence of |+⟩",
     "tensorOrder": "big-endian",
@@ -51,7 +51,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3614",
+      "id": "node-1",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -63,7 +63,7 @@
       "thick": true
      },
      {
-      "id": "node-3615",
+      "id": "node-2",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
@@ -84,10 +84,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2374",
-      "fromNodeId": "node-3614",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-3615",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -96,7 +96,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-946",
+   "id": "doc-2",
    "data": {
     "name": "Decoherence",
     "tensorOrder": "big-endian",
@@ -105,7 +105,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3616",
+      "id": "node-3",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -129,7 +129,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-947",
+   "id": "doc-3",
    "data": {
     "name": "The GHZ state (a quantum spider)",
     "tensorOrder": "big-endian",
@@ -138,7 +138,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3617",
+      "id": "node-4",
       "typeKey": "z-spider",
       "x": 200,
       "y": 220,
@@ -155,16 +155,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-948",
+   "id": "doc-4",
    "data": {
     "name": "Measure, then delete = discard (8.60) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-138",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3618",
+      "id": "node-5",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -183,7 +183,7 @@
       }
      },
      {
-      "id": "node-3619",
+      "id": "node-6",
       "typeKey": "dot",
       "x": 200,
       "y": 170,
@@ -202,10 +202,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2375",
-      "fromNodeId": "node-3618",
+      "id": "wire-2",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-3619",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -214,16 +214,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-949",
+   "id": "doc-5",
    "data": {
     "name": "Measure, then delete = discard (8.60) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-138",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3620",
+      "id": "node-7",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -245,16 +245,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-950",
+   "id": "doc-6",
    "data": {
     "name": "Measure, then delete = discard (8.60) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-138",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3621",
+      "id": "node-8",
       "typeKey": "discard",
       "x": 200,
       "y": 220,
@@ -270,16 +270,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-951",
+   "id": "doc-7",
    "data": {
     "name": "Encode, then discard = delete (8.61) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-139",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3622",
+      "id": "node-9",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -298,7 +298,7 @@
       }
      },
      {
-      "id": "node-3623",
+      "id": "node-10",
       "typeKey": "discard",
       "x": 200,
       "y": 170,
@@ -311,10 +311,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2376",
-      "fromNodeId": "node-3622",
+      "id": "wire-3",
+      "fromNodeId": "node-9",
       "fromPort": 0,
-      "toNodeId": "node-3623",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -323,16 +323,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-952",
+   "id": "doc-8",
    "data": {
     "name": "Encode, then discard = delete (8.61) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-139",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3624",
+      "id": "node-11",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -351,7 +351,7 @@
       }
      },
      {
-      "id": "node-3625",
+      "id": "node-12",
       "typeKey": "dot",
       "x": 200,
       "y": 170,
@@ -370,10 +370,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2377",
-      "fromNodeId": "node-3624",
+      "id": "wire-4",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-3625",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -382,16 +382,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-953",
+   "id": "doc-9",
    "data": {
     "name": "Encode, then discard = delete (8.61) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-139",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3626",
+      "id": "node-13",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -413,16 +413,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-954",
+   "id": "doc-10",
    "data": {
     "name": "A quantum spider with two legs is a wire step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-140",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-3627",
+      "id": "node-14",
       "typeKey": "z-spider",
       "x": 200,
       "y": 220,
@@ -439,16 +439,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-955",
+   "id": "doc-11",
    "data": {
     "name": "A quantum spider with two legs is a wire step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-140",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-3628",
+      "id": "node-15",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -465,16 +465,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-956",
+   "id": "doc-12",
    "data": {
     "name": "Measuring all of a GHZ state (Example 8.75) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-141",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-3629",
+      "id": "node-16",
       "typeKey": "z-spider",
       "x": 200,
       "y": 300,
@@ -486,7 +486,7 @@
       "thick": true
      },
      {
-      "id": "node-3630",
+      "id": "node-17",
       "typeKey": "dot",
       "x": 150,
       "y": 200,
@@ -505,7 +505,7 @@
       }
      },
      {
-      "id": "node-3631",
+      "id": "node-18",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
@@ -524,7 +524,7 @@
       }
      },
      {
-      "id": "node-3632",
+      "id": "node-19",
       "typeKey": "dot",
       "x": 250,
       "y": 200,
@@ -545,26 +545,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2378",
-      "fromNodeId": "node-3629",
+      "id": "wire-5",
+      "fromNodeId": "node-16",
       "fromPort": 0,
-      "toNodeId": "node-3630",
+      "toNodeId": "node-17",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2379",
-      "fromNodeId": "node-3629",
+      "id": "wire-6",
+      "fromNodeId": "node-16",
       "fromPort": 1,
-      "toNodeId": "node-3631",
+      "toNodeId": "node-18",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2380",
-      "fromNodeId": "node-3629",
+      "id": "wire-7",
+      "fromNodeId": "node-16",
       "fromPort": 2,
-      "toNodeId": "node-3632",
+      "toNodeId": "node-19",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -573,16 +573,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-957",
+   "id": "doc-13",
    "data": {
     "name": "Measuring all of a GHZ state (Example 8.75) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-141",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-3633",
+      "id": "node-20",
       "typeKey": "dot",
       "x": 200,
       "y": 250,
@@ -606,16 +606,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-958",
+   "id": "doc-14",
    "data": {
     "name": "Decoherence destroys entanglement (Thm 8.82) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-142",
+    "ownerProof": "proof-5",
     "nodes": [
      {
-      "id": "node-3634",
+      "id": "node-21",
       "typeKey": "cup",
       "x": 200,
       "y": 300,
@@ -627,7 +627,7 @@
       "thick": true
      },
      {
-      "id": "node-3635",
+      "id": "node-22",
       "typeKey": "dot",
       "x": 220,
       "y": 210,
@@ -648,10 +648,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2381",
-      "fromNodeId": "node-3634",
+      "id": "wire-8",
+      "fromNodeId": "node-21",
       "fromPort": 1,
-      "toNodeId": "node-3635",
+      "toNodeId": "node-22",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -660,16 +660,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-959",
+   "id": "doc-15",
    "data": {
     "name": "Decoherence destroys entanglement (Thm 8.82) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-142",
+    "ownerProof": "proof-5",
     "nodes": [
      {
-      "id": "node-3636",
+      "id": "node-23",
       "typeKey": "dot",
       "x": 200,
       "y": 250,
@@ -692,16 +692,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-960",
+   "id": "doc-16",
    "data": {
     "name": "Dephasing, as a dilation · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-107",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3644",
+      "id": "node-24",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -713,7 +713,7 @@
       "thick": true
      },
      {
-      "id": "node-3645",
+      "id": "node-25",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -725,7 +725,7 @@
       "thick": true
      },
      {
-      "id": "node-3646",
+      "id": "node-26",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -737,7 +737,7 @@
       "thick": true
      },
      {
-      "id": "node-3647",
+      "id": "node-27",
       "typeKey": "discard",
       "x": 230,
       "y": 360,
@@ -751,26 +751,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2387",
-      "fromNodeId": "node-3644",
+      "id": "wire-9",
+      "fromNodeId": "node-24",
       "fromPort": 0,
-      "toNodeId": "node-3646",
+      "toNodeId": "node-26",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2388",
-      "fromNodeId": "node-3645",
+      "id": "wire-10",
+      "fromNodeId": "node-25",
       "fromPort": 1,
-      "toNodeId": "node-3646",
+      "toNodeId": "node-26",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2389",
-      "fromNodeId": "node-3646",
+      "id": "wire-11",
+      "fromNodeId": "node-26",
       "fromPort": 0,
-      "toNodeId": "node-3647",
+      "toNodeId": "node-27",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -779,16 +779,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-961",
+   "id": "doc-17",
    "data": {
     "name": "A dilation of decoherence step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-143",
+    "ownerProof": "proof-6",
     "nodes": [
      {
-      "id": "node-3648",
+      "id": "node-28",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -800,7 +800,7 @@
       "thick": true
      },
      {
-      "id": "node-3649",
+      "id": "node-29",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -812,7 +812,7 @@
       "thick": true
      },
      {
-      "id": "node-3650",
+      "id": "node-30",
       "typeKey": "x-spider",
       "x": 230,
       "y": 440,
@@ -824,7 +824,7 @@
       "thick": true
      },
      {
-      "id": "node-3651",
+      "id": "node-31",
       "typeKey": "discard",
       "x": 230,
       "y": 360,
@@ -838,26 +838,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2390",
-      "fromNodeId": "node-3648",
+      "id": "wire-12",
+      "fromNodeId": "node-28",
       "fromPort": 0,
-      "toNodeId": "node-3650",
+      "toNodeId": "node-30",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2391",
-      "fromNodeId": "node-3649",
+      "id": "wire-13",
+      "fromNodeId": "node-29",
       "fromPort": 1,
-      "toNodeId": "node-3650",
+      "toNodeId": "node-30",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2392",
-      "fromNodeId": "node-3650",
+      "id": "wire-14",
+      "fromNodeId": "node-30",
       "fromPort": 0,
-      "toNodeId": "node-3651",
+      "toNodeId": "node-31",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -866,16 +866,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-962",
+   "id": "doc-18",
    "data": {
     "name": "A dilation of decoherence step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-143",
+    "ownerProof": "proof-6",
     "nodes": [
      {
-      "id": "node-3653",
+      "id": "node-32",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -887,7 +887,7 @@
       "thick": true
      },
      {
-      "id": "node-3655",
+      "id": "node-33",
       "typeKey": "discard",
       "x": 230,
       "y": 360,
@@ -899,7 +899,7 @@
       "thick": true
      },
      {
-      "id": "node-3663",
+      "id": "node-34",
       "typeKey": "x-spider",
       "x": 230,
       "y": 480,
@@ -913,18 +913,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2400",
-      "fromNodeId": "node-3653",
+      "id": "wire-15",
+      "fromNodeId": "node-32",
       "fromPort": 1,
-      "toNodeId": "node-3663",
+      "toNodeId": "node-34",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2401",
-      "fromNodeId": "node-3663",
+      "id": "wire-16",
+      "fromNodeId": "node-34",
       "fromPort": 0,
-      "toNodeId": "node-3655",
+      "toNodeId": "node-33",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -933,16 +933,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-967",
+   "id": "doc-19",
    "data": {
     "name": "A dilation of decoherence step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-143",
+    "ownerProof": "proof-6",
     "nodes": [
      {
-      "id": "node-3664",
+      "id": "node-35",
       "typeKey": "z-spider",
       "x": 120,
       "y": 440,
@@ -954,7 +954,7 @@
       "thick": true
      },
      {
-      "id": "node-3665",
+      "id": "node-36",
       "typeKey": "discard",
       "x": 230,
       "y": 360,
@@ -968,10 +968,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2406",
-      "fromNodeId": "node-3664",
+      "id": "wire-17",
+      "fromNodeId": "node-35",
       "fromPort": 1,
-      "toNodeId": "node-3665",
+      "toNodeId": "node-36",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -980,16 +980,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-969",
+   "id": "doc-20",
    "data": {
     "name": "A dilation of decoherence step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-143",
+    "ownerProof": "proof-6",
     "nodes": [
      {
-      "id": "node-3674",
+      "id": "node-37",
       "typeKey": "dot",
       "x": 120,
       "y": 440,
@@ -1013,25 +1013,25 @@
   },
   {
    "kind": "proof",
-   "id": "proof-138",
+   "id": "proof-1",
    "data": {
     "name": "Measure, then delete = discard (8.60)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-948",
+      "diagram": "doc-4",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-949",
+      "diagram": "doc-5",
       "relation": "=",
       "note": "Fuse spiders",
       "source": null
      },
      {
-      "diagram": "doc-950",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "a white dot with one thick leg is the discard (8.70)",
       "source": null
@@ -1041,25 +1041,25 @@
   },
   {
    "kind": "proof",
-   "id": "proof-139",
+   "id": "proof-2",
    "data": {
     "name": "Encode, then discard = delete (8.61)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-951",
+      "diagram": "doc-7",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-952",
+      "diagram": "doc-8",
       "relation": "=",
       "note": "the discard is a white dot with one thick leg (8.70)",
       "source": null
      },
      {
-      "diagram": "doc-953",
+      "diagram": "doc-9",
       "relation": "=",
       "note": "Fuse spiders",
       "source": null
@@ -1069,19 +1069,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-140",
+   "id": "proof-3",
    "data": {
     "name": "A quantum spider with two legs is a wire",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-954",
+      "diagram": "doc-10",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-955",
+      "diagram": "doc-11",
       "relation": "=",
       "note": "the doubled spider with one input and one output is the doubled wire (8.39), (8.66)",
       "source": null
@@ -1091,19 +1091,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-141",
+   "id": "proof-4",
    "data": {
     "name": "Measuring all of a GHZ state (Example 8.75)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-956",
+      "diagram": "doc-12",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-957",
+      "diagram": "doc-13",
       "relation": "=",
       "note": "measuring a doubled spider’s legs leaves one classical spider (Thm 8.72)",
       "source": null
@@ -1113,19 +1113,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-142",
+   "id": "proof-5",
    "data": {
     "name": "Decoherence destroys entanglement (Thm 8.82)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-958",
+      "diagram": "doc-14",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-959",
+      "diagram": "doc-15",
       "relation": "=",
       "note": "Fuse spiders: the cup is a spider too (8.39)",
       "source": null
@@ -1135,22 +1135,22 @@
   },
   {
    "kind": "proof",
-   "id": "proof-143",
+   "id": "proof-6",
    "data": {
     "name": "A dilation of decoherence",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-961",
+      "diagram": "doc-17",
       "relation": "≈",
       "note": "",
       "source": {
-       "id": "doc-960",
+       "id": "doc-16",
        "name": "Dephasing, as a dilation · diagram"
       }
      },
      {
-      "diagram": "doc-962",
+      "diagram": "doc-18",
       "relation": "=",
       "note": "fuse spiders: the environment’s |0⟩ joins the CNOT’s X spider",
       "source": null,
@@ -1166,7 +1166,7 @@
       ]
      },
      {
-      "diagram": "doc-967",
+      "diagram": "doc-19",
       "relation": "=",
       "note": "remove identity: a phase-free X spider with two legs is a wire",
       "source": null,
@@ -1181,7 +1181,7 @@
       ]
      },
      {
-      "diagram": "doc-969",
+      "diagram": "doc-20",
       "relation": "=",
       "note": "fuse ⏚ into a spider: ⏚ is a white dot (8.70), so the doubled copy spider with an output discarded is one white dot (Thm 8.72): decoherence",
       "source": null,
@@ -1213,7 +1213,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-945",
+       "docId": "doc-1",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -1224,7 +1224,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-945",
+       "docId": "doc-1",
        "stateView": "density"
       }
      }
@@ -1234,7 +1234,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-138",
+     "proofId": "proof-1",
      "selected": 1
     }
    }

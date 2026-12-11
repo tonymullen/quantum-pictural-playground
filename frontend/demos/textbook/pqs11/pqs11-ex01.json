@@ -1,0 +1,555 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.1 Exact synthesis",
+ "description": "Count Algorithm 5’s steps, then rebuild a nine-T word of H and T gates with five T gates (PQS §11.1.1, Lemma 11.1.3, Algorithm 5).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Given",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "Tdg"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "S"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      {
+       "gate": "H"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Given · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 200,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 120,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": -40,
+      "label": "-π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": -120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": -200,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": -280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-11",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": -360,
+      "label": "π/2",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-12",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": -440,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-13",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": -520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-14",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": -600,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-15",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": -680,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-16",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": -760,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": -840,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-18",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": -920,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-8",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-9",
+      "fromNodeId": "node-9",
+      "fromPort": 0,
+      "toNodeId": "node-10",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-10",
+      "fromNodeId": "node-10",
+      "fromPort": 0,
+      "toNodeId": "node-11",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-11",
+      "fromNodeId": "node-11",
+      "fromPort": 0,
+      "toNodeId": "node-12",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-12",
+      "fromNodeId": "node-12",
+      "fromPort": 0,
+      "toNodeId": "node-13",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-13",
+      "fromNodeId": "node-13",
+      "fromPort": 0,
+      "toNodeId": "node-14",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-14",
+      "fromNodeId": "node-14",
+      "fromPort": 0,
+      "toNodeId": "node-15",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-15",
+      "fromNodeId": "node-15",
+      "fromPort": 0,
+      "toNodeId": "node-16",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-16",
+      "fromNodeId": "node-16",
+      "fromPort": 0,
+      "toNodeId": "node-17",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-17",
+      "fromNodeId": "node-17",
+      "fromPort": 0,
+      "toNodeId": "node-18",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.3,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Optimiser",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs11-ex01",
+  "chapter": "11",
+  "number": "11.1",
+  "title": "Exact synthesis",
+  "level": 2,
+  "statement": "Algorithm 5 of PQS takes a 2 × 2 unitary over 𝔻[ω] and repeatedly applies the H·Tˡ that lowers the least denominator exponent (lde) of its first column (Lemma 11.1.3). When the lde reaches 0, an X and a power of T finish it off. The Optimiser runs it on any one-qubit Clifford+T circuit, under **Exact synthesis**.\n\n- (a) Answer the question below.\n- (b) The circuit **Given** is a word of 18 H, T, T† and S gates, nine of them T or T†. Make a circuit, in this workbook, that is the same map up to a global phase with at most five T and T† gates, from H, X, Z, S, S†, T and T†. You may build it by hand, or let the Optimiser open one for you.",
+  "done": "The question is answered, and some circuit is Given up to a global phase with five T gates or fewer.",
+  "book": "textbook/pqs11.html#ex-11-1",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "steps",
+    "label": "(a) How many steps",
+    "question": "Algorithm 5 starts on a unitary whose first column has lde k. At most how many H·Tˡ steps does it take before the lde is 0?",
+    "options": [
+     "k",
+     "2k",
+     "8k",
+     "It depends on U, and can be more than 8k"
+    ],
+    "answer": 0,
+    "explain": "Each step lowers the lde by at least one (Lemma 11.1.3), and the lde cannot go below 0, so k steps are enough. It can take fewer, because one step can lower the lde by more than one.",
+    "why": [
+     null,
+     "Each step lowers the lde by at least one, not by a half.",
+     "The 8 counts the choices of l to try at each step, not the steps.",
+     "Lemma 11.1.3 says some H·Tˡ always lowers the lde, so the number of steps is bounded by k."
+    ]
+   },
+   {
+    "kind": "diagram",
+    "sameAs": "Given",
+    "upToPhase": true,
+    "maxT": 5,
+    "only": [
+     "H",
+     "X",
+     "Z",
+     "S",
+     "Sdg",
+     "T",
+     "Tdg"
+    ],
+    "label": "(b) Some circuit is “Given” up to a global phase, with at most five T gates"
+   }
+  ],
+  "ungraded": []
+ }
+}

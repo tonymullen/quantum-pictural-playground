@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1753",
+   "id": "doc-1",
    "data": {
     "name": "Drawing a contradiction H1 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-6995",
+      "id": "node-1",
       "typeKey": "state",
       "x": 225,
       "y": 470,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6996",
+      "id": "node-2",
       "typeKey": "z-spider",
       "x": 70,
       "y": 380,
@@ -43,7 +43,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6997",
+      "id": "node-3",
       "typeKey": "z-spider",
       "x": 132,
       "y": 380,
@@ -54,7 +54,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6998",
+      "id": "node-4",
       "typeKey": "z-spider",
       "x": 194,
       "y": 380,
@@ -65,7 +65,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-6999",
+      "id": "node-5",
       "typeKey": "z-spider",
       "x": 256,
       "y": 380,
@@ -76,7 +76,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7000",
+      "id": "node-6",
       "typeKey": "z-spider",
       "x": 318,
       "y": 380,
@@ -87,7 +87,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7001",
+      "id": "node-7",
       "typeKey": "z-spider",
       "x": 380,
       "y": 380,
@@ -98,7 +98,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7002",
+      "id": "node-8",
       "typeKey": "x-spider",
       "x": 100,
       "y": 240,
@@ -109,7 +109,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7003",
+      "id": "node-9",
       "typeKey": "x-spider",
       "x": 185,
       "y": 240,
@@ -120,7 +120,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7004",
+      "id": "node-10",
       "typeKey": "x-spider",
       "x": 270,
       "y": 240,
@@ -131,7 +131,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7005",
+      "id": "node-11",
       "typeKey": "x-spider",
       "x": 355,
       "y": 240,
@@ -142,7 +142,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7006",
+      "id": "node-12",
       "typeKey": "scalar",
       "x": 460,
       "y": 240,
@@ -155,146 +155,146 @@
     ],
     "wires": [
      {
-      "id": "wire-4794",
-      "fromNodeId": "node-6995",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-6996",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4795",
-      "fromNodeId": "node-6995",
+      "id": "wire-2",
+      "fromNodeId": "node-1",
       "fromPort": 1,
-      "toNodeId": "node-6997",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4796",
-      "fromNodeId": "node-6995",
+      "id": "wire-3",
+      "fromNodeId": "node-1",
       "fromPort": 2,
-      "toNodeId": "node-6998",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4797",
-      "fromNodeId": "node-6995",
+      "id": "wire-4",
+      "fromNodeId": "node-1",
       "fromPort": 3,
-      "toNodeId": "node-6999",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4798",
-      "fromNodeId": "node-6995",
+      "id": "wire-5",
+      "fromNodeId": "node-1",
       "fromPort": 4,
-      "toNodeId": "node-7000",
+      "toNodeId": "node-6",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4799",
-      "fromNodeId": "node-6995",
+      "id": "wire-6",
+      "fromNodeId": "node-1",
       "fromPort": 5,
-      "toNodeId": "node-7001",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4800",
-      "fromNodeId": "node-6996",
+      "id": "wire-7",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-7002",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4801",
-      "fromNodeId": "node-6998",
+      "id": "wire-8",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-7002",
+      "toNodeId": "node-8",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4802",
-      "fromNodeId": "node-7000",
+      "id": "wire-9",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-7002",
+      "toNodeId": "node-8",
       "toPort": 2,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4803",
-      "fromNodeId": "node-6996",
+      "id": "wire-10",
+      "fromNodeId": "node-2",
       "fromPort": 1,
-      "toNodeId": "node-7003",
+      "toNodeId": "node-9",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4804",
-      "fromNodeId": "node-6999",
+      "id": "wire-11",
+      "fromNodeId": "node-5",
       "fromPort": 0,
-      "toNodeId": "node-7003",
+      "toNodeId": "node-9",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4805",
-      "fromNodeId": "node-7001",
+      "id": "wire-12",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-7003",
+      "toNodeId": "node-9",
       "toPort": 2,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4806",
-      "fromNodeId": "node-6997",
+      "id": "wire-13",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-7004",
+      "toNodeId": "node-10",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4807",
-      "fromNodeId": "node-6998",
+      "id": "wire-14",
+      "fromNodeId": "node-4",
       "fromPort": 1,
-      "toNodeId": "node-7004",
+      "toNodeId": "node-10",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4808",
-      "fromNodeId": "node-7001",
+      "id": "wire-15",
+      "fromNodeId": "node-7",
       "fromPort": 1,
-      "toNodeId": "node-7004",
+      "toNodeId": "node-10",
       "toPort": 2,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4809",
-      "fromNodeId": "node-6997",
+      "id": "wire-16",
+      "fromNodeId": "node-3",
       "fromPort": 1,
-      "toNodeId": "node-7005",
+      "toNodeId": "node-11",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4810",
-      "fromNodeId": "node-6999",
+      "id": "wire-17",
+      "fromNodeId": "node-5",
       "fromPort": 1,
-      "toNodeId": "node-7005",
+      "toNodeId": "node-11",
       "toPort": 1,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4811",
-      "fromNodeId": "node-7000",
+      "id": "wire-18",
+      "fromNodeId": "node-6",
       "fromPort": 1,
-      "toNodeId": "node-7005",
+      "toNodeId": "node-11",
       "toPort": 2,
       "wireType": "qubit"
      }
@@ -303,16 +303,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1754",
+   "id": "doc-2",
    "data": {
     "name": "Drawing a contradiction H1 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7007",
+      "id": "node-13",
       "typeKey": "state",
       "x": 100,
       "y": 240,
@@ -323,7 +323,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7008",
+      "id": "node-14",
       "typeKey": "state",
       "x": 185,
       "y": 240,
@@ -334,7 +334,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7009",
+      "id": "node-15",
       "typeKey": "state",
       "x": 270,
       "y": 240,
@@ -345,7 +345,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7010",
+      "id": "node-16",
       "typeKey": "state",
       "x": 355,
       "y": 240,
@@ -361,16 +361,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1757",
+   "id": "doc-3",
    "data": {
     "name": "Drawing a contradiction H2 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7019",
+      "id": "node-17",
       "typeKey": "state",
       "x": 225,
       "y": 470,
@@ -381,7 +381,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7020",
+      "id": "node-18",
       "typeKey": "z-spider",
       "x": 70,
       "y": 380,
@@ -392,7 +392,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7021",
+      "id": "node-19",
       "typeKey": "z-spider",
       "x": 132,
       "y": 380,
@@ -403,7 +403,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7022",
+      "id": "node-20",
       "typeKey": "z-spider",
       "x": 194,
       "y": 380,
@@ -414,7 +414,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7023",
+      "id": "node-21",
       "typeKey": "z-spider",
       "x": 256,
       "y": 380,
@@ -425,7 +425,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7024",
+      "id": "node-22",
       "typeKey": "z-spider",
       "x": 318,
       "y": 380,
@@ -436,7 +436,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-7025",
+      "id": "node-23",
       "typeKey": "z-spider",
       "x": 380,
       "y": 380,
@@ -449,50 +449,50 @@
     ],
     "wires": [
      {
-      "id": "wire-4818",
-      "fromNodeId": "node-7019",
+      "id": "wire-19",
+      "fromNodeId": "node-17",
       "fromPort": 0,
-      "toNodeId": "node-7020",
+      "toNodeId": "node-18",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4819",
-      "fromNodeId": "node-7019",
+      "id": "wire-20",
+      "fromNodeId": "node-17",
       "fromPort": 1,
-      "toNodeId": "node-7021",
+      "toNodeId": "node-19",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4820",
-      "fromNodeId": "node-7019",
+      "id": "wire-21",
+      "fromNodeId": "node-17",
       "fromPort": 2,
-      "toNodeId": "node-7022",
+      "toNodeId": "node-20",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4821",
-      "fromNodeId": "node-7019",
+      "id": "wire-22",
+      "fromNodeId": "node-17",
       "fromPort": 3,
-      "toNodeId": "node-7023",
+      "toNodeId": "node-21",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4822",
-      "fromNodeId": "node-7019",
+      "id": "wire-23",
+      "fromNodeId": "node-17",
       "fromPort": 4,
-      "toNodeId": "node-7024",
+      "toNodeId": "node-22",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-4823",
-      "fromNodeId": "node-7019",
+      "id": "wire-24",
+      "fromNodeId": "node-17",
       "fromPort": 5,
-      "toNodeId": "node-7025",
+      "toNodeId": "node-23",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -501,16 +501,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1758",
+   "id": "doc-4",
    "data": {
     "name": "Drawing a contradiction H2 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7026",
+      "id": "node-24",
       "typeKey": "scalar",
       "x": 200,
       "y": 240,
@@ -526,16 +526,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1761",
+   "id": "doc-5",
    "data": {
     "name": "Drawing a contradiction P1 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7029",
+      "id": "node-25",
       "typeKey": "state",
       "x": 200,
       "y": 240,
@@ -551,16 +551,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1762",
+   "id": "doc-6",
    "data": {
     "name": "Drawing a contradiction P1 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7030",
+      "id": "node-26",
       "typeKey": "state",
       "x": 200,
       "y": 240,
@@ -576,16 +576,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1764",
+   "id": "doc-7",
    "data": {
     "name": "Drawing a contradiction step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-296",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-7032",
+      "id": "node-27",
       "typeKey": "state",
       "x": 200,
       "y": 240,
@@ -601,13 +601,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-296",
+   "id": "proof-1",
    "data": {
     "name": "Drawing a contradiction",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1764",
+      "diagram": "doc-7",
       "relation": "≈",
       "note": "",
       "source": null
@@ -623,7 +623,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1764",
+        "diagram": "doc-7",
         "relation": "≈",
         "note": "",
         "source": null
@@ -635,15 +635,15 @@
     "hypotheses": [
      {
       "id": "H1",
-      "lhs": "doc-1753",
-      "rhs": "doc-1754",
+      "lhs": "doc-1",
+      "rhs": "doc-2",
       "relation": "=",
       "given": true
      },
      {
       "id": "H2",
-      "lhs": "doc-1757",
-      "rhs": "doc-1758",
+      "lhs": "doc-3",
+      "rhs": "doc-4",
       "relation": "=",
       "given": true
      }
@@ -653,8 +653,8 @@
       "id": "P1",
       "name": "Odd is not even",
       "text": "a bit that is certainly 1 is not a bit that is certainly 0",
-      "lhs": "doc-1761",
-      "rhs": "doc-1762",
+      "lhs": "doc-5",
+      "rhs": "doc-6",
       "given": true
      }
     ]
@@ -675,7 +675,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-296",
+     "proofId": "proof-1",
      "selected": 0
     }
    }
@@ -683,7 +683,7 @@
  },
  "exercise": {
   "id": "pqp11-ex07",
-  "chapter": 11,
+  "chapter": "11",
   "number": "11.7",
   "title": "Drawing a contradiction",
   "level": 3,

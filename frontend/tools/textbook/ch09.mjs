@@ -16,7 +16,7 @@
  * checked with numbers.
  */
 import {
-  add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT,
+  add, wire, proof, richProof, rewriteProof, diagram, circuit, leaf, split, withExercise, NT,
   DocumentStore, DiagramDocument, derivedDiagram,
   dot, inWire,
 } from '../demo-kit.mjs';
@@ -228,23 +228,17 @@ demos.push({
   anchor: 'sec-9-3',
   name: '9.4 Strong complementarity',
   description: 'PQP §9.3: the bialgebra law (9.64) — a 4-cycle of Z and X spiders is a Z and an X spider joined '
-    + 'by one wire — checked with numbers (the Playground has no rewrite for it); and the X spider with three inputs '
-    + 'as a parity map (9.97): open it in the Numbers Editor.',
+    + 'by one wire — as the one-click rewrite Strong complementarity (select the four spiders); and the X spider with '
+    + 'three inputs as a parity map (9.97): open it in the Numbers Editor.',
   features: ['node-z-spider', 'node-x-spider', 'node-scalar', 'proof-check', 'proof-rule-note', 'numbers-linked', 'numbers-matrix',
-    'new:rewrite-bialgebra'],
+    'rule-bialgebra'],
   build() {
-    const bi = proof('Strong complementarity: the bialgebra law (9.64)', [
-      { build: d => {
-        const a = inWire(d, 150, 360), b = inWire(d, 250, 360);
-        const z1 = Z(d, 150, 280, '', 1, 2), z2 = Z(d, 250, 280, '', 1, 2), x1 = X(d, 150, 160, '', 2, 1), x2 = X(d, 250, 160, '', 2, 1);
-        wire(d, a, 0, z1, 0); wire(d, b, 0, z2, 0); wire(d, z1, 0, x1, 0); wire(d, z1, 1, x2, 0); wire(d, z2, 0, x1, 1); wire(d, z2, 1, x2, 1);
-      } },
-      { relation: '=', note: 'strong complementarity (bialgebra, PQP (9.64)) — checked with numbers: no rewrite does it yet', build: d => {
-        const a = inWire(d, 150, 360), b = inWire(d, 250, 360);
-        const x = X(d, 200, 280, '', 2, 1), z = Z(d, 200, 170, '', 1, 2);
-        wire(d, a, 0, x, 0); wire(d, b, 0, x, 1); wire(d, x, 0, z, 0); num(d, '1/√2', 320, 230);
-      } },
-    ]);
+    const bi = rewriteProof('Strong complementarity: the bialgebra law (9.64)', d => {
+      const a = inWire(d, 150, 360), b = inWire(d, 250, 360);
+      const z1 = Z(d, 150, 280, '', 1, 2), z2 = Z(d, 250, 280, '', 1, 2), x1 = X(d, 150, 160, '', 2, 1), x2 = X(d, 250, 160, '', 2, 1);
+      wire(d, a, 0, z1, 0); wire(d, b, 0, z2, 0); wire(d, z1, 0, x1, 0); wire(d, z1, 1, x2, 0); wire(d, z2, 0, x1, 1); wire(d, z2, 1, x2, 1);
+    }, [{ rule: 'bialgebra', pick: d => [...d.nodes.values()].filter(n => /spider/.test(n.type.key)),
+      note: 'strong complementarity (bialgebra, PQP (9.64)): the 4-cycle is an X and a Z spider joined by one wire, and a number' }]);
     diagram('Parity of three bits (9.97)', d => {
       const a = inWire(d, 140, 320), b = inWire(d, 200, 320), c = inWire(d, 260, 320), x = X(d, 200, 200, '', 3, 1);
       wire(d, a, 0, x, 0); wire(d, b, 0, x, 1); wire(d, c, 0, x, 2);
@@ -649,17 +643,15 @@ exercises.push({
   summary: 'Strong complementarity removes the 4-cycle that complementarity cannot: three CNOTs are a SWAP (9.72).',
   features: ['circuit-place-gates', 'circuit-control', 'gate-x', 'numbers-matrix', 'node-z-spider', 'node-x-spider',
     'node-swap', 'rewrite-fuse', 'rewrite-hopf', 'rewrite-identity-spider', 'rule-fuse', 'rule-hopf', 'proof-goal',
-    'proof-add-step', 'proof-edit-step', 'proof-check', 'proof-rule-note', 'proof-relation', 'exercise-choice',
-    'new:rewrite-bialgebra'],
+    'proof-add-step', 'proof-check', 'proof-rule-note', 'proof-relation', 'exercise-choice', 'rule-bialgebra'],
   statement: 'PQP §9.3 starts from a diagram of complementary spiders that fusion and complementarity cannot simplify: '
     + 'it is stuck on a 4-cycle, a Z, X, Z, X loop (p. 611–612). The missing rule is **strong complementarity**, the '
     + 'bialgebra law (9.64): a 4-cycle of two Z and two X spiders (each Z joined to each X) is one X and one Z spider '
     + 'joined by a single wire, up to a number. PQP (9.72): three alternating CNOTs make a swap.\n\n'
     + '- (a) In the circuit **Three CNOTs**, put CNOT, CNOT upside down (control on the bottom), CNOT, and check in the '
     + 'Numbers Editor that it is the swap.\n'
-    + '- (b) Prove **Three CNOTs = SWAP** (up to a number, ≈). The Playground has no rewrite for the bialgebra law, so '
-    + 'that step is drawn by hand (＋ Step, then edit) and checked with numbers; name it in the rule box. The rest can '
-    + 'be one-click rewrites.\n'
+    + '- (b) Prove **Three CNOTs = SWAP** (up to a number, ≈), every step a one-click rewrite. For the bialgebra law, '
+    + 'select the four spiders of the 4-cycle and pick **Strong complementarity (back to two spiders)**.\n'
     + '- (c) Answer the questions below.',
   done: 'The circuit is the swap, the proof is solved, and the questions are answered.',
   checks: [

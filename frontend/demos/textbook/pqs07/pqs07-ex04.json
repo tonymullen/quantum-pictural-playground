@@ -1,0 +1,185 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "7.4 Path sums and controlled phases",
+ "description": "Write the path sum of two Hadamards, and build a controlled S from CNOTs and T gates using x·y = ½(x + y − x ⊕ y) (PQS §7.1.4, (7.23), (7.26)).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Controlled S",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Controlled S · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Boolean View",
+        "state": {
+         "docId": "circ-1"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Numbers Editor",
+        "state": {
+         "docId": "circ-1"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs07-ex04",
+  "chapter": "7",
+  "number": "7.4",
+  "title": "Path sums and controlled phases",
+  "level": 2,
+  "statement": "A Hadamard sends $|x\\rangle$ to $\\frac{1}{\\sqrt{2}}\\sum_y (-1)^{x \\cdot y}|y\\rangle$, so in a **path sum** each Hadamard brings in a new variable y that is summed over (PQS (7.22)). Phases on products x·y look out of reach of phase gadgets, which only make phases on XORs, but for bits $x \\cdot y = \\frac{1}{2}(x + y - x \\oplus y)$ (PQS (7.23)).\n\n- (a) Answer the first question below (PQS Exercise 7.4).\n- (b) Answer the second question below.\n- (c) In **Controlled S**, build the gate $|x\\,y\\rangle \\mapsto e^{i\\frac{\\pi}{2} x \\cdot y}|x\\,y\\rangle$, a controlled S, using only CNOTs, T and T† gates.",
+  "done": "Both questions are answered, and “Controlled S” is a controlled S, made of CNOTs, T and T† gates.",
+  "book": "textbook/pqs07.html#ex-7-4",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "hh",
+    "label": "(a) The path sum of H · H",
+    "question": "Which is the path sum of two Hadamards in a row, applied to |x⟩?",
+    "options": [
+     "½ Σ_{y₁, y₂} (−1)^{x·y₁ + y₁·y₂} |y₂⟩",
+     "½ Σ_{y₁, y₂} (−1)^{x·y₁ + x·y₂} |y₂⟩",
+     "(1/√2) Σ_y (−1)^{2 x·y} |y⟩",
+     "½ Σ_{y₁, y₂} (−1)^{x·y₂ + y₁·y₂} |y₁⟩"
+    ],
+    "answer": 0,
+    "explain": "The first Hadamard replaces x by a new variable y₁, with the phase (−1)^{x·y₁}; the second replaces y₁ by y₂, with (−1)^{y₁·y₂}. Summing over y₁ gives 2 when y₂ = x and 0 otherwise, so H·H is the identity.",
+    "why": [
+     null,
+     "The second Hadamard acts on the wire’s label after the first, which is y₁, not x.",
+     "Each Hadamard brings in a variable of its own, and a factor 1/√2 with it.",
+     "The output carries the variable of the last Hadamard."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "xy",
+    "label": "(b) A phase on a product",
+    "question": "Which phase polynomial is e^{iα x·y}, as phases on parities?",
+    "options": [
+     "α/2 · x + α/2 · y − α/2 · (x ⊕ y)",
+     "α · x + α · y − α · (x ⊕ y)",
+     "α/2 · (x ⊕ y)",
+     "α/2 · x + α/2 · y + α/2 · (x ⊕ y)"
+    ],
+    "answer": 0,
+    "explain": "Multiply x·y = ½(x + y − x ⊕ y) by α. Each term is a phase gate on a wire carrying x, y or x ⊕ y.",
+    "why": [
+     null,
+     "Check x = y = 1: that gives α + α − 0 = 2α, not α.",
+     "Check x = y = 1: x ⊕ y = 0, so this gives no phase at all.",
+     "Check x = 1, y = 0: that gives α/2 + α/2 = α, but x·y = 0."
+    ]
+   },
+   {
+    "kind": "diagram",
+    "doc": "Controlled S",
+    "equals": "|00\\rangle\\langle 00| + |01\\rangle\\langle 01| + |10\\rangle\\langle 10| + i|11\\rangle\\langle 11|",
+    "only": [
+     "ctrl",
+     "X",
+     "T",
+     "Tdg"
+    ],
+    "maxGates": 5,
+    "upToPhase": true,
+    "label": "(c) “Controlled S” is a controlled S, from CNOTs, T and T†"
+   }
+  ],
+  "ungraded": []
+ }
+}

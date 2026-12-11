@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-198",
+   "id": "doc-1",
    "data": {
     "name": "The cup",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-568",
+      "id": "node-1",
       "typeKey": "cup",
       "x": 200,
       "y": 240,
@@ -37,7 +37,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-199",
+   "id": "doc-2",
    "data": {
     "name": "A product state",
     "tensorOrder": "big-endian",
@@ -50,7 +50,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-200",
+   "id": "doc-3",
    "data": {
     "name": "The state of a unitary",
     "tensorOrder": "big-endian",
@@ -63,16 +63,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-203",
+   "id": "doc-4",
    "data": {
     "name": "The cup is not separable H1 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-58",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-572",
+      "id": "node-2",
       "typeKey": "cup",
       "x": 200,
       "y": 240,
@@ -88,16 +88,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-204",
+   "id": "doc-5",
    "data": {
     "name": "The cup is not separable H1 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-58",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-573",
+      "id": "node-3",
       "typeKey": "state",
       "x": 170,
       "y": 240,
@@ -108,7 +108,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-574",
+      "id": "node-4",
       "typeKey": "state",
       "x": 230,
       "y": 240,
@@ -124,16 +124,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-207",
+   "id": "doc-6",
    "data": {
     "name": "The cup is not separable P1 left",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-58",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-578",
+      "id": "node-5",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -149,16 +149,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-208",
+   "id": "doc-7",
    "data": {
     "name": "The cup is not separable P1 right",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-58",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-579",
+      "id": "node-6",
       "typeKey": "effect",
       "x": 170,
       "y": 280,
@@ -169,7 +169,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-580",
+      "id": "node-7",
       "typeKey": "state",
       "x": 230,
       "y": 160,
@@ -185,16 +185,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-210",
+   "id": "doc-8",
    "data": {
     "name": "The cup is not separable step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-58",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-582",
+      "id": "node-8",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -210,13 +210,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-58",
+   "id": "proof-1",
    "data": {
     "name": "The cup is not separable",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-210",
+      "diagram": "doc-8",
       "relation": "=",
       "note": "",
       "source": null
@@ -233,7 +233,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-210",
+        "diagram": "doc-8",
         "relation": "=",
         "note": "",
         "source": null
@@ -245,8 +245,8 @@
     "hypotheses": [
      {
       "id": "H1",
-      "lhs": "doc-203",
-      "rhs": "doc-204",
+      "lhs": "doc-4",
+      "rhs": "doc-5",
       "relation": "=",
       "given": true
      }
@@ -256,8 +256,8 @@
       "id": "P1",
       "name": "Something happens (Remark 4.7)",
       "text": "the plain wire is not an effect followed by a state: if it were, every process would be ∘-separable, and nothing could ever happen",
-      "lhs": "doc-207",
-      "rhs": "doc-208",
+      "lhs": "doc-6",
+      "rhs": "doc-7",
       "given": true
      }
     ]
@@ -283,7 +283,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-58",
+       "proofId": "proof-1",
        "selected": 0
       }
      },
@@ -296,7 +296,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-198",
+         "docId": "doc-1",
          "orientation": "pqp",
          "view": {
           "fitted": true
@@ -307,7 +307,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-198"
+         "docId": "doc-1"
         }
        }
       ]
@@ -318,7 +318,7 @@
  },
  "exercise": {
   "id": "pqp04-ex10",
-  "chapter": 4,
+  "chapter": "4",
   "number": "4.10",
   "title": "The cup is not separable",
   "level": 3,

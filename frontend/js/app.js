@@ -18,6 +18,11 @@ import CircuitEditor from './editors/CircuitEditor/CircuitEditor.js';
 import EquationEditor from './editors/EquationEditor/EquationEditor.js';
 import NumbersView from './editors/NumbersView/NumbersView.js';
 import AmplitudeViewer from './editors/AmplitudeViewer/AmplitudeViewer.js';
+import BooleanView from './editors/BooleanView/BooleanView.js';
+import Optimiser from './editors/Optimiser/Optimiser.js';
+import StabiliserView from './editors/StabiliserView/StabiliserView.js';
+import PatternEditor from './editors/PatternEditor/PatternEditor.js';
+import CodeEditor from './editors/CodeEditor/CodeEditor.js';
 import ExportEditor from './editors/ExportEditor/ExportEditor.js';
 import RuleReference from './editors/RuleReference/RuleReference.js';
 import SumEditor from './editors/SumEditor/SumEditor.js';
@@ -40,6 +45,11 @@ EditorRegistry.register(DiracEditor);
 EditorRegistry.register(EquationEditor);
 EditorRegistry.register(NumbersView);
 EditorRegistry.register(AmplitudeViewer);
+EditorRegistry.register(BooleanView);
+EditorRegistry.register(Optimiser);
+EditorRegistry.register(StabiliserView);
+EditorRegistry.register(PatternEditor);
+EditorRegistry.register(CodeEditor);
 EditorRegistry.register(ExportEditor);
 EditorRegistry.register(RuleReference);
 EditorRegistry.register(SumEditor);
@@ -260,11 +270,30 @@ window.addEventListener('qpp:open-rules', e => {
  * view of that type already open, or open one beside the asking panel.
  */
 window.addEventListener('qpp:open-view', e => {
-  const { type, docId, owner } = e.detail || {};
-  if (!type || !docId) return;
+  const { type, docId, owner, state } = e.detail || {};
+  if (!type || (!docId && !state)) return;
   const areas = [...layout.areas.values()];
-  const open = areas.find(a => a.editorType === type && a.editorInstance && typeof a.editorInstance._link === 'function');
-  if (open) { open.editorInstance._link(docId); return; }
+  // a panel that keeps its content in its state (the Code Editor): an open one shows it, or a new one opens with it
+  if (!docId) {
+    const open = areas.find(a => a.editorType === type && a.editorInstance && typeof a.editorInstance._load === 'function');
+    if (open) { open.editorInstance._load(state); return; }
+    const from = areas.find(a => owner && a.editorInstance === owner) || layout.focusedArea();
+    if (!from) return;
+    const before = new Set(layout.areas.keys());
+    layout.splitArea(from.id, 'horizontal', 0.55);
+    const added = [...layout.areas.values()].find(a => !before.has(a.id));
+    if (added) added.setEditorType(type, state);
+    return;
+  }
+  // an open panel of that type shows it (a view links to it; the Circuit Editor switches to it)
+  const open = areas.find(a => a.editorType === type && a.editorInstance
+    && (typeof a.editorInstance._link === 'function' || typeof a.editorInstance._setDoc === 'function'));
+  if (open) {
+    const doc = DocumentStore.get(docId);
+    if (typeof open.editorInstance._link === 'function') open.editorInstance._link(docId);
+    else if (doc) open.editorInstance._setDoc(doc);
+    return;
+  }
   const from = areas.find(a => owner && a.editorInstance === owner) || layout.focusedArea();
   if (!from) return;
   const before = new Set(layout.areas.keys());

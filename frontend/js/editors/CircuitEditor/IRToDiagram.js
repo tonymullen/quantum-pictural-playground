@@ -29,7 +29,7 @@ export default function irToDiagram(ir) {
     // The doubled picture (a circuit that measures): thick quantum nodes, white dots with typed legs
     if (n.thick) d.thick = true;
     // which circuit step it came from (inputs 'in', outputs 'out'), for hover-highlighting
-    if (n.layout && n.provenance && n.provenance.editorType === 'circuit') d.circuitT = circuitStep(n.layout.t, ir);
+    if (n.layout && n.provenance && n.provenance.editorType === 'circuit') d.circuitT = n.layout.step !== undefined ? n.layout.step : circuitStep(n.layout.t, ir);
     if (n.legThick) d.legThick = { in: [...n.legThick.in], out: [...n.legThick.out] };
     // A multi-qubit box puts each port on its own qubit's wire
     const pq = n.layout && n.layout.portQ;

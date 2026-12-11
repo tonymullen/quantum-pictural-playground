@@ -23,7 +23,7 @@
  * Everything is relative to this folder, so the book works wherever the
  * frontend is deployed.
  */
-import { CHAPTERS } from './chapters.js';
+import { CHAPTERS, PARTS, partOf } from './chapters.js';
 import { BIB, formatEntry } from './bib.js';
 import Activity from '../../js/core/Activity.js';
 import DiagramDocument from '../../js/editors/DiagramEditor/DiagramDocument.js';
@@ -60,15 +60,18 @@ function buildNav() {
     `<a class="nav-home${page === 'index.html' ? ' current' : ''}" href="index.html">Learning Quantum Picturalism</a>`,
     '<ol class="nav-chapters">',
   ];
-  for (const ch of CHAPTERS) {
+  const parts = new Set(CHAPTERS.map(partOf)).size > 1;
+  CHAPTERS.forEach((ch, k) => {
+    // a heading where a part begins (when there is more than one)
+    if (parts && (k === 0 || partOf(CHAPTERS[k - 1]) !== partOf(ch))) items.push(`<li class="nav-part">${PARTS[partOf(ch)]}</li>`);
     const here = ch.page === page;
-    if (!ch.page) { items.push(`<li class="nav-soon" title="Not written yet">${ch.n} · ${ch.title}</li>`); continue; }
+    if (!ch.page) { items.push(`<li class="nav-soon" title="Not written yet">${ch.n} · ${ch.title}</li>`); return; }
     items.push(`<li class="${here ? 'current' : ''}"><a href="${ch.page}">${ch.n} · ${ch.title}</a>`);
     if (here && sections.length) {
       items.push('<ol class="nav-sections">' + sections.map(h => `<li><a href="#${h.id}">${h.dataset.nav || h.textContent}</a></li>`).join('') + '</ol>');
     }
     items.push('</li>');
-  }
+  });
   items.push('</ol>');
   items.push(`<a class="nav-extra${page === 'references.html' ? ' current' : ''}" href="references.html">References</a>`);
   items.push(`<a class="nav-extra" href="${APP}" target="_blank" rel="noopener">Open the Playground ↗</a>`);
@@ -86,10 +89,17 @@ function buildNav() {
   // The introduction's chapter list, from the same registry (written chapters are links)
   const toc = document.querySelector('ol.toc-chapters[data-chapters]');
   if (toc) {
-    toc.start = CHAPTERS[0].n;
-    toc.innerHTML = CHAPTERS.map(ch => ch.page
-      ? `<li><a href="${ch.page}">${ch.title}</a></li>`
-      : `<li class="soon">${ch.title} <em>(in preparation)</em></li>`).join('');
+    const item = ch => (ch.page ? `<li><a href="${ch.page}">${ch.title}</a></li>` : `<li class="soon">${ch.title} <em>(in preparation)</em></li>`);
+    const one = CHAPTERS.filter(ch => partOf(ch) === 1), two = CHAPTERS.filter(ch => partOf(ch) === 2);
+    toc.start = one[0].n;
+    toc.innerHTML = one.map(item).join('');
+    // Part II has its own list, numbered by hand (PQS's numbers, which skip)
+    if (two.length && !toc.nextElementSibling?.classList.contains('toc-part')) {
+      const h = document.createElement('h3'); h.className = 'toc-part'; h.textContent = PARTS[2];
+      const ul = document.createElement('ul'); ul.className = 'toc-chapters toc-part2';
+      ul.innerHTML = two.map(ch => (ch.page ? `<li><a href="${ch.page}">${ch.n} · ${ch.title}</a></li>` : `<li class="soon">${ch.n} · ${ch.title} <em>(in preparation)</em></li>`)).join('');
+      toc.after(h, ul);
+    }
   }
 
   const pager = document.getElementById('book-pager');

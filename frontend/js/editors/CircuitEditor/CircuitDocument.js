@@ -2,7 +2,9 @@
  * CircuitDocument — Data model for a quantum circuit (Quirk-style).
  *
  *   nQubits   number of wires; qubit 0 is the leftmost tensor factor
- *   inputs[q]  'open' | '0' | '1' | '+' | '-'
+ *   inputs[q]  'open' | '0' | '1' | '+' | '-' | '+i' | '-i' | 'T'
+ *              (|±i⟩ = (|0⟩ ± i|1⟩)/√2, Y's eigenstates; |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2, the
+ *              magic state of PQS §3.3.1, normalised)
  *   outputs[q] 'open' | '0' | '1' | '+' | '-' | 'discard'   (fixed = post-selected effect; ⏚)
  *   columns[t][q]  Cell | null,  Cell = { gate, param? }
  *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP','RY')
@@ -35,8 +37,8 @@ import irToDiagram from './IRToDiagram.js';
 import { processToDirac } from '../../core/ProcessDirac.js';
 
 let _circId = 0;
-const STATES = ['open', '0', '1', '+', '-'];
-const OUTPUTS = [...STATES, 'discard'];
+const STATES = ['open', '0', '1', '+', '-', '+i', '-i', 'T'];
+const OUTPUTS = ['open', '0', '1', '+', '-', 'discard'];
 /** Every gate id a cell can hold (gates, controls, swap, measure). */
 export const CELL_IDS = new Set([...Object.keys(GATES), CONTROL, ANTI_CONTROL, SWAP, MEASURE]);
 export const MAX_QUBITS = 8;
@@ -85,6 +87,7 @@ export default class CircuitDocument {
     this.shownBookmark = null;
     this.groups = [];
     this.tensorOrder = 'big-endian';   // see IR.TENSOR_ORDERS
+    this.controlStyle = 'box';         // how its diagram draws gates with several controls: 'box' or 'hbox' (PQS §10.2)
     this._undoStack = [];
     this._redoStack = [];
     this._maxUndo = 100;
@@ -532,6 +535,14 @@ export default class CircuitDocument {
     });
   }
 
+  /** How the diagram draws controlled phase gates the CNOT/CZ form does not cover: 'box' (one box with the
+   *  matrix, the default) or 'hbox' (Z spiders on an H-box, PQS (10.14)). The circuit itself does not change. */
+  setControlStyle(style) {
+    if (style !== 'box' && style !== 'hbox') throw new Error(`Unknown control style ${style}`);
+    if (style === this.controlStyle) return;
+    this._edit(() => { this.controlStyle = style; });
+  }
+
   /* ---- Gates made of gates (QFT, QFT†) ---- */
 
   /** Full-width columns for a macro on qubits q0 … q0+k−1, in this circuit's ⊗ order. */
@@ -631,13 +642,14 @@ export default class CircuitDocument {
 
   /* ---- Undo / Redo ---- */
   toJSON() {
-    return { name: this.name, nQubits: this.nQubits, tensorOrder: this.tensorOrder, inputs: [...this.inputs],
+    return { name: this.name, nQubits: this.nQubits, tensorOrder: this.tensorOrder, ...(this.controlStyle === 'hbox' ? { controlStyle: 'hbox' } : {}), inputs: [...this.inputs],
       outputs: [...this.outputs], columns: this.columns.map(c => c.map(x => (x ? { ...x } : null))),
       bookmarks: [...this.bookmarks], shownBookmark: this.shownBookmark, groups: this.groups.map(g => ({ ...g })) };
   }
   _restore(data) {
     this.name = data.name; this.nQubits = data.nQubits;
     this.tensorOrder = data.tensorOrder || 'big-endian';
+    this.controlStyle = data.controlStyle === 'hbox' ? 'hbox' : 'box';
     this.inputs = [...data.inputs]; this.outputs = [...data.outputs];
     this.columns = data.columns.map(c => c.map(x => (x ? { ...x } : null)));
     this.bookmarks = (data.bookmarks || []).filter(b => Number.isInteger(b) && b >= 0 && b <= this.columns.length);

@@ -2,7 +2,7 @@
  * Chapter 3 — Processes as diagrams (PQP ch. 3): its demos and exercise starters.
  *
  * Text: textbook/ch03.html. Every exercise here has a starter workbook
- * (Demos ▸ Textbook ▸ Chapter 3 ▸ Exercises); its statement is shown in the
+ * (Demos ▸ Textbook ▸ Part I · Picturing Quantum Processes ▸ Chapter 3 ▸ Exercises); its statement is shown in the
  * workbook's Exercise Area and, with hints, in the book.
  */
 import {

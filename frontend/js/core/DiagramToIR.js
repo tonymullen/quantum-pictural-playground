@@ -17,7 +17,7 @@ import { IRGraph, IRNode, IREdge, IRPort, WireType, GenKind } from './IR.js';
 import Phase from './Phase.js';
 
 /** Thin generators that are quantum: not allowed on (classical) thin wires of a doubled diagram. */
-const QUANTUM_THIN = new Set(['z-spider', 'x-spider', 'hadamard']);
+const QUANTUM_THIN = new Set(['z-spider', 'x-spider', 'hadamard', 'h-box']);
 
 /**
  * Convert a DiagramDocument to an IRGraph.
@@ -77,6 +77,13 @@ export default function diagramToIR(doc) {
       props.phase = parsed;
       props.phaseSymbolic = parsed === null;            // e.g. "α": no concrete tensor
       if (conj) props.conj = true;                       // the conjugate copy negates the phase
+    } else if (kind === GenKind.H_BOX) {
+      // PQS (10.10): an H-box with no label has phase π
+      const label = (dNode.label || '').trim();
+      const parsed = label ? Phase.parse(label) : Phase.PI;
+      props.phase = parsed;
+      props.phaseSymbolic = parsed === null;
+      if (conj) props.conj = true;
     }
     return mk(dNode, kind, dNode.inputs, dNode.outputs, props);
   };

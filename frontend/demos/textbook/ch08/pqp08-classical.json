@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-867",
+   "id": "doc-1",
    "data": {
     "name": "A cq-map Φ",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-3482",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 150,
       "y": 330,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3483",
+      "id": "node-2",
       "typeKey": "identity",
       "x": 230,
       "y": 330,
@@ -44,7 +44,7 @@
       "thick": true
      },
      {
-      "id": "node-3484",
+      "id": "node-3",
       "typeKey": "morphism",
       "x": 200,
       "y": 230,
@@ -69,18 +69,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2326",
-      "fromNodeId": "node-3482",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-3484",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2327",
-      "fromNodeId": "node-3483",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-3484",
+      "toNodeId": "node-3",
       "toPort": 1,
       "wireType": "qubit"
      }
@@ -89,16 +89,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-868",
+   "id": "doc-2",
    "data": {
     "name": "Encoding a classical value (8.6) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-122",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3485",
+      "id": "node-4",
       "typeKey": "state",
       "x": 200,
       "y": 300,
@@ -109,7 +109,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3486",
+      "id": "node-5",
       "typeKey": "dot",
       "x": 200,
       "y": 200,
@@ -130,10 +130,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2328",
-      "fromNodeId": "node-3485",
+      "id": "wire-3",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-3486",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -142,16 +142,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-869",
+   "id": "doc-3",
    "data": {
     "name": "Encoding a classical value (8.6) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-122",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3487",
+      "id": "node-6",
       "typeKey": "state",
       "x": 200,
       "y": 250,
@@ -168,16 +168,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-874",
+   "id": "doc-4",
    "data": {
     "name": "Encode, then discard = delete (8.15) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-123",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3494",
+      "id": "node-7",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -196,7 +196,7 @@
       }
      },
      {
-      "id": "node-3495",
+      "id": "node-8",
       "typeKey": "discard",
       "x": 200,
       "y": 170,
@@ -209,10 +209,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2331",
-      "fromNodeId": "node-3494",
+      "id": "wire-4",
+      "fromNodeId": "node-7",
       "fromPort": 0,
-      "toNodeId": "node-3495",
+      "toNodeId": "node-8",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -221,7 +221,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-875",
+   "id": "doc-5",
    "data": {
     "name": "Encode, then discard = delete (8.15) step",
     "tensorOrder": "big-endian",
@@ -229,10 +229,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-123",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3496",
+      "id": "node-9",
       "typeKey": "effect",
       "x": 200,
       "y": 220,
@@ -248,16 +248,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-876",
+   "id": "doc-6",
    "data": {
     "name": "Encode, then discard = delete (8.15) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-123",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3497",
+      "id": "node-10",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -279,16 +279,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-877",
+   "id": "doc-7",
    "data": {
     "name": "Measuring is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-124",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-3498",
+      "id": "node-11",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -307,7 +307,7 @@
       }
      },
      {
-      "id": "node-3499",
+      "id": "node-12",
       "typeKey": "dot",
       "x": 200,
       "y": 170,
@@ -326,10 +326,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2332",
-      "fromNodeId": "node-3498",
+      "id": "wire-5",
+      "fromNodeId": "node-11",
       "fromPort": 0,
-      "toNodeId": "node-3499",
+      "toNodeId": "node-12",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -338,7 +338,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-878",
+   "id": "doc-8",
    "data": {
     "name": "Measuring is causal step",
     "tensorOrder": "big-endian",
@@ -346,10 +346,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-124",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-3500",
+      "id": "node-13",
       "typeKey": "dot",
       "x": 200,
       "y": 260,
@@ -368,7 +368,7 @@
       }
      },
      {
-      "id": "node-3501",
+      "id": "node-14",
       "typeKey": "effect",
       "x": 200,
       "y": 170,
@@ -381,10 +381,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2333",
-      "fromNodeId": "node-3500",
+      "id": "wire-6",
+      "fromNodeId": "node-13",
       "fromPort": 0,
-      "toNodeId": "node-3501",
+      "toNodeId": "node-14",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -393,7 +393,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-879",
+   "id": "doc-9",
    "data": {
     "name": "Measuring is causal step",
     "tensorOrder": "big-endian",
@@ -401,10 +401,10 @@
      "i"
     ],
     "derivedFrom": null,
-    "ownerProof": "proof-124",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-3502",
+      "id": "node-15",
       "typeKey": "effect",
       "x": 200,
       "y": 220,
@@ -421,16 +421,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-880",
+   "id": "doc-10",
    "data": {
     "name": "Measuring is causal step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-124",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-3503",
+      "id": "node-16",
       "typeKey": "discard",
       "x": 200,
       "y": 220,
@@ -446,16 +446,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-881",
+   "id": "doc-11",
    "data": {
     "name": "Causal cq-maps compose step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-125",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-3504",
+      "id": "node-17",
       "typeKey": "morphism",
       "x": 200,
       "y": 330,
@@ -477,7 +477,7 @@
       }
      },
      {
-      "id": "node-3505",
+      "id": "node-18",
       "typeKey": "morphism",
       "x": 188,
       "y": 220,
@@ -498,7 +498,7 @@
       }
      },
      {
-      "id": "node-3506",
+      "id": "node-19",
       "typeKey": "discard",
       "x": 188,
       "y": 130,
@@ -509,7 +509,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3507",
+      "id": "node-20",
       "typeKey": "dot",
       "x": 250,
       "y": 230,
@@ -528,26 +528,26 @@
     ],
     "wires": [
      {
-      "id": "wire-2334",
-      "fromNodeId": "node-3504",
+      "id": "wire-7",
+      "fromNodeId": "node-17",
       "fromPort": 0,
-      "toNodeId": "node-3505",
+      "toNodeId": "node-18",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2335",
-      "fromNodeId": "node-3505",
+      "id": "wire-8",
+      "fromNodeId": "node-18",
       "fromPort": 0,
-      "toNodeId": "node-3506",
+      "toNodeId": "node-19",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2336",
-      "fromNodeId": "node-3504",
+      "id": "wire-9",
+      "fromNodeId": "node-17",
       "fromPort": 1,
-      "toNodeId": "node-3507",
+      "toNodeId": "node-20",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -556,16 +556,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-882",
+   "id": "doc-12",
    "data": {
     "name": "Causal cq-maps compose step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-125",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-3508",
+      "id": "node-21",
       "typeKey": "morphism",
       "x": 200,
       "y": 330,
@@ -587,7 +587,7 @@
       }
      },
      {
-      "id": "node-3509",
+      "id": "node-22",
       "typeKey": "discard",
       "x": 188,
       "y": 230,
@@ -598,7 +598,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-3510",
+      "id": "node-23",
       "typeKey": "dot",
       "x": 250,
       "y": 230,
@@ -617,18 +617,18 @@
     ],
     "wires": [
      {
-      "id": "wire-2337",
-      "fromNodeId": "node-3508",
+      "id": "wire-10",
+      "fromNodeId": "node-21",
       "fromPort": 0,
-      "toNodeId": "node-3509",
+      "toNodeId": "node-22",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-2338",
-      "fromNodeId": "node-3508",
+      "id": "wire-11",
+      "fromNodeId": "node-21",
       "fromPort": 1,
-      "toNodeId": "node-3510",
+      "toNodeId": "node-23",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -637,16 +637,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-883",
+   "id": "doc-13",
    "data": {
     "name": "Causal cq-maps compose step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-125",
+    "ownerProof": "proof-4",
     "nodes": [
      {
-      "id": "node-3511",
+      "id": "node-24",
       "typeKey": "discard",
       "x": 200,
       "y": 280,
@@ -662,19 +662,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-122",
+   "id": "proof-1",
    "data": {
     "name": "Encoding a classical value (8.6)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-868",
+      "diagram": "doc-2",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-869",
+      "diagram": "doc-3",
       "relation": "=",
       "note": "encode sends the value i to the doubled basis state i (8.6)",
       "source": null
@@ -686,13 +686,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-868",
+        "diagram": "doc-2",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-869",
+        "diagram": "doc-3",
         "relation": "=",
         "note": "encode sends the value i to the doubled basis state i (8.6)",
         "source": null
@@ -708,25 +708,25 @@
   },
   {
    "kind": "proof",
-   "id": "proof-123",
+   "id": "proof-2",
    "data": {
     "name": "Encode, then discard = delete (8.15)",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-874",
+      "diagram": "doc-4",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-875",
+      "diagram": "doc-5",
       "relation": "=",
       "note": "encode = Σᵢ |i⟩ doubled ⟨i|, and the discard of a doubled basis state is 1 (8.6), (5.37)",
       "source": null
      },
      {
-      "diagram": "doc-876",
+      "diagram": "doc-6",
       "relation": "=",
       "note": "delete = Σᵢ ⟨i| (8.14)",
       "source": null
@@ -736,31 +736,31 @@
   },
   {
    "kind": "proof",
-   "id": "proof-124",
+   "id": "proof-3",
    "data": {
     "name": "Measuring is causal",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-877",
+      "diagram": "doc-7",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-878",
+      "diagram": "doc-8",
       "relation": "=",
       "note": "delete = Σᵢ ⟨i| (8.14)",
       "source": null
      },
      {
-      "diagram": "doc-879",
+      "diagram": "doc-9",
       "relation": "=",
       "note": "measuring, then testing for i, is the doubled effect i (8.6)",
       "source": null
      },
      {
-      "diagram": "doc-880",
+      "diagram": "doc-10",
       "relation": "=",
       "note": "Σᵢ of the doubled effects i is the discard (5.37)",
       "source": null
@@ -770,7 +770,7 @@
   },
   {
    "kind": "proof",
-   "id": "proof-125",
+   "id": "proof-4",
    "data": {
     "name": "Causal cq-maps compose",
     "assumptions": {
@@ -779,19 +779,19 @@
     },
     "steps": [
      {
-      "diagram": "doc-881",
+      "diagram": "doc-11",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-882",
+      "diagram": "doc-12",
       "relation": "=",
       "note": "Ψ is causal (8.16)",
       "source": null
      },
      {
-      "diagram": "doc-883",
+      "diagram": "doc-13",
       "relation": "=",
       "note": "Φ is causal (8.16)",
       "source": null
@@ -809,7 +809,7 @@
     "type": "leaf",
     "editorType": "Proof Editor",
     "state": {
-     "proofId": "proof-122",
+     "proofId": "proof-1",
      "selected": 1
     }
    },
@@ -817,7 +817,7 @@
     "type": "leaf",
     "editorType": "Diagram Editor",
     "state": {
-     "docId": "doc-867",
+     "docId": "doc-1",
      "orientation": "pqp",
      "view": {
       "fitted": true

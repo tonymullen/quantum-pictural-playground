@@ -1,0 +1,205 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "10.6 The graphical Fourier transform",
+ "description": "Count the phase gadgets of a four-legged H-box (PQS Exercise 10.8), read off a phase, and check with the Fourier rewrite (Theorem 10.2.2).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Four legs",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "h-box",
+      "x": 260,
+      "y": 300,
+      "label": "",
+      "inputs": 4,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 320,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "identity",
+      "x": 400,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-1",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-1",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-1",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-1",
+      "toPort": 3,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.6,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Rule Reference",
+      "state": {
+       "q": "Fourier"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs10-ex06",
+  "chapter": "10",
+  "number": "10.6",
+  "title": "The graphical Fourier transform",
+  "level": 2,
+  "statement": "An H-box with n legs and phase α is a Z spider on each leg and a phase gadget on each non-empty set of those spiders. A gadget on d of them has phase $(-1)^{d-1}\\alpha / 2^{n-1}$ (PQS Theorem 10.2.2). When d = 1 the gadget is just a phase on that leg’s spider.\n\n- (a) Answer the first question below (PQS Exercise 10.8).\n- (b) Answer the second question below.\n\nThe diagram **Four legs** is a phase-free H-box with four legs. Select it and choose **Graphical Fourier transform** under **H-box ▾** to check your answers.",
+  "done": "Both questions are answered.",
+  "book": "textbook/pqs10.html#ex-10-6",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "count",
+    "label": "(a) How many gadgets",
+    "question": "A phase-free H-box with four legs becomes four Z spiders and how many phase gadgets with two or more legs?",
+    "options": [
+     "11",
+     "15",
+     "4",
+     "6"
+    ],
+    "answer": 0,
+    "explain": "There are 2⁴ − 1 = 15 non-empty sets of the four spiders. The four sets of size 1 are phases on the spiders themselves, which leaves 6 + 4 + 1 = 11 gadgets.",
+    "why": [
+     null,
+     "15 counts the sets of size 1 too, and those are phases on the spiders, not gadgets.",
+     "There is a gadget for every set of two or more spiders, not one per leg.",
+     "6 counts only the pairs. There are also four sets of three and one of all four."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "phase",
+    "label": "(b) The phase on three legs",
+    "question": "In the same diagram, what is the phase of a gadget on three of the four spiders?",
+    "options": [
+     "π/8",
+     "−π/8",
+     "π/4",
+     "−π/4"
+    ],
+    "answer": 0,
+    "explain": "With n = 4, d = 3 and α = π, the phase is (−1)² π / 2³ = π/8. The signs alternate with d: π/8 on single spiders, −π/8 on pairs, π/8 on triples and −π/8 on all four.",
+    "why": [
+     null,
+     "The sign is (−1)^{d−1}, and d − 1 = 2 is even.",
+     "The denominator is 2^{n−1} = 8 for four legs; π/4 is for three.",
+     "The denominator is 2^{n−1} = 8, and the sign for d = 3 is +."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

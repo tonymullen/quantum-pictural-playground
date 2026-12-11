@@ -12,16 +12,16 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-1076",
+   "id": "doc-1",
    "data": {
     "name": "Encode, then measure step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-164",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3915",
+      "id": "node-1",
       "typeKey": "dot",
       "x": 200,
       "y": 270,
@@ -40,7 +40,7 @@
       }
      },
      {
-      "id": "node-3916",
+      "id": "node-2",
       "typeKey": "dot",
       "x": 200,
       "y": 170,
@@ -61,10 +61,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2535",
-      "fromNodeId": "node-3915",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-3916",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -73,16 +73,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1078",
+   "id": "doc-2",
    "data": {
     "name": "Encode, then measure step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-164",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-3918",
+      "id": "node-3",
       "typeKey": "identity",
       "x": 200,
       "y": 220,
@@ -98,16 +98,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1080",
+   "id": "doc-3",
    "data": {
     "name": "Decoherence is a projector step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-165",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3921",
+      "id": "node-4",
       "typeKey": "dot",
       "x": 200,
       "y": 280,
@@ -126,7 +126,7 @@
       }
      },
      {
-      "id": "node-3922",
+      "id": "node-5",
       "typeKey": "dot",
       "x": 200,
       "y": 170,
@@ -147,10 +147,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2537",
-      "fromNodeId": "node-3921",
+      "id": "wire-2",
+      "fromNodeId": "node-4",
       "fromPort": 0,
-      "toNodeId": "node-3922",
+      "toNodeId": "node-5",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -159,16 +159,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1082",
+   "id": "doc-4",
    "data": {
     "name": "Decoherence is a projector step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-165",
+    "ownerProof": "proof-2",
     "nodes": [
      {
-      "id": "node-3924",
+      "id": "node-6",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -192,16 +192,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1084",
+   "id": "doc-5",
    "data": {
     "name": "Decoherence is not the identity step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-166",
+    "ownerProof": "proof-3",
     "nodes": [
      {
-      "id": "node-3926",
+      "id": "node-7",
       "typeKey": "dot",
       "x": 200,
       "y": 220,
@@ -225,7 +225,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-1085",
+   "id": "doc-6",
    "data": {
     "name": "Decohered |+⟩",
     "tensorOrder": "big-endian",
@@ -238,19 +238,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-164",
+   "id": "proof-1",
    "data": {
     "name": "Encode, then measure",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1076",
+      "diagram": "doc-1",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1078",
+      "diagram": "doc-2",
       "relation": "=",
       "note": "",
       "source": null
@@ -264,19 +264,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-165",
+   "id": "proof-2",
    "data": {
     "name": "Decoherence is a projector",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1080",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-1082",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "",
       "source": null
@@ -290,13 +290,13 @@
   },
   {
    "kind": "proof",
-   "id": "proof-166",
+   "id": "proof-3",
    "data": {
     "name": "Decoherence is not the identity",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-1084",
+      "diagram": "doc-5",
       "relation": "≈",
       "note": "",
       "source": null
@@ -312,7 +312,7 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-1084",
+        "diagram": "doc-5",
         "relation": "≈",
         "note": "",
         "source": null
@@ -343,7 +343,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-164",
+       "proofId": "proof-1",
        "selected": 0
       }
      },
@@ -356,7 +356,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-1085",
+         "docId": "doc-6",
          "orientation": "pqp"
         }
        },
@@ -364,7 +364,7 @@
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "doc-1085",
+         "docId": "doc-6",
          "stateView": "density"
         }
        }
@@ -376,7 +376,7 @@
  },
  "exercise": {
   "id": "pqp08-ex03",
-  "chapter": 8,
+  "chapter": "8",
   "number": "8.3",
   "title": "Decoherence",
   "level": 1,

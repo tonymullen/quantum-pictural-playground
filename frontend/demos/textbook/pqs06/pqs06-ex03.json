@@ -1,0 +1,119 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "6.3 Pauli boxes",
+ "description": "Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Yours",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs06-ex03",
+  "chapter": "6",
+  "number": "6.3",
+  "title": "Pauli boxes",
+  "level": 2,
+  "statement": "A Pauli box for a Pauli string P has the qubits’ wires and one more output, the outcome. Plugging the normalised effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS Definition 6.2.3, Proposition 6.2.4). PQS writes ⟨k| as an X effect with phase kπ, times 1/√2. In the Diagram Editor, the Pauli box is the last piece under Components; its outcome is its first (leftmost) output, and you choose P by renaming the box.\n\n- (a) In the diagram **Yours**, build $\\Pi^{(1)}_{XZ} = \\tfrac12(I \\otimes I - X \\otimes Z)$ from a Pauli box.\n- (b) Add a second Pauli box anywhere, rename it XIZ and unfold it (U). Then answer the questions below.",
+  "done": "“Yours” is ½(I − X ⊗ Z), and both questions are answered.",
+  "book": "textbook/pqs06.html#ex-6-3",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "\\frac{1}{2}(I \\otimes I - X \\otimes Z)",
+    "label": "(a) “Yours” is ½(I − X ⊗ Z)"
+   },
+   {
+    "kind": "choice",
+    "id": "identity",
+    "label": "(b) An I in the string",
+    "question": "In the unfolded Pauli box for XIZ, what is on q1?",
+    "options": [
+     "A plain wire, not joined to the outcome",
+     "A Z spider joined to the outcome",
+     "Two Hadamards",
+     "An X spider with phase π"
+    ],
+    "answer": 0,
+    "explain": "Π for a string with I on a qubit does nothing to that qubit (PQS (6.11)). The I box is |0⟩ ⊗ I, whose |0⟩ fuses into the outcome’s X spider and leaves only a number.",
+    "why": [
+     null,
+     "That is what a Z on q1 would give.",
+     "Hadamards on both sides of a Z spider are what an X gives.",
+     "Look again after unfolding: q1 does not meet the outcome at all."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "repeat",
+    "label": "(c) Measuring twice",
+    "question": "A measure box M satisfies (PQS (6.12), Definition 6.2.6): M twice in a row, keeping both outcomes, equals M once with its outcome copied by a Z spider. Every Pauli box is a measure box (Proposition 6.2.7). What does that equation say about measuring P twice?",
+    "options": [
+     "The second measurement gives the same outcome as the first",
+     "The two outcomes are independent coin flips",
+     "The second measurement always gives 0",
+     "Measuring does not change the state"
+    ],
+    "answer": 0,
+    "explain": "A Z spider copies basis states, so the two outcomes on the right are the same bit: measuring P again repeats the first answer. With ⟨j| and ⟨k| plugged in, it says $\\Pi^{(j)}_P \\Pi^{(k)}_P$ is $\\Pi^{(k)}_P$ when j = k and 0 otherwise (PQS Exercise 6.9).",
+    "why": [
+     null,
+     "Then the right-hand side would have two separate outcomes, not one copied.",
+     "Nothing in the equation picks out 0.",
+     "The projector changes any state that is not already an eigenstate of P."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

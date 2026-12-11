@@ -12,6 +12,8 @@
  *     'numeric'   checked with numbers (random values for symbols): it holds
  *                 for linear maps, so a strict proof cannot use it
  *   theory: 'any' (every process theory) | 'linear' (linear maps, PQP ch. 5)
+ *   pqs: the rule's name in Picturing Quantum Software (Kissinger and van de
+ *        Wetering), e.g. 'sp' for spider fusion — shown beside PQP's
  *
  * Inference rules (kind: 'inference') turn whole equations into equations —
  * a line of a proof that follows from another line, or from another proof.
@@ -24,6 +26,8 @@ export const FAMILIES = [
   ['numbers', 'Numbers'],
   ['given', 'Hypotheses, lines and other proofs'],
   ['spiders', 'Spiders (ZX)'],
+  ['graphlike', 'Graph-like diagrams (PQS)'],
+  ['hbox', 'H-boxes (PQS)'],
   ['linear', 'Linear maps'],
 ];
 
@@ -64,7 +68,7 @@ export const RULES = [
   { id: 'identity-region', family: 'boxes', name: 'Remove identity (assumption)', ref: 'PQP Def. 4.56 (unitary), 4.53 (isometry)', chapter: 4, theory: 'any', check: 'op',
     statement: 'A part that is the identity by an assumption — V† ∘ V for V unitary or an isometry, V ∘ V† for V unitary — is a plain wire.',
     how: 'Assume the property (Assume: at the top), select the part, then the rewrite.' },
-  { id: 'hh', family: 'boxes', name: 'Cancel H·H', ref: 'PQP (3.7 exercise), Def. 5.91', chapter: 3, theory: 'linear', check: 'op',
+  { id: 'hh', pqs: 'hh', family: 'boxes', name: 'Cancel H·H', ref: 'PQP (3.7 exercise), Def. 5.91', chapter: 3, theory: 'linear', check: 'op',
     statement: 'Two Hadamards in a row are a plain wire: H ∘ H = 1.',
     how: 'Select the two H boxes, then the rewrite.' },
   // ---- numbers ----
@@ -94,21 +98,71 @@ export const RULES = [
     statement: 'If f = g then f† = g†: reflect both sides top to bottom.',
     how: '＋ Line ▾ → From a line, by taking the adjoint.' },
   // ---- spiders ----
-  { id: 'fuse', family: 'spiders', name: 'Fuse spiders', ref: 'PQP Thm 8.34 (8.42); with phases Thm 9.15 (9.19)', chapter: 8, theory: 'linear', check: 'op',
+  { id: 'fuse', pqs: 'sp', family: 'spiders', name: 'Fuse spiders', ref: 'PQP Thm 8.34 (8.42); with phases Thm 9.15 (9.19)', chapter: 8, theory: 'linear', check: 'op',
     statement: 'Two spiders of the same colour joined by a wire are one spider; their phases add.', how: 'Select the spiders, then the rewrite.' },
-  { id: 'identity', family: 'spiders', name: 'Remove identity (spider)', ref: 'PQP (8.39)', chapter: 8, theory: 'linear', check: 'op',
+  { id: 'identity', pqs: 'id', family: 'spiders', name: 'Remove identity (spider)', ref: 'PQP (8.39)', chapter: 8, theory: 'linear', check: 'op',
     statement: 'A phase-free spider with one leg in and one out is a plain wire.', how: 'Select it, then the rewrite.' },
-  { id: 'colour', family: 'spiders', name: 'Colour change', ref: 'PQP (9.125)', chapter: 9, theory: 'linear', check: 'op',
+  { id: 'colour', pqs: 'cc', family: 'spiders', name: 'Colour change', ref: 'PQP (9.125)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Z(α) = H X(α) H on every leg.', how: 'Select the spider, then the rewrite.' },
-  { id: 'picopy', family: 'spiders', name: 'π-copy', ref: 'PQP Prop. 9.116, (9.119)', chapter: 9, theory: 'linear', check: 'op',
+  { id: 'picopy', pqs: 'π', family: 'spiders', name: 'π-copy', ref: 'PQP Prop. 9.116, (9.119)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'X(π) passes through Z(α), which becomes Z(−α).', how: 'Select the X(π) and the spider, then the rewrite.' },
   { id: 'copy', family: 'spiders', name: 'Copy state', ref: 'PQP (8.21); Prop. 9.68 (9.73)', chapter: 8, theory: 'linear', check: 'op',
     statement: 'A basis state copies through a phase-free spider: an X-spider basis state through a Z spider (and the other way round), and a computational basis state or effect — 0, 1, or a summed index i — through a Z spider, thin or doubled.', how: 'Select the state, then the rewrite.' },
   { id: 'discard-leg', family: 'spiders', name: 'Fuse ⏚ into a spider (Thm 8.72)', ref: 'PQP (8.70), Def. 8.71, Thm 8.72; (8.63)', chapter: 8, theory: 'linear', check: 'op',
     statement: '⏚ is a white dot with one thick leg (8.70), and anything fused with a white dot is a white dot (Thm 8.72): ⏚ on a leg of a quantum spider (a doubled Z spider) or of a white dot leaves one white dot without that leg. The doubled copy spider with one output discarded is decoherence.',
     how: 'Select the ⏚ (or the spider and its ⏚), then the rewrite.' },
+  { id: 'bialgebra', pqs: 'sc', family: 'spiders', name: 'Strong complementarity (bialgebra)', ref: 'PQP Thm 9.70, (9.74); Remark* 9.71', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A phase-free Z spider and a phase-free X spider joined by one wire are a complete bipartite graph: an X spider for each of the Z spider’s other legs and a Z spider for each of the X spider’s, every new X joined to every new Z (up to a non-zero number).',
+    how: 'Select the two spiders, then the rewrite.' },
+  { id: 'euler', pqs: 'eu', family: 'spiders', name: 'Euler decomposition of H', ref: 'PQP (9.120), Prop. 9.117', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'The Hadamard is three phase spiders in a row, Z(π/2), X(π/2), Z(π/2), up to a non-zero number (PQP’s colour changer); and three such spiders are H.',
+    how: 'Select the H (or the three spiders), then the rewrite.' },
   { id: 'hopf', family: 'spiders', name: 'Disconnect (complementarity)', ref: 'PQP (9.30)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'Two wires between a Z and an X spider disconnect.', how: 'Select the two spiders, then the rewrite.' },
+  // ---- graph-like diagrams (PQS ch. 5, 7): in the Diagram Editor's Graph-like ▾ menu ----
+  { id: 'lc-remove', pqs: 'lc', family: 'graphlike', name: 'Remove by local complementation (5.10)', ref: 'PQS Lemma 5.2.9, (5.10); Remark 5.2.10', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'In a graph-like diagram (Z spiders joined by Hadamard edges), an internal spider with phase ±π/2 can be removed: the edges among its neighbours are complemented, and each neighbour gets ∓π/2 (up to a non-zero number).',
+    how: 'Select the ±π/2 spider, then choose Remove by local complementation in the Graph-like menu of the row of rewrites.' },
+  { id: 'pivot-remove', pqs: 'p', family: 'graphlike', name: 'Remove by pivoting (Lemma 5.2.11)', ref: 'PQS Lemma 5.2.11, Def. 5.2.6', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Two internal spiders u, v with phases jπ and kπ, joined by a Hadamard edge, can be removed: the edges between their other neighbours are complemented across the three sets (only u’s, only v’s, both), which get kπ, jπ and (j + k + 1)π (up to a non-zero number).',
+    how: 'Select the two spiders, then choose Remove by pivoting in the Graph-like menu of the row of rewrites.' },
+  { id: 'gadget-fuse', pqs: 'gf', family: 'graphlike', name: 'Fuse phase gadgets (gf)', ref: 'PQS §7.1.2, (gf)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Two phase gadgets (a Z phase on a phase-free X hub) joined to the same spiders are one gadget, with the two phases added.',
+    how: 'Select the two gadgets’ phase spiders, then choose Fuse phase gadgets in the Graph-like menu of the row of rewrites.' },
+  { id: 'gadget-walk', pqs: '(7.14)–(7.16)', family: 'graphlike', name: 'Walk a phase gadget through a CNOT (7.14)–(7.16)', ref: 'PQS §7.1.2, (7.14)–(7.16); Exercise 7.2', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A phase gadget on a spider beside one end of a CNOT moves to the other side of that end. Past the control (a Z spider) nothing changes (7.14). Past the target (an X spider) it gains a leg on the control (7.15), or loses the one it had there (7.16).',
+    how: 'Select the gadget’s phase spider and the CNOT spider it should walk past (and the CNOT’s other spider too, if the rewrite cannot tell which it is), then choose Walk a phase gadget in the Graph-like menu of the row of rewrites.' },
+  // ---- H-boxes (PQS §10.2): in the Diagram Editor's H-box ▾ menu ----
+  { id: 'hbox-fuse', pqs: '(10.24)', family: 'hbox', name: 'Fuse H-boxes (10.24)', ref: 'PQS (10.24), Figure 10.1', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Two H-boxes joined by a Hadamard edge are one H-box with all their other legs, if one of them is phase-free; the other one’s phase is kept. (Spiders fuse along a plain wire; H-boxes fuse along a Hadamard.)',
+    how: 'Select the two H-boxes, then choose Fuse H-boxes in the H-box menu of the row of rewrites.' },
+  { id: 'hbox-spider', pqs: '(10.20)', family: 'hbox', name: 'One-legged H-box ↔ Z spider (10.20)', ref: 'PQS (10.20), (10.21)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'An H-box with one leg and phase α is 1/√2 times a Z spider with one leg and phase α. So a one-legged H-box labelled 0 is |+⟩ and a phase-free one is |−⟩, up to a number (10.21).',
+    how: 'Select the one-legged H-box (or, in a diagram with H-boxes, the one-legged Z spider), then choose it in the H-box menu.' },
+  { id: 'hbox-had', pqs: '(10.11)', family: 'hbox', name: 'H-box ↔ Hadamard (10.11)', ref: 'PQS (10.10), (10.11)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'An H-box with no label has phase π, and a phase-free H-box with one input and one output is the Hadamard gate.',
+    how: 'Select the H-box (or, in a diagram with H-boxes, a Hadamard), then choose it in the H-box menu.' },
+  { id: 'zh-bialgebra', pqs: '(10.29)', family: 'hbox', name: 'ZH bialgebra (10.29)', ref: 'PQS (10.27)–(10.29), Figure 10.1', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A phase-free H-box and a phase-free X spider joined by one wire are a complete bipartite graph: a Z spider for each of the H-box’s other legs and a phase-free H-box for each of the X spider’s, every new Z joined to every new H-box. It is strong complementarity with AND in place of XOR.',
+    how: 'Select the H-box and the X spider, then choose ZH bialgebra in the H-box menu.' },
+  { id: 'hbox-double', pqs: '(10.34)', family: 'hbox', name: 'Two wires from a Z spider into an H-box are one (10.34)', ref: 'PQS (10.33), (10.34), Figure 10.1', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A Z spider joined to an H-box by two wires is joined to it by one: copying a value and taking the AND of the copies gives the value back.',
+    how: 'Select the Z spider and the H-box, then choose it in the H-box menu.' },
+  { id: 'hbox-pi', pqs: '(10.34)', family: 'hbox', name: 'Z(π) on an H-box: X(π) on its other legs (10.34)', ref: 'PQS (10.33)–(10.35), Figure 10.1', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A phase-free H-box with a one-legged Z(π) on one leg is a one-legged X(π) on each of its other legs, up to a number: the only way for AND to give 1 is for every input to be 1.',
+    how: 'Select the H-box and the Z(π), then choose it in the H-box menu.' },
+  { id: 'hbox-one', pqs: '(10.25)', family: 'hbox', name: 'H-box absorbs |1⟩ (10.25)', ref: 'PQS (10.25)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A one-legged X(π), which is |1⟩ up to a number, on a leg of an H-box is absorbed: that leg goes and the phase stays. A control of a Toffoli set to |1⟩ leaves a CNOT (10.26).',
+    how: 'Select the H-box and the X(π), then choose it in the H-box menu.' },
+  { id: 'hbox-zero', pqs: '(10.30)', family: 'hbox', name: '|0⟩ into an H-box: Z on its other legs (10.30)', ref: 'PQS (10.30), (10.32)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'A one-legged phase-free X spider, which is |0⟩ up to a number, on a leg of an H-box breaks it up: a one-legged phase-free Z spider on each of its other legs. A control of a Toffoli set to |0⟩ leaves the identity (10.31).',
+    how: 'Select the H-box and the X spider, then choose it in the H-box menu.' },
+  { id: 'hbox-fourier', pqs: 'Thm 10.2.2', family: 'hbox', name: 'Graphical Fourier transform (Thm 10.2.2)', ref: 'PQS Theorem 10.2.2, (10.48)–(10.50)', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'An H-box with n legs and phase α is n Z spiders, one on each leg, with a phase gadget on every non-empty subset of them: a subset of size d gets phase (−1)^(d−1) α/2^(n−1). A gadget on one spider is just a phase on it.',
+    how: 'Select an H-box with at most four legs, then choose Graphical Fourier transform in the H-box menu.' },
+  { id: 'hbox-fourier-back', pqs: 'Thm 10.2.2', family: 'hbox', name: 'Graphical Fourier transform, back to an H-box (Thm 10.2.2)', ref: 'PQS Theorem 10.2.2, read from right to left', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Theorem 10.2.2 the other way: n Z spiders with phase u, and a phase gadget with phase (−1)^(d−1) u on every set of d ≥ 2 of them, are one H-box with phase 2^(n−1) u on their other legs. Gadgets on the same set add up first. (PQS’s inverse transform, Theorem 10.2.3, is a different equation: it turns one gadget into many H-boxes.)',
+    how: 'Select the Z spiders and every gadget’s two spiders (at most four Z spiders), then choose it in the H-box menu. Seven ±π/4 gadgets on three wires become a CCZ.' },
   // ---- linear maps ----
   { id: 'discard-sum', family: 'linear', name: 'Discard as a sum over a basis (6.37)', ref: 'PQP (6.37)', chapter: 6, theory: 'linear', check: 'op',
     statement: 'Discarding is the doubled basis effects added up: ⏚ = Σᵢ ⟨i|^ (the doubled cap, decomposed in a basis).',
@@ -144,7 +198,7 @@ export function searchRules(q) {
   const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
   const fam = new Map(FAMILIES);
   return RULES.filter(r => {
-    const text = `${r.name} ${r.statement} ${r.ref} ${fam.get(r.family)} ${r.theory === 'any' ? 'any theory strict' : 'linear maps'}`.toLowerCase();
+    const text = `${r.name} ${r.statement} ${r.ref} ${r.pqs ? `pqs (${r.pqs})` : ''} ${fam.get(r.family)} ${r.theory === 'any' ? 'any theory strict' : 'linear maps'}`.toLowerCase();
     return words.every(w => text.includes(w));
   });
 }

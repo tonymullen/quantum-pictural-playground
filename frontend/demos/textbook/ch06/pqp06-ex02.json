@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-31",
+   "id": "circ-1",
    "data": {
     "name": "Prepare and measure",
     "nQubits": 1,
@@ -43,16 +43,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-562",
+   "id": "doc-1",
    "data": {
     "name": "Prepare and measure · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-31",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1818",
+      "id": "node-1",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -64,7 +64,7 @@
       "thick": true
      },
      {
-      "id": "node-1819",
+      "id": "node-2",
       "typeKey": "x-spider",
       "x": 120,
       "y": 440,
@@ -76,7 +76,7 @@
       "thick": true
      },
      {
-      "id": "node-1820",
+      "id": "node-3",
       "typeKey": "dot",
       "x": 120,
       "y": 360,
@@ -95,7 +95,7 @@
       }
      },
      {
-      "id": "node-1821",
+      "id": "node-4",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
@@ -118,18 +118,18 @@
     ],
     "wires": [
      {
-      "id": "wire-1200",
-      "fromNodeId": "node-1818",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-1819",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-1201",
-      "fromNodeId": "node-1819",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-1820",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -138,7 +138,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-563",
+   "id": "doc-2",
    "data": {
     "name": "P(0)",
     "tensorOrder": "big-endian",
@@ -151,7 +151,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-564",
+   "id": "doc-3",
    "data": {
     "name": "P(1)",
     "tensorOrder": "big-endian",
@@ -187,14 +187,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-31"
+         "docId": "circ-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-31"
+         "docId": "circ-1"
         }
        }
       ]
@@ -203,7 +203,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-563",
+       "docId": "doc-2",
        "orientation": "pqp"
       }
      }
@@ -213,7 +213,7 @@
  },
  "exercise": {
   "id": "pqp06-ex02",
-  "chapter": 6,
+  "chapter": "6",
   "number": "6.2",
   "title": "The Born rule from doubling",
   "level": 1,

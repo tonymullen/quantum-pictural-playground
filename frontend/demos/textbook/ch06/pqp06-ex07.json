@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "circuit",
-   "id": "circ-39",
+   "id": "circ-1",
    "data": {
     "name": "|0⟩",
     "nQubits": 1,
@@ -31,7 +31,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-40",
+   "id": "circ-2",
    "data": {
     "name": "|1⟩",
     "nQubits": 1,
@@ -50,7 +50,7 @@
   },
   {
    "kind": "circuit",
-   "id": "circ-41",
+   "id": "circ-3",
    "data": {
     "name": "Purification",
     "nQubits": 2,
@@ -71,16 +71,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-585",
+   "id": "doc-1",
    "data": {
     "name": "|0⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-39",
+    "derivedFrom": "circ-1",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1880",
+      "id": "node-1",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -91,7 +91,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1881",
+      "id": "node-2",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
@@ -116,16 +116,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-586",
+   "id": "doc-2",
    "data": {
     "name": "|1⟩ · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-40",
+    "derivedFrom": "circ-2",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1882",
+      "id": "node-3",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -136,7 +136,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-1883",
+      "id": "node-4",
       "typeKey": "scalar",
       "x": 230,
       "y": 520,
@@ -161,16 +161,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-587",
+   "id": "doc-3",
    "data": {
     "name": "Purification · diagram",
     "tensorOrder": "big-endian",
     "sumIndices": [],
-    "derivedFrom": "circ-41",
+    "derivedFrom": "circ-3",
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-1887",
+      "id": "node-5",
       "typeKey": "x-spider",
       "x": 120,
       "y": 520,
@@ -182,7 +182,7 @@
       "thick": true
      },
      {
-      "id": "node-1888",
+      "id": "node-6",
       "typeKey": "x-spider",
       "x": 230,
       "y": 520,
@@ -194,7 +194,7 @@
       "thick": true
      },
      {
-      "id": "node-1889",
+      "id": "node-7",
       "typeKey": "discard",
       "x": 230,
       "y": 440,
@@ -206,7 +206,7 @@
       "thick": true
      },
      {
-      "id": "node-1890",
+      "id": "node-8",
       "typeKey": "scalar",
       "x": 340,
       "y": 520,
@@ -229,10 +229,10 @@
     ],
     "wires": [
      {
-      "id": "wire-1221",
-      "fromNodeId": "node-1888",
+      "id": "wire-1",
+      "fromNodeId": "node-6",
       "fromPort": 0,
-      "toNodeId": "node-1889",
+      "toNodeId": "node-7",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -241,17 +241,17 @@
   },
   {
    "kind": "sum",
-   "id": "sum-4",
+   "id": "sum-1",
    "data": {
     "name": "ρ",
     "mode": "mix",
     "terms": [
      {
-      "ref": "circ-39",
+      "ref": "circ-1",
       "weight": "3/4"
      },
      {
-      "ref": "circ-40",
+      "ref": "circ-2",
       "weight": "1/4"
      }
     ],
@@ -284,14 +284,14 @@
         "type": "leaf",
         "editorType": "Mix & Superpose Editor",
         "state": {
-         "docId": "sum-4"
+         "docId": "sum-1"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "sum-4",
+         "docId": "sum-1",
          "stateView": "density"
         }
        }
@@ -306,14 +306,14 @@
         "type": "leaf",
         "editorType": "Circuit Editor",
         "state": {
-         "docId": "circ-41"
+         "docId": "circ-3"
         }
        },
        {
         "type": "leaf",
         "editorType": "Numbers Editor",
         "state": {
-         "docId": "circ-41"
+         "docId": "circ-3"
         }
        }
       ]
@@ -324,7 +324,7 @@
  },
  "exercise": {
   "id": "pqp06-ex07",
-  "chapter": 6,
+  "chapter": "6",
   "number": "6.7",
   "title": "Purifying a mixed state",
   "level": 2,

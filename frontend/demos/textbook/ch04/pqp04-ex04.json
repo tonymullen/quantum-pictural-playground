@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-147",
+   "id": "doc-1",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-437",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-438",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -66,10 +66,10 @@
     ],
     "wires": [
      {
-      "id": "wire-234",
-      "fromNodeId": "node-437",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-438",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -78,7 +78,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-148",
+   "id": "doc-2",
    "data": {
     "name": "Mᵀ",
     "tensorOrder": "big-endian",
@@ -91,7 +91,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-149",
+   "id": "doc-3",
    "data": {
     "name": "M†",
     "tensorOrder": "big-endian",
@@ -104,7 +104,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-150",
+   "id": "doc-4",
    "data": {
     "name": "M̄",
     "tensorOrder": "big-endian",
@@ -135,7 +135,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-147",
+       "docId": "doc-1",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -146,7 +146,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-147"
+       "docId": "doc-1"
       }
      }
     ]
@@ -155,7 +155,7 @@
  },
  "exercise": {
   "id": "pqp04-ex04",
-  "chapter": 4,
+  "chapter": "4",
   "number": "4.4",
   "title": "The quartet",
   "level": 1,

@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-273",
+   "id": "doc-1",
    "data": {
     "name": "H|0⟩",
     "tensorOrder": "big-endian",
@@ -25,16 +25,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-275",
+   "id": "doc-2",
    "data": {
     "name": "⟨+|−⟩ = 0 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-66",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-695",
+      "id": "node-1",
       "typeKey": "state",
       "x": 200,
       "y": 340,
@@ -45,7 +45,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-696",
+      "id": "node-2",
       "typeKey": "hadamard",
       "x": 200,
       "y": 260,
@@ -56,7 +56,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-697",
+      "id": "node-3",
       "typeKey": "hadamard",
       "x": 200,
       "y": 180,
@@ -67,7 +67,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-698",
+      "id": "node-4",
       "typeKey": "effect",
       "x": 200,
       "y": 100,
@@ -80,26 +80,26 @@
     ],
     "wires": [
      {
-      "id": "wire-388",
-      "fromNodeId": "node-695",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-696",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-389",
-      "fromNodeId": "node-696",
+      "id": "wire-2",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-697",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      },
      {
-      "id": "wire-390",
-      "fromNodeId": "node-697",
+      "id": "wire-3",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-698",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -108,16 +108,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-277",
+   "id": "doc-3",
    "data": {
     "name": "⟨+|−⟩ = 0 step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-66",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-700",
+      "id": "node-5",
       "typeKey": "scalar",
       "x": 200,
       "y": 220,
@@ -133,7 +133,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-278",
+   "id": "doc-4",
    "data": {
     "name": "H|1⟩",
     "tensorOrder": "big-endian",
@@ -146,7 +146,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-279",
+   "id": "doc-5",
    "data": {
     "name": "⟨+|−⟩",
     "tensorOrder": "big-endian",
@@ -159,19 +159,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-66",
+   "id": "proof-1",
    "data": {
     "name": "⟨+|−⟩ = 0",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-275",
+      "diagram": "doc-2",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-277",
+      "diagram": "doc-3",
       "relation": "=",
       "note": "",
       "source": null
@@ -208,7 +208,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-273",
+         "docId": "doc-1",
          "orientation": "pqp"
         }
        },
@@ -216,7 +216,7 @@
         "type": "leaf",
         "editorType": "Proof Editor",
         "state": {
-         "proofId": "proof-66",
+         "proofId": "proof-1",
          "selected": 0
         }
        }
@@ -226,7 +226,7 @@
       "type": "leaf",
       "editorType": "Dirac Formula Editor",
       "state": {
-       "docId": "doc-273",
+       "docId": "doc-1",
        "autoGenerate": false
       }
      }
@@ -236,11 +236,11 @@
  },
  "exercise": {
   "id": "pqp05-ex06",
-  "chapter": 5,
+  "chapter": "5",
   "number": "5.6",
   "title": "The X basis",
   "level": 2,
-  "statement": "PQP §5.3.5: the **X basis** is $|+\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + |1\\rangle)$ and $|-\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle - |1\\rangle)$ (Remark 5.87). Here take the Hadamard H by its matrix $\\tfrac{1}{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ (PQP p. 239; the yellow H box).\n\n- (a) In **H|0⟩** and **H|1⟩**, apply H to the basis states. Verify in the Dirac editor that you get |+⟩ and |−⟩.\n- (b) In **⟨+|−⟩**, build the inner product of your two states, H|1⟩ followed by H|0⟩ turned over: the effect 0, then H turned over (it is its own adjoint), on top of H|1⟩. What number is it? Prove it in the proof **⟨+|−⟩ = 0**, one rule a step, and answer the question below.\n- (c) PQP *defines* H as the map taking the X basis to the Z basis (Def. 5.91). Why would proving (b) from “H is unitary” then go round in a circle? Answer below.",
+  "statement": "PQP §5.3.5 introduces the **X basis**, $|+\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + |1\\rangle)$ and $|-\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle - |1\\rangle)$ (Remark 5.87). In this exercise, take the Hadamard H to be given by its matrix $\\tfrac{1}{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ (PQP p. 239). In the Playground, it is the yellow H box.\n\n- (a) In **H|0⟩** and **H|1⟩**, apply H to the basis states. Verify in the Dirac editor that you get |+⟩ and |−⟩.\n- (b) In **⟨+|−⟩**, build the inner product of your two states, H|1⟩ followed by H|0⟩ turned over. That means the effect 0, then H turned over (it is its own adjoint), on top of H|1⟩. What number is it? Prove it in the proof **⟨+|−⟩ = 0**, one rule per step, and answer the question below.\n- (c) PQP *defines* H as the map that takes the X basis to the Z basis (Def. 5.91). Why would proving (b) from “H is unitary” then go round in a circle? Answer the question below.",
   "done": "H|0⟩ and H|1⟩ are |+⟩ and |−⟩, and their inner product is built and is 0.",
   "book": "textbook/ch05.html#ex-5-6",
   "checks": [

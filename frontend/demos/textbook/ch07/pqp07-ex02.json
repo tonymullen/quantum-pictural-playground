@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-747",
+   "id": "doc-1",
    "data": {
     "name": "Branch 0",
     "tensorOrder": "big-endian",
@@ -25,7 +25,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-748",
+   "id": "doc-2",
    "data": {
     "name": "Non-demolition measurement",
     "tensorOrder": "big-endian",
@@ -38,16 +38,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-750",
+   "id": "doc-3",
    "data": {
     "name": "(7.6) Forgetting the outcome state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-112",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2969",
+      "id": "node-1",
       "typeKey": "effect",
       "x": 200,
       "y": 300,
@@ -59,7 +59,7 @@
       "thick": true
      },
      {
-      "id": "node-2970",
+      "id": "node-2",
       "typeKey": "state",
       "x": 200,
       "y": 200,
@@ -71,7 +71,7 @@
       "thick": true
      },
      {
-      "id": "node-2971",
+      "id": "node-3",
       "typeKey": "discard",
       "x": 200,
       "y": 110,
@@ -84,10 +84,10 @@
     ],
     "wires": [
      {
-      "id": "wire-2020",
-      "fromNodeId": "node-2970",
+      "id": "wire-1",
+      "fromNodeId": "node-2",
       "fromPort": 0,
-      "toNodeId": "node-2971",
+      "toNodeId": "node-3",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -96,16 +96,16 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-752",
+   "id": "doc-4",
    "data": {
     "name": "(7.6) Forgetting the outcome state step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
-    "ownerProof": "proof-112",
+    "ownerProof": "proof-1",
     "nodes": [
      {
-      "id": "node-2973",
+      "id": "node-4",
       "typeKey": "effect",
       "x": 200,
       "y": 220,
@@ -122,19 +122,19 @@
   },
   {
    "kind": "proof",
-   "id": "proof-112",
+   "id": "proof-1",
    "data": {
     "name": "(7.6) Forgetting the outcome state",
     "assumptions": {},
     "steps": [
      {
-      "diagram": "doc-750",
+      "diagram": "doc-3",
       "relation": "≈",
       "note": "",
       "source": null
      },
      {
-      "diagram": "doc-752",
+      "diagram": "doc-4",
       "relation": "=",
       "note": "",
       "source": null
@@ -150,13 +150,13 @@
       "label": "",
       "steps": [
        {
-        "diagram": "doc-750",
+        "diagram": "doc-3",
         "relation": "≈",
         "note": "",
         "source": null
        },
        {
-        "diagram": "doc-752",
+        "diagram": "doc-4",
         "relation": "=",
         "note": "",
         "source": null
@@ -195,7 +195,7 @@
         "type": "leaf",
         "editorType": "Diagram Editor",
         "state": {
-         "docId": "doc-747",
+         "docId": "doc-1",
          "orientation": "pqp"
         }
        },
@@ -203,7 +203,7 @@
         "type": "leaf",
         "editorType": "Dirac Formula Editor",
         "state": {
-         "docId": "doc-747",
+         "docId": "doc-1",
          "autoGenerate": false
         }
        }
@@ -213,7 +213,7 @@
       "type": "leaf",
       "editorType": "Proof Editor",
       "state": {
-       "proofId": "proof-112",
+       "proofId": "proof-1",
        "selected": 0
       }
      }
@@ -223,7 +223,7 @@
  },
  "exercise": {
   "id": "pqp07-ex02",
-  "chapter": 7,
+  "chapter": "7",
   "number": "7.2",
   "title": "Demolition and non-demolition",
   "level": 1,

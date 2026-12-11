@@ -75,7 +75,7 @@ const TITLES = {
   [SWAP]: 'Swap: put two in one step',
   [MEASURE]: 'Measure in the computational basis: the wire becomes classical (only controls can follow on it)',
 };
-const STATE_LABELS = { open: 'open', 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩' };
+const STATE_LABELS = { open: 'open', 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩', '+i': '|+i⟩', '-i': '|−i⟩', T: '|T⟩' };
 const EFFECT_LABELS = { open: 'open', 0: '⟨0|', 1: '⟨1|', '+': '⟨+|', '-': '⟨−|', discard: '⏚' };
 const CLASSICAL_OUT_LABELS = { open: 'open', 0: '0', 1: '1', discard: '⏚' };   // a bit: read, post-select, or delete
 const METER = '<svg viewBox="0 0 24 16" width="22" height="15"><path d="M3 14 A9 9 0 0 1 21 14" fill="none" stroke="#1e1e1e" stroke-width="2"/><line x1="12" y1="14" x2="18" y2="4" stroke="#1e1e1e" stroke-width="2"/></svg>';
@@ -258,14 +258,18 @@ export default class CircuitEditor {
       'Which way time flows (drawing only)', v => { this.orientation = v; this.render(); });
     this.orderSelectEl = select([['big-endian', 'Top wire first (N&C)'], ['little-endian', 'Top wire last (Qiskit)']],
       'Which qubit is the first tensor factor / leftmost ket digit', v => this.doc.setTensorOrder(v));
+    this.controlSelectEl = select([['box', 'Box'], ['hbox', 'H-box (PQS)']],
+      'How ◇ Diagram draws gates with several controls (CCZ, Toffoli, controlled S, …): one box with the matrix, or Z spiders on an H-box (PQS (10.14))',
+      v => this.doc.setControlStyle(v));
 
     const viewLab = span('View', 'diagram-bar-field'); viewLab.appendChild(this.viewSelectEl);
     const orderLab = span('⊗ order', 'diagram-bar-field'); orderLab.appendChild(this.orderSelectEl);
+    const controlLab = span('Controls', 'diagram-bar-field'); controlLab.appendChild(this.controlSelectEl);
     this.renameBtn = renameButton({ title: 'Rename this circuit (its diagram follows)', onClick: () => this._rename() });
     add(span('Circuit:', 'circuit-dim'), this.docSelectEl, this.renameBtn,
       button('＋ New', 'Create a new circuit (then name it)', () => this._newCircuit()),
       button('＋ Qubit', 'Add a qubit (wire)', () => this._addQubit()),
-      viewLab, orderLab,
+      viewLab, orderLab, controlLab,
       button('◇ Diagram', 'Show the PQP diagram of this circuit and link the Dirac editor', () => this._showDiagram()),
       exportButton(() => circuitSource(this), { title: 'Export this circuit — PNG, JPEG, PDF, Quantikz or TikZ (opens Export Options)' }));
 
@@ -471,6 +475,7 @@ export default class CircuitEditor {
     this._wrapWidth = this.stageWrap.clientWidth;
     this.viewSelectEl.value = this.orientation;
     this.orderSelectEl.value = doc.tensorOrder;
+    this.controlSelectEl.value = doc.controlStyle || 'box';
     const st = this.stage;
     st.innerHTML = '';
     st.style.width = G.W + 'px';

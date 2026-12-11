@@ -33,7 +33,7 @@ import Session from '../../workbooks/WorkbookSession.js';
 import DocumentStore from '../DocumentStore.js';
 import Activity from '../../core/Activity.js';
 import { renderMiniMarkup } from '../../core/MiniMarkup.js';
-import { gradeExercise } from '../../core/ExerciseGrader.js';
+import { gradeExercise, patternsInLayout, codesInLayout } from '../../core/ExerciseGrader.js';
 import Account from '../../core/Account.js';
 import MyProgress from '../../core/MyProgress.js';
 import ExerciseAuthor, { confirmClick } from './ExerciseAuthor.js';
@@ -390,7 +390,7 @@ export default class ExercisePanel {
     const ex = Session.current.exercise;
     if (!ex || !ex.checks) return null;
     const answers = { ...(ex.answers || {}) };
-    const g = gradeExercise(ex.checks, { store: DocumentStore, formulas: ExercisePanel.writtenFormulas(), answers });
+    const g = gradeExercise(ex.checks, { store: DocumentStore, formulas: ExercisePanel.writtenFormulas(), answers, patterns: ExercisePanel.writtenPatterns(), codes: ExercisePanel.writtenCodes() });
     this._grade = { ...g, stale: false, answers };
     this._gradeFor = ex.id;
     if (!this._records()) { this.render(); return g; }   // a student's work, a preview, a draft: not your own submission
@@ -419,6 +419,11 @@ export default class ExercisePanel {
     walk(Session._layout && Session._layout.serialize());
     return out;
   }
+
+  /** The patterns in the session's Pattern Editors (for a 'pattern' check). */
+  static writtenPatterns() { return patternsInLayout(Session._layout && Session._layout.serialize()); }
+  /** The codes in the session's Code Editors (for a 'code' check). */
+  static writtenCodes() { return codesInLayout(Session._layout && Session._layout.serialize()); }
 
   _p(text, cls) { const p = document.createElement('p'); p.className = cls; p.textContent = text; return p; }
   _span(text, cls) { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; }

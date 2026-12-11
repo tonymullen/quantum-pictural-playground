@@ -13,6 +13,7 @@
  * Grammar (whitespace ignored; · × * and juxtaposition multiply):
  *   expr   := term (('+' | '-') term)*
  *   term   := unary (('*' | '/' | implicit) unary)*
+ *             except that a root straight after a divisor joins it: 1/2√2 = 1/(2√2), but 1/2i = i/2
  *   unary  := '-' unary | '+' unary | power
  *   power  := atom ('^' unary)?
  *   atom   := number | 'i' | 'π' | 'e' | '√' atom | '(' expr ')' | '{' expr '}'
@@ -23,7 +24,8 @@ import C from './Complex.js';
 /** @returns {[number, number]|null} the complex number, or null if the label is not a number */
 export function parseScalarLabel(label) {
   if (typeof label !== 'string') return null;
-  const src = label.replace(/\s+/g, '').replace(/−/g, '-').replace(/[·×]/g, '*').replace(/\\sqrt/g, '√').replace(/\\pi/g, 'π');
+  const src = label.replace(/\s+/g, '').replace(/−/g, '-').replace(/[·×]/g, '*').replace(/\\sqrt/g, '√').replace(/\\pi/g, 'π')
+    .replace(/e\^([({])i-/g, 'e^$1-i');     // e^(i-π/4), as older versions wrote a negative phase: e^(-iπ/4)
   if (!src || src.length > 60) return null;
   let i = 0;
   const peek = () => src[i];
@@ -40,7 +42,12 @@ export function parseScalarLabel(label) {
     for (;;) {
       const ch = peek();
       if (ch === '*') { i++; v = C.mul(v, unary()); }
-      else if (ch === '/') { i++; const w = unary(); if (C.isZero(w)) fail(); v = C.div(v, w); }
+      else if (ch === '/') {
+        // a root right after the divisor belongs to it: 1/2√2 is 1/(2√2), as older versions wrote it.
+        // Anything else multiplies the quotient, as it always has: 1/2i is i/2, 1/2e^(iπ/4) is e^(iπ/4)/2
+        i++; let w = unary(); while (peek() === '√') w = C.mul(w, power());
+        if (C.isZero(w)) fail(); v = C.div(v, w);
+      }
       else if (startsAtom(ch)) v = C.mul(v, power());          // 2i, 2π, 2√2, (…)(…)
       else return v;
     }

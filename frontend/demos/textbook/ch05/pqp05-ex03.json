@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "5.3 Side by side is Kronecker",
- "description": "M ⊗ N and N ⊗ M as matrices: the Kronecker product, left wire first (Thm 5.53).",
+ "description": "M ⊗ N and N ⊗ M as matrices: the Kronecker product, with the left wire first (Thm 5.53).",
  "summary": {
   "circuits": 0,
   "diagrams": 4,
@@ -12,7 +12,7 @@
  "documents": [
   {
    "kind": "diagram",
-   "id": "doc-249",
+   "id": "doc-1",
    "data": {
     "name": "M",
     "tensorOrder": "big-endian",
@@ -21,7 +21,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-655",
+      "id": "node-1",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -32,7 +32,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-656",
+      "id": "node-2",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -66,10 +66,10 @@
     ],
     "wires": [
      {
-      "id": "wire-362",
-      "fromNodeId": "node-655",
+      "id": "wire-1",
+      "fromNodeId": "node-1",
       "fromPort": 0,
-      "toNodeId": "node-656",
+      "toNodeId": "node-2",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -78,7 +78,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-250",
+   "id": "doc-2",
    "data": {
     "name": "N",
     "tensorOrder": "big-endian",
@@ -87,7 +87,7 @@
     "ownerProof": null,
     "nodes": [
      {
-      "id": "node-657",
+      "id": "node-3",
       "typeKey": "identity",
       "x": 200,
       "y": 320,
@@ -98,7 +98,7 @@
       "portXOffsets": null
      },
      {
-      "id": "node-658",
+      "id": "node-4",
       "typeKey": "morphism",
       "x": 200,
       "y": 220,
@@ -132,10 +132,10 @@
     ],
     "wires": [
      {
-      "id": "wire-363",
-      "fromNodeId": "node-657",
+      "id": "wire-2",
+      "fromNodeId": "node-3",
       "fromPort": 0,
-      "toNodeId": "node-658",
+      "toNodeId": "node-4",
       "toPort": 0,
       "wireType": "qubit"
      }
@@ -144,7 +144,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-251",
+   "id": "doc-3",
    "data": {
     "name": "M ⊗ N",
     "tensorOrder": "big-endian",
@@ -157,7 +157,7 @@
   },
   {
    "kind": "diagram",
-   "id": "doc-252",
+   "id": "doc-4",
    "data": {
     "name": "N ⊗ M",
     "tensorOrder": "big-endian",
@@ -188,7 +188,7 @@
       "type": "leaf",
       "editorType": "Diagram Editor",
       "state": {
-       "docId": "doc-249",
+       "docId": "doc-1",
        "orientation": "pqp",
        "view": {
         "fitted": true
@@ -199,7 +199,7 @@
       "type": "leaf",
       "editorType": "Numbers Editor",
       "state": {
-       "docId": "doc-249"
+       "docId": "doc-1"
       }
      }
     ]
@@ -208,11 +208,11 @@
  },
  "exercise": {
   "id": "pqp05-ex03",
-  "chapter": 5,
+  "chapter": "5",
   "number": "5.3",
   "title": "Side by side is Kronecker",
   "level": 1,
-  "statement": "PQP Theorem 5.53: the matrix of f ⊗ g is the **Kronecker product** of their matrices, equation (5.32): each entry of f, the left-hand box, multiplies a whole copy of g’s matrix.\n\n- (a) In **M ⊗ N**, put M on the left and N on the right (copy them from their diagrams). In **N ⊗ M**, the other way round.\n- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix? Answer below.\n- (c) A state and an effect side by side make a process: what is the matrix of $|0\\rangle \\otimes \\langle 1|$? Answer below. *Adapted from PQP Exercise 5.54.*",
+  "statement": "PQP Theorem 5.53 says that the matrix of f ⊗ g is the **Kronecker product** of their matrices, equation (5.32). Each entry of f, the left-hand box, multiplies a whole copy of g’s matrix.\n\n- (a) In **M ⊗ N**, put M on the left and N on the right (copy them from their diagrams). In **N ⊗ M**, put them the other way round.\n- (b) In the Numbers Editor, find M’s entries as the blocks of M ⊗ N’s matrix. Are M ⊗ N and N ⊗ M the same matrix? Answer the question below.\n- (c) A state and an effect side by side make a process. What is the matrix of $|0\\rangle \\otimes \\langle 1|$? Answer the question below. *Adapted from PQP Exercise 5.54.*",
   "done": "Both diagrams are the Kronecker products, in their orders.",
   "book": "textbook/ch05.html#ex-5-3",
   "checks": [
