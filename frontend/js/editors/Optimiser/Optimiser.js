@@ -10,6 +10,11 @@
  * simplification did, and whether the new circuit is the same map as the old
  * (up to a global phase, which it drops). "Open as a new circuit" makes it a
  * circuit of the workbook, beside the original.
+ *
+ * For a one-qubit Clifford+T circuit it also runs exact synthesis (PQS
+ * §11.1.1, Algorithm 5; js/core/ExactSynthesis.js): the matrix over 𝔻[ω] as
+ * (1/δᵏ)·(a matrix over ℤ[ω]), each H·Tˡ that lowers the least denominator
+ * exponent, and the circuit that comes out, with its T-count.
  */
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
@@ -17,8 +22,11 @@ import CircuitDocument from '../CircuitEditor/CircuitDocument.js';
 import { optimise, gatesToColumns } from '../../core/ZXOptimise.js';
 import { circuitTensor } from '../../core/CircuitGates.js';
 import Tensor from '../../core/Tensor.js';
+import { matrixOf, synthesise as exactSynthesis, overDelta, zText } from '../../core/ExactSynthesis.js';
 
-const MAX_CHECK = 8;          // the two circuits are compared as matrices up to 8 qubits
+const MAX_CHECK = 8;
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup = k => (k === 1 ? '' : String(k).split('').map(d => SUP[d]).join(''));          // the two circuits are compared as matrices up to 8 qubits
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -132,15 +140,47 @@ export default class Optimiser {
     btn.addEventListener('click', () => this._open(columns));
     const actions = el('div', 'optimiser-actions'); actions.appendChild(btn);
     this.bodyEl.appendChild(actions);
+    if (n === 1) this._exact(circ, res);
+  }
+
+  /** Exact synthesis of a one-qubit Clifford+T circuit (PQS §11.1.1, Algorithm 5). */
+  _exact(circ, res) {
+    this._section('Exact synthesis', 'PQS §11.1.1, Algorithm 5 · one qubit, entries in 𝔻[ω], ω = e^(iπ/4), δ = 1 + ω');
+    const m = matrixOf(circ);
+    if (m.why) { this._note(`Not over 𝔻[ω]: ${m.why}.`); return; }
+    const r = exactSynthesis(m.U);
+    if (r.why) { this._note(r.why); return; }
+    const { k, M } = overDelta(m.U), cells = M.map(row => row.map(zText));
+    const w = Math.max(...cells.flat().map(c => c.length));
+    const pad = c => c.padEnd(w);
+    const pre = k ? `1/δ${sup(k)} · ` : '';
+    const lines = [`U = ${pre}( ${pad(cells[0][0])}   ${pad(cells[0][1])} )`, `${' '.repeat(4 + pre.length)}( ${pad(cells[1][0])}   ${pad(cells[1][1])} )`];
+    lines.push('', `first column: least denominator exponent ${r.start}`);
+    for (const s of r.steps) lines.push(`  H·T${s.l ? sup(s.l) : '⁰'}  →  lde ${s.lde}`);
+    if (r.flip) lines.push('  X: the first column is now ωʲ|0⟩');
+    if (r.fix) lines.push(`  T${sup(r.fix)}: the second column’s phase evened up`);
+    lines.push(`so G_s ⋯ G_1 U = ω${r.phase ? sup(r.phase) : '⁰'} I, and U is G_1† ⋯ G_s† up to a global phase:`);
+    const label = { Sdg: 'S†', Tdg: 'T†' };
+    lines.push(`  ${r.gates.length ? r.gates.map(g => label[g.gate] || g.gate).join(' ') : '(no gates)'}   —   T-count ${r.tCount}`);
+    this.bodyEl.appendChild(el('div', 'optimiser-formulas', lines.join('\n')));
+    const columns = r.gates.map(g => [g]);
+    const A = circuitTensor({ ...circ, inputs: ['open'], outputs: ['open'] }), B = circuitTensor({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns });
+    const same = A && B && Tensor.equalUpToPhase(A, B, 1e-9).equal;
+    this.bodyEl.appendChild(el('div', same ? 'optimiser-badge' : 'optimiser-badge bad',
+      same ? `the same map, up to a global phase · T-count ${r.tCount} (the ZX route above: ${res.after.t})` : 'NOT the same map — please report this circuit'));
+    const btn = el('button', 'optimiser-btn', 'Open the synthesised circuit');
+    btn.title = 'Add the circuit Algorithm 5 gives to the workbook and open it in a Circuit Editor';
+    btn.addEventListener('click', () => this._open(columns, 'synthesised'));
+    const actions = el('div', 'optimiser-actions'); actions.appendChild(btn); this.bodyEl.appendChild(actions);
   }
 
   _note(text) { this.bodyEl.appendChild(el('div', 'optimiser-note', text)); }
   _section(title, sub) { const s = el('div', 'optimiser-section'); s.append(el('span', '', title), el('span', 'optimiser-dim', sub)); this.bodyEl.appendChild(s); }
 
   /** The optimised circuit as a document of the workbook, opened beside this panel. */
-  _open(columns) {
+  _open(columns, what = 'optimised') {
     const src = this.doc, n = src.nQubits;
-    const c = DocumentStore.add(CircuitDocument.fresh(`${src.name} · optimised`, n));
+    const c = DocumentStore.add(CircuitDocument.fresh(`${src.name} · ${what}`, n));
     c.tensorOrder = src.tensorOrder;
     c._edit(() => { c.columns = columns; });
     (src.inputs || []).forEach((s, q) => c.setInput(q, s));

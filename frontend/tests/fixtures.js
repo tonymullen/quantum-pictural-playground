@@ -62,6 +62,8 @@ import { densityOf, choiOf } from '../js/core/DensityMatrix.js';
 import { rank as matRank } from '../js/core/LinAlg.js';
 import { WORKSPACES, workspaceSpec, currentDocs, applyWorkspace, specHas } from '../js/layout/Workspaces.js';
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
+import * as ExactSyn from '../js/core/ExactSynthesis.js';
+import * as Nest from '../js/core/SpiderNest.js';
 
 const out = document.getElementById('out');
 let passed = 0, failed = 0;
@@ -4633,6 +4635,65 @@ log('\n=== HYPBY: A hypothesis that follows from another by a cited result ===')
     assert(/from H1 \(and H2, which follows from it\)/.test(msg), 'The summary names only what is supposed: ' + msg);
   }
   DocumentStore.clear();
+}
+
+log('\n=== M1u: Clifford+T — exact synthesis over 𝔻[ω], spider nests and Reed–Muller decoding (PQS §11.1–11.3) ===');
+{
+  // Example 11.1.4: lde 3, the ℤ[ω] matrix PQS prints, H·T then H·T³, an X and T³
+  const Zw = (a, b, c, d) => [BigInt(a), BigInt(b), BigInt(c), BigInt(d)], half = z => ({ z, m: 1 });
+  const U = [[half(Zw(1, 0, 0, -1)), half(Zw(-1, 1, 0, 0))], [half(Zw(0, 0, -1, 1)), half(Zw(-1, 0, 0, 1))]];
+  const { k, M } = ExactSyn.overDelta(U);
+  assert(k === 3 && M.flat().map(ExactSyn.zText).join(' | ') === '2 + 3ω + 2ω² | −1 − ω + ω³ | −ω − ω² − ω³ | −2 − 3ω − 2ω²',
+    'Example 11.1.4: U = (1/δ³)·(2 + 3ω + 2ω², −1 − ω + ω³; −ω − ω² − ω³, −2 − 3ω − 2ω²)');
+  const r = ExactSyn.synthesise(U);
+  assert(r.steps.map(s => `${s.l}:${s.lde}`).join() === '1:2,3:0' && r.flip && r.fix === 3, '…Algorithm 5: H·T lowers the lde to 2, H·T³ to 0, then X and T³ (as PQS does it)');
+  // random one-qubit Clifford+T circuits: synthesised again, the same map up to a phase, and the lde always falls
+  let seed = 3; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % n; };
+  const G = ['H', 'T', 'S', 'X', 'Y', 'Z', 'Sdg', 'Tdg', 'P', 'XP'];
+  const one = cols => ({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: cols.map(c => [c]) });
+  let same = 0, falls = 0, all = 0;
+  for (let t = 0; t < 120; t++) {
+    const cols = [];
+    for (let i = 0; i < 1 + rnd(30); i++) { const g = G[rnd(G.length)]; cols.push(g === 'P' || g === 'XP' ? { gate: g, param: `${rnd(8)}π/4` } : { gate: g }); }
+    const m = ExactSyn.matrixOf(one(cols)), s = ExactSyn.synthesise(m.U);
+    all++;
+    if (!s.why && Tensor.equalUpToPhase(circuitTensor(one(cols)), circuitTensor(one(s.gates)), 1e-9).equal) same++;
+    let kk = s.start; if (s.steps.every(st => { const ok = st.lde < kk; kk = st.lde; return ok; })) falls++;
+  }
+  assert(same === all && falls === all, `120 random one-qubit Clifford+T circuits: Algorithm 5 gives the same map every time, and each H·Tˡ lowers the lde (${same}/${all})`);
+  const ht = [], gates = c => ExactSyn.synthesise(ExactSyn.matrixOf(one(c)).U);
+  for (let i = 0; i < 5; i++) ht.push({ gate: 'H' }, { gate: 'T' });
+  assert(gates(ht).tCount === 5 && ExactSyn.matrixOf(one([{ gate: 'P', param: 'π/8' }])).why, '(HT)⁵ comes back with five T gates; Z(π/8) is not over 𝔻[ω]');
+
+  // spider nests: (11.9), all + gadgets (Exercise 11.7), the 16 gadgets of (11.18)
+  const pc = m => m.toString(2).replace(/0/g, '').length;
+  const nest = (n, keep, c) => new Map([...Array((1 << n) - 1).keys()].map(i => i + 1).filter(keep).map(m => [m, c(m)]));
+  assert(Nest.stronglyThreeEven(nest(4, () => true, m => (pc(m) % 2 ? 1 : 7)), 4).ok, '(11.9): the 15 four-qubit gadgets, odd ones π/4 and even ones −π/4, are strongly 3-even: the identity');
+  assert(Nest.stronglyThreeEven(nest(5, () => true, () => 1), 5).ok && Nest.stronglyThreeEven(nest(5, m => m & 1, () => 1), 5).ok,
+    'all 31 five-qubit gadgets at +π/4 (Exercise 11.7), and the 16 that touch the first qubit (11.18), are the identity');
+  const f15 = Nest.indicatorANF([...nest(4, () => true, () => 1).keys()], 4), f16 = Nest.indicatorANF([...nest(5, m => m & 1, () => 1).keys()], 5);
+  assert(f15.degree === 0 && f16.degree === 1 && f16.monomials.join() === '1', '…their indicator polynomials are 1 (degree 0) and y₀ (degree 1), at most n − 4 (§11.2.3)');
+  assert(!Nest.threeEven([1, 2, 3], 2).ok && Nest.threeEven([], 3).ok, 'three gadgets on two qubits are not 3-even');
+  // dense random gadget sets on 4–5 qubits: 3-even exactly when the degree is at most n − 4 (Thm 11.2.10); decoding
+  // never adds T gates, and the circuit it builds is the same map
+  const I = n => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => +(i === j)));
+  let agree = 0, ok = 0, fewer = 0, tries = 0;
+  for (let t = 0; t < 60; t++) {
+    const n = 4 + rnd(2), N = 1 << n, kk = 4 + rnd(N - 5), pool = [...Array(N - 1).keys()].map(i => i + 1);
+    for (let i = pool.length - 1; i > 0; i--) { const j = rnd(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const counts = new Map(pool.slice(0, kk).map(m => [m, 1 + rnd(7)]));
+    const cols = [];
+    for (const [m, c] of counts) for (let rep = 0; rep < c; rep++) cols.push(...Nest.reduce(new Map([[m, 1]]), [m], I(n), Array(n).fill(0), n).columns);
+    const circ = { nQubits: n, inputs: Array(n).fill('open'), outputs: Array(n).fill('open'), columns: cols };
+    const a = booleanOf(circ), g = Nest.gadgetsOf(a.phase.terms);
+    tries++;
+    if (Nest.threeEven(g.odd, n).ok === (!g.odd.length || Nest.indicatorANF(g.odd, n).degree <= n - 4)) agree++;
+    const dec = Nest.decode(g.odd, n), red = Nest.reduce(g.counts, dec.masks, a.affine.A, a.affine.b, n);
+    if (!red.why && red.tCount <= g.odd.length && Tensor.equalUpToPhase(circuitTensor(circ), circuitTensor({ ...circ, columns: red.columns }), 1e-9).equal) ok++;
+    if (!red.why && red.tCount < g.odd.length) fewer++;
+  }
+  assert(agree === tries, `60 random π/4 gadget sets: 3-even exactly when the indicator polynomial has degree ≤ n − 4 (${agree}/${tries})`);
+  assert(ok === tries && fewer > 10, `…and Reed–Muller decoding builds the same map with no more T gates every time, fewer in ${fewer}`);
 }
 
 // === Summary ===

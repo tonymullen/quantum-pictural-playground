@@ -16,7 +16,7 @@
  *       already passes can insist on them). A measured circuit can be checked
  *       against its outcome distribution: `equals` ½|00⟩ + ½|11⟩ (as in Ch. 12).
  *       For a circuit, `only` (gate ids, e.g. ['ctrl', 'X']), `maxGates` and
- *       `adjacent` (two-qubit gates on neighbouring wires) say what it may be
+ *       `adjacent` (two-qubit gates on neighbouring wires), `maxT` say what it may be
  *       built from (PQS ch. 4: CNOT circuits, on a line). upToPhase: true
  *       also accepts it times a global phase e^{iα} (PQS ch. 6).
  *   { kind: 'formula', doc, tensor?, orderMatters?, label }
@@ -82,6 +82,7 @@ import { checkStep, diagramSymbols } from './ProofCheck.js';
 import { samePictureStep as samePicture } from '../editors/EquationEditor/ProofDocument.js';
 import { evaluateDiagram } from './ProcessDirac.js';
 import Tensor from './Tensor.js';
+import Phase from './Phase.js';
 import C from './Complex.js';
 import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
 import { gflow, angleProblem, patternTensor } from './Pattern.js';
@@ -157,11 +158,12 @@ function gatesMatch(doc, spec) {
  *   maxControls  no gate has more controls than this (e.g. 2: Toffolis, but no bigger, PQS §10.4)
  *   maxToffolis  at most this many gates with two or more controls (PQS §10.3: an AND costs a Toffoli)
  *   controlledGates  the gates a control may act on (e.g. ['X']: CNOTs, but no controlled H)
+ *   maxT      at most this many T gates: T, T†, and Z(θ) or X(θ) with θ an odd multiple of π/4 (PQS ch. 11)
  * @returns {string|null} what is wrong, or null
  */
 const GATE_NAME = { ctrl: 'a control', actrl: 'an anti-control', swap: 'a swap', measure: 'a measurement' };
 function circuitRule(doc, c) {
-  if (doc.kind !== 'circuit' || !(c.only || c.maxGates || c.adjacent || c.maxControls != null || c.maxToffolis != null || c.controlledGates)) return null;
+  if (doc.kind !== 'circuit' || !(c.only || c.maxGates || c.adjacent || c.maxControls != null || c.maxToffolis != null || c.controlledGates || c.maxT != null)) return null;
   const cells = doc.columns.flatMap(col => col.map((cell, q) => cell && { ...cell, q })).filter(Boolean);
   if (c.only) {
     const bad = cells.find(x => !c.only.includes(x.gate));
@@ -186,6 +188,11 @@ function circuitRule(doc, c) {
       if (k >= 2) toffolis += Math.max(1, col.filter(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl').length - (col.filter(x => x && x.gate === 'swap').length === 2 ? 1 : 0));
     }
     if (c.maxToffolis != null && toffolis > c.maxToffolis) return `it has ${toffolis} gates with two or more controls, and this can be done with ${c.maxToffolis}`;
+  }
+  if (c.maxT != null) {
+    const odd = x => { const p = Phase.parse(x.param ?? ''); return p && Number.isInteger((4 * p.num) / p.den) && ((4 * p.num) / p.den) % 2 !== 0; };
+    const t = cells.filter(x => x.gate === 'T' || x.gate === 'Tdg' || ((x.gate === 'P' || x.gate === 'XP') && odd(x))).length;
+    if (t > c.maxT) return `it has ${t} T gate${t === 1 ? '' : 's'}, and this can be done with ${c.maxT}`;
   }
   if (c.adjacent) {
     for (const [t, col] of doc.columns.entries()) {

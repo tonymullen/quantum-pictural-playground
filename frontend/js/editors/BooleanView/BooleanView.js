@@ -13,6 +13,11 @@
  *     phase-free state it makes as a subspace S of 𝔽₂ⁿ: a basis of S (the Z-X
  *     normal form), its elements, and a basis of S⊥ as parity checks (the X-Z
  *     normal form), with a button that draws the Z-X normal form (PQS §4.3)
+ *   · when every phase is a multiple of π/4, the gadgets as PQS §11.2–11.3 reads
+ *     them (js/core/SpiderNest.js): the T-count as written, whether they are
+ *     3-even (a Clifford: a spider nest) or strongly 3-even (the identity), the
+ *     indicator polynomial and its degree, and Reed–Muller decoding: the fewest
+ *     π/4 gadgets equal to these up to a Clifford, with a button that builds it
  * Any other gate (H, a rotation, a measurement) is named, and nothing is shown.
  */
 import DocumentStore from '../DocumentStore.js';
@@ -23,6 +28,7 @@ import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import DiagramNode, { NODE_TYPES } from '../DiagramEditor/DiagramNode.js';
 import DiagramWire from '../DiagramEditor/DiagramWire.js';
 import Phase from '../../core/Phase.js';
+import { gadgetsOf, threeEven, stronglyThreeEven, indicatorANF, decode, reduce, MAX_DECODE } from '../../core/SpiderNest.js';
 
 const MAX_TABLE = 6;          // truth tables are written out up to 6 qubits (64 rows)
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
@@ -199,6 +205,9 @@ export default class BooleanView {
       }
     }
 
+    // π/4 gadgets as spider nests (PQS §11.2–11.3)
+    if (a.affine && a.phase && !a.symbolic) this._spiderNests(a, n, xs, circ === this.doc);
+
     // a classical oracle |x, y⟩ ↦ |x, y ⊕ f(x)⟩ (PQS Def. 10.3.2), when f is not affine (an affine one has its parity matrix above)
     const orc = !a.affine && !hasPhase ? oracleOf(a.table, n) : null;
     if (orc) {
@@ -271,6 +280,44 @@ export default class BooleanView {
   }
 
   /** A new circuit of CNOTs (and X gates) with this parity matrix, opened beside this panel. */
+  /** The phase polynomial's π/4 gadgets: 3-even, strongly 3-even, the indicator polynomial, Reed–Muller decoding. */
+  _spiderNests(a, n, xs, whole) {
+    const g = gadgetsOf(a.phase.terms);
+    if (!g || !g.odd.length) return;
+    this._section('π/4 gadgets and spider nests', 'PQS §11.2–11.3 · one π/4 phase gadget per parity with an odd multiple of π/4: each costs a T');
+    const k = g.odd.length, lines = [];
+    lines.push(`${k} gadget${k === 1 ? '' : 's'}, so a T-count of ${k} as written: ${g.odd.map(m => parityText(m, xs)).join(',  ')}`);
+    const te = threeEven(g.odd, n), ste = stronglyThreeEven(g.counts, n);
+    if (ste.ok) lines.push('strongly 3-even (each gadget counted as often as π/4 goes into its phase): the phases are the identity (Prop. 11.2.3)');
+    else if (te.ok) lines.push('3-even: together the gadgets are a Clifford — a spider nest (Cor. 11.2.4, Thm 11.2.10)');
+    else {
+      const w = te.where.map(i => xs[i]), why = w.length === 1 ? `${w[0]} is in an odd number of them` : `an odd number of them contain all of ${w.join(', ')}`;
+      lines.push(`not 3-even (${why}), so not a Clifford (Thm 11.2.10)`);
+    }
+    const f = indicatorANF(g.odd, n), y = q => `y${sub(q)}`;
+    const mono = m => (m ? [...Array(n).keys()].filter(q => (m >> q) & 1).map(y).join('') : '1');
+    lines.push(`indicator polynomial f(y) = ${f.monomials.length ? f.monomials.map(mono).join(' ⊕ ') : '0'}${f.degree >= 0 ? `   (degree ${f.degree}; a spider nest has degree at most n − 4 = ${n - 4}, Lemma 11.2.9)` : ''}`);
+    this.bodyEl.appendChild(el('div', 'boolean-formulas', lines.join('\n')));
+    if (n < 4) { this._note('No spider nest fits on fewer than four qubits, so up to a Clifford these gadgets cannot be fewer (§11.3.1).'); return; }
+    const dec = decode(g.odd, n);
+    if (!dec) { this._note(`Reed–Muller decoding is tried exhaustively up to ${MAX_DECODE} qubits.`); return; }
+    if (dec.weight >= k) { this._note(`Reed–Muller decoding (§11.3.1): no degree-${n - 4} polynomial g makes f ⊕ g smaller, so ${k} is the fewest π/4 gadgets, up to a Clifford.`); return; }
+    this._note(`Reed–Muller decoding (§11.3.1): adding the spider nest g that is closest to f leaves f ⊕ g, ${dec.weight} gadget${dec.weight === 1 ? '' : 's'} instead of ${k}: ${dec.masks.map(m => parityText(m, xs)).join(',  ')}. The rest is a Clifford.`);
+    if (!whole) { this._note('Select the whole circuit to build it.'); return; }
+    const btn = el('button', 'boolean-btn', `Build it with ${dec.weight} T gate${dec.weight === 1 ? '' : 's'}`);
+    btn.title = 'A new circuit: the gadgets of f ⊕ g (each a CNOT ladder and a T), the diagonal Clifford that makes up the difference (S gates and CZs), and the parity matrix — the same map up to a global phase';
+    btn.addEventListener('click', () => {
+      const r = reduce(g.counts, dec.masks, a.affine.A, a.affine.b, n);
+      if (r.why) { this._note(r.why); return; }
+      const c = DocumentStore.add(CircuitDocument.fresh(`${this.doc.name} · ${dec.weight} T gates`, n));
+      c.tensorOrder = this.doc.tensorOrder;
+      c._edit(() => { c.columns = r.columns; });
+      c._undoStack = [];
+      window.dispatchEvent(new CustomEvent('qpp:open-view', { detail: { type: 'Circuit Editor', docId: c.id, owner: this } }));
+    });
+    const row = el('div', 'boolean-actions'); row.append(btn); this.bodyEl.appendChild(row);
+  }
+
   _synthesise(A, b) {
     const s = synthesise(A, b);
     if (s.why) { this._note(s.why); return; }
