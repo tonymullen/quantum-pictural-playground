@@ -49,7 +49,7 @@ import { parseScalarLabel } from '../js/core/ScalarLabel.js';
 import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
 import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
-import { gradeExercise, patternsInLayout, codesInLayout } from '../js/core/ExerciseGrader.js';
+import { gradeExercise, patternsInLayout, codesInLayout, namesUsedBy } from '../js/core/ExerciseGrader.js';
 import { niceReal, niceComplex, niceMatrix, nicePhase, phaseDegrees } from '../js/core/NiceNumbers.js';
 import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
 import { foldRegion, unfoldBox, unfoldAll, isFolded } from '../js/editors/DiagramEditor/Fold.js';
@@ -5023,6 +5023,36 @@ log('\n=== M1y: controlled gates as H-boxes in a circuit’s diagram, and the Fo
     assert(f.ok && leaves === 4 && b && b.ok && Tensor.equal(start, evaluateDiagram(diagramToIR(d)).tensor, 1e-9),
       'A CCZ circuit’s diagram: its H-box becomes three π/4 spiders and four ±π/4 gadgets, and goes back to one H-box (PQS (10.6), Thm 10.2.2)');
   }
+}
+
+log('\n=== M1z: fixes from the review of PR #11 ===');
+{
+  const pat = { kind: 'pattern', unitary: 'Target', label: 'p' };
+  assert(namesUsedBy([pat]).has('Target') && renameInChecks([pat], 'Target', 'Goal')[0].unitary === 'Goal',
+    'A pattern check’s target circuit (unitary) blocks a rename in the workbook, and follows a rename in a draft (keeping its label, where it used to crash)');
+  const mk = cols => { const c = DocumentStore.add(new CircuitDocument('Adj', 4)); c._edit(() => { c.columns = cols.map(col => { const a = Array(4).fill(null); for (const [q, g] of col) a[q] = { gate: g }; return a; }); }); return c; };
+  DocumentStore.clear();
+  mk([[[0, 'X'], [2, 'X']], [[0, 'ctrl'], [1, 'X']]]);
+  const adj = () => gradeExercise([{ kind: 'diagram', doc: 'Adj', sameAs: 'Adj', adjacent: true, label: 'a' }], { store: DocumentStore, formulas: [], answers: {} }).results[0];
+  assert(adj().ok, 'adjacent: X on q0 and X on q2 in one step are two one-qubit gates, not a gate on far-apart wires');
+  DocumentStore.clear();
+  mk([[[0, 'ctrl'], [2, 'X']]]);
+  assert(/not next to each other/.test(adj().detail || ''), '…while a CNOT from q0 to q2 still is');
+  DocumentStore.clear();
+  const cl = new CircuitDocument('lc', 2);
+  cl._edit(() => { cl.columns = [[{ gate: 'XP', param: '-π/2' }, { gate: 'P', param: 'π/2' }], [{ gate: 'P', param: 'π' }, { gate: 'XP', param: '3π/2' }]]; });
+  const tb = Stab.tableauOf(cl), ref = new CircuitDocument('ref', 2);
+  ref._edit(() => { ref.columns = [[{ gate: 'H' }, { gate: 'S' }], [{ gate: 'Sdg' }, { gate: 'H' }], [{ gate: 'H' }, { gate: 'Sdg' }], [{ gate: 'Z' }, { gate: 'H' }]]; });
+  const tr = Stab.tableauOf(ref);
+  assert(!tb.why && JSON.stringify([tb.X, tb.Z]) === JSON.stringify([tr.X, tr.Z]) && Stab.tableauOf({ ...cl.toJSON(), columns: [[{ gate: 'P', param: 'π/4' }, null]] }).why,
+    'Stabiliser View: Z(kπ/2) and X(kπ/2) are Clifford, with the tableau of the S and H gates they are; Z(π/4) is still not');
+  const v = l => parseScalarLabel(l), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-12;
+  assert(near(v('1/2√2'), [1 / (2 * Math.SQRT2), 0]) && near(v('1/2i'), [0, 0.5]) && near(v('1/2 e^(iπ/4)'), [0.5 * Math.SQRT1_2, 0.5 * Math.SQRT1_2]),
+    'Number labels: 1/2√2 is 1/(2√2), as older versions wrote it, but 1/2i is still i/2 and 1/2 e^(iπ/4) still e^(iπ/4)/2');
+  const tall = new CircuitDocument('tall', 3);
+  tall._edit(() => { tall.columns = [[{ gate: 'ctrl' }, { gate: 'ctrl' }, { gate: 'X' }], [{ gate: 'measure' }, null, null], [{ gate: 'X' }, null, null]]; });
+  tall.controlStyle = 'hbox';
+  assert(circuitToIR(tall).diagnostics.some(d => /^Step 3:/.test(d.message || d.text || String(d))), 'After a tall H-box step, a message still names the circuit’s own step (3, not 4)');
 }
 
 // === Summary ===

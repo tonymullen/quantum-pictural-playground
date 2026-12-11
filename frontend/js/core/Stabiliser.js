@@ -30,6 +30,7 @@
 import { analyzeColumn, MEASURE, circuitTensor } from './CircuitGates.js';
 import Tensor from './Tensor.js';
 import C from './Complex.js';
+import Phase from './Phase.js';
 
 /* ---------------- Paulis ---------------- */
 
@@ -186,7 +187,17 @@ function conj(P, g) {
 /** The circuit's Clifford gates in time order, or why it is not Clifford. */
 export function cliffordGates(circ) {
   const out = [];
-  const one = (q, gate) => {
+  // Z(θ) = diag(1, e^{iθ}) is exactly S^k when θ = kπ/2, and X(θ) = H Z(θ) H
+  const quarters = cell => { const p = Phase.parse(cell.param ?? ''); if (!p) return null; const k = (2 * p.num) / p.den; return Number.isInteger(k) ? ((k % 4) + 4) % 4 : null; };
+  const one = (q, gate, cell) => {
+    if (gate === 'P' || gate === 'XP') {
+      const k = quarters(cell);
+      if (k === null) return false;
+      if (gate === 'XP') out.push({ g: 'H', q });
+      for (let i = 0; i < k; i++) out.push({ g: 'S', q });
+      if (gate === 'XP') out.push({ g: 'H', q });
+      return true;
+    }
     switch (gate) {
       case 'H': case 'S': case 'X': case 'Z': out.push({ g: gate, q }); return true;
       case 'Sdg': out.push({ g: 'S', q }, { g: 'S', q }, { g: 'S', q }); return true;
@@ -204,7 +215,7 @@ export function cliffordGates(circ) {
     }
     for (const { q, cell } of a.targets) {
       const c = a.controls;
-      if (!c.length) { if (!one(q, cell.gate)) return { why: `step ${t + 1} has ${cell.gate === 'P' || cell.gate === 'XP' || cell.gate === 'RY' ? `${cell.gate === 'P' ? 'Z' : cell.gate === 'XP' ? 'X' : 'Ry'}(${cell.param})` : cell.gate} on qubit ${q}, which is not a Clifford gate` }; continue; }
+      if (!c.length) { if (!one(q, cell.gate, cell)) return { why: `step ${t + 1} has ${cell.gate === 'P' || cell.gate === 'XP' || cell.gate === 'RY' ? `${cell.gate === 'P' ? 'Z' : cell.gate === 'XP' ? 'X' : 'Ry'}(${cell.param})` : cell.gate} on qubit ${q}, which is not a Clifford gate` }; continue; }
       if (c.length === 1 && cell.gate === 'X') out.push({ g: 'CNOT', c: c[0].q, t: q });
       else if (c.length === 1 && cell.gate === 'Z') out.push({ g: 'CZ', a: c[0].q, b: q });
       else if (c.length === 1 && cell.gate === 'Y') out.push({ g: 'S', q }, { g: 'S', q }, { g: 'S', q }, { g: 'CNOT', c: c[0].q, t: q }, { g: 'S', q });

@@ -160,7 +160,7 @@ function proportional(A, B) {
 export function namesUsedBy(checks) {
   const out = new Set();
   for (const c of checks || []) {
-    for (const k of ['doc', 'proof', 'last', 'sameAs']) if (typeof c[k] === 'string') out.add(c[k]);
+    for (const k of ['doc', 'proof', 'last', 'sameAs', 'unitary']) if (typeof c[k] === 'string') out.add(c[k]);
     for (const n of c.exclude || []) out.add(n);
   }
   return out;
@@ -221,6 +221,8 @@ function circuitRule(doc, c) {
   }
   if (c.adjacent) {
     for (const [t, col] of doc.columns.entries()) {
+      // a step with no control and no swap is one-qubit gates side by side: each on its own wire, nothing to join
+      if (!col.some(x => x && (x.gate === 'ctrl' || x.gate === 'actrl' || x.gate === 'swap'))) continue;
       const qs = col.map((x, q) => (x ? q : -1)).filter(q => q >= 0);
       if (qs.length > 1 && Math.max(...qs) - Math.min(...qs) > qs.length - 1) return `step ${t + 1} acts on wires that are not next to each other`;
       if (qs.length > 2) return `step ${t + 1} acts on more than two wires`;

@@ -99,12 +99,12 @@ export default function circuitToIR(circ) {
     step = ci;
     const t = ci + 1 + shift;
     const { controls: allControls, targets, swaps, measures, diagnostics } = analyzeColumn(col);
-    for (const d of diagnostics) g.addDiagnostic('warning', `Step ${t}: ${d}`);
+    for (const d of diagnostics) g.addDiagnostic('warning', `Step ${ci + 1}: ${d}`);
     const classical = classicalBefore[ci];
     // Strict typing: on a classical wire only controls are allowed
     const onClassical = [...targets.map(x => x.q), ...swaps, ...measures].filter(q => classical.has(q));
     if (onClassical.length) {
-      g.addDiagnostic('error', `Step ${t}: qubit ${onClassical[0]} was measured earlier, so its wire is classical — `
+      g.addDiagnostic('error', `Step ${ci + 1}: qubit ${onClassical[0]} was measured earlier, so its wire is classical — `
         + 'only a control (•/∘) can go on it');
       return;
     }

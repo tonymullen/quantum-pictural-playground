@@ -81,13 +81,13 @@ export function newCheck(kind, docs) {
 }
 
 /** Does a check still have the label it was given automatically (so it can follow its fields)? */
-export const hasDefaultLabel = (c, before) => !c.label || c.label === CHECK_KINDS[c.kind].label(before || c);
+export const hasDefaultLabel = (c, before) => !c.label || (!!CHECK_KINDS[c.kind] && c.label === CHECK_KINDS[c.kind].label(before || c));   // kinds the authoring tool does not make (pattern, code, …) keep their label
 
 /** The checks, with a document renamed from `from` to `to` wherever they name it. */
 export function renameInChecks(checks, from, to) {
   return (checks || []).map(c => {
     const out = { ...c };
-    for (const k of ['doc', 'proof', 'last', 'of', 'notEqual', 'sameAs']) if (out[k] === from) out[k] = to;
+    for (const k of ['doc', 'proof', 'last', 'of', 'notEqual', 'sameAs', 'unitary']) if (out[k] === from) out[k] = to;
     if (out.kronOf) out.kronOf = out.kronOf.map(n => (n === from ? to : n));
     if (out.exclude) out.exclude = out.exclude.map(n => (n === from ? to : n));
     if (hasDefaultLabel(c)) out.label = CHECK_KINDS[c.kind] ? CHECK_KINDS[c.kind].label(out) : out.label;

@@ -12,8 +12,8 @@
  *
  * Grammar (whitespace ignored; · × * and juxtaposition multiply):
  *   expr   := term (('+' | '-') term)*
- *   term   := factor (('*' | '/') factor)*
- *   factor := unary (implicit unary)*     juxtaposition binds tighter than '/': 1/2√2 = 1/(2√2)
+ *   term   := unary (('*' | '/' | implicit) unary)*
+ *             except that a root straight after a divisor joins it: 1/2√2 = 1/(2√2), but 1/2i = i/2
  *   unary  := '-' unary | '+' unary | power
  *   power  := atom ('^' unary)?
  *   atom   := number | 'i' | 'π' | 'e' | '√' atom | '(' expr ')' | '{' expr '}'
@@ -37,17 +37,18 @@ export function parseScalarLabel(label) {
     return v;
   };
   const startsAtom = ch => ch !== undefined && /[0-9.iπe√({]/.test(ch);
-  const factor = () => {
-    let v = unary();
-    while (startsAtom(peek())) v = C.mul(v, power());          // 2i, 2π, 2√2, (…)(…)
-    return v;
-  };
   const term = () => {
-    let v = factor();
+    let v = unary();
     for (;;) {
       const ch = peek();
-      if (ch === '*') { i++; v = C.mul(v, factor()); }
-      else if (ch === '/') { i++; const w = factor(); if (C.isZero(w)) fail(); v = C.div(v, w); }
+      if (ch === '*') { i++; v = C.mul(v, unary()); }
+      else if (ch === '/') {
+        // a root right after the divisor belongs to it: 1/2√2 is 1/(2√2), as older versions wrote it.
+        // Anything else multiplies the quotient, as it always has: 1/2i is i/2, 1/2e^(iπ/4) is e^(iπ/4)/2
+        i++; let w = unary(); while (peek() === '√') w = C.mul(w, power());
+        if (C.isZero(w)) fail(); v = C.div(v, w);
+      }
+      else if (startsAtom(ch)) v = C.mul(v, power());          // 2i, 2π, 2√2, (…)(…)
       else return v;
     }
   };
