@@ -264,6 +264,8 @@ const RAW = [
   ['boolean', 'boolean-view', 'Boolean View', 'A classical circuit (X with controls, swaps, diagonal phases) as PQS reads it'],
   ['boolean', 'boolean-parity', 'Parity matrix', 'A CNOT (affine) circuit’s parity matrix over 𝔽₂, f(x) = A x ⊕ b (PQS §4.1)'],
   ['boolean', 'boolean-phase-polynomial', 'Phase polynomial', 'φ(x) as a sum of parities of the inputs (PQS §7.1)'],
+  ['boolean', 'boolean-and-form', 'Phase function as ANDs', 'φ(x) as a sum of products of the inputs, the pseudo-Boolean Fourier transform (PQS §10.1.3)'],
+  ['boolean', 'boolean-oracle', 'Classical oracle', 'A circuit |x, y⟩ ↦ |x, y ⊕ f(x)⟩ recognised, with f as an XOR of ANDs (PQS §10.3)'],
   ['boolean', 'boolean-truth-table', 'Truth table', 'x ↦ f(x) and the phase, for any classical circuit, Toffolis too (PQS §10.3)'],
   ['boolean', 'boolean-subspace', 'As a subspace', 'A phase-free state’s subspace S of 𝔽₂ⁿ, S⊥ as parity checks, and its Z-X normal form drawn (PQS §4.3)'],
   ['boolean', 'boolean-synthesise', 'Synthesise as CNOTs', 'A new CNOT circuit with the same parity matrix, by Gaussian elimination (PQS §4.1.3)'],

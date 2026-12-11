@@ -16,6 +16,15 @@
  *               a sum of parities of the inputs (PQS §7.1). A controlled phase is
  *               expanded with x·y = ½(x + y − x⊕y) (PQS (10.4)).
  *
+ * andForm(terms) writes the same phase polynomial with ANDs in place of XORs,
+ * φ(x) = α₀ + Σ_S β_S Π_{i∈S} xᵢ: the pseudo-Boolean Fourier transform of PQS
+ * §10.1.3, using ⊕_{i∈T} xᵢ = Σ_{∅≠S⊆T} (−2)^{|S|−1} Π_{i∈S} xᵢ.
+ *
+ * oracleOf(table, n) recognises a classical oracle (PQS Def. 10.3.2): some wires
+ * are left alone (x) and each other wire q is XORed with a function of them,
+ * |x, y⟩ ↦ |x, y ⊕ f(x)⟩. Each f_q is given as an XOR of ANDs of the x wires (its
+ * algebraic normal form).
+ *
  * synthesise(A, b) is a CNOT circuit (and X gates) with that parity map, by
  * Gaussian elimination (PQS §4.1.3, Algorithm 1).
  *
@@ -151,6 +160,81 @@ export function analyse(circ, { maxTable = 10 } = {}) {
 }
 
 const bitCount = m => { let k = 0; while (m) { k += m & 1; m >>= 1; } return k; };
+
+/**
+ * The phase polynomial's parity terms [{ mask, phase }] as AND terms [{ mask, phase }]
+ * (PQS §10.1.3): a parity ⊕_{i∈T} xᵢ is Σ_{∅≠S⊆T} (−2)^{|S|−1} Π_{i∈S} xᵢ. Phases mod 2π, zeros left out.
+ */
+export function andForm(terms) {
+  const out = new Map();
+  for (const { mask, phase } of terms) {
+    const bits = []; for (let i = 0; (1 << i) <= mask; i++) if ((mask >> i) & 1) bits.push(i);
+    for (let S = 1; S < (1 << bits.length); S++) {
+      let m = 0, d = 0;
+      for (let k = 0; k < bits.length; k++) if ((S >> k) & 1) { m |= 1 << bits[k]; d++; }
+      const f = (-2) ** (d - 1);
+      out.set(m, (out.get(m) || Phase.ZERO).add(new Phase(phase.num * f, phase.den)));
+    }
+  }
+  return [...out].map(([mask, phase]) => ({ mask, phase: phase.mod2() })).filter(t => !t.phase.isZero())
+    .sort((u, v) => (bitCount(u.mask) - bitCount(v.mask)) || (u.mask - v.mask));
+}
+
+/**
+ * The phase function φ(x) of a truth table (any classical circuit, affine or not) as AND terms: the
+ * Möbius transform β_S = Σ_{T⊆S} (−1)^{|S∖T|} φ(T), so φ(x) = Σ_S β_S Π_{i∈S} xᵢ. β_∅ = φ(0…0) is the
+ * constant. Phases mod 2π, zeros left out. null if a phase is symbolic.
+ * @returns {{ constant: Phase, terms: { mask: number, phase: Phase }[] }|null}
+ */
+export function andFormOfTable(table) {
+  if (!table || table.some(r => !r.phase)) return null;
+  const phi = new Map(table.map(r => [r.x, r.phase]));
+  const N = table.length, terms = [];
+  let constant = Phase.ZERO;
+  for (let S = 0; S < N; S++) {
+    let b = Phase.ZERO;
+    for (let T = S; ; T = (T - 1) & S) {
+      const p = phi.get(T) || Phase.ZERO;
+      b = (bitCount(S & ~T) & 1) ? b.sub(p) : b.add(p);
+      if (!T) break;
+    }
+    b = b.mod2();
+    if (!S) constant = b; else if (!b.isZero()) terms.push({ mask: S, phase: b });
+  }
+  terms.sort((u, v) => (bitCount(u.mask) - bitCount(v.mask)) || (u.mask - v.mask));
+  return { constant, terms };
+}
+
+/**
+ * A classical oracle (PQS Def. 10.3.2), read from a truth table with no phases: the wires every row leaves
+ * alone (xs) and, for each other wire q, the function f_q of the xs that is XORed onto it, as its algebraic
+ * normal form — a list of masks over the inputs, each an AND of those inputs (0 is the constant 1).
+ * @returns {{ xs: number[], targets: { q: number, anf: number[] }[] }|null} null if it is not one
+ */
+export function oracleOf(table, n) {
+  if (!table || table.some(r => r.phase && !r.phase.isZero())) return null;
+  const xs = [], ts = [];
+  for (let q = 0; q < n; q++) (table.every(r => bit(r.y, q) === bit(r.x, q)) ? xs : ts).push(q);
+  if (!ts.length || !xs.length) return null;
+  const xMask = xs.reduce((m, q) => m | (1 << q), 0);
+  const targets = [];
+  for (const q of ts) {
+    // y_q ⊕ x_q must depend on the x wires only: f_q(x) for every x, read with the other wires at 0
+    const f = new Map();
+    for (const r of table) {
+      const v = bit(r.y, q) ^ bit(r.x, q), key = r.x & xMask;
+      if (f.has(key) && f.get(key) !== v) return null;
+      f.set(key, v);
+    }
+    // its algebraic normal form (Möbius transform over 𝔽₂), over the subsets of the x wires
+    const subsets = [];
+    for (let s = xMask; ; s = (s - 1) & xMask) { subsets.push(s); if (!s) break; }
+    const anf = subsets.filter(s => { let c = 0; for (const t of subsets) if ((t & s) === t) c ^= f.get(t) || 0; return c; })
+      .sort((u, v) => (bitCount(u) - bitCount(v)) || (u - v));
+    if (anf.length) targets.push({ q, anf });
+  }
+  return targets.length ? { xs, targets } : null;
+}
 
 /**
  * A CNOT circuit (columns) with parity matrix A, followed by X gates for b

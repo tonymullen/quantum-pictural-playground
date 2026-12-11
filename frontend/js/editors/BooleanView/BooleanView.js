@@ -18,7 +18,7 @@
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import CircuitDocument, { subCircuit } from '../CircuitEditor/CircuitDocument.js';
-import { analyse, synthesise, parityText, subspaceOf } from '../../core/BooleanCircuit.js';
+import { analyse, synthesise, parityText, subspaceOf, andForm, andFormOfTable, oracleOf } from '../../core/BooleanCircuit.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import DiagramNode, { NODE_TYPES } from '../DiagramEditor/DiagramNode.js';
 import DiagramWire from '../DiagramEditor/DiagramWire.js';
@@ -179,6 +179,34 @@ export default class BooleanView {
         this.bodyEl.appendChild(tex(`\\varphi(x) = ${latex}`, 'boolean-tex'));
         if (!c.isZero()) this.bodyEl.appendChild(el('div', 'boolean-dim', `the constant ${c.toString()} is a global phase`));
       }
+    }
+
+    // the same phase function with ANDs in place of XORs (PQS §10.1.3) — also for a circuit with Toffolis
+    if (hasPhase && !a.symbolic) {
+      const af = a.table ? andFormOfTable(a.table) : (a.affine && a.phase ? { constant: a.phase.constant.mod2(), terms: andForm(a.phase.terms) } : null);
+      if (af) {
+        this._section('Phase function as ANDs', 'PQS §10.1.3 · φ(x) as a sum of products of the inputs, using x⊕y = x + y − 2xy · each term is a multiply-controlled phase');
+        const v = j => `x_{${qubits[j]}}`;
+        const parts = af.terms.map(t => {
+          const on = qubits.map((_, j) => j).filter(j => (t.mask >> j) & 1);
+          const ph = signed(t.phase);
+          return { neg: ph.num < 0, s: `${new Phase(Math.abs(ph.num), ph.den).toLatex()}\\,${on.map(v).join('')}` };
+        });
+        const c = signed(af.constant);
+        if (!c.isZero()) parts.unshift({ neg: c.num < 0, s: new Phase(Math.abs(c.num), c.den).toLatex() });
+        const latex = parts.length ? parts.map((t, i) => (t.neg ? '- ' : i ? '+ ' : '') + t.s).join(' ') : '0';
+        this.bodyEl.appendChild(tex(`\\varphi(x) = ${latex}`, 'boolean-tex'));
+      }
+    }
+
+    // a classical oracle |x, y⟩ ↦ |x, y ⊕ f(x)⟩ (PQS Def. 10.3.2), when f is not affine (an affine one has its parity matrix above)
+    const orc = !a.affine && !hasPhase ? oracleOf(a.table, n) : null;
+    if (orc) {
+      this._section('Classical oracle', `PQS §10.3 · |x, y⟩ ↦ |x, y ⊕ f(x)⟩ · x = ${orc.xs.map(j => xs[j]).join(' ')}, left alone · f as an XOR of ANDs (its algebraic normal form)`);
+      const v = j => `x_{${qubits[j]}}`;
+      const mono = m => m ? qubits.map((_, j) => j).filter(j => (m >> j) & 1).map(v).join('') : '1';
+      const lines = orc.targets.map(t => `y_{${qubits[t.q]}} \\mapsto y_{${qubits[t.q]}} \\oplus ${t.anf.map(mono).join(' \\oplus ')}`);
+      this.bodyEl.appendChild(tex(lines.join(',\\quad '), 'boolean-tex'));
     }
 
     // the state it makes, when every input is fixed (the whole circuit only: a selection's inputs are open)

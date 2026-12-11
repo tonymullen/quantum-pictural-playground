@@ -31,7 +31,7 @@ import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.j
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
 import { ruleById } from '../js/core/RuleBook.js';
-import { analyse as booleanOf, synthesise as synthCNOT, subspaceOf } from '../js/core/BooleanCircuit.js';
+import { analyse as booleanOf, synthesise as synthCNOT, subspaceOf, andForm, andFormOfTable, oracleOf } from '../js/core/BooleanCircuit.js';
 import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
 import * as Stab from '../js/core/Stabiliser.js';
 import { gflow, asGraph, patternTensor, qubitOrder } from '../js/core/Pattern.js';
@@ -2453,6 +2453,36 @@ log('\n=== M1r: H-boxes and their rules (PQS §10.2, Figure 10.1) ===');
   const offered = () => rulesFor(d, [z1.id]).some(r => r.id === 'hbox-spider');
   const without = offered(); addN(d, NT.H_BOX, 90, 0);
   assert(!without && offered(), 'A one-legged Z spider is offered as an H-box only once the diagram has H-boxes');
+}
+
+log('\n=== M1s: Phase functions as ANDs and classical oracles (PQS §10.1.3, §10.3) ===');
+{
+  const circ = (n, cells) => { const c = new CircuitDocument('b', n); c._edit(() => { for (const [t, q, gate, param] of cells) { while (c.columns.length <= t) c.columns.push(Array(n).fill(null)); c.columns[t][q] = param ? { gate, param } : { gate }; } }); return c; };
+  const str = ts => ts.map(t => t.mask + ':' + t.phase).join(' ');
+  const ccz = booleanOf(circ(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z']]));
+  assert(ccz.phase.terms.length === 7 && str(andForm(ccz.phase.terms)) === '7:π', '(10.6) CCZ: seven ±π/4 parities are the one AND term π·x0x1x2');
+  assert(str(andFormOfTable(ccz.table).terms) === '7:π', '…and the truth table gives the same AND form');
+  const cs = booleanOf(circ(2, [[0, 0, 'ctrl'], [0, 1, 'S']]));
+  assert(str(andFormOfTable(cs.table).terms) === '3:π/2', 'CS: φ = (π/2)·x0x1');
+  const tt = booleanOf(circ(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'X'], [1, 2, 'T'], [2, 0, 'Z']]));
+  assert(!tt.affine && str(andFormOfTable(tt.table).terms) === '1:π 4:π/4 3:π/4 7:3π/2', 'A Toffoli then T: φ = π x0 + π/4 x2 + π/4 x0x1 − π/2 x0x1x2, though f is not affine');
+  // random diagonal/CNOT circuits: the AND form from the parities equals the one from the truth table
+  const G = ['Z', 'S', 'T', 'Sdg', 'Tdg']; let rnd = 7, ok = 0, all = 0;
+  const R = k => { rnd = (rnd * 1103515245 + 12345) % 2147483648; return rnd % k; };
+  for (let k = 0; k < 120; k++) {
+    const n = 2 + R(3), cells = [];
+    for (let t = 0; t < 4; t++) { const g = R(n); cells.push([t, g, G[R(5)]]); for (let q = 0; q < n; q++) if (q !== g && R(3) === 0) cells.push([t, q, 'ctrl']); }
+    const a = booleanOf(circ(n, cells)); if (!a.phase) continue; all++;
+    const f = andFormOfTable(a.table);
+    if (str(andForm(a.phase.terms)) === str(f.terms) && f.constant.equals(a.phase.constant.mod2())) ok++;
+  }
+  assert(all > 50 && ok === all, `The two routes to the AND form agree on ${ok}/${all} random circuits`);
+  const tof = booleanOf(circ(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'X']]));
+  assert(JSON.stringify(oracleOf(tof.table, 3)) === '{"xs":[0,1],"targets":[{"q":2,"anf":[3]}]}', 'Toffoli is the classical oracle for AND (PQS Example 10.3.3)');
+  const maj = booleanOf(circ(4, [[0, 0, 'X'], [0, 1, 'ctrl'], [1, 1, 'X'], [1, 2, 'ctrl'], [2, 0, 'ctrl'], [2, 1, 'ctrl'], [2, 3, 'X'], [3, 1, 'X'], [3, 2, 'ctrl'], [4, 0, 'X'], [4, 1, 'ctrl'], [5, 1, 'ctrl'], [5, 3, 'X']]));
+  assert(JSON.stringify(oracleOf(maj.table, 4).targets) === '[{"q":3,"anf":[3,5,6]}]', 'A majority circuit is the oracle for x0x1 ⊕ x0x2 ⊕ x1x2');
+  assert(oracleOf(booleanOf(circ(2, [[0, 0, 'swap'], [0, 1, 'swap']])).table, 2) === null, 'A swap is not an oracle: no wire is left alone');
+  assert(oracleOf(ccz.table, 3) === null, '…nor is a circuit with phases');
 }
 
 log('\n=== M1c: Proving a dilation, rule by rule (⏚ into a spider, ⏚ as a sum, basis copy) ===');
