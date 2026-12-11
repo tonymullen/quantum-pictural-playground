@@ -1,0 +1,75 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.2 The doubled GHZ code",
+ "description": "Find the eight generators and the logical operators of a nine-qubit code made from the GHZ code twice over (PQS Exercise 12.3, Exercise 12.5).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Code Editor",
+    "state": {
+     "gens": "",
+     "logicals": ""
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs12-ex02",
+  "chapter": "12",
+  "number": "12.2",
+  "title": "The doubled GHZ code",
+  "level": 2,
+  "statement": "PQS Exercise 12.3 doubles up the GHZ code. First encode one qubit with the GHZ code in the X basis, |+⟩ ↦ |+++⟩ and |−⟩ ↦ |−−−⟩. Then encode each of those three qubits again with the GHZ code, |0⟩ ↦ |000⟩ and |1⟩ ↦ |111⟩, qubits 1–3, 4–6 and 7–9.\n\n- (a) Type the code’s eight generators into the Code Editor, one a line. Any eight independent generators of the right group will do, and the editor tells you its ⟦n,k,d⟧.\n- (b) Type a logical X̄ and Z̄ for it in the second box, as X = … and Z = …, so that the editor accepts them.",
+  "done": "The Code Editor holds the doubled GHZ code, with logical operators of your own that pass the checks.",
+  "book": "textbook/pqs12.html#ex-12-2",
+  "checks": [
+   {
+    "kind": "code",
+    "group": [
+     "ZZIIIIIII",
+     "IZZIIIIII",
+     "IIIZZIIII",
+     "IIIIZZIII",
+     "IIIIIIZZI",
+     "IIIIIIIZZ",
+     "XXXXXXIII",
+     "IIIXXXXXX"
+    ],
+    "label": "(a) The Code Editor holds the doubled GHZ code"
+   },
+   {
+    "kind": "code",
+    "group": [
+     "ZZIIIIIII",
+     "IZZIIIIII",
+     "IIIZZIIII",
+     "IIIIZZIII",
+     "IIIIIIZZI",
+     "IIIIIIIZZ",
+     "XXXXXXIII",
+     "IIIXXXXXX"
+    ],
+    "ownLogicals": true,
+    "label": "(b) …with a logical X̄ and Z̄ typed in, and right"
+   }
+  ],
+  "ungraded": []
+ }
+}

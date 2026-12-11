@@ -21,7 +21,7 @@ import DiagramNode, { NODE_TYPES } from '../DiagramEditor/DiagramNode.js';
 import DiagramWire from '../DiagramEditor/DiagramWire.js';
 import {
   distance, syndrome, decodeMinWeight, matchingDecode,
-  outcome, transversal, encoderCircuit, parsePauliText, pauliString, compactString, weight, signOf, PRESETS, readCode,
+  outcome, transversal, encoderCircuit, parsePauliText, pauliString, compactString, weight, signOf, PRESETS, readCode, parseTPowers,
 } from '../../core/StabiliserCode.js';
 export { readCode };
 
@@ -79,7 +79,7 @@ export default class CodeEditor {
 
   constructor(containerEl, options = {}) {
     const st = options.state || {};
-    this.state = { gens: st.gens ?? PRESETS.steane.gens.join('\n'), logicals: st.logicals ?? (st.gens == null ? PRESETS.steane.logicals.join('\n') : ''), error: st.error || '', layout: st.layout || null, form: st.form === 'Z' ? 'Z' : 'X' };
+    this.state = { gens: st.gens ?? PRESETS.steane.gens.join('\n'), logicals: st.logicals ?? (st.gens == null ? PRESETS.steane.logicals.join('\n') : ''), error: st.error || '', layout: st.layout || null, form: st.form === 'Z' ? 'Z' : 'X', tPowers: st.tPowers || '' };
     this.el = el('div', 'code-editor');
     containerEl.appendChild(this.el);
 
@@ -123,13 +123,13 @@ export default class CodeEditor {
   }
 
   getState() {
-    const { gens, logicals, error, layout, form } = this.state;
-    return { gens, logicals, ...(error ? { error } : {}), ...(layout ? { layout } : {}), ...(form === 'Z' ? { form } : {}) };
+    const { gens, logicals, error, layout, form, tPowers } = this.state;
+    return { gens, logicals, ...(error ? { error } : {}), ...(layout ? { layout } : {}), ...(form === 'Z' ? { form } : {}), ...(tPowers ? { tPowers } : {}) };
   }
 
   /** Show another code (from the Stabiliser View, say). */
   _load(st) {
-    this.state = { ...this.state, gens: st.gens || '', logicals: st.logicals || '', error: st.error || '', layout: st.layout || null };
+    this.state = { ...this.state, gens: st.gens || '', logicals: st.logicals || '', error: st.error || '', layout: st.layout || null, tPowers: st.tPowers || '' };
     this.gensEl.value = this.state.gens; this.logEl.value = this.state.logicals;
     this.render();
   }
@@ -242,7 +242,8 @@ export default class CodeEditor {
     // transversal gates
     if (code.k) {
       const ts = sec('Transversal gates (PQS §12.3.1)');
-      const tr = transversal(code, r.Lok ? r.L : null);
+      const powers = this.state.tPowers ? parseTPowers(this.state.tPowers, code.n) : null;
+      const tr = transversal(code, r.Lok ? r.L : null, { tPowers: powers });
       line(ts, code.css ? 'CNOT between two blocks: ✓, as for every CSS code (Thm 12.3.6).' : 'CNOT between two blocks: this is not a CSS code (Thm 12.3.6 is about CSS codes).', code.css ? 'ok' : 'dim');
       for (const U of ['H', 'S']) {
         const a = tr[U];
@@ -252,9 +253,18 @@ export default class CodeEditor {
       }
       if (tr.T) {
         const T = tr.T;
-        if (T.why) line(ts, `T on every qubit: ${T.why}.`, 'dim');
-        else if (!T.keeps) line(ts, 'T on every qubit: ✗, it does not keep the code.', 'dim');
-        else line(ts, `T on every qubit: ✓ ${T.name ? `a logical ${T.name}` : `a diagonal logical gate: |a⟩ gets ω^(${T.phases.join(', ')}) for a = 0, 1, …`}.`, 'ok');
+        const what = powers ? 'Those powers of T' : 'T on every qubit';
+        if (T.why) line(ts, `${what}: ${T.why}.`, 'dim');
+        else if (!T.keeps) line(ts, `${what}: ✗, it does not keep the code.`, 'dim');
+        else line(ts, `${what}: ✓ ${T.name ? `a logical ${T.name}` : `a diagonal logical gate: |a⟩ gets ω^(${T.phases.join(', ')}) for a = 0, 1, …`}.`, 'ok');
+        const prow = el('div', 'code-row');
+        const pin = el('input', 'code-input'); pin.type = 'text'; pin.spellcheck = false; pin.value = this.state.tPowers;
+        pin.placeholder = Array(code.n).fill('1').join(' ');
+        pin.title = 'A power of T for each qubit, mod 8: 1 is T, 7 is T† (PQS Example 12.3.13). Empty: T on every qubit';
+        pin.addEventListener('change', () => { this.state.tPowers = pin.value.trim(); this.render(); });
+        prow.append(el('span', 'code-dim', 'Powers of T:'), pin);
+        ts.appendChild(prow);
+        if (this.state.tPowers && !powers) line(ts, `Give one power of T for each of the ${code.n} qubits (1 for T, 7 for T†).`, 'bad');
       }
       if (tr.triorthogonal) {
         const t = tr.triorthogonal;

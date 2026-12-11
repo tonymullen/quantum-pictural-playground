@@ -1,0 +1,79 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.3 Fooling the matching decoder",
+ "description": "Find a two-qubit error on the d = 3 surface code that minimum-weight matching turns into a logical error (PQS §12.2.4.1, Thm 12.1.4).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "leaf",
+    "editorType": "Code Editor",
+    "state": {
+     "gens": "XXIXXIIII\nIIIIXXIXX\nIIXIIXIII\nIIIXIIXII\nIZZIZZIII\nIIIZZIZZI\nZZIIIIIII\nIIIIIIIZZ",
+     "logicals": "X = IIIXXXIII\nZ = IZIIZIIZI",
+     "layout": {
+      "rows": 3,
+      "cols": 3
+     }
+    }
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs12-ex03",
+  "chapter": "12",
+  "number": "12.3",
+  "title": "Fooling the matching decoder",
+  "level": 2,
+  "statement": "The d = 3 surface code corrects every error on one qubit. Matching decodes the X errors from the Z checks and the Z errors from the X checks, joining the checks that fire along shortest paths (PQS §12.2.4.1).\n\n- (a) Put an error on two qubits of the lattice that matching gets wrong: after its correction, a logical error is left. Click qubits to place errors, or type the error into the box.\n- (b) Answer the question below.",
+  "done": "The Code Editor holds a two-qubit error that matching turns into a logical error, and the question is answered.",
+  "book": "textbook/pqs12.html#ex-12-3",
+  "checks": [
+   {
+    "kind": "code",
+    "error": {
+     "maxWeight": 2,
+     "decoder": "matching",
+     "logical": true
+    },
+    "label": "(a) A two-qubit error that matching turns into a logical error"
+   },
+   {
+    "kind": "choice",
+    "id": "why",
+    "label": "(b) Why two is the least",
+    "question": "Why can no error on a single qubit fool the decoder on the d = 3 surface code?",
+    "options": [
+     "Errors of weight ≤ ⌊(d − 1)/2⌋ = 1 are fixed by their syndrome, up to a stabiliser",
+     "A single error never makes any check fire",
+     "Matching always finds the error itself",
+     "The surface code has no logical operators of weight 3"
+    ],
+    "answer": 0,
+    "explain": "Two errors of weight 1 with the same syndrome differ by a Pauli of weight at most 2 that commutes with every check, and with d = 3 that must be a stabiliser (Theorem 12.1.4). A weight-2 error can share its syndrome with a weight-1 one that completes it into a logical operator, and matching prefers the lighter one.",
+    "why": [
+     null,
+     "Every single error on the surface code makes one or two checks fire.",
+     "It finds an error with that syndrome, which may differ from the real one by a stabiliser — harmless.",
+     "X̄ along a row has weight 3: that is the distance."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

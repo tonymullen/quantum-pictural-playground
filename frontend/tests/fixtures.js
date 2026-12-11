@@ -4872,6 +4872,70 @@ log('\n=== M1w: Code Editor — stabiliser codes, decoding, transversal gates an
   }
 }
 
+log('\n=== M1x: Part II Chapter 12 — its exercises solved, and the code check’s undetected errors and powers of T (PQS §12.1–12.3) ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const store = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  let codes = [];
+  const open = async id => { DocumentStore.clear(); const wb = await store.load(id); openWorkbookDocuments(wb); codes = codesInLayout(wb.layout); return wb.exercise; };
+  const grade = (ex, answers = {}, cs = codes) => gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers, codes: cs }).results.map(r => !!r.ok);
+  const answers = ex => Object.fromEntries(ex.checks.filter(c => c.kind === 'choice').map(c => [c.id, c.answer]));
+  const wrong = ex => Object.fromEntries(ex.checks.filter(c => c.kind === 'choice').map(c => [c.id, (c.answer + 1) % c.options.length]));
+  const st = (key, extra = {}) => ({ gens: SCode.PRESETS[key].gens.join('\n'), logicals: SCode.PRESETS[key].logicals.join('\n'), ...extra });
+  const nothing = ex => grade(ex).every(ok => !ok) && grade(ex, wrong(ex)).every(ok => !ok);
+  // 12.1 and 12.6: choices only
+  for (const id of ['pqs12-ex01', 'pqs12-ex06']) {
+    const ex = await open(id);
+    assert(nothing(ex) && grade(ex, answers(ex)).every(Boolean), `Exercise ${ex.number}: nothing passes on the starter or with wrong answers; the right answers pass`);
+  }
+  // 12.2: the doubled GHZ code, with logical operators typed in
+  {
+    const ex = await open('pqs12-ex02');
+    const shor = ['ZZIIIIIII', 'IZZIIIIII', 'IIIZZIIII', 'IIIIZZIII', 'IIIIIIZZI', 'IIIIIIIZZ', 'XXXXXXIII', 'IIIXXXXXX'];
+    assert(nothing(ex), 'Exercise 12.2: the empty Code Editor passes nothing');
+    assert(grade(ex, {}, [{ gens: shor.join('\n'), logicals: '' }]).join() === 'true,false', '…the generators alone pass (a) but not (b), which wants logical operators typed in');
+    assert(grade(ex, {}, [{ gens: shor.join('\n'), logicals: 'X = XXXIIIIII\nZ = ZIIZIIZII' }]).every(Boolean), '…with X̄ = X1X2X3 and Z̄ = Z1Z4Z7 both pass');
+    assert(!grade(ex, {}, [{ gens: shor.join('\n'), logicals: 'X = XXXIIIIII\nZ = ZIIIIIIII' }])[1], '…a Z̄ that commutes with X̄ is turned down');
+  }
+  // 12.3: an error that fools matching, and a choice
+  {
+    const ex = await open('pqs12-ex03');
+    assert(nothing(ex), 'Exercise 12.3: nothing passes on the starter');
+    assert(grade(ex, answers(ex), [st('surface3', { error: 'XXIIIIIII' })]).every(Boolean) && !grade(ex, answers(ex), [st('surface3', { error: 'XIIIIIIII' })])[0],
+      '…X1X2 with the right answer passes; a single X does not fool matching');
+  }
+  // 12.4: transversal H, and powers of T that make a CCZ on the ⟦8,3,2⟧ code
+  {
+    const ex = await open('pqs12-ex04');
+    assert(nothing(ex), 'Exercise 12.4: nothing passes on the starter (T on every qubit is not quite a CCZ)');
+    assert(grade(ex, answers(ex), [st('color8', { tPowers: '1 7 7 1 7 1 1 7' })]).every(Boolean), '…T on the even corners of the cube and T† on the odd ones is a logical CCZ');
+    assert(grade(ex, answers(ex), [st('color8', { tPowers: '7 1 1 7 1 7 7 1' })])[1] && grade(ex, answers(ex), [st('color8', { tPowers: 'T T† T† T T† T T T†' })])[1]
+      && !grade(ex, answers(ex), [st('color8', { tPowers: '1 1 1 1 1 1 1' })])[1],
+      '…the opposite pattern is CCZ† = CCZ and passes too, as do T and T† written out; seven powers for eight qubits do not');
+  }
+  // 12.5: an undetected Z error on three qubits, and the distillation numbers
+  {
+    const ex = await open('pqs12-ex05');
+    assert(nothing(ex), 'Exercise 12.5: nothing passes on the starter');
+    const z = qs => SCode.pauliString(SCode.plain(0, qs.reduce((m, q) => m | (1 << (q - 1)), 0)), 15);
+    const e = qs => grade(ex, answers(ex), [st('rm15', { error: z(qs) })]);
+    assert(e([1, 2, 3]).every(Boolean) && e([5, 9, 12]).every(Boolean), '…Z on qubits 1, 2, 3 or 5, 9, 12 (binary labels adding to 0) is undetected and logical');
+    assert(!e([1, 2, 4])[0] && !e([1, 2])[0] && !e([1, 2, 3, 4, 5, 6, 7, 8])[0], '…Z1Z2Z4 is detected, Z1Z2 is detected, and an eight-qubit error is too heavy');
+  }
+  // the grader's new options on their own
+  {
+    const g = (c, cs) => gradeExercise([{ kind: 'code', label: 'c', ...c }], { store: DocumentStore, formulas: [], codes: cs }).results[0];
+    assert(!g({ error: { maxWeight: 3, undetected: true } }, [st('steane', { error: 'ZZIIIII' })]).ok && g({ error: { maxWeight: 3, undetected: true } }, [st('steane', { error: 'IIIZZZI' })]).ok
+      && !g({ error: { maxWeight: 3, undetected: true } }, [st('steane', { error: 'IIIIIII' })]).ok,
+      'code check, error.undetected: on the Steane code Z1Z2 is seen, Z4Z5Z6 is not and is logical, and no error is no answer');
+    assert(g({ tGate: 'T†' }, [st('rm15')]).ok && !g({ tGate: 'CCZ' }, [st('rm15')]).ok && /not one for each/.test(g({ tGate: 'T†' }, [st('rm15', { tPowers: '1 1' })]).detail),
+      '…tGate: with no powers typed, T on every qubit of the ⟦15,1,3⟧ code is a T†, not a CCZ; too few powers are reported');
+  }
+}
+
 // === Summary ===
 log(`\n${'='.repeat(40)}`);
 log(`${passed} passed, ${failed} failed`, failed ? 'fail' : 'pass');

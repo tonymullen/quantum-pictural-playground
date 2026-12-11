@@ -1,0 +1,318 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "12.5 An encoder is a code",
+ "description": "PQS §12.1.5: the ⟦5,1,3⟧ code of Example 12.1.7, and the encoder circuit the Code Editor’s “▭ Encoder as circuit” made for it. The logical qubit comes in on q0, and the other wires start in |0⟩. The Stabiliser View reads the circuit back: under **As a code** it finds ⟦5,1,3⟧, its generators the |0⟩ inputs’ Z pushed through, and its logical operators X and Z on q0 pushed through. **Open in the Code Editor** sends that code to the editor.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Encoder (⟦5,1,3⟧)",
+    "nQubits": 5,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      null,
+      null,
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      },
+      null
+     ],
+     [
+      null,
+      null,
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "X"
+      },
+      null,
+      {
+       "gate": "ctrl"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      },
+      null,
+      null
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "H"
+      },
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      null,
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null,
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      null,
+      null,
+      {
+       "gate": "ctrl"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      null,
+      {
+       "gate": "ctrl"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      },
+      null,
+      null,
+      null
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "H"
+      },
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "Sdg"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      null,
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "swap"
+      },
+      {
+       "gate": "swap"
+      },
+      null,
+      null,
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "Sdg"
+      },
+      {
+       "gate": "Sdg"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "X"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "vertical",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Stabiliser View",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Code Editor",
+    "state": {
+     "gens": "XZZXI\nIXZZX\nXIXZZ\nZXIXZ",
+     "logicals": ""
+    }
+   }
+  ]
+ }
+}

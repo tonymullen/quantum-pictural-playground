@@ -22,7 +22,8 @@
  *   decodeMinWeight(code, s) a least-weight Pauli with that syndrome (Def. 12.1.9)
  *   matchingDecode(code, s)  minimum-weight perfect matching on the checks, PQS §12.2.4.1
  *   outcome(code, L, E, Q)   after correcting E by Q: no error, corrected, or a logical error (which)
- *   transversal(code, L)     H, S and T on every qubit: is the code kept, and what logical gate is it?
+ *   transversal(code, L, o)  H, S and T on every qubit (o.tPowers: T^p on each qubit instead): is the code kept,
+ *                            and what logical gate is it?
  *                            CNOT (every CSS code, Thm 12.3.6); triorthogonality (Def. 12.3.10)
  *   encoderCircuit(code, L)  a Clifford circuit: k open inputs, the rest fixed, that encodes (§12.1.5)
  *   surfaceCode(d, e)        the rotated surface code on d × e qubits (PQS (12.24))
@@ -565,8 +566,11 @@ function cliffordAction(code, L, U) {
   return { keeps: true, action: imgs.map(({ from, to }) => ({ from, to })), name };
 }
 
-/** The phases ω^{w(a)} T^{⊗n} gives each logical basis state of a CSS code, or why it does not keep the code. */
-function tAction(code, L) {
+/**
+ * The phases ω^{w(a)} that T^{p₁} ⊗ … ⊗ T^{pₙ} gives each logical basis state |a⟩ of a CSS code (p: powers mod 8, all 1
+ * by default — PQS Example 12.3.13 allows any), or why it does not keep the code.
+ */
+function tAction(code, L, powers = null) {
   const { gens, css, k } = code;
   if (gens.some(g => signOf(g) !== 0) || L.X.some(P => signOf(P) !== 0)) return { why: 'checked for + signs only' };
   const SX = css.X.map(i => gens[i].x), LX = L.X.map(P => P.x);
@@ -577,7 +581,8 @@ function tAction(code, L) {
     let first = null;
     for (let b = 0; b < 1 << SX.length; b++) {
       let v = base; for (let j = 0; j < SX.length; j++) if ((b >>> j) & 1) v ^= SX[j];
-      const r = pc(v) % 8;
+      let r = 0;
+      if (powers) { for (let q = 0; q < code.n; q++) if ((v >>> q) & 1) r += powers[q]; r = ((r % 8) + 8) % 8; } else r = pc(v) % 8;
       if (first === null) first = r; else if (r !== first) return { keeps: false };
     }
     w.push(first);
@@ -589,6 +594,7 @@ function tAction(code, L) {
   else if (rel.every((r, a) => r === 0)) name = 'the identity';
   else if (rel.every((r, a) => r === (8 - pc(a) % 8) % 8)) name = 'T† on every logical qubit';
   else if (k === 3 && rel.every((r, a) => r === (a === 7 ? 4 : 0))) name = 'CCZ';
+  else if (k === 3 && rel.every((r, a) => r === (a === 0 ? 0 : 4))) name = 'CCZ with X̄ on every logical qubit before and after (−1 on all but |000⟩), up to a global phase';
   return { keeps: true, phases: rel, name };     // phases[a]: logical |a⟩ gets ω^phases[a] (ω = e^{iπ/4}), up to a global phase
 }
 
@@ -596,10 +602,10 @@ function tAction(code, L) {
  * Transversal gates: → { cnot, H, S, T, triorthogonal }. H, S: { keeps, action, name }; T (CSS): { keeps, phases,
  * name } or { why }; triorthogonal (CSS): { three, strong } for PQS's matrix M = (I L_X ; 0 S_X), Def. 12.3.10.
  */
-export function transversal(code, L) {
+export function transversal(code, L, { tPowers = null } = {}) {
   const out = { cnot: !!code.css, H: cliffordAction(code, L, 'H'), S: cliffordAction(code, L, 'S') };
   if (code.css && L) {
-    out.T = tAction(code, L);
+    out.T = tAction(code, L, tPowers);
     const k = code.k, SX = code.css.X.map(i => code.gens[i].x), rowsLX = L.X.map(P => P.x), R = k + SX.length;
     if (R <= 30) {
       // a column of M per gadget: the identity's columns, then one per qubit; bit r = row r (the X̄s, then the X checks)
@@ -814,6 +820,14 @@ export const PRESETS = {
   surface35: presetFromSurface('Surface code, 3 × 5 (§12.2.4)', 3, 5),
 };
 export { presetFromSurface };
+
+/** "1 7 7 1 …" (or "T T† …"): a power of T for each of n qubits, mod 8 → numbers, or null. */
+export function parseTPowers(text, n) {
+  const parts = String(text || '').trim().split(/[\s,]+/).filter(Boolean);
+  if (parts.length !== n) return null;
+  const out = parts.map(t => (/^T$/i.test(t) ? 1 : /^T(†|dg|\^?-1)$/i.test(t) ? 7 : /^-?\d+$/.test(t) ? ((Number(t) % 8) + 8) % 8 : NaN));
+  return out.some(Number.isNaN) ? null : out;
+}
 
 /** A Code Editor's state read: the code, and its logical operators (as given, else found). */
 export function readCode(st) {

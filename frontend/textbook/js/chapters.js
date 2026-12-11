@@ -27,6 +27,7 @@ export const CHAPTERS = [
   { n: 9, part: 2, title: 'Measurement-based quantum computation', page: 'pqs09.html' },
   { n: 10, part: 2, title: 'Controlled gates and classical oracles', page: 'pqs10.html' },
   { n: 11, part: 2, title: 'Clifford+T', page: 'pqs11.html' },
+  { n: 12, part: 2, title: 'Fault-tolerant quantum computation', page: 'pqs12.html' },
 ];
 
 /** Which part a chapter is in. */

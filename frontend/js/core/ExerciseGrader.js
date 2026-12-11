@@ -62,14 +62,16 @@
  *       the name of a circuit or diagram whose map the pattern implements (its
  *       map, the branch where every outcome is 0, in any of the three planes,
  *       is that map up to a number). The patterns come in ctx.patterns.
- *   { kind: 'code', n?, k?, d?, css?, group?, ownLogicals?, error?: { maxWeight?, decoder?, logical? }, label }
+ *   { kind: 'code', n?, k?, d?, css?, group?, ownLogicals?, tGate?, error?: { maxWeight?, decoder?, logical?, undetected? }, label }
  *       Some stabiliser code in a Code Editor of the workbook (PQS ch. 12): its generators
  *       commute and are independent; n, k, d — those parameters (d as the editor finds it);
  *       css — it is a CSS code (or not); group — the group its generators make is the one
  *       these Pauli strings make, signs and all; ownLogicals — logical operators were typed
  *       in, and they are right (Exercise 12.5); error — the editor's error E: at most
  *       maxWeight qubits, and with decoder 'least' or 'matching' (logical: true), correcting
- *       E as that decoder says leaves a logical error. The codes come in ctx.codes.
+ *       E as that decoder says leaves a logical error; undetected: E has syndrome 0 and is not a
+ *       stabiliser. tGate — the editor's powers of T on the qubits make that logical gate
+ *       ('CCZ', 'T†', …, as the editor names it). The codes come in ctx.codes.
  *   { kind: 'outcomes', doc, support?, count?, marginal?, only?, maxGates?, label }
  *       Measuring every qubit of the state the circuit `doc` makes (its inputs
  *       fixed; a Clifford circuit, so it is a stabiliser state, PQS §5.4.2)
@@ -98,7 +100,7 @@ import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
 import { gflow, angleProblem, patternTensor } from './Pattern.js';
 import { stabilisersOf, outcomesOf, allOutcomes } from './Stabiliser.js';
 import { ruleById } from './RuleBook.js';
-import { readCode, distance, inGroup, parseCode, parsePauliText, weight as pauliWeight, syndrome, decodeMinWeight, matchingDecode, outcome as codeOutcome } from './StabiliserCode.js';
+import { readCode, distance, inGroup, parseCode, parsePauliText, weight as pauliWeight, syndrome, decodeMinWeight, matchingDecode, outcome as codeOutcome, transversal as transversalOf, parseTPowers } from './StabiliserCode.js';
 
 const toIR = doc => (typeof doc.toIR === 'function' ? doc.toIR() : diagramToIR(doc));
 const STRUCTURAL = new Set(['cup', 'cap', 'swap', 'identity']);
@@ -284,6 +286,8 @@ const GRADERS = {
           const E = pe.P;
           if (!E.x && !E.z) wrong = 'E is the identity';
           else if (c.error.maxWeight != null && pauliWeight(E) > c.error.maxWeight) wrong = `E acts on ${pauliWeight(E)} qubits, and at most ${c.error.maxWeight} are wanted`;
+          else if (c.error.undetected && (syndrome(code, E).some(Boolean) || codeOutcome(code, r.Lok ? r.L : null, E, { x: 0, z: 0, e: 0 }).kind !== 'logical'))
+            wrong = syndrome(code, E).some(Boolean) ? 'the code detects E: some generator anti-commutes with it' : 'E is a stabiliser, so it does no harm';
           else if (c.error.decoder) {
             const s = syndrome(code, E);
             const D = c.error.decoder === 'matching' ? matchingDecode(code, s) : decodeMinWeight(code, s);
@@ -292,6 +296,14 @@ const GRADERS = {
             else if (c.error.logical && o.kind !== 'logical') wrong = 'the decoder still corrects E';
           }
         }
+      }
+      if (!wrong && c.tGate) {
+        // no powers typed means T on every qubit, as the editor shows it
+        const p = st.tPowers && st.tPowers.trim() ? parseTPowers(st.tPowers, code.n) : Array(code.n).fill(1);
+        const T = p && r.Lok ? transversalOf(code, r.L, { tPowers: p }).T : null;
+        if (!p) wrong = `the powers of T are not one for each of the ${code.n} qubits`;
+        else if (!T || T.why || !T.keeps) wrong = 'those powers of T do not keep the code';
+        else if (T.name !== c.tGate) wrong = 'those powers of T make another logical gate';
       }
       if (!wrong) return { ok: true };
       best = best || wrong;

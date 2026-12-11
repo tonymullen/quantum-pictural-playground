@@ -5296,6 +5296,277 @@
    }
   },
   {
+   "id": "pqs12-tour",
+   "name": "12.0 The Steane code",
+   "description": "PQS Example 12.1.5 in the Code Editor: six generators on seven qubits, so k = 1, and the editor finds d = 3. It lists the logical operators X̄ = X4X5X6 and Z̄ = Z4Z5Z6, and a Z error on qubit 2 has been typed in: its syndrome, a least-weight decoding, and the error is corrected. The transversal gates follow: H on every qubit is a logical H and S a logical S†. Below, the encoder in X-form, PQS (12.21), as “◇ Encoder as diagram” draws it.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs12/pqs12-tour.json",
+   "book": "textbook/pqs12.html#playground"
+  },
+  {
+   "id": "pqs12-ghz",
+   "name": "12.1 Correcting a bit flip",
+   "description": "PQS §12.1.2: the GHZ code, ZZI and IZZ, which encodes |0⟩ as |000⟩ and |1⟩ as |111⟩. In the circuit, q0 holds a qubit |ψ⟩, two CNOTs encode it on q0, q1, q2, and an X error hits q1. Four CNOTs copy the two parities onto q3 and q4, and each pattern of the syndrome fixes its own qubit (the open circles are anti-controls, firing on 0). Then the encoding is undone. The Numbers Editor shows that |ψ⟩ comes back unharmed on q0, with the syndrome 1 1 left on q3 and q4. The Code Editor beside it has the same code with the same error, and shows why a Z error would get through.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs12/pqs12-ghz.json",
+   "book": "textbook/pqs12.html#sec-12-1-2"
+  },
+  {
+   "id": "pqs12-css",
+   "name": "12.2 Encoders of CSS codes",
+   "description": "PQS §12.2.3 and Example 12.2.5: the ⟦4,2,2⟧ code with PQS’s logical operators, and its encoder in X-form and Z-form (12.23). In the X-form an X spider sits on each qubit, a Z spider with an input for each X̄, and an internal Z spider for the X check XXXX; the Z-form is built the same way from the Z̄s and ZZZZ, colours reversed. The two diagrams are the same map, and the Code Editor shows why H on every qubit is H on both logical qubits and then a swap: it turns the X-form into the Z-form with the logical qubits exchanged.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs12/pqs12-css.json",
+   "book": "textbook/pqs12.html#sec-12-2-3"
+  },
+  {
+   "id": "pqs12-surface",
+   "name": "12.3 The surface code",
+   "description": "PQS §12.2.4: the rotated surface code on a 5 × 5 lattice, d = 5. Red tiles are X checks and green tiles Z checks, with the weight-2 blobs on the boundary, as in PQS (12.24). Two X errors have been put on the lattice: the Z checks they light up are outlined, and the dashed rings show the correction that minimum-weight perfect matching chooses (§12.2.4.1). Click any qubit to cycle its error through X, Z and Y, and watch the syndrome and the matching change.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs12/pqs12-surface.json",
+   "book": "textbook/pqs12.html#sec-12-2-4"
+  },
+  {
+   "id": "pqs12-transversal",
+   "name": "12.4 Transversal gates",
+   "description": "PQS §12.3.1. Left, the ⟦15,1,3⟧ quantum Reed–Muller code of Example 12.3.12: its matrix (I L_X ; 0 S_X) is strongly 3-even, so T on all fifteen qubits is a logical T† (Theorem 12.3.11). Right, the ⟦8,3,2⟧ colour code of Example 12.3.15: T on every qubit keeps the code too, and the editor names the logical gate it makes. Type other powers of T under the T line to try them.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs12/pqs12-transversal.json",
+   "book": "textbook/pqs12.html#sec-12-3-1"
+  },
+  {
+   "id": "pqs12-encoder",
+   "name": "12.5 An encoder is a code",
+   "description": "PQS §12.1.5: the ⟦5,1,3⟧ code of Example 12.1.7, and the encoder circuit the Code Editor’s “▭ Encoder as circuit” made for it. The logical qubit comes in on q0, and the other wires start in |0⟩. The Stabiliser View reads the circuit back: under **As a code** it finds ⟦5,1,3⟧, its generators the |0⟩ inputs’ Z pushed through, and its logical operators X and Z on q0 pushed through. **Open in the Code Editor** sends that code to the editor.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs12/pqs12-encoder.json",
+   "book": "textbook/pqs12.html#sec-12-1-5"
+  },
+  {
+   "id": "pqs12-surgery",
+   "name": "12.6 A CNOT by lattice surgery",
+   "description": "PQS §12.3.4 on the logical level: a Z split copies the control into two logical qubits, and an X merge joins one copy with the target. As a ZX-diagram that is a Z spider and an X spider, the CNOT of Chapter 3. The Numbers Editor shows it is the CNOT up to a number. On the surface code a split measures XX checks down a column and a merge measures checks across the seam, and a merge outcome of 1 adds a π, a Pauli to correct later.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Demos"
+   ],
+   "file": "textbook/pqs12/pqs12-surgery.json",
+   "book": "textbook/pqs12.html#sec-12-3-4"
+  },
+  {
+   "id": "pqs12-ex01",
+   "name": "12.1 Counting qubits and errors",
+   "description": "What k and d say about a code, and why the GHZ code is a distance-1 code (PQS §12.1.2–12.1.3, Def. 12.1.3, Thm 12.1.4).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs12/pqs12-ex01.json",
+   "book": "textbook/pqs12.html#ex-12-1",
+   "exercise": {
+    "number": "12.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs12-ex02",
+   "name": "12.2 The doubled GHZ code",
+   "description": "Find the eight generators and the logical operators of a nine-qubit code made from the GHZ code twice over (PQS Exercise 12.3, Exercise 12.5).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs12/pqs12-ex02.json",
+   "book": "textbook/pqs12.html#ex-12-2",
+   "exercise": {
+    "number": "12.2",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs12-ex03",
+   "name": "12.3 Fooling the matching decoder",
+   "description": "Find a two-qubit error on the d = 3 surface code that minimum-weight matching turns into a logical error (PQS §12.2.4.1, Thm 12.1.4).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs12/pqs12-ex03.json",
+   "book": "textbook/pqs12.html#ex-12-3",
+   "exercise": {
+    "number": "12.3",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs12-ex04",
+   "name": "12.4 Transversal gates",
+   "description": "Which codes have transversal H and T, and powers of T on the ⟦8,3,2⟧ colour code that make a logical CCZ (PQS §12.3.1, Thm 12.3.9, Thm 12.3.11, Example 12.3.15).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs12/pqs12-ex04.json",
+   "book": "textbook/pqs12.html#ex-12-4",
+   "exercise": {
+    "number": "12.4",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs12-ex05",
+   "name": "12.5 Distilling magic states",
+   "description": "An error the ⟦15,1,3⟧ code cannot see, and what 35p³ means for distilling |T⟩ states (PQS §12.3.5).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs12/pqs12-ex05.json",
+   "book": "textbook/pqs12.html#ex-12-5",
+   "exercise": {
+    "number": "12.5",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs12-ex06",
+   "name": "12.6 Measuring a stabiliser safely",
+   "description": "Why measuring ZZZZ with one ancilla is not fault-tolerant, and what a cat state fixes (PQS §12.3.3, (12.58)–(12.60), Exercise 12.17).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 12 · Fault-tolerant quantum computation",
+    "Exercises"
+   ],
+   "file": "textbook/pqs12/pqs12-ex06.json",
+   "book": "textbook/pqs12.html#ex-12-6",
+   "exercise": {
+    "number": "12.6",
+    "level": 1
+   }
+  },
+  {
    "id": "getting-started",
    "name": "Getting started: the Bell state",
    "description": "One state, four ways. The circuit (H, then CNOT, on |00⟩) prepares the Bell state; the Diagram Editor shows the same circuit as a PQP diagram; the proof simplifies that diagram, one checked rewrite at a time, to a cup; and the Dirac editor writes it out — click a saved formula to check another way of writing the same state. Edit the circuit and its diagram and Dirac follow (the proof keeps its own copies).",
