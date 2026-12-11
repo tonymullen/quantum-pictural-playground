@@ -18,7 +18,8 @@
  *       For a circuit, `only` (gate ids, e.g. ['ctrl', 'X']), `maxGates` and
  *       `adjacent` (two-qubit gates on neighbouring wires), `maxT` say what it may be
  *       built from (PQS ch. 4: CNOT circuits, on a line). upToPhase: true
- *       also accepts it times a global phase e^{iα} (PQS ch. 6). sameAs (a document
+ *       also accepts it times a global phase e^{iα} (PQS ch. 6), and upToScalar: true
+ *       times any non-zero number (PQP's “equal up to a number”). sameAs (a document
  *       name) in place of `equals`: the same map as that document (without `doc`:
  *       some other circuit of the workbook is).
  *   { kind: 'formula', doc, tensor?, orderMatters?, label }
@@ -386,9 +387,9 @@ const GRADERS = {
         const A = numbersOf(d);
         if (!A) continue;
         let same = A.rows === B.rows && A.cols === B.cols && Tensor.equal(A, B, 1e-8);
-        if (!same && c.upToPhase && proportional(B, A)) {
+        if (!same && (c.upToPhase || c.upToScalar) && proportional(B, A)) {
           const k = A.d.findIndex(z => C.abs(z) > 1e-9);
-          same = Math.abs(C.abs(A.d[k]) - C.abs(B.d[k])) < 1e-8;
+          same = !!c.upToScalar || Math.abs(C.abs(A.d[k]) - C.abs(B.d[k])) < 1e-8;
         }
         if (!same) continue;
         const wrong = circuitRule(d, c) || (gatesMatch(d, c.gates) ? null : 'it does not have the gates asked for');
@@ -406,6 +407,8 @@ const GRADERS = {
       const r = SyncController.check(d, c.equals);
       // upToPhase: a global phase e^{iα} does not count (PQS ch. 6: a stabiliser state, or a Clifford, is fixed up to one)
       if (c.upToPhase && !r.exact && r.status === 'equivalent' && r.scalar && Math.abs(Math.hypot(r.scalar[0], r.scalar[1]) - 1) < 1e-9) r.exact = true;
+      // upToScalar: any non-zero number does not count (PQP's ≈, equal up to a number)
+      if (c.upToScalar && !r.exact && r.status === 'equivalent') r.exact = true;
       if (r.exact && nodesMatch(d, c.nodes) && gatesMatch(d, c.gates)) {
         const wrong = circuitRule(d, c);
         if (wrong) return { detail: `“${d.name}” is the right map, but ${wrong}` };

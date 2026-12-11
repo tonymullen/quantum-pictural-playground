@@ -12,13 +12,13 @@
  * supposes something false on purpose).
  *
  *   replayOps(prev, ops, proof)        → { doc, uses: Set<ruleId> } | { why }
- *   verifyOps(prev, next, ops, proof)  → { ok, hint, uses }
+ *   verifyOps(prev, next, ops, proof)  → { ok, hint, uses, general }   (general: rules used only in a form that holds in every theory with spiders)
  *   deriveEnds(part, proof, store)     → { lhs, rhs, relation } | { why }  (a line from a line or a proof)
  *   matchesPremise(lhs, rhs, premise)  → bindings | null
  *   relabel(doc, map)                  → a copy with symbols renamed (U → V†)
  */
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
-import { rulesFor, applyRewrite } from '../DiagramEditor/Rewrites.js';
+import { rulesFor, applyRewrite, holdsInEveryTheory } from '../DiagramEditor/Rewrites.js';
 import { copyFragment, pasteFragment, replaceRegion, fits } from '../DiagramEditor/Fragment.js';
 import { unfoldBox, foldRegion, adjointFragment, isFolded } from '../DiagramEditor/Fold.js';
 import { pullTautChecked } from '../DiagramEditor/PullTaut.js';
@@ -85,6 +85,7 @@ export function replayOps(prev, ops, proof) {
   const doc = prev.cloneKeepingIds();
   doc.ownerProof = prev.ownerProof;            // (a rewrite that uses an assumption looks it up through the proof)
   const uses = new Set();
+  const general = new Set(), special = new Set();   // rules used only in a form that holds in every theory with spiders / used otherwise
   for (const op of ops || []) {
     const keys = [...doc.nodes.keys()];
     const at = k => doc.nodes.get(keys[k]);
@@ -93,6 +94,7 @@ export function replayOps(prev, ops, proof) {
         const ids = (op.sel || []).map(k => keys[k]).filter(Boolean);
         const rule = rulesFor(doc, ids).find(r => r.id === op.rule);
         if (!rule) return { why: `the rewrite “${op.rule}” no longer applies to the pieces it was used on` };
+        (holdsInEveryTheory(op.rule, rule.ctx) ? general : special).add(op.rule);
         const res = applyRewrite(doc, rule);
         if (!res.ok) return { why: res.why };
         uses.add(op.rule);
@@ -133,7 +135,8 @@ export function replayOps(prev, ops, proof) {
       } else return { why: `unknown step ${op.op}` };
     } catch (e) { return { why: e.message }; }
   }
-  return { doc, uses };
+  // a rule counts as general only if every use of it in the step was in that form
+  return { doc, uses, general: new Set([...general].filter(id => !special.has(id))) };
 }
 
 /** Is `next` exactly `prev` with its ops applied? */
@@ -143,7 +146,7 @@ export function verifyOps(prev, next, ops, proof) {
   if (!samePicture(r.doc, next)) {
     return { ok: false, uses: r.uses, hint: 'This step is not the step before with its rule applied (was it changed by hand afterwards?) — redo it with the tools, or undo the change' };
   }
-  return { ok: true, uses: r.uses, hint: '' };
+  return { ok: true, uses: r.uses, general: r.general, hint: '' };
 }
 
 /** A copy of doc with symbols renamed: map { U: 'V†', f: 'g' } (a † or ᵀ after the name turns the box over). */

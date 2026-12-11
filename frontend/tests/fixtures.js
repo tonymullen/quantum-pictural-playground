@@ -5049,6 +5049,58 @@ log('\n=== M1z: fixes from the review of PR #11 ===');
   const v = l => parseScalarLabel(l), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-12;
   assert(near(v('1/2√2'), [1 / (2 * Math.SQRT2), 0]) && near(v('1/2i'), [0, 0.5]) && near(v('1/2 e^(iπ/4)'), [0.5 * Math.SQRT1_2, 0.5 * Math.SQRT1_2]),
     'Number labels: 1/2√2 is 1/(2√2), as older versions wrote it, but 1/2i is still i/2 and 1/2 e^(iπ/4) still e^(iπ/4)/2');
+  {
+    DocumentStore.clear();
+    const d = DocumentStore.add(new DiagramDocument('Bell')); addN(d, NT.Z_SPIDER, 0, 0, { inputs: 0, outputs: 2 });
+    const g = c => gradeExercise([{ kind: 'diagram', doc: 'Bell', label: 'b', ...c }], { store: DocumentStore, formulas: [], answers: {} }).results[0].ok;
+    assert(!g({ equals: '3i(|00\\rangle + |11\\rangle)' }) && g({ equals: '3i(|00\\rangle + |11\\rangle)', upToScalar: true })
+      && !g({ equals: '3i(|00\\rangle + |11\\rangle)', upToPhase: true }) && !g({ equals: '|00\\rangle - |11\\rangle', upToScalar: true }),
+      'upToScalar: a two-legged Z spider is 3i(|00⟩ + |11⟩) up to a number (not up to a phase), but not |00⟩ − |11⟩');
+    DocumentStore.clear();
+  }
+  // white dots (PQP ch. 8): fusion, a thin wire through a dot, and copying a basis state — each kept only if the numbers agree
+  {
+    const evD = d => { try { return evaluateDiagram(diagramToIR(d)).tensor; } catch { return null; } };
+    const dot = (d, x, y, ins, outs) => { const n = addN(d, NT.DOT, x, y, { inputs: ins.length, outputs: outs.length }); n.legThick = { in: ins, out: outs }; return n; };
+    const tryRule = (d, ids, id) => {
+      const r = rulesFor(d, ids).find(x => x.id === id); if (!r) return 'not offered';
+      const before = evD(d), res = applyRewrite(d, r), after = evD(d);
+      return res.ok && before && after && Tensor.equal(before, after, 1e-9) ? 'ok' : `failed: ${res.why || 'numbers differ'}`;
+    };
+    const out = {};
+    // measure, then copy the bit (thin wire between)
+    let d = new DiagramDocument('f1'); let a = dot(d, 0, 100, [true], [false, false]), b = dot(d, 0, 0, [false], [false, true]); w(d, a, 0, b, 0);
+    out['fuse (thin wire)'] = tryRule(d, [a.id, b.id], 'fuse');
+    out['fused dot keeps its legs'] = (() => { const n = [...d.nodes.values()].find(x => x.type === NT.DOT); return n && JSON.stringify(n.legThick) === JSON.stringify({ in: [true], out: [false, false, true] }) ? 'ok' : JSON.stringify(n && n.legThick); })();
+    // encode, then measure (thick wire between): Thm 8.72
+    d = new DiagramDocument('f2'); a = dot(d, 0, 100, [false], [true, false]); b = dot(d, 0, 0, [true], [false]); w(d, a, 0, b, 0);
+    out['fuse (thick wire)'] = tryRule(d, [a.id, b.id], 'fuse');
+    d = new DiagramDocument('id'); a = dot(d, 0, 0, [false], [false]);
+    out['thin dot is a wire'] = tryRule(d, [a.id], 'identity');
+    d = new DiagramDocument('deco'); a = dot(d, 0, 0, [true], [true]);
+    out['thick dot is not offered as a wire'] = rulesFor(d, [a.id]).some(x => x.id === 'identity') ? 'offered' : 'ok';
+    d = new DiagramDocument('copy'); a = dot(d, 0, 0, [false], [false, true]); const k = addN(d, NT.STATE, 0, 60, { inputs: 0, outputs: 1, label: '1' }); w(d, k, 0, a, 0);
+    out['copy 1 onto a thin and a thick leg'] = tryRule(d, [a.id, k.id], 'copy');
+    const bad = Object.entries(out).filter(([, v]) => v !== 'ok');
+    assert(!bad.length, `White dots: fusion along thin and thick wires, a thin dot as a wire, and copying a basis state, each exact${bad.length ? ': ' + bad.map(([k2, v]) => `${k2} ${v}`).join('; ') : ''}`);
+  }
+  // strict proofs: fusing phase-free spiders or white dots holds in every theory with spiders; with phases it does not
+  {
+    const strictFuse = (label, kind = NT.Z_SPIDER) => {
+      const p = DocumentStore.add(new ProofDocument('strict fuse ' + label)); p.strict = true;
+      const d0 = new DiagramDocument('f'); const a = addN(d0, kind, 0, 100, { inputs: 1, outputs: 1, label }), b = addN(d0, kind, 0, 0, { inputs: 1, outputs: 1, label });
+      if (kind === NT.DOT) { a.legThick = { in: [false], out: [false] }; b.legThick = { in: [false], out: [false] }; }
+      w(d0, a, 0, b, 0);
+      p.insertDiagram(d0); p.duplicateStep(0);
+      const d1 = p.steps[1].diagram, ids = [...d1.nodes.keys()];
+      const ok = applyRewrite(d1, rulesFor(d1, ids).find(x => x.id === 'fuse')).ok;
+      p.setOps(1, [{ op: 'rewrite', rule: 'fuse', sel: [0, 1] }]);
+      return ok && p.checkStep(1);
+    };
+    const plain = strictFuse(''), dots = strictFuse('', NT.DOT), phased = strictFuse('π/2');
+    assert(plain.status === 'ok' && dots.status === 'ok' && phased.status === 'fail' && /linear maps/.test(phased.hint),
+      `Strict: fusing phase-free spiders or white dots is allowed, fusing π/2 phases is not (${phased.hint})`);
+  }
   const tall = new CircuitDocument('tall', 3);
   tall._edit(() => { tall.columns = [[{ gate: 'ctrl' }, { gate: 'ctrl' }, { gate: 'X' }], [{ gate: 'measure' }, null, null], [{ gate: 'X' }, null, null]]; });
   tall.controlStyle = 'hbox';

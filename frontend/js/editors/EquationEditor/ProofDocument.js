@@ -485,7 +485,7 @@ export default class ProofDocument {
       if (!v.ok && (this.strict || usesHyp)) return { status: 'fail', symbols: [], hint: v.hint };
       if (v.ok && (this.strict || usesHyp)) {
         if (this.strict) {
-          const bad = [...v.uses].map(ruleById).filter(r => r && !strictAllows(r));
+          const bad = [...v.uses].filter(id => !(v.general && v.general.has(id))).map(ruleById).filter(r => r && !strictAllows(r));
           if (bad.length) return { status: 'fail', symbols: [], hint: `${bad.map(r => r.name).join(', ')} holds for linear maps, not in every process theory — a strict proof cannot use it` };
         }
         const approx = [...v.uses].includes('approx');

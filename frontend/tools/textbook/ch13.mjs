@@ -606,8 +606,8 @@ exercises.push({
   done: 'Both diagrams are built and right, and the questions are answered.',
   checks: [
     { kind: 'diagram', doc: 'GHZ', equals: '|000\\rangle + |111\\rangle', nodes: { 'z-spider': [''] }, label: '(a) “GHZ” is one Z spider, and is |000⟩ + |111⟩' },
-    { kind: 'diagram', doc: 'W from spiders', equals: '\\frac{\\sqrt{6}}{4} i (|011\\rangle + |101\\rangle + |110\\rangle)', nodes: { 'x-spider': ['', '', ''] },
-      label: '(b) “W from spiders” is PQP’s triangle of three X spiders and three π/3 phases' },
+    { kind: 'diagram', doc: 'W from spiders', equals: '|011\\rangle + |101\\rangle + |110\\rangle', upToScalar: true, nodes: { 'x-spider': ['', '', ''] },
+      label: '(b) “W from spiders” is PQP’s triangle of three X spiders and three π/3 phases, equal to |011⟩ + |101⟩ + |110⟩ up to a number' },
     { kind: 'choice', id: 'q1', label: '(b) The number',
       question: 'The triangle is c · (|011⟩ + |101⟩ + |110⟩). What is c?',
       options: ['1', '−i√6/4', '1/√3', 'i√6/4'],

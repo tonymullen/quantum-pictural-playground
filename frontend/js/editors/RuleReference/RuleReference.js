@@ -53,7 +53,7 @@ export default class RuleReference {
 
   render() {
     const q = this.searchEl.value.trim();
-    const shown = (q ? searchRules(q) : RULES).filter(r => !this.strictBox.checked || strictAllows(r) || r.kind === 'inference');
+    const shown = (q ? searchRules(q) : RULES).filter(r => !this.strictBox.checked || strictAllows(r) || r.strictWhen || r.kind === 'inference');
     this.countEl.textContent = `${shown.length} of ${RULES.length}`;
     this.listEl.innerHTML = '';
     if (!shown.length) { const p = document.createElement('div'); p.className = 'rule-ref-none'; p.textContent = 'No rule matches'; this.listEl.appendChild(p); return; }
@@ -81,10 +81,11 @@ export default class RuleReference {
       ref.append(' · ', q);
     }
     const th = document.createElement('span');
-    th.className = 'rule-theory ' + (strictAllows(r) ? 'any' : r.kind === 'inference' ? 'any' : 'linear');
-    th.textContent = r.kind === 'inference' ? 'from an equation' : strictAllows(r) ? 'every theory' : 'linear maps';
+    th.className = 'rule-theory ' + (strictAllows(r) || r.strictWhen ? 'any' : r.kind === 'inference' ? 'any' : 'linear');
+    th.textContent = r.kind === 'inference' ? 'from an equation' : strictAllows(r) ? 'every theory' : r.strictWhen ? 'every theory, for ' + r.strictWhen.replace(/^always.*/, 'phase-free spiders') : 'linear maps';
     th.title = r.kind === 'inference' ? 'Makes a new line of a proof from a line already proved (or another proof)'
-      : strictAllows(r) ? 'Holds in every process theory: a strict proof may use it' : 'Holds for linear maps (checked with numbers): not in a strict proof';
+      : strictAllows(r) ? 'Holds in every process theory: a strict proof may use it'
+      : r.strictWhen ? `Holds in every process theory with spiders for ${r.strictWhen.replace(/^always.*/, 'phase-free spiders')}: a strict proof may use it there, and not with phases` : 'Holds for linear maps (checked with numbers): not in a strict proof';
     top.append(name, ref, th);
     const stmt = document.createElement('div'); stmt.className = 'rule-statement'; stmt.textContent = r.statement;
     const how = document.createElement('div'); how.className = 'rule-how'; how.textContent = `How: ${r.how}`;
