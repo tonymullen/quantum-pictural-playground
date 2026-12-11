@@ -95,10 +95,10 @@ Do **not** modify app code (`js/`, `css/`), `bib.js`, `chapters.js`, `build-demo
   - In a generator: `import SumDocument from '../../js/editors/SumEditor/SumDocument.js'`, then `const s = DocumentStore.add(new SumDocument('name')); s.mode = 'mix'; s.addTerm(doc.id, '1/2')`.
   - Panel type: `'Mix & Superpose Editor'`, state `{ docId }`.
   - There is **no grader check kind for sums yet**; if you want one, it's a Gap. A Numbers-style check on the term circuits, or a choice question, can stand in.
-- **The Numbers Editor:** matrix / colour map, properties (unitary, self-adjoint, positive, projector, isometry), rank, eigenvalues, Schmidt coefficients, density matrix, purity, causality badge, the 3D Bloch ball (colour by |r|, drag to turn), probabilities of classical outcomes.
+- **The Numbers Editor:** matrix / color map, properties (unitary, self-adjoint, positive, projector, isometry), rank, eigenvalues, Schmidt coefficients, density matrix, purity, causality badge, the 3D Bloch ball (color by |r|, drag to turn), probabilities of classical outcomes.
 - **The Amplitude Viewer:** circle notation; partial states over chosen wires, split by measured outcomes; explicit notes when entanglement means a part has no state of its own.
 - **The Dirac Formula Editor:** generate and verify; familiar vs PQP forms (ρ ↦ ΣKρK† vs hatted doubled form); Σ.
-- **The Proof Editor:** forms (equation, contradiction, cases, witness); strict mode; given/suppose hypotheses; premises; one-click rewrites (see `js/editors/DiagramEditor/Rewrites.js`: fuse, identity, hh, colour change, π-copy, copy, hopf, bend, zero, numbers, approx); slide round cups and caps, pull taut, fold/unfold boxes; the Rule Reference (`js/core/RuleBook.js`, named rules).
+- **The Proof Editor:** forms (equation, contradiction, cases, witness); strict mode; given/suppose hypotheses; premises; one-click rewrites (see `js/editors/DiagramEditor/Rewrites.js`: fuse, identity, hh, color change, π-copy, copy, hopf, bend, zero, numbers, approx); slide round cups and caps, pull taut, fold/unfold boxes; the Rule Reference (`js/core/RuleBook.js`, named rules).
   - **There is no bialgebra (strong complementarity) rewrite or named rule.** A non-strict step using it still checks numerically.
 - **Workspaces** (app bar): ready-made layouts, including "Mixed states".
 

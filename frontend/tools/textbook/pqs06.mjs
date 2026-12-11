@@ -1,5 +1,5 @@
 /**
- * Chapter 6 — Stabiliser theory (Picturing Quantum Software ch. 6): Part II,
+ * Chapter 6 — Stabilizer theory (Picturing Quantum Software ch. 6): Part II,
  * its demos and exercise starters.
  *
  * Text: textbook/pqs06.html. PQS numbers are checked against its HTML edition,
@@ -10,14 +10,14 @@
  * The book cites the online numbers and says so.
  *
  * Conventions, checked against js/core/Stabiliser.js: Pauli strings are written
- * qubit by qubit, q0 first; Y = iXZ; the Stabiliser View lists a Clifford's
+ * qubit by qubit, q0 first; Y = iXZ; the Stabilizer View lists a Clifford's
  * tableau as X_q ↦ U X_q U†, Z_q ↦ U Z_q U† (PQS (6.17) writes the same
  * information as columns, with a row of signs). Its values agree with PQS:
  * the CNOT's tableau (6.17), the Paulis' (6.18), S X S† = Y, and CNOT (X ⊗ Y)
  * CNOT† = Y ⊗ Z (§6.4.2). Bit strings follow PQS (6.19)–(6.20), Z bits first, and
  * Ŝ(U)'s columns are the images of Z_q then X_q, as for Ŝ(CNOT) after (6.23).
  *
- * A stabiliser state, and a Clifford, are fixed by their Paulis only up to a
+ * A stabilizer state, and a Clifford, are fixed by their Paulis only up to a
  * global phase (Cor. 6.3.1, Prop. 6.4.3), so the circuits built in
  * Exercises 6.4 and 6.7 are checked with upToPhase.
  *
@@ -55,10 +55,10 @@ function graphStateFormula(n, edges) {
 demos.push({
   id: 'pqs06-tour',
   anchor: 'playground',
-  name: '6.0 Stabilisers and tableaux',
-  description: 'PQS ch. 6 in the Stabiliser View. Above, a circuit that makes the Bell state from |00⟩: the view lists '
-    + 'its stabilisers, XX and ZZ (PQS Example 6.3.7). Below, a single CNOT with its inputs left open: the view shows '
-    + 'its stabiliser tableau, where it sends each X and Z under conjugation (PQS (6.17)), and pushes the Pauli string XY '
+  name: '6.0 Stabilizers and tableaux',
+  description: 'PQS ch. 6 in the Stabilizer View. Above, a circuit that makes the Bell state from |00⟩: the view lists '
+    + 'its stabilizers, XX and ZZ (PQS Example 6.3.7). Below, a single CNOT with its inputs left open: the view shows '
+    + 'its stabilizer tableau, where it sends each X and Z under conjugation (PQS (6.17)), and pushes the Pauli string XY '
     + 'through it, to YZ (PQS §6.4.2). Add or remove gates and watch both views change.',
   features: ['stabiliser-view', 'stabiliser-state', 'stabiliser-tableau', 'stabiliser-push', 'circuit-inputs',
     'circuit-place-gates', 'circuit-control', 'gate-h', 'gate-x'],
@@ -66,8 +66,8 @@ demos.push({
     const bell = circuit('Bell state', 2, [[0, 0, 'H'], ...cx(1, 0, 1)], ['0', '0']);
     const cnot = circuit('A CNOT', 2, cx(0, 0, 1), open(2));
     return split('vertical', 0.5,
-      split('horizontal', 0.5, leaf('Circuit Editor', { docId: bell.id }), leaf('Stabiliser View', { docId: bell.id })),
-      split('horizontal', 0.5, leaf('Circuit Editor', { docId: cnot.id }), leaf('Stabiliser View', { docId: cnot.id, pauli: 'XY' })));
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: bell.id }), leaf('Stabilizer View', { docId: bell.id })),
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: cnot.id }), leaf('Stabilizer View', { docId: cnot.id, pauli: 'XY' })));
   },
 });
 
@@ -98,7 +98,7 @@ demos.push({
     + 'into it gives the projector ½(I + (−1)ᵏP) (Definition 6.2.3, Proposition 6.2.4). Top left is the Pauli box for XZ, '
     + 'the Diagram Editor’s Pauli box piece renamed XZ; top right is the same box unfolded (U), as PQS (6.8) draws it: a Z '
     + 'spider on each qubit, between H and H for X, all joined to the outcome by one X spider, and the number √2. Below, the '
-    + 'box for XX with the outcome 0 plugged in, as 1/√2 times an X effect (PQS’s normalisation), and its matrix ½(I + XX).',
+    + 'box for XX with the outcome 0 plugged in, as 1/√2 times an X effect (PQS’s normalization), and its matrix ½(I + XX).',
   features: ['diagram-pauli-box', 'diagram-fold', 'node-x-spider', 'node-scalar', 'numbers-matrix'],
   build() {
     const folded = diagram('Pauli box XZ', d => { addPauliBox(d, 'XZ', 300, 300); });
@@ -119,16 +119,16 @@ demos.push({
   id: 'pqs06-graph',
   anchor: 'sec-6-3',
   name: '6.3 A graph state',
-  description: 'PQS Example 6.3.8: a graph state is a stabiliser state. Three qubits start in |+⟩, and a CZ joins each '
-    + 'pair connected in the graph, here a line 0 — 1 — 2. For each vertex, the Stabiliser View lists X on it and Z on '
-    + 'each of its neighbours: XZI, ZXZ, IZX. Add a CZ between q0 and q2 to close the triangle, and watch the '
-    + 'stabilisers follow the rule.',
+  description: 'PQS Example 6.3.8: a graph state is a stabilizer state. Three qubits start in |+⟩, and a CZ joins each '
+    + 'pair connected in the graph, here a line 0 — 1 — 2. For each vertex, the Stabilizer View lists X on it and Z on '
+    + 'each of its neighbors: XZI, ZXZ, IZX. Add a CZ between q0 and q2 to close the triangle, and watch the '
+    + 'stabilizers follow the rule.',
   features: ['stabiliser-view', 'stabiliser-state', 'circuit-inputs', 'circuit-control', 'gate-z', 'circuit-show-diagram'],
   build() {
     const g = circuit('Graph state on a line', 3, [...cz(0, 0, 1), ...cz(1, 1, 2)], ['+', '+', '+']);
     return split('horizontal', 0.5,
       split('vertical', 0.5, leaf('Circuit Editor', { docId: g.id }), leaf('Diagram Editor', { docId: derivedDiagram(g).id, orientation: 'circuit', view: { fitted: true } })),
-      leaf('Stabiliser View', { docId: g.id }));
+      leaf('Stabilizer View', { docId: g.id }));
   },
 });
 
@@ -143,7 +143,7 @@ demos.push({
   features: ['stabiliser-view', 'stabiliser-tableau', 'circuit-select-copy', 'gate-x', 'gate-y', 'gate-z'],
   build() {
     const c = circuit('X, Z and Y', 3, [[0, 0, 'X'], [0, 1, 'Z'], [0, 2, 'Y']], open(3));
-    return split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id }));
+    return split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id }));
   },
 });
 
@@ -152,12 +152,12 @@ demos.push({
   anchor: 'sec-6-4-bits',
   name: '6.5 Bit strings and a symplectic matrix',
   description: 'PQS §6.4.3–6.4.4: a Pauli string as a bit string (z⃗ | x⃗), Z bits first, and a Clifford as a 2n × 2n matrix of bits. '
-    + 'The Stabiliser View’s As bit strings section is open: the CNOT’s matrix Ŝ(CNOT), as PQS writes it after (6.23), a check that it is '
+    + 'The Stabilizer View’s As bit strings section is open: the CNOT’s matrix Ŝ(CNOT), as PQS writes it after (6.23), a check that it is '
     + 'symplectic, and Y ⊗ X = (10|11) pushed through it to (10|10), which is Y ⊗ I.',
   features: ['stabiliser-view', 'stabiliser-bits', 'stabiliser-push', 'circuit-control'],
   build() {
     const c = circuit('CNOT', 2, cx(0, 0, 1), open(2));
-    return split('horizontal', 0.45, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id, pauli: 'YX', bits: true }));
+    return split('horizontal', 0.45, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id, pauli: 'YX', bits: true }));
   },
 });
 
@@ -165,46 +165,46 @@ demos.push({
   id: 'pqs06-inputs',
   anchor: 'sec-6-5',
   name: '6.6 The inputs |±i⟩ and |T⟩',
-  description: 'Two more of the circuit’s fixed inputs. Above, |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ on two qubits: the Stabiliser View '
-    + 'shows they are stabilised by +Y and −Y. Below, the magic state |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2 (PQS §3.3.1, normalised here): no Pauli '
+  description: 'Two more of the circuit’s fixed inputs. Above, |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ on two qubits: the Stabilizer View '
+    + 'shows they are stabilized by +Y and −Y. Below, the magic state |T⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2 (PQS §3.3.1, normalized here): no Pauli '
     + 'string fixes it, so the view reads the circuit’s gates as a map instead. The Numbers Editor shows its amplitudes.',
   features: ['stabiliser-view', 'stabiliser-state', 'circuit-inputs', 'numbers-linked'],
   build() {
     const y = circuit('Y eigenstates', 2, [], ['+i', '-i']);
     const t = circuit('A magic state', 1, [], ['T']);
     return split('vertical', 0.5,
-      split('horizontal', 0.5, leaf('Circuit Editor', { docId: y.id }), leaf('Stabiliser View', { docId: y.id })),
-      split('horizontal', 0.5, leaf('Circuit Editor', { docId: t.id }), split('vertical', 0.5, leaf('Stabiliser View', { docId: t.id }), leaf('Numbers Editor', { docId: t.id }))));
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: y.id }), leaf('Stabilizer View', { docId: y.id })),
+      split('horizontal', 0.5, leaf('Circuit Editor', { docId: t.id }), split('vertical', 0.5, leaf('Stabilizer View', { docId: t.id }), leaf('Numbers Editor', { docId: t.id }))));
   },
 });
 
 /* ---------------- Exercises ---------------- */
 
-// 6.1: read off the stabilisers of a two-qubit state
+// 6.1: read off the stabilizers of a two-qubit state
 exercises.push({
-  title: 'Reading off stabilisers',
+  title: 'Reading off stabilizers',
   level: 1,
-  summary: 'Find the two Pauli strings that stabilise (|01⟩ + |10⟩)/√2, and see why no stabiliser group contains −I (PQS Def. 6.1.1, Prop. 6.1.8).',
-  statement: 'A Pauli string P **stabilises** a state |ψ⟩ when P|ψ⟩ = |ψ⟩ (PQS Definition 6.1.1). The circuit **Prepared** '
+  summary: 'Find the two Pauli strings that stabilize (|01⟩ + |10⟩)/√2, and see why no stabilizer group contains −I (PQS Def. 6.1.1, Prop. 6.1.8).',
+  statement: 'A Pauli string P **stabilizes** a state |ψ⟩ when P|ψ⟩ = |ψ⟩ (PQS Definition 6.1.1). The circuit **Prepared** '
     + 'starts from |00⟩, makes the Bell state with H and a CNOT (PQS Example 6.3.7), and then flips q1 with an X gate, '
     + 'so its output is (|01⟩ + |10⟩)/√2.\n\n'
-    + '- (a) Work out by hand which of XX, ZZ, −XX and −ZZ stabilise this state, then answer the first question below. '
-    + 'You can check your answer in the Stabiliser View.\n'
+    + '- (a) Work out by hand which of XX, ZZ, −XX and −ZZ stabilize this state, then answer the first question below. '
+    + 'You can check your answer in the Stabilizer View.\n'
     + '- (b) Answer the second question.',
   done: 'Both questions are answered.',
   features: ['stabiliser-view', 'stabiliser-state', 'exercise-choice'],
   checks: [
-    { kind: 'choice', id: 'gens', label: '(a) Its stabilisers',
-      question: 'Which two Pauli strings generate the stabiliser group of (|01⟩ + |10⟩)/√2?',
+    { kind: 'choice', id: 'gens', label: '(a) Its stabilizers',
+      question: 'Which two Pauli strings generate the stabilizer group of (|01⟩ + |10⟩)/√2?',
       options: ['XX and −ZZ', 'XX and ZZ', '−XX and ZZ', 'XZ and ZX'],
       answer: 0,
       explain: 'XX swaps |01⟩ and |10⟩, so it fixes their sum. Z ⊗ Z gives −1 on both |01⟩ and |10⟩, so it is −ZZ that fixes the state.',
       why: [null,
-        'Those stabilise the Bell state (|00⟩ + |11⟩)/√2, before the X gate. Try Z ⊗ Z on |01⟩.',
+        'Those stabilize the Bell state (|00⟩ + |11⟩)/√2, before the X gate. Try Z ⊗ Z on |01⟩.',
         'Try X ⊗ X on |01⟩ + |10⟩: it swaps the two terms, so it leaves the sum alone.',
         'Apply XZ to |01⟩: you get −|11⟩, which is not part of the state at all.'] },
     { kind: 'choice', id: 'minusI', label: '(b) Why not −I',
-      question: 'PQS Proposition 6.1.8 says that a stabiliser group never contains −I. Why?',
+      question: 'PQS Proposition 6.1.8 says that a stabilizer group never contains −I. Why?',
       options: [
         '−I|ψ⟩ = −|ψ⟩, so the only state −I fixes is the zero vector',
         '−I is not a Pauli string',
@@ -212,7 +212,7 @@ exercises.push({
         'A group containing −I would be infinite',
       ],
       answer: 0,
-      explain: 'A stabiliser group must fix some non-zero state (Definition 6.1.7). If −I were in it, every state it fixed would satisfy |ψ⟩ = −|ψ⟩.',
+      explain: 'A stabilizer group must fix some non-zero state (Definition 6.1.7). If −I were in it, every state it fixed would satisfy |ψ⟩ = −|ψ⟩.',
       why: [null,
         '−I is i²·I, which is in the Pauli group: it is the identity string with the phase −1.',
         '−I commutes with everything.',
@@ -271,7 +271,7 @@ exercises.push({
   level: 2,
   summary: 'Build the projector ½(I − X ⊗ Z) from a Pauli box, unfold the box for XIZ, and read what the measure-box equations say (PQS Def. 6.2.3, Prop. 6.2.4, Def. 6.2.6).',
   statement: 'A Pauli box for a Pauli string P has the qubits’ wires and one more output, the outcome. Plugging the '
-    + 'normalised effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS '
+    + 'normalized effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS '
     + 'Definition 6.2.3, Proposition 6.2.4). PQS writes ⟨k| as an X effect with phase kπ, times 1/√2. In the Diagram '
     + 'Editor, the Pauli box is the last piece under Components; its outcome is its first (leftmost) output, and you '
     + 'choose P by renaming the box.\n\n'
@@ -306,29 +306,29 @@ exercises.push({
   },
 });
 
-// 6.4: a state from its stabilisers
+// 6.4: a state from its stabilizers
 const CLIFFORD = ['H', 'S', 'Sdg', 'X', 'Y', 'Z', 'ctrl', 'actrl', 'swap'];
 exercises.push({
-  title: 'A state from its stabilisers',
+  title: 'A state from its stabilizers',
   level: 2,
-  summary: 'Build the three-qubit state stabilised by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).',
+  summary: 'Build the three-qubit state stabilized by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).',
   statement: 'Three independent, commuting Pauli strings on three qubits fix a single state, up to a global phase '
-    + '(PQS Corollary 6.3.4). Every such stabiliser state can be made, up to a scalar, from |0⋯0⟩ by a circuit of H, S and '
+    + '(PQS Corollary 6.3.4). Every such stabilizer state can be made, up to a scalar, from |0⋯0⟩ by a circuit of H, S and '
     + 'CNOT gates (Theorem 6.3.18).\n\n'
-    + '- (a) In the circuit **Yours**, whose inputs are |000⟩, build the state stabilised by −XXX, ZZI and IZZ. Use '
-    + 'Clifford gates only (H, S, S†, the Paulis, CNOT, CZ and swaps). The Stabiliser View lists the stabilisers of '
-    + 'what you have so far, and since a stabiliser state is fixed only up to a global phase, the check ignores one.\n',
-  done: '“Yours” makes the state stabilised by −XXX, ZZI and IZZ, from Clifford gates.',
+    + '- (a) In the circuit **Yours**, whose inputs are |000⟩, build the state stabilized by −XXX, ZZI and IZZ. Use '
+    + 'Clifford gates only (H, S, S†, the Paulis, CNOT, CZ and swaps). The Stabilizer View lists the stabilizers of '
+    + 'what you have so far, and since a stabilizer state is fixed only up to a global phase, the check ignores one.\n',
+  done: '“Yours” makes the state stabilized by −XXX, ZZI and IZZ, from Clifford gates.',
   features: ['stabiliser-view', 'stabiliser-state', 'circuit-place-gates', 'circuit-control', 'gate-h', 'gate-z', 'gate-x'],
   checks: [
     { kind: 'diagram', doc: 'Yours', equals: '\\frac{1}{\\sqrt{2}}(|000\\rangle - |111\\rangle)', upToPhase: true, only: CLIFFORD,
-      label: '(a) “Yours” is the state stabilised by −XXX, ZZI and IZZ (up to a global phase)' },
+      label: '(a) “Yours” is the state stabilized by −XXX, ZZI and IZZ (up to a global phase)' },
   ],
   ungraded: [],
   build() {
     const c = circuit('Yours', 3, [], ['0', '0', '0']);
     c._undoStack = [];
-    return withExercise(split('horizontal', 0.55, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+    return withExercise(split('horizontal', 0.55, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id })));
   },
 });
 
@@ -337,33 +337,33 @@ const SQUARE = [[0, 1], [1, 2], [2, 3], [3, 0]];
 exercises.push({
   title: 'A graph state on a square',
   level: 2,
-  summary: 'Make the graph state of a square, read its stabilisers by PQS’s rule, and find another member of its stabiliser group (PQS Example 6.3.8).',
+  summary: 'Make the graph state of a square, read its stabilizers by PQS’s rule, and find another member of its stabilizer group (PQS Example 6.3.8).',
   statement: 'A graph state starts with |+⟩ on every vertex and applies a CZ for every edge. For each vertex v, the Pauli '
-    + 'string with X on v and Z on each of v’s neighbours stabilises it (PQS Example 6.3.8).\n\n'
+    + 'string with X on v and Z on each of v’s neighbors stabilizes it (PQS Example 6.3.8).\n\n'
     + '- (a) In the circuit **Square**, build the graph state of the square with edges 0–1, 1–2, 2–3 and 3–0, using four CZ '
-    + 'gates. Then check that the Stabiliser View lists what the rule predicts.\n'
-    + '- (b) A stabiliser group contains every product of its generators. Multiply the stabilisers of vertices 0 and 2 '
+    + 'gates. Then check that the Stabilizer View lists what the rule predicts.\n'
+    + '- (b) A stabilizer group contains every product of its generators. Multiply the stabilizers of vertices 0 and 2 '
     + 'by hand, keeping track of the phase, and answer the question below.',
   done: '“Square” is the square’s graph state, made of four CZs, and the question is answered.',
   features: ['stabiliser-view', 'stabiliser-state', 'circuit-inputs', 'circuit-control', 'gate-z', 'exercise-choice'],
   checks: [
     { kind: 'diagram', doc: 'Square', equals: graphStateFormula(4, SQUARE), upToPhase: true, only: ['ctrl', 'Z'], maxGates: 4,
       label: '(a) “Square” is the graph state of the square, from four CZs' },
-    { kind: 'choice', id: 'product', label: '(b) Another stabiliser',
-      question: 'Which of these is also a stabiliser of the square’s graph state?',
+    { kind: 'choice', id: 'product', label: '(b) Another stabilizer',
+      question: 'Which of these is also a stabilizer of the square’s graph state?',
       options: ['+XIXI', '−XIXI', '+XZXZ', '+ZZZZ'],
       answer: 0,
       explain: 'XZIZ · IZXZ: on q0, X·I = X; on q1, Z·Z = I; on q2, I·X = X; on q3, Z·Z = I. No factor of i appears, so the product is +XIXI.',
       why: [null,
         'Multiply the two generators qubit by qubit: Z·Z = I, and no minus sign appears anywhere. If −XIXI were in the group as well as +XIXI, so would be −I.',
-        'Its X parts are on q0 and q2, so it would have to be the product of those two vertices’ stabilisers. Work that product out.',
+        'Its X parts are on q0 and q2, so it would have to be the product of those two vertices’ stabilizers. Work that product out.',
         'Every generator has an X somewhere, so a product of generators with no X at all can only be I.'] },
   ],
   ungraded: [],
   build() {
     const c = circuit('Square', 4, [], ['+', '+', '+', '+']);
     c._undoStack = [];
-    return withExercise(split('horizontal', 0.55, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+    return withExercise(split('horizontal', 0.55, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id })));
   },
 });
 
@@ -375,7 +375,7 @@ exercises.push({
   statement: 'A Clifford’s tableau lists where it sends each $X_q$ and $Z_q$. Every other Pauli string is a product of these, times '
     + 'a phase, so its image is the same product of their images (PQS §6.4.2). For instance, $Y = iXZ$, so '
     + '$U Y U^\\dagger = i\\,(U X U^\\dagger)(U Z U^\\dagger)$.\n\n'
-    + '- (a) The circuit **U** is H on q0, a CNOT from q0 to q1, and S on q1. Read its tableau in the Stabiliser View, '
+    + '- (a) The circuit **U** is H on q0, a CNOT from q0 to q1, and S on q1. Read its tableau in the Stabilizer View, '
     + 'then work out $U (Z \\otimes Y) U^\\dagger$ by hand from the tableau, and answer the first question below.\n'
     + '- (b) Type ZY into the view’s Push a Pauli through to check, and answer the second question.',
   done: 'Both questions are answered.',
@@ -409,7 +409,7 @@ exercises.push({
   build() {
     const c = circuit('U', 2, [[0, 0, 'H'], ...cx(1, 0, 1), [2, 1, 'S']], open(2));
     c._undoStack = [];
-    return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+    return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id })));
   },
 });
 
@@ -421,7 +421,7 @@ exercises.push({
   statement: 'Every Clifford unitary is a circuit of H, S and CNOT gates (PQS Proposition 5.3.14, Theorem 6.3.17), and two Cliffords with the same '
     + 'tableau are equal up to a global phase (Proposition 6.4.3).\n\n'
     + '- (a) The circuit **Given** is a Y gate on q0 followed by a CZ. In **Yours**, build a circuit with the same tableau, '
-    + 'using only H, S and CNOT gates. Compare the two tableaux in the Stabiliser Views as you go.\n'
+    + 'using only H, S and CNOT gates. Compare the two tableaux in the Stabilizer Views as you go.\n'
     + '- (b) Answer the question below.',
   done: '“Yours” has the same tableau as “Given”, from H, S and CNOT gates, and the question is answered.',
   features: ['stabiliser-view', 'stabiliser-tableau', 'circuit-place-gates', 'circuit-control', 'gate-h', 'gate-s', 'exercise-choice'],
@@ -434,7 +434,7 @@ exercises.push({
       options: [
         'The tableau fixes a Clifford only up to a global phase, and H, S and CNOT may build it with a different one',
         'H, S and CNOT cannot make any global phase at all',
-        'The Stabiliser View ignores the signs in the tableau',
+        'The Stabilizer View ignores the signs in the tableau',
         'A global phase changes the tableau, so the checker cannot see it',
       ],
       answer: 0,
@@ -450,8 +450,8 @@ exercises.push({
     const y = circuit('Yours', 2, [], open(2));
     g._undoStack = []; y._undoStack = [];
     return withExercise(split('vertical', 0.5,
-      split('horizontal', 0.55, leaf('Circuit Editor', { docId: y.id }), leaf('Stabiliser View', { docId: y.id })),
-      leaf('Stabiliser View', { docId: g.id })));
+      split('horizontal', 0.55, leaf('Circuit Editor', { docId: y.id }), leaf('Stabilizer View', { docId: y.id })),
+      leaf('Stabilizer View', { docId: g.id })));
   },
 });
 
@@ -462,7 +462,7 @@ exercises.push({
   summary: 'Write Pauli strings as bit strings and single-qubit Cliffords as symplectic matrices, and see what the matrices forget (PQS §6.4.3–6.4.4, Prop. 6.4.7).',
   statement: 'PQS writes a Pauli string as a bit string (z⃗ | x⃗), with the Z bits first and the X bits second, so X = (0|1), Y = (1|1) '
     + 'and Z = (1|0) (PQS (6.19), (6.20)). A Clifford U then becomes a matrix of bits Ŝ(U), whose columns are the bit strings of '
-    + 'where it sends each $Z_q$ and then each $X_q$ (§6.4.4). The Stabiliser View shows both under As bit strings.\n\n'
+    + 'where it sends each $Z_q$ and then each $X_q$ (§6.4.4). The Stabilizer View shows both under As bit strings.\n\n'
     + '- (a) Work out the bit string of X ⊗ Y by hand, and answer the first question below.\n'
     + '- (b) The circuit **U** is a single H. Work out Ŝ(H) and Ŝ(S) by hand, then check them by changing the gate in **U** '
     + 'and opening As bit strings, and answer the second question.\n'
@@ -498,7 +498,7 @@ exercises.push({
   build() {
     const c = circuit('U', 1, [[0, 0, 'H']], open(1));
     c._undoStack = [];
-    return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+    return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id })));
   },
 });
 
@@ -547,7 +547,7 @@ exercises.push({
   level: 2,
   summary: 'Find which gates are in level 3 of the Clifford hierarchy, sending every Pauli to a Clifford (PQS Def. 6.5.1).',
   statement: 'A unitary is in level 3 of the Clifford hierarchy when conjugating any Pauli string by it gives a Clifford '
-    + '(PQS Definition 6.5.1). For a circuit that is not Clifford, the Stabiliser View says whether it is in level 3.\n\n'
+    + '(PQS Definition 6.5.1). For a circuit that is not Clifford, the Stabilizer View says whether it is in level 3.\n\n'
     + '- (a) The circuit **Try it** has a T gate. Change it to each gate in the question below in turn (a controlled gate is a '
     + 'control dot on q0 and the gate on q1, in the same step; Z(π/8) is a Z(θ) gate with θ = π/8), read the view, and tick '
     + 'the ones in level 3.\n'
@@ -578,7 +578,7 @@ exercises.push({
   build() {
     const c = circuit('Try it', 3, [[0, 0, 'T']], open(3));
     c._undoStack = [];
-    return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabiliser View', { docId: c.id })));
+    return withExercise(split('horizontal', 0.5, leaf('Circuit Editor', { docId: c.id }), leaf('Stabilizer View', { docId: c.id })));
   },
 });
 
@@ -587,7 +587,7 @@ export default {
   prefix: 'pqs',
   part: 2,
   order: 16,
-  title: 'Stabiliser theory',
+  title: 'Stabilizer theory',
   page: 'pqs06.html',
   demos,
   exercises,

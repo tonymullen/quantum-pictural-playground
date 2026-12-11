@@ -24,7 +24,7 @@
  *     state in the Amplitude Viewer and the Numbers Editor (click again: the
  *     output); drag the tab to move it, off the circuit to remove it.
  *   - G groups the steps the selected gates are in (first to last) into one
- *     labelled gate, drawn collapsed as a single box; click it to select the
+ *     labeled gate, drawn collapsed as a single box; click it to select the
  *     group (the Numbers Editor shows its matrix), double-click to expand
  *     and edit it (a bracket under the wires marks it; ⊟ collapses it).
  *     The label is edited in the inspector; Shift+G ungroups.
@@ -445,7 +445,7 @@ export default class CircuitEditor {
       /** The band step t is drawn in, and the top of that band. */
       bandOf: t => slotOf(t).band,
       yOf: t => bandY(slotOf(t).band),
-      /** Where a cell is drawn: its step's centre, or for one beside a collapsed group, its sub-slot. */
+      /** Where a cell is drawn: its step's center, or for one beside a collapsed group, its sub-slot. */
       cellX: (t, q) => {
         const sl = slotOf(t);
         if (!sl.group || !sl.besideTs.length || (q >= sl.group.q0 && q <= sl.group.q1) || sl.ctl.has(q)) return sl.cx;
@@ -630,7 +630,7 @@ export default class CircuitEditor {
     this._announceSelection();
   }
 
-  /** Groups: a collapsed one is a labelled box; an expanded one, a bracket under its steps. */
+  /** Groups: a collapsed one is a labeled box; an expanded one, a bracket under its steps. */
   _renderGroups(G, place) {
     const doc = this.doc;
     for (const g of doc.groups) {

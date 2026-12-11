@@ -38,7 +38,7 @@ const nonDemolitionDot = d => { const w = qWire(d, 200, 310), m = dot(d, 200, 21
 const decoherence = d => { const w = qWire(d, 200, 310), m = dot(d, 200, 210, ['q'], ['q']); wire(d, w, 0, m, 0); };
 /** Σᵢ î ∘ î: the branches of a non-demolition measurement, added up (PQP (7.18)). */
 const decoherenceSum = d => { nonDemolitionBranch('i')(d); d.sumIndices = ['i']; };
-/** The thick cup (the doubled, unnormalised Bell state) with the doubled effect i on its left leg. */
+/** The thick cup (the doubled, unnormalized Bell state) with the doubled effect i on its left leg. */
 const cupWithEffect = d => { const c = T(d, NT.CUP, 200, 300), e = T(d, NT.EFFECT, 170, 190, { label: 'i' }); wire(d, c, 0, e, 0); };
 /** Two cups joined by a cap in the middle: entanglement swapping's equation (PQP Remark 7.15). */
 const threeBends = d => {
@@ -121,7 +121,7 @@ demos.push({
     diagram('Non-demolition ONB measurement: branch i', nonDemolitionBranch('i'));
     const p76 = proofForAll('(7.6) Discarding the outcome state', ['i'], [
       { build: d => { nonDemolitionBranch('i')(d); add(d, NT.DISCARD, 200, 90); const ns = [...d.nodes.values()]; wire(d, ns[1], 0, ns[2], 0); } },
-      { build: demolitionBranch('i'), relation: '=', note: 'a doubled normalised state, discarded, is 1 (causality)' },
+      { build: demolitionBranch('i'), relation: '=', note: 'a doubled normalized state, discarded, is 1 (causality)' },
     ]);
     proof('The Born rule: P(0 | +) = ½', [
       { build: d => { const s = T(d, NT.STATE, 200, 290, { label: '+' }), e = T(d, NT.EFFECT, 200, 170, { label: '0' }); wire(d, s, 0, e, 0); } },
@@ -146,7 +146,7 @@ demos.push({
   id: 'pqp07-dynamics',
   anchor: 'sec-7-2',
   name: '7.2 Backaction, collapse and protocols',
-  description: 'PQP §7.2: backaction — the doubled effect i on one half of the (unnormalised) doubled Bell state leaves the '
+  description: 'PQP §7.2: backaction — the doubled effect i on one half of the (unnormalized) doubled Bell state leaves the '
     + 'doubled state i on the other (Def. 7.12); decoherence is the outcomes of a non-demolition measurement added up, '
     + '(7.18); gate teleportation of H, with its corrections, is Ĥ (§7.2.2); entanglement swapping leaves the end qubits '
     + 'in a Bell state (§7.2.4); and its equation, two cups and a cap (Remark 7.15).',
@@ -244,7 +244,7 @@ exercises.push({
     + 'measurement you have.\n\n'
     + '- (a) In the circuit **Z measurement of |+⟩**, start the qubit in |+⟩ (the picker on the left) and measure it '
     + '(Measure in the gate palette). Read the two outcome probabilities in the Numbers Editor.\n'
-    + '- (b) The same number as a doubled diagram: in **P(0 | +)**, put a state labelled + below an effect labelled 0, '
+    + '- (b) The same number as a doubled diagram: in **P(0 | +)**, put a state labeled + below an effect labeled 0, '
     + 'wire them, and tick **Thick** on both (the doubled state and effect). What number is it? What would it be '
     + 'with the two left thin?\n'
     + '- (c) The circuit **X measurement of |+⟩** starts in |+⟩. Make it measure in the X basis instead: rotate the '
@@ -396,7 +396,7 @@ exercises.push({
     + 'q1 (Bob). In the first, measure q0. In the second, measure q0 in the X basis (Proposition 7.4). Open the Amplitude '
     + 'Viewer with **Split by outcome**: which state does Bob hold after each outcome?\n'
     + '- (b) Prove the backaction of one branch in the proof **Backaction: branch i**: the doubled effect i on the left leg '
-    + 'of the doubled cup (the Bell state, unnormalised) is the doubled state i, for every i.\n'
+    + 'of the doubled cup (the Bell state, unnormalized) is the doubled state i, for every i.\n'
     + '- (c) and (d): answer the questions below.',
   done: 'Both circuits measure as asked, the proof is solved, and both questions are answered.',
   checks: [
@@ -489,8 +489,8 @@ exercises.push({
   statement: 'PQP §7.3.1: coarse-graining an ONB measurement, by grouping outcomes, gives a **von Neumann measurement**, '
     + 'whose branches are orthogonal projectors (Def. 7.16, Prop. 7.17, (7.23)). The two-qubit **parity measurement** groups '
     + '{00, 11} (even) and {01, 10} (odd).\n\n'
-    + '- (a) In **P_even**, build $P_{\\text{even}} = \\sum_i |ii\\rangle\\langle ii|$: two effects labelled i side by side, '
-    + 'two states labelled i above them (not connected), and i in **Σ over**. Check in the Numbers Editor that it is a '
+    + '- (a) In **P_even**, build $P_{\\text{even}} = \\sum_i |ii\\rangle\\langle ii|$: two effects labeled i side by side, '
+    + 'two states labeled i above them (not connected), and i in **Σ over**. Check in the Numbers Editor that it is a '
     + 'projector of rank 2.\n'
     + '- (b) In the circuit **Parity measurement**, the inputs are |+⟩|+⟩ and a helper qubit q2 in |0⟩. Add a CNOT from q0 '
     + 'to q2 and one from q1 to q2, then measure q2 only. Look at q0 and q1 for each outcome in the Amplitude Viewer.\n'
@@ -638,7 +638,7 @@ exercises.push({
   statement: 'PQP Theorem 7.31 (Naimark dilation): every POVM measurement is an isometry followed by an ONB measurement. '
     + 'Lemma 7.30 builds the isometry as $U = \\sum_i |i\\rangle \\otimes f_i$, and Remark 7.32 says this is the one thing '
     + 'to remember from §7.3: all the probabilities of any process come from an isometry and an ONB measurement.\n\n'
-    + '- (a) Realise the POVM of this chapter’s Exercise 7.7 (not a PQP exercise) in the circuit **Naimark dilation**. q0 is the system (its input is open); '
+    + '- (a) Realize the POVM of this chapter’s Exercise 7.7 (not a PQP exercise) in the circuit **Naimark dilation**. q0 is the system (its input is open); '
     + 'q1 is the coin. Start q1 in |+⟩, apply H to q0 controlled by q1, then measure both. (Preparing q1 and applying the '
     + 'controlled H is the isometry.) Check with the Numbers Editor that, on any input state you choose for q0, the four '
     + 'outcome probabilities are those of ½0̂, ½1̂, ½+̂, ½−̂ — then set q0’s input back to open.\n'

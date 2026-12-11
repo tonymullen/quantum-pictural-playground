@@ -1,7 +1,7 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "9.4 Colour change, and back again",
+ "name": "9.4 Color change, and back again",
  "description": "H on every leg turns a Z spider into an X spider (9.125); H itself is three phase gates, up to a phase (9.120).",
  "summary": {
   "circuits": 0,
@@ -428,9 +428,9 @@
   "id": "pqp09-ex04",
   "chapter": "9",
   "number": "9.4",
-  "title": "Colour change, and back again",
+  "title": "Color change, and back again",
   "level": 1,
-  "statement": "PQP’s colour-change rule (9.125), Theorem 9.119: an X spider with phase α is a Z spider with phase α with a Hadamard on every leg, and it holds for every α (9.132). In the Playground it is the **Colour change** rewrite, which works both ways.\n\n- (a) Prove **H Z(α) H = X(α)**.\n- (b) Prove **Back again**: H X(α) H, then H X(β) H, is Z(α+β). There is more than one route.\n- (c) PQP builds its colour changer from phase gates, (9.120): Z(π/2), then X(π/2), then Z(π/2). In the diagram **Three phase gates**, build it (no H box), and verify `e^{i\\pi/4} H` against it in the Dirac editor. Then answer the question below.",
+  "statement": "PQP’s color-change rule (9.125), Theorem 9.119: an X spider with phase α is a Z spider with phase α with a Hadamard on every leg, and it holds for every α (9.132). In the Playground it is the **Color change** rewrite, which works both ways.\n\n- (a) Prove **H Z(α) H = X(α)**.\n- (b) Prove **Back again**: H X(α) H, then H X(β) H, is Z(α+β). There is more than one route.\n- (c) PQP builds its color changer from phase gates, (9.120): Z(π/2), then X(π/2), then Z(π/2). In the diagram **Three phase gates**, build it (no H box), and verify `e^{i\\pi/4} H` against it in the Dirac editor. Then answer the question below.",
   "done": "Both proofs are solved, the three phase gates are e^{iπ/4} H, and the question is answered.",
   "book": "textbook/ch09.html#ex-9-4",
   "checks": [
@@ -457,7 +457,7 @@
     "kind": "choice",
     "id": "p1",
     "label": "(c) Equal up to what",
-    "question": "Z(π/2) X(π/2) Z(π/2) = e^{iπ/4} H. In which sense are the colour changer and H “the same” (PQP p. 655)?",
+    "question": "Z(π/2) X(π/2) Z(π/2) = e^{iπ/4} H. In which sense are the color changer and H “the same” (PQP p. 655)?",
     "options": [
      "They are equal as linear maps",
      "They differ by a global phase, so they are equal as quantum maps (after doubling)",

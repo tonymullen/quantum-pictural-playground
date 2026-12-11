@@ -92,7 +92,7 @@
   "number": "13.7",
   "title": "GHZ and W as diagrams",
   "level": 2,
-  "statement": "PQP Theorem 13.44: for three qubits there are two incomparable kinds of entanglement at the top, the **GHZ** and the **W** classes. GHZ is a spider with three legs. PQP draws a W-type state as a triangle: three grey spiders at the corners, each with one open leg, and a white spider with phase π/3 on each edge. In the Playground grey is the X spider (red) and white the Z spider (green).\n\n- (a) In **GHZ**, build the state $|000\\rangle + |111\\rangle$ from one Z spider.\n- (b) In **W from spiders**, build PQP’s triangle. Verify it in the Dirac editor against $|011\\rangle + |101\\rangle + |110\\rangle$: they should be equal up to a number. *Adapted from PQP Exercise 13.45.*\n- (c) Look at both in the Numbers Editor’s Entanglement section. Answer the questions below.",
+  "statement": "PQP Theorem 13.44: for three qubits there are two incomparable kinds of entanglement at the top, the **GHZ** and the **W** classes. GHZ is a spider with three legs. PQP draws a W-type state as a triangle: three gray spiders at the corners, each with one open leg, and a white spider with phase π/3 on each edge. In the Playground gray is the X spider (red) and white the Z spider (green).\n\n- (a) In **GHZ**, build the state $|000\\rangle + |111\\rangle$ from one Z spider.\n- (b) In **W from spiders**, build PQP’s triangle. Verify it in the Dirac editor against $|011\\rangle + |101\\rangle + |110\\rangle$: they should be equal up to a number. *Adapted from PQP Exercise 13.45.*\n- (c) Look at both in the Numbers Editor’s Entanglement section. Answer the questions below.",
   "done": "Both diagrams are built and right, and the questions are answered.",
   "book": "textbook/ch13.html#ex-13-7",
   "checks": [
@@ -110,7 +110,8 @@
    {
     "kind": "diagram",
     "doc": "W from spiders",
-    "equals": "\\frac{\\sqrt{6}}{4} i (|011\\rangle + |101\\rangle + |110\\rangle)",
+    "equals": "|011\\rangle + |101\\rangle + |110\\rangle",
+    "upToScalar": true,
     "nodes": {
      "x-spider": [
       "",
@@ -118,7 +119,7 @@
       ""
      ]
     },
-    "label": "(b) “W from spiders” is PQP’s triangle of three X spiders and three π/3 phases"
+    "label": "(b) “W from spiders” is PQP’s triangle of three X spiders and three π/3 phases, equal to |011⟩ + |101⟩ + |110⟩ up to a number"
    },
    {
     "kind": "choice",
@@ -136,7 +137,7 @@
     "why": [
      "Then Verify would say equal, not equal up to a number.",
      "Close: mind which side the factor is on, and its sign.",
-     "That would normalise the sum, but the spiders give a different factor.",
+     "That would normalize the sum, but the spiders give a different factor.",
      null
     ]
    },

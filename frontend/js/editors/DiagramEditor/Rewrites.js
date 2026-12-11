@@ -1,13 +1,13 @@
 /**
  * Rewrites — PQP's diagrammatic rules, applied to a selection.
  *
- *   spider fusion        two connected spiders of one colour → one; phases add   (PQP Thm 8.34, 9.15)
+ *   spider fusion        two connected spiders of one color → one; phases add   (PQP Thm 8.34, 9.15)
  *   identity             a phase-free spider with one input and one output → a wire
  *   identity box         a Wire node (the identity process 1_A drawn as a box) → a plain wire  (PQP 3.4)
  *   identity (selection) any selection that equals plain wires on its legs (checked, under the proof's
  *                        assumptions: V ∘ V† for a unitary V, H ∘ H, …) → those wires
  *   H–H                  two Hadamards in a row → a wire (H is self-inverse)
- *   colour change        Z(α) ↔ X(α) with H on every leg  (and back)            (PQP (9.125))
+ *   color change        Z(α) ↔ X(α) with H on every leg  (and back)            (PQP (9.125))
  *   π-copy               X(π) through Z(α): Z(−α) with X(π) on every other leg  (PQP Prop. 9.116)
  *   state copy           a basis state through a phase-free spider: copied      (PQP (8.21), Prop. 9.68)
  *   complementarity      a Z and an X spider joined by two wires: disconnected  (PQP (9.30), Hopf)
@@ -59,10 +59,34 @@ const SPIDERS = new Set(['z-spider', 'x-spider']);
 const proofOf = doc => (doc && doc.ownerProof ? proofLookup(doc.ownerProof) : null);
 /** The basis variables of a diagram: its summed indices, and its proof's "for all" variables. */
 const basisVars = doc => new Set([...(doc.sumIndices || []), ...((proofOf(doc) || {}).forAll || [])]);
-/** A computational basis state or effect on one leg: labelled 0, 1, or a basis variable (not a general process). */
+/** A computational basis state or effect on one leg: labeled 0, 1, or a basis variable (not a general process). */
 const isBasisEnd = (doc, n) => n && (n.type.key === 'state' || n.type.key === 'effect') && !n.process && !n.tensor
   && n.inputs + n.outputs === 1 && (['0', '1'].includes((n.label || '').trim()) || basisVars(doc).has((n.label || '').trim()));
 const isSpider = n => SPIDERS.has(n.type.key);
+/** A white dot: PQP's classical spider, each of its legs thin or thick (§8.2–8.3). */
+const isDot = n => !!n && n.type.key === 'dot';
+
+/** Two white dots joined by wires → one, with all their other legs, each as thick as it was (PQP Thm 8.34, 8.72). */
+function fuseDots(doc, a, b) {
+  const between = new Set(wireBetween(doc, a, b));
+  const dot = add(doc, NODE_TYPES.DOT, (a.x + b.x) / 2, (a.y + b.y) / 2, { thick: false });
+  const lt = { in: [], out: [] }, moves = [];
+  for (const n of [a, b]) for (const dir of ['in', 'out']) for (let i = 0; i < (dir === 'in' ? n.inputs : n.outputs); i++) {
+    const w = doc.wireOnPort(n.id, dir, i);
+    if (w && between.has(w)) continue;
+    const port = lt[dir].length;
+    lt[dir].push(n.portIsThick(dir, i));
+    if (w) moves.push({ w, dir, port });
+  }
+  dot.inputs = lt.in.length; dot.outputs = lt.out.length; dot.legThick = lt;
+  drop(doc, [...between, ...moves.map(m => m.w)]);
+  for (const { w, dir, port } of moves) {
+    if (dir === 'in') connect(doc, doc.nodes.get(w.fromNodeId), w.fromPort, dot, port);
+    else connect(doc, dot, port, doc.nodes.get(w.toNodeId), w.toPort);
+  }
+  doc.nodes.delete(a.id); doc.nodes.delete(b.id);
+  return dot;
+}
 const other = key => (key === 'z-spider' ? NODE_TYPES.X_SPIDER : NODE_TYPES.Z_SPIDER);
 
 /* ---------------- Phases as labels ---------------- */
@@ -138,7 +162,7 @@ function insertOnLeg(doc, s, dir, port, type, props) {
   return m;
 }
 
-/** Replace a one-in-one-out node by a plain wire between its neighbours (or a wire node, if a side is open). */
+/** Replace a one-in-one-out node by a plain wire between its neighbors (or a wire node, if a side is open). */
 function bypass(doc, n) {
   const wi = doc.wireOnPort(n.id, 'in', 0), wo = doc.wireOnPort(n.id, 'out', 0);
   drop(doc, [wi, wo].filter(Boolean));
@@ -163,8 +187,8 @@ const acrossH = (doc, h, from) => {
   return null;
 };
 /**
- * A Z spider's neighbours in the graph, when every leg of it is a Hadamard edge to
- * another (thin) Z spider, each neighbour reached once: [{ nb, h }]. Otherwise null
+ * A Z spider's neighbors in the graph, when every leg of it is a Hadamard edge to
+ * another (thin) Z spider, each neighbor reached once: [{ nb, h }]. Otherwise null
  * (it has a boundary or another kind of leg: not an internal spider of a graph-like diagram).
  */
 function hNeighbours(doc, s) {
@@ -445,15 +469,17 @@ const RULES = [
   {
     id: 'fuse', name: 'Fuse spiders', ref: 'spider fusion (PQP Thm 8.34; with phases Thm 9.15)',
     match(doc, sel) {
-      const pair = (a, b) => a && b && a !== b && isSpider(a) && a.type === b.type && !!a.thick === !!b.thick && wireBetween(doc, a, b).length > 0;
+      // white dots fuse too, whatever their legs (PQP Thm 8.34, and Thm 8.72 for dots joined by a thick wire)
+      const pair = (a, b) => a && b && a !== b && (isSpider(a) || isDot(a)) && a.type === b.type && (isDot(a) || !!a.thick === !!b.thick) && wireBetween(doc, a, b).length > 0;
       if (sel.length === 2 && pair(sel[0], sel[1])) return { a: sel[0], b: sel[1] };
-      if (sel.length === 1 && isSpider(sel[0])) {
+      if (sel.length === 1 && (isSpider(sel[0]) || isDot(sel[0]))) {
         const ns = [...new Set(legs(doc, sel[0]).map(l => l.other))].filter(o => pair(sel[0], o));
         if (ns.length === 1) return { a: sel[0], b: ns[0] };
       }
       return null;
     },
     apply(doc, { a, b }) {
+      if (isDot(a)) return { nodes: [fuseDots(doc, a, b)] };
       const pa = phaseOf(a.label), pb = phaseOf(b.label);
       if (!pa || !pb) return { ok: false, why: 'A phase is not of the form α, 2α−π/2, …' };
       const between = new Set(wireBetween(doc, a, b));
@@ -480,6 +506,7 @@ const RULES = [
     id: 'identity', name: 'Remove identity', ref: 'a phase-free spider with two legs is a wire',
     match(doc, sel) {
       const n = sel.length === 1 && sel[0];
+      if (n && isDot(n) && n.inputs === 1 && n.outputs === 1 && !n.portIsThick('in', 0) && !n.portIsThick('out', 0)) return { n };   // a classical wire (PQP (8.39)); thick legs would be decoherence
       return n && isSpider(n) && n.inputs === 1 && n.outputs === 1 && isZeroPhase(phaseOf(n.label)) ? { n } : null;
     },
     apply(doc, { n }) { const id = bypass(doc, n); return { nodes: id ? [id] : [] }; },
@@ -564,11 +591,11 @@ const RULES = [
     },
   },
   {
-    id: 'colour', name: 'Colour change', ref: 'colour change: Z(α) = H X(α) H on every leg (PQP (9.125))',
+    id: 'colour', name: 'Color change', ref: 'color change: Z(α) = H X(α) H on every leg (PQP (9.125))',
     match(doc, sel) {
       const n = sel.length === 1 && sel[0];
       if (!n || !isSpider(n)) return null;
-      // back: every leg goes into its own H → drop them and change colour
+      // back: every leg goes into its own H → drop them and change color
       const ls = legs(doc, n);
       const total = n.inputs + n.outputs;
       const hs = ls.map(l => l.other).filter(o => o.type.key === 'hadamard' && o.inputs === 1 && o.outputs === 1 && !!o.thick === !!n.thick);
@@ -642,13 +669,15 @@ const RULES = [
   {
     id: 'copy', name: 'Copy state', ref: 'a basis state copies through a phase-free spider (PQP (8.21), Prop. 9.68)',
     match(doc, sel) {
-      // k: an other-colour spider with one leg, phase 0 or π, wired to the spider s
+      // k: an other-color spider with one leg, phase 0 or π, wired to the spider s
       const isOther = (k, s) => k && isSpider(k) && k.type !== s.type && k.inputs + k.outputs === 1 && !!k.thick === !!s.thick
         && (isZeroPhase(phaseOf(k.label)) || isPiPhase(phaseOf(k.label)));
-      const ok = s => isSpider(s) && isZeroPhase(phaseOf(s.label));
+      const ok = s => (isSpider(s) && isZeroPhase(phaseOf(s.label))) || isDot(s);
       // …or a computational basis state/effect (0, 1, a summed index) on a Z spider: the Z spider copies that basis
       const zBasis = (k, s) => s.type === NODE_TYPES.Z_SPIDER && isBasisEnd(doc, k) && !!k.thick === !!s.thick;
-      const basis = (k, s) => isOther(k, s) || zBasis(k, s);
+      // …or on a white dot, which copies the computational basis onto each leg, thin or thick (PQP (8.21), §8.3)
+      const dBasis = (k, s) => isDot(s) && isBasisEnd(doc, k);
+      const basis = (k, s) => (isSpider(s) ? isOther(k, s) || zBasis(k, s) : dBasis(k, s));
       if (sel.length === 2) for (const [s, k] of [[sel[0], sel[1]], [sel[1], sel[0]]])
         if (ok(s) && basis(k, s) && wireBetween(doc, s, k).length === 1) return { s, k };
       if (sel.length === 1 && ok(sel[0])) {
@@ -669,14 +698,14 @@ const RULES = [
         // the copy points the way the leg went: a state feeding what s fed, an effect taking what fed s
         const p = s.port(l.dir, l.port), q = l.other.port(l.otherDir, l.otherPort);
         const at = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
-        const c = add(doc, copyType(k, l.dir), at.x, at.y, { label: k.label, thick: !!k.thick, inputs: l.dir === 'out' ? 0 : 1, outputs: l.dir === 'out' ? 1 : 0 });
+        const c = add(doc, copyType(k, l.dir), at.x, at.y, { label: k.label, thick: isDot(s) ? s.portIsThick(l.dir, l.port) : !!k.thick, inputs: l.dir === 'out' ? 0 : 1, outputs: l.dir === 'out' ? 1 : 0 });
         if (l.dir === 'out') connect(doc, c, 0, l.other, l.otherPort); else connect(doc, l.other, l.otherPort, c, 0);
         added.push(c);
       }
       // open legs of s get a copy each, too
       for (const { dir, i } of open) {
         const p = s.port(dir, i);
-        added.push(add(doc, copyType(k, dir), p.x, p.y + (dir === 'out' ? -30 : 30), { label: k.label, thick: !!k.thick, inputs: dir === 'out' ? 0 : 1, outputs: dir === 'out' ? 1 : 0 }));
+        added.push(add(doc, copyType(k, dir), p.x, p.y + (dir === 'out' ? -30 : 30), { label: k.label, thick: isDot(s) ? s.portIsThick(dir, i) : !!k.thick, inputs: dir === 'out' ? 0 : 1, outputs: dir === 'out' ? 1 : 0 }));
       }
       drop(doc, [link]);
       doc.nodes.delete(s.id); doc.nodes.delete(k.id);
@@ -729,7 +758,7 @@ const RULES = [
       const n = sel.length === 1 && sel[0];
       if (!n) return null;
       if (n.type.key === 'discard') return { n, expand: true };
-      // back: a thick effect labelled with a summed index that nothing else uses
+      // back: a thick effect labeled with a summed index that nothing else uses
       const t = (n.label || '').trim();
       if (n.type.key === 'effect' && n.thick && !n.process && n.inputs === 1 && (doc.sumIndices || []).includes(t)
         && [...doc.nodes.values()].filter(m => (m.label || '').includes(t)).length === 1) return { n, expand: false, index: t };
@@ -754,7 +783,7 @@ const RULES = [
     },
   },
   {
-    // PQP Thm 9.70, (9.74) (PQS (sc)): phase-free spiders of the two colours, joined by one wire, are a
+    // PQP Thm 9.70, (9.74) (PQS (sc)): phase-free spiders of the two colors, joined by one wire, are a
     // complete bipartite graph: an X spider for each of the Z spider's other legs, a Z spider for each of the
     // X spider's, every new X joined to every new Z. It holds up to a non-zero number (the check adds it).
     id: 'bialgebra', name: 'Strong complementarity (bialgebra)', ref: 'a Z and an X spider joined by one wire become a complete bipartite graph of X and Z spiders (PQP Thm 9.70, (9.74))',
@@ -780,7 +809,7 @@ const RULES = [
     match(doc, sel) {
       if (sel.length === 1 && sel[0].type === NODE_TYPES.HADAMARD && sel[0].inputs === 1 && sel[0].outputs === 1) return { h: sel[0] };
       if (sel.length !== 3) return null;
-      // three spiders in a row, each one wire in and one out, phase π/2, colours alternating
+      // three spiders in a row, each one wire in and one out, phase π/2, colors alternating
       const half = n => isSpider(n) && n.inputs === 1 && n.outputs === 1 && phaseOf(n.label) && !Object.keys(phaseOf(n.label).symbols).length
         && phaseOf(n.label).constant.mod2().equals(new Phase(1, 2));
       if (!sel.every(half)) return null;
@@ -829,9 +858,9 @@ const RULES = [
     },
   },
   {
-    // PQS Lemma 5.2.9 (5.10): an internal ±π/2 spider goes, its neighbourhood is complemented, its neighbours get ∓π/2
+    // PQS Lemma 5.2.9 (5.10): an internal ±π/2 spider goes, its neighborhood is complemented, its neighbors get ∓π/2
     id: 'lc-remove', group: 'graph', name: 'Remove by local complementation (5.10)',
-    ref: 'an internal Z spider with phase ±π/2, joined by Hadamard edges: remove it, complement the edges among its neighbours, and give each neighbour ∓π/2 (PQS Lemma 5.2.9; up to a number, Remark 5.2.10)',
+    ref: 'an internal Z spider with phase ±π/2, joined by Hadamard edges: remove it, complement the edges among its neighbors, and give each neighbor ∓π/2 (PQS Lemma 5.2.9; up to a number, Remark 5.2.10)',
     match(doc, sel) {
       if (sel.length !== 1 || !isZ(sel[0])) return null;
       const u = sel[0], q = quarterOf(u);
@@ -849,10 +878,10 @@ const RULES = [
     },
   },
   {
-    // PQS Lemma 5.2.11: two joined internal spiders with phases 0 or π go; the three neighbour sets are complemented
+    // PQS Lemma 5.2.11: two joined internal spiders with phases 0 or π go; the three neighbor sets are complemented
     // against each other, and pick up phases (Duncan, Kissinger, Perdrix and van de Wetering 2020, Lemma 5.3)
     id: 'pivot-remove', group: 'graph', name: 'Remove by pivoting (Lemma 5.2.11)',
-    ref: 'two internal Z spiders with phases 0 or π, joined by a Hadamard edge: remove both, complement the edges between their other neighbours (only u’s, only v’s, both), and give them kπ, jπ and (j+k+1)π (PQS Lemma 5.2.11; up to a number)',
+    ref: 'two internal Z spiders with phases 0 or π, joined by a Hadamard edge: remove both, complement the edges between their other neighbors (only u’s, only v’s, both), and give them kπ, jπ and (j+k+1)π (PQS Lemma 5.2.11; up to a number)',
     match(doc, sel) {
       if (sel.length !== 2 || !sel.every(isZ)) return null;
       const [u, v] = sel, ju = quarterOf(u), jv = quarterOf(v);
@@ -909,7 +938,7 @@ const RULES = [
         const as = [...g.on].filter(a => a !== s && plain(a, s) && three(a) && a.type === NODE_TYPES.Z_SPIDER && plain(a, g.hub));
         if (as.length !== 1) continue;
         const a = as[0];
-        // the CNOT's other end: a neighbour of s of the other colour, joined by one wire (named in the selection if two could be)
+        // the CNOT's other end: a neighbor of s of the other color, joined by one wire (named in the selection if two could be)
         const ls = legs(doc, s).filter(l => l.other !== a);
         const partners = ls.map(l => l.other).filter(o => o && o !== g.hub && isSpider(o) && !o.thick && o.type !== s.type && plain(o, s));
         const named = rest.filter(n => n !== s);
@@ -1206,7 +1235,7 @@ function fourierBack(doc, { members, gadgets, u, n }) {
 
 /**
  * Strong complementarity read backwards: phase-free X spiders and Z spiders (the same thickness), each X
- * joined to each Z by exactly one wire, none joined to its own colour, each with exactly one other leg.
+ * joined to each Z by exactly one wire, none joined to its own color, each with exactly one other leg.
  * @returns {{ back: true, xs, zs }|null}
  */
 function bipartiteOf(doc, sel) {
@@ -1274,6 +1303,18 @@ function countOpen(doc, n, dir) {
 }
 
 /** The rules that apply to this selection (node ids), each with its match. */
+/**
+ * Does this use of a rule hold in every process theory that has spiders, not only in linear maps? Fusion, removing
+ * an identity and complementarity do when the spiders are phase-free, or white dots: spiders fuse by definition in
+ * relations and in Spekkens’ toy theory too (PQP §11.2), but there phases add by another arithmetic.
+ */
+export function holdsInEveryTheory(ruleId, ctx) {
+  const free = n => n && (isDot(n) || isZeroPhase(phaseOf(n.label || '0')));
+  if (ruleId === 'fuse' || ruleId === 'hopf') return !!ctx && free(ctx.a) && free(ctx.b);
+  if (ruleId === 'identity') return !!ctx && free(ctx.n);
+  return false;
+}
+
 export function rulesFor(doc, ids) {
   const sel = ids.map(id => doc.nodes.get(id)).filter(Boolean);
   if (!sel.length) return [];
@@ -1282,7 +1323,7 @@ export function rulesFor(doc, ids) {
   for (const r of RULES) {
     const ctx = r.match(doc, sel);
     if (!ctx) continue;
-    const name = r.id === 'colour' && ctx.back ? 'Colour change (remove the H’s)'
+    const name = r.id === 'colour' && ctx.back ? 'Color change (remove the H’s)'
       : r.id === 'bend' && ctx.opt.via.type.key === 'cup' ? 'Bend round a cup (transpose)'
       : r.id === 'identity-region' && ctx.because.length ? `${r.name} (${ctx.because.join(', ')})`
       : r.id === 'bialgebra' && ctx.back ? 'Strong complementarity (back to two spiders)' : r.name;
@@ -1320,7 +1361,7 @@ export function applyRewrite(doc, rule, ctx = rule.ctx) {
       add(doc, NODE_TYPES.SCALAR, cx, cy, { label: scalar, tensor: new Tensor(1, 1, [lam]) });
     }
   } else {
-    // Symbols: exact if the checker says so (fusion, colour change, …), else up to a scalar
+    // Symbols: exact if the checker says so (fusion, color change, …), else up to a scalar
     relation = checkStep(before.toIR(), doc.toIR(), '=', { assumptions }).status === 'ok' ? '=' : '≈';
   }
   const check = checkStep(before.toIR(), doc.toIR(), relation, { assumptions });

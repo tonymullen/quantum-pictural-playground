@@ -1,5 +1,5 @@
 /**
- * CodeEditor — stabiliser codes, as Picturing Quantum Software ch. 12 reads them (js/core/StabiliserCode.js).
+ * CodeEditor — stabilizer codes, as Picturing Quantum Software ch. 12 reads them (js/core/StabiliserCode.js).
  *
  * The code is its generators, typed one a line (Pauli strings, or PQS's compact X1X5X6X7), and, if you like,
  * its logical operators (X̄1 = …, Z̄1 = …; left empty, they are found). The editor shows:
@@ -94,9 +94,9 @@ export default class CodeEditor {
     this.formEl = el('select', 'editor-type-select');
     for (const [k, t] of [['X', 'X-form'], ['Z', 'Z-form']]) { const o = el('option', '', t); o.value = k; this.formEl.appendChild(o); }
     this.formEl.value = this.state.form;
-    this.formEl.title = 'X-form: built from the X̄s and the X checks, PQS (12.21); Z-form: from the Z̄s and the Z checks, the colours reversed, (12.22)';
+    this.formEl.title = 'X-form: built from the X̄s and the X checks, PQS (12.21); Z-form: from the Z̄s and the Z checks, the colors reversed, (12.22)';
     this.formEl.addEventListener('change', () => { this.state.form = this.formEl.value; });
-    this.diagBtn = btn('◇ Encoder as diagram', 'The encoder of a CSS code as a ZX-diagram, in generalised parity form (PQS §12.2.3)', () => this._asDiagram());
+    this.diagBtn = btn('◇ Encoder as diagram', 'The encoder of a CSS code as a ZX-diagram, in generalized parity form (PQS §12.2.3)', () => this._asDiagram());
     this.circBtn = btn('▭ Encoder as circuit', 'An encoder as a circuit: the logical qubits come in on the open inputs, the other wires start fixed (PQS §12.1.5)', () => this._asCircuit());
     bar.append(presets, this.diagBtn, this.formEl, this.circBtn);
     this.el.appendChild(bar);
@@ -127,7 +127,7 @@ export default class CodeEditor {
     return { gens, logicals, ...(error ? { error } : {}), ...(layout ? { layout } : {}), ...(form === 'Z' ? { form } : {}), ...(tPowers ? { tPowers } : {}) };
   }
 
-  /** Show another code (from the Stabiliser View, say). */
+  /** Show another code (from the Stabilizer View, say). */
   _load(st) {
     this.state = { ...this.state, gens: st.gens || '', logicals: st.logicals || '', error: st.error || '', layout: st.layout || null, tPowers: st.tPowers || '' };
     this.gensEl.value = this.state.gens; this.logEl.value = this.state.logicals;
@@ -155,12 +155,12 @@ export default class CodeEditor {
     // ⟦n,k,d⟧
     const top = sec();
     for (const e of parsed.errors) line(top, `Line ${e.line + 1}: ${e.why}`, 'bad');
-    if (!code) { line(top, 'Type the generators of a stabiliser code, or choose one from Codes….', 'dim'); return; }
+    if (!code) { line(top, 'Type the generators of a stabilizer code, or choose one from Codes….', 'dim'); return; }
     const probs = [];
-    for (const [i, j] of code.anticommute.slice(0, 4)) probs.push(`generators ${i + 1} and ${j + 1} anti-commute, so they cannot both stabilise a state`);
+    for (const [i, j] of code.anticommute.slice(0, 4)) probs.push(`generators ${i + 1} and ${j + 1} anti-commute, so they cannot both stabilize a state`);
     for (const i of code.dependent) probs.push(`generator ${i + 1} is a product of the ones before it (the generators should be independent)`);
     for (const i of code.notHermitian) probs.push(`generator ${i + 1} has a sign ±i, so it is not self-adjoint`);
-    if (code.minusI) probs.push('the generators multiply to −1, so no state is stabilised');
+    if (code.minusI) probs.push('the generators multiply to −1, so no state is stabilized');
     const d = code.ok ? distance(code) : null;
     const dText = !d ? '?' : d.d ?? (d.atLeast ? `≥${d.atLeast}` : d.none ? '—' : '?');
     const h = el('div', 'code-big', `⟦${code.n},${code.k},${dText}⟧`);
@@ -175,10 +175,10 @@ export default class CodeEditor {
     for (const p of probs) line(top, p, 'bad');
     if (!code.ok) return;
     line(top, `${code.n} physical qubit${code.n === 1 ? '' : 's'} and ${code.gens.length} generator${code.gens.length === 1 ? '' : 's'}, so k = ${code.n} − ${code.gens.length} = ${code.k} logical qubit${code.k === 1 ? '' : 's'}.`);
-    if (d.none) line(top, 'With k = 0 the code holds no logical qubit: its generators fix a single stabiliser state (PQS §6.2).', 'dim');
+    if (d.none) line(top, 'With k = 0 the code holds no logical qubit: its generators fix a single stabilizer state (PQS §6.2).', 'dim');
     else if (d.d) {
       const t = Math.floor((d.d - 1) / 2);
-      line(top, `d = ${d.d}: the lightest Pauli that commutes with every generator but is not a stabiliser is ${compactString(d.witness)} (PQS Def. 12.1.3). The code detects errors on up to ${d.d - 1} qubit${d.d - 1 === 1 ? '' : 's'} and corrects errors on up to ${t} (Thm 12.1.4).`);
+      line(top, `d = ${d.d}: the lightest Pauli that commutes with every generator but is not a stabilizer is ${compactString(d.witness)} (PQS Def. 12.1.3). The code detects errors on up to ${d.d - 1} qubit${d.d - 1 === 1 ? '' : 's'} and corrects errors on up to ${t} (Thm 12.1.4).`);
     } else if (d.atLeast) line(top, `d ≥ ${d.atLeast}: the search for a lighter logical operator stopped there.`, 'dim');
     else if (d.why) line(top, `The distance is not known: ${d.why}.`, 'dim');
 
@@ -193,7 +193,7 @@ export default class CodeEditor {
         const d = line(ls, `${t}̄${k > 1 ? sub(i + 1) : ''} = `);
         d.append(el('span', 'code-mono', pauliString(P, code.n)), el('span', 'code-dim', `  ${compactString(P)}, weight ${weight(P)}`));
       }
-      line(ls, r.Lsource === 'given' ? 'As you gave them.' : 'Found for you: each made as light as multiplying by stabilisers can. Type your own below the generators to use others.', 'dim');
+      line(ls, r.Lsource === 'given' ? 'As you gave them.' : 'Found for you: each made as light as multiplying by stabilizers can. Type your own below the generators to use others.', 'dim');
     }
     for (const p of r.Lproblems) line(ls, p, 'bad');
     if (!code.k) line(ls, 'None: k = 0.', 'dim');
@@ -221,13 +221,13 @@ export default class CodeEditor {
       line(es, `Syndrome s = ${s.join('')}: ${s.some(Boolean) ? `E anti-commutes with generator${s.filter(Boolean).length === 1 ? '' : 's'} ${s.map((b, j) => (b ? j + 1 : 0)).filter(Boolean).join(', ')}` : 'E commutes with every generator, so measuring them sees nothing'} (PQS §12.1.2).`);
       const say = (who, Q, extra = '') => {
         const o = outcome(code, r.Lok ? r.L : null, E, Q);
-        const what = { none: 'there was no error', corrected: 'Q E is a stabiliser, so the error is corrected', logical: `Q E commutes with the code but is not a stabiliser: a logical error${o.logical ? `, ${o.logical}` : ''}`, uncorrected: 'Q E does not commute with the code' }[o.kind];
+        const what = { none: 'there was no error', corrected: 'Q E is a stabilizer, so the error is corrected', logical: `Q E commutes with the code but is not a stabilizer: a logical error${o.logical ? `, ${o.logical}` : ''}`, uncorrected: 'Q E does not commute with the code' }[o.kind];
         line(es, `${who}: Q = ${compactString(Q)} (weight ${weight(Q)})${extra}. ${what[0].toUpperCase() + what.slice(1)}.`, o.kind === 'logical' || o.kind === 'uncorrected' ? 'bad' : 'ok');
       };
       if (!s.some(Boolean)) {
         const o = outcome(code, r.Lok ? r.L : null, E, { x: 0, z: 0, e: 0 });
-        if (o.kind === 'corrected') line(es, 'E is a stabiliser: it does nothing to the encoded state.', 'ok');
-        else if (o.kind === 'logical') line(es, `E is undetectable and not a stabiliser: a logical error${o.logical ? `, ${o.logical}` : ''}. Its weight, ${weight(E)}, is at least the distance.`, 'bad');
+        if (o.kind === 'corrected') line(es, 'E is a stabilizer: it does nothing to the encoded state.', 'ok');
+        else if (o.kind === 'logical') line(es, `E is undetectable and not a stabilizer: a logical error${o.logical ? `, ${o.logical}` : ''}. Its weight, ${weight(E)}, is at least the distance.`, 'bad');
       } else {
         const D = decodeMinWeight(code, s);
         if (D && D.Q) say('Least-weight decoding', D.Q, D.how === 'split' ? ', its X part and Z part each as light as can be' : ' (Def. 12.1.9)');
@@ -247,7 +247,7 @@ export default class CodeEditor {
       line(ts, code.css ? 'CNOT between two blocks: ✓, as for every CSS code (Thm 12.3.6).' : 'CNOT between two blocks: this is not a CSS code (Thm 12.3.6 is about CSS codes).', code.css ? 'ok' : 'dim');
       for (const U of ['H', 'S']) {
         const a = tr[U];
-        if (!a.keeps) { line(ts, `${U} on every qubit: ✗, it does not keep the code (some generator is not sent to a stabiliser).`, 'dim'); continue; }
+        if (!a.keeps) { line(ts, `${U} on every qubit: ✗, it does not keep the code (some generator is not sent to a stabilizer).`, 'dim'); continue; }
         const map = a.action ? a.action.map(m => `${m.from} ↦ ${m.to}`).join(', ') : '';
         line(ts, `${U} on every qubit: ✓ ${a.name ? `a logical ${a.name}` : 'a logical Clifford'}${map ? ` (${map})` : ''}.`, 'ok');
       }

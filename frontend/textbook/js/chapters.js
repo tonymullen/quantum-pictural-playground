@@ -4,7 +4,7 @@
  *            each chapter the PQP chapter with the same number
  *   Part II  follows Picturing Quantum Software (A. Kissinger and J. van de
  *            Wetering), each chapter the PQS chapter with the same number (from Chapter 4)
- * A chapter without a page is not written yet; it is listed, greyed out.
+ * A chapter without a page is not written yet; it is listed, grayed out.
  */
 export const PARTS = { 1: 'Part I · Picturing Quantum Processes', 2: 'Part II · Picturing Quantum Software' };
 
@@ -22,7 +22,7 @@ export const CHAPTERS = [
   { n: 13, title: 'Quantum resources', page: 'ch13.html' },
   { n: 4, part: 2, title: 'CNOT circuits and parity matrices', page: 'pqs04.html' },
   { n: 5, part: 2, title: 'Clifford circuits and diagrams', page: 'pqs05.html' },
-  { n: 6, part: 2, title: 'Stabiliser theory', page: 'pqs06.html' },
+  { n: 6, part: 2, title: 'Stabilizer theory', page: 'pqs06.html' },
   { n: 7, part: 2, title: 'Universal circuits', page: 'pqs07.html' },
   { n: 9, part: 2, title: 'Measurement-based quantum computation', page: 'pqs09.html' },
   { n: 10, part: 2, title: 'Controlled gates and classical oracles', page: 'pqs10.html' },

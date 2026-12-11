@@ -1,5 +1,5 @@
 /**
- * StabiliserCode — stabiliser codes as Picturing Quantum Software ch. 12 reads them
+ * StabiliserCode — stabilizer codes as Picturing Quantum Software ch. 12 reads them
  * (online edition; ch. 11 of the PDF).
  *
  * A Pauli string on n ≤ 30 qubits is { x, z, e }: i^e · Π X_q^{x_q} Z_q^{z_q}, x and z bit masks
@@ -16,7 +16,7 @@
  *                            searched as two classical codes (Thm 12.2.3's split, X part and Z part)
  *   findLogicals(code)       k pairs X̄ᵢ, Z̄ᵢ (§12.1.5): X̄ᵢ Z̄ᵢ = −Z̄ᵢ X̄ᵢ, all else commuting
  *                            (Exercise 12.5); for a CSS code all-X and all-Z ones; each made as
- *                            light as multiplying by stabilisers can
+ *                            light as multiplying by stabilizers can
  *   checkLogicals(code, L)   what is wrong with a set of logical operators, or []
  *   syndrome(code, E)        sⱼ = 1 when E anti-commutes with the j-th generator (§12.1.2)
  *   decodeMinWeight(code, s) a least-weight Pauli with that syndrome (Def. 12.1.9)
@@ -284,7 +284,7 @@ const parities = (rows, v) => rows.reduce((s, r, i) => s | ((pc(r & v) & 1) << i
 
 /** The code distance, Def. 12.1.3. → { d, witness } | { atLeast } | { none: true } (k = 0) | { why }. */
 export function distance(code) {
-  if (!code.ok) return { why: 'the generators do not make a stabiliser code yet' };
+  if (!code.ok) return { why: 'the generators do not make a stabilizer code yet' };
   if (code.k === 0) return { none: true };
   const { n, gens, css } = code;
   if (css) {
@@ -306,11 +306,11 @@ export function distance(code) {
 
 /* ---------------- Logical operators (§12.1.5) ---------------- */
 
-/** Multiply by stabilisers (the ones listed) to make P as light as can be; keeps P's letters' sign +. */
+/** Multiply by stabilizers (the ones listed) to make P as light as can be; keeps P's letters' sign +. */
 function lighten(P, stabs) {
   let best = P, cur = { x: P.x, z: P.z };
   if (stabs.length <= 16) {
-    for (let t = 1; t < 1 << stabs.length; t++) {           // Gray code: one stabiliser in or out each step
+    for (let t = 1; t < 1 << stabs.length; t++) {           // Gray code: one stabilizer in or out each step
       const g = stabs[ctz(t)];
       cur = { x: cur.x ^ g.x, z: cur.z ^ g.z };
       if (weight(cur) < weight(best)) best = cur;
@@ -344,7 +344,7 @@ function pairUp(W) {
 
 /** k pairs of logical operators for a code (all-X and all-Z ones for a CSS code), each lightened. → { X, Z } | { why }. */
 export function findLogicals(code) {
-  if (!code.ok) return { why: 'the generators do not make a stabiliser code yet' };
+  if (!code.ok) return { why: 'the generators do not make a stabilizer code yet' };
   const { n, gens, css, k } = code;
   if (k === 0) return { X: [], Z: [] };
   if (css) {
@@ -369,7 +369,7 @@ export function findLogicals(code) {
     const SX = css.X.map(i => gens[i]), SZ = css.Z.map(i => gens[i]);
     return { X: lx.map(v => lighten(plain(v, 0), SX)), Z: lz.map(v => lighten(plain(0, v), SZ)) };
   }
-  // the centraliser: every v with sympl(v, g) = 0; modulo S, 2k vectors; paired up
+  // the centralizer: every v with sympl(v, g) = 0; modulo S, 2k vectors; paired up
   const C = solveF2(gens.map(g => symplRow(g, n)), gens.map(() => 0), 2 * n).kernel.map(b => fromBig(b, n));
   const s = new Span(n); gens.forEach(g => s.add(g));
   const W = C.filter(v => s.add(v));
@@ -391,7 +391,7 @@ export function checkLogicals(code, L) {
     if (!isHermitian(P)) out.push(`${nm} is not self-adjoint (its sign is ±i)`);
     const j = gens.findIndex(g => sympl(P, g));
     if (j >= 0) out.push(`${nm} anti-commutes with generator ${j + 1}, so it is not a logical operator`);
-    else if (code.span.contains(P)) out.push(`${nm} is a stabiliser: it does nothing to the logical qubits`);
+    else if (code.span.contains(P)) out.push(`${nm} is a stabilizer: it does nothing to the logical qubits`);
   }
   if (out.length) return out;
   for (let a = 0; a < all.length; a++) for (let b = a + 1; b < all.length; b++) {
@@ -490,7 +490,7 @@ export function matchingDecode(code, s) {
 }
 
 /**
- * Express R (commuting with the code) as stabilisers times logical operators: → the logical Pauli it is, as a
+ * Express R (commuting with the code) as stabilizers times logical operators: → the logical Pauli it is, as a
  * Pauli on k qubits { x, z, e } (X̄ᵢ → bit i of x, Z̄ᵢ → bit i of z), or null when R is not in ⟨S, X̄, Z̄⟩.
  */
 export function logicalPart(code, L, R) {
@@ -519,7 +519,7 @@ export function logicalText(P, k) {
 
 /**
  * After the error E and the correction Q: → { kind: 'none' | 'corrected' | 'logical' | 'uncorrected', logical? }.
- * 'corrected': Q E is a stabiliser; 'logical': Q E commutes with the code but is not one — a logical error, named.
+ * 'corrected': Q E is a stabilizer; 'logical': Q E commutes with the code but is not one — a logical error, named.
  */
 export function outcome(code, L, E, Q) {
   if (!E.x && !E.z) return { kind: 'none' };
@@ -706,11 +706,11 @@ function fixSigns(code, L, circ, logicalWires) {
 /**
  * An encoder as a circuit (§12.1.5): n wires, the logical qubits' inputs open, the others fixed. A CSS code gets
  * PQS's parity form (12.21) — |+⟩ on a pivot of each X check, each X̄ᵢ fanned out by CNOTs from a wire of its own —
- * when its X̄s allow it; any other code a Clifford circuit made from its tableau (X̄ᵢ, Z̄ᵢ; Sⱼ and a destabiliser).
+ * when its X̄s allow it; any other code a Clifford circuit made from its tableau (X̄ᵢ, Z̄ᵢ; Sⱼ and a destabilizer).
  * → { circuit: { nQubits, inputs, outputs, columns }, logicalWires, form: 'parity' | 'tableau' } | { why }.
  */
 export function encoderCircuit(code, L) {
-  if (!code.ok) return { why: 'the generators do not make a stabiliser code yet' };
+  if (!code.ok) return { why: 'the generators do not make a stabilizer code yet' };
   const bad = checkLogicals(code, L);
   if (bad.length) return { why: `the logical operators are not right: ${bad[0]}` };
   const { n, gens, k, css } = code;
@@ -740,12 +740,12 @@ export function encoderCircuit(code, L) {
       if (!done.why) return { circuit: done, logicalWires: lpiv, form: 'parity' };
     }
   }
-  // the tableau: X_q, Z_q ↦ X̄_q, Z̄_q on the first k wires; Z_{k+j} ↦ Sⱼ, X_{k+j} ↦ a destabiliser
+  // the tableau: X_q, Z_q ↦ X̄_q, Z̄_q on the first k wires; Z_{k+j} ↦ Sⱼ, X_{k+j} ↦ a destabilizer
   const m = gens.length, basis = [...gens, ...L.X, ...L.Z];
   const destab = [];
   for (let j = 0; j < m; j++) {
     const s = solveF2(basis.map(P => symplRow(P, n)), basis.map((_, t) => (t === j ? 1 : 0)), 2 * n);
-    if (s.x === null) return { why: 'no destabilisers could be found' };
+    if (s.x === null) return { why: 'no destabilizers could be found' };
     let d = fromBig(s.x, n);
     for (let l = 0; l < j; l++) if (sympl(d, destab[l])) d = { x: d.x ^ gens[l].x, z: d.z ^ gens[l].z };
     destab.push(d);
@@ -813,7 +813,7 @@ export const PRESETS = {
   '422': { name: '⟦4,2,2⟧ (Examples 12.1.6, 12.2.5)', gens: ['XXXX', 'ZZZZ'], logicals: ['X1 = XXII', 'Z1 = ZIZI', 'X2 = XIXI', 'Z2 = ZZII'] },
   '513': { name: '⟦5,1,3⟧ (Example 12.1.7)', gens: ['XZZXI', 'IXZZX', 'XIXZZ', 'ZXIXZ'], logicals: [] },
   steane: { name: 'Steane ⟦7,1,3⟧ (Example 12.1.5)', gens: ['XIIIXXX', 'IXIXIXX', 'IIXXXIX', 'ZIIIZZZ', 'IZIZIZZ', 'IIZZZIZ'], logicals: ['X = IIIXXXI', 'Z = IIIZZZI'] },
-  color8: { name: 'Colour code ⟦8,3,2⟧ (Example 12.3.15)', gens: ['XXXXXXXX', 'ZZZZZZZZ', 'IZIZIZIZ', 'IIZZIIZZ', 'IIIIZZZZ'], logicals: ['X1 = IXIXIXIX', 'Z1 = ZZIIIIII', 'X2 = IIXXIIXX', 'Z2 = ZIZIIIII', 'X3 = IIIIXXXX', 'Z3 = ZIIIZIII'] },
+  color8: { name: 'Color code ⟦8,3,2⟧ (Example 12.3.15)', gens: ['XXXXXXXX', 'ZZZZZZZZ', 'IZIZIZIZ', 'IIZZIIZZ', 'IIIIZZZZ'], logicals: ['X1 = IXIXIXIX', 'Z1 = ZZIIIIII', 'X2 = IIXXIIXX', 'Z2 = ZIZIIIII', 'X3 = IIIIXXXX', 'Z3 = ZIIIZIII'] },
   rm15: rm15(),
   surface3: presetFromSurface('Surface code, d = 3 (§12.2.4)', 3),
   surface5: presetFromSurface('Surface code, d = 5 (§12.2.4)', 5),

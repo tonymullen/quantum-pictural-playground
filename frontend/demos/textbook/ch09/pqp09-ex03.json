@@ -129,7 +129,7 @@
   "number": "9.3",
   "title": "An unbiased state",
   "level": 1,
-  "statement": "PQP Definition 9.1: a normalised state is **unbiased** for a basis when measuring it gives every outcome with the same probability, 1/D; by Exercise 9.2 that means $|\\langle i|\\psi\\rangle|^2 = 1/D$ for each basis state $|i\\rangle$. Dropping the normalisation gives a phase state (Def. 9.4). The Y-basis state $|{+i}\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + i|1\\rangle)$ is the Z phase state with phase π/2, times 1/√2 (PQP (9.45)); the diagram **|+i⟩** has it.\n\n- (a) Build **⟨0|+i⟩** and **⟨1|+i⟩**: copy |+i⟩ and put the effect 0 (or 1) on top. No state triangles: use the spider.\n- (b) Build **⟨+|+i⟩** the same way, with the effect +.\n- (c) Answer the questions below. Look at |+i⟩ on the Bloch ball in the Numbers Editor.",
+  "statement": "PQP Definition 9.1: a normalized state is **unbiased** for a basis when measuring it gives every outcome with the same probability, 1/D; by Exercise 9.2 that means $|\\langle i|\\psi\\rangle|^2 = 1/D$ for each basis state $|i\\rangle$. Dropping the normalization gives a phase state (Def. 9.4). The Y-basis state $|{+i}\\rangle = \\tfrac{1}{\\sqrt2}(|0\\rangle + i|1\\rangle)$ is the Z phase state with phase π/2, times 1/√2 (PQP (9.45)); the diagram **|+i⟩** has it.\n\n- (a) Build **⟨0|+i⟩** and **⟨1|+i⟩**: copy |+i⟩ and put the effect 0 (or 1) on top. No state triangles: use the spider.\n- (b) Build **⟨+|+i⟩** the same way, with the effect +.\n- (c) Answer the questions below. Look at |+i⟩ on the Bloch ball in the Numbers Editor.",
   "done": "The three numbers are built from the spider and are right, and the questions are answered.",
   "book": "textbook/ch09.html#ex-9-3",
   "checks": [
@@ -181,7 +181,7 @@
      "Neither: the amplitudes are complex"
     ],
     "answer": 2,
-    "explain": "|1/√2|² = |i/√2|² = 1/2 and |(1±i)/2|² = 1/2: no outcome is favoured in either basis (PQP Example 9.44).",
+    "explain": "|1/√2|² = |i/√2|² = 1/2 and |(1±i)/2|² = 1/2: no outcome is favored in either basis (PQP Example 9.44).",
     "why": [
      "Work out |⟨+|+i⟩|² too.",
      "Work out |⟨0|+i⟩|² too.",
@@ -197,7 +197,7 @@
     "options": [
      "At the poles",
      "On the equator",
-     "At the centre",
+     "At the center",
      "Anywhere in the northern half"
     ],
     "answer": 1,
@@ -205,7 +205,7 @@
     "why": [
      "The poles are |0⟩ and |1⟩: the most biased states of all.",
      null,
-     "The centre is the maximally mixed state, not a pure state.",
+     "The center is the maximally mixed state, not a pure state.",
      "Northern states are more likely to give 0."
     ]
    }

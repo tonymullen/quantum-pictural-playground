@@ -1,8 +1,8 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.4 A state from its stabilisers",
- "description": "Build the three-qubit state stabilised by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).",
+ "name": "6.4 A state from its stabilizers",
+ "description": "Build the three-qubit state stabilized by −XXX, ZZI and IZZ from |000⟩ with Clifford gates (PQS Cor. 6.3.4, Thm 6.3.18).",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -125,7 +125,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Stabiliser View",
+      "editorType": "Stabilizer View",
       "state": {
        "docId": "circ-1"
       }
@@ -138,10 +138,10 @@
   "id": "pqs06-ex04",
   "chapter": "6",
   "number": "6.4",
-  "title": "A state from its stabilisers",
+  "title": "A state from its stabilizers",
   "level": 2,
-  "statement": "Three independent, commuting Pauli strings on three qubits fix a single state, up to a global phase (PQS Corollary 6.3.4). Every such stabiliser state can be made, up to a scalar, from |0⋯0⟩ by a circuit of H, S and CNOT gates (Theorem 6.3.18).\n\n- (a) In the circuit **Yours**, whose inputs are |000⟩, build the state stabilised by −XXX, ZZI and IZZ. Use Clifford gates only (H, S, S†, the Paulis, CNOT, CZ and swaps). The Stabiliser View lists the stabilisers of what you have so far, and since a stabiliser state is fixed only up to a global phase, the check ignores one.\n",
-  "done": "“Yours” makes the state stabilised by −XXX, ZZI and IZZ, from Clifford gates.",
+  "statement": "Three independent, commuting Pauli strings on three qubits fix a single state, up to a global phase (PQS Corollary 6.3.4). Every such stabilizer state can be made, up to a scalar, from |0⋯0⟩ by a circuit of H, S and CNOT gates (Theorem 6.3.18).\n\n- (a) In the circuit **Yours**, whose inputs are |000⟩, build the state stabilized by −XXX, ZZI and IZZ. Use Clifford gates only (H, S, S†, the Paulis, CNOT, CZ and swaps). The Stabilizer View lists the stabilizers of what you have so far, and since a stabilizer state is fixed only up to a global phase, the check ignores one.\n",
+  "done": "“Yours” makes the state stabilized by −XXX, ZZI and IZZ, from Clifford gates.",
   "book": "textbook/pqs06.html#ex-6-4",
   "checks": [
    {
@@ -160,7 +160,7 @@
      "actrl",
      "swap"
     ],
-    "label": "(a) “Yours” is the state stabilised by −XXX, ZZI and IZZ (up to a global phase)"
+    "label": "(a) “Yours” is the state stabilized by −XXX, ZZI and IZZ (up to a global phase)"
    }
   ],
   "ungraded": []

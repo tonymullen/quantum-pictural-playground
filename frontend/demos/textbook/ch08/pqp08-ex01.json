@@ -316,12 +316,12 @@
     "kind": "choice",
     "id": "p2",
     "label": "(c) Why only basis states",
-    "question": "PQP’s proof of Theorem 8.18 uses that copy is an isometry (8.22). Why does that rule out copying any normalised state other than a basis state?",
+    "question": "PQP’s proof of Theorem 8.18 uses that copy is an isometry (8.22). Why does that rule out copying any normalized state other than a basis state?",
     "options": [
      "Because an isometry cannot change the norm.",
      "Because copy is not linear on superpositions.",
-     "An isometry can clone two normalised states only if they are equal or orthogonal (Thm 4.85); a state copied as well as every basis state would have to be orthogonal to all of them, so it would be 0.",
-     "Because |+⟩ is not normalised."
+     "An isometry can clone two normalized states only if they are equal or orthogonal (Thm 4.85); a state copied as well as every basis state would have to be orthogonal to all of them, so it would be 0.",
+     "Because |+⟩ is not normalized."
     ],
     "answer": 2,
     "explain": "Copying is an isometry, and isometries clone only orthogonal (or equal) states. A non-zero state orthogonal to a whole basis does not exist.",
@@ -329,7 +329,7 @@
      "True of isometries, but it does not say which states can be copied.",
      "Copy is a linear map: that is exactly why it cannot copy superpositions.",
      null,
-     "|+⟩ is normalised."
+     "|+⟩ is normalized."
     ]
    }
   ],

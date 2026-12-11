@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "10.1 CCZ from phase gadgets",
- "description": "PQS (10.6): a CCZ built from CNOTs and seven T and T† gates, one phase gadget for each term of its phase polynomial. Three T gates put π/4 on x₀, x₁ and x₂; three pairs of CNOTs with a T† between them put −π/4 on each XOR of two inputs; the last ladder puts π/4 on x₀ ⊕ x₁ ⊕ x₂. The Boolean View confirms that its phase function as ANDs is just π·x₀x₁x₂, so this circuit is the CCZ gate of demo 10.0. The Optimiser keeps all seven T gates, and it cannot do better: seven is the fewest a unitary circuit for CCZ can have (PQS §10.8).",
+ "description": "PQS (10.6): a CCZ built from CNOTs and seven T and T† gates, one phase gadget for each term of its phase polynomial. Three T gates put π/4 on x₀, x₁ and x₂; three pairs of CNOTs with a T† between them put −π/4 on each XOR of two inputs; the last ladder puts π/4 on x₀ ⊕ x₁ ⊕ x₂. The Boolean View confirms that its phase function as ANDs is just π·x₀x₁x₂, so this circuit is the CCZ gate of demo 10.0. The Optimizer keeps all seven T gates, and it cannot do better: seven is the fewest a unitary circuit for CCZ can have (PQS §10.8).",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -794,7 +794,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Optimiser",
+      "editorType": "Optimizer",
       "state": {
        "docId": "circ-1"
       }

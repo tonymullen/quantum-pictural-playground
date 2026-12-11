@@ -10,7 +10,7 @@
  *   - thick = doubled (PQP's f̂); a white dot is the classical (Z) spider, its
  *     legs thin (classical) or thick (quantum): thick in, thin out measures;
  *     thin in, thick out encodes; thick in, thick out decoheres;
- *   - spiders are unnormalised: Z(1→2) then X(2→1) is ½ times the disconnected
+ *   - spiders are unnormalized: Z(1→2) then X(2→1) is ½ times the disconnected
  *     pair (complementarity (10.48) with the Playground's numbers), and an X
  *     state X(π) with no inputs is √2 |1⟩;
  *   - in the familiar notation a classical wire is the diagonal |c⟩⟨c|, so
@@ -57,7 +57,7 @@ const layerDoubled = d => {
   const x = disc(d, 180, 140), o = W(d, 220, 140, true);
   wire(d, i, 0, f, 0); wire(d, f, 0, x, 0); wire(d, f, 1, o, 0);
 };
-/** Spider diagram (§10.1.4): one spider joining f's output to g and h — a "generalised wire". */
+/** Spider diagram (§10.1.4): one spider joining f's output to g and h — a "generalized wire". */
 const layerSpider = d => {
   const i = W(d, 200, 380), f = add(d, NT.MORPHISM, 200, 310, { label: 'f' }), s = Z(d, 200, 230, 1, 2);
   const g = add(d, NT.MORPHISM, 150, 140, { label: 'g' }), h = add(d, NT.MORPHISM, 250, 140, { label: 'h' });
@@ -152,9 +152,9 @@ demos.push({
   id: 'pqp10-diagrams',
   anchor: 'sec-10-1',
   name: '10.1 The diagrams, layer by layer',
-  description: 'One law for each layer of PQP §10.1: yanking (10.3); discarding a normalised doubled state gives 1 '
-    + '(10.12); spider fusion (10.14); phases add when phase spiders of one colour meet (10.29); and a phase does '
-    + 'not survive a measurement of its own colour (10.28). Each proof checks; open a step to see how.',
+  description: 'One law for each layer of PQP §10.1: yanking (10.3); discarding a normalized doubled state gives 1 '
+    + '(10.12); spider fusion (10.14); phases add when phase spiders of one color meet (10.29); and a phase does '
+    + 'not survive a measurement of its own color (10.28). Each proof checks; open a step to see how.',
   features: ['proof-doc-select', 'proof-check', 'proof-step-strip', 'node-cup', 'node-cap', 'node-state', 'diagram-thick',
     'node-discard', 'node-z-spider', 'node-white-dot', 'diagram-leg-thin-thick', 'rule-yank', 'rule-fuse'],
   build() {
@@ -163,7 +163,7 @@ demos.push({
         wire(d, i, 0, k, 0); wire(d, c, 0, k, 1); wire(d, c, 1, o, 0); } },
       { build: d => W(d, 200, 240), note: 'yanking (10.3)' },
     ]);
-    proof('Discarding a normalised state (10.12)', [
+    proof('Discarding a normalized state (10.12)', [
       { build: d => { const s = T(d, NT.STATE, 200, 280, { label: '+' }); wire(d, s, 0, disc(d, 200, 180), 0); } },
       { build: d => num(d, '1', 200, 230), note: 'ψ̂ discarded is ⟨ψ|ψ⟩ = 1 (10.12)' },
     ]);
@@ -182,7 +182,7 @@ demos.push({
       { build: d => { const i = W(d, 200, 340, true), z = T(d, NT.Z_SPIDER, 200, 260, { label: '\\alpha' }), m = dot(d, 200, 160, ['q'], ['c']);
         wire(d, i, 0, z, 0); wire(d, z, 0, m, 0); } },
       { build: d => { const i = W(d, 200, 300, true), m = dot(d, 200, 200, ['q'], ['c']); wire(d, i, 0, m, 0); },
-        note: 'a phase meeting a measurement of its colour is destroyed (10.28)' },
+        note: 'a phase meeting a measurement of its color is destroyed (10.28)' },
     ]);
     return split('horizontal', 0.62,
       leaf('Proof Editor', { proofId: yank.id, selected: 1 }),
@@ -195,7 +195,7 @@ demos.push({
   anchor: 'sec-10-2',
   name: '10.2 Quantum processes',
   description: 'PQP §10.2: measuring is causal (10.31); Aleks cannot signal to Bob, whatever causal Φ he applies '
-    + '(non-signalling, §10.2.1); half of a Bell pair is the maximally mixed state; and the maximally mixed state as a '
+    + '(non-signaling, §10.2.1); half of a Bell pair is the maximally mixed state; and the maximally mixed state as a '
     + 'mix of |0⟩ and |1⟩, with its Bloch ball. The teleportation circuit, which measures and corrects, is here too.',
   features: ['proof-assumptions', 'proof-check', 'diagram-process-kind', 'diagram-leg-thin-thick', 'node-white-dot',
     'node-discard', 'circuit-measure', 'circuit-classical-control', 'circuit-outputs', 'mix-editor', 'mix-mode-mix',
@@ -212,7 +212,7 @@ demos.push({
     ]);
     proof('Half a Bell pair is maximally mixed', [
       { build: bobsHalf(null) },
-      { build: d => { dot(d, 200, 240, [], ['q']); num(d, '1/2', 320, 240); }, note: 'the discard bends round the cup: the unnormalised maximally mixed state' },
+      { build: d => { dot(d, 200, 240, [], ['q']); num(d, '1/2', 320, 240); }, note: 'the discard bends round the cup: the unnormalized maximally mixed state' },
     ]);
     const z = diagram('|0⟩', oneState('0')), o = diagram('|1⟩', oneState('1'));
     const mm = sum('Maximally mixed, as a mix', 'mix', [[z, '1/2'], [o, '1/2']]);
@@ -233,7 +233,7 @@ demos.push({
   anchor: 'sec-10-3',
   name: '10.3 The laws',
   description: 'PQP §10.3 in the Playground’s numbers: complementarity (10.48); the κ-copy rule (10.56); CNOT twice is '
-    + 'nothing (10.54); the π-commute rule (10.70), up to a global phase; colour change (10.66); strong '
+    + 'nothing (10.54); the π-commute rule (10.70), up to a global phase; color change (10.66); strong '
     + 'complementarity (10.58), checked with numbers; and an X error spreading through a CNOT, step by step.',
   features: ['proof-check', 'proof-relation', 'node-z-spider', 'node-x-spider', 'node-hadamard', 'rewrite-hopf', 'rule-hopf',
     'rewrite-pi-copy', 'rule-picopy', 'rewrite-fuse', 'rule-fuse', 'rewrite-colour-change', 'rule-colour', 'rules-reference'],
@@ -260,10 +260,10 @@ demos.push({
       { build: d => { const i = W(d, 200, 360), z = Z(d, 200, 280, 1, 1, '-\\alpha'), x = X(d, 200, 180, 1, 1, 'π'); wire(d, i, 0, z, 0); wire(d, z, 0, x, 0); },
         relation: '≈', note: 'π-copy: the π passes through and negates α, up to a global phase (10.70)' },
     ]);
-    proof('Colour change (10.66)', [
+    proof('Color change (10.66)', [
       { build: d => { const i = W(d, 200, 360), x = X(d, 200, 240, 1, 1, '\\alpha'); wire(d, i, 0, x, 0); } },
       { build: d => { const i = W(d, 200, 360), h1 = add(d, NT.HADAMARD, 200, 300), z = Z(d, 200, 220, 1, 1, '\\alpha'), h2 = add(d, NT.HADAMARD, 200, 140);
-        wire(d, i, 0, h1, 0); wire(d, h1, 0, z, 0); wire(d, z, 0, h2, 0); }, note: 'colour change: H on every leg (10.66)' },
+        wire(d, i, 0, h1, 0); wire(d, h1, 0, z, 0); wire(d, z, 0, h2, 0); }, note: 'color change: H on every leg (10.66)' },
     ]);
     proof('Strong complementarity (10.58)', [
       { build: d => { const a = W(d, 150, 380), b = W(d, 250, 380), x = X(d, 200, 300, 2, 1), z = Z(d, 200, 200, 1, 2);
@@ -313,12 +313,12 @@ exercises.push({
     layerQ('a', 'A', 1, 'The cap and cup feed f’s output back into its input: a loop, which a circuit cannot have.',
       ['It has a cap and a cup in it.', null, 'Its wires are thin: nothing is doubled.', 'It has no spiders.', 'It has a box f, not just spiders.']),
     layerQ('b', 'B', 4, 'Every piece is a Z or an X spider with a phase: that is a ZX-diagram (it is also a spider diagram, but ZX is what it is made of).',
-      ['Spiders with several legs are not boxes of a circuit in PQP’s sense; look at what the pieces are.', 'There is no cup or cap.', 'Nothing is thick.', 'Close: but these spiders have phases and come in two colours.', null]),
+      ['Spiders with several legs are not boxes of a circuit in PQP’s sense; look at what the pieces are.', 'There is no cup or cap.', 'Nothing is thick.', 'Close: but these spiders have phases and come in two colors.', null]),
     layerQ('c', 'C', 0, 'A state and two boxes, wired upwards with no loops: a circuit diagram.',
       [null, 'There is no cup or cap.', 'Nothing is thick.', 'There is no spider.', 'There are boxes, not only spiders.']),
     layerQ('d', 'D', 2, 'A thick (doubled) box with one output discarded is PQP’s general form (10.10) of a doubled diagram.',
       ['Thick wires and ⏚ are not in a circuit of single processes.', 'There is no cup or cap.', null, 'Discarding is a (bastard) spider in PQP (10.21), but the layer that brings ⏚ is earlier.', 'There is a box f.']),
-    layerQ('e', 'E', 3, 'The green dot joins f’s output to both g and h: a “generalised wire” with three ends, a spider (10.13).',
+    layerQ('e', 'E', 3, 'The green dot joins f’s output to both g and h: a “generalized wire” with three ends, a spider (10.13).',
       ['A wire with three ends is not a circuit wire.', 'Cups and caps have two ends each; this has three.', 'Nothing is thick.', null, 'It has boxes f, g and h as well as the spider.']),
     { kind: 'choice', id: 'why', label: '(b) Why A is not a circuit',
       question: 'Why is diagram A not a circuit diagram (§10.1.1)?',
@@ -326,11 +326,11 @@ exercises.push({
         'Because it contains a box with a label.',
         'Because it has a directed cycle: following the wires upwards, f’s output comes back round into f’s own input, so there is no way to order it into time steps.',
         'Because it has no inputs or outputs.',
-        'Because the cup is not normalised.',
+        'Because the cup is not normalized.',
       ],
       answer: 1,
       explain: 'Circuits are exactly the diagrams with no directed cycles, which is what lets them be read as time steps (p. 685). The loop is the trace (Chapter 4), a string diagram.',
-      why: ['Circuits have labelled boxes too.', null, 'A number (a diagram with no legs) can be a circuit: a state then an effect, say.', 'Normalisation has nothing to do with being a circuit.'] },
+      why: ['Circuits have labeled boxes too.', null, 'A number (a diagram with no legs) can be a circuit: a state then an effect, say.', 'Normalization has nothing to do with being a circuit.'] },
   ],
   ungraded: [],
   build() {
@@ -367,7 +367,7 @@ exercises.push({
         'Nothing: a mix and a superposition of the same states are the same.',
         'The two corner entries |00⟩⟨11| and |11⟩⟨00| (the coherences) disappear: what is left is ½|00⟩⟨00| + ½|11⟩⟨11|, perfectly correlated bits but no longer entangled, with purity ½.',
         'The diagonal changes: |01⟩ and |10⟩ become possible.',
-        'It is no longer normalised.',
+        'It is no longer normalized.',
       ],
       answer: 1,
       explain: 'Superposing adds before doubling, so the cross terms survive; mixing doubles first and adds after, so they do not. The diagonal (the probabilities of 00 and 11) is the same either way.',
@@ -405,8 +405,8 @@ exercises.push({
   done: 'All five are named, in the questions and in the proofs.',
   checks: [
     lawQ(1, 4, 'A Z phase meets a Z (white-dot) measurement and is gone: (10.28).', lawWhy(4, { 0: 'Nothing fuses into one spider here: the measurement is still there, the phase is not.', 3: 'Causality is about discarding; here the output is measured.' })),
-    lawQ(2, 1, 'A Z spider and an X spider joined by two wires come apart (times ½ in the Playground’s numbers): (10.48).', lawWhy(1, { 0: 'Fusion needs spiders of the same colour.', 2: 'There is no state being copied.' })),
-    lawQ(3, 2, 'An X state with phase π goes into a Z spider and comes out as two copies: (10.56).', lawWhy(2, { 0: 'The X state does not fuse with the Z spider: they have different colours.', 1: 'Complementarity has two wires between the spiders; here there is one.' })),
+    lawQ(2, 1, 'A Z spider and an X spider joined by two wires come apart (times ½ in the Playground’s numbers): (10.48).', lawWhy(1, { 0: 'Fusion needs spiders of the same color.', 2: 'There is no state being copied.' })),
+    lawQ(3, 2, 'An X state with phase π goes into a Z spider and comes out as two copies: (10.56).', lawWhy(2, { 0: 'The X state does not fuse with the Z spider: they have different colors.', 1: 'Complementarity has two wires between the spiders; here there is one.' })),
     lawQ(4, 0, 'Two Z spiders on one wire become one, and their phases add: (10.29).', lawWhy(0, { 4: 'Nothing is measured here.' })),
     lawQ(5, 3, 'A doubled unitary, then discarding, is just discarding: (10.31).', lawWhy(3, { 4: 'Nothing is measured: ⏚ is discarding.', 5: 'There is no cup or cap.' })),
     ...[1, 2, 3, 4, 5].map(k => ({ kind: 'proof', proof: `Proof ${k}`, status: 'ok', notes: true, label: `(b) Proof ${k} names its rule, and still checks` })),
@@ -468,7 +468,7 @@ exercises.push({
       ],
       answer: 2,
       explain: 'Averaging over the four Paulis is ρ ↦ tr(ρ)·½I: discard, then the maximally mixed state. With the key, Bob undoes the Pauli; without it, there is nothing left of ρ to see.',
-      why: ['With all four Paulis equally likely, nothing of ρ survives the average.', 'It is still a normalised state: the process is causal.', null, 'The X and Z terms together wash out the diagonal too.'] },
+      why: ['With all four Paulis equally likely, nothing of ρ survives the average.', 'It is still a normalized state: the process is causal.', null, 'The X and Z terms together wash out the diagonal too.'] },
   ],
   ungraded: [],
   build() {
@@ -544,11 +544,11 @@ exercises.push({
       options: [
         'The π-copy at D₂ should have put only one X(π) on the Z spider’s outputs.',
         'The final diagram is wrong: an X on the control does not reach the target.',
-        'At D₃ the X(π) was fused into the green Z spider. Spiders fuse only with spiders of their own colour (10.14), (10.29): the π belongs in the red X spider it touches.',
+        'At D₃ the X(π) was fused into the green Z spider. Spiders fuse only with spiders of their own color (10.14), (10.29): the π belongs in the red X spider it touches.',
         'At D₃ the phase should be −π, not π.',
       ],
       answer: 2,
-      explain: 'Fusion joins spiders of one colour, adding their phases. The X(π) on the middle leg touches both spiders, but only the red one can absorb it. A Z spider with phase π is a Z gate, a different error.',
+      explain: 'Fusion joins spiders of one color, adding their phases. The X(π) on the middle leg touches both spiders, but only the red one can absorb it. A Z spider with phase π is a Z gate, a different error.',
       why: ['π-copy puts a copy on every other leg of the Z spider: both outputs.', 'The claim is true: X errors on the control spread to the target (the proof is fixable).', null, 'π and −π are the same phase (they differ by 2π).'] },
   ],
   ungraded: [],
@@ -556,7 +556,7 @@ exercises.push({
     const p = richProof('An X error spreads through a CNOT', { given: cnotX({ inX: true }), goal: cnotX({ outC: true, outT: true }), minSteps: 2 });
     const mk = b => { const d = new DiagramDocument('step'); b(d); return d; };
     p.insertDiagram(mk(cnotX({ outC: true, mid: true })), 1);
-    p.insertDiagram(mk(cnotX({ outC: true, zPhase: 'π' })), 2);   // the mistake: the π fused into the wrong colour
+    p.insertDiagram(mk(cnotX({ outC: true, zPhase: 'π' })), 2);   // the mistake: the π fused into the wrong color
     for (const st of p.steps) st.source = null;
     [[1, 'π-copy through the Z spider (10.68)'], [2, 'spider fusion (10.29)'], [3, 'spider fusion (10.29), read backwards']]
       .forEach(([i, n]) => { p.steps[i].relation = '='; p.steps[i].note = n; });
@@ -589,20 +589,20 @@ exercises.push({
         'E: discard, then prepare ½ × the white dot (the maximally mixed state)',
       ],
       answer: [0, 1, 4],
-      explain: 'A is a doubled unitary, B a measurement and E discard-and-prepare a normalised state: each, discarded, is ⏚. C and D succeed only sometimes: discarding C’s output leaves ⟨0|ρ|0⟩, not tr ρ.',
+      explain: 'A is a doubled unitary, B a measurement and E discard-and-prepare a normalized state: each, discarded, is ⏚. C and D succeed only sometimes: discarding C’s output leaves ⟨0|ρ|0⟩, not tr ρ.',
       why: [null, null, 'Discard its output: you get ⟨0|ρ|0⟩, which is not tr ρ for every ρ.', 'An effect other than ⏚ is never causal: discarding its (no) outputs leaves the effect itself.', null] },
     { kind: 'goal', proof: 'Measure, then encode, is causal', label: '(b) The proof is solved' },
     { kind: 'choice', id: 'why', label: '(c) Why post-selection is not causal',
       question: 'Post-selecting on ⟨0| is a perfectly good cq-map (10.30). Why can it not be a quantum process, one that happens with certainty?',
       options: [
         'Because it is not linear.',
-        'Because it only happens with probability ⟨0|ρ|0⟩: if it were causal, throwing away its output would always give 1, and with it one could make Bob’s side depend on what Aleks chose, which non-signalling (§10.2.1) forbids.',
-        'Because ⟨0| is not normalised.',
+        'Because it only happens with probability ⟨0|ρ|0⟩: if it were causal, throwing away its output would always give 1, and with it one could make Bob’s side depend on what Aleks chose, which non-signaling (§10.2.1) forbids.',
+        'Because ⟨0| is not normalized.',
         'Because it has no classical output.',
       ],
       answer: 1,
       explain: 'Causality says discarding the output leaves ⏚: the process happened for sure. A post-selection happens only with some probability, and that probability depends on the input.',
-      why: ['It is linear, like every cq-map.', null, '⟨0|0⟩ = 1: it is normalised.', 'Doubled unitaries have no classical output, and are causal.'] },
+      why: ['It is linear, like every cq-map.', null, '⟨0|0⟩ = 1: it is normalized.', 'Doubled unitaries have no classical output, and are causal.'] },
   ],
   ungraded: [],
   build() {
@@ -704,7 +704,7 @@ exercises.push({
       question: 'Without the corrections (the bits measured and thrown away), what is the state of qubits 0 and 3?',
       options: [
         'Already the Bell state: the corrections only tidy up.',
-        'The maximally mixed state of two qubits, ¼ I: an even mix of the four Bell states, so no entanglement can be seen until the bits arrive — non-signalling again (§10.2.1).',
+        'The maximally mixed state of two qubits, ¼ I: an even mix of the four Bell states, so no entanglement can be seen until the bits arrive — non-signaling again (§10.2.1).',
         '|00⟩.',
         'A product of two pure states.',
       ],
@@ -725,13 +725,13 @@ exercises.push({
 exercises.push({
   title: 'Why no one can signal',
   level: 3,
-  summary: 'Non-signalling (§10.2.1): one line of picture for every ρ and Φ, against the matrices case by case.',
+  summary: 'Non-signaling (§10.2.1): one line of picture for every ρ and Φ, against the matrices case by case.',
   features: ['proof-goal', 'proof-assumptions', 'proof-add-step', 'proof-rule-note', 'proof-form-witness', 'proof-relation',
     'diagram-process-kind', 'diagram-thick', 'node-cup', 'node-discard', 'node-white-dot', 'node-hadamard', 'node-effect', 'node-state',
     'numbers-linked', 'numbers-state-vector-density', 'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'PQP §10.2.1: if Aleks and Bob share a state ρ and Aleks applies any **causal** process Φ to his half, '
     + 'Bob’s half is unchanged: whatever Aleks does, if Bob does not know its outcome he learns nothing about it. '
-    + 'This is the whole of non-signalling, and causality (10.31) is all it needs.\n\n'
+    + 'This is the whole of non-signaling, and causality (10.31) is all it needs.\n\n'
     + '- (a) Prove it in **Aleks cannot signal**: ρ is any state of two quantum systems, and Aleks applies Φ, then Ψ, both assumed causal. Two steps, each naming its rule.\n'
     + '- (b) Now check two cases with numbers. Take ρ to be the Bell pair ($\\tfrac12$ times a doubled cup). In **Bob, when Aleks measures**, Aleks measures his half (a white dot, thick in, thin out) and throws the result away (a white dot with one thin input and no outputs); in **Bob, when Aleks applies H**, he applies a doubled H and discards. Both should be $\\tfrac12 I$.\n'
     + '- (c) Causality matters. In the witness proof **Post-selection signals**, show that if Aleks could post-select his half on |0⟩ (the doubled effect ⟨0|, then prepare |0⟩ and discard it), Bob’s half would change: draw that as D₁, Bob’s half with nothing done as D₂, and set the relation to ≠.\n'

@@ -1,8 +1,8 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "6.0 Stabilisers and tableaux",
- "description": "PQS ch. 6 in the Stabiliser View. Above, a circuit that makes the Bell state from |00⟩: the view lists its stabilisers, XX and ZZ (PQS Example 6.3.7). Below, a single CNOT with its inputs left open: the view shows its stabiliser tableau, where it sends each X and Z under conjugation (PQS (6.17)), and pushes the Pauli string XY through it, to YZ (PQS §6.4.2). Add or remove gates and watch both views change.",
+ "name": "6.0 Stabilizers and tableaux",
+ "description": "PQS ch. 6 in the Stabilizer View. Above, a circuit that makes the Bell state from |00⟩: the view lists its stabilizers, XX and ZZ (PQS Example 6.3.7). Below, a single CNOT with its inputs left open: the view shows its stabilizer tableau, where it sends each X and Z under conjugation (PQS (6.17)), and pushes the Pauli string XY through it, to YZ (PQS §6.4.2). Add or remove gates and watch both views change.",
  "summary": {
   "circuits": 2,
   "diagrams": 0,
@@ -283,7 +283,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Stabiliser View",
+      "editorType": "Stabilizer View",
       "state": {
        "docId": "circ-1"
       }
@@ -304,7 +304,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Stabiliser View",
+      "editorType": "Stabilizer View",
       "state": {
        "docId": "circ-2",
        "pauli": "XY"

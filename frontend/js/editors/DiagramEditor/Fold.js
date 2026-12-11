@@ -1,7 +1,7 @@
 /**
  * Fold — fold some nodes of a diagram into one box, and unfold it again.
  *
- * A folded box is an ordinary box (a morphism, labelled F1, F2, … or as you
+ * A folded box is an ordinary box (a morphism, labeled F1, F2, … or as you
  * name it) that keeps a copy of what was folded into it: its definition, a
  * fragment (Fragment.js) whose open legs, left to right, are the box's legs.
  * It means exactly its definition: everything that works out numbers sees

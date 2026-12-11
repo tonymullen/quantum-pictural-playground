@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "6.5 A graph state on a square",
- "description": "Make the graph state of a square, read its stabilisers by PQS’s rule, and find another member of its stabiliser group (PQS Example 6.3.8).",
+ "description": "Make the graph state of a square, read its stabilizers by PQS’s rule, and find another member of its stabilizer group (PQS Example 6.3.8).",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -138,7 +138,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Stabiliser View",
+      "editorType": "Stabilizer View",
       "state": {
        "docId": "circ-1"
       }
@@ -153,7 +153,7 @@
   "number": "6.5",
   "title": "A graph state on a square",
   "level": 2,
-  "statement": "A graph state starts with |+⟩ on every vertex and applies a CZ for every edge. For each vertex v, the Pauli string with X on v and Z on each of v’s neighbours stabilises it (PQS Example 6.3.8).\n\n- (a) In the circuit **Square**, build the graph state of the square with edges 0–1, 1–2, 2–3 and 3–0, using four CZ gates. Then check that the Stabiliser View lists what the rule predicts.\n- (b) A stabiliser group contains every product of its generators. Multiply the stabilisers of vertices 0 and 2 by hand, keeping track of the phase, and answer the question below.",
+  "statement": "A graph state starts with |+⟩ on every vertex and applies a CZ for every edge. For each vertex v, the Pauli string with X on v and Z on each of v’s neighbors stabilizes it (PQS Example 6.3.8).\n\n- (a) In the circuit **Square**, build the graph state of the square with edges 0–1, 1–2, 2–3 and 3–0, using four CZ gates. Then check that the Stabilizer View lists what the rule predicts.\n- (b) A stabilizer group contains every product of its generators. Multiply the stabilizers of vertices 0 and 2 by hand, keeping track of the phase, and answer the question below.",
   "done": "“Square” is the square’s graph state, made of four CZs, and the question is answered.",
   "book": "textbook/pqs06.html#ex-6-5",
   "checks": [
@@ -172,8 +172,8 @@
    {
     "kind": "choice",
     "id": "product",
-    "label": "(b) Another stabiliser",
-    "question": "Which of these is also a stabiliser of the square’s graph state?",
+    "label": "(b) Another stabilizer",
+    "question": "Which of these is also a stabilizer of the square’s graph state?",
     "options": [
      "+XIXI",
      "−XIXI",
@@ -185,7 +185,7 @@
     "why": [
      null,
      "Multiply the two generators qubit by qubit: Z·Z = I, and no minus sign appears anywhere. If −XIXI were in the group as well as +XIXI, so would be −I.",
-     "Its X parts are on q0 and q2, so it would have to be the product of those two vertices’ stabilisers. Work that product out.",
+     "Its X parts are on q0 and q2, so it would have to be the product of those two vertices’ stabilizers. Work that product out.",
      "Every generator has an X somewhere, so a product of generators with no X at all can only be I."
     ]
    }

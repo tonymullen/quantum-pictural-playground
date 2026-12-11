@@ -104,7 +104,7 @@ Sources: Dirac 1939; Nielsen & Chuang §2.1.
 
 **Two notations:**
 - process–state duality ↔ the Choi–Jamiołkowski isomorphism (Choi 1975; Jamiołkowski 1972);
-- the cup ↔ Σᵢ|ii⟩ (an unnormalised Bell state);
+- the cup ↔ Σᵢ|ii⟩ (an unnormalized Bell state);
 - transpose, conjugate and adjoint ↔ the corresponding matrix operations;
 - the trace and partial trace ↔ Tr and Tr_B;
 - no-cloning ↔ Wootters & Zurek 1982 and Dieks 1982;
@@ -119,7 +119,7 @@ Sources: Dirac 1939; Nielsen & Chuang §2.1.
 6. ★★ As if time flows backwards, (4.65). This replaces the partial-trace exercise, which needs matrices (moved to ch. 5, Ex. 5.4(c)).
 7. ★★ Positive processes: g†∘g is positive and self-adjoint; a projector |+⟩⟨+| (Defs 4.60, 4.69, (4.52)). This replaces "(g∘f)† = f†g†", which PQP stipulates ((4.28), Def. 4.97).
 8. ★★ Unitaries compose (Prop. 4.57), assuming U and V unitary.
-9. ★★★ Teleportation (§4.4.4, (4.67)): an error and Bob's fix give ψ *exactly* (PQP's cups are unnormalised); post-selection; the formula (adapted from Ex. 4.90).
+9. ★★★ Teleportation (§4.4.4, (4.67)): an error and Bob's fix give ψ *exactly* (PQP's cups are unnormalized); post-selection; the formula (adapted from Ex. 4.90).
 10. ★★★ The cup is not separable: Prop. 4.74 on paper (§4.4.1, not §4.1.1); Schmidt ranks in Numbers.
 
 ---
@@ -134,7 +134,7 @@ Sources: Dirac 1939; Nielsen & Chuang §2.1.
 
 **New in the Playground:**
 - sums Σᵢ over a basis;
-- the Numbers Editor in depth (colour map, unitary/causal flags, hovering for values);
+- the Numbers Editor in depth (color map, unitary/causal flags, hovering for values);
 - the Dirac editor's sums;
 - linked highlighting between a term, its nodes and its gate.
 
@@ -166,7 +166,7 @@ Sources: Nielsen & Chuang §2.1–2.2; Watrous ch. 1.
 **PQP sections:**
 - §6.1 doubling: probabilities and global phases
 - §6.2 discarding, impurity, causality, Kraus decomposition, no-broadcasting
-- §6.3 causal structure and non-signalling
+- §6.3 causal structure and non-signaling
 - §6.4 non-deterministic processes, purification, controlled processes, teleportation in detail
 
 **New in the Playground:**
@@ -189,12 +189,12 @@ Sources: Nielsen & Chuang §2.4, §2.5, ch. 8; Watrous ch. 2.
 **Exercises:**
 1. ★ Prove that ψ and e^{iα}ψ become equal once doubled (global phase).
 2. ★ The Born rule: compute |⟨φ|ψ⟩|² from the doubled picture and compare it with the Numbers bars.
-3. ★ Discard half of a Bell state. Show the result is maximally mixed: the centre of the Bloch sphere, and ½·1 in Dirac.
+3. ★ Discard half of a Bell state. Show the result is maximally mixed: the center of the Bloch sphere, and ½·1 in Dirac.
 4. ★ Mix two pure states with a sum, and watch the Bloch vector move inside the sphere.
 5. ★★ Prove that a doubled unitary is causal (with the assumption).
 6. ★★ Build a bit-flip channel from two Kraus operators. Check its familiar form ρ ↦ ΣKρK† and its doubled form.
 7. ★★ Purify a given mixed state, and verify it.
-8. ★★ Non-signalling (§6.3.2): for a causal process on A⊗B, show that Bob's input cannot affect Alice's marginal.
+8. ★★ Non-signaling (§6.3.2): for a causal process on A⊗B, show that Bob's input cannot affect Alice's marginal.
 9. ★★★ Follow the no-broadcasting argument (§6.2.8) as a chain of checked steps.
 10. ★★★ Teleportation in detail (§6.4.6): verify the doubled protocol is a wire, then show that without the classical correction it is not (§6.4.4).
 
@@ -232,7 +232,7 @@ Sources: Nielsen & Chuang §2.2.3–2.2.6 and §8.4.2.
 6. ★★ Entanglement swapping (§7.2.4): verify the end qubits are left in a Bell state.
 7. ★★ A von Neumann measurement with rank-2 projectors: the two-qubit parity measurement.
 8. ★★ A four-outcome POVM. Check ΣEᵢ = 1 and the outcome probabilities.
-9. ★★★ Naimark dilation (§7.3.4): realise that POVM as an ONB measurement on a larger system.
+9. ★★★ Naimark dilation (§7.3.4): realize that POVM as an ONB measurement on a larger system.
 10. ★★★ State tomography (§7.4.1): reconstruct ρ from three Pauli expectation values and compare it with the Bloch sphere.
 
 ---
@@ -283,7 +283,7 @@ Sources: Nielsen & Chuang §2.2.3–2.2.6 and §8.4.2.
 
 **New in the Playground:**
 - phases and symbolic phases;
-- colour change, π-copy and complementarity rewrites;
+- color change, π-copy and complementarity rewrites;
 - H nodes;
 - the circuit-to-ZX link (CNOT as two spiders);
 - *needs adding:* the bialgebra rule (see §5).
@@ -300,7 +300,7 @@ Sources: Nielsen & Chuang §2.2.3–2.2.6 and §8.4.2.
 1. ★ Phase spider fusion with symbolic α and β.
 2. ★ S, T and Z(θ) in a circuit and in ZX. Show T∘T = S.
 3. ★ Unbiasedness: |⟨+|i⟩|² = ½ in numbers and in pictures.
-4. ★ Colour change, and back again.
+4. ★ Color change, and back again.
 5. ★★ Prove CNOT∘CNOT = 1 using fusion and complementarity.
 6. ★★ Push an X through a CNOT (π-copy) and read off the Pauli propagation rule.
 7. ★★ BB84 (§9.2.6): show that an eavesdropper measuring in the wrong basis learns nothing and disturbs the state.
@@ -346,7 +346,7 @@ PQP's summary chapter: the diagrams, processes and laws gathered in one place. T
 2. ★ Measure GHZ in X and Y; see the phases appear on the spider.
 3. ★★ Compute the Mermin outcome products by phase arithmetic.
 4. ★★ "Drawing a contradiction" (§11.1.3): the parity argument against local hidden variables.
-5. ★★ Four-party GHZ: generalise the argument.
+5. ★★ Four-party GHZ: generalize the argument.
 6. ★★ Compare with a CHSH-style Dirac calculation (cited).
 7. ★ *(paper)* Relations as a process theory.
 8. ★★ *(paper)* Complementarity in relations.
@@ -483,7 +483,7 @@ Its ideas become Playground features instead (§9).
 
 ## 7. Proposed build order
 
-1. Infrastructure: items 1–4 in §5, and the Demos reorganisation.
+1. Infrastructure: items 1–4 in §5, and the Demos reorganization.
 2. Chapter 3 complete (text, demos, ten starters) as a pilot for review.
 3. Chapters 4–6, adding the math features as each chapter needs them.
 4. Chapters 7–9, then 12.
@@ -502,7 +502,7 @@ Its ideas become Playground features instead (§9).
 ## 9. Quantomatic, and what to adopt from it
 
 **Status.**
-- PQP ch. 14 describes it as a diagrammatic proof assistant. It does step-by-step and automated rewriting ("simprocs"), uses !-box rule families, and synthesises conjectures from generators given as matrices.
+- PQP ch. 14 describes it as a diagrammatic proof assistant. It does step-by-step and automated rewriting ("simprocs"), uses !-box rule families, and synthesizes conjectures from generators given as matrices.
 - The repository (github.com/Quantomatic/quantomatic) was archived on 13 March 2026. Its README says it is no longer maintained and names no direct successor. It points to two related projects:
   - ZXLive (zxcalc/zxlive): a Python/Qt desktop ZX editor and prover built on PyZX, Apache-2.0;
   - Chyp (akissinger/chyp): a prover for symmetric monoidal theories with a proof language.
@@ -516,7 +516,7 @@ Quantomatic is purely syntactic, a rewrite engine, and has no semantics shown to
 
 **Ideas to adopt, by value:**
 1. **Lemmas.** A proved equation can be saved as a rule and then applied like a built-in rewrite. Students build their own calculus, which is PQP's "build your own calculus" (§9.4.4) made concrete. *High value: chapters 8–12.*
-2. **Simplify.** An automated strategy (fusion, identity removal, H·H, colour change toward a normal form) that records every step in the proof. This is like Quantomatic's simprocs or PyZX's simplifiers. It can be disabled inside exercises. *Needed for big MBQC and circuit diagrams in ch. 12.*
+2. **Simplify.** An automated strategy (fusion, identity removal, H·H, color change toward a normal form) that records every step in the proof. This is like Quantomatic's simprocs or PyZX's simplifiers. It can be disabled inside exercises. *Needed for big MBQC and circuit diagrams in ch. 12.*
 3. **Exporting proofs** as an image or LaTeX/TikZ for write-ups. *Medium.*
 4. **!-box rule families.** Spiders of any arity already cover the main use, so this is only for general lemmas. *Low.*
 5. **Conjecture synthesis.** Enumerate small diagrams from given generators and report the equations that hold. It could be an optional "discovery lab" (ch. 13's W/GHZ anti-spiders are PQP's own example). *Research-grade, optional.*

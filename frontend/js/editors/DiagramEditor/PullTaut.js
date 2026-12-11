@@ -39,7 +39,7 @@
  * only the stretches of string inside the selection straighten and the rest
  * stays where it is. With a snake drawn under f on a cap's leg, pulling taut
  * the cap, f and the snake's cup (and not the snake's other cap) leaves fᵀ on
- * the other leg: Def. 4.23 recognised. Every function below takes it.
+ * the other leg: Def. 4.23 recognized. Every function below takes it.
  * spanBetween(doc, ids) fills in a selection: everything along a string
  * between two selected pieces of it (so selecting the cap and the cup is enough).
  */

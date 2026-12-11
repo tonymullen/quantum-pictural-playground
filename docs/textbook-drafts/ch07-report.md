@@ -21,11 +21,11 @@ The chapter covers PQP §7.1–7.5, printed pp. 381–436:
 - tomography: Example 7.35, Prop. 7.36, SIC-POVMs (Def. 7.37), and local and process tomography (Thms 7.40, 7.41).
 
 Left out:
-- the Stern–Gerlach physics of §7.1.1, which is only summarised;
+- the Stern–Gerlach physics of §7.1.1, which is only summarized;
 - the starred §7.6 (the measurement problem, quantum logic, real quantum theory). The failure of local tomography over the reals is mentioned in one sentence.
 
 **Notation decision.** PQP ch. 7 writes a measurement as a family of branches {Φᵢ}ᵢ. The Playground has no "family of diagrams" object, so the chapter uses two notations:
-- (i) one branch, as a doubled diagram (a thick effect labelled 0/1/+/−, or i with Σ over or a proof's *for all*);
+- (i) one branch, as a doubled diagram (a thick effect labeled 0/1/+/−, or i with Σ over or a proof's *for all*);
 - (ii) the whole family as one process: the white dot with a thick leg in and a thin leg out. This is PQP's own §8.3.1/(8.56) notation, which the chapter introduces early and says so. The Circuit Editor's Measure gate is (ii).
 
 This follows the memory note on showing both notations side by side.
@@ -37,9 +37,9 @@ This follows the memory note on showing both notations side by side.
 | 7.1 | Measuring \|+⟩ | 1 | circuit value (Z meas. of \|+⟩ = ½,½); doubled diagram P(0\|+) = ½ with given labels; X-measurement circuit (≥2 columns, value \|0⟩⟨0\|); choice on eigenstates | (b) thin version | circuit-inputs, circuit-measure, gate-h, numbers-outcomes, diagram-thick |
 | 7.2 | Demolition and non-demolition | 1 | branch 0 = ρ↦\|0⟩⟨0\|ρ\|0⟩⟨0\| (thick nodes); white dot q→(q,c) formula; goal proof (7.6) for all i; choice | — | node-white-dot, diagram-leg-thin-thick, proof-for-all, proof-goal, dirac-familiar-pqp |
 | 7.3 | Interference and which path | 1 | H,H circuit (cols, value); which-path circuit (cols, value, discard); decohered \|+⟩ = ½·1 (dot + state); goal proof (7.18) decoherence as a Σ; choice | — | circuit-control, circuit-outputs, node-white-dot, diagram-sum-over, proof-goal |
-| 7.4 | Backaction | 2 | Bell pair Z-measured and X-measured circuits (cq values); goal proof: effect i on a thick cup = state i, for all i; 2 choices (no-signalling; envelopes, p. 402) | — | amp-split-outcome, node-cup, proof-for-all, rewrite-bend |
+| 7.4 | Backaction | 2 | Bell pair Z-measured and X-measured circuits (cq values); goal proof: effect i on a thick cup = state i, for all i; 2 choices (no-signaling; envelopes, p. 402) | — | amp-split-outcome, node-cup, proof-for-all, rewrite-bend |
 | 7.5 | Entanglement swapping | 2 | 4-qubit circuit leaves q0,q3 in B₀ (q1,q2 discarded); choice (which Bell state before correction); strict goal proof "three bends" (Remark 7.15) | (d) PQP Exercise 7.14 | circuit-classical-control, proof-strict, rule-yank |
-| 7.6 | The parity measurement | 2 | P_even = Σᵢ\|ii⟩⟨ii\| is a projector of rank 2 (nodes labelled i); parity circuit cq value; 2 choices (what's left; Bell-basis coarse-graining, after PQP Ex. 7.20) | — | diagram-sum-over, numbers-properties, amp-split-outcome |
+| 7.6 | The parity measurement | 2 | P_even = Σᵢ\|ii⟩⟨ii\| is a projector of rank 2 (nodes labeled i); parity circuit cq value; 2 choices (what's left; Bell-basis coarse-graining, after PQP Ex. 7.20) | — | diagram-sum-over, numbers-properties, amp-split-outcome |
 | 7.7 | A four-outcome POVM | 2 | P(+\|0) = ¼ from ½·doubled +, doubled 0; E₊ positive, rank 1, not a projector; choice (why not von Neumann) | (c) ΣEᵢ = 1 in the Mix & Superpose Editor | mix-editor, mix-mode-superpose, numbers-properties |
 | 7.8 | Gate teleportation | 3 | circuit = ρ ↦ HρH (corrections fixed); 2 choices (H X = Z H; T needs an S correction) | — | circuit-classical-control, dirac-verify |
 | 7.9 | Naimark dilation | 3 | circuit = the BB84 coin POVM (full process formula, q0 open); 2 choices (which outcome is E₊; Lemma 7.30) | (d) Ozawa, PQP Ex. 7.34 | circuit-control, numbers-outcomes, numbers-process |
@@ -58,11 +58,11 @@ Every check runs against its starter, none passes on its starter, and all pass o
 - **1 (measure |+⟩).** Kept. Added a doubled-diagram Born rule and an X-basis part (Prop. 7.4), so the exercise is more than reading a bar.
 - **2 (demolition vs non-demolition).** Made concrete and checkable: one branch in PQP's notation, the white-dot form, and (7.6) as a goal proof. The "say what differs" part became a choice question.
 - **3 (interference).** "H–measure–H" cannot be built. A measured wire is classical in the Circuit Editor, and an H after Measure is an error; the Circuit Editor has no non-demolition measurement. Replaced by PQP's own which-path idea (7.12): the path is recorded on a second qubit by a CNOT, which is then discarded. Decoherence is built as a diagram (white dot thick→thick). Exercise 7.13 is folded in as the goal proof (7.18).
-- **4 (backaction).** Two-qubit version as planned: the Z and X bases, and the branch as a proof. Added a no-signalling choice and PQP's envelope comparison.
+- **4 (backaction).** Two-qubit version as planned: the Z and X bases, and the branch as a proof. Added a no-signaling choice and PQP's envelope comparison.
 - **5/6 reordered.** Gate teleportation moved to ★★★ (7.8). Finding the new corrections is the hard part, and moving it gives the outline's level counts. Entanglement swapping is 7.5; Remark 7.15 was added as a strict proof.
 - **7 (parity).** As planned. Added P_even as a Σ diagram (projector, rank 2) and an Exercise-7.20-style question.
-- **8 (four-outcome POVM).** Designed around the missing "type a matrix" feature (outline §5 item 7). The POVM is the coin-toss mixture of Z and X measurements, {½0̂, ½1̂, ½+̂, ½−̂}, which can be built from labelled states and effects and the number ½, so no typed matrix is needed. It is also PQP's own motivation for SIC-POVMs (the die, p. 428). ΣEᵢ = 1 cannot be graded (no sum check), so it is an ungraded Mix & Superpose task.
-- **9 (Naimark).** Realised in the Circuit Editor: a coin qubit in |+⟩, a controlled H, and measuring both. This is exactly Lemma 7.30's isometry for 7.7's POVM. Ozawa (Exercise 7.34) is ungraded.
+- **8 (four-outcome POVM).** Designed around the missing "type a matrix" feature (outline §5 item 7). The POVM is the coin-toss mixture of Z and X measurements, {½0̂, ½1̂, ½+̂, ½−̂}, which can be built from labeled states and effects and the number ½, so no typed matrix is needed. It is also PQP's own motivation for SIC-POVMs (the die, p. 428). ΣEᵢ = 1 cannot be graded (no sum check), so it is an ungraded Mix & Superpose task.
+- **9 (Naimark).** Realized in the Circuit Editor: a coin qubit in |+⟩, a controlled H, and measuring both. This is exactly Lemma 7.30's isometry for 7.7's POVM. Ozawa (Exercise 7.34) is ungraded.
 - **10 (tomography).** The unknown state is hidden in a collapsed circuit group "ρ ?". It is mixed, ρ = ½(1 + ¾X + ¼Y), with a deliberately unequal Bloch vector, so each basis gives different probabilities. The reconstruction is a `formula` check.
 
 ## 3. Features used
@@ -129,7 +129,7 @@ No `new:` ids.
 
 1. **Typing a matrix into a box** (outline §5 item 7).
    - Wanted by ex7 and ex9: a genuinely non-projective POVM with arbitrary elements, e.g. the SIC tetrahedron of §7.4.2 or PQP's (7.26) with chosen fᵢ.
-   - Designed around: the coin POVM needs only labelled basis states and ½.
+   - Designed around: the coin POVM needs only labeled basis states and ½.
    - Suggestion: an inspector "Matrix…" field on boxes, states and effects that parses rows of complex numbers (or a Dirac expression) into `node.tensor`, with a shape check against the legs.
 2. **No grader check for sums / Mix & Superpose.**
    - Wanted by ex7(c): ΣEᵢ = 1, i.e. causality of the POVM.
@@ -191,6 +191,6 @@ Not cited, though PQP §7.7 names them: Neumark 1943 and Ozawa 1984. I could not
 
 1. Is it acceptable to use PQP ch. 8's white-dot measurement notation in ch. 7, with the forward reference? The alternative is branches only, and then the circuits' generated diagrams (which contain dots) would go unexplained.
 2. Exercise 7.7 uses the coin-toss POVM rather than a "proper" four-outcome POVM such as the SIC, to avoid typed matrices. Once Gap 1 is filled, should 7.7/7.9 switch to the SIC tetrahedron (§7.4.2)?
-3. Tomography (7.10) hides the state in a collapsed group, which the student can expand. Is an honour-system "don't open it" acceptable, or should that wait for Gap 6?
+3. Tomography (7.10) hides the state in a collapsed group, which the student can expand. Is an honor-system "don't open it" acceptable, or should that wait for Gap 6?
 4. Exercise numbering: "this chapter's Exercise 7.7" collides in name with PQP's numbering (PQP has Def. 7.7, but no Exercise 7.7). The book could prefix its own exercises (e.g. "Ex. 7.7 in this book") consistently across chapters.
-5. Chapter 6 (written in parallel) should define the doubled cup / Bell state normalisation (½ × doubled cup) that ch. 7's backaction and swapping figures assume.
+5. Chapter 6 (written in parallel) should define the doubled cup / Bell state normalization (½ × doubled cup) that ch. 7's backaction and swapping figures assume.

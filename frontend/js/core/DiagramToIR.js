@@ -216,7 +216,7 @@ export default function diagramToIR(doc) {
   // Boundaries in diagram terms, for the in/out markers on the canvas
   doc.inputBoundary = open.in.map(p => ({ nodeId: p.node.id, portIndex: p.i }));
   doc.outputBoundary = open.out.map(p => ({ nodeId: p.node.id, portIndex: p.i }));
-  // Σ over these labels (PQP's sums over a basis): states/effects so labelled range over the basis
+  // Σ over these labels (PQP's sums over a basis): states/effects so labeled range over the basis
   graph.sumIndices = Array.isArray(doc.sumIndices) ? [...doc.sumIndices] : [];
   return graph;
 }

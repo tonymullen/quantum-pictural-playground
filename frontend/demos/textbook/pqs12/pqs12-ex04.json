@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "12.4 Transversal gates",
- "description": "Which codes have transversal H and T, and powers of T on the ⟦8,3,2⟧ colour code that make a logical CCZ (PQS §12.3.1, Thm 12.3.9, Thm 12.3.11, Example 12.3.15).",
+ "description": "Which codes have transversal H and T, and powers of T on the ⟦8,3,2⟧ color code that make a logical CCZ (PQS §12.3.1, Thm 12.3.9, Thm 12.3.11, Example 12.3.15).",
  "summary": {
   "circuits": 0,
   "diagrams": 0,
@@ -36,8 +36,8 @@
   "number": "12.4",
   "title": "Transversal gates",
   "level": 2,
-  "statement": "A transversal gate acts on each physical qubit separately (PQS Definition 12.3.4), so it cannot spread an error from one qubit to another.\n\n- (a) Answer the question below.\n- (b) The Code Editor holds the ⟦8,3,2⟧ colour code of PQS Example 12.3.15. T on every qubit keeps the code, but the logical gate is not quite a CCZ. Under **Powers of T**, give a power of T for each of the eight qubits (1 for T, 7 for T†) so that the editor reports a logical CCZ.",
-  "done": "The question is answered, and the Code Editor’s powers of T make a logical CCZ on the colour code.",
+  "statement": "A transversal gate acts on each physical qubit separately (PQS Definition 12.3.4), so it cannot spread an error from one qubit to another.\n\n- (a) Answer the question below.\n- (b) The Code Editor holds the ⟦8,3,2⟧ color code of PQS Example 12.3.15. T on every qubit keeps the code, but the logical gate is not quite a CCZ. Under **Powers of T**, give a power of T for each of the eight qubits (1 for T, 7 for T†) so that the editor reports a logical CCZ.",
+  "done": "The question is answered, and the Code Editor’s powers of T make a logical CCZ on the color code.",
   "book": "textbook/pqs12.html#ex-12-4",
   "checks": [
    {

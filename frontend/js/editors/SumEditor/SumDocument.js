@@ -273,7 +273,7 @@ export default class SumDocument {
     return `${mode === 'superpose' ? 'Superposition' : 'Mix'} ${n}`;
   }
 
-  /* ---- Serialisation ---- */
+  /* ---- Serialization ---- */
   toJSON() {
     return { name: this.name, mode: this.mode, terms: this.terms.map(t => ({ ...t })), params: { ...this.params }, record: this.record };
   }
@@ -404,7 +404,7 @@ export default class SumDocument {
         } else {
           const p = re.reduce((s, x) => s + x, 0);
           if (p > 1 + TOL) { problems.push(`The probabilities add up to ${fmt(p)}, more than 1`); res.ok = false; }
-          else if (p < 1 - TOL) hints.push({ kind: 'subnormalised', text: `The probabilities add up to ${fmt(p)}: a sub-normalised state (it happens with probability ${fmt(p)}, as after post-selection)` });
+          else if (p < 1 - TOL) hints.push({ kind: 'subnormalised', text: `The probabilities add up to ${fmt(p)}: a sub-normalized state (it happens with probability ${fmt(p)}, as after post-selection)` });
           if (Math.abs(p - 1) > TOL && Math.abs(sumSq - 1) < TOL && res.modeMatters)
             hints.push({ kind: 'superpose', text: 'These weights look like amplitudes (their squares add up to 1). Superpose?' });
         }

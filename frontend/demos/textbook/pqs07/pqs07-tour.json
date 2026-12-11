@@ -1,8 +1,8 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "7.0 Phase polynomials and the Optimiser",
- "description": "PQS §7.1.1: a circuit of CNOTs and Z-phase gates sends each basis state |x⟩ to e^{iφ(x)}|Ax⟩. Here it is PQS’s circuit (7.4), with every phase a T. The Boolean View reads off its parity matrix A and its phase polynomial φ, a sum of phases on parities of the inputs. Two of the four T gates sit on the same parity, x₁ ⊕ x₂, so they fold into one π/2. The Optimiser, below, simplifies the circuit as a ZX-diagram and counts the T gates before and after.",
+ "name": "7.0 Phase polynomials and the Optimizer",
+ "description": "PQS §7.1.1: a circuit of CNOTs and Z-phase gates sends each basis state |x⟩ to e^{iφ(x)}|Ax⟩. Here it is PQS’s circuit (7.4), with every phase a T. The Boolean View reads off its parity matrix A and its phase polynomial φ, a sum of phases on parities of the inputs. Two of the four T gates sit on the same parity, x₁ ⊕ x₂, so they fold into one π/2. The Optimizer, below, simplifies the circuit as a ZX-diagram and counts the T gates before and after.",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -506,7 +506,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Optimiser",
+      "editorType": "Optimizer",
       "state": {
        "docId": "circ-1"
       }

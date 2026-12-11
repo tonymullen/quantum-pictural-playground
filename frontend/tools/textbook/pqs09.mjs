@@ -1,7 +1,7 @@
 /**
  * Chapter 9 — Measurement-based quantum computation (Picturing Quantum
  * Software ch. 9): Part II's chapter on the one-way model, its demos and
- * exercise starters, centred on the Pattern Editor.
+ * exercise starters, centered on the Pattern Editor.
  *
  * Text: textbook/pqs09.html. PQS numbers are checked against its HTML edition,
  * Preprint Version 1.4.0, where this is Chapter 9 (after the Cheatsheets of
@@ -264,13 +264,13 @@ exercises.push({
   },
 });
 
-// 9.2: the correction game, by odd neighbourhoods
+// 9.2: the correction game, by odd neighborhoods
 exercises.push({
   title: 'Two corrections at once',
   level: 2,
-  summary: 'Work out a gflow’s correction sets with odd neighbourhoods, and see one that is not a causal flow (PQS Defs 9.2.1, 9.2.2).',
+  summary: 'Work out a gflow’s correction sets with odd neighborhoods, and see one that is not a causal flow (PQS Defs 9.2.1, 9.2.2).',
   statement: 'The Pattern Editor holds an open graph with two inputs, vertices 0 and 1, and two outputs, vertices 2 and 3. '
-    + 'Vertex 0 is joined to both outputs, and vertex 1 only to vertex 3. Select a vertex to see its number in the bar above the canvas; the small number beside a measured vertex is its round, not its number. The **odd neighbourhood** Odd(A) of a set of '
+    + 'Vertex 0 is joined to both outputs, and vertex 1 only to vertex 3. Select a vertex to see its number in the bar above the canvas; the small number beside a measured vertex is its round, not its number. The **odd neighborhood** Odd(A) of a set of '
     + 'vertices A is the set of vertices joined to an odd number of vertices in A (PQS Definition 9.2.1). A correction set '
     + 'g(u) must have u in Odd(g(u)), and everything else in g(u) and Odd(g(u)) must come after u (Definition 9.2.2).\n\n'
     + '- (a) Work out Odd({2, 3}) by hand.\n'
@@ -283,7 +283,7 @@ exercises.push({
       options: ['{1}', '{0, 1}', '{0}', '{ } (the empty set)'],
       answer: 0,
       explain: 'Vertex 0 is joined to both 2 and 3, an even number; vertex 1 only to 3, an odd number. Equivalently, Odd({2, 3}) = N(2) Δ N(3) = {0} Δ {0, 1} = {1} (PQS Exercise 9.2).',
-      why: [null, 'Count vertex 0’s neighbours in {2, 3}: there are two.', 'Vertex 0 has two neighbours in {2, 3}, an even number.', 'Vertex 1 has one neighbour in {2, 3}.'] },
+      why: [null, 'Count vertex 0’s neighbors in {2, 3}: there are two.', 'Vertex 0 has two neighbors in {2, 3}, an even number.', 'Vertex 1 has one neighbor in {2, 3}.'] },
     { kind: 'choice', id: 'whynot', label: '(b) Why not {3}?',
       question: 'Why can vertex 1 not be corrected by g(1) = {3} alone?',
       options: [
@@ -293,8 +293,8 @@ exercises.push({
         'A correction set always has two vertices',
       ],
       answer: 0,
-      explain: 'Flipping vertex 3 flips both of its neighbours, 0 and 1. Vertex 0 would need to be in the future of vertex 1, but the inputs are minimal in the order (Definition 9.2.2, condition 1).',
-      why: [null, 'Outputs are allowed: g maps to the non-inputs, V ∖ I.', 'Vertex 1 is a neighbour of 3, so it is in Odd({3}).', 'Vertex 0’s correction set, {2}, has one.'] },
+      explain: 'Flipping vertex 3 flips both of its neighbors, 0 and 1. Vertex 0 would need to be in the future of vertex 1, but the inputs are minimal in the order (Definition 9.2.2, condition 1).',
+      why: [null, 'Outputs are allowed: g maps to the non-inputs, V ∖ I.', 'Vertex 1 is a neighbor of 3, so it is in Odd({3}).', 'Vertex 0’s correction set, {2}, has one.'] },
     { kind: 'choice', id: 'causal', label: '(c) A causal flow?',
       question: 'Is this gflow a causal flow (PQS Remark 9.2.7)?',
       options: ['No: g(1) has two vertices', 'Yes: every measured vertex can be corrected', 'Yes: it measures in one round', 'No: the graph has no gflow at all'],
@@ -328,7 +328,7 @@ exercises.push({
       options: ['(A)', '(B)', '(C)', '(D)'],
       answer: [1, 3],
       explain: '(B) and (D) do. In (A) two qubits go into one, which no correction strategy can make deterministic (PQS §9.2.2). '
-        + 'In (C) both outputs have the same neighbours, so no set of them has an odd neighbourhood holding just one input.',
+        + 'In (C) both outputs have the same neighbors, so no set of them has an odd neighborhood holding just one input.',
       why: ['(A) is PQS’s example of a graph with no gflow: it maps two qubits to one.', null,
         '(C): every set of outputs flips both inputs or neither.', null] },
     { kind: 'choice', id: 'circuit', label: '(b) Which make a circuit',
@@ -392,7 +392,7 @@ const lineGiven = d => {
   const ns = labs.map((l, k) => add(d, NT.Z_SPIDER, 200, 600 - k * 110, { i: 1, o: 1, label: l }));
   for (let k = 0; k + 1 < ns.length; k++) { const h = add(d, NT.HADAMARD, 200, 545 - k * 110); wire(d, ns[k], 0, h, 0); wire(d, h, 0, ns[k + 1], 0); }
 };
-/** The goal can be reached one rule a step: two colour changes and two identities (a proof made and thrown away). */
+/** The goal can be reached one rule a step: two color changes and two identities (a proof made and thrown away). */
 function checkLineProof() {
   const near = (d, key, y) => [...d.nodes.values()].filter(n => n.type.key === key).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y)).slice(0, 1);
   const p = rewriteProof('pqs09 check', lineGiven, [
@@ -414,8 +414,8 @@ exercises.push({
   statement: 'A graph-like diagram is the branch of a measurement pattern where every outcome is 0, and back again (PQS §9.2.1, '
     + '(9.11) and (9.12)). In the Proof Editor, the first step is the diagram of the line of measurements in Exercise 9.4, as ◇ As '
     + 'a diagram draws it, and the last step is a Z, an X and a Z spider in a row.\n\n'
-    + '- (a) Fill in the steps between, each one rewrite. You need the colour change (a spider with an H on every leg changes '
-    + 'colour) and identity removal (a spider with no phase and two legs is a wire).\n',
+    + '- (a) Fill in the steps between, each one rewrite. You need the color change (a spider with an H on every leg changes '
+    + 'color) and identity removal (a spider with no phase and two legs is a wire).\n',
   done: 'The proof is solved: every step checks, and each is one rule.',
   features: ['proof-goal', 'proof-check', 'rule-colour', 'rule-identity', 'rules-reference', 'node-hadamard'],
   checks: [{ kind: 'goal', proof: 'A line of measurements', label: '(a) The line is Z, X and Z phases: the proof is solved' }],

@@ -494,7 +494,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Optimiser",
+      "editorType": "Optimizer",
       "state": {
        "docId": "circ-1"
       }
@@ -509,7 +509,7 @@
   "number": "11.1",
   "title": "Exact synthesis",
   "level": 2,
-  "statement": "Algorithm 5 of PQS takes a 2 × 2 unitary over 𝔻[ω] and repeatedly applies the H·Tˡ that lowers the least denominator exponent (lde) of its first column (Lemma 11.1.3). When the lde reaches 0, an X and a power of T finish it off. The Optimiser runs it on any one-qubit Clifford+T circuit, under **Exact synthesis**.\n\n- (a) Answer the question below.\n- (b) The circuit **Given** is a word of 18 H, T, T† and S gates, nine of them T or T†. Make a circuit, in this workbook, that is the same map up to a global phase with at most five T and T† gates, from H, X, Z, S, S†, T and T†. You may build it by hand, or let the Optimiser open one for you.",
+  "statement": "Algorithm 5 of PQS takes a 2 × 2 unitary over 𝔻[ω] and repeatedly applies the H·Tˡ that lowers the least denominator exponent (lde) of its first column (Lemma 11.1.3). When the lde reaches 0, an X and a power of T finish it off. The Optimizer runs it on any one-qubit Clifford+T circuit, under **Exact synthesis**.\n\n- (a) Answer the question below.\n- (b) The circuit **Given** is a word of 18 H, T, T† and S gates, nine of them T or T†. Make a circuit, in this workbook, that is the same map up to a global phase with at most five T and T† gates, from H, X, Z, S, S†, T and T†. You may build it by hand, or let the Optimizer open one for you.",
   "done": "The question is answered, and some circuit is Given up to a global phase with five T gates or fewer.",
   "book": "textbook/pqs11.html#ex-11-1",
   "checks": [

@@ -348,7 +348,7 @@ export default class SumEditor {
     return wrap;
   }
 
-  /** One line about the result: pure or mixed, rank, purity, normalisation. */
+  /** One line about the result: pure or mixed, rank, purity, normalization. */
   _summary(T, kinds, res) {
     const line = el('div', 'sum-summary');
     const isMap = kinds ? kinds.in.length > 0 : T.cols > 1;
@@ -358,12 +358,12 @@ export default class SumEditor {
     }
     if (!kinds) {
       const n2 = T.normSq();
-      line.textContent = Math.abs(n2 - 1) < 1e-9 ? 'A pure state: |ψ⟩, normalised' : `A pure state, not normalised: ⟨ψ|ψ⟩ = ${round(n2)} (divide by √${round(n2)} to normalise)`;
+      line.textContent = Math.abs(n2 - 1) < 1e-9 ? 'A pure state: |ψ⟩, normalized' : `A pure state, not normalized: ⟨ψ|ψ⟩ = ${round(n2)} (divide by √${round(n2)} to normalize)`;
       return line;
     }
     if (kinds.out.every(k => k === 'c')) {
       const p = T.d.map(z => z[0]);
-      line.textContent = `A probability distribution: ${p.map(round).join(', ')}${Math.abs(p.reduce((a, b) => a + b, 0) - 1) > 1e-9 ? ' (sub-normalised)' : ''}`;
+      line.textContent = `A probability distribution: ${p.map(round).join(', ')}${Math.abs(p.reduce((a, b) => a + b, 0) - 1) > 1e-9 ? ' (sub-normalized)' : ''}`;
       return line;
     }
     const rho = densityOf(T, kinds.out);
@@ -373,7 +373,7 @@ export default class SumEditor {
     const pur = Tensor.trace(Tensor.mul(rho, rho))[0] / (tr * tr);
     const parts = [r === 1 ? 'ρ is pure (rank 1): a single |ψ⟩ gives it' : `ρ is mixed: rank ${r}`, `purity tr ρ² = ${round(pur)}`];
     if (kinds.out.some(k => k === 'c')) parts.push('with a classical record');
-    if (Math.abs(tr - 1) > 1e-9) parts.push(`tr ρ = ${round(tr)} (sub-normalised)`);
+    if (Math.abs(tr - 1) > 1e-9) parts.push(`tr ρ = ${round(tr)} (sub-normalized)`);
     line.textContent = parts.join(' · ');
     return line;
   }

@@ -3,7 +3,7 @@
 Source: SCRATCH/pqp-text/ch09.txt (PDF pages 578–700, printed 560–682), with the figures checked on the
 rendered PDF pages (Ghostscript, SCRATCH/ch09pages/). Printed page numbers.
 
-PQP's colours: white dot = Z (computational) basis, grey dot = X basis. The Playground: green Z spider,
+PQP's colors: white dot = Z (computational) basis, gray dot = X basis. The Playground: green Z spider,
 red X spider (kept as they are; said in the chapter). PQP works mostly with doubled (thick) spiders in
 §9.1–9.3 and undoubled ones in §9.4 (Remark 9.97); the Playground's spider rewrites act on single (thin)
 wires.
@@ -23,7 +23,7 @@ wires.
 | 9.2.1 | Complementary spiders | 581 |
 | 9.2.2 | Complementarity and unbiasedness | 587 |
 | 9.2.3 | The CNOT-gate from complementarity | 593 |
-| 9.2.4 | ‘Colours’ of classical data | 596 |
+| 9.2.4 | ‘Colors’ of classical data | 596 |
 | 9.2.5 | Complementary measurements | 598 |
 | 9.2.6 | Quantum key distribution | 602 |
 | 9.2.7 | Teleportation with complementary measurements | 605 |
@@ -49,11 +49,11 @@ wires.
 
 | Item | Paraphrase | p. |
 |---|---|---|
-| (9.1), (9.2) | same-colour spiders fuse; complementary spiders joined by two legs lose them (in pairs); (9.2) is the core of it, up to a number | 561 |
-| Def. 9.1, (9.3), (9.4) | a normalised pure state is unbiased for a basis if measuring it gives the uniform distribution 1/D | 562 |
+| (9.1), (9.2) | same-color spiders fuse; complementary spiders joined by two legs lose them (in pairs); (9.2) is the core of it, up to a number | 561 |
+| Def. 9.1, (9.3), (9.4) | a normalized pure state is unbiased for a basis if measuring it gives the uniform distribution 1/D | 562 |
 | Exercise 9.2 | unbiased iff each Born-rule probability is 1/D | 563 |
 | (9.5) | an unbiased state's amplitudes are e^{iα_j}/√D | 564 |
-| Def. 9.4, (9.6) | phase state: the unnormalised unbiased state (measuring gives the white dot itself) | 564 |
+| Def. 9.4, (9.6) | phase state: the unnormalized unbiased state (measuring gives the white dot itself) | 564 |
 | (9.9) | the phase is destroyed by measurement: phase := data destroyed by the quantum–classical passage | 565 |
 | (9.11), (9.12), (9.13) | qubit phase state (1, e^{iα}); phase states lie on the Bloch sphere's equator | 566 |
 | Example 9.7 | the X-basis states are Z phase states with phases 0 and π (up to 1/√2) | 567 |
@@ -74,8 +74,8 @@ wires.
 | Cor. 9.25 | phase gates form a commutative group | 577 |
 | — (p. 578–579) | a phase gate β sends phase state α to α+β: a rotation about the Z axis; matrix diag(1, e^{iα}) | 578–579 |
 | Example 9.26 | GHZ state with phase gates on its three legs depends only on α+β+γ | 580 |
-| Def. 9.27, (9.23), (9.24) | complementary: encode in one colour, measure in the other = delete, then uniform noise (1/D) | 581 |
-| (9.25) | (encode in white) THEN (measure in grey) = no data flow | 582 |
+| Def. 9.27, (9.23), (9.24) | complementary: encode in one color, measure in the other = delete, then uniform noise (1/D) | 581 |
+| (9.25) | (encode in white) THEN (measure in gray) = no data flow | 582 |
 | Prop. 9.30 | equivalent forms of complementarity (incl. it suffices that the composite separates) | 582–583 |
 | Prop. 9.31, 9.32, 9.33, (9.27)–(9.29) | complementarity for bastard, classical and quantum spiders | 584–585 |
 | (9.30)–(9.33) | the same up to a number: the "spider detachment" rules | 585–586 |
@@ -83,17 +83,17 @@ wires.
 | Def. 9.38, (9.37) | mutually unbiased ONBs | 587 |
 | Remark 9.39 | undoubled: |⟨i|j⟩| = 1/√D | 588 |
 | Thm 9.40 | complementary iff the bases are mutually unbiased | 588 |
-| Cor. 9.41 | equivalent forms: each basis state of one colour is a phase state of the other | 588–589 |
+| Cor. 9.41 | equivalent forms: each basis state of one color is a phase state of the other | 588–589 |
 | Example 9.42 | Z and X bases are mutually unbiased, hence complementary | 589 |
 | Example 9.44 | Z, X, Y pairwise mutually unbiased; maximal sets; D = 6 open | 590 |
 | (9.44)–(9.48) | the six basis states as phase states (Y basis = Z phases ±π/2) | 591–592 |
 | Example 9.45 | the adjoint of X-copy is XOR (times 1/√2), by phase fusion | 592 |
 | (9.49) | the CNOT as a sum of basis terms | 593 |
-| Lemma 9.46, (9.50) | how the white–grey wire is drawn doesn't matter (horizontal line) | 593 |
+| Lemma 9.46, (9.50) | how the white–gray wire is drawn doesn't matter (horizontal line) | 593 |
 | Exercise 9.47 | complete the proof of Lemma 9.46 | 594 |
-| Lemma 9.48 | the white–grey map is self-adjoint | 594 |
+| Lemma 9.48 | the white–gray map is self-adjoint | 594 |
 | Exercise 9.49 | with Z and X it is CNOT up to √2 | 594 |
-| Prop. 9.50, (9.51), (9.52) | complementary iff √D × the white–grey map is unitary | 594–595 |
+| Prop. 9.50, (9.51), (9.52) | complementary iff √D × the white–gray map is unitary | 594–595 |
 | Remark 9.53 | one could use one basis for outcomes plus unitaries instead | 598 |
 | §9.2.5, (9.55), (9.56) | Stern–Gerlach Z then X then Z: uniform; incompatibility | 599–600 |
 | Exercise 9.54 | Y-measurement then Z then Y | 601 |
@@ -122,7 +122,7 @@ wires.
 | Thm 9.70, (9.74) | strong complementarity iff complete bipartite = two spiders joined by one wire | 618 |
 | Remark* 9.71 | bialgebra | 619–620 |
 | Cor. 9.72, (9.78) | measuring a strongly complementary spider's outputs | 620 |
-| Example 9.73 | GHZ measured in the other colour keeps the phases | 621 |
+| Example 9.73 | GHZ measured in the other color keeps the phases | 621 |
 | Thm 9.76 | strongly complementary iff basis states form a subgroup of the other phase group (classical subgroup) | 623 |
 | Example 9.75, (9.81) | Z/X: phase group U(1), classical subgroup Z2 = {0, π} | 622 |
 | Cor. 9.78, (9.84) | κ-copy rule | 624 |
@@ -132,7 +132,7 @@ wires.
 | Prop. 9.82, (9.89), (9.90) | κ–κ′ commute (Weyl relations up to a phase) | 626–627 |
 | Remark* 9.85 | canonical commutation relations | 628 |
 | Prop. 9.86, (9.92) | κ-eliminate | 628 |
-| Example 9.89, (9.94) | π flips the other colour's phase | 629 |
+| Example 9.89, (9.94) | π flips the other color's phase | 629 |
 | Prop. 9.90, 9.91 | X spiders are function maps / classical maps for Z | 630 |
 | (9.95) | matrix entries via the classical subgroup | 631 |
 | Lemma 9.92 | a classical-subgroup phase number is non-zero iff it is the unit | 631 |
@@ -153,14 +153,14 @@ wires.
 | (9.104)–(9.106) | strong complementarity and complementarity as special cases | 645 |
 | (9.107) | rules for non-zero numbers | 646 |
 | Prop. 9.110, (9.111) | π-commute | 648 |
-| Theorem 9.112 | ZX is colour-symmetric | 649 |
+| Theorem 9.112 | ZX is color-symmetric | 649 |
 | Prop. 9.114, (9.118) | π/2-supplementarity | 651 |
 | Prop. 9.116, (9.119) | π-copy, derived in ZX | 652 |
-| (9.120) | the colour changer: Z(π/2) X(π/2) Z(π/2) | 653 |
-| (9.121) | it passes through copy spiders and changes their colour | 654 |
+| (9.120) | the color changer: Z(π/2) X(π/2) Z(π/2) | 653 |
+| (9.121) | it passes through copy spiders and changes their color | 654 |
 | Prop. 9.117, 9.118 | it swaps the X and Z basis states; it is self-inverse | 654–655 |
 | — (p. 655) | it differs from H only by a global phase | 655 |
-| Thm 9.119, (9.125) | ZX-calculus with the colour-change rule | 655–657 |
+| Thm 9.119, (9.125) | ZX-calculus with the color-change rule | 655–657 |
 | Def. 9.120 | graph state | 657 |
 | Prop. 9.122 | every Clifford state → graph state + local Cliffords (graph form) | 659 |
 | Def. 9.123 | local complementation | 659 |
@@ -169,7 +169,7 @@ wires.
 | Thm 9.128 | ZX complete for Clifford maps | 665 |
 | Def. 9.129 | Clifford+T | 665 |
 | Thm 9.130 | Clifford+T approximately universal | 665 |
-| (9.132), (9.133) | colour change and π-commute for all α | 666 |
+| (9.132), (9.133) | color change and π-commute for all α | 666 |
 | Thm 9.131 | with those, complete for single-qubit Clifford+T | 666 |
 | Exercise* 9.132, p. 667 | complete rules for Clifford+T: since solved (Jeandel et al. 2017; Ng & Wang 2017) | 667 |
 | §9.7 | ZX from Coecke & Duncan (2008, 2011); Clifford completeness Backens (2014a); BB84 Bennett & Brassard (1984); E91 Ekert (1991); Example 9.60 Perdrix (2005) | 681–682 |
@@ -189,7 +189,7 @@ wires.
 
 ## Notes on RuleBook references (app)
 
-RuleBook/Rewrites cite colour change as "PQP (9.2)", π-copy as "(9.4)", disconnect as "(9.3)". In PQP
+RuleBook/Rewrites cite color change as "PQP (9.2)", π-copy as "(9.4)", disconnect as "(9.3)". In PQP
 (9.2) is the complementarity equation, (9.3)/(9.4) the definition of unbiasedness. The right numbers:
-colour change (9.125) (Thm 9.119; (9.132) for all α); π-copy (9.119) (Prop. 9.116; (9.85) Example 9.79);
+color change (9.125) (Thm 9.119; (9.132) for all α); π-copy (9.119) (Prop. 9.116; (9.85) Example 9.79);
 disconnect (9.30)/(9.32) (complementarity up to a number). Reported as a gap.

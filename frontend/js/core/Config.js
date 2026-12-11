@@ -1,5 +1,5 @@
 /**
- * Config — Centralised thresholds and settings.
+ * Config — Centralized thresholds and settings.
  */
 const Config = {
   // Pedagogical budgets

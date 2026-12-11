@@ -18,6 +18,7 @@ import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from
 import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
 import { textToLatex } from './TikzContext.js';
+import { palette, textOn } from '../core/Palette.js';
 
 export const THEMES = {
   white: { key: 'white', bg: '#ffffff', ink: LIGHT_INK, text: '#1a1a1a', faint: '#777777', track: '#e6e6e6', rim: '#555555' },
@@ -121,7 +122,8 @@ export function proofSource(proof, orientation, owner) {
 /* Circuits                                                            */
 /* ------------------------------------------------------------------ */
 
-const FAMILY = { h: '#cca700', x: '#ce4a4a', z: '#6a9955', y: '#7a6aa8' };
+// gate colors follow the palette (core/Palette.js), read when a picture is drawn
+const familyColour = f => { const p = palette(); return { h: p.h, x: p.x, z: p.z, y: '#7a6aa8' }[f]; };
 const gateFamily = cell => {
   const g = GATES[cell.gate];
   return cell.gate === 'H' ? 'h' : g && g.zx && g.zx.spider === 'x' ? 'x' : g && g.zx && g.zx.spider === 'z' ? 'z' : 'y';
@@ -243,8 +245,9 @@ function drawCircuit(ctx, editor, theme, G) {
     }
     const label = gateText(cell);
     const w = Math.max(GATE, 12 + 7.5 * label.length);
-    box(cx, cy, w, GATE, FAMILY[gateFamily(cell)]);
-    text(label, cx, cy, '#ffffff');
+    const fill = familyColour(gateFamily(cell));
+    box(cx, cy, w, GATE, fill);
+    text(label, cx, cy, textOn(fill));
   }));
   // collapsed groups and their controls
   for (const sl of G.slots) {
@@ -389,7 +392,7 @@ export function circlesSource(state, cols, title, owner) {
   };
 }
 
-/** A state as a list: a row per basis state — amplitude, probability bar (coloured by phase), probability, phase. */
+/** A state as a list: a row per basis state — amplitude, probability bar (colored by phase), probability, phase. */
 export function ampListSource(state, title, owner) {
   const names = basisLabels(state.n);
   const rows = state.amps.map((z, i) => ({ z, i, p: C.abs2(z) })).filter(r => state.amps.length <= 32 || r.p > 1e-12);
@@ -464,7 +467,7 @@ export function niceToLatex(t) {
 
 /**
  * A matrix or vector from the Numbers Editor: written out (a common factor
- * in front, rows and columns labelled by basis states) or as its colour map.
+ * in front, rows and columns labeled by basis states) or as its color map.
  */
 export function matrixSource(M, rowLabels, colLabels, { title = 'Matrix', view = 'numbers', owner } = {}) {
   const nice = niceMatrix(M);

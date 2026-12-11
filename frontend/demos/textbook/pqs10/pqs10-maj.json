@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "10.4 A classical oracle for majority",
- "description": "PQS (10.57): the oracle |x₀x₁x₂, z⟩ ↦ |x₀x₁x₂, z ⊕ MAJ(x)⟩ with a single Toffoli. It uses MAJ(x) = x₁ ⊕ (x₀ ⊕ x₁)(x₁ ⊕ x₂) (PQS (10.56)): two CNOTs put x₀ ⊕ x₁ and x₁ ⊕ x₂ on q0 and q1, the Toffoli adds their AND to z, two more CNOTs undo the first two, and a last CNOT adds x₁. The Boolean View recognises the circuit as a classical oracle and writes MAJ in its algebraic normal form, x₀x₁ ⊕ x₀x₂ ⊕ x₁x₂: three ANDs, though the circuit needs only one Toffoli.",
+ "description": "PQS (10.57): the oracle |x₀x₁x₂, z⟩ ↦ |x₀x₁x₂, z ⊕ MAJ(x)⟩ with a single Toffoli. It uses MAJ(x) = x₁ ⊕ (x₀ ⊕ x₁)(x₁ ⊕ x₂) (PQS (10.56)): two CNOTs put x₀ ⊕ x₁ and x₁ ⊕ x₂ on q0 and q1, the Toffoli adds their AND to z, two more CNOTs undo the first two, and a last CNOT adds x₁. The Boolean View recognizes the circuit as a classical oracle and writes MAJ in its algebraic normal form, x₀x₁ ⊕ x₀x₂ ⊕ x₁x₂: three ANDs, though the circuit needs only one Toffoli.",
  "summary": {
   "circuits": 1,
   "diagrams": 0,

@@ -731,7 +731,7 @@
   "number": "13.3",
   "title": "Purity and the Bloch ball",
   "level": 1,
-  "statement": "PQP pp. 816–817: for a qubit, unitaries rotate the Bloch ball and the noise map (13.4) shrinks it toward the centre. So a free process can take ρ to ρ′ exactly when ρ′ is no further from the centre than ρ.\n\n- (a) The circuit **ρ** makes a mixed qubit: an X(π/3) rotation, a CNOT, and the copy discarded. Find its Bloch vector, its length, and its purity tr ρ² in the Numbers Editor.\n- (b) The circuit **ρ along x** starts as a copy of ρ. Add one gate so that its Bloch vector points along +x instead of +z, with the same length.\n- (c) The mix **Noisy |+⟩** is (1 − p)·|+⟩ + p·½ I. Move the slider for p and watch the Bloch vector. Answer the questions below.",
+  "statement": "PQP pp. 816–817: for a qubit, unitaries rotate the Bloch ball and the noise map (13.4) shrinks it toward the center. So a free process can take ρ to ρ′ exactly when ρ′ is no further from the center than ρ.\n\n- (a) The circuit **ρ** makes a mixed qubit: an X(π/3) rotation, a CNOT, and the copy discarded. Find its Bloch vector, its length, and its purity tr ρ² in the Numbers Editor.\n- (b) The circuit **ρ along x** starts as a copy of ρ. Add one gate so that its Bloch vector points along +x instead of +z, with the same length.\n- (c) The mix **Noisy |+⟩** is (1 − p)·|+⟩ + p·½ I. Move the slider for p and watch the Bloch vector. Answer the questions below.",
   "done": "“ρ along x” is ρ turned to point along x, and the questions are answered.",
   "book": "textbook/ch13.html#ex-13-3",
   "checks": [
@@ -773,7 +773,7 @@
      "(1 − p)²"
     ],
     "answer": 2,
-    "explain": "The maximally mixed state is the centre, so mixing in a fraction p of it scales the vector by 1 − p.",
+    "explain": "The maximally mixed state is the center, so mixing in a fraction p of it scales the vector by 1 − p.",
     "why": [
      "At p = 0 there is no noise and the state is pure, length 1.",
      "At p = 1 it is all noise, so the length should be 0.",
@@ -793,7 +793,7 @@
      "None of them: ρ is already mixed."
     ],
     "answer": 2,
-    "explain": "At p = ¾ the noisy state has length ¼ < ½: turn ρ toward x, then add noise. At p = ¼ its length is ¾ > ½, further from the centre than ρ.",
+    "explain": "At p = ¾ the noisy state has length ¼ < ½: turn ρ toward x, then add noise. At p = ¼ its length is ¾ > ½, further from the center than ρ.",
     "why": [
      "At p = ¼ the noisy state has Bloch length ¾, longer than ρ’s ½: that would create purity.",
      "|0⟩ is pure, length 1: no free process gets there from a mixed state.",

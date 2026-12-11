@@ -291,7 +291,7 @@ function _rng(seed) {
 /**
  * A random value for a symbol, satisfying its assumption:
  *   unitary   — a random unitary (square only)
- *   isometry  — random orthonormal columns (normalised, for a state)
+ *   isometry  — random orthonormal columns (normalized, for a state)
  *   causal    — discarding the outputs = discarding the inputs (⏚ on thick legs,
  *               delete on thin ones); for one half of a doubled f̂ this means f
  *               is an isometry (PQP: a pure process is causal iff it is an isometry)

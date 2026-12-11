@@ -2,7 +2,7 @@
  * Chapter 4 — String diagrams (PQP ch. 4): its demos and exercise starters.
  *
  * Text: textbook/ch04.html. PQP numbers are checked against the authors' PDF
- * (printed pages 93–170). In PQP the cups and caps are unnormalised and the
+ * (printed pages 93–170). In PQP the cups and caps are unnormalized and the
  * yanking equations are what define them (§4.1.3, Thm 4.8); the Playground's
  * cup is |00⟩ + |11⟩, so they hold exactly here too.
  */
@@ -345,7 +345,7 @@ exercises.push({
 exercises.push({
   title: 'Positive processes',
   level: 2,
-  summary: 'g†∘g is positive and self-adjoint (Def. 4.60, Prop. 4.61); a projector from a normalised state.',
+  summary: 'g†∘g is positive and self-adjoint (Def. 4.60, Prop. 4.61); a projector from a normalized state.',
   features: ['diagram-doc-select', 'diagram-copy-paste', 'diagram-draw-wire', 'node-box', 'node-state',
     'diagram-adjoint', 'numbers-linked', 'numbers-properties', 'numbers-eigenvalues', 'proof-strict',
     'diagram-unfold', 'rule-fold', 'rule-adjoint', 'proof-goal', 'exercise-goal-progress', 'exercise-submit',
@@ -354,7 +354,7 @@ exercises.push({
     + 'positive process is self-adjoint. The box g here has numbers in it.\n\n'
     + '- (a) In the diagram **g†∘g**, build g† ∘ g: g first, then g turned over top to bottom (**†**). In the Numbers Editor, check that it is self-adjoint and positive, and look at its eigenvalues.\n'
     + '- (b) Why is g† ∘ g self-adjoint, from the picture alone? Prove it in the proof **g†∘g is self-adjoint**. Its first diagram is (g† ∘ g)†: g† ∘ g folded into a box, and the box turned over (†). What does † do to a diagram, PQP (4.28)? (Unfold the box.) The proof is *strict*: it holds in every process theory, so each step is checked picture for picture, with no numbers.\n'
-    + '- (c) In the diagram **A projector**, build |+⟩⟨+|: the effect + (a state labelled + turned over with **†**) below the state +. PQP (4.52): for a normalised state ψ, ψ ∘ ψ† is a projector. Check it in the Numbers Editor.\n'
+    + '- (c) In the diagram **A projector**, build |+⟩⟨+|: the effect + (a state labeled + turned over with **†**) below the state +. PQP (4.52): for a normalized state ψ, ψ ∘ ψ† is a projector. Check it in the Numbers Editor.\n'
     + '- (d) Is g itself positive? Can you tell from its matrix entries?',
   done: 'The Numbers Editor shows g†∘g as positive and the projector as a projector, and the proof of (b) is solved.',
   checks: [
@@ -385,7 +385,7 @@ exercises.push({
   statement: 'PQP Definition 4.56: U is **unitary** if U† ∘ U = 1 and U ∘ U† = 1. Proposition 4.57 states that '
     + 'sequential and parallel composites of unitaries are unitary, without a proof. Both proofs here assume '
     + 'U and V are unitary (see **Assume** at the top of the editor).\n\n'
-    + '- (a) **(V∘U)† ∘ (V∘U) = 1**: prove it, cancelling one pair of boxes at a time (one diagram of your own in between, a rule named on each step). What does † do to V ∘ U?\n'
+    + '- (a) **(V∘U)† ∘ (V∘U) = 1**: prove it, canceling one pair of boxes at a time (one diagram of your own in between, a rule named on each step). What does † do to V ∘ U?\n'
     + '- (b) **(U⊗V)† ∘ (U⊗V) = 1**: prove it.\n'
     + '- (c) Unitarity needs the other equation too: **(V∘U) ∘ (V∘U)† = 1**. It is proof (a) turned upside down, with its boxes renamed, so prove it without drawing a step: ＋ Line… → *From another proof, renamed*. Which renaming turns (a) into this? *Adapted from PQP Proposition 4.57.*',
   done: 'The Exercise Area shows ✓ Solved for all three proofs.',
@@ -417,7 +417,7 @@ exercises.push({
     'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'PQP §4.4.4. Aleks has a state ψ and shares a cup with Bob. If Aleks could apply a plain **cap** to '
     + 'ψ and his half of the cup, the snake would deliver ψ to Bob exactly: no number, because PQP’s cups and caps '
-    + 'are unnormalised (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn '
+    + 'are unnormalized (open the demo **4.3** to see it). But Aleks’s cap comes with an error U on his leg (drawn '
     + 'turned over), which he can’t choose; he phones Bob which one, and Bob applies a fix, Uᵀ.\n\n'
     + '- (a) Prove the proof **Teleportation with a fix**: the diagram is just ψ, assuming U is unitary. Three rules, so two diagrams of your own in between: slide the error round to Bob’s side (Prop. 4.30), cancel it against the fix, and yank (4.8), naming the rule on each step.\n'
     + '- (b) PQP calls one way of avoiding the fix *post-selection*. What is it, and why does PQP call it wasteful?\n'
@@ -438,7 +438,7 @@ exercises.push({
       explain: 'Teleportation uses the shared cup and a classical message. Until the message (which error) arrives, what Bob holds does not depend on ψ at all, so no signal goes faster than the message.',
       why: ['The call carries two bits (which error), not ψ: a qubit state takes infinitely many numbers to describe.', null,
         'The cup was shared beforehand; the call is about which error happened.',
-        'Without the fix Bob does not get ψ even sometimes, in a way he can recognise: averaged over the errors his qubit does not depend on ψ.'] },
+        'Without the fix Bob does not get ψ even sometimes, in a way he can recognize: averaged over the errors his qubit does not depend on ψ.'] },
   ],
   ungraded: ['(b) post-selection', '(c) the formula'],
   build() {

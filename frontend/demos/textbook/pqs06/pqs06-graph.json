@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "6.3 A graph state",
- "description": "PQS Example 6.3.8: a graph state is a stabiliser state. Three qubits start in |+⟩, and a CZ joins each pair connected in the graph, here a line 0 — 1 — 2. For each vertex, the Stabiliser View lists X on it and Z on each of its neighbours: XZI, ZXZ, IZX. Add a CZ between q0 and q2 to close the triangle, and watch the stabilisers follow the rule.",
+ "description": "PQS Example 6.3.8: a graph state is a stabilizer state. Three qubits start in |+⟩, and a CZ joins each pair connected in the graph, here a line 0 — 1 — 2. For each vertex, the Stabilizer View lists X on it and Z on each of its neighbors: XZI, ZXZ, IZX. Add a CZ between q0 and q2 to close the triangle, and watch the stabilizers follow the rule.",
  "summary": {
   "circuits": 1,
   "diagrams": 0,
@@ -283,7 +283,7 @@
    },
    {
     "type": "leaf",
-    "editorType": "Stabiliser View",
+    "editorType": "Stabilizer View",
     "state": {
      "docId": "circ-1"
     }

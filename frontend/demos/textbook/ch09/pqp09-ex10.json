@@ -476,7 +476,7 @@
     "kind": "choice",
     "id": "p1",
     "label": "(b) Local complementation",
-    "question": "Local complementation at v (Def. 9.123) toggles the edges between v’s neighbours. Take the path a — v — b and complement at v. What graph do you get?",
+    "question": "Local complementation at v (Def. 9.123) toggles the edges between v’s neighbors. Take the path a — v — b and complement at v. What graph do you get?",
     "options": [
      "a — v — b again",
      "The triangle: a, v and b all joined",
@@ -484,12 +484,12 @@
      "v alone, with a and b disconnected"
     ],
     "answer": 1,
-    "explain": "a and b are v’s neighbours and are not joined, so the edge a — b is added; the edges to v never change.",
+    "explain": "a and b are v’s neighbors and are not joined, so the edge a — b is added; the edges to v never change.",
     "why": [
-     "The pair a, b of neighbours gets its edge toggled.",
+     "The pair a, b of neighbors gets its edge toggled.",
      null,
-     "The edges from v to its neighbours stay.",
-     "Only edges between neighbours change."
+     "The edges from v to its neighbors stay.",
+     "Only edges between neighbors change."
     ]
    },
    {

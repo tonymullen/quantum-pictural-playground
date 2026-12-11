@@ -59,17 +59,17 @@
     "label": "(b) Why two is the least",
     "question": "Why can no error on a single qubit fool the decoder on the d = 3 surface code?",
     "options": [
-     "Errors of weight ≤ ⌊(d − 1)/2⌋ = 1 are fixed by their syndrome, up to a stabiliser",
+     "Errors of weight ≤ ⌊(d − 1)/2⌋ = 1 are fixed by their syndrome, up to a stabilizer",
      "A single error never makes any check fire",
      "Matching always finds the error itself",
      "The surface code has no logical operators of weight 3"
     ],
     "answer": 0,
-    "explain": "Two errors of weight 1 with the same syndrome differ by a Pauli of weight at most 2 that commutes with every check, and with d = 3 that must be a stabiliser (Theorem 12.1.4). A weight-2 error can share its syndrome with a weight-1 one that completes it into a logical operator, and matching prefers the lighter one.",
+    "explain": "Two errors of weight 1 with the same syndrome differ by a Pauli of weight at most 2 that commutes with every check, and with d = 3 that must be a stabilizer (Theorem 12.1.4). A weight-2 error can share its syndrome with a weight-1 one that completes it into a logical operator, and matching prefers the lighter one.",
     "why": [
      null,
      "Every single error on the surface code makes one or two checks fire.",
-     "It finds an error with that syndrome, which may differ from the real one by a stabiliser — harmless.",
+     "It finds an error with that syndrome, which may differ from the real one by a stabilizer — harmless.",
      "X̄ along a row has weight 3: that is the distance."
     ]
    }

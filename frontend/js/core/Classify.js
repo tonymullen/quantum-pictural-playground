@@ -75,7 +75,7 @@ export default function classify(tensor, symbolic, ir, contractReason = '') {
     }
   }
 
-  // Category B: recognised standard object
+  // Category B: recognized standard object
   const match = recognise(tensor);
   if (match) {
     return {

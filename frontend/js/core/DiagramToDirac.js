@@ -3,7 +3,7 @@
  *
  * Pipeline: IR → split into tensor factors (connected components, merged
  *   where their wires interleave) → per factor: contract → classify →
- *   recognise → format.
+ *   recognize → format.
  * Scalar components become prefactors. Non-scalar components combine with ⊗,
  * in the same left-to-right order as the IR boundary, so the generated
  * expression evaluates to exactly the whole-diagram tensor.
@@ -332,7 +332,7 @@ function _complexToLatex(z) {
   return `${_niceReal(re)}${sign}${_niceReal(im)}i`;
 }
 
-/** Format a real number, recognising √2, 1/√2, integers, etc. */
+/** Format a real number, recognizing √2, 1/√2, integers, etc. */
 function _niceReal(x) {
   const tol = 1e-10;
   if (Math.abs(x) < tol) return '0';

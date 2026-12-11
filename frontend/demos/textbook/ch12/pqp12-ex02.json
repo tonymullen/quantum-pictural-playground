@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "12.2 CZ from a CNOT",
- "description": "H on both sides of a CNOT’s target is CZ: a colour change in pictures (Def. 12.3).",
+ "description": "H on both sides of a CNOT’s target is CZ: a color change in pictures (Def. 12.3).",
  "summary": {
   "circuits": 2,
   "diagrams": 0,
@@ -586,8 +586,8 @@
   "number": "12.2",
   "title": "CZ from a CNOT",
   "level": 1,
-  "statement": "PQP §12.1.2 builds the **CZ gate** from a CNOT by putting an H on the target wire before and after it, and then uses colour change to turn the red spider green: the result is a green spider on each wire, joined through an H (Def. 12.3).\n\n- (a) In the circuit **CZ, from a CNOT**, add the two H gates to the target wire. Check in the Dirac editor that it is `\\operatorname{CZ}`.\n- (b) Prove it in pictures, in the proof **H, CNOT, H = CZ**: change the red spider’s colour, then cancel the H pairs.\n- (c) Which of the two wires is the control of a CZ?",
-  "done": "The circuit is CZ, the proof is solved through a colour change, and (c) is answered.",
+  "statement": "PQP §12.1.2 builds the **CZ gate** from a CNOT by putting an H on the target wire before and after it, and then uses color change to turn the red spider green: the result is a green spider on each wire, joined through an H (Def. 12.3).\n\n- (a) In the circuit **CZ, from a CNOT**, add the two H gates to the target wire. Check in the Dirac editor that it is `\\operatorname{CZ}`.\n- (b) Prove it in pictures, in the proof **H, CNOT, H = CZ**: change the red spider’s color, then cancel the H pairs.\n- (c) Which of the two wires is the control of a CZ?",
+  "done": "The circuit is CZ, the proof is solved through a color change, and (c) is answered.",
   "book": "textbook/ch12.html#ex-12-2",
   "checks": [
    {
@@ -618,8 +618,8 @@
      "z-spider": 2,
      "hadamard": 3
     },
-    "stepHint": "Solved, but not through a colour change: one of your steps should have two green spiders and the H boxes it brings",
-    "label": "(b) H, CNOT, H = CZ: the proof is solved, by colour change"
+    "stepHint": "Solved, but not through a color change: one of your steps should have two green spiders and the H boxes it brings",
+    "label": "(b) H, CNOT, H = CZ: the proof is solved, by color change"
    },
    {
     "kind": "choice",

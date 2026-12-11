@@ -2,7 +2,7 @@
 
 Source: SCRATCH/pqp-text/ch12.txt (PDF pages 759–821, printed 741–803), with figures checked on the
 rendered PDF pages (Ghostscript, SCRATCH/ch12pages/). Printed page numbers below. PQP draws Z spiders white
-and X spiders grey; the Playground draws them green and red.
+and X spiders gray; the Playground draws them green and red.
 
 ## Sections
 
@@ -39,7 +39,7 @@ and X spiders grey; the Playground draws them green and red.
 | (12.1), (12.2) | the worked simplification of a big circuit: after strong complementarity, the left half separates | 746 |
 | Exercise 12.2 | prove (12.2) by strong complementarity | 746 |
 | Def. 12.3 | CZ gate: Z spider, H, Z spider | 747 |
-| (derivation before Def. 12.3) | CNOT with H on the target's both sides, by colour change, gives CZ | 747 |
+| (derivation before Def. 12.3) | CNOT with H on the target's both sides, by color change, gives CZ | 747 |
 | Prop. 12.4 / (12.4), (12.5) | the α-box: on Z-basis 0 it gives X-phase 0, on π it gives α (phases α/2 add or cancel) | 749 |
 | Remark 12.5 | the bottom phase in the α-box is there to make it self-transposed | 749 |
 | Prop. 12.6 / (12.6) | the CZ(α) gate built from the α-box is unitary | 750 |
@@ -94,17 +94,17 @@ and X spiders grey; the Playground draws them green and red.
 | §12.3.2 Xα-measurement | a Z-phase α followed by an X-measurement; outcome 0 gives the effect α, outcome 1 gives α+π | 786 |
 | Bloch sphere | an Xα-measurement is an ONB on the equator | 786–787 |
 | outcome 1 as error | treated as an error to be corrected later | 787 |
-| Z-measurement | cuts a qubit out; outcome 1 puts π on the neighbours | 787–788 |
+| Z-measurement | cuts a qubit out; outcome 1 puts π on the neighbors | 787–788 |
 | (12.33) | carving shapes in a cluster state | 788 |
-| §12.3.3 | MBQC as a many-qubit generalisation of gate teleportation; corrections make it deterministic | 788 |
-| Z-measurement correction | apply a Z-phase π to all neighbours | 789 |
+| §12.3.3 | MBQC as a many-qubit generalization of gate teleportation; corrections make it deterministic | 788 |
+| Z-measurement correction | apply a Z-phase π to all neighbors | 789 |
 | (12.34) | an α+π error on qubit 1 equals X-π on qubit 2 and Z-π on qubit 3 | 790 |
 | (12.35) | correcting those gives the α phase gate deterministically | 790 |
 | adapting later angles | later measurements absorb corrections by changing their angle (γ+π, −β) | 791 |
 | Exercise 12.24 | correcting an Xα error in a cluster state; the general rule | 791 |
 | Exercise 12.25 | measurement orders that allow feed-forward | 791 |
 | §12.3.4 | classical wires: Z- and X-corrections as cq-maps controlled by a bit, kept copied | 791–792 |
-| (12.36)–(12.39) | moving corrections past H, through spiders, copying, cancelling | 792–793 |
+| (12.36)–(12.39) | moving corrections past H, through spiders, copying, canceling | 792–793 |
 | outcome uniform | the remaining measurement outcome is uniformly distributed | 794 |
 | Exercise 12.26 | prove a pattern gives α on the bottom qubit deterministically | 794 |
 | §12.3.5 | arbitrary single-qubit unitaries and CZs; carving (original proof) vs. the brickwork state | 795 |

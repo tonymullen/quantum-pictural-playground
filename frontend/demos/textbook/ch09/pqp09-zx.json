@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "9.5 The ZX-calculus",
- "description": "PQP §9.4: colour change with H on every leg, for any phase ((9.125), (9.132)); the colour changer Z(π/2) X(π/2) Z(π/2) is the Hadamard up to a global phase ((9.120), p. 655); π-copy (9.119); the Euler decomposition of a qubit unitary (Prop. 9.99); and a graph state (Def. 9.120).",
+ "description": "PQP §9.4: color change with H on every leg, for any phase ((9.125), (9.132)); the color changer Z(π/2) X(π/2) Z(π/2) is the Hadamard up to a global phase ((9.120), p. 655); π-copy (9.119); the Euler decomposition of a qubit unitary (Prop. 9.99); and a graph state (Def. 9.120).",
  "summary": {
   "circuits": 0,
   "diagrams": 2,
@@ -14,7 +14,7 @@
    "kind": "diagram",
    "id": "doc-1",
    "data": {
-    "name": "Colour change (9.125) step",
+    "name": "Color change (9.125) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -116,7 +116,7 @@
    "kind": "diagram",
    "id": "doc-2",
    "data": {
-    "name": "Colour change (9.125) step",
+    "name": "Color change (9.125) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -161,7 +161,7 @@
    "kind": "diagram",
    "id": "doc-3",
    "data": {
-    "name": "The colour changer is H (9.120) step",
+    "name": "The color changer is H (9.120) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -206,7 +206,7 @@
    "kind": "diagram",
    "id": "doc-4",
    "data": {
-    "name": "The colour changer is H (9.120) step",
+    "name": "The color changer is H (9.120) step",
     "tensorOrder": "big-endian",
     "sumIndices": [],
     "derivedFrom": null,
@@ -575,7 +575,7 @@
    "kind": "proof",
    "id": "proof-1",
    "data": {
-    "name": "Colour change (9.125)",
+    "name": "Color change (9.125)",
     "assumptions": {},
     "steps": [
      {
@@ -587,7 +587,7 @@
      {
       "diagram": "doc-2",
       "relation": "=",
-      "note": "Colour change (remove the H’s)",
+      "note": "Color change (remove the H’s)",
       "source": null,
       "ops": [
        {
@@ -606,7 +606,7 @@
    "kind": "proof",
    "id": "proof-2",
    "data": {
-    "name": "The colour changer is H (9.120)",
+    "name": "The color changer is H (9.120)",
     "assumptions": {},
     "steps": [
      {

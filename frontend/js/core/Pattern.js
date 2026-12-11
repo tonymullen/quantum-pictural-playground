@@ -61,12 +61,12 @@ function solve(M, e) {
 /**
  * A gflow, by layers from the outputs back (a maximally delayed one): layer 0
  * the outputs, then each vertex v that can be corrected by a set g(v) of
- * vertices already placed (not inputs) whose odd neighbourhood, among the
+ * vertices already placed (not inputs) whose odd neighborhood, among the
  * vertices not yet placed, is just v.
  *
  * With three planes (PQS Def. 9.5.2): v ∈ Odd(g(v)) exactly when X is in its
  * plane (XY, XZ), and v ∈ g(v) exactly when Z is (XZ, YZ). So for XZ and YZ,
- * g(v) is v itself and placed vertices, whose odd neighbourhood among the
+ * g(v) is v itself and placed vertices, whose odd neighborhood among the
  * vertices not yet placed is {v} (XZ) or nothing (YZ). For XY only this is
  * the single-plane gflow of Def. 9.2.2.
  * @returns {{ layers: number[][], g: Map<number, number[]>, depth: number }|{ why: string, stuck: number[] }}
@@ -88,7 +88,7 @@ export function gflow(p) {
     for (const v of rest) {
       const pl = planeOf(p.vertices[v]), self = pl !== 'XY', wantV = pl !== 'YZ';
       if (self && p.vertices[v].input) continue;                    // g(v) has no inputs, so an input is XY
-      // g(v) = K (∪ {v}); Odd(g(v)) among the rest: M K (+ v's neighbours there) must be {v} or nothing
+      // g(v) = K (∪ {v}); Odd(g(v)) among the rest: M K (+ v's neighbors there) must be {v} or nothing
       const x = solve(M, rest.map(u => ((u === v ? wantV : false) !== (self && adj[v].has(u)) ? 1 : 0)));
       if (x) { now.push(v); g.set(v, [...(self ? [v] : []), ...cand.filter((_, j) => x[j])]); }
     }
@@ -142,7 +142,7 @@ export function patternTensor(p) {
   const edges = p.edges.filter(([a, b]) => a !== b);
   const R = 1 << outs.length, Cn = 1 << ins.length, d = Array(R * Cn).fill(null).map(() => [0, 0]);
   for (let col = 0; col < Cn; col++) {
-    // amplitude of each full basis string: the inputs fixed by col, the others summed over (|+⟩, unnormalised)
+    // amplitude of each full basis string: the inputs fixed by col, the others summed over (|+⟩, unnormalized)
     const free = [...Array(n).keys()].filter(i => !p.vertices[i].input);
     for (let m = 0; m < (1 << free.length); m++) {
       const bit = Array(n).fill(0);

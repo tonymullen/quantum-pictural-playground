@@ -255,7 +255,7 @@
        },
        {
         "type": "leaf",
-        "editorType": "Stabiliser View",
+        "editorType": "Stabilizer View",
         "state": {
          "docId": "circ-2"
         }
@@ -264,7 +264,7 @@
      },
      {
       "type": "leaf",
-      "editorType": "Stabiliser View",
+      "editorType": "Stabilizer View",
       "state": {
        "docId": "circ-1"
       }
@@ -279,7 +279,7 @@
   "number": "6.7",
   "title": "Same tableau, same Clifford",
   "level": 3,
-  "statement": "Every Clifford unitary is a circuit of H, S and CNOT gates (PQS Proposition 5.3.14, Theorem 6.3.17), and two Cliffords with the same tableau are equal up to a global phase (Proposition 6.4.3).\n\n- (a) The circuit **Given** is a Y gate on q0 followed by a CZ. In **Yours**, build a circuit with the same tableau, using only H, S and CNOT gates. Compare the two tableaux in the Stabiliser Views as you go.\n- (b) Answer the question below.",
+  "statement": "Every Clifford unitary is a circuit of H, S and CNOT gates (PQS Proposition 5.3.14, Theorem 6.3.17), and two Cliffords with the same tableau are equal up to a global phase (Proposition 6.4.3).\n\n- (a) The circuit **Given** is a Y gate on q0 followed by a CZ. In **Yours**, build a circuit with the same tableau, using only H, S and CNOT gates. Compare the two tableaux in the Stabilizer Views as you go.\n- (b) Answer the question below.",
   "done": "“Yours” has the same tableau as “Given”, from H, S and CNOT gates, and the question is answered.",
   "book": "textbook/pqs06.html#ex-6-7",
   "checks": [
@@ -304,7 +304,7 @@
     "options": [
      "The tableau fixes a Clifford only up to a global phase, and H, S and CNOT may build it with a different one",
      "H, S and CNOT cannot make any global phase at all",
-     "The Stabiliser View ignores the signs in the tableau",
+     "The Stabilizer View ignores the signs in the tableau",
      "A global phase changes the tableau, so the checker cannot see it"
     ],
     "answer": 0,

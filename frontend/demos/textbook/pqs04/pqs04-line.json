@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "4.2 CNOTs on a line",
- "description": "PQS §4.4: on hardware where qubit 0 can only talk to qubit 1, and qubit 1 to qubit 2, a CNOT from q0 to q2 has to be built from CNOTs between neighbours. Swap insertion (PQS (4.20)) does it with seven: swap q1 and q2 (three CNOTs), a CNOT from q0 to q1, and swap back. The two Boolean Views show the same parity matrix. Exercise 4.5 asks for a cheaper way.",
+ "description": "PQS §4.4: on hardware where qubit 0 can only talk to qubit 1, and qubit 1 to qubit 2, a CNOT from q0 to q2 has to be built from CNOTs between neighbors. Swap insertion (PQS (4.20)) does it with seven: swap q1 and q2 (three CNOTs), a CNOT from q0 to q1, and swap back. The two Boolean Views show the same parity matrix. Exercise 4.5 asks for a cheaper way.",
  "summary": {
   "circuits": 2,
   "diagrams": 0,

@@ -39,7 +39,7 @@ const DocumentStore = {
   createDiagram(name) { return DocumentStore.add(new DiagramDocument(name)); },
 
   /**
-   * How a document is labelled in menus. A diagram generated from a circuit
+   * How a document is labeled in menus. A diagram generated from a circuit
    * says so: "Bell — PQP diagram (generated)".
    */
   displayName(doc) {

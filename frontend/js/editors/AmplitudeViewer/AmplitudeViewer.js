@@ -5,16 +5,16 @@
  * Circles — circle notation (as in Johnston, Harrigan & Gimeno-Segovia,
  * Programming Quantum Computers). A circle per basis state: its filled area is the probability, the line in
  * it the phase (to the right for 0, turning anticlockwise, as in the complex
- * plane), and the fill coloured by phase (red 0, green π/2, cyan π,
- * violet 3π/2), as in the Numbers Editor's colour map. A mixed state has no
- * phases: its circles show only the probabilities, in grey.
+ * plane), and the fill colored by phase (red 0, green π/2, cyan π,
+ * violet 3π/2), as in the Numbers Editor's color map. A mixed state has no
+ * phases: its circles show only the probabilities, in gray.
  *
  * The circles always form a full rectangle, 2ᵃ wide and 2ᵇ high, the one
  * that best fits the panel (the largest circles); it is re-chosen as the
  * panel is resized.
  *
  * List — a row per basis state (the Born rule's probabilities of measuring
- * every qubit): the amplitude written out, a bar for its probability (coloured by
+ * every qubit): the amplitude written out, a bar for its probability (colored by
  * its phase), the probability and the phase. Past 32 states, the zero
  * amplitudes are left out.
  *
@@ -25,7 +25,7 @@
  * and with measured wires "Split by outcome" shows one panel per outcome —
  * each outcome leaves the other wires in a state of their own, with
  * amplitudes again. A part that is entangled with the wires left out has no
- * amplitudes of its own: it is drawn in grey (the probabilities of measuring
+ * amplitudes of its own: it is drawn in gray (the probabilities of measuring
  * just it), and the panel says so, naming the wires it is entangled with.
  */
 import DocumentStore from '../DocumentStore.js';
@@ -179,7 +179,7 @@ export default class AmplitudeViewer {
   }
 
   /**
-   * Work out the state to draw: { amps: [ [re, im] … ] (normalised), mixed, n }
+   * Work out the state to draw: { amps: [ [re, im] … ] (normalized), mixed, n }
    * or a message saying why there is none.
    */
   _evaluate() {
@@ -233,13 +233,13 @@ export default class AmplitudeViewer {
       if (P.entangledWith) {
         kind = 'entangled';
         note = `with ${list(P.entangledWith)}: ${P.wires.length === 1 ? `${list(P.wires)} has` : `${list(P.wires)} have`} no amplitudes of ${P.wires.length === 1 ? 'its' : 'their'} own, `
-          + `so no phases. In grey: the probabilities of measuring just ${list(P.wires)}. Show ${list(P.entangledWith)} too to see amplitudes.`;
+          + `so no phases. In gray: the probabilities of measuring just ${list(P.wires)}. Show ${list(P.entangledWith)} too to see amplitudes.`;
       } else if (P.mixedBy === 'measured') {
         kind = 'mixed';
         note = `because ${list(parts.measured)} ${parts.measured.length === 1 ? 'was' : 'were'} measured: no amplitudes, so no phases. Tick “Split by outcome” to see each outcome’s amplitudes.`;
       } else if (P.mixedBy) {
         kind = 'mixed';
-        note = `state (purity ${P.purity.toFixed(3)}): no state vector, so no phases. In grey: the probabilities.`;
+        note = `state (purity ${P.purity.toFixed(3)}): no state vector, so no phases. In gray: the probabilities.`;
       }
       const amps = P.amps || P.probs.map(p => [Math.sqrt(p), 0]);
       const short = P.entangledWith ? `entangled with ${list(P.entangledWith)}: probabilities only` : kind ? 'mixed: probabilities only' : '';
@@ -280,9 +280,9 @@ export default class AmplitudeViewer {
     const anyPure = P.some(x => !x.mixed && x.n), ent = P.some(x => x.kind === 'entangled');
     this.legendEl.textContent = (!anyPure
       ? `${ent ? 'entangled with wires not shown' : `mixed${P.length === 1 ? ` (purity ${P[0].purity.toFixed(3)})` : ''}`}: no amplitudes, so no phases · ${list ? 'bar' : 'filled area'}: probability`
-      : list ? 'bar: probability, coloured by phase (red 0, green π/2, cyan π, violet 3π/2)'
-        : 'filled area: probability · line and colour: phase (right is 0, anticlockwise)')
-      + (P.some(x => x.normalised) ? ' · normalised' : '') + (P.some(x => x.part && !x.mixed && x.n) ? ' · phases relative (a part has no global phase)' : '');
+      : list ? 'bar: probability, colored by phase (red 0, green π/2, cyan π, violet 3π/2)'
+        : 'filled area: probability · line and color: phase (right is 0, anticlockwise)')
+      + (P.some(x => x.normalised) ? ' · normalized' : '') + (P.some(x => x.part && !x.mixed && x.n) ? ' · phases relative (a part has no global phase)' : '');
     if (list) this._list(); else this._layout();
   }
 
@@ -466,7 +466,7 @@ export default class AmplitudeViewer {
   }
 }
 
-/** The colour map's hue for a phase, at full strength. */
+/** The color map's hue for a phase, at full strength. */
 function phaseColour(z) {
   return `hsl(${phaseDegrees(z).toFixed(0)}, 80%, 55%)`;
 }

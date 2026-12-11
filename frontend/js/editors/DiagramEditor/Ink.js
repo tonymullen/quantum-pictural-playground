@@ -1,6 +1,6 @@
 /**
- * Ink — the neutral colours diagrams are drawn in: light on the dark
- * canvas, dark when exported onto white (Export, `withInk`). The coloured
+ * Ink — the neutral colors diagrams are drawn in: light on the dark
+ * canvas, dark when exported onto white (Export, `withInk`). The colored
  * fills (spiders, boxes) are the same either way.
  */
 export const DARK_INK = { line: '#e0e0e0', wire: '#b0b0b0', bg: '#1e1e1e', dot: '#f4f4f4', mark: 'rgba(255,255,255,0.75)' };

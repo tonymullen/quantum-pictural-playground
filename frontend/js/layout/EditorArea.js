@@ -10,7 +10,7 @@ let _areaIdCounter = 0;
 const EDITOR_GROUPS = [
   ['Make', ['Circuit Editor', 'Diagram Editor', 'Proof Editor', 'Mix & Superpose Editor']],
   ['See', ['Dirac Formula Editor', 'Numbers Editor', 'Amplitude Viewer', 'Rule Reference']],
-  ['Compilation (PQS)', ['Optimiser', 'Boolean View', 'Stabiliser View', 'Pattern Editor', 'Code Editor']],
+  ['Compilation (PQS)', ['Optimizer', 'Boolean View', 'Stabilizer View', 'Pattern Editor', 'Code Editor']],
   ['Workbook', ['Exercise Area', 'Export Options', 'Workbook Browser', 'Classes']],
 ];
 
@@ -90,11 +90,11 @@ export default class EditorArea {
     this.headerEl.appendChild(this.actionsEl);
     this.el.appendChild(this.headerEl);
 
-    // Corner grips (as in Blender): drag inward to split, onto a neighbour to merge
+    // Corner grips (as in Blender): drag inward to split, onto a neighbor to merge
     for (const corner of ['top-right', 'bottom-left']) {
       const g = document.createElement('div');
       g.className = `split-grip ${corner}`;
-      g.title = 'Drag into this panel to split it; drag onto a neighbouring panel to merge into it';
+      g.title = 'Drag into this panel to split it; drag onto a neighboring panel to merge into it';
       g.addEventListener('pointerdown', (e) => this._onGripDrag(e));
       this.el.appendChild(g);
     }
@@ -269,7 +269,7 @@ export default class EditorArea {
   /**
    * Corner-grip drag. Inside this panel: a split, previewed as a line at the
    * pointer (the drag's main direction picks the orientation). Over a
-   * neighbour that shares a whole edge: merge — this panel takes its place.
+   * neighbor that shares a whole edge: merge — this panel takes its place.
    * Escape cancels.
    */
   _onGripDrag(e) {

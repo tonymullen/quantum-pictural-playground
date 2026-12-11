@@ -138,16 +138,16 @@ demos.push({
   id: 'pqp06-discarding',
   anchor: 'sec-6-2',
   name: '6.2 Discarding and causality',
-  description: 'PQP §6.2: discarding a normalised pure state gives 1 (Prop. 6.30) — unfold ⏚ into a cap and it is ⟨+|+⟩; '
+  description: 'PQP §6.2: discarding a normalized pure state gives 1 (Prop. 6.30) — unfold ⏚ into a cap and it is ⟨+|+⟩; '
     + 'and the doubled CNOT is causal, ⏚ ⏚ ∘ CNOT̂ = ⏚ ⏚ (Def. 6.52, Cor. 6.57). The Numbers Editor shows the causality '
     + 'badge for a doubled map.',
   features: ['diagram-thick', 'node-discard', 'node-state', 'node-effect', 'node-box', 'proof-check', 'numbers-process'],
   build() {
-    proof('Discarding a normalised pure state (6.15)', [
+    proof('Discarding a normalized pure state (6.15)', [
       { build: d => { const s = T(d, NT.STATE, 200, 280, { label: '+' }); wire(d, s, 0, disc(d, 200, 180), 0); } },
       { relation: '=', note: '⏚ is the cap on the pair (Def. 6.29): ⟨+|+⟩', build: d => {
         const s = add(d, NT.STATE, 200, 300, { label: '+' }), e = add(d, NT.EFFECT, 200, 170, { label: '+' }); wire(d, s, 0, e, 0); } },
-      { relation: '=', note: '|+⟩ is normalised', build: d => add(d, NT.SCALAR, 200, 230, { label: '1' }) },
+      { relation: '=', note: '|+⟩ is normalized', build: d => add(d, NT.SCALAR, 200, 230, { label: '1' }) },
     ]);
     const cn = diagram('Doubled CNOT', d => {
       const a = thickWire(d, 170, 330), b = thickWire(d, 230, 330), g = T(d, NT.MORPHISM, 200, 240, { label: 'CNOT', i: 2, o: 2, tensor: KG.CNOT });
@@ -243,7 +243,7 @@ demos.push({
 demos.push({
   id: 'pqp06-relativity',
   anchor: 'sec-6-3',
-  name: '6.5 Causal structure and non-signalling',
+  name: '6.5 Causal structure and non-signaling',
   description: 'PQP §6.3.2: Dave’s shared state ρ, Aleks’ process Φ and Bob’s process Ψ on the V-shaped causal '
     + 'structure, with Aleks’ output discarded (6.61). Every box is a general quantum map.',
   features: ['diagram-thick', 'diagram-process-kind', 'node-discard'],
@@ -301,10 +301,10 @@ exercises.push({
       nodes: { state: ['+'] }, label: '(b) “Doubled |0⟩ + i|1⟩” is built on a thick |+⟩ and is that doubled state' },
     { kind: 'choice', id: 'bloch', label: '(c) Where it is on the Bloch sphere',
       question: 'Where on the Bloch sphere is the doubled state of (b)?',
-      options: ['At the north pole, with |0⟩', 'At the centre of the ball', 'On the equator, a quarter turn round from |+⟩', 'At the south pole, with |1⟩'],
+      options: ['At the north pole, with |0⟩', 'At the center of the ball', 'On the equator, a quarter turn round from |+⟩', 'At the south pole, with |1⟩'],
       answer: 2,
       explain: 'Equal weights on |0⟩ and |1⟩ put it on the equator; the relative phase π/2 is the angle round it from |+⟩ (phase 0). PQP Exercise 6.7 places all four of these states.',
-      why: ['|0⟩ is the north pole; this state has equal weights on |0⟩ and |1⟩.', 'The centre is the maximally mixed state; this state is pure, so it is on the surface.', null, '|1⟩ is the south pole; this state has equal weights on |0⟩ and |1⟩.'] },
+      why: ['|0⟩ is the north pole; this state has equal weights on |0⟩ and |1⟩.', 'The center is the maximally mixed state; this state is pure, so it is on the surface.', null, '|1⟩ is the south pole; this state has equal weights on |0⟩ and |1⟩.'] },
     { kind: 'choice', id: 'relative', label: '(c) Why that phase survives doubling',
       question: 'The Z spider in (b) multiplies only the |1⟩ part by i. Why does doubling not remove it, when it removes e^{iπ/4} in (a)?',
       options: [
@@ -334,8 +334,8 @@ exercises.push({
   title: 'The Born rule from doubling',
   level: 1,
   summary: 'A doubled state met by a doubled effect is a probability (Cor. 6.3); compare with a measuring circuit.',
-  statement: 'PQP Corollary 6.3 and Remark 6.4: for normalised ψ and φ, the doubled effect φ̂ after the doubled state ψ̂ '
-    + 'is $|\\langle\\varphi|\\psi\\rangle|^2$, a number between 0 and 1. It is the **Born rule**, and it is the generalised '
+  statement: 'PQP Corollary 6.3 and Remark 6.4: for normalized ψ and φ, the doubled effect φ̂ after the doubled state ψ̂ '
+    + 'is $|\\langle\\varphi|\\psi\\rangle|^2$, a number between 0 and 1. It is the **Born rule**, and it is the generalized '
     + 'Born rule (6.1) once states and effects are doubled.\n\n'
     + 'The circuit **Prepare and measure** starts in |0⟩, applies X(π/3) and measures. Its diagram is doubled, and the '
     + 'Numbers Editor shows its density matrix: the diagonal holds the probabilities of the outcomes 0 and 1.\n\n'
@@ -377,7 +377,7 @@ exercises.push({
   summary: 'Discard one half of the doubled Bell state: the maximally mixed state ½·1 (Def. 6.34).',
   statement: 'PQP Definition 6.34 and p. 309: what is left when one half of a Bell state is discarded is the '
     + '**maximally mixed state**. The doubled Bell state is the thick cup times a number (PQP p. 294).\n\n'
-    + '- (a) In **Half a Bell state**, build the normalised doubled Bell state and discard its left half with ⏚. '
+    + '- (a) In **Half a Bell state**, build the normalized doubled Bell state and discard its left half with ⏚. '
     + 'Choose the number with care: a thin number in a doubled diagram counts as it is, a thick one is doubled.\n'
     + '- (b) Write its density operator in the Dirac Formula Editor (Familiar form; write fractions as `\\frac{1}{2}`) and Verify it.\n'
     + '- (c) Find it in the Numbers Editor’s Bloch ball, and answer the questions below.',
@@ -389,7 +389,7 @@ exercises.push({
     { kind: 'formula', doc: 'Half a Bell state', label: '(b) A formula of yours for it verifies' },
     { kind: 'choice', id: 'where', label: '(c) Where it is in the Bloch ball',
       question: 'Where is this state in the Bloch ball?',
-      options: ['On the surface, at the north pole', 'At the centre', 'On the surface, on the equator', 'Halfway between the centre and the surface'],
+      options: ['On the surface, at the north pole', 'At the center', 'On the surface, on the equator', 'Halfway between the center and the surface'],
       answer: 1,
       explain: 'Its Bloch vector has length 0: it has no bias towards any pure state (PQP p. 334, (6.46)).',
       why: ['That is |0⟩, a pure state; this one is mixed.', null, 'The equator’s surface holds pure states like |+⟩; this one is mixed.', 'Its Bloch vector has length 0, not ½: look at the bar under the ball.'] },
@@ -429,24 +429,24 @@ exercises.push({
       question: 'At p = ½, where is the mix of |0⟩ and |+⟩ in the Bloch ball?',
       options: [
         'On the surface, halfway along the arc from |0⟩ to |+⟩',
-        'At the centre',
+        'At the center',
         'At the midpoint of the straight line from |0⟩ to |+⟩, inside the ball: its Bloch vector has length about 0.71',
         'At |+⟩',
       ],
       answer: 2,
       explain: 'Mixing adds the Bloch vectors with the weights: ½(0, 0, 1) + ½(1, 0, 0) = (½, 0, ½), of length 1/√2 ≈ 0.71 (PQP p. 333).',
-      why: ['A point on the surface is pure; a mixture of two different pure states is not.', 'The centre needs opposite states, such as |0⟩ and |1⟩, mixed half and half.', null, 'That is p = 0.'] },
+      why: ['A point on the surface is pure; a mixture of two different pure states is not.', 'The center needs opposite states, such as |0⟩ and |1⟩, mixed half and half.', null, 'That is p = 0.'] },
     { kind: 'choice', id: 'superpose', label: '(c) Superposing instead',
-      question: 'Superposing the same two states, ½|0⟩ + ½|+⟩ (normalised), instead of mixing them: what do you get?',
+      question: 'Superposing the same two states, ½|0⟩ + ½|+⟩ (normalized), instead of mixing them: what do you get?',
       options: [
         'The same point: the weights are the same',
         'A pure state, on the surface of the ball',
-        'The centre of the ball',
+        'The center of the ball',
         'Nothing: |0⟩ and |+⟩ cannot be superposed',
       ],
       answer: 1,
-      explain: 'A superposition is a sum before doubling (PQP §6.1.5.2): it is still one vector, so once normalised it is a pure state on the surface. The mix is the sum after doubling, and drops the cross terms.',
-      why: ['Superposing keeps the cross terms that mixing drops: compare the two density matrices.', null, 'The centre is maximally mixed; a single vector is pure.', 'Any two states of one qubit can be added.'] },
+      explain: 'A superposition is a sum before doubling (PQP §6.1.5.2): it is still one vector, so once normalized it is a pure state on the surface. The mix is the sum after doubling, and drops the cross terms.',
+      why: ['Superposing keeps the cross terms that mixing drops: compare the two density matrices.', null, 'The center is maximally mixed; a single vector is pure.', 'Any two states of one qubit can be added.'] },
   ],
   ungraded: [],
   build() {
@@ -490,7 +490,7 @@ exercises.push({
       question: 'PQP Theorem 6.54: the only causal effect is ⏚. Why is no doubled effect φ̂ causal?',
       options: [
         'An effect has no output, so it would have to be an isometry from a wire to no wire: impossible when the wire has dimension 2 or more.',
-        'Effects are never normalised.',
+        'Effects are never normalized.',
         'Because ⏚ is not pure.',
         'Some are: the effect 0 doubled is causal.',
       ],
@@ -596,11 +596,11 @@ exercises.push({
 });
 
 exercises.push({
-  title: 'No signalling',
+  title: 'No signaling',
   level: 2,
   summary: 'From causality alone, Bob’s outputs do not depend on Aleks’ input, and the other way round (Thm 6.84).',
   statement: 'PQP §6.3.2: Dave gives Aleks and Bob the two halves of a state ρ; Aleks applies Φ, fed by his own input, and Bob Ψ, '
-    + 'fed by his. Bob cannot see Aleks’ output, so for Bob it is discarded (6.61). Theorem 6.84: causality alone makes the theory **non-signalling**.\n\n'
+    + 'fed by his. Bob cannot see Aleks’ output, so for Bob it is discarded (6.61). Theorem 6.84: causality alone makes the theory **non-signaling**.\n\n'
     + '- (a) In the proof **Bob cannot learn Aleks’ input**, which assumes Φ causal, show that Bob’s view equals a picture in which '
     + 'Aleks’ input wire is simply discarded. Add a step that uses causality of Φ, and name its rule.\n'
     + '- (b) Do the same for **Aleks cannot learn Bob’s input**, which assumes Ψ causal.\n'

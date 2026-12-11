@@ -6,7 +6,7 @@
  *
  * Eigenvalues of a complex Hermitian n×n matrix A + iB come from the real
  * symmetric 2n×2n matrix [[A, −B], [B, A]], whose spectrum is A + iB's with
- * every value twice; that one is diagonalised by Jacobi rotations (exact
+ * every value twice; that one is diagonalized by Jacobi rotations (exact
  * enough, and short). Singular values are the square roots of the
  * eigenvalues of M†M.
  */

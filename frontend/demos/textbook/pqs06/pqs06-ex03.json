@@ -63,7 +63,7 @@
   "number": "6.3",
   "title": "Pauli boxes",
   "level": 2,
-  "statement": "A Pauli box for a Pauli string P has the qubits’ wires and one more output, the outcome. Plugging the normalised effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS Definition 6.2.3, Proposition 6.2.4). PQS writes ⟨k| as an X effect with phase kπ, times 1/√2. In the Diagram Editor, the Pauli box is the last piece under Components; its outcome is its first (leftmost) output, and you choose P by renaming the box.\n\n- (a) In the diagram **Yours**, build $\\Pi^{(1)}_{XZ} = \\tfrac12(I \\otimes I - X \\otimes Z)$ from a Pauli box.\n- (b) Add a second Pauli box anywhere, rename it XIZ and unfold it (U). Then answer the questions below.",
+  "statement": "A Pauli box for a Pauli string P has the qubits’ wires and one more output, the outcome. Plugging the normalized effect ⟨k| into the outcome gives the projector $\\Pi^{(k)}_P = \\tfrac12(I + (-1)^k P)$ (PQS Definition 6.2.3, Proposition 6.2.4). PQS writes ⟨k| as an X effect with phase kπ, times 1/√2. In the Diagram Editor, the Pauli box is the last piece under Components; its outcome is its first (leftmost) output, and you choose P by renaming the box.\n\n- (a) In the diagram **Yours**, build $\\Pi^{(1)}_{XZ} = \\tfrac12(I \\otimes I - X \\otimes Z)$ from a Pauli box.\n- (b) Add a second Pauli box anywhere, rename it XIZ and unfold it (U). Then answer the questions below.",
   "done": "“Yours” is ½(I − X ⊗ Z), and both questions are answered.",
   "book": "textbook/pqs06.html#ex-6-3",
   "checks": [

@@ -603,7 +603,7 @@ export default class EquationEditor {
     strict.title = (given ? 'Set by the exercise · ' : '') + 'Strict: every step is a rule that holds in every process theory, applied with the Playground and checked picture for picture — no numbers';
     const fa = document.createElement('input'); fa.className = 'equation-forall'; fa.placeholder = '—';
     fa.value = p.forAll.join(', '); fa.disabled = given && p.forAll.length > 0;
-    fa.title = 'For every basis value of these variables: a state or effect labelled with them is checked for each value (0, 1) — a proof by cases done all at once';
+    fa.title = 'For every basis value of these variables: a state or effect labeled with them is checked for each value (0, 1) — a proof by cases done all at once';
     fa.addEventListener('keydown', e => e.stopPropagation());
     fa.addEventListener('change', () => p.setForAll(fa.value.split(/[\s,]+/)));
     const faLab = document.createElement('span'); faLab.className = 'circuit-dim'; faLab.textContent = 'for all';

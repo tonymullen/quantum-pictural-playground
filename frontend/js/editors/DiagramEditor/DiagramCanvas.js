@@ -23,6 +23,7 @@
  *   - Alt+drag / middle-drag  → pan; wheel → zoom; F → frame the selection (or everything)
  */
 import DiagramNode, { uprightText } from './DiagramNode.js';
+import { onPalette } from '../../core/Palette.js';
 import { ORIENTATIONS, orient, unorient } from '../../core/FlowDirection.js';
 import DiagramWire, { wireCurve, straightCurve, strokeCurve } from './DiagramWire.js';
 import diagramToIR from '../../core/DiagramToIR.js';
@@ -101,6 +102,7 @@ export default class DiagramCanvas {
     // Follow our own box too (e.g. a toolbar above wraps onto another line)
     this._ro = new ResizeObserver(() => this.resize());
     this._ro.observe(this.wrapEl);
+    this._offPalette = onPalette(() => this.draw());   // spider colors switched (🎨 Colors)
     // Hover-linking (Highlight.js): glow the nodes another view points at
     this._source = 'canvas-' + Math.random().toString(36).slice(2, 8);
     this._offHighlight = Highlight.on(h => this._onHighlight(h));
@@ -597,7 +599,7 @@ export default class DiagramCanvas {
   }
 
   /**
-   * F: scale and centre the view on the selected pieces (and the ends of
+   * F: scale and center the view on the selected pieces (and the ends of
    * selected wires), or on everything when nothing is selected. A short
    * glide rather than a jump, so you can see where you went.
    */
@@ -626,7 +628,7 @@ export default class DiagramCanvas {
     const start = performance.now();
     const step = now => {
       const k = ms ? Math.max(0, Math.min(1, (now - start) / ms)) : 1, e = 1 - (1 - k) ** 3;
-      // zoom geometrically, and move the centre in screen terms, so the glide looks even
+      // zoom geometrically, and move the center in screen terms, so the glide looks even
       this.zoom = from.zoom * (target.zoom / from.zoom) ** e;
       const cx = r.width / 2, cy = r.height / 2;
       const wFrom = { x: (cx - from.panX) / from.zoom, y: (cy - from.panY) / from.zoom }, wTo = { x: (cx - target.panX) / target.zoom, y: (cy - target.panY) / target.zoom };
@@ -1329,7 +1331,7 @@ export default class DiagramCanvas {
       if (crossed > same) ap = reversedPath(ap);
       match.set(bp, ap);
     }
-    /** A path with each box that is one of its ends (closed, not open) as a bead there: at its centre, fraction 0 or 1. */
+    /** A path with each box that is one of its ends (closed, not open) as a bead there: at its center, fraction 0 or 1. */
     const withEndBoxes = (p, ids, doc) => {
       let points = p.points, beads = p.beads;
       p.ends.forEach((e, k) => {
@@ -1342,7 +1344,7 @@ export default class DiagramCanvas {
       return { ...p, points, beads };
     };
     /**
-     * The path as a string runs, for the motion: right round each box only its centre
+     * The path as a string runs, for the motion: right round each box only its center
      * is kept. (A box turned over has its input on top, so the drawn path doubles back
      * through it, and that hairpin would read as the string turning right round.)
      */
@@ -1858,7 +1860,7 @@ export default class DiagramCanvas {
     }
     this.doc.pushUndo(g.snapshot);
 
-    // Materialise new legs; a white dot's new leg takes the wire's thickness
+    // Materialize new legs; a white dot's new leg takes the wire's thickness
     const tn = this.nodes.get(t.nodeId);
     const wireThick = this._anchorThick(anchor) ?? (t.isNew ? (tn.type.key === 'dot' ? false : !!tn.thick)
       : tn.portIsThick(t.dir, t.port));
@@ -2135,6 +2137,7 @@ export default class DiagramCanvas {
   destroy() {
     if (this._offHighlight) this._offHighlight();
     if (this._ro) this._ro.disconnect();
+    if (this._offPalette) this._offPalette();
     this.doc.offChange(this._onDocChange);
     window.removeEventListener('pointermove', this._mm);
     window.removeEventListener('pointerup', this._mu); window.removeEventListener('pointercancel', this._mu);

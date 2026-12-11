@@ -2,7 +2,7 @@
  "format": "qpp-workbook",
  "version": 1,
  "name": "10.10 Why no one can signal",
- "description": "Non-signalling (§10.2.1): one line of picture for every ρ and Φ, against the matrices case by case.",
+ "description": "Non-signaling (§10.2.1): one line of picture for every ρ and Φ, against the matrices case by case.",
  "summary": {
   "circuits": 0,
   "diagrams": 3,
@@ -396,7 +396,7 @@
   "number": "10.10",
   "title": "Why no one can signal",
   "level": 3,
-  "statement": "PQP §10.2.1: if Aleks and Bob share a state ρ and Aleks applies any **causal** process Φ to his half, Bob’s half is unchanged: whatever Aleks does, if Bob does not know its outcome he learns nothing about it. This is the whole of non-signalling, and causality (10.31) is all it needs.\n\n- (a) Prove it in **Aleks cannot signal**: ρ is any state of two quantum systems, and Aleks applies Φ, then Ψ, both assumed causal. Two steps, each naming its rule.\n- (b) Now check two cases with numbers. Take ρ to be the Bell pair ($\\tfrac12$ times a doubled cup). In **Bob, when Aleks measures**, Aleks measures his half (a white dot, thick in, thin out) and throws the result away (a white dot with one thin input and no outputs); in **Bob, when Aleks applies H**, he applies a doubled H and discards. Both should be $\\tfrac12 I$.\n- (c) Causality matters. In the witness proof **Post-selection signals**, show that if Aleks could post-select his half on |0⟩ (the doubled effect ⟨0|, then prepare |0⟩ and discard it), Bob’s half would change: draw that as D₁, Bob’s half with nothing done as D₂, and set the relation to ≠.\n- (d) Answer the question below.",
+  "statement": "PQP §10.2.1: if Aleks and Bob share a state ρ and Aleks applies any **causal** process Φ to his half, Bob’s half is unchanged: whatever Aleks does, if Bob does not know its outcome he learns nothing about it. This is the whole of non-signaling, and causality (10.31) is all it needs.\n\n- (a) Prove it in **Aleks cannot signal**: ρ is any state of two quantum systems, and Aleks applies Φ, then Ψ, both assumed causal. Two steps, each naming its rule.\n- (b) Now check two cases with numbers. Take ρ to be the Bell pair ($\\tfrac12$ times a doubled cup). In **Bob, when Aleks measures**, Aleks measures his half (a white dot, thick in, thin out) and throws the result away (a white dot with one thin input and no outputs); in **Bob, when Aleks applies H**, he applies a doubled H and discards. Both should be $\\tfrac12 I$.\n- (c) Causality matters. In the witness proof **Post-selection signals**, show that if Aleks could post-select his half on |0⟩ (the doubled effect ⟨0|, then prepare |0⟩ and discard it), Bob’s half would change: draw that as D₁, Bob’s half with nothing done as D₂, and set the relation to ≠.\n- (d) Answer the question below.",
   "done": "The proof and the witness are solved, both cases are ½ I, and you have answered the question.",
   "book": "textbook/ch10.html#ex-10-10",
   "checks": [

@@ -105,7 +105,7 @@ export default class LayoutManager {
   }
 
   /**
-   * Merge: panel `srcId` grows over its neighbour `dstId`, whose editor is
+   * Merge: panel `srcId` grows over its neighbor `dstId`, whose editor is
    * closed. The split tree is rebuilt from the panels' rectangles.
    * @returns {boolean} whether the panels were merged
    */

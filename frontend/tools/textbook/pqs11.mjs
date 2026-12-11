@@ -80,7 +80,7 @@ const EX_SYN = Exact.synthesise(EX_U);
 if (EX_SYN.why || EX_SYN.steps.map(s => `${s.l}:${s.lde}`).join() !== '1:2,3:0' || !EX_SYN.flip || EX_SYN.fix !== 3)
   throw new Error('pqs11: Algorithm 5 does not run on Example 11.1.4 as PQS does it');
 // Algorithm 5 makes U up to the phase ω^j; X·T†·X·T† = ω⁻¹ I evens it up, so the circuit's matrix is U itself
-if (EX_SYN.phase !== 7) throw new Error('pqs11: Example 11.1.4 is not ω⁻¹ times its synthesised circuit');
+if (EX_SYN.phase !== 7) throw new Error('pqs11: Example 11.1.4 is not ω⁻¹ times its synthesized circuit');
 const EX_GATES = [...EX_SYN.gates.map(g => g.gate), 'X', 'Tdg', 'X', 'Tdg'];
 {
   const m = Exact.matrixOf(detached(1, word(EX_GATES)));
@@ -139,13 +139,13 @@ demos.push({
   name: '11.0 Exact synthesis of Example 11.1.4',
   description: 'PQS Example 11.1.4: a one-qubit circuit whose matrix is exactly PQS’s U = ½(1 − ω³, −1 + ω; −ω² + ω³, '
     + '−1 + ω³). The last four gates, X T† X T†, are only a global phase ω⁻¹, there so the matrix matches PQS’s. The '
-    + 'Optimiser’s **Exact synthesis** section writes U as 1/δ³ times a matrix over ℤ[ω], with least denominator exponent 3, '
+    + 'Optimizer’s **Exact synthesis** section writes U as 1/δ³ times a matrix over ℤ[ω], with least denominator exponent 3, '
     + 'then runs PQS’s Algorithm 5. H·T lowers the lde to 2, H·T³ to 0, and an X and T³ finish the job. The gates it '
     + 'reads off make U again, up to a global phase, with three T gates.',
   features: ['optimiser-view', 'optimiser-exact-synthesis', 'optimiser-open', 'gate-h', 'gate-t', 'gate-s', 'gate-x'],
   build() {
     const c = C('Example 11.1.4', 1, word(EX_GATES));
-    return split('vertical', 0.3, leaf('Circuit Editor', { docId: c.id }), leaf('Optimiser', { docId: c.id }));
+    return split('vertical', 0.3, leaf('Circuit Editor', { docId: c.id }), leaf('Optimizer', { docId: c.id }));
   },
 });
 demos.push({
@@ -170,12 +170,12 @@ demos.push({
   description: 'PQS §11.2 and §11.3.1: ten π/4 gadgets on four qubits, ten T gates. More than half of the fifteen '
     + 'gadgets of (11.9) are there, so adding the whole spider nest toggles them, and only 15 − 10 = 5 are left, at the '
     + 'cost of a Clifford. The Boolean View finds this by Reed–Muller decoding, and **Build it with 5 T gates** makes '
-    + 'the new circuit. Beside it, the Optimiser’s own ZX route, for comparison.',
+    + 'the new circuit. Beside it, the Optimizer’s own ZX route, for comparison.',
   features: ['boolean-view', 'boolean-spider-nests', 'optimiser-view', 'gate-t', 'circuit-control', 'gate-x'],
   build() {
     const c = C('Ten gadgets', 4, TEN);
     return split('vertical', 0.35, leaf('Circuit Editor', { docId: c.id }),
-      split('horizontal', 0.5, leaf('Boolean View', { docId: c.id }), leaf('Optimiser', { docId: c.id })));
+      split('horizontal', 0.5, leaf('Boolean View', { docId: c.id }), leaf('Optimizer', { docId: c.id })));
   },
 });
 demos.push({
@@ -205,11 +205,11 @@ exercises.push({
   summary: 'Count Algorithm 5’s steps, then rebuild a nine-T word of H and T gates with five T gates (PQS §11.1.1, Lemma 11.1.3, Algorithm 5).',
   statement: 'Algorithm 5 of PQS takes a 2 × 2 unitary over 𝔻[ω] and repeatedly applies the H·Tˡ that lowers the least '
     + 'denominator exponent (lde) of its first column (Lemma 11.1.3). When the lde reaches 0, an X and a power of T finish '
-    + 'it off. The Optimiser runs it on any one-qubit Clifford+T circuit, under **Exact synthesis**.\n\n'
+    + 'it off. The Optimizer runs it on any one-qubit Clifford+T circuit, under **Exact synthesis**.\n\n'
     + '- (a) Answer the question below.\n'
     + '- (b) The circuit **Given** is a word of 18 H, T, T† and S gates, nine of them T or T†. Make a circuit, in this '
     + 'workbook, that is the same map up to a global phase with at most five T and T† gates, from H, X, Z, S, S†, T '
-    + 'and T†. You may build it by hand, or let the Optimiser open one for you.',
+    + 'and T†. You may build it by hand, or let the Optimizer open one for you.',
   done: 'The question is answered, and some circuit is Given up to a global phase with five T gates or fewer.',
   features: ['optimiser-view', 'optimiser-exact-synthesis', 'optimiser-open', 'gate-h', 'gate-t', 'gate-s', 'circuit-place-gates', 'exercise-choice'],
   checks: [
@@ -228,14 +228,14 @@ exercises.push({
   build() {
     const g = C('Given', 1, word(LONG));
     g._undoStack = [];
-    return withExercise(split('vertical', 0.3, leaf('Circuit Editor', { docId: g.id }), leaf('Optimiser', { docId: g.id })));
+    return withExercise(split('vertical', 0.3, leaf('Circuit Editor', { docId: g.id }), leaf('Optimizer', { docId: g.id })));
   },
 });
 // 11.2: spider nests (PQS §11.2, (11.9), Def. 11.2.2, Cor. 11.2.4)
 exercises.push({
   title: 'Spider nests',
   level: 2,
-  summary: 'Recognise a 3-even set of gadgets, then replace eleven gadgets by four T gates using the spider nest (11.9) (PQS §11.2, Def. 11.2.2, Cor. 11.2.4).',
+  summary: 'Recognize a 3-even set of gadgets, then replace eleven gadgets by four T gates using the spider nest (11.9) (PQS §11.2, Def. 11.2.2, Cor. 11.2.4).',
   statement: 'A set of π/4 phase gadgets is **3-even** when every qubit, every pair of qubits and every triple of '
     + 'qubits is touched by an even number of them (PQS Definition 11.2.2). Then the gadgets together are a Clifford '
     + '(Corollary 11.2.4).\n\n'

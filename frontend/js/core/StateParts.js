@@ -46,7 +46,7 @@ export function partialTrace(rho, n, keep) {
   return out;
 }
 
-/** The (unnormalised) state of the other wires when the wires `on` read `bits`: its trace is the probability. */
+/** The (unnormalized) state of the other wires when the wires `on` read `bits`: its trace is the probability. */
 export function condition(rho, n, on, bits) {
   const keep = [...Array(n).keys()].filter(w => !on.includes(w));
   const out = Tensor.zeros(1 << keep.length, 1 << keep.length);
@@ -81,7 +81,7 @@ const purityOf = rho => { const t = traceOf(rho); return t > TOL ? traceOf(Tenso
  *   outcome of the measured wires (default true)
  * @returns {{ panels: object[], measured: number[], split: boolean, show: number[] }}
  *   each panel: { outcome: {wire,bit}[], p, wires: number[] (shown, unmeasured),
- *     amps: [re,im][] (pure, normalised) | null, probs: number[],
+ *     amps: [re,im][] (pure, normalized) | null, probs: number[],
  *     pure, purity, entangledWith: number[]|null (wires it is entangled with),
  *     mixedBy: 'measured'|'mixed'|null }
  */

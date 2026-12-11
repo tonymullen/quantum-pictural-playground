@@ -567,7 +567,7 @@
      "Spiders with several legs are not boxes of a circuit in PQP’s sense; look at what the pieces are.",
      "There is no cup or cap.",
      "Nothing is thick.",
-     "Close: but these spiders have phases and come in two colours.",
+     "Close: but these spiders have phases and come in two colors.",
      null
     ]
    },
@@ -628,7 +628,7 @@
      "A ZX-diagram (§10.1.5)"
     ],
     "answer": 3,
-    "explain": "The green dot joins f’s output to both g and h: a “generalised wire” with three ends, a spider (10.13).",
+    "explain": "The green dot joins f’s output to both g and h: a “generalized wire” with three ends, a spider (10.13).",
     "why": [
      "A wire with three ends is not a circuit wire.",
      "Cups and caps have two ends each; this has three.",
@@ -646,15 +646,15 @@
      "Because it contains a box with a label.",
      "Because it has a directed cycle: following the wires upwards, f’s output comes back round into f’s own input, so there is no way to order it into time steps.",
      "Because it has no inputs or outputs.",
-     "Because the cup is not normalised."
+     "Because the cup is not normalized."
     ],
     "answer": 1,
     "explain": "Circuits are exactly the diagrams with no directed cycles, which is what lets them be read as time steps (p. 685). The loop is the trace (Chapter 4), a string diagram.",
     "why": [
-     "Circuits have labelled boxes too.",
+     "Circuits have labeled boxes too.",
      null,
      "A number (a diagram with no legs) can be a circuit: a state then an effect, say.",
-     "Normalisation has nothing to do with being a circuit."
+     "Normalization has nothing to do with being a circuit."
     ]
    }
   ],

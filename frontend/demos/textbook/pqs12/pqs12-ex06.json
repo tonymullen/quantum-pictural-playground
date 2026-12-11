@@ -1,7 +1,7 @@
 {
  "format": "qpp-workbook",
  "version": 1,
- "name": "12.6 Measuring a stabiliser safely",
+ "name": "12.6 Measuring a stabilizer safely",
  "description": "Why measuring ZZZZ with one ancilla is not fault-tolerant, and what a cat state fixes (PQS §12.3.3, (12.58)–(12.60), Exercise 12.17).",
  "summary": {
   "circuits": 1,
@@ -304,7 +304,7 @@
   "id": "pqs12-ex06",
   "chapter": "12",
   "number": "12.6",
-  "title": "Measuring a stabiliser safely",
+  "title": "Measuring a stabilizer safely",
   "level": 1,
   "statement": "The naive way to measure Z ⊗ Z ⊗ Z ⊗ Z prepares one ancilla in |0⟩, applies a CNOT from each data qubit onto it, and measures it (PQS (12.58)). The circuit beside the Exercise Area does this for four data qubits q0–q3 and the ancilla q4.",
   "done": "All three questions are answered.",
@@ -362,11 +362,11 @@
      "Every weight"
     ],
     "answer": 0,
-    "explain": "With three CNOTs, a Z on the ancilla reaches at most the two data qubits after it, and a ZZ on two of the three is the stabiliser ZZZ times a single Z. With two CNOTs it reaches one. So weight 4 is the smallest that needs a cat state.",
+    "explain": "With three CNOTs, a Z on the ancilla reaches at most the two data qubits after it, and a ZZ on two of the three is the stabilizer ZZZ times a single Z. With two CNOTs it reaches one. So weight 4 is the smallest that needs a cat state.",
     "why": [
      null,
-     "A weight-3 measurement also works: two data errors from the ancilla are a stabiliser times one error.",
-     "At weight 4 a Z between the second and third CNOT gives two data errors that are not a stabiliser times one.",
+     "A weight-3 measurement also works: two data errors from the ancilla are a stabilizer times one error.",
+     "At weight 4 a Z between the second and third CNOT gives two data errors that are not a stabilizer times one.",
      "The point of the cat state is that large weights need it."
     ]
    }

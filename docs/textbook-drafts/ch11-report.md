@@ -8,20 +8,20 @@ Solution test: `SCRATCH/ch11work/grade.mjs` builds every starter, solves it with
 
 The chapter covers PQP §11.1 (realism and locality, refinements, the Bell example, GHZ–Mermin scenarios, the overall parity, drawing the contradiction with the "locality Spaghetti Monster") and §11.2 (complementary spiders in relations, spek, Clifford maps vs spek, the phase groups Z₄ and Z₂×Z₂, the spek ZX-calculus and its completeness, no non-locality in spek, ontic vs epistemic states). Left out: the starred exercises 11.8 and 11.13; the details of the spek ZX rules (Def. 11.7 is described, not drawn), Exercises 11.5/11.6/11.10 (spek spiders, dodo rules), and Example 11.9 beyond one sentence. Relations and spek can't be computed, so that side is taught through choice questions. The quantum side of every claim is computed or proved.
 
-Conventions: the chapter follows PQP's colours. The GHZ state is the grey (Playground red) spider, settings are red phases (0 = "Z", π/2 = "Y"), and outcomes are read by the white measurement dot. The Two-notations box and Ex 2 give the familiar version, (|000⟩+|111⟩)/√2 with Mermin's X/Y operators. Colour change connects the two. In the local model the hidden values are named a, p, b, q, c, r for z_A, y_A, z_B, y_B, z_C, y_C.
+Conventions: the chapter follows PQP's colors. The GHZ state is the gray (Playground red) spider, settings are red phases (0 = "Z", π/2 = "Y"), and outcomes are read by the white measurement dot. The Two-notations box and Ex 2 give the familiar version, (|000⟩+|111⟩)/√2 with Mermin's X/Y operators. Color change connects the two. In the local model the hidden values are named a, p, b, q, c, r for z_A, y_A, z_B, y_B, z_C, y_C.
 
 ## 2. Exercises
 
 | # | Title | Level | Machine-checked | Not checked | Features (main) |
 |---|---|---|---|---|---|
-| 1 | GHZ is one spider | ★ | goal proof (circuit diagram → green 3-leg spider · 1/√2); choice | — | circuit-show-diagram, rewrite-colour-change/fuse/identity-spider, proof-goal |
+| 1 | GHZ is one spider | ★ | goal proof (circuit diagram → green 3-leg spider · 1/√2); choice | — | circuit-show-diagram, rewrite-color-change/fuse/identity-spider, proof-goal |
 | 2 | Mermin's operators | ★ | XYY circuit = −GHZ; XXX circuit (minColumns + = GHZ); measured X,Y,Y circuit = odd distribution; choice (Mermin's product argument) | — | gate-x/y/h/s, circuit-measure, numbers-outcomes, dirac-verify |
 | 3 | The overall parity is odd | ★ | goal proof (phases 0,π,π,π fuse to π); 2 choices | — | rewrite-fuse, proof-goal |
 | 4 | Phases on the GHZ legs | ★★ | goal proof (doubled, symbolic α+β+γ); diagram check of Scenario ZYY (only odd outcomes, three measurement dots); choice | — | diagram-thick, node-white-dot, rewrite-fuse, dirac-verify |
 | 5 | Four parties | ★★ | diagram check (4-leg GHZ with odd outcomes); 2 choices (four Y's; which scenario set gives a contradiction) | — | diagram-thick, diagram-label, dirac-verify |
 | 6 | The locality Spaghetti Monster | ★★ | goal proof (overall parity of a local model, as a process on the six values, = |0⟩ ⊗ deletes; minSteps 3); choice | — | rewrite-fuse, rewrite-hopf, rule-numbers |
-| 7 | Drawing a contradiction | ★★★ | contradiction proof (H₁: scenario parities = |0111⟩ for a symbolic hidden state λ; H₂: λ normalised; premise "odd is not even"); 2 choices | — | proof-form-contradiction, proof-hypotheses, proof-premises, rule-hyp |
-| 8 | Spiders in relations (*adapted from PQP Exercise 11.1*) | ★ | XOR diagram; parity-state diagram; goal proof (complementarity in linear maps); 2 choices | — | node-x-spider, numbers-colour-map, rewrite-hopf |
+| 7 | Drawing a contradiction | ★★★ | contradiction proof (H₁: scenario parities = |0111⟩ for a symbolic hidden state λ; H₂: λ normalized; premise "odd is not even"); 2 choices | — | proof-form-contradiction, proof-hypotheses, proof-premises, rule-hyp |
+| 8 | Spiders in relations (*adapted from PQP Exercise 11.1*) | ★ | XOR diagram; parity-state diagram; goal proof (complementarity in linear maps); 2 choices | — | node-x-spider, numbers-color-map, rewrite-hopf |
 | 9 | Two phase groups | ★★ | goal proof X(π/2)⁴ = wire; witness X(π/2)² ≠ wire (plus a `proof` check that D₁ is still X(π/2)²); 2 choices | — | proof-form-witness, rewrite-fuse, rewrite-identity-spider |
 | 10 | No contradiction in spek | ★★★ | goal proof (twelve phases with symbolic Y phase y fuse to 6y); 3 choices | — | rewrite-fuse, diagram-label |
 
@@ -43,7 +43,7 @@ There are no `ungraded` parts.
 | circuit-doc-select, circuit-measure | pqp11-tour, ex2 |
 | circuit-place-gates, gate-x, gate-y | ex2 |
 | gate-h, gate-s | pqp11-tour, ex2 |
-| circuit-show-diagram, link-circuit-diagram, rewrite-colour-change, rule-colour | ex1 |
+| circuit-show-diagram, link-circuit-diagram, rewrite-color-change, rule-color | ex1 |
 | diagram-add-node, diagram-draw-wire, diagram-legs | ex8 |
 | diagram-doc-select | pqp11-local, ex4, ex8 |
 | diagram-label | pqp11-tour, ex4, ex5, ex10 |
@@ -57,7 +57,7 @@ There are no `ungraded` parts.
 | node-state | pqp11-nonlocality, pqp11-local, ex7 |
 | node-x-spider | all demos; ex3–ex10 |
 | node-z-spider | pqp11-local, ex1, ex6, ex7, ex8 |
-| numbers-colour-map, numbers-matrix | pqp11-quantumlike, ex8 |
+| numbers-color-map, numbers-matrix | pqp11-quantumlike, ex8 |
 | numbers-linked | pqp11-tour, pqp11-quantumlike, ex2, ex8 |
 | numbers-outcomes | pqp11-tour, ex2 |
 | proof-add-step | ex7, ex9 |
@@ -73,7 +73,7 @@ No `new:` ids.
 
 ## 4. Gaps
 
-1. **Spider rules are "linear maps only" in strict mode** (ex 6, 7, 8, 10). RuleBook marks fuse, hopf, copy and colour change `theory: 'linear'`. In fact fusion and complementarity are what PQP uses in relations and spek (§11.2). The locality argument of §11.1.3 is exactly a proof that should be checkable *in any theory with a strongly complementary pair*. *Suggestion:* a proof option "theory: spiders" (or per-rule `theory: 'spiders'`), so that strict proofs may use fuse/hopf/copy picture-for-picture with the numbers not consulted. Ex 6 could then be strict and say "this holds in spek too".
+1. **Spider rules are "linear maps only" in strict mode** (ex 6, 7, 8, 10). RuleBook marks fuse, hopf, copy and color change `theory: 'linear'`. In fact fusion and complementarity are what PQP uses in relations and spek (§11.2). The locality argument of §11.1.3 is exactly a proof that should be checkable *in any theory with a strongly complementary pair*. *Suggestion:* a proof option "theory: spiders" (or per-rule `theory: 'spiders'`), so that strict proofs may use fuse/hopf/copy picture-for-picture with the numbers not consulted. Ex 6 could then be strict and say "this holds in spek too".
 2. **No computation in relations or spek** (ex 8–10). *Suggestion:* a Boolean "process theory" switch for the evaluator: matrices over the booleans (OR/AND), with spiders interpreted relationally. spek's system IV could be two bits with the six allowed states as 2-element supports. That would turn ex 8–10's choice questions into checks.
 3. **The checker is slow on spiders with many legs.** A red spider with 12 inputs fed by states took about 7 s per check (10 legs 0.3 s, 8 legs 17 ms). The exercises were designed to avoid it: scenario spiders of 3 legs, hints to disconnect early. A student who fuses everything first in Ex 6 will wait. *Suggestion:* contract phase-free spiders as sparse delta/parity tensors, or contract states into spiders before expanding.
 4. **LaTeX phases are not read as phases** (ex 4, 5). `\frac{\pi}{2}` in a spider label is treated as a symbol (`Phase.parse` accepts `π/2`, `\pi/2`, `pi/2`). The book tells students to type `π/2`. *Suggestion:* let `Phase.parse` accept `\frac{a\pi}{b}` and `\tfrac`.
@@ -118,7 +118,7 @@ The key `backens2015` keeps PQP's year in the name; rename to `backens2016` if p
 
 ## 6. Open questions
 
-1. **Colours.** I followed PQP's grey-GHZ picture (red spiders in the Playground) for the diagrams, and used the familiar green GHZ only in circuits (Ex 1, 2). Is that split right, or should the diagrams use the familiar green GHZ with X/Y measurements throughout?
+1. **Colors.** I followed PQP's gray-GHZ picture (red spiders in the Playground) for the diagrams, and used the familiar green GHZ only in circuits (Ex 1, 2). Is that split right, or should the diagrams use the familiar green GHZ with X/Y measurements throughout?
 2. **Ex 7.** The supposition H₁ is joint: all four parities are 0,1,1,1. PQP argues per hidden value. Is a joint statement about λ acceptable, or should it be four hypotheses?
 3. **Relations via non-zero patterns.** Ex 8 and §11.2.1 use our own observation that phase-free Z/X spiders have non-negative entries, so their non-zero patterns compose as relations. It is flagged as going beyond PQP. Keep it?
 4. **The Bell demo's last step** reads the doubled-cup measurement as a thin cup "=" (checked exactly). PQP writes it the same way (p. 717).

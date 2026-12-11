@@ -25,11 +25,11 @@ Source: SCRATCH/pqp-text/ch06.txt (PDF pages 296–398, printed 278–380), chec
 | 6.2.8 | The no-broadcasting theorem | 335 |
 | 6.3 | Relativity in process theories | 340 |
 | 6.3.1 | Causal structure | 341 |
-| 6.3.2 | Causality implies non-signalling | 345 |
+| 6.3.2 | Causality implies non-signaling | 345 |
 | 6.3.3 | Causality and covariance | 347 |
 | 6.4 | Quantum processes | 349 |
 | 6.4.1 | Non-deterministic quantum processes | 350 |
-| 6.4.2 | Non-deterministic realisation of all quantum maps | 354 |
+| 6.4.2 | Non-deterministic realization of all quantum maps | 354 |
 | 6.4.3 | Purification of quantum processes | 357 |
 | 6.4.4 | Teleportation needs classical communication | 360 |
 | 6.4.5 | Controlled processes | 362 |
@@ -42,13 +42,13 @@ Source: SCRATCH/pqp-text/ch06.txt (PDF pages 296–398, printed 278–380), chec
 
 | Number | Paraphrase | p. |
 |---|---|---|
-| (6.1) | the generalised Born rule: a test after a state gives a probability | 278 |
-| Lemma 6.1, (6.3) | for an ONB and a normalised ψ, the doubled inner products with the basis sum to 1 | 281 |
-| Cor. 6.3, (6.4) | for normalised ψ, φ the doubled inner product lies between 0 and 1 (the Born rule) | 282 |
+| (6.1) | the generalized Born rule: a test after a state gives a probability | 278 |
+| Lemma 6.1, (6.3) | for an ONB and a normalized ψ, the doubled inner products with the basis sum to 1 | 281 |
+| Cor. 6.3, (6.4) | for normalized ψ, φ the doubled inner product lies between 0 and 1 (the Born rule) | 282 |
 | Remark 6.4 | the Born rule's familiar forms: ⟨ψ|φ⟩⟨φ|ψ⟩ = |⟨ψ|φ⟩|² = tr(P ρ) | 282 |
 | Remark 6.5 | a doubled state carries the same data as the density operator |ψ⟩⟨ψ| | 284 |
 | Prop. 6.6 | ψ and φ double to the same state exactly when ψ = e^{iα} φ (a global phase) | 285 |
-| (Bloch sphere text) | normalised doubled qubit states are two angles: points of the Bloch sphere; orthogonal states antipodal | 286–287 |
+| (Bloch sphere text) | normalized doubled qubit states are two angles: points of the Bloch sphere; orthogonal states antipodal | 286–287 |
 | Exercise 6.7 | locate doubled (|0⟩±|1⟩)/√2 and (|0⟩±i|1⟩)/√2 on the Bloch sphere | 288 |
 | (6.6), (6.7) | doubling a box: f̂ := f̄ beside f; legs paired first with first (the twist) | 288–289 |
 | Def. 6.8 | pure quantum maps: the doubled linear maps | 289 |
@@ -62,8 +62,8 @@ Source: SCRATCH/pqp-text/ch06.txt (PDF pages 296–398, printed 278–380), chec
 | §6.1.5.2, p. 300 | sums of doubled maps are not doubled sums: the off-diagonal terms; mixing vs superposition (Section 7.1.2) | 299–300 |
 | Prop. 6.27 | no pure effect discards (dimension > 1) | 304 |
 | Def. 6.29, (6.14) | discarding ⏚ is the doubled cap read as an effect on the pair | 305 |
-| Prop. 6.30, (6.15) | ⏚ after a normalised pure state is 1 | 305 |
-| Thm 6.31 | discarding is the unique linear map sending every normalised pure state to 1 | 306 |
+| Prop. 6.30, (6.15) | ⏚ after a normalized pure state is 1 | 305 |
+| Thm 6.31 | discarding is the unique linear map sending every normalized pure state to 1 | 306 |
 | Exercise 6.32, (6.16)–(6.17) | discarding a composite is discarding each part; discarding nothing is nothing | 306 |
 | Prop. 6.33 | the reduced state of a pure ψ̂ is pure exactly when ψ̂ is ⊗-separable | 307 |
 | Def. 6.34 | maximally mixed state: (1/D) times the transposed discard; it is half a Bell state discarded (p. 309) | 308–309 |
@@ -107,11 +107,11 @@ Source: SCRATCH/pqp-text/ch06.txt (PDF pages 296–398, printed 278–380), chec
 | Prop. 6.79, (6.50) | pure reduced state ⇒ the state separates | 338 |
 | Prop. 6.80, (6.51)–(6.52) | pure reduced map ⇒ the map separates as ρ ⊗ f̂ | 338–339 |
 | Thm 6.81, (6.53)–(6.54) | no-broadcasting; proof: (6.53l) + Prop. 6.80 gives Δ = ρ ⊗ 1, then (6.53r) makes the wire ⏚ then ρ | 339–340 |
-| Remark 6.82 | generalisations; caveat in §6.7 | 340 |
+| Remark 6.82 | generalizations; caveat in §6.7 | 340 |
 | (6.55) | causality motto equation | 340 |
 | (6.58)–(6.60) | causal structures; wires only along arrows | 342–343 |
 | (6.61) | V-shape: ρ shared, Φ (Aleks), Ψ (Bob); Aleks' output discarded | 346 |
-| Thm 6.84 | discarding + causality ⇒ non-signalling | 347 |
+| Thm 6.84 | discarding + causality ⇒ non-signaling | 347 |
 | Exercise 6.85 | extend to any causal structure | 347 |
 | §6.3.3 | covariance: local state independent of the foliation, by causality | 347–349 |
 | Prop. 6.86 | causal quantum effects are separable | 349 |
@@ -121,7 +121,7 @@ Source: SCRATCH/pqp-text/ch06.txt (PDF pages 296–398, printed 278–380), chec
 | (6.65) | probability of a branch = weight of ρᵢ | 351 |
 | Prop. 6.90 | circuits of quantum processes are causal | 353 |
 | Prop. 6.93, (6.67)–(6.68) | doubled ONB effects form a quantum process (ONB measurement) | 354–355 |
-| Lemma 6.94 | Bell effects realised non-deterministically | 355 |
+| Lemma 6.94 | Bell effects realized non-deterministically | 355 |
 | Thm 6.95 | every quantum map is a branch, up to a number | 356 |
 | Lemma 6.97 | joint purification of a process's branches | 358 |
 | Exercise 6.98 | purifying system Â ⊗ B̂ suffices (Choi) | 359 |

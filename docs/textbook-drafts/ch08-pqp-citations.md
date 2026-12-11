@@ -74,7 +74,7 @@ Source: authors' PDF, chapter 8 = PDF pages 466–577, printed pages 448–559 (
 | Thm 8.34, (8.42) | spider fusion | 485 |
 | Cor. 8.35, (8.43) | connected spider diagram = one spider | 486 |
 | Ex. 8.37 | spider with no legs = circle (dimension) | 487 |
-| Ex. 8.38 | which spiders are causal / can be normalised | 487 |
+| Ex. 8.38 | which spiders are causal / can be normalized | 487 |
 | Thm 8.41 | maps satisfying the spider equations are spiders of an ONB | 489–490 |
 | Cor. 8.43 | ONBs defined by diagram equations | 490 |
 | Ex. 8.44 | copiable states are orthonormal (given λ²=λ ⇒ λ∈{0,1}) | 490–491 |
@@ -128,7 +128,7 @@ Source: authors' PDF, chapter 8 = PDF pages 466–577, printed pages 448–559 (
 
 | Number | Paraphrase | p. |
 |---|---|---|
-| Thm 4.85 | an isometry clones two normalised states only if equal or orthogonal | 146 |
+| Thm 4.85 | an isometry clones two normalized states only if equal or orthogonal | 146 |
 | Thm 6.73 | every causal quantum state is a mixture of pure ones (ONB) | 332 |
 | Prop. 6.75 | probability distributions as diagonal quantum states | 333 |
 | §7.2.4 | entanglement swapping (referred to in §8.4.5) | — (pointer from p. 533) |
