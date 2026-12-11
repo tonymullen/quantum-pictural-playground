@@ -5128,6 +5128,174 @@
    }
   },
   {
+   "id": "pqs11-tour",
+   "name": "11.0 Exact synthesis of Example 11.1.4",
+   "description": "PQS Example 11.1.4: a one-qubit circuit whose matrix is exactly PQS’s U = ½(1 − ω³, −1 + ω; −ω² + ω³, −1 + ω³). The last four gates, X T† X T†, are only a global phase ω⁻¹, there so the matrix matches PQS’s. The Optimiser’s **Exact synthesis** section writes U as 1/δ³ times a matrix over ℤ[ω], with least denominator exponent 3, then runs PQS’s Algorithm 5. H·T lowers the lde to 2, H·T³ to 0, and an X and T³ finish the job. The gates it reads off make U again, up to a global phase, with three T gates.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Demos"
+   ],
+   "file": "textbook/pqs11/pqs11-tour.json",
+   "book": "textbook/pqs11.html#playground"
+  },
+  {
+   "id": "pqs11-nest",
+   "name": "11.1 A spider nest",
+   "description": "PQS (11.9): all fifteen phase gadgets on four qubits, built as CNOT ladders, with π/4 (a T) on those with an odd number of legs and −π/4 (a T†) on the others. The Numbers Editor shows that the whole circuit is the identity. The Boolean View’s **π/4 gadgets and spider nests** section explains why: the gadgets are strongly 3-even (PQS Definition 11.2.2, Proposition 11.2.3), and their indicator polynomial is the constant 1, of degree 0 ≤ n − 4.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Demos"
+   ],
+   "file": "textbook/pqs11/pqs11-nest.json",
+   "book": "textbook/pqs11.html#sec-11-2"
+  },
+  {
+   "id": "pqs11-decode",
+   "name": "11.2 Fewer T gates by decoding",
+   "description": "PQS §11.2 and §11.3.1: ten π/4 gadgets on four qubits, ten T gates. More than half of the fifteen gadgets of (11.9) are there, so adding the whole spider nest toggles them, and only 15 − 10 = 5 are left, at the cost of a Clifford. The Boolean View finds this by Reed–Muller decoding, and **Build it with 5 T gates** makes the new circuit. Beside it, the Optimiser’s own ZX route, for comparison.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Demos"
+   ],
+   "file": "textbook/pqs11/pqs11-decode.json",
+   "book": "textbook/pqs11.html#sec-11-3-1"
+  },
+  {
+   "id": "pqs11-catalysis",
+   "name": "11.3 Catalysis",
+   "description": "PQS (11.30), drawn as the circuit (11.33): q1 starts in the magic state |T⟩ = T|+⟩. A CNOT from q0 to q1 and then a controlled S apply a T to q0, and q1 ends in |T⟩ again, so it can be used for the next T. Below, the plain T gate with the same |T⟩ sitting idle. The two Numbers Editors show the same 4 × 2 matrix, global phase included.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Demos"
+   ],
+   "file": "textbook/pqs11/pqs11-catalysis.json",
+   "book": "textbook/pqs11.html#sec-11-4"
+  },
+  {
+   "id": "pqs11-ex01",
+   "name": "11.1 Exact synthesis",
+   "description": "Count Algorithm 5’s steps, then rebuild a nine-T word of H and T gates with five T gates (PQS §11.1.1, Lemma 11.1.3, Algorithm 5).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Exercises"
+   ],
+   "file": "textbook/pqs11/pqs11-ex01.json",
+   "book": "textbook/pqs11.html#ex-11-1",
+   "exercise": {
+    "number": "11.1",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs11-ex02",
+   "name": "11.2 Spider nests",
+   "description": "Recognise a 3-even set of gadgets, then replace eleven gadgets by four T gates using the spider nest (11.9) (PQS §11.2, Def. 11.2.2, Cor. 11.2.4).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Exercises"
+   ],
+   "file": "textbook/pqs11/pqs11-ex02.json",
+   "book": "textbook/pqs11.html#ex-11-2",
+   "exercise": {
+    "number": "11.2",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs11-ex03",
+   "name": "11.3 Catalysis",
+   "description": "Apply a T gate with no T gate at all: a CNOT, a controlled S and a |T⟩ that comes back unchanged (PQS §11.4, (11.30), (11.33)).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Exercises"
+   ],
+   "file": "textbook/pqs11/pqs11-ex03.json",
+   "book": "textbook/pqs11.html#ex-11-3",
+   "exercise": {
+    "number": "11.3",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs11-ex04",
+   "name": "11.4 Counting T gates",
+   "description": "A phase gadget as ANDs, when two sets of gadgets differ by a Clifford, and what catalysis costs (PQS (11.29), §11.3.2, (11.32), §11.4.1).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Exercises"
+   ],
+   "file": "textbook/pqs11/pqs11-ex04.json",
+   "book": "textbook/pqs11.html#ex-11-4",
+   "exercise": {
+    "number": "11.4",
+    "level": 1
+   }
+  },
+  {
    "id": "getting-started",
    "name": "Getting started: the Bell state",
    "description": "One state, four ways. The circuit (H, then CNOT, on |00⟩) prepares the Bell state; the Diagram Editor shows the same circuit as a PQP diagram; the proof simplifies that diagram, one checked rewrite at a time, to a cup; and the Dirac editor writes it out — click a saved formula to check another way of writing the same state. Edit the circuit and its diagram and Dirac follow (the proof keeps its own copies).",

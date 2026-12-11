@@ -4696,6 +4696,74 @@ log('\n=== M1u: Clifford+T — exact synthesis over 𝔻[ω], spider nests and R
   assert(ok === tries && fewer > 10, `…and Reed–Muller decoding builds the same map with no more T gates every time, fewer in ${fewer}`);
 }
 
+log('\n=== M1v: Part II Chapter 11 — its exercises solved, and sameAs in the grader (PQS §11.1–11.4) ===');
+{
+  const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
+  const store = inNode
+    ? new DemoStore({ base: new URL('../demos/', import.meta.url).pathname,
+        fetchJSON: async p => JSON.parse(await (await import('node:fs/promises')).readFile(p, 'utf8')) })
+    : new DemoStore({ base: new URL('../demos/', import.meta.url).href });
+  const open = async id => { DocumentStore.clear(); const wb = await store.load(id); openWorkbookDocuments(wb); return wb.exercise; };
+  const grade = (ex, answers = {}) => gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers }).results.map(r => !!r.ok);
+  const circ = name => DocumentStore.list('circuit').find(x => x.name === name);
+  const setC = (name, cells) => { const c = circ(name); c._edit(() => { c.columns = []; for (const [t, q, gate] of cells) { while (c.columns.length <= t) c.columns.push(Array(c.nQubits).fill(null)); c.columns[t][q] = { gate }; } }); };
+  const answers = ex => Object.fromEntries(ex.checks.filter(c => c.kind === 'choice').map(c => [c.id, c.answer]));
+  const wrong = ex => Object.fromEntries(ex.checks.filter(c => c.kind === 'choice').map(c => [c.id, (c.answer + 1) % c.options.length]));
+  const word = gates => gates.map((g, t) => [t, 0, g]);
+  // 11.1: exact synthesis, five T gates, in a new circuit (sameAs with no doc: any circuit of the workbook)
+  {
+    const ex = await open('pqs11-ex01');
+    assert(grade(ex).every(ok => !ok) && grade(ex, wrong(ex)).every(ok => !ok), 'Exercise 11.1: nothing passes on the starter, or with a wrong answer');
+    const given = circ('Given'), s = ExactSyn.synthesise(ExactSyn.matrixOf(given).U);
+    const mine = DocumentStore.add(new CircuitDocument('Mine', 1));
+    setC('Mine', word(['H', 'T']));
+    assert(!grade(ex, answers(ex))[1], '…a circuit that is a different map does not pass');
+    const copy = given.columns.map(col => col[0].gate);
+    setC('Mine', word(copy));
+    const r = gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers: answers(ex) }).results[1];
+    assert(!r.ok && /9 T gates/.test(r.detail), `…a copy of Given is the right map, but has nine T gates (${r.detail})`);
+    setC('Mine', word(s.gates.map(g => g.gate)));
+    assert(grade(ex, answers(ex)).every(ok => ok), '…the synthesised circuit, five T gates, passes, and so does the answer k');
+    setC('Mine', word([...s.gates.map(g => g.gate), 'X', 'T', 'X', 'T']));
+    assert(!grade(ex, answers(ex))[1], '…with a global phase it is still the map, but has seven T gates');
+    DocumentStore.remove(mine.id);
+  }
+  // 11.2: (11.9) — the eleven gadgets are T† on every wire
+  {
+    const ex = await open('pqs11-ex02');
+    assert(grade(ex).every(ok => !ok), 'Exercise 11.2: nothing passes on the starter');
+    setC('Four', [[0, 0, 'T'], [0, 1, 'T'], [0, 2, 'T'], [0, 3, 'T']]);
+    assert(!grade(ex, answers(ex))[1], '…T on every wire is not it (the signs matter: it is T†)');
+    setC('Four', [[0, 0, 'Tdg'], [0, 1, 'Tdg'], [0, 2, 'Tdg'], [0, 3, 'Tdg']]);
+    assert(grade(ex, answers(ex)).every(ok => ok) && !grade(ex, wrong(ex))[0], '…T† on every wire passes, with the 3-even answer');
+  }
+  // 11.3: catalysis (11.30)
+  {
+    const ex = await open('pqs11-ex03');
+    assert(grade(ex).every(ok => !ok), 'Exercise 11.3: the empty circuit is not a T');
+    setC('Catalysis', [[0, 0, 'T']]);
+    assert(!grade(ex)[0], '…a T gate is the map, but T gates are not allowed');
+    setC('Catalysis', [[0, 1, 'ctrl'], [0, 0, 'X'], [1, 0, 'ctrl'], [1, 1, 'S']]);
+    assert(!grade(ex)[0], '…a CNOT the wrong way round does not do it');
+    setC('Catalysis', [[0, 0, 'ctrl'], [0, 1, 'X'], [1, 0, 'ctrl'], [1, 1, 'S']]);
+    assert(grade(ex).every(ok => ok), '…a CNOT from q0 to q1 and a controlled S: T on q0, |T⟩ given back, exactly');
+  }
+  // 11.4: the choices
+  {
+    const ex = await open('pqs11-ex04');
+    assert(grade(ex, answers(ex)).every(ok => ok) && grade(ex, wrong(ex)).every(ok => !ok), 'Exercise 11.4: the right answers pass and wrong ones fail');
+  }
+  // sameAs: a missing document, and upToPhase
+  {
+    DocumentStore.clear();
+    const a = DocumentStore.add(new CircuitDocument('A', 1)), b = DocumentStore.add(new CircuitDocument('B', 1));
+    a._edit(() => { a.columns = [[{ gate: 'S' }]]; }); b._edit(() => { b.columns = [[{ gate: 'X' }], [{ gate: 'T' }], [{ gate: 'X' }], [{ gate: 'T' }], [{ gate: 'S' }]]; });
+    const g = c => gradeExercise([{ kind: 'diagram', ...c }], { store: DocumentStore, formulas: [], answers: {} }).results[0];
+    assert(!g({ doc: 'B', sameAs: 'A' }).ok && g({ doc: 'B', sameAs: 'A', upToPhase: true }).ok, 'sameAs: S and ω·S are the same map only up to a phase');
+    assert(/no diagram called “C”/.test(g({ doc: 'B', sameAs: 'C' }).detail), 'sameAs: a missing target is reported');
+  }
+}
+
 // === Summary ===
 log(`\n${'='.repeat(40)}`);
 log(`${passed} passed, ${failed} failed`, failed ? 'fail' : 'pass');

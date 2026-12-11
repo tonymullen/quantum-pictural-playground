@@ -18,7 +18,9 @@
  *       For a circuit, `only` (gate ids, e.g. ['ctrl', 'X']), `maxGates` and
  *       `adjacent` (two-qubit gates on neighbouring wires), `maxT` say what it may be
  *       built from (PQS ch. 4: CNOT circuits, on a line). upToPhase: true
- *       also accepts it times a global phase e^{iα} (PQS ch. 6).
+ *       also accepts it times a global phase e^{iα} (PQS ch. 6). sameAs (a document
+ *       name) in place of `equals`: the same map as that document (without `doc`:
+ *       some other circuit of the workbook is).
  *   { kind: 'formula', doc, tensor?, orderMatters?, label }
  *       A formula the student wrote (in a Dirac Formula Editor linked to the
  *       document, or saved in any editor's list) is exactly the document.
@@ -135,7 +137,7 @@ function proportional(A, B) {
 export function namesUsedBy(checks) {
   const out = new Set();
   for (const c of checks || []) {
-    for (const k of ['doc', 'proof', 'last']) if (typeof c[k] === 'string') out.add(c[k]);
+    for (const k of ['doc', 'proof', 'last', 'sameAs']) if (typeof c[k] === 'string') out.add(c[k]);
     for (const n of c.exclude || []) out.add(n);
   }
   return out;
@@ -291,6 +293,33 @@ const GRADERS = {
   },
 
   diagram(c, { store }) {
+    // sameAs: the same map as another document of the workbook (with upToPhase, up to a global phase) — for a
+    // target whose formula would be unwieldy, such as a Clifford+T matrix (PQS ch. 11)
+    if (c.sameAs) {
+      const t = byName(store, 'diagram', c.sameAs) || byName(store, 'circuit', c.sameAs);
+      if (!t) return { detail: `There is no diagram called “${c.sameAs}” any more` };
+      const named = c.doc ? byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc) : null;
+      if (c.doc && !named) return { detail: `There is no diagram called “${c.doc}” any more` };
+      const docs = named ? [named] : store.list('circuit').filter(d => d !== t);     // (not diagrams: a circuit's own diagram is the same map)
+      const B = numbersOf(t);
+      if (!B) return { detail: `The matrix of “${t.name}” cannot be worked out` };
+      let near = null;
+      for (const d of docs) {
+        const A = numbersOf(d);
+        if (!A) continue;
+        let same = A.rows === B.rows && A.cols === B.cols && Tensor.equal(A, B, 1e-8);
+        if (!same && c.upToPhase && proportional(B, A)) {
+          const k = A.d.findIndex(z => C.abs(z) > 1e-9);
+          same = Math.abs(C.abs(A.d[k]) - C.abs(B.d[k])) < 1e-8;
+        }
+        if (!same) continue;
+        const wrong = circuitRule(d, c) || (gatesMatch(d, c.gates) ? null : 'it does not have the gates asked for');
+        if (!wrong) return { ok: true, detail: named ? '' : `“${d.name}”` };
+        near = near || `“${d.name}” is the right map, but ${wrong}`;
+      }
+      if (near) return { detail: near };
+      return { detail: named ? `“${named.name}” is not the same map as “${t.name}” yet` : `No circuit is the same map as “${t.name}” yet` };
+    }
     const docs = c.doc ? [byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc)].filter(Boolean) : store.list('diagram');
     if (c.doc && !docs.length) return { detail: `There is no diagram called “${c.doc}” any more` };
     let near = null;

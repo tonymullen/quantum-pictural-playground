@@ -1,0 +1,401 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.4 Counting T gates",
+ "description": "A phase gadget as ANDs, when two sets of gadgets differ by a Clifford, and what catalysis costs (PQS (11.29), §11.3.2, (11.32), §11.4.1).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "One gadget",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      null,
+      null,
+      {
+       "gate": "T"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "One gadget · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "z-spider",
+      "x": 340,
+      "y": 280,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 200,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 120,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "4",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         4.000000000000001,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 1,
+      "toNodeId": "node-2",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 1,
+      "toNodeId": "node-4",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-6",
+      "fromPort": 1,
+      "toNodeId": "node-7",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-9",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-10",
+      "fromNodeId": "node-8",
+      "fromPort": 1,
+      "toNodeId": "node-9",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.35,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Boolean View",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs11-ex04",
+  "chapter": "11",
+  "number": "11.4",
+  "title": "Counting T gates",
+  "level": 1,
+  "statement": "Questions on §11.3.2 and §11.4. The Boolean View’s **Phase function as ANDs** can help with the first one: try it on a single gadget.",
+  "done": "All three questions are answered.",
+  "book": "textbook/pqs11.html#ex-11-4",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "gadget-and",
+    "label": "(a) A gadget as ANDs",
+    "question": "Which is the phase function of one π/4 phase gadget on x₀, x₁ and x₂, written with ANDs (PQS (11.29))?",
+    "options": [
+     "π/4 (x₀ + x₁ + x₂) − π/2 (x₀x₁ + x₀x₂ + x₁x₂) + π · x₀x₁x₂",
+     "π/4 (x₀ + x₁ + x₂)",
+     "π/4 (x₀ + x₁ + x₂) + π/2 (x₀x₁ + x₀x₂ + x₁x₂) + π · x₀x₁x₂",
+     "π/4 · x₀x₁x₂"
+    ],
+    "answer": 0,
+    "explain": "x₀ ⊕ x₁ ⊕ x₂ = x₀ + x₁ + x₂ − 2(x₀x₁ + x₀x₂ + x₁x₂) + 4x₀x₁x₂, and times π/4 that is the first option. The three kinds of term are T gates, CS gates and a CCZ.",
+    "why": [
+     null,
+     "That is three T gates, which is π/4 · (x₀ + x₁ + x₂), not π/4 · (x₀ ⊕ x₁ ⊕ x₂): try x₀ = x₁ = 1.",
+     "Check x₀ = x₁ = 1, x₂ = 0: the XOR is 0, so the phase must be 0 (mod 2π), and π/2 + π/2 = π is not.",
+     "At x₀ = 1, x₁ = x₂ = 0 the XOR is 1, so the phase is π/4, but this gives 0."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "clifford",
+    "label": "(b) Equal up to a Clifford",
+    "question": "Write a set of π/4 gadgets as π/4 Σ aⱼxⱼ + π/2 Σ bᵢⱼxᵢxⱼ + π Σ cᵢⱼₖxᵢxⱼxₖ. Exactly when are two such sets the same map up to a Clifford (PQS §11.3.2)?",
+    "options": [
+     "When their a, b and c agree mod 2",
+     "When their a agree mod 8, b mod 4 and c mod 2",
+     "When they have the same number of gadgets",
+     "When their c agree mod 2, whatever a and b are"
+    ],
+    "answer": 0,
+    "explain": "S = T², CZ = CS² and the Clifford diagonal gates change aⱼ by 2 and bᵢⱼ by 2, and nothing else. So only the parities matter, which is why the problem becomes one about a binary 3-tensor (Definition 11.3.1).",
+    "why": [
+     null,
+     "That is when they are the same map exactly (Exercise 11.5). Up to a Clifford, less is needed.",
+     "Ten gadgets and five can be the same map up to a Clifford: demo 11.2.",
+     "A single T gate has a = 1 and is not a Clifford."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "cost",
+    "label": "(c) What catalysis costs",
+    "question": "With catalysts and an adder (PQS §11.4.1), about how many Toffolis does a phase gate Z(α) cost, to precision ε?",
+    "options": [
+     "log₂(1/ε)",
+     "1/ε",
+     "(1/ε)²",
+     "None: catalysts make it free"
+    ],
+    "answer": 0,
+    "explain": "Round α to a multiple of 2π/2ⁿ with 2⁻ⁿ < ε. An n-bit adder does it with n Toffolis, and the catalysts are given back, so the cost is about log₂(1/ε) Toffolis, or 4 log₂(1/ε) T gates.",
+    "why": [
+     null,
+     "The number of bits n grows like log₂(1/ε), and the adder costs n Toffolis.",
+     "The number of bits n grows like log₂(1/ε), and the adder costs n Toffolis.",
+     "The catalysts are free to reuse, but the adder still needs Toffolis."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

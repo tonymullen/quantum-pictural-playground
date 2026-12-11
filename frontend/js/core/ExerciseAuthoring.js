@@ -87,7 +87,7 @@ export const hasDefaultLabel = (c, before) => !c.label || c.label === CHECK_KIND
 export function renameInChecks(checks, from, to) {
   return (checks || []).map(c => {
     const out = { ...c };
-    for (const k of ['doc', 'proof', 'last', 'of', 'notEqual']) if (out[k] === from) out[k] = to;
+    for (const k of ['doc', 'proof', 'last', 'of', 'notEqual', 'sameAs']) if (out[k] === from) out[k] = to;
     if (out.kronOf) out.kronOf = out.kronOf.map(n => (n === from ? to : n));
     if (out.exclude) out.exclude = out.exclude.map(n => (n === from ? to : n));
     if (hasDefaultLabel(c)) out.label = CHECK_KINDS[c.kind] ? CHECK_KINDS[c.kind].label(out) : out.label;
