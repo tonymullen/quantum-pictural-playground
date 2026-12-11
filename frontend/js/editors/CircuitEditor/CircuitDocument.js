@@ -87,6 +87,7 @@ export default class CircuitDocument {
     this.shownBookmark = null;
     this.groups = [];
     this.tensorOrder = 'big-endian';   // see IR.TENSOR_ORDERS
+    this.controlStyle = 'box';         // how its diagram draws gates with several controls: 'box' or 'hbox' (PQS §10.2)
     this._undoStack = [];
     this._redoStack = [];
     this._maxUndo = 100;
@@ -534,6 +535,14 @@ export default class CircuitDocument {
     });
   }
 
+  /** How the diagram draws controlled phase gates the CNOT/CZ form does not cover: 'box' (one box with the
+   *  matrix, the default) or 'hbox' (Z spiders on an H-box, PQS (10.14)). The circuit itself does not change. */
+  setControlStyle(style) {
+    if (style !== 'box' && style !== 'hbox') throw new Error(`Unknown control style ${style}`);
+    if (style === this.controlStyle) return;
+    this._edit(() => { this.controlStyle = style; });
+  }
+
   /* ---- Gates made of gates (QFT, QFT†) ---- */
 
   /** Full-width columns for a macro on qubits q0 … q0+k−1, in this circuit's ⊗ order. */
@@ -633,13 +642,14 @@ export default class CircuitDocument {
 
   /* ---- Undo / Redo ---- */
   toJSON() {
-    return { name: this.name, nQubits: this.nQubits, tensorOrder: this.tensorOrder, inputs: [...this.inputs],
+    return { name: this.name, nQubits: this.nQubits, tensorOrder: this.tensorOrder, ...(this.controlStyle === 'hbox' ? { controlStyle: 'hbox' } : {}), inputs: [...this.inputs],
       outputs: [...this.outputs], columns: this.columns.map(c => c.map(x => (x ? { ...x } : null))),
       bookmarks: [...this.bookmarks], shownBookmark: this.shownBookmark, groups: this.groups.map(g => ({ ...g })) };
   }
   _restore(data) {
     this.name = data.name; this.nQubits = data.nQubits;
     this.tensorOrder = data.tensorOrder || 'big-endian';
+    this.controlStyle = data.controlStyle === 'hbox' ? 'hbox' : 'box';
     this.inputs = [...data.inputs]; this.outputs = [...data.outputs];
     this.columns = data.columns.map(c => c.map(x => (x ? { ...x } : null)));
     this.bookmarks = (data.bookmarks || []).filter(b => Number.isInteger(b) && b >= 0 && b <= this.columns.length);

@@ -23,7 +23,7 @@
  *   graph-like (menu)    remove by local complementation / pivoting, fuse and walk phase gadgets (PQS ch. 5, 7)
  *   H-boxes (menu)       fuse through a Hadamard (10.24), one leg ↔ Z spider (10.20), ↔ Hadamard (10.11),
  *                        ZH bialgebra (10.29), double wire and Z(π) (10.34), |1⟩ (10.25) and |0⟩ (10.30),
- *                        graphical Fourier transform into phase gadgets (PQS Theorem 10.2.2)
+ *                        graphical Fourier transform into phase gadgets and back (PQS Theorem 10.2.2)
  *
  * Every rewrite is checked with the proof checker before it is kept, so a
  * rule can only ever give an equal diagram. Scalars are exact where they can
@@ -1091,6 +1091,7 @@ const RULES = [
     },
   },
   {
+    // up to 4 legs: with 5 the 26 gadgets are more than the proof checker can contract
     // PQS Theorem 10.2.2: an H-box with n legs and phase α is n Z spiders and a phase gadget on every non-empty
     // subset of them, of size d, with phase (−1)^(d−1) α/2^(n−1) (a gadget on one spider is just its phase)
     id: 'hbox-fourier', group: 'hbox', name: 'Graphical Fourier transform (Thm 10.2.2)',
@@ -1127,7 +1128,81 @@ const RULES = [
       return { nodes: made };
     },
   },
+  {
+    // PQS Theorem 10.2.2 read backwards: n Z spiders with phase u each and a phase gadget on every subset of two or
+    // more of them, of size d, with phase (−1)^(d−1) u, are an H-box with phase 2^(n−1) u on their other legs
+    id: 'hbox-fourier-back', group: 'hbox', name: 'Graphical Fourier transform, back to an H-box (Thm 10.2.2)',
+    ref: 'n Z spiders of phase u, with a phase gadget of phase (−1)^(d−1) u on every subset of size d ≥ 2, are an H-box with phase 2^(n−1) u (PQS Theorem 10.2.2, backwards)',
+    match(doc, sel) { return fourierBackOf(doc, sel); },
+    apply(doc, ctx) { return fourierBack(doc, ctx); },
+  },
 ];
+
+/**
+ * The selection as the right-hand side of PQS Theorem 10.2.2: its Z spiders (the members), and phase gadgets
+ * (a hub and a leaf, both selected) on subsets of them. Gadgets on the same subset add up, and a gadget on one
+ * member adds to its phase. Every subset must end up with phase (−1)^(d−1) u for one u ≠ 0, and each member’s
+ * other legs must leave the selection. → { members, gadgets, u, n } | null
+ */
+function fourierBackOf(doc, sel) {
+  const ids = new Set(sel.map(x => x.id));
+  const gadgets = sel.map(x => gadgetOf(doc, x)).filter(g => g && ids.has(g.hub.id));
+  const parts = new Set(gadgets.flatMap(g => [g.leaf.id, g.hub.id]));
+  const members = sel.filter(x => !parts.has(x.id));
+  const n = members.length;
+  if (n < 2 || n > 4 || !gadgets.length || !members.every(isZ)) return null;
+  if (new Set(gadgets.map(g => g.hub.id)).size !== gadgets.length) return null;   // one leaf per hub
+  const index = new Map(members.map((m, i) => [m.id, i]));
+  const zero = { constant: Phase.ZERO, symbols: {} };
+  const total = new Map();                                                       // subset mask → its phase
+  for (const m of members) {
+    const ph = phaseOf(m.label || '0');
+    if (!ph) return null;
+    total.set(1 << index.get(m.id), ph);
+  }
+  for (const g of gadgets) {
+    if (![...g.on].every(z => index.has(z.id))) return null;
+    const mask = [...g.on].reduce((t, z) => t | (1 << index.get(z.id)), 0), ph = phaseOf(g.leaf.label || '0');
+    if (!ph) return null;
+    total.set(mask, addPhases(total.get(mask) || zero, ph));
+  }
+  const u = total.get(1);
+  if (!u || isZeroPhase(u)) return null;
+  for (let mask = 1; mask < (1 << n); mask++) {
+    let d = 0; for (let k = mask; k; k >>= 1) d += k & 1;
+    const want = d % 2 ? u : negPhase(u);
+    if (!isZeroPhase(addPhases(total.get(mask) || zero, negPhase(want)))) return null;
+  }
+  // each member's legs, other than to its gadgets' hubs, go out of the selection
+  const hubs = new Set(gadgets.map(g => g.hub.id));
+  for (const m of members) for (const l of legs(doc, m)) if (l.other && ids.has(l.other.id) && !hubs.has(l.other.id)) return null;
+  return { members, gadgets, u, n };
+}
+
+/** Replace the members and gadgets by one H-box; a member with other than one outside leg stays as a phase-free Z spider. */
+function fourierBack(doc, { members, gadgets, u, n }) {
+  const hubWires = new Set(doc.wires.filter(w => gadgets.some(g => w.fromNodeId === g.hub.id || w.toNodeId === g.hub.id)));
+  const plan = members.map(m => ({ m, ls: outerLegs(doc, [m], hubWires) }));
+  const cx = members.reduce((t, m) => t + m.x, 0) / n, cy = members.reduce((t, m) => t + m.y, 0) / n;
+  removeNodes(doc, [...members, ...gadgets.flatMap(g => [g.hub, g.leaf])]);
+  // each H-box leg: the member's one outside leg, or a link to the member kept as a spider (below the box: an input)
+  const hLegs = plan.map(({ m, ls }) => ({ m, ls, dir: ls.length === 1 ? ls[0].dir : (m.y >= cy ? 'in' : 'out'), x: m.x }));
+  const ins = hLegs.filter(l => l.dir === 'in').sort((a, b) => a.x - b.x), outs = hLegs.filter(l => l.dir === 'out').sort((a, b) => a.x - b.x);
+  const h = add(doc, NODE_TYPES.H_BOX, cx, cy, { label: hLabelOf(scalePhase(u, 1 << (n - 1), 1)), inputs: ins.length, outputs: outs.length });
+  const made = [h];
+  const wireUp = (l, port) => {
+    if (l.ls.length === 1) { reattachLeg(doc, h, l.ls[0], port); return; }
+    const li = l.ls.filter(x => x.dir === 'in'), lo = l.ls.filter(x => x.dir === 'out'), linkIn = l.dir === 'out';   // the box's output feeds the spider
+    const z = add(doc, NODE_TYPES.Z_SPIDER, l.m.x, l.m.y, { label: '', inputs: li.length + (linkIn ? 1 : 0), outputs: lo.length + (linkIn ? 0 : 1) });
+    li.forEach((x, i) => reattachLeg(doc, z, x, i));
+    lo.forEach((x, i) => reattachLeg(doc, z, x, i));
+    if (linkIn) connect(doc, h, port, z, li.length); else connect(doc, z, lo.length, h, port);
+    made.push(z);
+  };
+  ins.forEach((l, i) => wireUp(l, i));
+  outs.forEach((l, i) => wireUp(l, i));
+  return { nodes: made };
+}
 
 /**
  * Strong complementarity read backwards: phase-free X spiders and Z spiders (the same thickness), each X

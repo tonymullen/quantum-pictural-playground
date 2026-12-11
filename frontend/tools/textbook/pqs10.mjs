@@ -14,7 +14,7 @@
  * with its number: CCZ = √2 · (Z spiders on a phase-free H-box) (10.14), and the same for the Toffoli
  * (10.15). Each goal proof's last step carries the number that makes it exact (PQS writes ∝).
  */
-import { circuit, leaf, split, withExercise, CircuitDocument, goalProof, rewriteProof, diagram, add, wire, inWire, NT } from '../demo-kit.mjs';
+import { circuit, leaf, split, withExercise, CircuitDocument, goalProof, rewriteProof, diagram, add, wire, inWire, NT, derivedDiagram } from '../demo-kit.mjs';
 import { circuitTensor } from '../../js/core/CircuitGates.js';
 import { evaluateDiagram } from '../../js/core/ProcessDirac.js';
 import { rulesFor } from '../../js/editors/DiagramEditor/Rewrites.js';
@@ -253,15 +253,18 @@ demos.push({
   id: 'pqs10-fourier',
   anchor: 'sec-10-2-4',
   name: '10.3 The graphical Fourier transform',
-  description: 'PQS Theorem 10.2.2, one click: the first step is CCZ as an H-box (10.14). The second applies '
+  description: 'PQS Theorem 10.2.2, there and back: the first step is CCZ as an H-box (10.14). The second applies '
     + '**Graphical Fourier transform** from the **H-box ▾** menu to the H-box. Each of the H-box’s legs gets a Z spider with '
     + 'phase π/4, each pair of them a phase gadget with phase −π/4, and all three a gadget with phase π/4 (PQS (10.50)). That is the phase polynomial '
-    + 'of (10.6) drawn as gadgets. The Proof Editor checks that the step is exact, and the Rule Reference beside it has '
-    + 'the H-box rules of PQS Figure 10.1.',
-  features: ['proof-check', 'diagram-hbox', 'diagram-hbox-menu', 'rule-hbox-fourier', 'rules-reference'],
+    + 'of (10.6) drawn as gadgets. The third step selects the three π/4 spiders and the four gadgets and applies '
+    + '**Graphical Fourier transform, back to an H-box**, which reads the theorem from right to left. The Proof Editor '
+    + 'checks that each step is exact, and the Rule Reference beside it has the H-box rules of PQS Figure 10.1.',
+  features: ['proof-check', 'diagram-hbox', 'diagram-hbox-menu', 'rule-hbox-fourier', 'rule-hbox-fourier-back', 'rules-reference'],
   build() {
+    const phased = d => [...d.nodes.values()].filter(n => n.type.key === 'x-spider' || (n.type.key === 'z-spider' && (n.label || '').trim()));
     const p = rewriteProof('Graphical Fourier transform of CCZ', cczDiagram(), [
       { rule: 'hbox-fourier', pick: d => [...d.nodes.values()].filter(n => n.type.key === 'h-box') },
+      { rule: 'hbox-fourier-back', pick: phased },
     ]);
     return split('horizontal', 0.62, leaf('Proof Editor', { proofId: p.id, selected: 1 }), leaf('Rule Reference', { q: 'H-box' }));
   },
@@ -285,6 +288,32 @@ demos.push({
 /* ---------------- Exercises ---------------- */
 
 // 10.1: H-boxes, read and drawn (PQS (10.8)–(10.16))
+// controlled gates drawn with H-boxes: the circuit's own diagram, ready for the H-box rules
+demos.push({
+  id: 'pqs10-circuit-hbox',
+  anchor: 'sec-10-2-3',
+  name: '10.5 Circuits drawn with H-boxes',
+  description: 'PQS (10.14) and (10.15) straight from a circuit. The circuit has a CCZ, a Toffoli whose first control '
+    + 'is an anti-control, and a controlled S. Its **Controls** setting is **H-box (PQS)**, so **◇ Diagram** draws each '
+    + 'gate as a Z spider on every wire it touches, all joined to one H-box with the gate’s phase: blank for π, π/2 for '
+    + 'the S. The Toffoli is AND then XOR, as in (10.15): its H-box and a Hadamard feed an X spider on the target. Its '
+    + 'anti-control has an X(π) on its leg to the H-box, so the H-box sees the bit flipped. With **Box**, the '
+    + 'default, the same gates are drawn as boxes with their matrices. Select an H-box in the diagram and the H-box ▾ menu '
+    + 'offers its rules, the graphical Fourier transform among them.',
+  features: ['circuit-control-hbox', 'circuit-control', 'circuit-show-diagram', 'diagram-hbox', 'diagram-hbox-menu', 'numbers-linked'],
+  build() {
+    const c = C('Controlled gates', 3, [
+      [0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z'],
+      [1, 0, 'actrl'], [1, 1, 'ctrl'], [1, 2, 'X'],
+      [2, 1, 'ctrl'], [2, 2, 'S'],
+    ]);
+    c.controlStyle = 'hbox';
+    const d = derivedDiagram(c);
+    return split('horizontal', 0.5,
+      split('vertical', 0.45, leaf('Circuit Editor', { docId: c.id }), leaf('Numbers Editor', { docId: c.id })),
+      leaf('Diagram Editor', { docId: d.id, view: { fitted: true } }));
+  },
+});
 exercises.push({
   title: 'H-boxes and the CCZ',
   level: 1,

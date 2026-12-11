@@ -10,6 +10,9 @@
  *   CNOT (one •, X targets) → Z spider on the control, legs to X spiders
  *   CZ   (one •, Z targets) → Z spider on the control, legs through H to Z spiders
  *   SWAP (two ×)           → wires cross (no generator)
+ *   with controlStyle 'hbox': a controlled phase gate (Z, S, T, Z(θ), or X with H around it) on any
+ *                            number of controls → Z spiders joined to one H-box (PQS (10.14)); an X target is
+ *                            the H-box, a Hadamard and an X spider (PQS (10.15)); an anti-control has X(π) on its leg
  *   anything else          → one box over the involved qubits, carrying
  *                            its exact matrix (labelled e.g. "CCX", "CH")
  *   input |0⟩,|1⟩,|+⟩,|−⟩  → X(0), X(π), Z(0), Z(π) state spiders
@@ -51,6 +54,7 @@ export default function circuitToIR(circ) {
   const cur = new Array(n);     // per qubit position: dangling output { nodeId, port }
   let scalar = C.ONE;
   const mixed = isMixedCircuit(circ);
+  let step = 'in', shift = 0;   // the circuit step being drawn (for hover), and the extra rows taken so far by tall steps
   const { classicalBefore } = wireKinds(circ);
 
   const mk = (kind, nIn, nOut, layout, props = {}) => {
@@ -59,7 +63,7 @@ export default function circuitToIR(circ) {
       Array.from({ length: nIn }, (_, i) => new IRPort('in', i)),
       Array.from({ length: nOut }, (_, i) => new IRPort('out', i)));
     Object.assign(node, props);
-    node.layout = layout;
+    node.layout = { ...layout, step };
     node.provenance = { editorType: 'circuit', elementId: circ.id || null, t: layout.t };
     g.addNode(node);
     return node;
@@ -92,7 +96,8 @@ export default function circuitToIR(circ) {
 
   // --- Columns (t = 1 …) ---
   circ.columns.forEach((col, ci) => {
-    const t = ci + 1;
+    step = ci;
+    const t = ci + 1 + shift;
     const { controls: allControls, targets, swaps, measures, diagnostics } = analyzeColumn(col);
     for (const d of diagnostics) g.addDiagnostic('warning', `Step ${t}: ${d}`);
     const classical = classicalBefore[ci];
@@ -187,6 +192,37 @@ export default function circuitToIR(circ) {
       return;
     }
 
+    // With controlStyle 'hbox' (PQS §10.2): a controlled phase gate is a Z spider on every wire it touches, all
+    // joined to one H-box with the phase (PQS (10.14)). An X target is AND then XOR (PQS (10.15)): the H-box and a
+    // Hadamard feed an X spider on the target. An anti-control has X(π) on its leg to the H-box.
+    const hb = circ.controlStyle === 'hbox' && swaps.length === 0 && targets.length === 1 ? _hboxPhase(targets[0].cell) : null;
+    if (hb) {
+      const tq = targets[0].q, legs = [...controls.map(c => ({ q: c.q, anti: c.anti })), ...(hb.h ? [] : [{ q: tq }])].sort((a, b) => a.q - b.q);
+      const all = [...legs.map(x => x.q), ...(hb.h ? [tq] : [])].sort((a, b) => a - b), mean = all.reduce((u, q) => u + q, 0) / all.length;
+      const hq = Number.isInteger(mean) ? Math.min(mean + 0.5, all[all.length - 1] - 0.5) : mean;
+      const tall = hb.h || legs.some(x => x.anti);   // nodes on the legs: the step takes an extra row, the H-box above them
+      const hT = tall ? t + 1 : t + 0.45, midT = t + 0.5;
+      if (tall) shift++;
+      const box = mk(GenKind.H_BOX, legs.length, hb.h ? 1 : 0, lay(hq, hT, [], []),
+        { phase: hb.phase, phaseSymbolic: false, label: hb.phase.isPI() ? '' : hb.phase.toString() });
+      legs.forEach((x, i) => {
+        const z = spider('z', Phase.ZERO, 1, 2, lay(x.q, t, [x.q], [x.q]));
+        feed(x.q, z, 0); cur[x.q] = { nodeId: z.id, port: 0 };
+        if (x.anti) {
+          const nx = spider('x', Phase.PI, 1, 1, lay(x.q + (hq - x.q) / 3, midT, [], []));
+          g.addEdge(new IREdge(z.id, 1, nx.id, 0)); g.addEdge(new IREdge(nx.id, 0, box.id, i));
+        } else g.addEdge(new IREdge(z.id, 1, box.id, i));
+      });
+      if (hb.h) {
+        const h = mk(GenKind.HADAMARD, 1, 1, lay(tq + (hq - tq) / 2, midT, [], []));
+        const x = spider('x', Phase.ZERO, 2, 1, lay(tq, t, [tq], [tq]));
+        g.addEdge(new IREdge(box.id, 0, h.id, 0));
+        feed(tq, x, 0); g.addEdge(new IREdge(h.id, 0, x.id, 1)); cur[tq] = { nodeId: x.id, port: 0 };
+      }
+      scalar = C.scale(SQRT2, scalar);   // the H-box's 1/√2, or the X spider's
+      return;
+    }
+
     // General controlled operation: one box with the exact matrix
     const qs = [...new Set([...controls.map(x => x.q), ...targets.map(x => x.q), ...swaps])].sort((a, b) => a - b);
     const box = mk(GenKind.MORPHISM, qs.length, qs.length,
@@ -198,7 +234,8 @@ export default function circuitToIR(circ) {
   });
 
   // --- Outputs (t = last + 1) ---
-  const tOut = circ.columns.length + 1;
+  step = 'out';
+  const tOut = circ.columns.length + 1 + shift;
   const outputBoundary = [];
   const classicalOut = classicalBefore[circ.columns.length];
   for (let q = 0; q < n; q++) {
@@ -247,6 +284,15 @@ export default function circuitToIR(circ) {
   _spliceIdentities(g);
   applyTensorOrder(g, circ.tensorOrder);   // qubit order → ⊗ order
   return g;
+}
+
+/** A target an H-box can carry: a Z-type phase gate (its phase), or X (phase π with H around it). Else null. */
+function _hboxPhase(cell) {
+  const g = GATES[cell.gate], zx = g && g.zx;
+  if (!zx || !zx.spider) return null;
+  if (zx.spider === 'x') return cell.gate === 'X' ? { phase: Phase.PI, h: true } : null;
+  const phase = zx.phase === 'param' ? cellPhase(cell) : zx.phase;
+  return phase && !phase.mod2().isZero() ? { phase: phase.mod2(), h: false } : null;
 }
 
 /** Spider form of a basis state (nIn=0,nOut=1) or effect (nIn=1,nOut=0); scalar 1/√2 handled by caller. */

@@ -2448,6 +2448,40 @@ log('\n=== M1r: H-boxes and their rules (PQS §10.2, Figure 10.1) ===');
     run('hbox-had', dd => [addN(dd, NT.H_BOX, 0, 0, { inputs: 1, outputs: 1 })]);
   }
   assert(!bad.length, `Every H-box rewrite keeps the numbers exactly, on 72 random diagrams (${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(', ')})${bad.length ? ': not ' + bad.join(', ') : ''}`);
+  // the Fourier transform there and back (PQS Thm 10.2.2), 2–4 legs: the same numbers, and one H-box with the phase it started with
+  {
+    const trips = [], fails = [];
+    for (let t = 0; t < 12; t++) {
+      const n = 2 + (t % 3), i = rnd(n + 1), lab = ['', 'π/2', '-π/2', 'π/4', '3π/4'][rnd(5)];
+      const dd = new DiagramDocument('ft'); const h0 = addN(dd, NT.H_BOX, 0, 0, { inputs: i, outputs: n - i, label: lab });
+      const start = ev(dd), fwd = applyRewrite(dd, rulesFor(dd, [h0.id]).find(r => r.id === 'hbox-fourier'));
+      const sel = fwd.nodes.map(x => x.id), r = rulesFor(dd, sel).find(x => x.id === 'hbox-fourier-back');
+      const res = r && applyRewrite(dd, r), hs = [...dd.nodes.values()].filter(x => x.type === NT.H_BOX);
+      const same = hs.length === 1 && (hs[0].label || 'π') === (lab || 'π');
+      if (fwd.ok && res && res.ok && Tensor.equal(start, ev(dd), 1e-8) && same) trips.push(n); else fails.push(`${n} legs, ${lab || 'π'}`);
+    }
+    assert(!fails.length, `Fourier transform and back: an H-box with 2–4 legs comes back with its phase and numbers (${trips.length} diagrams)${fails.length ? '; not ' + fails.join(', ') : ''}`);
+    // seven ±π/4 gadgets on three wires (PQS (10.6)) are CCZ: the spiders stay, as they have an input and an output each
+    const dd = new DiagramDocument('ccz-back');
+    const zs = [0, 1, 2].map(k => addN(dd, NT.Z_SPIDER, k * 80, 0, { inputs: 1, outputs: 1, label: 'π/4' }));
+    const gad = (on, label) => { const hub = addN(dd, NT.X_SPIDER, 0, 90, { inputs: 1, outputs: on.length }), leaf = addN(dd, NT.Z_SPIDER, 0, 140, { inputs: 0, outputs: 1, label });
+      w(dd, leaf, 0, hub, 0); on.forEach((z, j) => { z.inputs++; w(dd, hub, j, z, z.inputs - 1); }); return [hub, leaf]; };
+    const parts = [...gad([zs[0], zs[1]], '-π/4'), ...gad([zs[0], zs[2]], '-π/4'), ...gad([zs[1], zs[2]], '-π/4'), ...gad(zs, 'π/4')];
+    const all = [...zs, ...parts].map(x => x.id), start = ev(dd);
+    const r = rulesFor(dd, all).find(x => x.id === 'hbox-fourier-back'), res = r && applyRewrite(dd, r);
+    const hs = [...dd.nodes.values()].filter(x => x.type === NT.H_BOX);
+    assert(res && res.ok && hs.length === 1 && hs[0].label === '' && Tensor.equal(start, ev(dd), 1e-8),
+      'Seven ±π/4 gadgets on three wires go back to one phase-free H-box on three Z spiders, a CCZ (PQS (10.6), (10.14))');
+    // one gadget with the wrong sign, or one missing, and it is not offered
+    const dd2 = new DiagramDocument('no-back');
+    const z2 = [0, 1].map(k => addN(dd2, NT.Z_SPIDER, k * 80, 0, { inputs: 1, outputs: 1, label: 'π/2' }));
+    const hub = addN(dd2, NT.X_SPIDER, 40, 90, { inputs: 1, outputs: 2 }), leaf = addN(dd2, NT.Z_SPIDER, 40, 140, { inputs: 0, outputs: 1, label: 'π/2' });
+    w(dd2, leaf, 0, hub, 0); z2.forEach((z, j) => { z.inputs++; w(dd2, hub, j, z, 1); });
+    const offeredBack = ids => rulesFor(dd2, ids).some(x => x.id === 'hbox-fourier-back');
+    assert(!offeredBack([...z2, hub, leaf].map(x => x.id)) && !offeredBack(z2.map(x => x.id)), 'A gadget with the wrong sign, or none at all, is not offered as an H-box');
+    leaf.label = '-π/2';
+    assert(offeredBack([...z2, hub, leaf].map(x => x.id)), '…and with the sign put right it is (a CZ-like H-box with phase π)');
+  }
   // a wrong one is refused: a two-legged H-box with phase π/2 is not the Hadamard
   d = new DiagramDocument('no'); h = addN(d, NT.H_BOX, 0, 0, { inputs: 1, outputs: 1, label: 'π/2' });
   assert(!rulesFor(d, [h.id]).some(r => r.id === 'hbox-had') && !applyRewrite(d, { id: 'hbox-had', ctx: { n: h, toH: true } }).ok,
@@ -4933,6 +4967,61 @@ log('\n=== M1x: Part II Chapter 12 — its exercises solved, and the code check�
       'code check, error.undetected: on the Steane code Z1Z2 is seen, Z4Z5Z6 is not and is logical, and no error is no answer');
     assert(g({ tGate: 'T†' }, [st('rm15')]).ok && !g({ tGate: 'CCZ' }, [st('rm15')]).ok && /not one for each/.test(g({ tGate: 'T†' }, [st('rm15', { tPowers: '1 1' })]).detail),
       '…tGate: with no powers typed, T on every qubit of the ⟦15,1,3⟧ code is a T†, not a CCZ; too few powers are reported');
+  }
+}
+
+log('\n=== M1y: controlled gates as H-boxes in a circuit’s diagram, and the Fourier transform there and back (PQS §10.2) ===');
+{
+  const mkC = (n, cells, style = 'hbox') => {
+    const c = new CircuitDocument('h', n);
+    c._edit(() => { for (const [t, q, gate, param] of cells) { while (c.columns.length <= t) c.columns.push(Array(n).fill(null)); c.columns[t][q] = param ? { gate, param } : { gate }; } });
+    c.controlStyle = style;
+    return c;
+  };
+  const viaIR = c => evaluateDiagram(circuitToIR(c)).tensor;
+  const viaDiagram = c => evaluateDiagram(diagramToIR(c.doubledDiagram())).tensor;
+  const kinds = c => [...circuitToIR(c).nodes.values()].map(x => x.kind);
+  // CCZ, Toffoli, controlled S, an anti-controlled T and a C-C-Z(θ): the diagram is the circuit exactly, with one H-box
+  const cases = {
+    CCZ: mkC(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z']]),
+    Toffoli: mkC(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'X']]),
+    CS: mkC(2, [[0, 0, 'ctrl'], [0, 1, 'S']]),
+    'anti-controlled T': mkC(3, [[0, 0, 'actrl'], [0, 2, 'ctrl'], [0, 1, 'T']]),
+    'CCCZ(π/3)': mkC(4, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 3, 'ctrl'], [0, 2, 'P', 'π/3']]),
+  };
+  const bad = Object.entries(cases).filter(([, c]) => !(Tensor.equal(viaIR(c), circuitTensor(c), 1e-9) && Tensor.equal(viaDiagram(c), circuitTensor(c), 1e-9)
+    && kinds(c).filter(k => k === 'h-box').length === 1 && !kinds(c).includes('morphism'))).map(([k]) => k);
+  assert(!bad.length, `CCZ, Toffoli, CS, an anti-controlled T and CCCZ(π/3) are drawn as Z spiders on one H-box, exactly the circuit${bad.length ? ': not ' + bad.join(', ') : ''}`);
+  assert(kinds(mkC(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z']], 'box')).includes('morphism') && !kinds(mkC(2, [[0, 0, 'ctrl'], [0, 1, 'X']])).includes('h-box'),
+    '…the default is still one box, and a plain CNOT keeps its spider form');
+  // random circuits of controlled gates, several in a row
+  let seed = 41; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % k; };
+  let ok = 0; const fails = [];
+  for (let t = 0; t < 30; t++) {
+    const n = 3 + rnd(2), cells = [];
+    for (let s = 0; s < 3; s++) {
+      const qs = [...Array(n).keys()].sort(() => rnd(3) - 1), k = 1 + rnd(n - 1);
+      qs.slice(0, k).forEach(q => cells.push([s, q, rnd(3) ? 'ctrl' : 'actrl']));
+      cells.push([s, qs[k], ['Z', 'X', 'S', 'Sdg', 'T', 'Tdg', 'H'][rnd(7)]]);
+    }
+    const c = mkC(n, cells);
+    if (Tensor.equal(viaIR(c), circuitTensor(c), 1e-9)) ok++; else fails.push(t);
+  }
+  assert(!fails.length, `30 random circuits of (anti-)controlled gates drawn with H-boxes are the circuit exactly (${ok})`);
+  // saved only when it is 'hbox', so other circuits save exactly as before
+  const c0 = mkC(3, [[0, 0, 'ctrl'], [0, 1, 'ctrl'], [0, 2, 'Z']]);
+  assert(CircuitDocument.fromJSON(c0.toJSON()).controlStyle === 'hbox' && !('controlStyle' in mkC(2, [], 'box').toJSON()),
+    'controlStyle is saved and loaded, and left out of the saved circuit when it is the default box');
+  // the whole pipeline: a CCZ circuit's diagram, its H-box Fourier-transformed into seven ±π/4 phases, and back again
+  {
+    const d = cases.CCZ.doubledDiagram(), start = evaluateDiagram(diagramToIR(d)).tensor;
+    const h = [...d.nodes.values()].find(x => x.type === NT.H_BOX);
+    const f = applyRewrite(d, rulesFor(d, [h.id]).find(r => r.id === 'hbox-fourier'));
+    const leaves = [...d.nodes.values()].filter(x => x.type === NT.Z_SPIDER && x.inputs + x.outputs === 1 && /π\/4/.test(x.label || '')).length;
+    const back = f.ok && rulesFor(d, f.nodes.map(x => x.id)).find(r => r.id === 'hbox-fourier-back');
+    const b = back && applyRewrite(d, back);
+    assert(f.ok && leaves === 4 && b && b.ok && Tensor.equal(start, evaluateDiagram(diagramToIR(d)).tensor, 1e-9),
+      'A CCZ circuit’s diagram: its H-box becomes three π/4 spiders and four ±π/4 gadgets, and goes back to one H-box (PQS (10.6), Thm 10.2.2)');
   }
 }
 

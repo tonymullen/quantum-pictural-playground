@@ -160,6 +160,9 @@ export const RULES = [
   { id: 'hbox-fourier', pqs: 'Thm 10.2.2', family: 'hbox', name: 'Graphical Fourier transform (Thm 10.2.2)', ref: 'PQS Theorem 10.2.2, (10.48)–(10.50)', chapter: 9, theory: 'linear', check: 'op',
     statement: 'An H-box with n legs and phase α is n Z spiders, one on each leg, with a phase gadget on every non-empty subset of them: a subset of size d gets phase (−1)^(d−1) α/2^(n−1). A gadget on one spider is just a phase on it.',
     how: 'Select an H-box with at most four legs, then choose Graphical Fourier transform in the H-box menu.' },
+  { id: 'hbox-fourier-back', pqs: 'Thm 10.2.2', family: 'hbox', name: 'Graphical Fourier transform, back to an H-box (Thm 10.2.2)', ref: 'PQS Theorem 10.2.2, read from right to left', chapter: 9, theory: 'linear', check: 'op',
+    statement: 'Theorem 10.2.2 the other way: n Z spiders with phase u, and a phase gadget with phase (−1)^(d−1) u on every set of d ≥ 2 of them, are one H-box with phase 2^(n−1) u on their other legs. Gadgets on the same set add up first. (PQS’s inverse transform, Theorem 10.2.3, is a different equation: it turns one gadget into many H-boxes.)',
+    how: 'Select the Z spiders and every gadget’s two spiders (at most four Z spiders), then choose it in the H-box menu. Seven ±π/4 gadgets on three wires become a CCZ.' },
   // ---- linear maps ----
   { id: 'discard-sum', family: 'linear', name: 'Discard as a sum over a basis (6.37)', ref: 'PQP (6.37)', chapter: 6, theory: 'linear', check: 'op',
     statement: 'Discarding is the doubled basis effects added up: ⏚ = Σᵢ ⟨i|^ (the doubled cap, decomposed in a basis).',
