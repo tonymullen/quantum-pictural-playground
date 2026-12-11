@@ -52,7 +52,7 @@ function buildNav() {
   if (!nav) return;
   const sections = [...document.querySelectorAll('main h2[id]')];
   const hereCh = CHAPTERS.find(ch => ch.page === page);
-  const hereName = hereCh ? `${hereCh.n} · ${hereCh.title}` : page === 'references.html' ? 'References' : 'Learning Quantum Picturalism';
+  const hereName = hereCh ? `${hereCh.n} · ${hereCh.title}` : page === 'references.html' ? 'References' : page === 'cheatsheets.html' ? 'Cheatsheets' : 'Learning Quantum Picturalism';
   const items = [
     // a narrow screen (a tablet held upright, a phone): the list folds into a bar at the top
     `<div class="nav-bar"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-list">☰ Contents</button><span class="nav-here">${hereName}</span></div>`,
@@ -73,6 +73,7 @@ function buildNav() {
     items.push('</li>');
   });
   items.push('</ol>');
+  items.push(`<a class="nav-extra${page === 'cheatsheets.html' ? ' current' : ''}" href="cheatsheets.html">Cheatsheets</a>`);
   items.push(`<a class="nav-extra${page === 'references.html' ? ' current' : ''}" href="references.html">References</a>`);
   items.push(`<a class="nav-extra" href="${APP}" target="_blank" rel="noopener">Open the Playground ↗</a>`);
   items.push('</div>');
