@@ -5,9 +5,10 @@
  *
  * Asked for again (the app bar's title: { onDemand: true }) it comes up over
  * whatever is open and stays until a click, a tap or a key; that click goes
- * no further, so it never edits what is underneath.
+ * no further, so it never edits what is underneath. Over a workbook that is
+ * not a fresh, empty one, it also offers a new, empty workbook (onNew).
  *
- *   showSplash({ signedIn, hasServer, onDemand })
+ *   showSplash({ signedIn, hasServer, onDemand, onNew })
  */
 const DIAGRAM = `
 <svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true">
@@ -29,7 +30,7 @@ const DIAGRAM = `
   <polygon points="150,128 170,128 160,148 150,135" fill="#4fc1ff" stroke="#e0e0e0" stroke-width="1.5"/>
 </svg>`;
 
-export function showSplash({ signedIn = false, hasServer = false, onDemand = false } = {}) {
+export function showSplash({ signedIn = false, hasServer = false, onDemand = false, onNew = null } = {}) {
   if (document.querySelector('.splash')) return;
   const el = document.createElement('div');
   el.className = onDemand ? 'splash splash-on-demand' : 'splash';
@@ -39,7 +40,9 @@ export function showSplash({ signedIn = false, hasServer = false, onDemand = fal
       <div class="splash-text">
         <h1>Quantum Pictural Playground</h1>
         <p class="splash-tag">Draw and analyze quantum processes as diagrams
-        after Coecke &amp; Kissinger’s <i>Picturing Quantum Processes</i>.</p>
+        after Coecke &amp; Kissinger’s <i>Picturing Quantum Processes</i>
+        and Kissinger &amp; van de Wetering’s <i>Picturing Quantum Software</i>.</p>
+        ${onDemand && onNew ? '<p class="splash-new"><a href="#" class="splash-new-link">Start a new, empty workbook</a></p>' : ''}
       </div>
     </div>`;
   document.body.appendChild(el);
@@ -48,6 +51,7 @@ export function showSplash({ signedIn = false, hasServer = false, onDemand = fal
     let gone = false;
     const close = e => {
       if (gone) return;
+      if (e.target && e.target.closest && e.target.closest('.splash-new-link')) return;   // the link does its own closing
       if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
       gone = true;
       if (e.type !== 'keydown' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); }
@@ -56,6 +60,12 @@ export function showSplash({ signedIn = false, hasServer = false, onDemand = fal
       setTimeout(() => el.remove(), 300);
     };
     el.addEventListener('pointerdown', close);
+    const link = el.querySelector('.splash-new-link');
+    if (link) link.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      close({ type: 'pointerdown', target: el, preventDefault() {}, stopPropagation() {} });
+      onNew();
+    });
     el.addEventListener('click', e => e.stopPropagation());
     window.addEventListener('keydown', close, true);
     return;
