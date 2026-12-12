@@ -16,11 +16,12 @@ import C from '../js/core/Complex.js';
 import { verify } from '../js/core/Verify.js';
 import circuitToIR from '../js/core/CircuitToIR.js';
 import circuitToDirac from '../js/core/CircuitToDirac.js';
-import { circuitTensor, circuitChannel } from '../js/core/CircuitGates.js';
+import { circuitTensor, circuitChannel, outputDensity, wireDistribution } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
 import { rulesFor, applyRewrite, setProofLookup, niceScalar } from '../js/editors/DiagramEditor/Rewrites.js';
+import { whyNotClassical } from '../js/core/BooleanCircuit.js';
 import CircuitDocument, { subCircuit, copyCells, macroSteps } from '../js/editors/CircuitEditor/CircuitDocument.js';
 import { circleGrid } from '../js/editors/AmplitudeViewer/AmplitudeViewer.js';
 import { stateParts, outer } from '../js/core/StateParts.js';
@@ -5206,6 +5207,67 @@ log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in
   assert(M.length === 4 && M[1].through.length === 1 && M[2].through.length === 1 && M[1].through[0].wire, 'A wire skipping two layers is an identity in each');
   const prod = [0, 1, 2, 3].map(k => evaluateDiagram(layerIR(e, k).ir).tensor).reduce((acc, t) => Tensor.mul(t, acc));
   assert(Tensor.equal(prod, evaluateDiagram(e.toIR()).tensor), '…and the four layers compose to the whole');
+}
+
+// === CR1: Circuit readouts, registers and slices ===
+{
+  log('\nCR1: Readouts, registers and slices');
+  const c = new CircuitDocument('bell', 3);
+  c.setCell(0, 0, { gate: 'H' }); c.setCell(1, 0, { gate: 'ctrl' }); c.setCell(1, 1, { gate: 'X' }); c.setCell(2, 2, { gate: 'X' });
+  assert(outputDensity(c).open.join() === '0,1,2', 'With open inputs it is a map: no readout');
+  for (const q of [0, 1, 2]) c.setInput(q, '0');
+  const { rho } = outputDensity(c);
+  const p = q => wireDistribution(rho, 3, [q])[1];
+  assert(Math.abs(p(0) - 0.5) < 1e-9 && Math.abs(p(1) - 0.5) < 1e-9 && Math.abs(p(2) - 1) < 1e-9, 'Readout: P(1) is 1/2 on each half of the Bell pair, 1 after X');
+  const reg = wireDistribution(rho, 3, [0, 1]);
+  assert(Math.abs(reg[0] - 0.5) < 1e-9 && Math.abs(reg[3] - 0.5) < 1e-9 && reg[1] < 1e-9 && reg[2] < 1e-9, 'A register of the pair reads 0 or 3, half the time each');
+  const m = new CircuitDocument('m', 1); m.setInput(0, '+'); m.setCell(0, 0, { gate: 'measure' });
+  const rm = outputDensity(m).rho;
+  assert(Math.abs(rm.get(0, 1)[0]) < 1e-12 && Math.abs(rm.get(0, 0)[0] - 0.5) < 1e-9, 'A measurement dephases its wire');
+  // registers follow the wires
+  const r = c.addRegister(0, 1);
+  assert(r.label === 'a' && c.registerOf(1) === c.register(r.id), 'A register of wires 0–1, named a');
+  let threw = false; try { c.addRegister(1, 2); } catch { threw = true; }
+  assert(threw, 'Registers do not overlap');
+  c.addQubit(1);
+  assert(c.register(r.id).q0 === 0 && c.register(r.id).q1 === 2, 'A wire added inside a register joins it');
+  c.removeQubit(1); c.removeQubit(1);
+  assert(c.register(r.id).q1 === 0, 'Removing its wires shrinks it');
+  c.undo();
+  assert(c.nQubits === 3 && c.register(r.id).q1 === 1 && CircuitDocument.fromJSON(c.toJSON()).registers.length === 1, 'Undo brings it back; it is saved with the circuit');
+  // slices keep their steps, and show their matrix step by step
+  const x = c.addSlice(1, 2);
+  assert(x.label === 'L1', 'A slice of steps 2–3, named L1');
+  c.insertCell(0, 1, { gate: 'Z' }); c.insertCell(0, 2, { gate: 'Z' }); c.undo();   // a step inserted before it: it moves with its steps
+  assert(c.slice(x.id).start === 2 && c.slice(x.id).end === 3, 'A slice keeps its steps as steps are inserted before it');
+  c.undo();
+  const subj = subjectOf(c, { steps: [1, 2] });
+  assert(subj.layer.parts.length === 2 && subj.layer.parts[0].tensor.rows === 8 && subj.layer.parts[1].identities === 2,
+    'Selecting a slice: each step a matrix on all three wires (an idle wire is the identity)');
+  const whole = evaluateDiagram(c.stepsCircuit(1, 2).toIR()).tensor;
+  assert(Tensor.equal(subj.ir.evaluated.tensor, whole), '…and their product is what the steps do together');
+  c.removeSlice(x.id);
+  assert(!c.slices.length, 'Removing a slice leaves the gates');
+}
+
+// === ID1: The identity gate, a placeholder ===
+{
+  log('\nID1: The identity gate');
+  const c = new CircuitDocument('id', 2);
+  c.setInput(0, '0'); c.setInput(1, '0');
+  c.setCell(0, 0, { gate: 'H' }); c.setCell(0, 1, { gate: 'id' });
+  c.setCell(1, 1, { gate: 'id' });                     // a step with nothing but an identity
+  c.setCell(2, 0, { gate: 'ctrl' }); c.setCell(2, 1, { gate: 'X' });
+  assert(c.columns.length === 3, 'A step holding only an identity is kept (a placeholder)');
+  const U = circuitTensor(c), D = evaluateDiagram(c.toIR()).tensor;
+  assert(Tensor.equal(U, D) && Math.abs(U.get(0, 0)[0] - Math.SQRT1_2) < 1e-9 && Math.abs(U.get(3, 0)[0] - Math.SQRT1_2) < 1e-9,
+    'It does nothing: H, identities, then a CNOT still make the Bell state, as matrix and as diagram');
+  const { latex } = circuitToDirac(c);
+  assert(!/id/.test(latex), `Dirac leaves it out: ${latex}`);
+  assert(Tensor.equal(evaluateDiagram(c.stepsCircuit(1, 1).toIR()).tensor, Tensor.identity(4)), 'Its step, as a slice: the identity on both wires');
+  const k = new CircuitDocument('k', 2); k.setCell(0, 0, { gate: 'X' }); k.setCell(0, 1, { gate: 'id' });
+  assert(whyNotClassical(k) === null && !Stab.tableauOf(k).why, 'The Boolean and Stabilizer Views read straight past it');
+  assert(!zxOptimise(c).why, 'The Optimizer too');
 }
 
 // === Summary ===

@@ -83,8 +83,8 @@ export default class NumbersView {
     this._onSelection = e => {
       if (!this.doc || e.detail.docId !== this.doc.id) return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [], cells = e.detail.cells || [];
-      const layers = Array.isArray(e.detail.layers) ? e.detail.layers : null;
-      this.selection = nodeIds.length || wireIds.length || cells.length || layers ? { nodeIds, wireIds, cells, layers } : null;
+      const layers = Array.isArray(e.detail.layers) ? e.detail.layers : null, steps = Array.isArray(e.detail.steps) ? e.detail.steps : null;
+      this.selection = nodeIds.length || wireIds.length || cells.length || layers || steps ? { nodeIds, wireIds, cells, layers, steps } : null;
       this.whole = false;                  // a new selection is shown
       this._scheduleRender();
     };
@@ -145,6 +145,12 @@ export default class NumbersView {
   /** A note on a layer of the ∘/⊗ view: what its identities are, and how the layers make the whole. */
   _layerNote(l) {
     const parts = [];
+    if (l.kind === 'steps') {
+      if (l.identities) parts.push(`a wire with no gate in a step is the identity there, so each step is a matrix on all ${l.nQubits} wires and the steps multiply`);
+      if (l.to !== undefined) parts.push('the first step acts first, so it is on the right');
+      if (parts.length) this._note(parts.map(p => p[0].toUpperCase() + p.slice(1)).join('. ') + '.');
+      return;
+    }
     if (l.to !== undefined) {
       if (l.identities) parts.push('the wires passing through each layer are part of it as identities (marked 1), so each layer’s inputs match the outputs of the one below, and the layers multiply');
     } else if (l.identities) parts.push(`The wire${l.identities === 1 ? '' : 's'} passing through this layer ${l.identities === 1 ? 'is' : 'are'} part of it as ${l.identities === 1 ? 'an identity' : 'identities'} (marked 1), so its legs, read left to right, match the layers below and above`);
@@ -159,8 +165,8 @@ export default class NumbersView {
    */
   _layersProduct(l, T) {
     const parts = l.parts.slice().reverse();
-    const names = parts.map(p => `L${sub(p.index + 1)}`);
-    this._section('As a product of its layers', `${names.join(' · ')} = M — the first layer acts first, so it is on the right`);
+    const names = parts.map(p => p.name || `L${sub(p.index + 1)}`);
+    this._section(l.kind === 'steps' ? 'As a product of its steps' : 'As a product of its layers', `${names.join(' · ')} = M — the first ${l.kind === 'steps' ? 'step' : 'layer'} acts first, so it is on the right`);
     const row = document.createElement('div'); row.className = 'numbers-product';
     const labelsFor = (M, kinds) => kinds
       ? [pairLabels(kinds.out), pairLabels(kinds.in).map(bra)]
@@ -181,8 +187,9 @@ export default class NumbersView {
     const op = text => { const o = document.createElement('div'); o.className = 'numbers-product-op'; o.textContent = text; row.appendChild(o); };
     parts.forEach((p, i) => {
       if (i) op('·');
-      term(`${names[i]} · layer ${p.index + 1}`,
-        p.identities ? `Layer ${p.index + 1}, with ${p.identities} wire${p.identities === 1 ? '' : 's'} passing through as identit${p.identities === 1 ? 'y' : 'ies'}` : `Layer ${p.index + 1}`,
+      term(`${names[i]} · ${p.caption || `layer ${p.index + 1}`}`,
+        (() => { const what = p.caption ? p.caption[0].toUpperCase() + p.caption.slice(1) : `Layer ${p.index + 1}`;
+          return p.identities ? `${what}, with ${p.identities} wire${p.identities === 1 ? '' : 's'} ${p.caption ? 'idle' : 'passing through'} as identit${p.identities === 1 ? 'y' : 'ies'}` : what; })(),
         p.tensor, p.kinds);
     });
     op('=');

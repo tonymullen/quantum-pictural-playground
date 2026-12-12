@@ -92,7 +92,7 @@ export function matrixOf(circ) {
   let U = mat(ONE, ZERO, ZERO, ONE);
   for (const col of circ.columns) {
     const cell = (col || [])[0];
-    if (!cell) continue;
+    if (!cell || cell.gate === 'id') continue;          // the identity changes nothing
     const G = gateMatrix(cell);
     if (!G) return { why: cell.gate === 'P' || cell.gate === 'XP' ? `the phase ${cell.param} is not a multiple of π/4` : `a ${cell.gate} gate is not Clifford+T` };
     U = mMul(G, U);

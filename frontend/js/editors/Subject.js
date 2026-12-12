@@ -1,6 +1,7 @@
 /**
  * Subject — what a view of numbers or states shows of a document:
- *   · a circuit: the gates selected in it (their matrix, on the qubits they
+ *   · a circuit: a slice selected in it (its steps on every wire, and their product),
+ *     else the gates selected in it (their matrix, on the qubits they
  *     touch), else its shown bookmark π_n (the state after n steps), else
  *     the whole circuit
  *   · a diagram: a layer selected in its ∘/⊗ view (with the wires passing
@@ -23,7 +24,7 @@ export const bookmarkName = at => 'π' + String(at).split('').map(d => SUB[+d]).
 
 /**
  * @param {object} doc a CircuitDocument or DiagramDocument
- * @param {{ nodeIds?: string[], wireIds?: string[], cells?: {t:number,q:number}[], layers?: [number, number]|null }|null} selection
+ * @param {{ nodeIds?: string[], wireIds?: string[], cells?: {t:number,q:number}[], layers?: [number, number]|null, steps?: [number, number]|null }|null} selection
  * @param {{ gates?: boolean }} opts gates: false ignores a circuit's selected gates (a view of states)
  * @returns {{ ir, what: string, wires?: object, gates?: object, layer?: object, bookmark?: number }|{ none: string }}
  */
@@ -47,6 +48,7 @@ export function subjectOf(doc, selection, { gates = true } = {}) {
       return { ir: fragmentIR(past.ids), what: `On the selected wire${n === 1 ? '' : 's'}`, wires: { ...past, count: n } };
     }
   }
+  if (doc.kind === 'circuit' && gates && selection && Array.isArray(selection.steps)) return stepsSubject(doc, selection.steps);
   if (doc.kind === 'circuit') {
     const cells = gates && selection ? (selection.cells || []).filter(c => doc.cell(c.t, c.q)) : [];
     if (cells.length) {
@@ -76,30 +78,57 @@ function layersSubject(doc, [from, to]) {
   for (let k = from; k <= to; k++) {
     const g = layerIR(doc, k);
     if (!g) return { none: 'Those layers are no longer there: select a layer again' };
-    got.push({ index: k, ...g });
+    got.push({ index: k, ir: g.ir, identities: g.layer.through.length, pieces: g.layer.pieces.length, count: g.count });
   }
-  const count = got[0].count, ids = got.reduce((s, g) => s + g.layer.through.length, 0);
+  const count = got[0].count;
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-  if (got.length === 1) {
-    const g = got[0], n = g.layer.pieces.length;
-    const what = `Layer ${from + 1} of ${count}: ${pl(n, 'piece', 'pieces')}` + (ids ? ` ⊗ ${pl(ids, 'identity', 'identities')}` : '');
-    return { ir: g.ir, what, layer: { index: from, count, identities: ids } };
+  const what = got.length === 1
+    ? `Layer ${from + 1} of ${count}: ${pl(got[0].pieces, 'piece', 'pieces')}` + (got[0].identities ? ` ⊗ ${pl(got[0].identities, 'identity', 'identities')}` : '')
+    : `Layers ${from + 1}–${to + 1} of ${count}: their product`;
+  return productSubject(got, what, { kind: 'layers', index: from, to: got.length > 1 ? to : undefined, count });
+}
+
+/**
+ * Steps start…end of a circuit (a slice): each step as a matrix on every wire — a wire with no
+ * gate in that step is the identity there — and, for several, their product.
+ */
+function stepsSubject(doc, [start, end]) {
+  if (end < start) [start, end] = [end, start];
+  if (start < 0 || end >= doc.columns.length) return { none: 'Those steps are no longer there: select the slice again' };
+  const got = [];
+  for (let t = start; t <= end; t++) {
+    const idle = doc.columns[t].filter(c => !c).length;
+    got.push({ index: t, ir: doc.stepsCircuit(t, t).toIR(), identities: idle, name: `S${subscript(t + 1)}`, caption: `step ${t + 1}` });
   }
-  const what = `Layers ${from + 1}–${to + 1} of ${count}: their product`;
-  const layer = { index: from, to, count, identities: ids, parts: [] };
+  const what = start === end ? `Step ${start + 1}, on every wire` : `Steps ${start + 1}–${end + 1}: their product`;
+  return productSubject(got, what, { kind: 'steps', index: start, to: start === end ? undefined : end, count: doc.columns.length, nQubits: doc.nQubits });
+}
+
+const subscript = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+
+/**
+ * One part as it is, or adjacent parts (first first) multiplied, the later on the left. A stand-in
+ * IR carries the product (ir.evaluated), and subject.layer.parts each part's own tensor.
+ */
+function productSubject(got, what, meta) {
+  const identities = got.reduce((s, g) => s + g.identities, 0);
+  const layer = { ...meta, identities };
+  if (got.length === 1) return { ir: got[0].ir, what, layer };
+  layer.parts = [];
   const bad = got.find(g => !g.ir.isValid);
   if (bad) return { ir: bad.ir, what, layer };
   for (const g of got) {
     const ev = evaluateDiagram(g.ir);
     if (!ev.tensor) return { ir: { isValid: true, diagnostics: [], evaluated: { tensor: null, symbolic: ev.symbolic, reason: ev.reason } }, what, layer };
     layer.parts.push({ index: g.index, tensor: ev.tensor, kinds: g.ir.doubled && g.ir.boundaryKinds ? g.ir.boundaryKinds : null,
-      identities: g.layer.through.length });
+      identities: g.identities, name: g.name, caption: g.caption });
   }
   let T = layer.parts[0].tensor;
-  for (const p of layer.parts.slice(1)) {
+  for (let i = 1; i < layer.parts.length; i++) {
+    const p = layer.parts[i];
     if (p.tensor.cols !== T.rows) {
       return { ir: { isValid: true, diagnostics: [], evaluated: { tensor: null, symbolic: false,
-        reason: `Layer ${p.index + 1}’s inputs don’t match layer ${p.index}’s outputs, so they don’t multiply` } }, what, layer };
+        reason: `${got[i].caption || `Layer ${p.index + 1}`}’s inputs don’t match the outputs of the one before, so they don’t multiply` } }, what, layer };
     }
     T = Tensor.mul(p.tensor, T);
   }

@@ -189,18 +189,20 @@ function gatesMatch(doc, spec) {
  */
 const GATE_NAME = { ctrl: 'a control', actrl: 'an anti-control', swap: 'a swap', measure: 'a measurement' };
 function circuitRule(doc, c) {
+  // an identity (a placeholder) is no gate: leave it out
+  const cols = doc.kind === 'circuit' ? doc.columns.map(col => col.map(x => (x && x.gate === 'id' ? null : x))) : [];
   if (doc.kind !== 'circuit' || !(c.only || c.maxGates || c.adjacent || c.maxControls != null || c.maxToffolis != null || c.controlledGates || c.maxT != null)) return null;
-  const cells = doc.columns.flatMap(col => col.map((cell, q) => cell && { ...cell, q })).filter(Boolean);
+  const cells = cols.flatMap(col => col.map((cell, q) => cell && { ...cell, q })).filter(Boolean);
   if (c.only) {
     const bad = cells.find(x => !c.only.includes(x.gate));
     if (bad) return `it uses ${GATE_NAME[bad.gate] || `a ${bad.gate} gate`}, which this exercise does not allow`;
   }
   if (c.maxGates) {
-    const n = doc.columns.reduce((k, col) => k + col.filter(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl').length - (col.filter(x => x && x.gate === 'swap').length === 2 ? 1 : 0), 0);
+    const n = cols.reduce((k, col) => k + col.filter(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl').length - (col.filter(x => x && x.gate === 'swap').length === 2 ? 1 : 0), 0);
     if (n > c.maxGates) return `it has ${n} gates, and this can be done with ${c.maxGates}`;
   }
   if (c.controlledGates) {
-    for (const [t, col] of doc.columns.entries()) {
+    for (const [t, col] of cols.entries()) {
       if (!col.some(x => x && (x.gate === 'ctrl' || x.gate === 'actrl'))) continue;
       const bad = col.find(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl' && !c.controlledGates.includes(x.gate));
       if (bad) return `step ${t + 1} has a controlled ${bad.gate}, and only a controlled ${c.controlledGates.join(' or ')} is allowed`;
@@ -208,7 +210,7 @@ function circuitRule(doc, c) {
   }
   if (c.maxControls != null || c.maxToffolis != null) {
     let toffolis = 0;
-    for (const [t, col] of doc.columns.entries()) {
+    for (const [t, col] of cols.entries()) {
       const k = col.filter(x => x && (x.gate === 'ctrl' || x.gate === 'actrl')).length;
       if (c.maxControls != null && k > c.maxControls) return `step ${t + 1} has ${k} controls, and at most ${c.maxControls} are allowed`;
       if (k >= 2) toffolis += Math.max(1, col.filter(x => x && x.gate !== 'ctrl' && x.gate !== 'actrl').length - (col.filter(x => x && x.gate === 'swap').length === 2 ? 1 : 0));
@@ -221,7 +223,7 @@ function circuitRule(doc, c) {
     if (t > c.maxT) return `it has ${t} T gate${t === 1 ? '' : 's'}, and this can be done with ${c.maxT}`;
   }
   if (c.adjacent) {
-    for (const [t, col] of doc.columns.entries()) {
+    for (const [t, col] of cols.entries()) {
       // a step with no control and no swap is one-qubit gates side by side: each on its own wire, nothing to join
       if (!col.some(x => x && (x.gate === 'ctrl' || x.gate === 'actrl' || x.gate === 'swap'))) continue;
       const qs = col.map((x, q) => (x ? q : -1)).filter(q => q >= 0);

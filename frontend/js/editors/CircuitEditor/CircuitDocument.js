@@ -8,7 +8,8 @@
  *   outputs[q] 'open' | '0' | '1' | '+' | '-' | 'discard'   (fixed = post-selected effect; ⏚)
  *   columns[t][q]  Cell | null,  Cell = { gate, param? }
  *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP','RY')
- *              or 'ctrl' (•), 'actrl' (∘), 'swap' (×), 'measure' (after it the wire is classical)
+ *              or 'ctrl' (•), 'actrl' (∘), 'swap' (×), 'measure' (after it the wire is classical),
+ *              'id' (the identity: a placeholder that does nothing)
  *       param: phase string for 'P' / 'XP', e.g. "π/8" or a symbol "α"; the angle for 'RY' (also radians, "0.927")
  *
  *   bookmarks  step boundaries [0 … columns.length] marked π_n: the state after
@@ -24,6 +25,13 @@
  *                  each of its gates (controlGroup)
  *                · any other cell runs alongside it (placeBesideGroup)
  *
+ *   registers  [{ id, q0, q1, label }]: adjacent wires q0…q1 named as one register,
+ *              drawn as a labeled box round them (its readout: the probability of each
+ *              value). Registers do not overlap. Only the drawing and the readout.
+ *   slices     [{ id, start, end, label }]: consecutive steps start…end highlighted
+ *              as one layer; selecting one shows its matrix, step by step, in the
+ *              Numbers Editor. A slice keeps its steps as steps come and go.
+ *
  * Same document interface as DiagramDocument: onChange/offChange, undo/redo,
  * toIR(), generateDirac(). All edits go through methods that record an undo
  * step and notify listeners. Empty columns are removed automatically.
@@ -31,7 +39,7 @@
 import circuitToIR from '../../core/CircuitToIR.js';
 import circuitToDirac from '../../core/CircuitToDirac.js';
 import diagramToIR from '../../core/DiagramToIR.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, isMixedCircuit } from '../../core/CircuitGates.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, isMixedCircuit } from '../../core/CircuitGates.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import irToDiagram from './IRToDiagram.js';
 import { processToDirac } from '../../core/ProcessDirac.js';
@@ -40,7 +48,7 @@ let _circId = 0;
 const STATES = ['open', '0', '1', '+', '-', '+i', '-i', 'T'];
 const OUTPUTS = ['open', '0', '1', '+', '-', 'discard'];
 /** Every gate id a cell can hold (gates, controls, swap, measure). */
-export const CELL_IDS = new Set([...Object.keys(GATES), CONTROL, ANTI_CONTROL, SWAP, MEASURE]);
+export const CELL_IDS = new Set([...Object.keys(GATES), CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY]);
 export const MAX_QUBITS = 8;
 
 /**
@@ -86,6 +94,8 @@ export default class CircuitDocument {
     this.bookmarks = [];
     this.shownBookmark = null;
     this.groups = [];
+    this.registers = [];
+    this.slices = [];
     this.tensorOrder = 'big-endian';   // see IR.TENSOR_ORDERS
     this.controlStyle = 'box';         // how its diagram draws gates with several controls: 'box' or 'hbox' (PQS §10.2)
     this._undoStack = [];
@@ -142,6 +152,19 @@ export default class CircuitDocument {
       outputs: Array(this.nQubits).fill('open'), bookmarks: [], shownBookmark: null, groups: [] });
     _circId--;
     c.id = `${this.id}-at-${n}`;
+    return c;
+  }
+
+  /**
+   * Steps start…end as a circuit of their own on every wire, each end open (a throwaway,
+   * like stateAt): a slice's matrix.
+   */
+  stepsCircuit(start, end) {
+    const j = this.toJSON();
+    const c = CircuitDocument.fromJSON({ ...j, columns: j.columns.slice(start, end + 1), inputs: Array(this.nQubits).fill('open'),
+      outputs: Array(this.nQubits).fill('open'), bookmarks: [], shownBookmark: null, groups: [], registers: [], slices: [] });
+    _circId--;
+    c.id = `${this.id}-steps-${start}-${end}`;
     return c;
   }
 
@@ -502,6 +525,8 @@ export default class CircuitDocument {
       this.outputs.splice(q, 0, 'open');
       for (const col of this.columns) col.splice(q, 0, null);
       for (const g of this.groups) { if (g.q0 >= q) g.q0++; if (g.q1 >= q) g.q1++; }
+      // a wire added inside a register joins it
+      this.registers = this.registers.map(r => ({ ...r, q0: r.q0 >= q ? r.q0 + 1 : r.q0, q1: r.q1 >= q ? r.q1 + 1 : r.q1 }));
     });
   }
 
@@ -513,8 +538,50 @@ export default class CircuitDocument {
       this.outputs.splice(q, 1);
       for (const col of this.columns) col.splice(q, 1);
       for (const g of this.groups) { if (g.q0 > q) g.q0--; if (g.q1 >= q) g.q1--; }
+      this.registers = this.registers.map(r => ({ ...r, q0: r.q0 > q ? r.q0 - 1 : r.q0, q1: r.q1 >= q ? r.q1 - 1 : r.q1 }));
     });
   }
+
+  /* ---- Registers ---- */
+
+  /** Name wires q0…q1 as a register (they must not be in another one). @returns the register */
+  addRegister(q0, q1, label) {
+    [q0, q1] = [Math.min(q0, q1), Math.max(q0, q1)];
+    this._checkQubit(q0); this._checkQubit(q1);
+    if (this.registers.some(r => r.q0 <= q1 && q0 <= r.q1)) throw new Error('Those wires are already in a register: remove it first');
+    const used = new Set(this.registers.map(r => r.label));
+    const name = label || 'abcdefghijklmnopqrstuvwxyz'.split('').find(c => !used.has(c)) || `r${this.registers.length + 1}`;
+    const r = { id: `reg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, q0, q1, label: name };
+    this._edit(() => { this.registers = [...this.registers, r].sort((a, b) => a.q0 - b.q0); });
+    return r;
+  }
+  register(id) { return this.registers.find(r => r.id === id) || null; }
+  registerOf(q) { return this.registers.find(r => r.q0 <= q && q <= r.q1) || null; }
+  renameRegister(id, label) { if (this.register(id) && label) this._edit(() => { this.registers = this.registers.map(r => (r.id === id ? { ...r, label } : r)); }); }
+  removeRegister(id) { if (this.register(id)) this._edit(() => { this.registers = this.registers.filter(r => r.id !== id); }); }
+
+  /* ---- Slices (highlighted layers of steps) ---- */
+
+  /** Highlight steps start…end as a slice. @returns the slice */
+  addSlice(start, end = start, label) {
+    [start, end] = [Math.min(start, end), Math.max(start, end)];
+    if (start < 0 || end >= this.columns.length) throw new Error('A slice covers steps of the circuit');
+    const used = new Set(this.slices.map(x => x.label));
+    let k = 1; while (used.has(`L${k}`)) k++;
+    const x = { id: `slice-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, start, end, label: label || `L${k}` };
+    this._edit(() => { this.slices = [...this.slices, x].sort((a, b) => a.start - b.start); });
+    return x;
+  }
+  slice(id) { return this.slices.find(x => x.id === id) || null; }
+  /** Move or resize a slice to steps start…end. */
+  setSliceSteps(id, start, end) {
+    [start, end] = [Math.max(0, Math.min(start, end)), Math.min(this.columns.length - 1, Math.max(start, end))];
+    const x = this.slice(id);
+    if (!x || (x.start === start && x.end === end)) return;
+    this._edit(() => { this.slices = this.slices.map(y => (y.id === id ? { ...y, start, end } : y)).sort((a, b) => a.start - b.start); });
+  }
+  renameSlice(id, label) { if (this.slice(id) && label) this._edit(() => { this.slices = this.slices.map(x => (x.id === id ? { ...x, label } : x)); }); }
+  removeSlice(id) { if (this.slice(id)) this._edit(() => { this.slices = this.slices.filter(x => x.id !== id); }); }
 
   setInput(q, state) { this._checkState(state); this._checkQubit(q); this._edit(() => { this.inputs[q] = state; }); }
   setOutput(q, state) {
@@ -644,7 +711,9 @@ export default class CircuitDocument {
   toJSON() {
     return { name: this.name, nQubits: this.nQubits, tensorOrder: this.tensorOrder, ...(this.controlStyle === 'hbox' ? { controlStyle: 'hbox' } : {}), inputs: [...this.inputs],
       outputs: [...this.outputs], columns: this.columns.map(c => c.map(x => (x ? { ...x } : null))),
-      bookmarks: [...this.bookmarks], shownBookmark: this.shownBookmark, groups: this.groups.map(g => ({ ...g })) };
+      bookmarks: [...this.bookmarks], shownBookmark: this.shownBookmark, groups: this.groups.map(g => ({ ...g })),
+      ...(this.registers.length ? { registers: this.registers.map(r => ({ ...r })) } : {}),
+      ...(this.slices.length ? { slices: this.slices.map(x => ({ ...x })) } : {}) };
   }
   _restore(data) {
     this.name = data.name; this.nQubits = data.nQubits;
@@ -664,6 +733,10 @@ export default class CircuitDocument {
       }
       return r;
     });
+    this.registers = (data.registers || []).filter(r => r && Number.isInteger(r.q0) && Number.isInteger(r.q1)
+      && r.q0 >= 0 && r.q0 <= r.q1 && r.q1 < this.nQubits).map(r => ({ ...r, label: String(r.label || '') }));
+    this.slices = (data.slices || []).filter(x => x && Number.isInteger(x.start) && Number.isInteger(x.end)
+      && x.start >= 0 && x.start <= x.end && x.end < this.columns.length).map(x => ({ ...x, label: String(x.label || '') }));
   }
   pushUndo() {
     this._undoStack.push(JSON.stringify(this.toJSON()));
@@ -698,6 +771,7 @@ export default class CircuitDocument {
     const cols0 = this.columns;
     const groups0 = this.groups;
     const spans = groups0.map(g => cols0.slice(g.start, g.end + 1));
+    const slices0 = this.slices, sliceSpans = slices0.map(x => cols0.slice(x.start, x.end + 1));
     fn();
     const kept = this.bookmarks;                       // fn may have set bookmarks itself
     // Drop empty steps (except one just inserted on purpose)
@@ -730,6 +804,14 @@ export default class CircuitDocument {
     // a group with nothing left on its own qubits is gone (what was beside it stays)
     this.groups = this.groups.filter(g => g.q1 >= g.q0 && g.q0 >= 0 && g.q1 < this.nQubits
       && this.columns.slice(g.start, g.end + 1).some(col => col.some((c, q) => c && q >= g.q0 && q <= g.q1)));
+    // a slice keeps its steps too
+    if (this.slices === slices0) {
+      this.slices = slices0.map((x, i) => {
+        const idx = sliceSpans[i].map(c => this.columns.indexOf(c)).filter(k => k >= 0);
+        return idx.length ? { ...x, start: Math.min(...idx), end: Math.max(...idx) } : null;
+      }).filter(Boolean);
+    } else this.slices = this.slices.filter(x => x.start <= x.end && x.end < this.columns.length);
+    this.registers = this.registers.filter(r => r.q0 <= r.q1 && r.q0 >= 0 && r.q1 < this.nQubits);
     this._notify();
   }
   _checkQubit(q) {
@@ -779,7 +861,7 @@ function pickCells(doc, cells) {
     const col = doc.columns[t];
     const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
     if (!linked) continue;
-    col.forEach((c, q) => { if (c && c.gate !== MEASURE && !qs.has(q)) { qs.add(q); grew = true; } });
+    col.forEach((c, q) => { if (c && c.gate !== MEASURE && c.gate !== IDENTITY && !qs.has(q)) { qs.add(q); grew = true; } });
   }
   return { pick, grew };
 }

@@ -13,7 +13,7 @@
 import { withInk, LIGHT_INK, DARK_INK } from '../editors/DiagramEditor/Ink.js';
 import { drawSigma } from '../editors/DiagramEditor/DiagramCanvas.js';
 import { orient } from '../core/FlowDirection.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, wireKinds } from '../core/CircuitGates.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds } from '../core/CircuitGates.js';
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../core/NiceNumbers.js';
 import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
@@ -123,12 +123,13 @@ export function proofSource(proof, orientation, owner) {
 /* ------------------------------------------------------------------ */
 
 // gate colors follow the palette (core/Palette.js), read when a picture is drawn
-const familyColour = f => { const p = palette(); return { h: p.h, x: p.x, z: p.z, y: '#7a6aa8' }[f]; };
+const familyColour = f => { const p = palette(); return { h: p.h, x: p.x, z: p.z, y: '#7a6aa8', id: '#6b6b6b' }[f]; };
 const gateFamily = cell => {
   const g = GATES[cell.gate];
+  if (cell.gate === IDENTITY) return 'id';
   return cell.gate === 'H' ? 'h' : g && g.zx && g.zx.spider === 'x' ? 'x' : g && g.zx && g.zx.spider === 'z' ? 'z' : 'y';
 };
-const gateText = cell => { const g = GATES[cell.gate]; return g ? (g.param ? g.label.replace('θ', cell.param || 'θ') : g.label) : cell.gate; };
+const gateText = cell => { if (cell.gate === IDENTITY) return 'I'; const g = GATES[cell.gate]; return g ? (g.param ? g.label.replace('θ', cell.param || 'θ') : g.label) : cell.gate; };
 const STATE_TEXT = { 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩', '+i': '|+i⟩', '-i': '|−i⟩', T: '|T⟩' };
 const EFFECT_TEXT = { 0: '⟨0|', 1: '⟨1|', '+': '⟨+|', '-': '⟨−|', discard: '⏚' };
 
@@ -206,7 +207,7 @@ function drawCircuit(ctx, editor, theme, G) {
   }
   // links between a step's controls / swaps and its gates
   doc.columns.forEach((col, t) => {
-    const qs = col.map((c, q) => (c && c.gate !== MEASURE ? q : -1)).filter(q => q >= 0);
+    const qs = col.map((c, q) => (c && c.gate !== MEASURE && c.gate !== IDENTITY ? q : -1)).filter(q => q >= 0);
     const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
     if (!linked || qs.length < 2 || G.hidden(t)) return;
     const x = G.colX(t), y0 = G.wireY(Math.min(...qs), t), y1 = G.wireY(Math.max(...qs), t);
@@ -302,7 +303,7 @@ export function quantikz(doc, width, breaks = []) {
       t = g.end + 1; continue;
     }
     const col = doc.columns[t];
-    const parts = col.map((c, q) => (c && c.gate !== MEASURE ? q : -1)).filter(q => q >= 0);
+    const parts = col.map((c, q) => (c && c.gate !== MEASURE && c.gate !== IDENTITY ? q : -1)).filter(q => q >= 0);
     const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
     const cells = [], measured = [];
     col.forEach((c, q) => {

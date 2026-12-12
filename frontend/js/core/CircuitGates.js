@@ -69,6 +69,8 @@ export const GATES = {
 
 /** Non-gate cells. */
 export const CONTROL = 'ctrl', ANTI_CONTROL = 'actrl', SWAP = 'swap', MEASURE = 'measure';
+/** The identity: a placeholder on a wire that does nothing (it holds a step, or a place, open). */
+export const IDENTITY = 'id';
 
 /** Does the circuit measure or discard anything (so it is a quantum process, drawn doubled)? */
 export function isMixedCircuit(circ) {
@@ -140,6 +142,7 @@ export function analyzeColumn(col) {
     else if (cell.gate === ANTI_CONTROL) controls.push({ q, anti: true });
     else if (cell.gate === SWAP) swapQs.push(q);
     else if (cell.gate === MEASURE) measures.push(q);
+    else if (cell.gate === IDENTITY) return;      // the identity: nothing happens there
     else if (GATES[cell.gate]) targets.push({ q, cell });
     else diagnostics.push(`Unknown gate "${cell.gate}" on qubit ${q}`);
   });
@@ -306,4 +309,52 @@ export function circuitChannel(circ) {
     }
   }
   return M;
+}
+
+/**
+ * What comes out of a circuit, before its outputs: the density operator of the
+ * state its steps make from its inputs (measurements dephase their wire), qubit 0
+ * the most significant bit. For the readouts at the ends of the wires.
+ * @returns {{ rho: Tensor }|{ open: number[] }|null} open: the open inputs (then it is a map, not
+ *   a state); null if a gate is symbolic
+ */
+export function outputDensity(circ) {
+  const n = circ.nQubits, N = 1 << n;
+  const open = [];
+  for (let q = 0; q < n; q++) if ((circ.inputs[q] || 'open') === 'open') open.push(q);
+  if (open.length) return { open };
+  const all = Array.from({ length: n }, (_, q) => q);
+  const bitOf = (x, q) => (x >> (n - 1 - q)) & 1;
+  let X = null;
+  for (const q of all) { const k = BASIS_KET[circ.inputs[q]], f = Tensor.mul(k, Tensor.dagger(k)); X = X ? Tensor.kron(X, f) : f; }
+  if (!X) return { rho: Tensor.identity(1) };
+  for (const col of circ.columns) {
+    const a = analyzeColumn(col);
+    if (a.targets.length || a.swaps.length) {
+      const U = columnOperator(col.map(c => (c && c.gate === MEASURE ? null : c)), all);
+      if (!U) return null;
+      X = Tensor.mul(U, Tensor.mul(X, Tensor.dagger(U)));
+    }
+    for (const m of a.measures) {
+      const Y = Tensor.zeros(N, N);
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (bitOf(r, m) === bitOf(c, m)) Y.set(r, c, X.get(r, c));
+      X = Y;
+    }
+  }
+  return { rho: X };
+}
+
+/**
+ * The probability of each value of some wires, from a density operator on n qubits
+ * (qubit 0 the most significant bit): wires[0] is the most significant bit of the value.
+ * @returns {number[]} 2^wires.length probabilities
+ */
+export function wireDistribution(rho, n, wires) {
+  const p = Array(1 << wires.length).fill(0);
+  for (let i = 0; i < rho.rows; i++) {
+    let v = 0;
+    for (const q of wires) v = (v << 1) | ((i >> (n - 1 - q)) & 1);
+    p[v] += rho.get(i, i)[0];
+  }
+  return p;
 }
