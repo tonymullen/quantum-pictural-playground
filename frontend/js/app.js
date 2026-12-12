@@ -23,6 +23,7 @@ import Optimiser from './editors/Optimiser/Optimiser.js';
 import StabiliserView from './editors/StabiliserView/StabiliserView.js';
 import PatternEditor from './editors/PatternEditor/PatternEditor.js';
 import CodeEditor from './editors/CodeEditor/CodeEditor.js';
+import Scratchpad from './editors/Scratchpad/Scratchpad.js';
 import ExportEditor from './editors/ExportEditor/ExportEditor.js';
 import RuleReference from './editors/RuleReference/RuleReference.js';
 import SumEditor from './editors/SumEditor/SumEditor.js';
@@ -51,6 +52,7 @@ EditorRegistry.register(Optimiser);
 EditorRegistry.register(StabiliserView);
 EditorRegistry.register(PatternEditor);
 EditorRegistry.register(CodeEditor);
+EditorRegistry.register(Scratchpad);
 EditorRegistry.register(ExportEditor);
 EditorRegistry.register(RuleReference);
 EditorRegistry.register(SumEditor);
@@ -232,6 +234,8 @@ window.addEventListener('qpp:show-classes', showClasses);   // e.g. “Back to t
 // ---- Account: Log in / who is signed in / Log out ----
 const login = () => openLoginDialog(Account);
 window.addEventListener('qpp:login', login);
+// a panel whose state lives in the layout (the Scratchpad) says it changed: the workbook has unsaved changes
+window.addEventListener('qpp:panel-changed', () => Session.markDirty());
 function renderAccount() {
   accountEl.innerHTML = '';
   classesBtn.hidden = !Account.reachable;

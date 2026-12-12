@@ -6,13 +6,16 @@
  *   sum     := tensor (('+' | '-') tensor)*
  *   tensor  := product ('\otimes' product)*
  *   product := postfix (['\cdot'] postfix | '/' postfix)*       (juxtaposition = composition)
- *   postfix := atom ('^\dagger' | '^{\dagger}' | '^{\otimes N}')*
+ *   postfix := atom ('^\dagger' | '^{\dagger}' | '^{\otimes N}' | '^T' | '^*' | '^{-1}' | '^{n}')*
  *   atom    := '(' sum ')' | '\left(' sum '\right)' | ket | bra | braket
  *            | \ket{…} | \bra{…} | \braket{a|b}
  *            | \frac{sum}{sum} | \sqrt{sum} | e^{sum} | number | i | \pi
  *            | \sum_{i,j} tensor        (a sum over the basis: |i⟩, ⟨i| take 0 and 1)
  *            | \hat{sum} | \widehat{sum}   (PQP's doubling: f̂ = f̄ ⊗ f, wire by wire)
- *            | \mathrm{tr} postfix     (trace)
+ *            | \mathrm{tr} postfix     (trace)        | \det postfix
+ *            | \begin{pmatrix} a & b \\ c & d \end{pmatrix}   (also bmatrix, matrix)
+ *            | [A, B]   (commutator)  | \{A, B\}   (anticommutator)
+ *            | \cos x, \sin x, \tan x, \ln x, \log x   (of a number)
  *            | '-' atom | named symbol | letter | \text{…} | \operatorname{…} | …
  *
  * So `|0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ X` reads as (|0⟩⟨0|)⊗I + (|1⟩⟨1|)⊗X, and
@@ -32,6 +35,9 @@
  *   { type:'operator', name }
  *   { type:'map', variable, body }      { type:'indexsum', indices:[], body }
  *   { type:'double', operand }          { type:'trace', operand }
+ *   { type:'matrix', rows:[[node]] }    { type:'power', operand, n }   (n = −1: the inverse)
+ *   { type:'det', operand }             { type:'func', name, operand }   (cos, sin, tan, ln)
+ *   { type:'commutator', a, b, anti }
  */
 
 export class ParseError {
@@ -130,6 +136,9 @@ class Parser {
       const m = this.src.slice(this.pos).match(/^\s*\^\{\s*\\otimes\s*(\d+)\s*\}/);
       if (m) { this.pos += m[0].length; node = { type: 'tensorpow', operand: node, n: parseInt(m[1], 10) }; continue; }
       if (this.tryEat('^{T}') || this.tryEat('^T')) { node = { type: 'transpose', operand: node }; continue; }
+      if (this.tryEat('^{*}') || this.tryEat('^*')) { node = { type: 'conjugate', operand: node }; continue; }
+      const pw = this.src.slice(this.pos).match(/^\s*\^\s*(?:\{\s*(-?\d+)\s*\}|(\d))/);
+      if (pw) { this.pos += pw[0].length; node = { type: 'power', operand: node, n: parseInt(pw[1] ?? pw[2], 10) }; continue; }
       if (this.at('^')) throw new ParseError(`Unsupported superscript at position ${this.pos}`, this.pos);
       return node;
     }
@@ -139,6 +148,20 @@ class Parser {
     this.skipWS();
     if (this.pos >= this.src.length) throw new ParseError('Unexpected end of expression', this.pos);
     if (this.tryEat('(')) { const e = this.parseExpr(); this.eat(')'); return e; }
+    if (this.tryEat('[')) {                                                      // [A, B] = AB − BA
+      const a = this.parseExpr(); this.eat(','); const b = this.parseExpr(); this.eat(']');
+      return { type: 'commutator', a, b, anti: false };
+    }
+    if (this.src.startsWith('\\{', this.pos)) {                                 // \{A, B\} = AB + BA
+      this.pos += 2; const a = this.parseExpr(); this.eat(','); const b = this.parseExpr(); this.skipWS();
+      if (!this.src.startsWith('\\}', this.pos)) throw new ParseError(`Missing \\} at position ${this.pos}`, this.pos);
+      this.pos += 2;
+      return { type: 'commutator', a, b, anti: true };
+    }
+    if (this.atCmd('\\begin')) return this.parseMatrix();
+    if (this.atCmd('\\det')) { this.eat('\\det'); return { type: 'det', operand: this.parsePostfix() }; }
+    for (const fn of ['cos', 'sin', 'tan', 'ln', 'log'])
+      if (this.atCmd('\\' + fn)) { this.eat('\\' + fn); return { type: 'func', name: fn, operand: this.parsePostfix() }; }
     if (this.atCmd('\\left')) {
       this.eat('\\left'); this.eat('('); const e = this.parseExpr();
       this.eat('\\right'); this.eat(')'); return e;
@@ -192,6 +215,30 @@ class Parser {
     const ch = this.peek();
     if (this._isAlpha(ch)) { this.advance(); return { type: 'operator', name: ch }; }
     throw new ParseError(`Unexpected '${ch}' at position ${this.pos}`, this.pos);
+  }
+
+  /** \begin{pmatrix} … \end{pmatrix} (or bmatrix, matrix): rows split by \\, cells by &, each cell an expression. */
+  parseMatrix() {
+    const start = this.pos;
+    this.eat('\\begin');
+    const env = this._braced().trim();
+    if (!/^[pbvB]?matrix$/.test(env)) throw new ParseError(`Unsupported environment ${env} at position ${start}`, start);
+    const end = `\\end{${env}}`, k = this.src.indexOf(end, this.pos);
+    if (k < 0) throw new ParseError(`Missing ${end}`, start);
+    const body = this.src.slice(this.pos, k);
+    this.pos = k + end.length;
+    const split = (text, sep) => {                 // split at top level (not inside braces)
+      const out = []; let depth = 0, cur = '';
+      for (let i = 0; i < text.length; i++) {
+        if (text[i] === '{') depth++; else if (text[i] === '}') depth--;
+        if (depth === 0 && text.startsWith(sep, i)) { out.push(cur); cur = ''; i += sep.length - 1; continue; }
+        cur += text[i];
+      }
+      out.push(cur); return out;
+    };
+    const rows = split(body, '\\\\').map(r => r.trim()).filter(r => r.length).map(r => split(r, '&').map(c => parseDirac(c.trim() || '0')));
+    if (!rows.length || rows.some(r => r.length !== rows[0].length)) throw new ParseError('Every row of a matrix needs the same number of entries', start);
+    return { type: 'matrix', rows };
   }
 
   parseKet() {
@@ -276,7 +323,8 @@ class Parser {
     this.skipWS();
     if (this.pos >= this.src.length) return false;
     const ch = this.src[this.pos];
-    if ('+-)}/^'.includes(ch)) return false;
+    if ('+-)}/^,]&'.includes(ch)) return false;
+    if (this.src.startsWith('\\}', this.pos)) return false;
     for (const stop of ['\\otimes', '\\right', '\\rangle', '\\cdot', '\\times', '\\mapsto'])
       if (this.atCmd(stop)) return false;
     return true;

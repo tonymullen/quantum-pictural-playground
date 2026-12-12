@@ -1,0 +1,42 @@
+/* Scratchpad (js/editors/Scratchpad/Scratchpad.js) */
+.scratch { display: flex; flex-direction: column; height: 100%; background: var(--bg-primary); color: var(--text-primary); }
+.scratch-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid var(--border-color); background: var(--bg-secondary); }
+.scratch-btn { background: transparent; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 2px 8px; font-size: 12px; cursor: pointer; }
+.scratch-btn:hover { border-color: var(--accent-dim); }
+.scratch-btn.on { background: rgba(79, 193, 255, 0.15); border-color: var(--accent); color: var(--accent); }
+.scratch-calc { border-color: var(--accent-dim); color: var(--accent); }
+.scratch-sep { width: 1px; height: 18px; background: var(--border-color); margin: 0 4px; }
+.scratch-swatches { display: inline-flex; gap: 3px; }
+.scratch-swatch { width: 16px; height: 16px; padding: 0; border-radius: 50%; }
+.scratch-swatch.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.scratch-ops { max-width: 220px; }
+.scratch-scroll { flex: 1; overflow: auto; }
+.scratch-page { position: relative; padding: 8px 12px 0 0; }
+.scratch-page.inking { touch-action: none; cursor: crosshair; }
+.scratch-page.erasing { cursor: cell; }
+.scratch-page.inking .scratch-line { pointer-events: none; }
+.scratch-ink { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.scratch-line { display: flex; align-items: flex-start; gap: 8px; min-height: 30px; padding: 2px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.04); }
+.scratch-gutter { width: 28px; flex: none; text-align: right; font: 11px var(--font-mono, monospace); color: var(--text-secondary); padding-top: 6px; user-select: none; }
+.scratch-body { flex: 1; min-width: 0; }
+.scratch-view { padding: 4px 2px; min-height: 22px; cursor: text; overflow-x: auto; }
+.scratch-line.text .scratch-view { color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+.scratch-input { display: none; width: 100%; box-sizing: border-box; resize: none; overflow: hidden; background: var(--bg-tertiary); color: var(--text-bright);
+  border: 1px solid var(--accent-dim); border-radius: 3px; padding: 4px 6px; font: 13px var(--font-mono, monospace); }
+.scratch-line.text .scratch-input { font: 13px var(--font-sans, sans-serif); }
+.scratch-preview { display: none; padding: 4px 2px; color: var(--text-bright); overflow-x: auto; }
+.scratch-line.editing .scratch-view { display: none; }
+.scratch-line.editing .scratch-input, .scratch-line.editing .scratch-preview { display: block; }
+.scratch-verdict { width: 22px; flex: none; text-align: center; font-weight: 700; padding-top: 5px; cursor: help; }
+.scratch-verdict.true { color: #8fcf74; }
+.scratch-verdict.false { color: #e07070; }
+.scratch-verdict.up-to { color: #e0b040; }
+.scratch-verdict.unknown { color: var(--text-secondary); }
+.scratch-dim { color: var(--text-secondary); font-style: italic; }
+.scratch-status { padding: 4px 10px; border-top: 1px solid var(--border-color); font-size: 12px; min-height: 1.4em; color: var(--text-secondary); }
+.scratch-status.ok { color: #8fcf74; }
+.scratch-status.bad { color: #e07070; }
+.scratch-help { max-height: 45%; overflow: auto; padding: 6px 12px; border-top: 1px solid var(--border-color); background: var(--bg-secondary); font-size: 12px; }
+.scratch-help-title { font-weight: 600; margin-bottom: 4px; }
+.scratch-help td { padding: 3px 10px 3px 0; vertical-align: middle; }
+.scratch-btn:disabled { opacity: 0.4; cursor: default; }
