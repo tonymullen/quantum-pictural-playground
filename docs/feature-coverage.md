@@ -52,7 +52,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | Named proof rules (Rule Reference) | **Rule: Z(π) on an H-box** (`rule-hbox-pi`): PQS (10.34b) |  |
 | Named proof rules (Rule Reference) | **Rule: matrix algebra** (`rule-matrix`):  |  |
 | Numbers Editor | **Numbers of a selection** (`numbers-follows-selection`): The selected gates, nodes, wires’ past, or the shown bookmark |  |
-| Scratchpad | **Scratchpad** (`scratchpad-editor`): A notepad of LaTeX math lines and text notes, with ink from a stylus, mouse or finger (kept as notes) |  |
+| Scratchpad | **Scratchpad** (`scratchpad-editor`): A notepad of LaTeX math lines and text notes, with ink from a stylus, mouse or finger in Pen mode (kept as notes) |  |
 | Scratchpad | **Calculate (⌘↵)** (`scratchpad-calculate`): Work out the selected math, or the line: kets, bras, ⊗, †, gates, matrices, e^{…} of a matrix |  |
 | Scratchpad | **Definitions with :=** (`scratchpad-define`): A := …, |ψ⟩ := …, θ := … give names values for the lines below |  |
 | Scratchpad | **Check an equation** (`scratchpad-equations`): a = b: true, true up to a factor, or true for every value of θ (checked at random values) |  |

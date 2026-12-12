@@ -83,7 +83,8 @@ export default class NumbersView {
     this._onSelection = e => {
       if (!this.doc || e.detail.docId !== this.doc.id) return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [], cells = e.detail.cells || [];
-      this.selection = nodeIds.length || wireIds.length || cells.length ? { nodeIds, wireIds, cells } : null;
+      const layers = Array.isArray(e.detail.layers) ? e.detail.layers : null;
+      this.selection = nodeIds.length || wireIds.length || cells.length || layers ? { nodeIds, wireIds, cells, layers } : null;
       this.whole = false;                  // a new selection is shown
       this._scheduleRender();
     };
@@ -141,6 +142,55 @@ export default class NumbersView {
     if (parts.length) this._note(parts.map(p => p[0].toUpperCase() + p.slice(1)).join('. ') + '.');
   }
 
+  /** A note on a layer of the ∘/⊗ view: what its identities are, and how the layers make the whole. */
+  _layerNote(l) {
+    const parts = [];
+    if (l.to !== undefined) {
+      if (l.identities) parts.push('the wires passing through each layer are part of it as identities (marked 1), so each layer’s inputs match the outputs of the one below, and the layers multiply');
+    } else if (l.identities) parts.push(`The wire${l.identities === 1 ? '' : 's'} passing through this layer ${l.identities === 1 ? 'is' : 'are'} part of it as ${l.identities === 1 ? 'an identity' : 'identities'} (marked 1), so its legs, read left to right, match the layers below and above`);
+    if (l.count > 1) parts.push(`the whole diagram is layer ${l.count} ∘ ${l.count > 2 ? '… ∘ ' : ''}layer 1 (and any scalars), where wires that cross between layers are swaps`);
+    if (parts.length) this._note(parts.map(p => p[0].toUpperCase() + p.slice(1)).join('. ') + '.');
+  }
+
+  /**
+   * Adjacent layers, multiplied out: L_n · … · L_1 = M, each layer's matrix
+   * written out (or as a color map) side by side. The first layer acts first,
+   * so it is on the right.
+   */
+  _layersProduct(l, T) {
+    const parts = l.parts.slice().reverse();
+    const names = parts.map(p => `L${sub(p.index + 1)}`);
+    this._section('As a product of its layers', `${names.join(' · ')} = M — the first layer acts first, so it is on the right`);
+    const row = document.createElement('div'); row.className = 'numbers-product';
+    const labelsFor = (M, kinds) => kinds
+      ? [pairLabels(kinds.out), pairLabels(kinds.in).map(bra)]
+      : [basisLabels(Math.round(Math.log2(M.rows))), basisLabels(Math.round(Math.log2(M.cols))).map(bra)];
+    const term = (caption, title, M, kinds) => {
+      const col = document.createElement('div'); col.className = 'numbers-product-term';
+      const cap = document.createElement('div'); cap.className = 'numbers-product-cap'; cap.textContent = caption; cap.title = title;
+      col.appendChild(cap);
+      const [rl, cl] = labelsFor(M, kinds);
+      const before = this.bodyEl.childNodes.length;
+      const tooBig = M.cols > MAX_NUM_COLS || M.rows > MAX_NUM_ROWS;
+      if (this.matrixView === 'numbers' && !tooBig) this._numbers(M, rl, cl); else this._heatmap(M, rl, cl);
+      col.append(...[...this.bodyEl.childNodes].slice(before));
+      const dims = document.createElement('div'); dims.className = 'numbers-dim'; dims.textContent = `${M.rows} × ${M.cols}`;
+      col.appendChild(dims);
+      row.appendChild(col);
+    };
+    const op = text => { const o = document.createElement('div'); o.className = 'numbers-product-op'; o.textContent = text; row.appendChild(o); };
+    parts.forEach((p, i) => {
+      if (i) op('·');
+      term(`${names[i]} · layer ${p.index + 1}`,
+        p.identities ? `Layer ${p.index + 1}, with ${p.identities} wire${p.identities === 1 ? '' : 's'} passing through as identit${p.identities === 1 ? 'y' : 'ies'}` : `Layer ${p.index + 1}`,
+        p.tensor, p.kinds);
+    });
+    op('=');
+    const first = parts[parts.length - 1].kinds, last = parts[0].kinds;
+    term('M', 'The product: what these layers do together', T, first && last ? { in: first.in, out: last.out } : null);
+    this.bodyEl.appendChild(row);
+  }
+
   render() {
     this.bodyEl.innerHTML = '';
     this.tipEl.hidden = true;
@@ -160,13 +210,15 @@ export default class NumbersView {
     const kinds = ir.doubled && ir.boundaryKinds ? ir.boundaryKinds : null;
     if (kinds) this._process(T, kinds); else this._linear(T, ir);
     const openIn = kinds ? kinds.in.length : (T.cols > 1 ? 1 : 0);
-    if (subj.wires || subj.gates || (subj.bookmark !== undefined && openIn)) {
+    if (subj.wires || subj.gates || subj.layer || (subj.bookmark !== undefined && openIn)) {
       const head = this.bodyEl.querySelector('.numbers-head');
       const before = this.bodyEl.childNodes.length;
       if (subj.wires) this._wireNote(subj.wires);
       else if (subj.gates) this._gatesNote(subj.gates);
+      else if (subj.layer) { this._layerNote(subj.layer); if (subj.layer.parts) this._layersProduct(subj.layer, T); }
       else this._note('The circuit has open inputs, so this bookmark is a map from them, not a state: choose input states (|0⟩, |+⟩, …) to see the state there.');
-      if (this.bodyEl.childNodes.length > before && head) head.after(this.bodyEl.lastChild);
+      // what was just added goes up, under the heading
+      if (head) head.after(...[...this.bodyEl.childNodes].slice(before));
     }
   }
 
@@ -618,6 +670,7 @@ export default class NumbersView {
 /* ---------------- Helpers ---------------- */
 
 const bra = l => l.replace('|', '⟨').replace('⟩', '|');
+const sub = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
 /** Labels for the doubled picture's index: a pair (a, b) per quantum wire, one bit per classical wire. */
 const pairLabels = kinds => {
   let labels = [''];

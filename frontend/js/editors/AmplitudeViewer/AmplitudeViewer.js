@@ -130,7 +130,8 @@ export default class AmplitudeViewer {
     this._onSelection = e => {
       if (!this.doc || e.detail.docId !== this.doc.id || this.doc.kind !== 'diagram') return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [];
-      this.selection = nodeIds.length || wireIds.length ? { nodeIds, wireIds } : null;
+      const layers = Array.isArray(e.detail.layers) ? e.detail.layers : null;
+      this.selection = nodeIds.length || wireIds.length || layers ? { nodeIds, wireIds, layers } : null;
       this.whole = false;                  // a new selection is shown
       this._scheduleRender();
     };
