@@ -8,7 +8,8 @@
  *   └ status: what the last calculation said                                       ┘
  *
  * The page is lines of typed LaTeX (math lines) or plain notes (text lines, with $…$ for math), and ink on top:
- * a stylus always writes; with ✎ Pen a mouse or finger writes too, and ⌫ Erase removes whole strokes. Ink is
+ * the two modes don't mix: with ⌨ Type every pointer, a stylus too, works on the lines (clicking, selecting); with
+ * ✎ Pen a stylus, mouse or finger writes, and ⌫ Erase removes whole strokes (so does a stylus's eraser end). Ink is
  * kept as notes; it is not recognized as mathematics.
  *
  * Calculating (⌘↵ / Ctrl+Enter, or = Calculate) works on the selected part of a math line, or on all of it:
@@ -100,8 +101,8 @@ export default class Scratchpad {
       b.addEventListener('click', fn); return b;
     };
     this.toolBtns = {
-      type: btn('⌨ Type', 'Type on the lines (a stylus still writes ink)', () => this._setTool('type')),
-      pen: btn('✎ Pen', 'Write ink with the mouse, a finger or a stylus', () => this._setTool('pen')),
+      type: btn('⌨ Type', 'Type on the lines: a stylus clicks and selects here, as a mouse does', () => this._setTool('type')),
+      pen: btn('✎ Pen', 'Write ink with a stylus, the mouse or a finger (with a stylus about, a resting palm is ignored)', () => this._setTool('pen')),
       erase: btn('⌫ Erase', 'Erase ink strokes (a stylus’s eraser end erases too)', () => this._setTool('erase')),
     };
     const swatches = el('span', 'scratch-swatches');
@@ -346,9 +347,8 @@ export default class Scratchpad {
     };
     this.page.addEventListener('pointerdown', e => {
       if (e.pointerType === 'pen') pen = true;
-      if (e.pointerType === 'touch' && pen && this.tool === 'type') return;            // a palm, while a stylus is about
-      const inking = e.pointerType === 'pen' || this.tool !== 'type';
-      if (!inking) return;
+      if (this.tool === 'type') return;                                                  // typing: no ink, from anything
+      if (e.pointerType === 'touch' && pen) return;                                     // a palm, while a stylus is about
       e.preventDefault();
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       this.page.setPointerCapture(e.pointerId);

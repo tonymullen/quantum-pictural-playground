@@ -209,10 +209,15 @@ export default class DiagramEditor {
     // The ∘/⊗ structure: layers in sequence, pieces side by side (a view option)
     const structLab = document.createElement('label');
     structLab.className = 'diagram-bar-field';
-    structLab.title = 'Show how the diagram reads as a formula: layers composed in sequence (∘, bottom to top) and pieces side by side (⊗)';
+    structLab.title = 'Show how the diagram reads as a formula: layers composed in sequence (∘, bottom to top) and pieces side by side (⊗), with the wires passing through a layer as identities (1). Click in a layer to select it, shift-click another (or drag a box round their numbers) to select the layers between too: the Numbers Editor shows their matrices and how they multiply';
     this.structureBox = document.createElement('input');
     this.structureBox.type = 'checkbox';
-    this.structureBox.addEventListener('change', () => { this.canvas.showStructure = this.structureBox.checked; this.canvas.draw(); });
+    this.structureBox.addEventListener('change', () => {
+      this.canvas.showStructure = this.structureBox.checked;
+      // hiding the layers lets go of a selected one
+      if (!this.canvas.showStructure && this.canvas.selectedLayers) { this.canvas.selectedLayers = null; this.canvas._selectionChanged(); }
+      this.canvas.draw();
+    });
     structLab.append(this.structureBox, '∘⊗');
     this.docBarEl.appendChild(structLab);
     this._structLabEl = structLab;

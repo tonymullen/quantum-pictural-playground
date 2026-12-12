@@ -29,6 +29,7 @@ import DiagramWire, { wireCurve, straightCurve, strokeCurve } from './DiagramWir
 import diagramToIR from '../../core/DiagramToIR.js';
 import { Clipboard, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates, describeLegs } from './Fragment.js';
 import DiagramDocument from './DiagramDocument.js';
+import { structureLayers } from './Layers.js';
 import { pullTautChecked, stringPaths, resample, insertSnake, spanBetween } from './PullTaut.js';
 import { rulesFor, applyRewrite } from './Rewrites.js';
 import { foldRegion, unfoldBox, isFolded, cannotFold } from './Fold.js';
@@ -82,6 +83,7 @@ export default class DiagramCanvas {
     this.gesture = null;   // active mouse gesture (move | wire | rect | press)
     this.hover = null;     // { kind:'port', nodeId, dir, port } | { kind:'node'|'wire', ... }
     this.selectedPort = null; // { nodeId, dir, port } — a selected leg (view state)
+    this.selectedLayers = null; // selected layers of the ∘/⊗ view: { from, to, anchor } (indices, adjacent), or null
     // Port indices can shift on any edit, so a selected leg does not survive one
     this._onDocChange = () => {
       this.selectedPort = null; if (this._taut) this._endTaut(); this._emitHover(null);
@@ -154,7 +156,7 @@ export default class DiagramCanvas {
     this.doc.offChange(this._onDocChange);
     this.doc = doc;
     this.doc.onChange(this._onDocChange);
-    this.gesture = null; this.hover = null; this.selectedPort = null;
+    this.gesture = null; this.hover = null; this.selectedPort = null; this.selectedLayers = null;
     // Show what is in it: fit now, or as soon as the panel has a size (generated layouts can be anywhere)
     if (doc.nodes.size || doc.derivedFrom) { this._fitted = true; this.fitToContent(); }
     this.draw();
@@ -570,7 +572,7 @@ export default class DiagramCanvas {
     if (this.hooks.onSelectionChange) this.hooks.onSelectionChange();
     // e.g. the Numbers Editor shows the matrix of the selection
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection',
-      { detail: { docId: this.doc.id, nodeIds: this.selectedNodes().map(n => n.id), wireIds: this.wires.filter(w => w.selected).map(w => w.id) } }));
+      { detail: { docId: this.doc.id, nodeIds: this.selectedNodes().map(n => n.id), wireIds: this.wires.filter(w => w.selected).map(w => w.id), layers: this.selectedLayers ? [this.selectedLayers.from, this.selectedLayers.to] : null } }));
   }
 
   /** Change the view orientation (drawing only) and refit the view. */
@@ -729,65 +731,19 @@ export default class DiagramCanvas {
   /**
    * The ∘/⊗ structure (a view option): layers by how far each process is
    * from the inputs — composed in sequence, bottom to top — and within a
-   * layer, the pieces side by side. Spiders joined by a leg (a CNOT's two
-   * halves) are one piece of one layer. Scalars stand apart.
+   * layer, the pieces side by side (Layers.js). A wire passing through a
+   * layer is part of it as an identity, marked along the wire. A click in a
+   * layer selects it (its matrix: the Numbers Editor).
    */
   _drawStructure(ctx) {
-    const nodes = [...this.nodes.values()].filter(n => n.type.key !== 'scalar');
-    if (!nodes.length) return;
-    // pieces: nodes joined by spider–spider legs
-    const parent = new Map(nodes.map(n => [n.id, n.id]));
-    const find = x => { while (parent.get(x) !== x) x = parent.get(x); return x; };
-    // a leg joining spiders side by side (a CNOT's two halves): it runs across, not up
-    const legPair = w => {
-      const a = this.nodes.get(w.fromNodeId), b = this.nodes.get(w.toNodeId);
-      return a && b && a.isFlexible() && b.isFlexible() && Math.abs(b.y - a.y) < 0.5 * Math.abs(b.x - a.x);
-    };
-    for (const w of this.wires) if (legPair(w) && parent.has(w.fromNodeId) && parent.has(w.toNodeId)) parent.set(find(w.fromNodeId), find(w.toNodeId));
-    // depth of a piece: one more than the deepest piece feeding it
-    const pieceOf = id => find(id), depth = new Map();
-    const feeds = new Map();
-    for (const w of this.wires) {
-      if (legPair(w) || !parent.has(w.fromNodeId) || !parent.has(w.toNodeId)) continue;
-      const a = pieceOf(w.fromNodeId), b = pieceOf(w.toNodeId);
-      if (a === b) continue;
-      if (!feeds.has(b)) feeds.set(b, new Set());
-      feeds.get(b).add(a);
-    }
-    const visiting = new Set();
-    const dOf = p => {
-      if (depth.has(p)) return depth.get(p);
-      if (visiting.has(p)) return 0;                     // a loop (a trace): stop
-      visiting.add(p);
-      let d = 0;
-      for (const q of feeds.get(p) || []) d = Math.max(d, dOf(q) + 1);
-      visiting.delete(p); depth.set(p, d); return d;
-    };
-    const layers = new Map();
-    for (const n of nodes) {
-      const d = dOf(pieceOf(n.id));
-      if (!layers.has(d)) layers.set(d, new Map());
-      const pieces = layers.get(d), p = pieceOf(n.id);
-      if (!pieces.has(p)) pieces.set(p, []);
-      pieces.get(p).push(n);
-    }
+    const layers = this._layers = structureLayers(this.nodes, this.wires);
+    if (!layers.length) return;
     // Everything below is in world units, so the overlay scales with the diagram like the nodes do
     // (only the line keeps a minimum width of one screen pixel, so it never vanishes when zoomed out).
-    const box = ns => {
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const n of ns) { const e = n.bounds(); x0 = Math.min(x0, e.x0); x1 = Math.max(x1, e.x1); y0 = Math.min(y0, e.y0); y1 = Math.max(y1, e.y1); }
-      return { x0, y0, x1, y1 };
-    };
-    const PX = 14, PY = 10;                       // outline margin around a layer's nodes
     const PURPLE = 'rgba(197, 134, 192, 0.95)';
     ctx.save();
-    const order = [...layers.keys()].sort((a, b) => a - b);
-    const outlines = order.map(d => {
-      const pieces = [...layers.get(d).values()];
-      const b = box(pieces.flat());
-      return { pieces, b, o: { x0: b.x0 - PX, y0: b.y0 - PY, x1: b.x1 + PX, y1: b.y1 + PY } };
-    });
-    const left = Math.min(...outlines.map(l => l.o.x0));
+    const outlines = layers.map(L => this._layerOutline(L));
+    const left = Math.min(...outlines.map(o => o.x0));
     // ⊗ and ∘ drawn as shapes (the glyphs come out tiny in most fonts), over a patch of background
     const op = (kind, x, y) => {
       const r = kind === '⊗' ? 8 : 6;
@@ -801,25 +757,67 @@ export default class DiagramCanvas {
       }
       ctx.restore();
     };
-    outlines.forEach(({ pieces, b, o }, k) => {
+    layers.forEach((L, k) => {
+      const o = outlines[k], sel = !!this.selectedLayers && k >= this.selectedLayers.from && k <= this.selectedLayers.to;
+      const b = L.box, cy = (b.y0 + b.y1) / 2;
       // the layer
-      ctx.strokeStyle = 'rgba(197, 134, 192, 0.85)'; ctx.lineWidth = Math.max(1.5, this.px(1));
-      ctx.setLineDash([6, 4]);
+      if (sel) { ctx.fillStyle = 'rgba(197, 134, 192, 0.12)'; ctx.fillRect(o.x0, o.y0, o.x1 - o.x0, o.y1 - o.y0); }
+      ctx.strokeStyle = sel ? PURPLE : 'rgba(197, 134, 192, 0.85)';
+      ctx.lineWidth = Math.max(sel ? 2.5 : 1.5, this.px(sel ? 2 : 1));
+      if (!sel) ctx.setLineDash([6, 4]);
       ctx.strokeRect(o.x0, o.y0, o.x1 - o.x0, o.y1 - o.y0);
       ctx.setLineDash([]);
       // its number, outside the outline at its lower left
-      ctx.fillStyle = PURPLE; ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = PURPLE; ctx.font = `${sel ? 'bold ' : ''}11px sans-serif`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       uprightText(ctx, `${k + 1}`, o.x0 - 5, o.y1 - 7);
-      // ⊗ in the gap between pieces side by side
-      const sorted = pieces.map(ns => box(ns)).sort((p, q) => p.x0 - q.x0);
-      for (let i = 1; i < sorted.length; i++) op('⊗', (sorted[i - 1].x1 + sorted[i].x0) / 2, (b.y0 + b.y1) / 2);
-      // ∘ in the gap between this layer and the one before it (below), at the layers' left edge
-      if (k > 0) {
-        const below = outlines[k - 1].o;
-        op('∘', left, (below.y0 + o.y1) / 2);
+      // the identities: the passing wire, marked across the layer, with a small 1 beside it
+      for (const t of L.through) {
+        ctx.strokeStyle = sel ? 'rgba(197, 134, 192, 0.75)' : 'rgba(197, 134, 192, 0.5)'; ctx.lineWidth = t.thick ? 10 : 7; ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.moveTo(t.x, o.y0 + 3); ctx.lineTo(t.x, o.y1 - 3); ctx.stroke();
+        ctx.fillStyle = PURPLE; ctx.font = 'bold 13px serif'; ctx.textAlign = 'left';
+        uprightText(ctx, '1', t.x + (t.thick ? 7 : 6), cy);
       }
+      // ⊗ in the gap between things side by side, identities included
+      const items = [...L.pieces.map(ns => { const e = this._piecesBox(ns); return { x0: e.x0, x1: e.x1 }; }),
+        ...L.through.map(t => ({ x0: t.x - 4, x1: t.x + 4 }))].sort((p, q) => p.x0 - q.x0);
+      for (let i = 1; i < items.length; i++) op('⊗', (items[i - 1].x1 + items[i].x0) / 2, cy);
+      // ∘ in the gap between this layer and the one before it (below), at the layers' left edge
+      if (k > 0) op('∘', left, (outlines[k - 1].y0 + o.y1) / 2);
     });
     ctx.restore();
+  }
+
+  _piecesBox(ns) {
+    let x0 = Infinity, x1 = -Infinity;
+    for (const n of ns) { const e = n.bounds(); x0 = Math.min(x0, e.x0); x1 = Math.max(x1, e.x1); }
+    return { x0, x1 };
+  }
+
+  /** A layer's outline (world units): its nodes and the identities crossing it, with a margin. */
+  _layerOutline(L) {
+    const PX = 14, PY = 10;
+    let { x0, y0, x1, y1 } = L.box;
+    for (const t of L.through) { x0 = Math.min(x0, t.x - 6); x1 = Math.max(x1, t.x + 14); }
+    return { x0: x0 - PX, y0: y0 - PY, x1: x1 + PX, y1: y1 + PY };
+  }
+
+  /** Where each layer's number is drawn (world units): just outside its outline, at the lower left. */
+  _layerLabels() {
+    return structureLayers(this.nodes, this.wires).map((L, k) => { const o = this._layerOutline(L); return { k, at: { x: o.x0 - 9, y: o.y1 - 7 } }; });
+  }
+
+  /** The layer (index) whose outline holds this world point, the smallest if several do; else null. */
+  _layerAt(x, y) {
+    if (!this.showStructure) return null;
+    const layers = structureLayers(this.nodes, this.wires);
+    let best = null, area = Infinity;
+    layers.forEach((L, k) => {
+      const o = this._layerOutline(L), a = (o.x1 - o.x0) * (o.y1 - o.y0);
+      // the number label sits just outside, at the lower left
+      const inside = (x >= o.x0 && x <= o.x1 && y >= o.y0 && y <= o.y1) || (x >= o.x0 - 20 && x < o.x0 && y >= o.y1 - 16 && y <= o.y1);
+      if (inside && a < area) { best = k; area = a; }
+    });
+    return best;
   }
 
   /** Port-handle highlights: hovered port, and valid targets while wiring. */
@@ -1209,6 +1207,7 @@ export default class DiagramCanvas {
 
   _deselectAll() {
     this.selectedPort = null;
+    this.selectedLayers = null;
     for (const n of this.nodes.values()) n.selected = false;
     for (const w of this.wires) w.selected = false;
   }
@@ -1704,8 +1703,9 @@ export default class DiagramCanvas {
       return;
     }
 
-    // A leg selection never combines with node/wire selection
-    this.selectedPort = null;
+    // A leg selection (or a layer) never combines with node/wire selection
+    const priorLayers = this.selectedLayers;
+    this.selectedPort = null; this.selectedLayers = null;
 
     // 2. Node → select, and get ready to move the selection
     const node = this._nodeAt(x, y);
@@ -1731,7 +1731,7 @@ export default class DiagramCanvas {
 
     // 4. Empty space → box select
     if (!e.shiftKey && !this.addMode) this._deselectAll();
-    this.gesture = { kind: 'rect', x1: sx, y1: sy, x2: sx, y2: sy };
+    this.gesture = { kind: 'rect', x1: sx, y1: sy, x2: sx, y2: sy, wx: x, wy: y, additive: e.shiftKey || this.addMode, priorLayers };
     this.draw(); this._selectionChanged();
   }
 
@@ -1812,10 +1812,23 @@ export default class DiagramCanvas {
     } else if (g.kind === 'rect') {
       const x1 = Math.min(g.x1, g.x2), y1 = Math.min(g.y1, g.y2);
       const x2 = Math.max(g.x1, g.x2), y2 = Math.max(g.y1, g.y2);
-      for (const n of this.nodes.values()) {
-        const { x: px, y: py } = this.worldToScreen(n.x, n.y);
-        if (px >= x1 && px <= x2 && py >= y1 && py <= y2) n.selected = true;
+      // a click (no drag) in a layer of the ∘/⊗ view selects the layer
+      // (shift-click: the layers from the one selected first to this one — adjacent layers, so they multiply)
+      const layer = x2 - x1 < DRAG_THRESHOLD && y2 - y1 < DRAG_THRESHOLD ? this._layerAt(g.wx, g.wy) : null;
+      const inBox = p => { const q = this.worldToScreen(p.x, p.y); return q.x >= x1 && q.x <= x2 && q.y >= y1 && q.y <= y2; };
+      // a box round layer numbers (and no nodes) selects those layers, and any between them — easy with a finger
+      const boxed = layer === null && this.showStructure && ![...this.nodes.values()].some(inBox)
+        ? this._layerLabels().filter(l => inBox(l.at)).map(l => l.k) : [];
+      if (layer !== null) {
+        const a = g.additive && g.priorLayers ? g.priorLayers.anchor : layer;
+        if (g.additive && !g.priorLayers) this._deselectAll();    // layers don't mix with nodes and wires
+        this.selectedLayers = { from: Math.min(a, layer), to: Math.max(a, layer), anchor: a };
+      } else if (boxed.length) {
+        if (g.additive && !g.priorLayers) this._deselectAll();
+        const ks = g.additive && g.priorLayers ? [...boxed, g.priorLayers.from, g.priorLayers.to] : boxed;
+        this.selectedLayers = { from: Math.min(...ks), to: Math.max(...ks), anchor: Math.min(...boxed) };
       }
+      else for (const n of this.nodes.values()) if (inBox(n)) n.selected = true;
       this._selectionChanged();
     }
     this.draw();

@@ -27,6 +27,7 @@ import { stateParts, outer } from '../js/core/StateParts.js';
 import { samePicture } from '../js/core/Picture.js';
 import { applyEquation, equationsOf, equationKey } from '../js/editors/EquationEditor/ProofLogic.js';
 import { subjectOf, bookmarkName } from '../js/editors/Subject.js';
+import { structureLayers, layerIR } from '../js/editors/DiagramEditor/Layers.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
@@ -5171,6 +5172,40 @@ log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in
     '…the operations offered fit the value: a qubit ket has a Bloch vector, a matrix has eigenvalues');
   assert(JSON.stringify([SM.readLine('A := X').kind, SM.readLine('a = b = c').sides, SM.readLine('A \\coloneqq X').kind, SM.readLine('H|0\\rangle').kind]) === JSON.stringify(['def', ['a', 'b', 'c'], 'def', 'expr']),
     '…a line is a definition (:=), an equation (any number of sides) or an expression');
+}
+
+// === LY1: Layers of the ∘/⊗ view, with the wires passing through as identities ===
+{
+  log('\nLY1: Layers, with their identities');
+  // H on the left wire, then a Z spider joining it to a second, open input; and an X(π) on a wire of its own
+  const d = new DiagramDocument('L');
+  const h = addN(d, NT.HADAMARD, 100, 300), z = addN(d, NT.Z_SPIDER, 160, 200, { inputs: 2, outputs: 1, label: 'π/2' });
+  const x = addN(d, NT.X_SPIDER, 300, 300, { label: 'π' });
+  w(d, h, 0, z, 0);
+  const L = structureLayers(d.nodes, d.wires);
+  assert(L.length === 2 && L[0].pieces.length === 2 && L[1].pieces.length === 1, 'Two layers: H ⊗ X(π), then the Z spider');
+  assert(L[0].through.length === 1 && L[1].through.length === 1 && Math.abs(L[1].through[0].x - x.getOutputPort(0).x) < 1e-9,
+    'The Z spider’s open input passes through layer 1, and X(π)’s open output through layer 2: one identity each');
+  const T = k => evaluateDiagram(layerIR(d, k).ir).tensor;
+  const t1 = T(0), t2 = T(1);
+  assert(t1.rows === 8 && t1.cols === 8 && t2.rows === 4 && t2.cols === 8, 'Layer 1 is 3 wires → 3 wires (H ⊗ 1 ⊗ X); layer 2 is 3 wires → 2 (Z spider ⊗ 1)');
+  const whole = evaluateDiagram(d.toIR()).tensor;
+  assert(Tensor.equal(Tensor.mul(t2, t1), whole), 'Layer 2 ∘ layer 1 is the whole diagram');
+  const subj = subjectOf(d, { layers: [1, 1] });
+  assert(subj.layer && subj.layer.identities === 1 && /^Layer 2 of 2: 1 piece ⊗ 1 identity$/.test(subj.what), 'Selecting a layer: its matrix, with a note of its identities');
+  assert(subjectOf(d, { layers: [5, 5] }).none, 'A layer that is gone: nothing to show');
+  const both = subjectOf(d, { layers: [0, 1] });
+  assert(both.layer.parts.length === 2 && Tensor.equal(both.ir.evaluated.tensor, whole) && Tensor.equal(both.layer.parts[1].tensor, t2)
+    && /^Layers 1–2 of 2/.test(both.what), 'Two adjacent layers: their product, with each layer’s own matrix');
+  // a wire from layer 1 to layer 3 passes through layer 2
+  const e = new DiagramDocument('M');
+  const a = addN(e, NT.Z_SPIDER, 100, 400, { inputs: 0, outputs: 2 }), b = addN(e, NT.HADAMARD, 80, 300), c = addN(e, NT.HADAMARD, 80, 200);
+  const top = addN(e, NT.X_SPIDER, 100, 100, { inputs: 2, outputs: 0 });
+  w(e, a, 0, b, 0); w(e, b, 0, c, 0); w(e, c, 0, top, 0); w(e, a, 1, top, 1);
+  const M = structureLayers(e.nodes, e.wires);
+  assert(M.length === 4 && M[1].through.length === 1 && M[2].through.length === 1 && M[1].through[0].wire, 'A wire skipping two layers is an identity in each');
+  const prod = [0, 1, 2, 3].map(k => evaluateDiagram(layerIR(e, k).ir).tensor).reduce((acc, t) => Tensor.mul(t, acc));
+  assert(Tensor.equal(prod, evaluateDiagram(e.toIR()).tensor), '…and the four layers compose to the whole');
 }
 
 // === Summary ===

@@ -3,7 +3,8 @@
  *   · a circuit: the gates selected in it (their matrix, on the qubits they
  *     touch), else its shown bookmark π_n (the state after n steps), else
  *     the whole circuit
- *   · a diagram: the nodes selected in it (a fragment), else — with only
+ *   · a diagram: a layer selected in its ∘/⊗ view (with the wires passing
+ *     through it as identities), or adjacent layers (their product), else the nodes selected in it (a fragment), else — with only
  *     wires selected — what is on those wires (their past), else the whole
  *   · a mix or superposition (SumDocument): added up — a stand-in IR that carries
  *     the tensor (ir.evaluated), its wire kinds, and why it can't be added
@@ -12,6 +13,9 @@
 import DiagramDocument from './DiagramEditor/DiagramDocument.js';
 import { copyFragment, pasteFragment, pastOf } from './DiagramEditor/Fragment.js';
 import { subCircuit } from './CircuitEditor/CircuitDocument.js';
+import { layerIR } from './DiagramEditor/Layers.js';
+import { evaluateDiagram } from '../core/ProcessDirac.js';
+import Tensor from '../core/Tensor.js';
 
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 /** "π₃" */
@@ -19,9 +23,9 @@ export const bookmarkName = at => 'π' + String(at).split('').map(d => SUB[+d]).
 
 /**
  * @param {object} doc a CircuitDocument or DiagramDocument
- * @param {{ nodeIds?: string[], wireIds?: string[], cells?: {t:number,q:number}[] }|null} selection
+ * @param {{ nodeIds?: string[], wireIds?: string[], cells?: {t:number,q:number}[], layers?: [number, number]|null }|null} selection
  * @param {{ gates?: boolean }} opts gates: false ignores a circuit's selected gates (a view of states)
- * @returns {{ ir, what: string, wires?: object, gates?: object, bookmark?: number }|{ none: string }}
+ * @returns {{ ir, what: string, wires?: object, gates?: object, layer?: object, bookmark?: number }|{ none: string }}
  */
 export function subjectOf(doc, selection, { gates = true } = {}) {
   const fragmentIR = ids => {
@@ -32,6 +36,7 @@ export function subjectOf(doc, selection, { gates = true } = {}) {
   };
   if (doc.kind === 'sum') return sumSubject(doc);
   if (doc.kind === 'diagram' && selection) {
+    if (Array.isArray(selection.layers)) return layersSubject(doc, selection.layers);
     const ids = (selection.nodeIds || []).filter(id => doc.nodes.has(id));
     if (ids.length) return { ir: fragmentIR(ids), what: `Selection: ${ids.length} node${ids.length === 1 ? '' : 's'}` };
     const wireIds = (selection.wireIds || []).filter(id => doc.wires.some(w => w.id === id));
@@ -57,6 +62,50 @@ export function subjectOf(doc, selection, { gates = true } = {}) {
     }
   }
   return { ir: doc.toIR(), what: '' };
+}
+
+/**
+ * Layers from..to of a diagram's ∘/⊗ view (Layers.js): one layer as an open
+ * diagram of its own, or adjacent layers as their product, the later layer
+ * on the left. A stand-in IR carries the product (ir.evaluated), and
+ * subject.layers.parts each layer's own tensor, first layer first.
+ */
+function layersSubject(doc, [from, to]) {
+  if (to < from) [from, to] = [to, from];
+  const got = [];
+  for (let k = from; k <= to; k++) {
+    const g = layerIR(doc, k);
+    if (!g) return { none: 'Those layers are no longer there: select a layer again' };
+    got.push({ index: k, ...g });
+  }
+  const count = got[0].count, ids = got.reduce((s, g) => s + g.layer.through.length, 0);
+  const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  if (got.length === 1) {
+    const g = got[0], n = g.layer.pieces.length;
+    const what = `Layer ${from + 1} of ${count}: ${pl(n, 'piece', 'pieces')}` + (ids ? ` ⊗ ${pl(ids, 'identity', 'identities')}` : '');
+    return { ir: g.ir, what, layer: { index: from, count, identities: ids } };
+  }
+  const what = `Layers ${from + 1}–${to + 1} of ${count}: their product`;
+  const layer = { index: from, to, count, identities: ids, parts: [] };
+  const bad = got.find(g => !g.ir.isValid);
+  if (bad) return { ir: bad.ir, what, layer };
+  for (const g of got) {
+    const ev = evaluateDiagram(g.ir);
+    if (!ev.tensor) return { ir: { isValid: true, diagnostics: [], evaluated: { tensor: null, symbolic: ev.symbolic, reason: ev.reason } }, what, layer };
+    layer.parts.push({ index: g.index, tensor: ev.tensor, kinds: g.ir.doubled && g.ir.boundaryKinds ? g.ir.boundaryKinds : null,
+      identities: g.layer.through.length });
+  }
+  let T = layer.parts[0].tensor;
+  for (const p of layer.parts.slice(1)) {
+    if (p.tensor.cols !== T.rows) {
+      return { ir: { isValid: true, diagnostics: [], evaluated: { tensor: null, symbolic: false,
+        reason: `Layer ${p.index + 1}’s inputs don’t match layer ${p.index}’s outputs, so they don’t multiply` } }, what, layer };
+    }
+    T = Tensor.mul(p.tensor, T);
+  }
+  const first = layer.parts[0].kinds, last = layer.parts[layer.parts.length - 1].kinds;
+  const kinds = first && last ? { in: first.in, out: last.out } : null;
+  return { ir: { isValid: true, diagnostics: [], doubled: !!kinds, boundaryKinds: kinds, evaluated: { tensor: T, symbolic: false } }, what, layer };
 }
 
 /**
