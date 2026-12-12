@@ -78,7 +78,13 @@ const barBtn = (tag, icon, label, tip) => {
 const title = el('button', 'app-title');
 title.append(el('span', 'app-title-long', 'Quantum Pictural Playground'), el('span', 'app-title-short', 'QPP'));
 title.title = 'Quantum Pictural Playground: show the welcome card';
-title.addEventListener('click', () => showSplash({ signedIn: !!Account.user, hasServer: Account.reachable, onDemand: true }));
+// Over anything but a fresh, empty workbook, the card also offers a new one (asking first if there are unsaved changes)
+const startFresh = () => {
+  if (Session.dirty && !confirm('Start a new, empty workbook? Your unsaved changes to this one will be lost.')) return;
+  Session.newWorkbook();
+};
+title.addEventListener('click', () => showSplash({ signedIn: !!Account.user, hasServer: Account.reachable, onDemand: true,
+  onNew: Session.current && Session.current.blank && !Session.dirty ? null : startFresh }));
 const workbookEl = el('span', 'app-workbook');
 const saveBtn = el('button', 'wb-btn', 'Save');
 const browseBtn = barBtn('button', '▤', 'Workbooks', 'open the Workbook Browser in the focused panel');

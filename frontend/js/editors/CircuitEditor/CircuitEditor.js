@@ -62,13 +62,14 @@ import { circuitSource } from '../../export/Sources.js';
 const PALETTE = [
   { gate: 'H' }, { gate: 'X' }, { gate: 'Y' }, { gate: 'Z' },
   { gate: 'S' }, { gate: 'Sdg' }, { gate: 'T' }, { gate: 'Tdg' },
-  { gate: 'P', param: 'π/4' }, { gate: 'XP', param: 'π/4' }, { gate: 'RY', param: 'π/3' },
+  // Z(θ) starts at π/8 (π/4 is T, already on the palette); its angle, like X(θ)'s and R_y(θ)'s, is set in the inspector
+  { gate: 'P', param: 'π/8' }, { gate: 'XP', param: 'π/4' }, { gate: 'RY', param: 'π/3' },
   { gate: CONTROL }, { gate: ANTI_CONTROL }, { gate: SWAP }, { gate: MEASURE },
 ];
 const TITLES = {
   H: 'Hadamard', X: 'Pauli X (X spider, phase π)', Y: 'Pauli Y', Z: 'Pauli Z (Z spider, phase π)',
   S: 'S = Z(π/2)', Sdg: 'S† = Z(−π/2)', T: 'T = Z(π/4)', Tdg: 'T† = Z(−π/4)',
-  P: 'Z-phase gate diag(1, e^{iθ}) — a Z spider', XP: 'X-phase gate — an X spider',
+  P: 'Z-phase gate Z(θ) = diag(1, e^{iθ}), a Z spider. It starts at π/8; set θ in the inspector (π/4 is T, π/2 is S)', XP: 'X-phase gate — an X spider',
   RY: 'Y rotation R_y(θ) = [[cos θ/2, −sin θ/2], [sin θ/2, cos θ/2]] — real; controlled, onto a qubit in |0⟩, it sets a probability sin²(θ/2) (a channel of any strength)',
   [CONTROL]: 'Control: conditions every gate in its step on |1⟩',
   [ANTI_CONTROL]: 'Anti-control: conditions every gate in its step on |0⟩',
