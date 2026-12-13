@@ -11,7 +11,8 @@
  * a bra likewise. Every expression parses with DiracParser and evaluates to
  * exactly the circuit's tensor (CircuitGates.circuitTensor).
  */
-import { GATES, analyzeColumn, cellPhase, isDecimal, isIdleColumn, isMixedCircuit } from './CircuitGates.js';
+import { GATES, analyzeColumn, cellPhase, isDecimal, isIdleColumn, isMixedCircuit, circuitTensor } from './CircuitGates.js';
+import { niceReal, percent } from './NiceNumbers.js';
 
 /**
  * @param {{ nQubits:number, inputs:string[], outputs:string[], columns:any[][] }} circ
@@ -154,4 +155,129 @@ function _swapChain([a, b], n, slots) {
 /** Last resort (a controlled swap of non-adjacent qubits): named, not evaluable. */
 function _fallback() {
   return { latex: '\\operatorname{U}', compound: false, fallback: true };
+}
+
+/* ---- The output state, as amplitudes of basis states ---- */
+
+const AMP_EPS = 1e-9;
+
+/** A real number in LaTeX, exactly where it looks exact: \frac{1}{\sqrt{2}}, \frac{\sqrt{3}}{2}, 0.2955. */
+function _realLatex(x) {
+  const t = niceReal(x).replace(/^−/, '-').replace(/√(\d+)/g, '\\sqrt{$1}');
+  if (/\./.test(t)) return _surd2(x) || { latex: t, exact: false };
+  const k = t.indexOf('/');
+  if (k < 0) return { latex: t, exact: true };
+  const neg = t.startsWith('-'), num = t.slice(neg ? 1 : 0, k), den = t.slice(k + 1).replace(/^\((.*)\)$/, '$1');
+  return { latex: `${neg ? '-' : ''}\\frac{${num || '1'}}{${den}}`, exact: true };
+}
+
+/**
+ * (p + r√2)/q, as Clifford+T circuits give (H·T·H has (2 + √2)/4): small p, r, q.
+ * `sum`: it is written as a sum, so it needs brackets as a factor.
+ */
+function _surd2(x) {
+  for (const q of [1, 2, 4, 8, 16]) {
+    for (let r = -16; r <= 16; r++) {
+      if (!r) continue;
+      const p = Math.round(x * q - r * Math.SQRT2);
+      if (!p || Math.abs(p) > 32 || Math.abs(x * q - p - r * Math.SQRT2) > 1e-9 * q) continue;
+      const num = `${p}${r > 0 ? '+' : '-'}${Math.abs(r) === 1 ? '' : Math.abs(r)}\\sqrt{2}`;
+      return q === 1 ? { latex: num, exact: true, sum: true } : { latex: `\\frac{${num}}{${q}}`, exact: true };
+    }
+  }
+  return null;
+}
+
+/** A unit complex number as a phase: '' (1), '-', 'i', '-i', or e^{iπk/d}; null if not a nice multiple of π. */
+function _phaseLatex([re, im]) {
+  if (Math.abs(im) < AMP_EPS) return re > 0 ? '' : '-';
+  if (Math.abs(re) < AMP_EPS) return im > 0 ? 'i' : '-i';
+  const t = Math.atan2(im, re) / Math.PI;
+  for (const d of [3, 4, 6, 8, 12, 16]) {
+    const k = Math.round(t * d);
+    if (Math.abs(t * d - k) > 1e-7) continue;
+    const g = (a, b) => (b ? g(b, a % b) : Math.abs(a)), c = g(k, d), kk = k / c, dd = d / c;
+    const sign = kk < 0 ? '-' : '', m = Math.abs(kk);
+    return `e^{${sign}${m === 1 ? '' : m}i\\pi/${dd}}`;
+  }
+  return null;
+}
+
+/** One coefficient written in full: magnitude × phase, or a decimal a + bi when neither is nice. */
+function _coeffLatex(z) {
+  const mag = Math.hypot(z[0], z[1]);
+  const ph = _phaseLatex([z[0] / mag, z[1] / mag]);
+  const m = _realLatex(mag);
+  if (ph !== null && m.exact) {
+    const body = m.latex === '1' ? '' : m.sum ? `(${m.latex})` : m.latex;
+    if (ph === '' || ph === '-') return { latex: ph + body, exact: true, sum: false };
+    if (ph === 'i' || ph === '-i') return { latex: `${ph[0] === '-' ? '-' : ''}${body}i`, exact: true, sum: false };
+    return { latex: `${body}${ph}`, exact: true, sum: false };
+  }
+  // otherwise its real and imaginary parts, each exact if it can be (else to 4 places)
+  const part = v => (Math.abs(v) < AMP_EPS ? null : _realLatex(v));
+  const re = part(z[0]), imAbs = part(Math.abs(z[1]));
+  const im = imAbs && (imAbs.latex === '1' ? 'i' : imAbs.sum ? `(${imAbs.latex})i` : `${imAbs.latex}i`);
+  const exact = (!re || re.exact) && (!imAbs || imAbs.exact);
+  if (re && im) return { latex: `(${re.latex} ${z[1] < 0 ? '-' : '+'} ${im})`, exact };
+  if (re) return { latex: re.sum ? `(${re.latex})` : re.latex, exact };
+  return { latex: (z[1] < 0 ? '-' : '') + im, exact };
+}
+
+/** Terms joined into a sum: "a|00⟩ - b|11⟩" (a leading minus kept, later ones become " - "). */
+const _joinTerms = terms => terms.map((t, k) => (k === 0 ? t : t.startsWith('-') ? `- ${t.slice(1)}` : `+ ${t}`)).join(' ');
+
+/**
+ * The circuit's output state as a sum over computational basis states, e.g.
+ * \frac{1}{\sqrt{2}}(|00⟩ + |11⟩), with the chance of each outcome. Only for
+ * a circuit whose every input is set (otherwise it is an operator, not a
+ * state) and which neither measures nor discards; outputs with an effect
+ * (a bra) are projected onto it, and the ket covers the open outputs.
+ * @returns {{ latex: string, info: string, category: string, reason: string, outcomes?: {label:string,p:number}[] }}
+ */
+export function circuitAmplitudes(circ) {
+  const none = why => ({ latex: '', info: why, category: 'D', reason: why });
+  if (isMixedCircuit(circ)) return none('This circuit measures or discards, so its output is a mixture, not a single state: no amplitudes to list (the Numbers view shows its density operator)');
+  if (circ.tensorOrder === 'little-endian') circ = mirrorQubits(circ);
+  const n = circ.nQubits;
+  if (Array.from({ length: n }, (_, q) => circ.inputs[q] || 'open').some(l => l === 'open'))
+    return none('Amplitudes need every input set: with an open input the circuit is an operator, not a state');
+  const T = circuitTensor(circ);
+  if (!T) return none('Amplitudes need numbers: this circuit has a symbolic angle');
+  const k = Math.round(Math.log2(T.rows));
+  const label = i => (k ? i.toString(2).padStart(k, '0') : '');
+  const amps = [];
+  for (let i = 0; i < T.rows; i++) {
+    const z = T.get(i, 0);
+    if (Math.hypot(z[0], z[1]) > AMP_EPS) amps.push({ i, z });
+  }
+  const ket = i => (k ? `|${label(i)}\\rangle` : '');
+  if (!amps.length) return { latex: k ? `0 ${ket(0)}` : '0', info: 'The state is zero: the outputs’ effects never happen', category: 'A', reason: 'Zero state', outcomes: [] };
+
+  // all of one size: take it out, leaving phases inside — \frac{1}{2}(|00⟩ + i|01⟩ − …)
+  const m0 = Math.hypot(amps[0].z[0], amps[0].z[1]);
+  const same = amps.every(a => Math.abs(Math.hypot(a.z[0], a.z[1]) - m0) < 1e-9);
+  const M = _realLatex(m0);
+  let latex = null, exact = true;
+  if (k && amps.length > 1 && same && M.exact) {
+    const phases = amps.map(a => _phaseLatex([a.z[0] / m0, a.z[1] / m0]));
+    if (phases.every(p => p !== null)) {
+      const sum = _joinTerms(amps.map((a, j) => `${phases[j]}${ket(a.i)}`));
+      latex = M.latex === '1' ? sum : `${M.sum ? `(${M.latex})` : M.latex}(${sum})`;
+    }
+  }
+  if (latex === null) {
+    const cs = amps.map(a => _coeffLatex(a.z));
+    exact = cs.every(c => c.exact);
+    latex = k ? _joinTerms(amps.map((a, j) => `${cs[j].latex}${ket(a.i)}`))
+      : cs[0].latex === '' || cs[0].latex === '-' ? `${cs[0].latex}1` : cs[0].latex;   // a number: every input and output fixed
+  }
+  const outcomes = amps.map(a => ({ label: label(a.i), p: a.z[0] ** 2 + a.z[1] ** 2 }));
+  const total = outcomes.reduce((s, o) => s + o.p, 0);
+  const chances = k ? `Outcomes if measured: ${outcomes.slice(0, 16).map(o => `${o.label} ${percent(o.p / total)}`).join(', ')}${outcomes.length > 16 ? ', …' : ''}` : '';
+  const projected = Array.from({ length: n }, (_, q) => circ.outputs[q] || 'open').some(l => l !== 'open');
+  const notes = [chances,
+    projected && k ? 'Wires with an output effect are projected onto it (the state is not normalized)' : '',
+    exact ? '' : 'Some amplitudes are rounded to 4 places, so Verify will not match them exactly (Steps is exact)'].filter(Boolean);
+  return { latex, info: notes.join(' · '), category: 'A', reason: `The output state, ${amps.length} basis state${amps.length > 1 ? 's' : ''}`, outcomes };
 }

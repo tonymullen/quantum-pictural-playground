@@ -358,3 +358,56 @@ export function wireDistribution(rho, n, wires) {
   }
   return p;
 }
+
+/** "25%", "0.5%", "100%": a probability for a readout. */
+export const percentText = p => (p < 0.0005 ? '0%' : p > 0.9995 ? '100%' : `${(100 * p).toFixed(p < 0.1 || p > 0.9 ? 1 : 0)}%`);
+
+/** One qubit's own state, from a density operator on n qubits: its Bloch vector and that vector's length (1: pure). */
+export function reducedQubit(rho, n, q) {
+  const r = [[[0, 0], [0, 0]], [[0, 0], [0, 0]]];
+  const m = 1 << (n - 1 - q);
+  for (let i = 0; i < rho.rows; i++) for (let j = 0; j < rho.cols; j++) {
+    if ((i & ~m) !== (j & ~m)) continue;
+    const v = rho.get(i, j), a = (i & m) ? 1 : 0, b = (j & m) ? 1 : 0;
+    r[a][b] = [r[a][b][0] + v[0], r[a][b][1] + v[1]];
+  }
+  const bloch = [2 * r[0][1][0], -2 * r[0][1][1], r[0][0][0] - r[1][1][0]].map(v => (Math.abs(v) < 5e-10 ? 0 : v));
+  return { bloch, purity: Math.hypot(...bloch) };
+}
+
+/**
+ * What the readouts at the ends of a circuit's wires show (the Circuit Editor, and its exports): for each wire
+ * not in a register, the chance of 1; for each register (circ.registers), the chance of each value, in the
+ * circuit's ⊗ order, with the most likely value(s). Or why there is nothing to read out.
+ * @returns {{ why: string }|{ wires: {q, p1, bloch, purity}[], registers: {reg, k, p: number[], ties: number[], top: number}[] }}
+ */
+export function readoutOf(circ) {
+  const out = outputDensity(circ);
+  if (!out) return { why: 'A gate has a symbol (α, θ): no numbers to read out' };
+  if (out.open) {
+    const o = out.open;
+    return { why: `Qubit${o.length === 1 ? ` ${o[0]}'s input is` : `s ${o.join(', ')}' inputs are`} open, so the circuit is a map, not a state: choose input states (|0⟩, |+⟩, …) to read out what comes out` };
+  }
+  const n = circ.nQubits, regs = circ.registers || [];
+  const inReg = q => regs.some(r => r.q0 <= q && q <= r.q1);
+  const wires = [];
+  for (let q = 0; q < n; q++) {
+    if (inReg(q)) continue;
+    wires.push({ q, p1: wireDistribution(out.rho, n, [q])[1], ...reducedQubit(out.rho, n, q) });
+  }
+  const registers = regs.map(reg => {
+    const ws = []; for (let q = reg.q0; q <= reg.q1; q++) ws.push(q);
+    if (circ.tensorOrder === 'little-endian') ws.reverse();       // the top wire is the last digit
+    const p = wireDistribution(out.rho, n, ws), top = Math.max(...p);
+    return { reg, k: ws.length, p, top, ties: p.map((pv, v) => (Math.abs(pv - top) < 1e-9 ? v : -1)).filter(v => v >= 0) };
+  });
+  return { wires, registers };
+}
+
+/** A register's readout heading: "a = 5 · 62%", "a ∈ {0, 3} · 50% each", "a: 4 values · 25% each". */
+export function registerHeading(r) {
+  const { reg, ties, top } = r;
+  return ties.length === 1 ? `${reg.label} = ${ties[0]} · ${percentText(top)}`
+    : ties.length <= 3 ? `${reg.label} ∈ {${ties.join(', ')}} · ${percentText(top)} each`
+      : `${reg.label}: ${ties.length} values · ${percentText(top)} each`;
+}

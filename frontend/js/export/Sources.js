@@ -13,7 +13,7 @@
 import { withInk, LIGHT_INK, DARK_INK } from '../editors/DiagramEditor/Ink.js';
 import { drawSigma } from '../editors/DiagramEditor/DiagramCanvas.js';
 import { orient } from '../core/FlowDirection.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds } from '../core/CircuitGates.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText } from '../core/CircuitGates.js';
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../core/NiceNumbers.js';
 import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
@@ -134,39 +134,51 @@ const STATE_TEXT = { 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩', '+i':
 const EFFECT_TEXT = { 0: '⟨0|', 1: '⟨1|', '+': '⟨+|', '-': '⟨−|', discard: '⏚' };
 
 /**
- * A circuit, as the Circuit Editor draws it (its view, its collapsed groups),
- * without the editing furniture (pickers become text, no bookmarks). Options:
- * on one line, or wrapped after a number of steps per row (as the editor
- * wraps it on screen: the qubit labels again on each row, a dashed rule and
- * arrowheads where the wires carry on).
+ * A circuit, as the Circuit Editor draws it (its view, its collapsed groups, its registers and slices, and —
+ * optionally — its readouts), without the editing furniture (pickers become text, no bookmarks). Layout: as
+ * on screen (wrapped where the editor wraps it now), on one line, or rows of so many steps (the qubit labels
+ * again on each row, a dashed rule and arrowheads where the wires carry on).
  */
 export function circuitSource(editor) {
   const doc = editor.doc;
+  // the rows as the editor shows them now, when Export is clicked (opening Export Options may narrow
+  // the editor's panel and wrap it again: the export keeps the rows the reader saw)
   const screen = editor._geom();
+  const breaksAt = screen.slots.filter((sl, k) => k > 0 && sl.band !== screen.slots[k - 1].band).map(sl => sl.t0);
   const firstRow = screen.slots.filter(sl => sl.band === 0 && !sl.empty).length;
-  const geomFor = o => (o && o.layout === 'wrap' ? editor._geom({ steps: Math.max(1, Math.round(o.steps) || 1) }) : editor._geom({ wrap: false }));
+  const marks = doc.registers.length + doc.slices.length > 0;
+  const geomFor = (o = {}) => {
+    const readout = o.readout === 'on';
+    if (o.layout === 'wrap') return editor._geom({ steps: Math.max(1, Math.round(o.steps) || 1), readout });
+    if (o.layout === 'line') return editor._geom({ wrap: false, readout });
+    return editor._geom({ wrap: false, breaksAt, readout });     // as on screen (when Export was clicked)
+  };
   return {
     kind: 'circuit', owner: editor, title: `Circuit “${doc.name}”`, filename: slug(doc.name),
     options: [
-      { key: 'layout', label: 'Layout', choices: [['line', 'One line', 'The whole circuit on one line'], ['wrap', 'Wrapped', 'Rows of so many steps, one under the other']],
-        value: screen.bands > 1 ? 'wrap' : 'line' },
+      { key: 'layout', label: 'Layout', choices: [['shown', 'As on screen', 'Wrapped where the Circuit Editor wrapped it when you clicked Export'],
+        ['line', 'One line', 'The whole circuit on one line'], ['wrap', 'Rows of…', 'Rows of so many steps, one under the other']],
+        value: 'shown' },
       { key: 'steps', label: 'Steps per row', type: 'number', min: 1, value: Math.max(1, firstRow || 8), showIf: o => o.layout === 'wrap',
         note: 'a collapsed group counts as one step' },
+      { key: 'readout', label: 'Readout', choices: [['on', 'Show', 'The chance of 1 at the end of each wire, and each register’s values'], ['off', 'Hide']],
+        value: editor.showReadout ? 'on' : 'off' },
+      ...(marks ? [{ key: 'marks', label: 'Registers, slices', choices: [['on', 'Show', 'The boxes round registers and the highlighted slices'], ['off', 'Hide']], value: 'on' }] : []),
     ],
     size: o => { const G = geomFor(o); return { w: G.W, h: G.H }; },
-    draw: (ctx, theme, o) => drawCircuit(ctx, editor, theme, geomFor(o)),
+    draw: (ctx, theme, o = {}) => drawCircuit(ctx, editor, theme, geomFor(o), { readout: o.readout === 'on', marks: o.marks !== 'off' }),
     latexKinds: ['quantikz', 'tikz'],
     latex: (kind, o = {}) => {
       if (kind !== 'quantikz') return null;
       const G = geomFor(o);
       const real = G.slots.filter(sl => !sl.empty);
       const breaks = real.map((sl, k) => (k > 0 && sl.band !== real[k - 1].band ? k : -1)).filter(k => k > 0);
-      return quantikz(doc, o.width, breaks);
+      return quantikz(doc, o.width, breaks, { readout: o.readout === 'on', marks: o.marks !== 'off' });
     },
   };
 }
 
-function drawCircuit(ctx, editor, theme, G) {
+function drawCircuit(ctx, editor, theme, G, { readout = false, marks = true } = {}) {
   const doc = editor.doc;
   const GATE = 38, LEFT = 112;
   const X = (cx, w = 0) => G.X(cx, w);
@@ -180,6 +192,38 @@ function drawCircuit(ctx, editor, theme, G) {
   const text = (s, cx, cy, colour, font = 'bold 13px sans-serif') => {
     ctx.fillStyle = colour; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, X(cx), cy);
   };
+  const DQ = G.DQ;
+  const dark = theme.key === 'dark';
+  const roundBox = (x0, y0, x1, y1, fill, stroke, dash = null, w = 1.2) => {
+    ctx.save(); if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.rect(X(x0, x1 - x0), y0, x1 - x0, y1 - y0);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); }
+    ctx.restore();
+  };
+  const REG = dark ? '#4ec9b0' : '#2a8c7a', SLICE = dark ? '#dcb450' : '#b08a20';
+  if (marks) {
+    // registers: a box round their wires in every row, the name at its top left
+    for (const r of doc.registers) {
+      for (let b = 0; b < G.bands; b++) {
+        const last = b === G.bands - 1;
+        const x0 = b === 0 ? 4 : LEFT - 30, x1 = last ? wireEnd + (readout ? G.readoutX + G.readoutW + 4 : 46) : G.bandEnd(b) + 14;
+        const y0 = G.wireY(r.q0, undefined, b) - DQ / 2 + 3, y1 = G.wireY(r.q1, undefined, b) + DQ / 2 - 3;
+        roundBox(x0, y0, x1, y1, 'rgba(78, 201, 176, 0.10)', REG);
+        if (b === 0) {   // left-aligned just inside the box's top left corner (centered, a long name ran off the edge)
+          ctx.fillStyle = REG; ctx.font = 'italic bold 13px serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.fillText(r.label, X(x0 + 6), y0 + 4);
+        }
+      }
+    }
+    // slices: a dashed band over their steps, the name under it
+    for (const x of doc.slices) {
+      editor._sliceParts(G, x).forEach((p, i) => {
+        roundBox(p.x0 + 2, G.bandY(p.band) + 6, p.x1 - 2, G.bandY(p.band) + G.BAND_H - 24, 'rgba(220, 180, 80, 0.12)', SLICE, [5, 3]);
+        if (i === 0) text(x.label, (p.x0 + p.x1) / 2, G.bandY(p.band) + G.BAND_H - 13, SLICE, 'bold 11px monospace');
+      });
+    }
+  }
   // rows after the first carry the circuit on: a dashed rule between them
   for (let b = 1; b < G.bands; b++) {
     const y = G.bandY(b) - G.GAP / 2;
@@ -244,6 +288,13 @@ function drawCircuit(ctx, editor, theme, G) {
       ctx.beginPath(); ctx.moveTo(X(cx), cy + 7); ctx.lineTo(X(cx + (G.alg ? -1 : 1) * 7), cy - 7); ctx.stroke();
       return;
     }
+    if (cell.gate === IDENTITY) {               // a placeholder: a dashed outline, as on screen
+      ctx.save(); ctx.setLineDash([4, 3]);
+      box(cx, cy, GATE, GATE, theme.key === 'dark' ? '#2d2d2d' : '#f4f4f4', '#8a8a8a');
+      ctx.restore();
+      text('I', cx, cy, theme.text);
+      return;
+    }
     const label = gateText(cell);
     const w = Math.max(GATE, 12 + 7.5 * label.length);
     const fill = familyColour(gateFamily(cell));
@@ -266,6 +317,65 @@ function drawCircuit(ctx, editor, theme, G) {
     const out = measuredAt[q] >= 0 ? ({ 0: '0', 1: '1', discard: '⏚' })[doc.outputs[q]] : EFFECT_TEXT[doc.outputs[q]];
     if (out) text(out, wireEnd + 22, G.wireY(q, undefined, G.bands - 1), theme.text, '15px serif');
   }
+  if (readout) drawReadout(ctx, doc, G, theme, X, text, wireEnd);
+}
+
+/** The readouts past the wire ends, as the Circuit Editor shows them. */
+function drawReadout(ctx, doc, G, theme, X, text, wireEnd) {
+  const r = readoutOf(doc), last = G.bands - 1, DQ = G.DQ;
+  const x0 = wireEnd + G.readoutX, W = G.readoutW, cx = x0 + W / 2;
+  const frame = (y0, h, colour) => {
+    ctx.save(); ctx.beginPath(); ctx.rect(X(x0, W), y0, W, h);
+    ctx.strokeStyle = colour; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+  };
+  const fillBox = (x, y, w, h, colour) => { ctx.fillStyle = colour; ctx.beginPath(); ctx.rect(X(x, w), y, w, h); ctx.fill(); };
+  const mono = '11px monospace';
+  const left = (s, x, y, colour, font) => { ctx.fillStyle = colour; ctx.font = font; ctx.textAlign = G.alg ? 'right' : 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, X(x), y); };
+  for (let q = 0; q < doc.nQubits; q++) {
+    if (doc.registerOf(q)) continue;
+    const y = G.wireY(q, undefined, last), w = (r.wires || []).find(v => v.q === q);
+    frame(y - 15, 30, theme.faint);
+    if (!w) { text('—', cx, y, theme.faint, '13px sans-serif'); continue; }
+    left(`|1⟩ ${percentText(w.p1)}`, x0 + 6, y - 5, theme.text, mono);
+    fillBox(x0 + 6, y + 5, W - 12, 5, theme.track);
+    fillBox(x0 + 6, y + 5, (W - 12) * Math.max(0, Math.min(1, w.p1)), 5, '#4fc1ff');
+  }
+  for (const reg of doc.registers) {
+    const top = G.wireY(reg.q0, undefined, last) - DQ / 2 + 8, bottom = G.wireY(reg.q1, undefined, last) + DQ / 2 - 8;
+    const h = Math.max(30, bottom - top), y0 = (top + bottom) / 2 - h / 2;
+    frame(y0, h, theme.key === 'dark' ? '#4ec9b0' : '#2a8c7a');
+    const rr = (r.registers || []).find(v => v.reg.id === reg.id);
+    if (!rr) { text('—', cx, y0 + h / 2, theme.faint, '13px sans-serif'); continue; }
+    // the heading as on screen: "a = 5" / "62%", a line too long for the box wrapped at its spaces
+    const font = '10px monospace';
+    ctx.font = font;
+    const lines = [];
+    const fits = s => ctx.measureText(s).width <= W - 10;
+    for (const part of registerHeading(rr).split(' · ').flatMap(p => (fits(p) ? [p] : p.split(/(?<=:) /)))) {   // break after "name:" first
+      let cur = '';
+      for (const word of part.split(' ')) {
+        const next = cur ? `${cur} ${word}` : word;
+        if (cur && !fits(next)) { lines.push(cur); cur = word; } else cur = next;
+      }
+      lines.push(cur);
+    }
+    lines.forEach((s, i) => left(s, x0 + 5, y0 + 9 + i * 12, theme.text, font));
+    const below = 6 + lines.length * 12;
+    if (rr.k <= 5) {
+      const n = rr.p.length, axis = rr.k <= 3 ? 11 : 0;
+      const hx0 = x0 + 6, hw = W - 12, hy1 = y0 + h - 5 - axis, hh = Math.max(6, hy1 - (y0 + below));
+      const bw = hw / n;
+      rr.p.forEach((pv, v) => {
+        const bh = Math.max(pv > 1e-9 ? 2 : 0, pv * hh);
+        fillBox(hx0 + v * bw + 0.5, hy1 - bh, Math.max(1, bw - 1), bh, rr.ties.includes(v) ? '#4ec9b0' : 'rgba(78, 201, 176, 0.55)');
+        if (axis) text(String(v), hx0 + (v + 0.5) * bw, hy1 + 6, theme.faint, '9px monospace');
+      });
+      ctx.save(); ctx.strokeStyle = theme.faint; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(hx0), hy1); ctx.lineTo(X(hx0 + hw), hy1); ctx.stroke(); ctx.restore();
+    } else {
+      const best = rr.p.map((pv, v) => [v, pv]).filter(([, pv]) => pv > 1e-9).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      best.forEach(([v, pv], i) => left(`${v}: ${percentText(pv)}`, x0 + 6, y0 + below + 6 + i * 12, theme.faint, '10px monospace'));
+    }
+  }
 }
 
 /**
@@ -274,7 +384,7 @@ function drawCircuit(ctx, editor, theme, G) {
  * group counting as one) — each row its own quantikz, all scaled together,
  * the wires ending and starting again with ⋯.
  */
-export function quantikz(doc, width, breaks = []) {
+export function quantikz(doc, width, breaks = [], { readout = false, marks = true } = {}) {
   const n = doc.nQubits;
   const { measuredAt, classicalBefore } = wireKinds(doc);
   const L = t => textToLatex(t).replace(/^\$|\$$/g, '');
@@ -289,9 +399,11 @@ export function quantikz(doc, width, breaks = []) {
     cols.push(c);
   };
   const len = doc.columns.length;
+  const stepCol = [];                       // the column each step is drawn in
   for (let t = 0; t < len;) {
     const g = doc.groupAt(t);
     if (g && g.collapsed && g.start === t) {
+      for (let k = g.start; k <= g.end; k++) stepCol[k] = cols.length;
       const cells = [];
       cells[g.q0] = `\\gate[${g.q1 - g.q0 + 1}]{${L(g.label)}}`;
       for (const { q, anti } of doc.groupControls(g)) {
@@ -302,6 +414,7 @@ export function quantikz(doc, width, breaks = []) {
       pushCol(cells);
       t = g.end + 1; continue;
     }
+    stepCol[t] = cols.length;
     const col = doc.columns[t];
     const parts = col.map((c, q) => (c && c.gate !== MEASURE && c.gate !== IDENTITY ? q : -1)).filter(q => q >= 0);
     const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
@@ -321,16 +434,50 @@ export function quantikz(doc, width, breaks = []) {
     const o = doc.outputs[q];
     outs[q] = o === 'discard' ? '\\ground{}' : o === 'open' ? '' : measuredAt[q] >= 0 ? `\\rstick{$${o}$}` : `\\rstick{$${L(EFFECT_TEXT[o])}$}`;
   }
+  // the readouts: after each wire's output (a register's spans its wires); none on a discarded wire
+  const ro = readout ? readoutOf(doc) : null;
+  if (ro && !ro.why) {
+    const pc = p => percentText(p).replace('%', '\\%');
+    for (const w of ro.wires) {
+      if (doc.outputs[w.q] === 'discard') continue;
+      const txt = `$|1\\rangle$ ${pc(w.p1)}`;
+      outs[w.q] = outs[w.q] ? outs[w.q].replace(/\}$/, ` \\quad ${txt}}`) : `\\rstick{${txt}}`;
+    }
+    for (const r of ro.registers) {
+      if ([...Array(r.k).keys()].some(i => doc.outputs[r.reg.q0 + i] !== 'open')) continue;   // its wires' own outputs come first
+      const name = L(r.reg.label), each = r.ties.length > 1 ? ' each' : '';
+      const what = r.ties.length === 1 ? `$${name} = ${r.ties[0]}$, ${pc(r.top)}`
+        : r.ties.length <= 3 ? `$${name} \\in \\{${r.ties.join(', ')}\\}$, ${pc(r.top)}${each}` : `$${name}$: ${r.ties.length} values, ${pc(r.top)}${each}`;
+      outs[r.reg.q0] = `\\rstick[${r.k}]{${what}}`;
+    }
+  }
   pushCol(outs);                            // (a meter in the last step switches its wire to classical here)
   const outCol = cols.pop();
+  // registers and slices: \gategroup boxes, in each row they reach (on the row's first cell, or the slice's)
+  const groups = [];
+  if (marks) {
+    for (const r of doc.registers) groups.push({ reg: r });
+    for (const x of doc.slices) groups.push({ slice: x });
+  }
   // the rows
   const starts = [0, ...breaks.filter(k => k > 0 && k < cols.length).sort((a, b) => a - b)];
   const rows = starts.map((a, r) => {
     const b = r + 1 < starts.length ? starts[r + 1] : cols.length;
     const last = r === starts.length - 1;
     const lines = [];
+    const extra = Array.from({ length: n }, () => Array(b - a).fill(''));     // \gategroup commands, by wire and column
+    for (const gp of groups) {
+      if (gp.reg) {
+        const r = gp.reg;
+        extra[r.q0][0] += `\\gategroup[wires=${r.q1 - r.q0 + 1},steps=${b - a},style={rounded corners,draw=teal!70!black,fill=teal!8,inner xsep=6pt},background,label style={label position=north west,anchor=south west}]{$${L(r.label)}$}`;
+      } else {
+        const x = gp.slice, c0 = Math.max(a, stepCol[x.start]), c1 = Math.min(b - 1, stepCol[x.end]);
+        if (c0 > c1) continue;
+        extra[0][c0 - a] += `\\gategroup[wires=${n},steps=${c1 - c0 + 1},style={dashed,rounded corners,draw=orange!70!black,fill=yellow!12,inner xsep=2pt},background,label style={label position=below,anchor=north,yshift=-0.2cm}]{\\texttt{${x.label.replace(/[_%#&$]/g, m => '\\' + m)}}}`;  // (no font= key: quantikz expands its label options, and font commands break there)
+      }
+    }
     for (let q = 0; q < n; q++) {
-      const cells = cols.slice(a, b).map(c => c[q]);
+      const cells = cols.slice(a, b).map((c, i) => `${c[q]}${extra[q][i] ? ` ${extra[q][i]}` : ''}`.trim());
       // a wire measured in an earlier row is classical from this row's start
       if (r > 0 && measuredIn[q] >= 0 && measuredIn[q] < a && cells.length && !/setwiretype/.test(cells[0])) cells[0] = `\\setwiretype{c} ${cells[0]}`.trim();
       const left = r === 0 ? (doc.inputs[q] === 'open' ? `\\lstick{$q_{${q}}$}` : `\\lstick{$${L(STATE_TEXT[doc.inputs[q]])}$}`) : '\\lstick{$\\cdots$}';

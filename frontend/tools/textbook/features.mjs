@@ -158,6 +158,7 @@ const RAW = [
   ['circuit', 'circuit-readout', 'Readout at the wire ends', 'The chance of measuring 1 on each wire, and each register’s values, past the output pickers (Readout switch)'],
   ['circuit', 'circuit-register', 'Registers', 'Shift-click qubit labels, ▭ Register: a labeled box round adjacent wires, read out as one number'],
   ['circuit', 'circuit-slice', 'Slices', 'Drag ▯ onto a step (◂ ▸ to widen): a highlighted layer of steps whose matrices, and their product, show in the Numbers Editor'],
+  ['circuit', 'circuit-export-markup', 'Exporting circuit markup', 'Export as on screen (wrapped as shown), with registers, slices and, optionally, the readout — images, TikZ and Quantikz'],
   ['circuit', 'circuit-group', 'Group steps', 'G groups steps into one labeled box; expand/collapse; ungroup'],
   ['circuit', 'circuit-controlled-group', 'Controlled group', 'A control beside a group controls all of it'],
   ['circuit', 'circuit-select-copy', 'Select, copy, paste gates', 'Marquee select, ⌘C/⌘X/⌘V across circuits, Delete'],
@@ -186,6 +187,7 @@ const RAW = [
   ['dirac', 'dirac-saved-formulas', 'Saved formulas', '＋ Save keeps formulas in a list, each with ✓/≈/✗'],
   ['dirac', 'dirac-familiar-pqp', 'Familiar vs PQP forms', 'For processes: ρ ↦ ΣKρK† and the doubled ΣK̂ side by side; Write in'],
   ['dirac', 'dirac-sum', 'Sums in formulas', 'Generate writes Σᵢ; Verify reads sums'],
+  ['dirac', 'dirac-amplitudes', 'A circuit as amplitudes', 'Write as: Amplitudes — the output state on the basis states, 1/√2(|00⟩ + |11⟩), with the chance of each outcome'],
 
   // ---- Proof Editor ----
   ['proof', 'proof-doc-select', 'Proof picker', 'Proof: picker, ＋ New'],

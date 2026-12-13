@@ -15,8 +15,8 @@ import Phase from '../js/core/Phase.js';
 import C from '../js/core/Complex.js';
 import { verify } from '../js/core/Verify.js';
 import circuitToIR from '../js/core/CircuitToIR.js';
-import circuitToDirac from '../js/core/CircuitToDirac.js';
-import { circuitTensor, circuitChannel, outputDensity, wireDistribution } from '../js/core/CircuitGates.js';
+import circuitToDirac, { circuitAmplitudes } from '../js/core/CircuitToDirac.js';
+import { circuitTensor, circuitChannel, outputDensity, wireDistribution, readoutOf, registerHeading } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
@@ -5268,6 +5268,61 @@ log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in
   const k = new CircuitDocument('k', 2); k.setCell(0, 0, { gate: 'X' }); k.setCell(0, 1, { gate: 'id' });
   assert(whyNotClassical(k) === null && !Stab.tableauOf(k).why, 'The Boolean and Stabilizer Views read straight past it');
   assert(!zxOptimise(c).why, 'The Optimizer too');
+}
+
+// === EX3: Exporting readouts, registers and slices ===
+{
+  log('\nEX3: Exporting readouts, registers and slices');
+  const c = new CircuitDocument('ex', 4);
+  for (const q of [0, 1, 2, 3]) c.setInput(q, '0');
+  c.setCell(0, 0, { gate: 'H' }); c.setCell(0, 1, { gate: 'H' });
+  c.setCell(1, 0, { gate: 'ctrl' }); c.setCell(1, 1, { gate: 'ctrl' }); c.setCell(1, 2, { gate: 'X' });
+  c.setCell(2, 2, { gate: 'T' }); c.setCell(2, 3, { gate: 'id' });
+  c.setCell(3, 3, { gate: 'H' }); c.setCell(4, 3, { gate: 'measure' });
+  c.setOutput(2, 'discard');
+  c.addRegister(0, 1); c.addSlice(1, 3);
+  const r = readoutOf(c);
+  assert(r.wires.map(w => w.q).join() === '2,3' && Math.abs(r.wires[1].p1 - 0.5) < 1e-9 && registerHeading(r.registers[0]) === 'a: 4 values · 25% each',
+    'The readout: wires outside registers one by one (q3 is 1 half the time), the register as one number');
+  const one = quantikz(c, '\\textwidth', [], { readout: true, marks: true });
+  assert((one.match(/\\gategroup/g) || []).length === 2 && /wires=2,steps=5/.test(one) && /wires=4,steps=3/.test(one),
+    'Quantikz: the register boxed over every step, the slice over its three');
+  assert(/\\rstick\[2\]\{\$a\$: 4 values, 25\\% each\}/.test(one) && /\\rstick\{\$\|1\\rangle\$ 50\\%\}/.test(one) && !/rstick\{\$\|1\\rangle\$ 25/.test(one),
+    '…the readouts as right-hand labels (a register’s over its wires; none on a discarded wire)');
+  assert(!/font=/.test(one), '…with no font= in a label style (quantikz expands those, and they break)');
+  const wrapped = quantikz(c, '\\textwidth', [2], { readout: true, marks: true });
+  assert((wrapped.match(/\\gategroup/g) || []).length === 4 && /wires=4,steps=1/.test(wrapped) && /wires=4,steps=2/.test(wrapped),
+    'Wrapped: the register again in each row, the slice split where the row breaks');
+  const plain = quantikz(c, '\\textwidth', [], { readout: false, marks: false });
+  assert(!/gategroup|50\\%/.test(plain), 'Both can be left out');
+}
+
+// === DA1: A circuit written as amplitudes of basis states ===
+{
+  log('\nDA1: A circuit written as amplitudes');
+  const mk = (n, f) => { const c = new CircuitDocument('a', n); for (let q = 0; q < n; q++) c.setInput(q, '0'); f(c); return c; };
+  const ok = (c, latex) => SyncController.check(c, latex).exact;
+  const h = mk(2, c => c.setCell(0, 0, { gate: 'H' }));
+  const a = circuitAmplitudes(h);
+  assert(a.latex === '\\frac{1}{\\sqrt{2}}(|00\\rangle + |10\\rangle)' && ok(h, a.latex) && /00 50\.0%, 10 50\.0%/.test(a.info),
+    'H on the top wire: 1/√2(|00⟩ + |10⟩), the size taken out, with the outcomes’ chances');
+  const ph = mk(2, c => { c.setCell(0, 0, { gate: 'H' }); c.setCell(0, 1, { gate: 'H' }); c.setCell(1, 1, { gate: 'T' }); c.setCell(2, 0, { gate: 'S' }); });
+  const b = circuitAmplitudes(ph);
+  assert(/e\^\{i\\pi\/4\}\|01/.test(b.latex) && /\+ i\|10/.test(b.latex) && /e\^\{3i\\pi\/4\}\|11/.test(b.latex) && ok(ph, b.latex),
+    'Phases as e^{iπk/d}, i and −');
+  const hth = mk(1, c => { c.setCell(0, 0, { gate: 'H' }); c.setCell(1, 0, { gate: 'T' }); c.setCell(2, 0, { gate: 'H' }); });
+  const t = circuitAmplitudes(hth);
+  assert(/\\frac\{2\+\\sqrt\{2\}\}\{4\}/.test(t.latex) && ok(hth, t.latex), 'H T H: exact (2 + √2)/4 parts, which Verify confirms');
+  const xz = mk(1, c => { c.setCell(0, 0, { gate: 'X' }); c.setCell(1, 0, { gate: 'Z' }); });
+  assert(circuitAmplitudes(xz).latex === '-|1\\rangle' && ok(xz, '-|1\\rangle'), 'One basis state with a sign: −|1⟩');
+  const le = mk(2, c => { c.setCell(0, 0, { gate: 'H' }); c.tensorOrder = 'little-endian'; });
+  assert(circuitAmplitudes(le).latex === '\\frac{1}{\\sqrt{2}}(|00\\rangle + |01\\rangle)', 'Top wire last: the top qubit is the last digit');
+  const ry = mk(1, c => c.setCell(0, 0, { gate: 'RY', param: '0.3' }));
+  assert(/0\.9888/.test(circuitAmplitudes(ry).latex) && /rounded/.test(circuitAmplitudes(ry).info), 'An angle with no exact form: decimals, and a note saying so');
+  const open = mk(1, c => { c.setInput(0, 'open'); c.setCell(0, 0, { gate: 'H' }); });
+  const m = mk(1, c => { c.setCell(0, 0, { gate: 'H' }); c.setCell(1, 0, { gate: 'measure' }); });
+  assert(!circuitAmplitudes(open).latex && /every input/.test(circuitAmplitudes(open).info) && !circuitAmplitudes(m).latex && /mixture/.test(circuitAmplitudes(m).info),
+    'None for an open input (an operator) or a measurement (a mixture), with the reason');
 }
 
 // === Summary ===

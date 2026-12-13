@@ -39,7 +39,7 @@
  *     the ones below it — a collapsed group of H, controlled-phase and swap
  *     gates (expand it to see them). Drag the grip on its bottom edge, or
  *     use − / + in the inspector, to make it any number of qubits.
- *   - Readout (on unless turned off): past each output picker, the chance of
+ *   - Readout (on unless turned off; exported too, as an option): past each output picker, the chance of
  *     measuring 1 on that wire (hover: P(0), P(1), its Bloch vector, and whether
  *     it is pure or entangled), of the state the circuit makes from its inputs;
  *     with an open input it is a map, so a dash.
@@ -63,7 +63,7 @@ import { latexToUnicode } from '../../core/LatexSymbols.js';
 import CircuitDocument, { MAX_QUBITS, copyCells, MACROS } from './CircuitDocument.js';
 import DocumentStore from '../DocumentStore.js';
 import { derivedDiagram } from './CircuitDiagramLink.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, outputDensity, wireDistribution } from '../../core/CircuitGates.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText } from '../../core/CircuitGates.js';
 import Highlight from '../../core/Highlight.js';
 import { bookmarkName } from '../Subject.js';
 import { exportButton } from '../../export/ExportHub.js';
@@ -458,17 +458,20 @@ export default class CircuitEditor {
    * the first carries on the circuit, all its wires again (wrap: false lays
    * it out on one line; steps: N wraps after every N slots — both for export).
    */
-  _geom({ wrap = true, steps = null } = {}) {
+  _geom({ wrap = true, steps = null, readout = null, trim = false, breaksAt = null } = {}) {
     const doc = this.doc, len = doc.columns.length, n = doc.nQubits;
     const byCount = Number.isInteger(steps) && steps > 0;
-    // on screen, the readouts need room past the output pickers (not in exports)
-    const RIGHT = this.showReadout && wrap && !byCount ? RIGHT_BASE + READOUT_X - 4 + READOUT_W : RIGHT_BASE;
+    // the readouts need room past the output pickers (on screen when shown; in an export when asked for)
+    const withReadout = readout === null ? this.showReadout && wrap && !byCount : !!readout;
+    const RIGHT = withReadout ? RIGHT_BASE + READOUT_X - 4 + READOUT_W : RIGHT_BASE;
     const avail = wrap && !byCount && this.stageWrap ? Math.max(LEFT + DT + RIGHT, this.stageWrap.clientWidth - 24) : Infinity;
     const limit = avail - 28;                // room for the arrowheads; only the last band needs room for the output pickers
     const slots = [], bandEnd = [];
     let x = LEFT, band = 0, inBand = 0;
+    // breaksAt (exports, "as on screen"): the steps that start a new band (as the editor showed it)
+    const fixed = breaksAt ? new Set(breaksAt) : null;
     const put = (sl, w) => {
-      const full = byCount ? inBand >= steps && !sl.empty : x + w > limit && x > LEFT;
+      const full = fixed ? fixed.has(sl.t0) && x > LEFT : byCount ? inBand >= steps && !sl.empty : x + w > limit && x > LEFT;
       if (full) { bandEnd[band] = x; band++; x = LEFT; inBand = 0; }   // carry on in the next band
       inBand++;
       Object.assign(sl, { x0: x, w, cx: x + w / 2, band });
@@ -492,7 +495,7 @@ export default class CircuitEditor {
     bandEnd[band] = x;
     // the last band also holds the output pickers: what would run under them goes on to one more band
     const tail = slots.filter(sl => sl.band === band);
-    if (isFinite(avail) && x > avail - RIGHT && tail.length > 1) {
+    if (!fixed && isFinite(avail) && x > avail - RIGHT && tail.length > 1) {
       const over = tail.filter(sl => sl.x0 + sl.w > avail - RIGHT);
       if (over.length < tail.length) {
         bandEnd[band] = Math.max(...tail.filter(sl => !over.includes(sl)).map(sl => sl.x0 + sl.w));
@@ -506,11 +509,12 @@ export default class CircuitEditor {
     const bandY = b => b * (BAND_H + GAP);
     const slotOf = t => slots.find(sl => sl.t0 <= t && t <= sl.t1) || slots[slots.length - 1];
     const end = bandEnd[bands - 1];
-    const W = Math.max(isFinite(avail) ? avail : 0, ...bandEnd.slice(0, -1).map(e => e + 28), end + RIGHT), H = bands * BAND_H + (bands - 1) * GAP;
+    // trim (exports): only as wide as the circuit, not the panel
+    const W = Math.max(isFinite(avail) && !trim ? avail : 0, ...bandEnd.slice(0, -1).map(e => e + 28), end + RIGHT), H = bands * BAND_H + (bands - 1) * GAP;
     const alg = this.orientation === 'algebraic';
     const boundarySlot = b => slots.find(v => v.t0 === b) || null;
     return {
-      n, W, H, alg, slots, slotOf, end, bands, bandEnd: b => bandEnd[b], bandY, BAND_H, GAP,
+      n, W, H, alg, slots, slotOf, end, bands, readout: withReadout, RIGHT, readoutX: READOUT_X, readoutW: READOUT_W, DQ, TOP, bandEnd: b => bandEnd[b], bandY, BAND_H, GAP,
       colX: t => slotOf(t).cx,
       /** The band at a y on the stage, and the y within it. */
       bandAt: y => { const b = Math.max(0, Math.min(bands - 1, Math.floor(y / (BAND_H + GAP)))); return { b, ly: y - bandY(b) }; },
@@ -927,57 +931,47 @@ export default class CircuitEditor {
    * discard there is not applied). With an open input the circuit is a map, not a state: then a dash.
    */
   _renderReadout(G, place, wireEnd) {
-    const doc = this.doc, n = doc.nQubits, last = G.bands - 1;
-    const out = outputDensity(doc);
+    const doc = this.doc, last = G.bands - 1;
+    const r = readoutOf(doc);
     const { measuredAt } = wireKinds(doc);
     const x0 = wireEnd + READOUT_X;
-    const why = !out ? 'A gate has a symbol (α, θ): no numbers to read out'
-      : out.open ? `Qubit${out.open.length === 1 ? ` ${out.open[0]}'s input is` : `s ${out.open.join(', ')}' inputs are`} open, so the circuit is a map, not a state: choose input states (|0⟩, |+⟩, …) to read out what comes out`
-        : '';
-    const pctOf = p => (p < 0.0005 ? '0%' : p > 0.9995 ? '100%' : `${(100 * p).toFixed(p < 0.1 || p > 0.9 ? 1 : 0)}%`);
-    for (let q = 0; q < n; q++) {
-      if (doc.registerOf(q)) continue;
+    const none = el => { el.classList.add('none'); el.textContent = '—'; el.title = r.why; };
+    if (r.why) {
+      for (let q = 0; q < doc.nQubits; q++) if (!doc.registerOf(q)) {
+        const el = document.createElement('div'); el.className = 'circuit-readout'; none(el);
+        place(el, x0 + READOUT_W / 2, G.wireY(q, undefined, last), READOUT_W, 30);
+      }
+    }
+    for (const w of r.wires || []) {
       const el = document.createElement('div');
       el.className = 'circuit-readout';
-      if (why) { el.classList.add('none'); el.textContent = '—'; el.title = why; }
-      else {
-        const [, p1] = wireDistribution(out.rho, n, [q]);
-        const r = reducedQubit(out.rho, n, q);
-        const bar = document.createElement('div'); bar.className = 'circuit-readout-bar';
-        const fill = document.createElement('div'); fill.className = 'circuit-readout-fill'; fill.style.width = `${Math.max(0, Math.min(1, p1)) * 100}%`;
-        bar.appendChild(fill);
-        const txt = document.createElement('div'); txt.className = 'circuit-readout-text'; txt.textContent = `|1⟩ ${pctOf(p1)}`;
-        el.append(txt, bar);
-        el.title = `Qubit ${q}: P(0) = ${pctOf(1 - p1)}, P(1) = ${pctOf(p1)} · Bloch vector (${r.bloch.map(v => v.toFixed(2)).join(', ')})`
-          + (r.purity > 0.999 ? ' — a pure state of its own' : ` — mixed (length ${r.purity.toFixed(2)}): ${measuredAt[q] >= 0 ? 'it was measured' : 'entangled with other wires'}`);
-      }
-      place(el, x0 + READOUT_W / 2, G.wireY(q, undefined, last), READOUT_W, 30);
+      const bar = document.createElement('div'); bar.className = 'circuit-readout-bar';
+      const fill = document.createElement('div'); fill.className = 'circuit-readout-fill'; fill.style.width = `${Math.max(0, Math.min(1, w.p1)) * 100}%`;
+      bar.appendChild(fill);
+      const txt = document.createElement('div'); txt.className = 'circuit-readout-text'; txt.textContent = `|1⟩ ${percentText(w.p1)}`;
+      el.append(txt, bar);
+      el.title = `Qubit ${w.q}: P(0) = ${percentText(1 - w.p1)}, P(1) = ${percentText(w.p1)} · Bloch vector (${w.bloch.map(v => v.toFixed(2)).join(', ')})`
+        + (w.purity > 0.999 ? ' — a pure state of its own' : ` — mixed (length ${w.purity.toFixed(2)}): ${measuredAt[w.q] >= 0 ? 'it was measured' : 'entangled with other wires'}`);
+      place(el, x0 + READOUT_W / 2, G.wireY(w.q, undefined, last), READOUT_W, 30);
     }
     for (const reg of doc.registers) {
-      const wires = []; for (let q = reg.q0; q <= reg.q1; q++) wires.push(q);
-      if (doc.tensorOrder === 'little-endian') wires.reverse();      // the top wire is the last digit
-      const k = wires.length;
       const top = G.wireY(reg.q0, undefined, last) - DQ / 2 + 8, bottom = G.wireY(reg.q1, undefined, last) + DQ / 2 - 8;
       const el = document.createElement('div');
       el.className = 'circuit-readout register';
-      if (why) { el.classList.add('none'); el.textContent = '—'; el.title = why; }
+      const rr = (r.registers || []).find(x => x.reg.id === reg.id);
+      if (!rr) none(el);
       else {
-        const p = wireDistribution(out.rho, n, wires);
-        const top = Math.max(...p), best = p.indexOf(top);
-        const ties = p.map((pv, v) => (Math.abs(pv - top) < 1e-9 ? v : -1)).filter(v => v >= 0);
+        const { k, p, ties } = rr;
         const bin = v => v.toString(2).padStart(k, '0');
         const head = document.createElement('div'); head.className = 'circuit-readout-text';
-        // the most likely value; several equally likely: those (or how many)
-        head.textContent = ties.length === 1 ? `${reg.label} = ${best} · ${pctOf(top)}`
-          : ties.length <= 3 ? `${reg.label} ∈ {${ties.join(', ')}} · ${pctOf(top)} each`
-            : `${reg.label}: ${ties.length} values · ${pctOf(top)} each`;
+        head.textContent = registerHeading(rr);
         el.appendChild(head);
         if (k <= 5) {
           const hist = document.createElement('div'); hist.className = 'circuit-readout-hist';
           p.forEach((pv, v) => {
             const b = document.createElement('div'); b.className = 'circuit-readout-col' + (ties.includes(v) ? ' best' : '');
             b.style.height = `${Math.max(pv > 1e-9 ? 4 : 0, pv * 100)}%`;
-            b.title = `${reg.label} = ${v} (${bin(v)}): ${pctOf(pv)}`;
+            b.title = `${reg.label} = ${v} (${bin(v)}): ${percentText(pv)}`;
             hist.appendChild(b);
           });
           el.appendChild(hist);
@@ -988,11 +982,11 @@ export default class CircuitEditor {
           }
         } else {
           const list = document.createElement('div'); list.className = 'circuit-readout-list';
-          list.textContent = p.map((pv, v) => [v, pv]).filter(([, pv]) => pv > 1e-9).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([v, pv]) => `${v}: ${pctOf(pv)}`).join(' · ');
+          list.textContent = p.map((pv, v) => [v, pv]).filter(([, pv]) => pv > 1e-9).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([v, pv]) => `${v}: ${percentText(pv)}`).join(' · ');
           el.appendChild(list);
         }
         el.title = `Register ${reg.label} (qubit${k === 1 ? ` ${reg.q0}` : `s ${reg.q0}–${reg.q1}`}, ${doc.tensorOrder === 'little-endian' ? 'the top wire the last digit' : 'the top wire the first digit'}): the probability of each value\n`
-          + p.map((pv, v) => (pv > 1e-9 ? `${v} (${bin(v)}): ${pctOf(pv)}` : null)).filter(Boolean).join('\n');
+          + p.map((pv, v) => (pv > 1e-9 ? `${v} (${bin(v)}): ${percentText(pv)}` : null)).filter(Boolean).join('\n');
       }
       place(el, x0 + READOUT_W / 2, (top + bottom) / 2, READOUT_W, Math.max(30, bottom - top));
     }
@@ -1666,15 +1660,3 @@ function range(ns) {
   return ns.length > 2 && consecutive ? `${ns[0]}–${ns[ns.length - 1]}` : ns.join(', ');
 }
 
-/** One qubit's own state, from a density operator on n qubits: its Bloch vector and that vector's length (1: pure). */
-function reducedQubit(rho, n, q) {
-  const r = [[[0, 0], [0, 0]], [[0, 0], [0, 0]]];
-  const m = 1 << (n - 1 - q);
-  for (let i = 0; i < rho.rows; i++) for (let j = 0; j < rho.cols; j++) {
-    if ((i & ~m) !== (j & ~m)) continue;
-    const v = rho.get(i, j), a = (i & m) ? 1 : 0, b = (j & m) ? 1 : 0;
-    r[a][b] = [r[a][b][0] + v[0], r[a][b][1] + v[1]];
-  }
-  const bloch = [2 * r[0][1][0], -2 * r[0][1][1], r[0][0][0] - r[1][1][0]].map(v => (Math.abs(v) < 5e-10 ? 0 : v));
-  return { bloch, purity: Math.hypot(...bloch) };
-}

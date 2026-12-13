@@ -12,12 +12,16 @@
  * notations, and both are shown side by side: the familiar one (ρ ↦ Σ K ρ K†,
  * or a density operator) and PQP's doubled one (Σ K̂). "Write in" picks which
  * goes in the editor; either is checked against the diagram.
+ *
+ * A circuit can be written step by step (C_k ⋯ C_1 |00⟩) or, when every input
+ * is set, as its output state's amplitudes on the basis states ("Write as").
  */
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import SyncController from '../../core/SyncController.js';
 import Highlight from '../../core/Highlight.js';
 import { tensorOrderLabels } from '../../core/FlowDirection.js';
+import { circuitAmplitudes } from '../../core/CircuitToDirac.js';
 
 export default class DiracEditor {
   static get typeName() { return 'Dirac Formula Editor'; }
@@ -33,6 +37,7 @@ export default class DiracEditor {
       .map(f => (typeof f === 'string' ? { docId: st.docId || null, text: f } : f))
       .filter(f => f && typeof f.text === 'string');
     this.notation = st.notation === 'pqp' ? 'pqp' : 'familiar';            // for quantum processes
+    this.form = st.form === 'amplitudes' ? 'amplitudes' : 'steps';         // for circuits
     // Fill in the generated expression when a document is linked? Off in exercises where the
     // student writes the formula: the editor then starts empty, and Generate is there if they want it.
     this.autoGenerate = st.autoGenerate !== false;
@@ -143,6 +148,27 @@ export default class DiracEditor {
     this.notationWrapEl.append(nl, this.notationSelectEl);
     this.docBarEl.appendChild(this.notationWrapEl);
 
+    // Circuits: step by step, or the output state as amplitudes of basis states
+    this.formWrapEl = document.createElement('span');
+    this.formWrapEl.className = 'dirac-notation';
+    this.formWrapEl.hidden = true;
+    const fl = document.createElement('span'); fl.textContent = 'Write as';
+    fl.className = 'dirac-dim';
+    this.formSelectEl = document.createElement('select');
+    this.formSelectEl.className = 'editor-type-select';
+    this.formSelectEl.title = 'Steps: the gates applied to the inputs, latest on the left. Amplitudes: the state the circuit ends in, as a sum of basis states (|00⟩, |01⟩, …), with each outcome’s chance';
+    for (const [v, t] of [['steps', 'Steps'], ['amplitudes', 'Amplitudes']]) {
+      const o = document.createElement('option'); o.value = v; o.textContent = t; this.formSelectEl.appendChild(o);
+    }
+    this.formSelectEl.value = this.form;
+    this.formSelectEl.addEventListener('change', () => {
+      this.form = this.formSelectEl.value;
+      if (this.syncController && !this.syncController.diracAuthored) this._generateInto();
+      else this._onGenerate();   // the student's own text stays; the new form is offered under it
+    });
+    this.formWrapEl.append(fl, this.formSelectEl);
+    this.docBarEl.appendChild(this.formWrapEl);
+
     this.el.appendChild(this.docBarEl);
 
     this._onStoreChange = () => this._refreshDocSelect();
@@ -174,6 +200,7 @@ export default class DiracEditor {
   /** Panel state for workbooks: what is linked, the expression, saved formulas. */
   getState() {
     return { docId: this.linkedDocId, text: this.textarea.value, notation: this.notation,
+      ...(this.form === 'amplitudes' ? { form: 'amplitudes' } : {}),
       authored: !!(this.syncController && this.syncController.diracAuthored), formulas: this.formulas.map(f => ({ ...f })),
       ...(this.autoGenerate ? {} : { autoGenerate: false }) };
   }
@@ -227,9 +254,22 @@ export default class DiracEditor {
   }
 
   /** Put the linked document's generated expression in the textarea and verify it now. */
+  /**
+   * The linked document's expression: for a circuit "as amplitudes", its output
+   * state (falling back to the steps, with the reason, when it has none).
+   */
+  _generate() {
+    const doc = this.syncController.doc;
+    if (doc.kind !== 'circuit' || this.form !== 'amplitudes') return this.syncController.generateDirac();
+    const amp = circuitAmplitudes(doc);
+    if (amp.latex) return amp;
+    const steps = this.syncController.generateDirac();
+    return { ...steps, note: `Written as steps: ${amp.info.replace(/^./, c => c.toLowerCase())}` };
+  }
+
   _generateInto() {
     const sc = this.syncController;
-    const result = sc.generateDirac();
+    const result = this._generate();
     const latex = this._chosen(result);
     this._gen = result;
     this._showInfoPanel(this._chosenInfo(result));
@@ -252,8 +292,9 @@ export default class DiracEditor {
     return result[this.notation].latex || result.familiar.latex || result.pqp.latex || '';
   }
   _chosenInfo(result) {
-    if (!result.familiar) return result.info || '';
-    return (result[this.notation].latex ? result[this.notation] : result.familiar).info || result.info || '';
+    const info = !result.familiar ? result.info || ''
+      : (result[this.notation].latex ? result[this.notation] : result.familiar).info || result.info || '';
+    return [result.note, info].filter(Boolean).join(' · ');   // note: why it is not in the form asked for
   }
 
   /**
@@ -349,7 +390,7 @@ export default class DiracEditor {
 
   _onGenerate() {
     if (!this.syncController) return;
-    const result = this.syncController.generateDirac();
+    const result = this._generate();
     if (!result) return;
     this._gen = result;
 
@@ -433,6 +474,7 @@ export default class DiracEditor {
 
   _updateSyncBar() {
     const doc = this.syncController ? this.syncController.doc : null;
+    this.formWrapEl.hidden = !(doc && doc.kind === 'circuit');
     this.orderNoteEl.textContent = doc
       // the first wire is the top one of a circuit, the left one of a diagram (in its PQP frame)
       ? `⊗ order: ${tensorOrderLabels(doc.kind === 'circuit' ? 'top' : 'left')[doc.tensorOrder === 'little-endian' ? 'little-endian' : 'big-endian'].replace(/^./, c => c.toLowerCase())}`
