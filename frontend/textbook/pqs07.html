@@ -60,8 +60,8 @@
     <p>The demo is PQS’s circuit (7.4), with every phase set to π/4, so it has six CNOTs and four T gates. Read its phase
       polynomial in the Boolean View. It has only three terms, because two of the T gates act on the same parity. Then
       look at the Optimizer. With <span class="ui">Clifford simplification</span>, it gets the circuit down to two T gates
-      as well, though its circuit is longer than PQS’s hand-made one (7.6). Section 7.6 below explains what the Optimizer
-      can and cannot do with T gates.</p>
+      as well, though its circuit is longer than PQS’s hand-made one (7.6). Section 7.6 below explains how the Optimizer
+      handles T gates.</p>
 
     <!-- ============================================================ -->
     <h2 id="sec-7-1" data-nav="Phase polynomials and path sums">Phase polynomials and path sums <small>(PQS §7.1)</small></h2>
@@ -136,9 +136,8 @@
       finishes the job. This is PQS’s Algorithm 3. It works from the inputs rather than the outputs, because the outputs of
       a phase-gadget form are no longer all free. How small the result is depends on the order you choose, and an extra
       qubit in |0⟩ can give you room to apply several phases at once.</p>
-    <p>The Boolean View’s <span class="ui">Synthesize as CNOTs</span> button does only the very last step. It builds a
-      CNOT circuit with the right parity matrix and leaves the phases out, as its note says. The rest of Algorithm 3 is
-      yours to do by hand in Exercise 7.2.</p>
+    <p>The Boolean View’s <span class="ui">Synthesize as CNOTs</span> button does the last step: it builds a
+      CNOT circuit with the right parity matrix. Exercise 7.2 has you run the rest of Algorithm 3.</p>
 
     <h3 id="sec-7-1-4">Universal circuits with path sums <small>(PQS §7.1.4)</small></h3>
     <p>CNOTs and phase gates send basis states to basis states, so on their own they can never be universal. You need a
@@ -174,7 +173,7 @@
       wire stands for many qubits, a thick spider for many spiders side by side, and a <em>matrix arrow</em> for a parity
       map given by an 𝔽₂ matrix, as in Chapter 4. Rules for these, and for splitting and joining registers, let a whole
       family of phase gadgets be drawn as one. PQS uses this notation in its later chapters on Clifford+T and on error
-      correction. The Playground has no thick wires, so this section has no demo or exercise.</p>
+      correction.</p>
 
     <!-- ============================================================ -->
     <h2 id="sec-7-3" data-nav="Pauli exponentials">Pauli exponentials <small>(PQS §7.3)</small></h2>
@@ -223,8 +222,7 @@
     <p>A physical system evolves by $e^{-itH}$, where H is its Hamiltonian. Many useful Hamiltonians are sums of Pauli
       strings with real coefficients. If the strings all commute, $e^{-itH}$ is simply a product of Pauli exponentials,
       one for each term. If they do not, you can split the time into many small slices and approximate each slice by
-      such a product. This is <em>Trotterisation</em>, and PQS bounds its error with the commutators of the terms. The
-      Playground has no Hamiltonian editor, so this section has no demo.</p>
+      such a product. This is <em>Trotterisation</em>, and PQS bounds its error with the commutators of the terms.</p>
 
     <!-- ============================================================ -->
     <h2 id="sec-7-6" data-nav="Simplifying diagrams">Simplifying universal diagrams <small>(PQS §7.6)</small></h2>
@@ -247,9 +245,8 @@
       from measurement-based quantum computing (Chapter 9).</p>
     <div class="box caveat">
       <p class="box-title">What the Optimizer does with T gates</p>
-      <p>The Optimizer does the first part of this, and no more. It makes the diagram graph-like, fuses spiders, removes
-        identities, and applies local complementation and pivoting to internal spiders with Clifford phases. It has no
-        phase-gadget rules, neither Lemmas 7.6.1–7.6.2 nor gadget fusion. Its rewrites keep a gflow, which is what lets
+      <p>The Optimizer does the first part of this. It makes the diagram graph-like, fuses spiders, removes
+        identities, and applies local complementation and pivoting to internal spiders with Clifford phases. Its rewrites keep a gflow, which is what lets
         it extract a circuit again, working from the outputs back as in Chapter 5. A T gate disappears only when two spiders with
         non-Clifford phases fuse into one. That happens in the tour, where Clifford simplification brings the two π/4 phases
         on x₁ ⊕ x₂ onto one spider, and they come out as a single π/2. Exercise 7.6 shows a circuit where the Optimizer keeps most of its T gates even
@@ -352,7 +349,7 @@
         <tr><td>The quantum Fourier transform from its path sum</td><td>§7.1.5, (7.25)–(7.27), Exercise 7.5</td><td>The QFT block; demo 7.3; Exercise 7.5</td></tr>
         <tr><td>Pauli exponentials, and the notation P(α)</td><td>Def. 7.3.7, (7.65), Props 7.3.9, 7.3.10</td><td>Demo 7.2; Exercise 7.3</td></tr>
         <tr><td>Pauli exponentials are universal; Pauli exponential form</td><td>Thm 7.4.2, Def. 7.4.5, Props 7.4.6, 7.4.7</td><td>—</td></tr>
-        <tr><td>Simplifying universal diagrams; at most n + m + 2k spiders</td><td>§7.6, Lemmas 7.6.1–7.6.8, Prop. 7.6.5</td><td>The Optimizer (without the gadget rules); Exercise 7.6</td></tr>
+        <tr><td>Simplifying universal diagrams; at most n + m + 2k spiders</td><td>§7.6, Lemmas 7.6.1–7.6.8, Prop. 7.6.5</td><td>The Optimizer; Exercise 7.6</td></tr>
         <tr><td>Extracting a circuit is hard in general</td><td>§7.6.2, Exercise 7.13</td><td>The Optimizer extracts from diagrams with gflow</td></tr>
       </tbody>
     </table>

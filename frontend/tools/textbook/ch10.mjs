@@ -18,7 +18,7 @@
  *     form tells them apart, which the checks below use.
  */
 import {
-  add, wire, proof, richProof, diagram, circuit, leaf, split, withExercise, NT, DocumentStore, DiagramDocument,
+  add, wire, proof, richProof, rewriteProof, diagram, circuit, leaf, split, withExercise, NT, DocumentStore, DiagramDocument,
   T, dot, disc, num,
 } from '../demo-kit.mjs';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
@@ -234,9 +234,10 @@ demos.push({
   name: '10.3 The laws',
   description: 'PQP §10.3 in the Playground’s numbers: complementarity (10.48); the κ-copy rule (10.56); CNOT twice is '
     + 'nothing (10.54); the π-commute rule (10.70), up to a global phase; color change (10.66); strong '
-    + 'complementarity (10.58), checked with numbers; and an X error spreading through a CNOT, step by step.',
+    + 'complementarity (10.58), by its rewrite; and an X error spreading through a CNOT, step by step.',
   features: ['proof-check', 'proof-relation', 'node-z-spider', 'node-x-spider', 'node-hadamard', 'rewrite-hopf', 'rule-hopf',
-    'rewrite-pi-copy', 'rule-picopy', 'rewrite-fuse', 'rule-fuse', 'rewrite-colour-change', 'rule-colour', 'rules-reference'],
+    'rewrite-pi-copy', 'rule-picopy', 'rewrite-fuse', 'rule-fuse', 'rewrite-colour-change', 'rule-colour', 'rules-reference',
+    'rule-bialgebra'],
   build() {
     const comp = proof('Complementarity (10.48)', [
       { build: d => { const i = W(d, 200, 360), z = Z(d, 200, 280, 1, 2), x = X(d, 200, 160, 2, 1); wire(d, i, 0, z, 0); wire(d, z, 0, x, 0); wire(d, z, 1, x, 1); } },
@@ -265,14 +266,11 @@ demos.push({
       { build: d => { const i = W(d, 200, 360), h1 = add(d, NT.HADAMARD, 200, 300), z = Z(d, 200, 220, 1, 1, '\\alpha'), h2 = add(d, NT.HADAMARD, 200, 140);
         wire(d, i, 0, h1, 0); wire(d, h1, 0, z, 0); wire(d, z, 0, h2, 0); }, note: 'color change: H on every leg (10.66)' },
     ]);
-    proof('Strong complementarity (10.58)', [
-      { build: d => { const a = W(d, 150, 380), b = W(d, 250, 380), x = X(d, 200, 300, 2, 1), z = Z(d, 200, 200, 1, 2);
-        wire(d, a, 0, x, 0); wire(d, b, 0, x, 1); wire(d, x, 0, z, 0); } },
-      { build: d => { const a = W(d, 150, 380), b = W(d, 250, 380), z1 = Z(d, 150, 300, 1, 2), z2 = Z(d, 250, 300, 1, 2);
-        const x1 = X(d, 150, 200, 2, 1), x2 = X(d, 250, 200, 2, 1);
-        wire(d, a, 0, z1, 0); wire(d, b, 0, z2, 0); wire(d, z1, 0, x1, 0); wire(d, z1, 1, x2, 0); wire(d, z2, 0, x1, 1); wire(d, z2, 1, x2, 1); num(d, '√2', 330, 250); },
-        note: 'strong complementarity (bialgebra), checked with numbers: there is no rewrite for it' },
-    ]);
+    rewriteProof('Strong complementarity (10.58)', d => {
+      const a = W(d, 150, 380), b = W(d, 250, 380), x = X(d, 200, 300, 2, 1), z = Z(d, 200, 200, 1, 2);
+      wire(d, a, 0, x, 0); wire(d, b, 0, x, 1); wire(d, x, 0, z, 0);
+    }, [{ rule: 'bialgebra', pick: d => [...d.nodes.values()].filter(n => /spider/.test(n.type.key)),
+      note: 'strong complementarity (bialgebra, PQP (10.58)): an X and a Z spider joined by one wire become a 4-cycle, and a number' }]);
     proof('An X error spreads through a CNOT', [
       { build: cnotX({ inX: true }) },
       { build: cnotX({ outC: true, mid: true }), note: 'π-copy through the Z spider (10.68)' },
@@ -401,7 +399,7 @@ exercises.push({
   statement: 'PQP Chapter 10 lists the laws of the whole book in one place. The starter has five proofs, **Proof 1** to '
     + '**Proof 5** (the Proof Editor’s menu), each one checked step with no rule named.\n\n'
     + '- (a) For each, answer the question below: which law is it?\n'
-    + '- (b) Then name it in the proof: write the law (with its equation number) in the step’s **rule…** box, or pick it from the Rule Reference (📖) where it is there.',
+    + '- (b) Then name it in the proof: write the law (with its equation number) in the step’s **rule…** box, or pick it from the Rule Reference (📖).',
   done: 'All five are named, in the questions and in the proofs.',
   checks: [
     lawQ(1, 4, 'A Z phase meets a Z (white-dot) measurement and is gone: (10.28).', lawWhy(4, { 0: 'Nothing fuses into one spider here: the measurement is still there, the phase is not.', 3: 'Causality is about discarding; here the output is measured.' })),
@@ -692,8 +690,8 @@ exercises.push({
     + 'Design the rest so that qubits **0 and 3** end in the Bell state $\\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$, '
     + 'although they never met. The rules: **no quantum gate may act on qubits from both halves**, except that qubits 1 '
     + 'and 2 meet at a measuring station in the middle (any gates on 1 and 2 together are allowed, then measurement); '
-    + 'qubit 3 may be corrected by gates **classically controlled** by the bits measured there. (The checker cannot '
-    + 'see these rules: keep to them.)\n\n'
+    + 'qubit 3 may be corrected by gates **classically controlled** by the bits measured there. (Keep to these rules '
+    + 'yourself.)\n\n'
     + '- (a) Build it in **Swap**. The ingredients are all in PQP §10.2.3.3: the Bell measurement and its corrections (10.46)–(10.47).\n'
     + '- (b) Before adding the corrections, look at qubits 0 and 3 in the Numbers Editor (as ρ). Answer the question below.\n'
     + '- (c) Not graded: draw the protocol as a diagram, with the Bell pairs as cups and the Bell measurement as a cap, and say in one line why it is “teleportation of half a Bell pair”.',

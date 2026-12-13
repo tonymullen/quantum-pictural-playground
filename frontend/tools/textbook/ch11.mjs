@@ -520,8 +520,8 @@ exercises.push({
     'numbers-linked', 'numbers-colour-map', 'numbers-matrix', 'proof-goal', 'rewrite-hopf', 'rule-hopf',
     'exercise-goal-progress', 'exercise-submit', 'exercise-choice'],
   statement: 'PQP §11.2.1: in the theory of relations there is only one ONB on a two-element set, yet there are spiders '
-    + 'of two colors. The gray (here red) one relates bit strings with an **even** number of 1s. The Playground computes '
-    + 'only with complex matrices, but going beyond PQP: the phase-free red spider’s matrix has non-negative entries, '
+    + 'of two colors. The gray (here red) one relates bit strings with an **even** number of 1s. Going beyond PQP: '
+    + 'the phase-free red spider’s matrix has non-negative entries, '
     + 'non-zero exactly where PQP’s relation holds.\n\n'
     + '- (a) In **XOR**, put a red spider with two inputs and one output. Look at its matrix: which entries are non-zero?\n'
     + '- (b) In **Parity state**, a red spider with no inputs and three outputs.\n'

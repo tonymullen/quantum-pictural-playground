@@ -21,8 +21,8 @@
     <p class="chapter-kicker">Chapter 11</p>
     <h1>Quantum foundations</h1>
     <p class="chapter-pqp">Follows PQP Chapter 11, §11.1–11.2 (printed pages 714–737) <a class="cite" data-key="pqp" data-loc="Ch. 11"></a>.
-      The theory of relations and Spekkens’ toy theory (§11.2) cannot be computed in the Playground, which works with
-      complex matrices; there we compute the quantum side and reason about the other side with questions. The starred
+      For the theory of relations and Spekkens’ toy theory (§11.2), we compute the quantum side and reason about the
+      other side with questions. The starred
       exercises 11.8 and 11.13 are not covered.</p>
 
     <p class="lead">Everything so far has been about what quantum theory says. PQP Chapter 11 asks what it forbids us to
@@ -43,8 +43,8 @@
         that occurs has an odd number of 1s.</li>
       <li><strong>Doubled spiders with phases</strong> (Chapters 8–9). Select a red spider and tick
         <span class="ui">Thick</span> to make it a quantum (doubled) spider. A white dot with a thick leg in and a thin
-        leg out is a measurement. Type a phase in the inspector as <code>π/2</code> or <code>pi/2</code>. A LaTeX
-        fraction such as <code>\frac{\pi}{2}</code> is not read as a phase; it is taken as a symbol.</li>
+        leg out is a measurement. Type a phase in the inspector as <code>π/2</code>, <code>pi/2</code> or
+        <code>\frac{\pi}{2}</code>.</li>
       <li><strong>Phase arithmetic by fusion</strong> (Chapter 9). Select two joined spiders of one color and pick
         <span class="ui">Fuse spiders</span>: their phases add, symbols too (α + β).</li>
       <li><strong>Proof by contradiction with hypotheses checked by numbers</strong> (Chapter 4 introduced the form). In
@@ -155,7 +155,7 @@
       a second color: the <em>parity</em> spider, which relates bit strings with an even number of 1s. Relational XOR and
       the three-system parity state $\{000, 011, 101, 110\}$ are examples (pp. 722–723). PQP Exercise 11.1 asks you to show
       that they are spiders and strongly complementary.</p>
-    <p>The Playground cannot compute with relations, but it gets close. <em>Going beyond PQP:</em> the phase-free red
+    <p><em>Going beyond PQP:</em> the phase-free red
       spider’s matrix has non-negative entries, and they are non-zero exactly where PQP’s relation holds. Since nothing
       cancels among non-negative numbers, the non-zero pattern of a composite is the relational composite of the patterns.
       So the phase-free spider equations you check here also hold for PQP’s relational spiders (Exercise 11.8).</p>
@@ -246,8 +246,8 @@
         <p>Fuse the top spider with the first scenario’s spider, then with the second. Now one green spider has two wires
           into the top one: select both and pick Disconnect.</p></details>
       <details class="hint" data-n="2"><summary>Hint 2</summary>
-        <p>Disconnect as soon as you can. Fusing everything first makes a spider with twelve legs, which the checker is
-          slow with.</p></details>
+        <p>Disconnect as soon as you can. Fusing everything first makes a spider with twelve legs, which is slow to
+          check.</p></details>
       <details class="hint" data-n="3"><summary>Hint 3</summary>
         <p>At the end a red spider with one output and no phase is √2|0⟩. Collect all the numbers in one hand-made step
           named “Work out the numbers”.</p></details>

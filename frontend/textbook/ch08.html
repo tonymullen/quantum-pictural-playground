@@ -42,7 +42,7 @@
         <em>measure</em>; thin in and thick out is <em>encode</em>; thin legs only give copy, delete, match and the cup and
         cap. The tour has each of them as a diagram.</li>
       <li><strong>Thin and thick, strictly.</strong> As soon as a diagram has a thick wire, its thin wires are classical,
-        and the Playground will not join a thick wire to a thin port. A green or red spider or an H on a thin wire is then
+        and the Playground joins thick wires only to thick ports. A green or red spider or an H on a thin wire is then
         shown in red: those are quantum, and belong on thick wires (see the diagram “Mistyped” in the tour).</li>
       <li><strong>Discard and general processes.</strong> ⏚ discards a thick wire. A thick box can be a
         <span class="ui">General process</span> (not necessarily pure), and then each of its legs can be thin or thick:
@@ -50,9 +50,9 @@
       <li><strong>Numbers for processes.</strong> The Numbers Editor shows a doubled diagram’s process, whether it is
         causal, a state’s density matrix and Bloch ball, and the probabilities of its classical outputs. Open
         “Measuring |+⟩”: a fair coin.</li>
-      <li><strong>Proofs with dots.</strong> The one-click rewrites (fuse, remove identity, copy state) work on the green
-        and red spiders but not yet on white dots, so a step with white dots is drawn by hand: ＋ Step, change the copy,
-        name the rule. Pasting over a selection with the same legs replaces it, which is rewriting by copy and paste.
+      <li><strong>Proofs with dots.</strong> The one-click rewrites (fuse, remove identity, copy state, fuse ⏚ into a
+        spider) work on white dots as well as on the green and red spiders: select the pieces and pick one in the
+        inspector. Pasting over a selection with the same legs replaces it, which is rewriting by copy and paste.
         The checker works out both sides with numbers.</li>
     </ul>
     <figure class="qpp-figure" data-demo="pqp08-tour" data-proof="Measure, then encode = decoherence">
@@ -313,8 +313,7 @@
     <h2 id="exercises" data-nav="Exercises">Exercises</h2>
     <p>Each exercise has a starter workbook. Open it with the button, or find it under
       <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part I · Picturing Quantum Processes ▸ Chapter 8 · Picturing classical-quantum processes ▸ Exercises</span>.
-      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it. In proofs with white dots, every
-      step is drawn by hand (＋ Step makes a copy to change) and checked with numbers; name the rule you used.</p>
+      Signed in, your work is saved by itself; <span class="ui">Submit</span> checks it. Name the rule you used on each step.</p>
 
     <section class="exercise" data-exercise="pqp08-ex01">
       <details class="hint" data-n="1"><summary>Hint 1</summary>
@@ -421,7 +420,7 @@
         <tr><td>Measure and encode; they convert values and doubled basis states</td><td>§8.1.3, (8.6)</td><td>White dot: thick in, thin out (and back)</td></tr>
         <tr><td>cq-maps; deleting; causality</td><td>Defs 8.3, 8.8, 8.10; (8.14), (8.15)</td><td>General process boxes; ⏚; the causal badge</td></tr>
         <tr><td>Copy copies exactly the basis states</td><td>(8.21), Thm 8.18</td><td>White dot, one thin in, two out</td></tr>
-        <tr><td>Spiders, and spider fusion</td><td>Def. 8.31, Thm 8.34, Cor. 8.35</td><td>White dots; steps drawn by hand, checked with numbers</td></tr>
+        <tr><td>Spiders, and spider fusion</td><td>Def. 8.31, Thm 8.34, Cor. 8.35</td><td>White dots; Fuse spiders</td></tr>
         <tr><td>The spider equations define ONBs</td><td>Thm 8.41, Cor. 8.43</td><td>Exercise 8.10</td></tr>
         <tr><td>Measure, encode, discard as spiders</td><td>(8.56), Prop. 8.58, (8.70)</td><td>White dots with thick legs</td></tr>
         <tr><td>Decoherence: a projector, not pure, keeps the diagonal</td><td>Def. 8.61, Prop. 8.62, Lemma 8.63, Thm 8.64</td><td>Numbers: density matrix, Bloch ball</td></tr>

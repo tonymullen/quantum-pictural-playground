@@ -44,8 +44,8 @@
       <li><strong>Add</strong> a node with the toolbar buttons: Z and X spiders, H, a box, cup, cap, swap, state,
         effect, number (“scalar”), plain wire, white dot, discard. In this chapter you need only the box,
         state, effect, number and wire.</li>
-      <li><strong>Wire</strong> by dragging from a port’s handle to another port. There are no tool modes:
-        dragging a node moves it, and dragging a handle wires it.</li>
+      <li><strong>Wire</strong> by dragging from a port’s handle to another port. Dragging a node moves
+        it, and dragging a handle wires it.</li>
       <li><strong>Rename</strong> a node by double-clicking it. The label may be typed in LaTeX:
         <code>\psi</code> becomes ψ, <code>\pi/2</code> becomes π/2, <code>1/\sqrt{2}</code> becomes 1/√2 and
         <code>f_1</code> becomes f₁. Change a box’s number of inputs and outputs in
@@ -73,7 +73,7 @@
       a step to edit it below the row. <span class="ui">＋ Step</span> copies the selected step as the next
       one, for a step you make by hand. When you select some pieces, the inspector also offers the rewrites
       that apply to them. Picking one makes the next step for you, with its rule filled in. In an exercise, the
-      first and last steps are given: you can't change them, but you can select pieces in them and rewrite from
+      first and last steps are given, and you can select pieces in them and rewrite from
       there. <span class="ui">Insert diagram…</span> copies in a diagram from elsewhere in the workbook.</p>
 
     <h3>Panels and workbooks</h3>
@@ -211,7 +211,7 @@
 
     <div class="box paper">
       <p class="box-title">On paper</p>
-      <p>The Playground computes only with linear maps, so work through PQP Exercises 3.29–3.31 by hand. They
+      <p>Work through PQP Exercises 3.29–3.31 on paper. They
         ask which function the swap is, what some composites of NOT and CNOT compute, and what a relation built
         from three given relations is, using PQP’s four-step recipe after (3.23).</p>
       <p>One part of Exercise 3.30 can also be done in the Playground. On the basis states $|0\rangle$ and
@@ -392,7 +392,7 @@
       <details class="hint" data-n="4"><summary>Hint 4</summary>
         <p>For (d): the circuit makes the Bell state $\tfrac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$. Swap the two
           digits of each ket: you get the same state back, so it reads the same whichever wire comes first. That
-          is a property of this state, not a gap in the checker.</p></details>
+          is a property of this state.</p></details>
       <details class="hint" data-n="5"><summary>Hint 5</summary>
         <p>To make the order matter, the two wires must end up different, and one gate is not enough: a gate
           on one wire of the Bell state does the same as its transpose on the other wire (Chapter 4 shows why — the

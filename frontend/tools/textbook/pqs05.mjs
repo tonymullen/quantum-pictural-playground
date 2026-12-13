@@ -354,7 +354,7 @@ exercises.push({
   summary: `Use the Optimizer to turn a ${SHORT.before}-gate Clifford circuit into one of at most ${SHORT.gates} gates, and see why every Clifford circuit can be shrunk (PQS §5.3.3).`,
   statement: `The circuit **Given** has ${SHORT.before} gates, all of them H, S or CNOT. Simplified as a ZX-diagram, any `
     + 'Clifford circuit comes down to GSLC form, and a circuit of eight layers can be read back off it (PQS Theorem 5.3.11). '
-    + 'The Optimizer extracts its circuit in its own way (PQS §3.4), not in those eight layers, but it too makes a long '
+    + 'The Optimizer extracts its circuit in its own way (PQS §3.4), and it too makes a long '
     + 'Clifford circuit much shorter.\n\n'
     + `- (a) The Optimizer beside Given is linked to it. In the circuit **Yours**, build a circuit of at `
     + `most ${SHORT.gates} gates that is exactly the same map as Given. You can copy the Optimizer’s circuit: `

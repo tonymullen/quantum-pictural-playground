@@ -8,9 +8,8 @@
  * legs only is a "bastard" spider (decoherence, discarding). A thick phase-free
  * Z spider is PQP's quantum spider (the doubled classical spider, Def. 8.68).
  *
- * The one-click spider rewrites (fuse, identity, copy) act on the green and red
- * spiders only, so every step with white dots here is drawn by hand and checked
- * with numbers (see the chapter report, Gaps).
+ * The one-click spider rewrites (fuse, identity, copy, ⏚ into a spider) act on
+ * white dots as well as on the green and red spiders.
  */
 import {
   add, wire, proof, richProof, rewriteProof, diagram, circuit, leaf, split, withExercise, NT, Tensor,
@@ -298,7 +297,7 @@ exercises.push({
   statement: 'PQP Definition 8.17: the **copy** spider is $\\sum_i |ii\\rangle\\langle i|$, a white dot with one thin input '
     + 'and two thin outputs. It copies basis states, equation (8.21); Theorem 8.18 says the non-zero states it copies are '
     + 'exactly the basis states.\n\n'
-    + '- (a) Prove (8.21) in the proof **i is copied**: it is checked for i = 0 and i = 1 at once (for all i). Add a step between the given ends, drawn by hand (＋ Step, then edit the copy), and name its rule.\n'
+    + '- (a) Prove (8.21) in the proof **i is copied**: it is checked for i = 0 and i = 1 at once (for all i). Add a step between the given ends (pick *Copy state* in the inspector, or ＋ Step and edit the copy), and name its rule.\n'
     + '- (b) In the proof **Is + copied?**, D₁ is |+⟩ fed into the copy spider. Add D₂, two |+⟩ side by side, and set the relation to ≠: a counterexample.\n'
     + '- (c) Generate the Dirac form of D₁ in (b), and answer the questions below.',
   done: 'Both proofs are solved and the questions answered.',
@@ -346,7 +345,7 @@ exercises.push({
   statement: 'PQP Theorem 8.34: two spiders joined by at least one wire **fuse** into one, keeping all their other legs. '
     + 'So any connected diagram of spiders is a single spider, fixed by its numbers of inputs and outputs '
     + '(Cor. 8.35).\n\n'
-    + '- (a) In the proof **A tangle is one spider**, fuse the white dots one pair at a time until one is left. Each step is drawn by hand: copy the step (＋ Step), delete two joined dots and put one dot with their outside legs in their place. Name the rule (*Fuse spiders*).\n'
+    + '- (a) In the proof **A tangle is one spider**, fuse the white dots one pair at a time until one is left. For each step, select two joined dots and pick *Fuse spiders* in the inspector (or ＋ Step, and replace the two dots with one that has their outside legs). Name the rule.\n'
     + '- (b) The cup and the cap are spiders too (8.39). Prove **Yanking is spider fusion** (8.36) the same way.\n'
     + '- (c) In the diagram **The spider with no legs**, put one white dot with no inputs and no outputs. What number is it? PQP Exercise 8.37 asks you to show it is the circle, the dimension.',
   done: 'Both proofs are solved, the spider with no legs is drawn, and the question answered.',
