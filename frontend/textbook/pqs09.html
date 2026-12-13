@@ -171,8 +171,8 @@
     <p>Clifford angles, the multiples of π/2, are easy for patterns too. A qubit measured at 0 or π absorbs any correction
       it would have received, and one measured at ±π/2 can pass its correction on to its own correction set. So in a pattern
       with gflow, every qubit with a Clifford angle can be measured at the very start, all at once, and only the others need
-      to wait (Proposition 9.3.1). The Pattern Editor’s rounds come from the gflow alone, which does not look at the angles,
-      so they do not show this saving. Exercise 9.4 asks you to spot it.</p>
+      to wait (Proposition 9.3.1). The Pattern Editor’s rounds come from the gflow alone, which depends only on the
+      graph; Exercise 9.4 asks you to spot this saving.</p>
     <p>You can even remove Clifford-measured qubits altogether. The spider-removing local complementation and pivot of
       PQS Chapter 5 preserve gflow (Propositions 9.3.3 and 9.3.6), so a pattern can be simplified the way a graph-like
       diagram is, and it stays deterministic. These are statements about open graphs; to keep the same linear map you also
@@ -226,7 +226,7 @@
     <p>Section 9.5.1 shows that 3-plane gflow allows rewrites that a single plane does not. A vertex outside the XY plane
       can be removed and the rest keeps a 3-plane gflow (PQS Exercise 9.10), which fits its reading as a phase gadget: a
       gadget with phase 0 is no gadget at all. Local complementation keeps a 3-plane gflow too, though it changes the planes
-      of u and its neighbors (Proposition 9.5.4). The Pattern Editor does not do these rewrites on patterns.</p>
+      of u and its neighbors (Proposition 9.5.4).</p>
 
     <section class="two-notations">
       <p class="box-title">Two notations: a measurement in a pattern</p>

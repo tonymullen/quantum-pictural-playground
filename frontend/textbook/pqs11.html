@@ -107,8 +107,7 @@
       unitary separately almost never gives a unitary. PQS instead raises k step by step and looks for a unitary
       $V = \frac{1}{\delta^k}V'$ with V′ over ℤ[ω] that is within ε of U up to a phase. For each k there are only finitely
       many candidates (Exercise 11.3), there is an efficient way to search them, and a solution turns up with
-      k = O(log 1/ε). Exact synthesis then builds V. The Playground does not do this approximation: its exact synthesis
-      needs a circuit that is already Clifford+T.</p>
+      k = O(log 1/ε). Exact synthesis then builds V.</p>
 
     <!-- ============================================================ -->
     <h2 id="sec-11-2" data-nav="Spider nests">Rewriting Clifford+T diagrams <small>(PQS §11.2)</small></h2>
@@ -142,7 +141,7 @@
     <p>Unfuse the gadgets of (11.9) and add a fifth qubit, and you get the sixteen gadgets on five qubits that touch the
       first one (11.18). PQS makes this one identity a rule, (S4), and shows that it generates all the others: the Clifford
       rules plus (S4) prove every spider nest identity (Theorem 11.2.11), and are complete for CNOT+T circuits
-      (Theorem 11.2.12). The Playground has no (S4) rewrite. It checks spider nests by their matrices, numerically, and by
+      (Theorem 11.2.12). The Playground checks spider nests by their matrices, numerically, and by
       the conditions of this section.</p>
 
     <h3 id="sec-11-2-3">Spider nests as Boolean polynomials</h3>

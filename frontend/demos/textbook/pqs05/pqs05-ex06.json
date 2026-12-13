@@ -1025,7 +1025,7 @@
   "number": "5.6",
   "title": "Shrink a Clifford circuit",
   "level": 3,
-  "statement": "The circuit **Given** has 24 gates, all of them H, S or CNOT. Simplified as a ZX-diagram, any Clifford circuit comes down to GSLC form, and a circuit of eight layers can be read back off it (PQS Theorem 5.3.11). The Optimizer extracts its circuit in its own way (PQS §3.4), not in those eight layers, but it too makes a long Clifford circuit much shorter.\n\n- (a) The Optimizer beside Given is linked to it. In the circuit **Yours**, build a circuit of at most 13 gates that is exactly the same map as Given. You can copy the Optimizer’s circuit: open it as a new circuit, select its gates and paste them into Yours.\n- (b) Answer the question below.",
+  "statement": "The circuit **Given** has 24 gates, all of them H, S or CNOT. Simplified as a ZX-diagram, any Clifford circuit comes down to GSLC form, and a circuit of eight layers can be read back off it (PQS Theorem 5.3.11). The Optimizer extracts its circuit in its own way (PQS §3.4), and it too makes a long Clifford circuit much shorter.\n\n- (a) The Optimizer beside Given is linked to it. In the circuit **Yours**, build a circuit of at most 13 gates that is exactly the same map as Given. You can copy the Optimizer’s circuit: open it as a new circuit, select its gates and paste them into Yours.\n- (b) Answer the question below.",
   "done": "“Yours” is the same map as “Given”, with at most 13 gates, and the question is answered.",
   "book": "textbook/pqs05.html#ex-5-6",
   "checks": [

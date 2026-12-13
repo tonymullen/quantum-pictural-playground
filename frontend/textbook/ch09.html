@@ -70,7 +70,7 @@
       of a phase spider is measured, the phase disappears (Thm 9.11, (9.15)), and so does decoherence (Cor. 9.12).
       In the Playground this is the doubled picture of Chapter 8: a thick Z spider, and the white dot that measures.</p>
     <figure class="qpp-figure" data-demo="pqp09-phases" data-proof="Measuring kills the phase (9.15)">
-      <figcaption>A thick phase state α, measured, is the white dot: the result no longer depends on α (PQP Thm 9.11). No rewrite does this step, so it is checked with numbers.</figcaption>
+      <figcaption>A thick phase state α, measured, is the white dot: the result no longer depends on α (PQP Thm 9.11). This step is checked with numbers.</figcaption>
     </figure>
     <p><strong>Fusion adds phases.</strong> Two phase spiders of one color joined by a wire fuse into a phase spider
       whose phase is the sum (Thm 9.15, (9.19)); for a qubit the angles add, because $e^{i\alpha}e^{i\beta} = e^{i(\alpha+\beta)}$
@@ -148,7 +148,7 @@
     </figure>
     <p><strong>Colors of classical data.</strong> A classical wire remembers which basis its data was measured in, and
       PQP’s golden rule is that bastard spiders of different colors must not be joined by a classical wire (§9.2.4,
-      (9.53)). The Playground has one classical (white-dot) spider, the Z one, so this question does not come up: an X
+      (9.53)). In the Playground the classical (white-dot) spider is the Z one, and an X
       measurement is H, then the Z measurement, as in PQP Remark 9.53.</p>
 
     <div class="box insight">
@@ -220,8 +220,8 @@
     <p class="note"><strong>In the Playground.</strong> Strong complementarity is a one-click rewrite, both ways: select a Z
       and an X spider joined by one wire for the complete bipartite graph, or the spiders of a complete bipartite graph (a
       4-cycle, here) for the two spiders joined by one wire. It is in the Rule Reference as <em>Strong complementarity
-      (bialgebra)</em>, PQS’s (sc). A strict proof cannot use it; none of the spider rules is allowed in a strict proof, as
-      they hold for linear maps, not in every process theory.</p>
+      (bialgebra)</em>, PQS’s (sc). It holds for linear maps, so it belongs in
+      proofs that are not strict.</p>
     <p><strong>Faces of strong complementarity.</strong> At most two spiders can be pairwise strongly complementary
       (Thm 9.65), unlike the three pairwise complementary Z, X and Y. In circuit form, strong complementarity says that
       two CNOTs pointing opposite ways are one CNOT and a crossing, (9.69), and so three CNOTs make a swap, (9.72)

@@ -199,15 +199,15 @@ exercises.push({
     + 'gate. A CNOT is a Z spider on the control joined to an X spider on the target (with a number √2).\n\n'
     + '- (a) Open the circuit **CNOT, then CNOT** and press ◇ Diagram to see its ZX diagram.\n'
     + '- (b) The proof **Two CNOTs are nothing** starts from that diagram and ends with two plain wires. Fill in the steps with the one-click rewrites in the step’s rewrite row (select spiders and see which rules apply).\n'
-    + '- (c) PQP’s own example in §12.1.1 is bigger, and it needs one rule the rewrite row does not have yet. Answer the question below.',
+    + '- (c) PQP’s own example in §12.1.1 is bigger, and it needs one more rule. Answer the question below.',
   done: 'The proof’s chain is all ✓, and (c) is answered.',
   checks: [
     { kind: 'goal', proof: 'Two CNOTs are nothing', label: '(b) CNOT ∘ CNOT = two wires: the proof is solved' },
-    { kind: 'choice', id: 'p1', label: '(c) The missing rule',
+    { kind: 'choice', id: 'p1', label: '(c) The rule for the 4-cycle',
       question: 'PQP simplifies the circuit of §12.1.1 by spotting a 4-cycle of spiders and rewriting it. Which rule is that (PQP §12.1.1, p. 745)?',
       options: ['Spider fusion', 'Strong complementarity (the bialgebra rule)', 'Color change', 'Complementarity: two wires between a Z and an X spider disconnect'],
       answer: 1,
-      explain: 'Strong complementarity turns a square of alternating Z and X spiders into a Z–X pair, or back. You used plain complementarity in (b); its stronger cousin is not one of the Playground’s rewrites yet.',
+      explain: 'Strong complementarity turns a square of alternating Z and X spiders into a Z–X pair, or back. You used plain complementarity in (b); its stronger cousin is the rewrite *Strong complementarity* (Chapter 9).',
       why: ['Fusion joins spiders of one color; a 4-cycle alternates colors.', null, 'Color change swaps green and red with H on every leg; it does not shrink a cycle.', 'That is the rule you used in (b): it removes a double wire, not a cycle of four.'] },
   ],
   ungraded: [],

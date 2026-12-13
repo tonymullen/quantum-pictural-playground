@@ -444,11 +444,10 @@ exercises.push({
       ],
       answer: 0,
       explain: 'This is PQS’s observation in §7.6: none of the Clifford rewrites removes a spider with a non-Clifford phase. '
-        + 'PQS adds phase-gadget rules (Lemmas 7.6.1, 7.6.2) and gadget fusion (Lemma 7.6.8) to go further; the '
-        + 'Playground’s Optimizer does not have them.',
+        + 'PQS adds phase-gadget rules (Lemmas 7.6.1, 7.6.2) and gadget fusion (Lemma 7.6.8) to go further.',
       why: [null, 'Part (c) shows otherwise.',
         'Extraction turns the phases of the spiders that are left into Z(α) gates, one per spider; it does not make new ones.',
-        'The Optimizer does not look at depth at all.'] },
+        'Depth has nothing to do with it: the T gates stay because no rewrite it uses removes them.'] },
     { kind: 'diagram', doc: 'Yours', equals: TCT_MAP, only: ['ctrl', 'X'], maxGates: 2,
       label: '(c) “Yours” is exactly Given, in at most two gates' },
   ],

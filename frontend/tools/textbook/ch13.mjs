@@ -768,7 +768,7 @@ exercises.push({
     + '- (c) A Z spider with phase α on one wire multiplies the amplitude of |1⟩ by $e^{i\\alpha}$: a phase gate. '
     + 'PQP p. 854: phases copy through an anti-spider, which is λ·(μ + μ′) = λμ + λμ′. Prove it in the proof '
     + '**Times distributes over plus**: add at least one step between the given diagrams, and name the rule each step uses. '
-    + 'There is no named rule for anti-spiders: a step is checked by its numbers (α is random).\n'
+    + 'Name such a step *Work out the numbers* (Rule Reference): it is checked by its numbers (α is random).\n'
     + '- (d) Answer the question below.',
   done: 'Multiply is 6:, Add is 5:, the proof is solved, and the question is answered.',
   checks: [

@@ -59,7 +59,8 @@
         map. <span class="ui">Whole circuit</span> takes you back.</li>
     </ul>
     <p>The view reads circuits of H, S, S†, the Paulis, CNOT, CZ, CY and swaps. If the circuit has any other gate, such as
-      a T, a rotation or a Toffoli, the view tells you which one and why it can’t go on. The demo has two circuits, one
+      a T, a rotation or a Toffoli, the view names it and checks instead whether the circuit is in level 3 of the
+      Clifford hierarchy (§6.5). The demo has two circuits, one
       for each case. The Bell state above has stabilizers XX and ZZ, and the CNOT below shows its tableau, with XY pushed
       through it to YZ.</p>
 
@@ -168,7 +169,7 @@
       Proposition 6.3.16). So being Pauli normalizing, being a Clifford diagram and being a circuit of H, S and CNOT are
       all the same thing (Theorem 6.3.17). Phase gates show where the line falls. Conjugating X by
       $Z(\alpha) = \mathrm{diag}(1, e^{i\alpha})$ gives a Pauli only when α is a multiple of π/2, so S and S† are Clifford
-      but T is not. This is why the Stabilizer View stops at a T gate.</p>
+      but T is not.</p>
 
     <section class="two-notations">
       <p class="box-title">Two descriptions of one Clifford circuit</p>
@@ -250,7 +251,7 @@
     <p>For a circuit that is not Clifford, the Stabilizer View checks whether it is in level 3, under the heading
       <span class="ui">Clifford hierarchy</span>. It is enough to check where $X_q$ and $Z_q$ go, since every Pauli string
       is a product of them and the Cliffords are closed under products. The view works this out from the circuit’s matrix,
-      so it is limited to circuits of up to four qubits. T, the Toffoli and controlled-S are in level 3, and Z(π/8) and
+      for circuits of up to four qubits. T, the Toffoli and controlled-S are in level 3, and Z(π/8) and
       controlled-T are not. Exercise 6.10 asks you to find out which is which.</p>
     <p>PQS uses the hierarchy to explain <strong>gate teleportation</strong>. Ordinary teleportation moves a state from
       one qubit to another without changing it. Gate teleportation applies a unitary U on the way, without ever applying

@@ -11,9 +11,8 @@
  * spider is |0…0⟩⟨0…0| + e^{iα}|1…1⟩⟨1…1|, and an X spider is the same in the
  * X basis, so the CNOT is a Z and an X spider times √2 (PQP Exercise 9.49).
  *
- * There is no bialgebra (strong complementarity) rewrite and no named rule
- * for it: the proofs that need it here are non-strict, and that step is
- * checked with numbers.
+ * Strong complementarity is the bialgebra rewrite (rule 'bialgebra'); it holds
+ * for linear maps, so the proofs that use it are not strict.
  */
 import {
   add, wire, proof, richProof, rewriteProof, diagram, circuit, leaf, split, withExercise, NT,
@@ -298,8 +297,8 @@ exercises.push({
     + '- (a) Prove **α and β fuse**: select the two green spiders and use the **Fuse spiders** rewrite.\n'
     + '- (b) Prove **α, β and −α make β**, one rewrite a step.\n'
     + '- (c) **Measuring kills the phase** is PQP Theorem 9.11 in the doubled picture: a thick Z phase state α, a thick '
-    + 'phase gate β, then the white dot that measures (thick in, thin out). Fuse the thick spiders first. No rewrite '
-    + 'does the last step, where the measurement swallows the phase: it is checked with numbers, so type the rule '
+    + 'phase gate β, then the white dot that measures (thick in, thin out). Fuse the thick spiders first. The '
+    + 'last step, where the measurement swallows the phase, is checked with numbers: type the rule '
     + 'you are using in its rule box (PQP proves it by fusing the phase spider into the measurement, then (9.9)).\n'
     + '- (d) Answer the question below.',
   done: 'The three proofs are solved and the question is answered.',

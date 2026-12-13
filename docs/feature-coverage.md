@@ -314,7 +314,7 @@ These need other materials: the software tour, a help page or a short video, or 
 | **Rule: π-copy** (`rule-picopy`) | Ch 9 | 9, 10 | 3: Ex 9.6 Pushing a NOT through a CNOT; 10.3 The laws (demo); Ex 10.6 Find the mistake |
 | **Rule: copy state** (`rule-copy`) | Ch 6 | 6, 9, S7, S10 | 4: 6.4 Dilations, proved, and of any strength (demo); 9.5 The ZX-calculus (demo); Ex S7.7 Two gadgets cancel; Ex S10.2 A Toffoli with a control set |
 | **Rule: disconnect (complementarity)** (`rule-hopf`) | Ch 9 | 9, 10, 11, S4, S5 | 8: 9.2 Complementarity and the CNOT (demo); Ex 9.5 CNOT twice is nothing; Ex 9.9 Three CNOTs make a swap; 10.3 The laws (demo); … |
-| **Rule: strong complementarity (bialgebra)** (`rule-bialgebra`) | Ch 9 | 9, S4, S7 | 4: 9.4 Strong complementarity (demo); Ex 9.9 Three CNOTs make a swap; 4.1 Strong complementarity (demo); Ex S7.8 A gadget walks through a CNOT |
+| **Rule: strong complementarity (bialgebra)** (`rule-bialgebra`) | Ch 9 | 9, 10, S4, S7 | 5: 9.4 Strong complementarity (demo); Ex 9.9 Three CNOTs make a swap; 10.3 The laws (demo); 4.1 Strong complementarity (demo); … |
 | **Rule: Euler decomposition of H** (`rule-euler`) | — | — |  |
 | **Rule: remove by local complementation** (`rule-lc-remove`) | Ch S5 | S5 | 1: Ex S5.8 Removing internal spiders |
 | **Rule: remove by pivoting** (`rule-pivot-remove`) | Ch S5 | S5 | 1: Ex S5.8 Removing internal spiders |
@@ -523,7 +523,7 @@ These need other materials: the software tour, a help page or a short video, or 
 - **Chapter 7 · Quantum measurement**: 58 features, 8 first used here (Circle notation, White dot, Thin/thick legs, T and T† gates, S and S† gates, Select, copy, paste gates, Partial states (wire chips), Group steps).
 - **Chapter 8 · Picturing classical-quantum processes**: 68 features, 6 first used here (Thick/thin typing, Rule: sums are linear, Spider legs by dragging, Rule: fuse ⏚ into a spider, Record which term ran, Mixed states as probabilities).
 - **Chapter 9 · Picturing phases and complementarity**: 63 features, 13 first used here (Fuse spiders, Z(θ) gate, Disconnect (complementarity), Rule: disconnect (complementarity), Rule: strong complementarity (bialgebra), Color change, Copy state, Rule: color change, Remove identity (spider), Multiply numbers, π-copy, Rule: π-copy, Add and remove qubits).
-- **Chapter 10 · Quantum theory: the full picture**: 75 features, 1 first used here (Workspace menu).
+- **Chapter 10 · Quantum theory: the full picture**: 76 features, 1 first used here (Workspace menu).
 - **Chapter 11 · Quantum foundations**: 54 features, 1 first used here (Y gate).
 - **Chapter 12 · Quantum computation**: 47 features, 2 first used here (Bookmarks π_n, Amplitudes at a bookmark).
 - **Chapter 13 · Quantum resources**: 55 features, 1 first used here (Entanglement note).

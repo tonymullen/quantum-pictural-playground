@@ -332,7 +332,6 @@ exercises.push({
   checks: [
     { kind: 'goal', proof: 'Substitute H H = 1', label: 'The proof is solved' },
   ],
-  ungraded: ['the one-click ways (Cancel H·H, Remove identity box): practice, not marked — they make the same steps'],
   build() {
     const p = goalProof('Substitute H H = 1', {
       build: d => {
