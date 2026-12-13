@@ -69,6 +69,8 @@ export const GATES = {
 
 /** Non-gate cells. */
 export const CONTROL = 'ctrl', ANTI_CONTROL = 'actrl', SWAP = 'swap', MEASURE = 'measure';
+/** The identity: a placeholder on a wire that does nothing (it holds a step, or a place, open). */
+export const IDENTITY = 'id';
 
 /** Does the circuit measure or discard anything (so it is a quantum process, drawn doubled)? */
 export function isMixedCircuit(circ) {
@@ -140,6 +142,7 @@ export function analyzeColumn(col) {
     else if (cell.gate === ANTI_CONTROL) controls.push({ q, anti: true });
     else if (cell.gate === SWAP) swapQs.push(q);
     else if (cell.gate === MEASURE) measures.push(q);
+    else if (cell.gate === IDENTITY) return;      // the identity: nothing happens there
     else if (GATES[cell.gate]) targets.push({ q, cell });
     else diagnostics.push(`Unknown gate "${cell.gate}" on qubit ${q}`);
   });
@@ -306,4 +309,105 @@ export function circuitChannel(circ) {
     }
   }
   return M;
+}
+
+/**
+ * What comes out of a circuit, before its outputs: the density operator of the
+ * state its steps make from its inputs (measurements dephase their wire), qubit 0
+ * the most significant bit. For the readouts at the ends of the wires.
+ * @returns {{ rho: Tensor }|{ open: number[] }|null} open: the open inputs (then it is a map, not
+ *   a state); null if a gate is symbolic
+ */
+export function outputDensity(circ) {
+  const n = circ.nQubits, N = 1 << n;
+  const open = [];
+  for (let q = 0; q < n; q++) if ((circ.inputs[q] || 'open') === 'open') open.push(q);
+  if (open.length) return { open };
+  const all = Array.from({ length: n }, (_, q) => q);
+  const bitOf = (x, q) => (x >> (n - 1 - q)) & 1;
+  let X = null;
+  for (const q of all) { const k = BASIS_KET[circ.inputs[q]], f = Tensor.mul(k, Tensor.dagger(k)); X = X ? Tensor.kron(X, f) : f; }
+  if (!X) return { rho: Tensor.identity(1) };
+  for (const col of circ.columns) {
+    const a = analyzeColumn(col);
+    if (a.targets.length || a.swaps.length) {
+      const U = columnOperator(col.map(c => (c && c.gate === MEASURE ? null : c)), all);
+      if (!U) return null;
+      X = Tensor.mul(U, Tensor.mul(X, Tensor.dagger(U)));
+    }
+    for (const m of a.measures) {
+      const Y = Tensor.zeros(N, N);
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (bitOf(r, m) === bitOf(c, m)) Y.set(r, c, X.get(r, c));
+      X = Y;
+    }
+  }
+  return { rho: X };
+}
+
+/**
+ * The probability of each value of some wires, from a density operator on n qubits
+ * (qubit 0 the most significant bit): wires[0] is the most significant bit of the value.
+ * @returns {number[]} 2^wires.length probabilities
+ */
+export function wireDistribution(rho, n, wires) {
+  const p = Array(1 << wires.length).fill(0);
+  for (let i = 0; i < rho.rows; i++) {
+    let v = 0;
+    for (const q of wires) v = (v << 1) | ((i >> (n - 1 - q)) & 1);
+    p[v] += rho.get(i, i)[0];
+  }
+  return p;
+}
+
+/** "25%", "0.5%", "100%": a probability for a readout. */
+export const percentText = p => (p < 0.0005 ? '0%' : p > 0.9995 ? '100%' : `${(100 * p).toFixed(p < 0.1 || p > 0.9 ? 1 : 0)}%`);
+
+/** One qubit's own state, from a density operator on n qubits: its Bloch vector and that vector's length (1: pure). */
+export function reducedQubit(rho, n, q) {
+  const r = [[[0, 0], [0, 0]], [[0, 0], [0, 0]]];
+  const m = 1 << (n - 1 - q);
+  for (let i = 0; i < rho.rows; i++) for (let j = 0; j < rho.cols; j++) {
+    if ((i & ~m) !== (j & ~m)) continue;
+    const v = rho.get(i, j), a = (i & m) ? 1 : 0, b = (j & m) ? 1 : 0;
+    r[a][b] = [r[a][b][0] + v[0], r[a][b][1] + v[1]];
+  }
+  const bloch = [2 * r[0][1][0], -2 * r[0][1][1], r[0][0][0] - r[1][1][0]].map(v => (Math.abs(v) < 5e-10 ? 0 : v));
+  return { bloch, purity: Math.hypot(...bloch) };
+}
+
+/**
+ * What the readouts at the ends of a circuit's wires show (the Circuit Editor, and its exports): for each wire
+ * not in a register, the chance of 1; for each register (circ.registers), the chance of each value, in the
+ * circuit's ⊗ order, with the most likely value(s). Or why there is nothing to read out.
+ * @returns {{ why: string }|{ wires: {q, p1, bloch, purity}[], registers: {reg, k, p: number[], ties: number[], top: number}[] }}
+ */
+export function readoutOf(circ) {
+  const out = outputDensity(circ);
+  if (!out) return { why: 'A gate has a symbol (α, θ): no numbers to read out' };
+  if (out.open) {
+    const o = out.open;
+    return { why: `Qubit${o.length === 1 ? ` ${o[0]}'s input is` : `s ${o.join(', ')}' inputs are`} open, so the circuit is a map, not a state: choose input states (|0⟩, |+⟩, …) to read out what comes out` };
+  }
+  const n = circ.nQubits, regs = circ.registers || [];
+  const inReg = q => regs.some(r => r.q0 <= q && q <= r.q1);
+  const wires = [];
+  for (let q = 0; q < n; q++) {
+    if (inReg(q)) continue;
+    wires.push({ q, p1: wireDistribution(out.rho, n, [q])[1], ...reducedQubit(out.rho, n, q) });
+  }
+  const registers = regs.map(reg => {
+    const ws = []; for (let q = reg.q0; q <= reg.q1; q++) ws.push(q);
+    if (circ.tensorOrder === 'little-endian') ws.reverse();       // the top wire is the last digit
+    const p = wireDistribution(out.rho, n, ws), top = Math.max(...p);
+    return { reg, k: ws.length, p, top, ties: p.map((pv, v) => (Math.abs(pv - top) < 1e-9 ? v : -1)).filter(v => v >= 0) };
+  });
+  return { wires, registers };
+}
+
+/** A register's readout heading: "a = 5 · 62%", "a ∈ {0, 3} · 50% each", "a: 4 values · 25% each". */
+export function registerHeading(r) {
+  const { reg, ties, top } = r;
+  return ties.length === 1 ? `${reg.label} = ${ties[0]} · ${percentText(top)}`
+    : ties.length <= 3 ? `${reg.label} ∈ {${ties.join(', ')}} · ${percentText(top)} each`
+      : `${reg.label}: ${ties.length} values · ${percentText(top)} each`;
 }

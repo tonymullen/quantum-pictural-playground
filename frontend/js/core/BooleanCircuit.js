@@ -61,7 +61,7 @@ export function whyNotClassical(circ) {
       const c = col[q];
       if (!c) continue;
       if (c.gate === MEASURE) return `step ${t + 1} measures qubit ${q}`;
-      if (c.gate === 'X' || c.gate === 'swap' || c.gate === CONTROL || c.gate === 'actrl') continue;
+      if (c.gate === 'X' || c.gate === 'swap' || c.gate === CONTROL || c.gate === 'actrl' || c.gate === 'id') continue;
       if (diagonalPhase(c) === undefined) {
         const g = GATES[c.gate];
         return `step ${t + 1} has ${g ? g.label.replace('θ', c.param || 'θ') : c.gate} on qubit ${q}, which does not send basis states to basis states`;

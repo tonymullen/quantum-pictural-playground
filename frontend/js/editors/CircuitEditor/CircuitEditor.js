@@ -39,6 +39,17 @@
  *     the ones below it — a collapsed group of H, controlled-phase and swap
  *     gates (expand it to see them). Drag the grip on its bottom edge, or
  *     use − / + in the inspector, to make it any number of qubits.
+ *   - Readout (on unless turned off; exported too, as an option): past each output picker, the chance of
+ *     measuring 1 on that wire (hover: P(0), P(1), its Bloch vector, and whether
+ *     it is pure or entangled), of the state the circuit makes from its inputs;
+ *     with an open input it is a map, so a dash.
+ *   - Registers: click a qubit label, shift-click another, ▭ Register: a labeled
+ *     box round those wires, read out as one number (a histogram of its values).
+ *     Click its name tab to select it: rename it in the inspector, 🗑 removes it.
+ *   - ▯ Slice (palette): drop it on a step to highlight that layer of gates, or
+ *     ▯ Slice in the inspector for the selected gates' steps. Drag its tab to
+ *     move it, its ◂ ▸ grips to cover more steps, off the circuit to remove it;
+ *     click it to see its steps' matrices and their product in the Numbers Editor.
  *   - View: Circuit (time →) or Algebraic (time ←, reads like the formula).
  *   - ⊗ order: the document's tensor order (see IR.TENSOR_ORDERS).
  *
@@ -52,7 +63,7 @@ import { latexToUnicode } from '../../core/LatexSymbols.js';
 import CircuitDocument, { MAX_QUBITS, copyCells, MACROS } from './CircuitDocument.js';
 import DocumentStore from '../DocumentStore.js';
 import { derivedDiagram } from './CircuitDiagramLink.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, wireKinds } from '../../core/CircuitGates.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText } from '../../core/CircuitGates.js';
 import Highlight from '../../core/Highlight.js';
 import { bookmarkName } from '../Subject.js';
 import { exportButton } from '../../export/ExportHub.js';
@@ -63,7 +74,7 @@ const PALETTE = [
   { gate: 'H' }, { gate: 'X' }, { gate: 'Y' }, { gate: 'Z' },
   { gate: 'S' }, { gate: 'Sdg' }, { gate: 'T' }, { gate: 'Tdg' },
   // Z(θ) starts at π/8 (π/4 is T, already on the palette); its angle, like X(θ)'s and R_y(θ)'s, is set in the inspector
-  { gate: 'P', param: 'π/8' }, { gate: 'XP', param: 'π/4' }, { gate: 'RY', param: 'π/3' },
+  { gate: 'P', param: 'π/8' }, { gate: 'XP', param: 'π/4' }, { gate: 'RY', param: 'π/3' }, { gate: IDENTITY },
   { gate: CONTROL }, { gate: ANTI_CONTROL }, { gate: SWAP }, { gate: MEASURE },
 ];
 const TITLES = {
@@ -74,6 +85,7 @@ const TITLES = {
   [CONTROL]: 'Control: conditions every gate in its step on |1⟩',
   [ANTI_CONTROL]: 'Anti-control: conditions every gate in its step on |0⟩',
   [SWAP]: 'Swap: put two in one step',
+  [IDENTITY]: 'Identity I: a placeholder that does nothing — it holds a place on a wire, or keeps a step that would otherwise be empty',
   [MEASURE]: 'Measure in the computational basis: the wire becomes classical (only controls can follow on it)',
 };
 const STATE_LABELS = { open: 'open', 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩', '+i': '|+i⟩', '-i': '|−i⟩', T: '|T⟩' };
@@ -82,7 +94,11 @@ const CLASSICAL_OUT_LABELS = { open: 'open', 0: '0', 1: '1', discard: '⏚' };  
 const METER = '<svg viewBox="0 0 24 16" width="22" height="15"><path d="M3 14 A9 9 0 0 1 21 14" fill="none" stroke="#1e1e1e" stroke-width="2"/><line x1="12" y1="14" x2="18" y2="4" stroke="#1e1e1e" stroke-width="2"/></svg>';
 
 // Layout (circuit frame: time →; the Algebraic view mirrors it horizontally)
-const DT = 58, DQ = 56, LEFT = 112, RIGHT = 84, TOP = 30, GATE = 38, DRAG_THRESHOLD = 4, BAND_GAP = 26;
+const DT = 58, DQ = 56, LEFT = 112, RIGHT_BASE = 84, TOP = 30, GATE = 38, DRAG_THRESHOLD = 4, BAND_GAP = 26;
+/** The readouts at the ends of the wires: how far right of the output pickers they start, and how wide they are. */
+const READOUT_X = 78, READOUT_W = 104;
+const SLICE_DRAGS = new Set(['new-slice', 'slice', 'slice-start', 'slice-end']);
+const SLICE_TITLE = 'Slice ▯: drag it onto a step to highlight that layer of gates (drag its ◂ ▸ grips to cover more steps) — click it to see its matrix, step by step, in the Numbers Editor';
 /** Copied gates, shared by every Circuit Editor (so they can be pasted into another circuit). */
 let clipboard = null;
 
@@ -98,6 +114,7 @@ export default class CircuitEditor {
     this.container = containerEl;
     this.selection = null;      // { kind:'cells', cells: [{t, q}, …] } | { kind:'qubit', q }
     this.orientation = st.orientation === 'algebraic' ? 'algebraic' : 'circuit';
+    this.showReadout = st.readout !== false;   // the readouts at the ends of the wires (on unless turned off)
     this.drag = null;
 
     this.el = document.createElement('div');
@@ -125,7 +142,7 @@ export default class CircuitEditor {
   /* ---------------- Documents ---------------- */
 
   /** Panel state for workbooks. */
-  getState() { return { docId: this.doc && this.doc.id, orientation: this.orientation }; }
+  getState() { return { docId: this.doc && this.doc.id, orientation: this.orientation, ...(this.showReadout ? {} : { readout: false }) }; }
 
   _setDoc(doc) {
     if (this.doc) { this.doc.offChange(this._onDocChange); this.selection = null; this._announceSelection(); }
@@ -195,13 +212,6 @@ export default class CircuitEditor {
       b.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'new', cell }));
       group.appendChild(b);
     }
-    const bm = document.createElement('button');
-    bm.className = 'diagram-tool-btn circuit-palette-btn';
-    bm.dataset.gate = 'bookmark';
-    bm.title = BOOKMARK_TITLE;
-    bm.appendChild(this._bookmarkFace('π'));
-    bm.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'new-bookmark' }));
-    group.appendChild(bm);
     // gates made of gates: QFT, QFT†
     for (const [kind, m] of Object.entries(MACROS)) {
       const b = document.createElement('button');
@@ -213,6 +223,24 @@ export default class CircuitEditor {
       group.appendChild(b);
     }
     bar.appendChild(group);
+    // markers, not gates: the bookmark π and the slice ▯
+    const marks = document.createElement('div');
+    marks.className = 'tool-group';
+    const bm = document.createElement('button');
+    bm.className = 'diagram-tool-btn circuit-palette-btn';
+    bm.dataset.gate = 'bookmark';
+    bm.title = BOOKMARK_TITLE;
+    bm.appendChild(this._bookmarkFace('π'));
+    bm.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'new-bookmark' }));
+    marks.appendChild(bm);
+    const sb = document.createElement('button');
+    sb.className = 'diagram-tool-btn circuit-palette-btn';
+    sb.dataset.gate = 'slice';
+    sb.title = SLICE_TITLE;
+    sb.appendChild(this._sliceFace('▯'));
+    sb.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'new-slice' }));
+    marks.appendChild(sb);
+    bar.appendChild(marks);
 
     const util = document.createElement('div');
     util.className = 'tool-group';
@@ -270,7 +298,7 @@ export default class CircuitEditor {
     add(span('Circuit:', 'circuit-dim'), this.docSelectEl, this.renameBtn,
       button('＋ New', 'Create a new circuit (then name it)', () => this._newCircuit()),
       button('＋ Qubit', 'Add a qubit (wire)', () => this._addQubit()),
-      viewLab, orderLab, controlLab,
+      viewLab, orderLab, controlLab, this._readoutToggle(),
       button('◇ Diagram', 'Show the PQP diagram of this circuit and link the Dirac editor', () => this._showDiagram()),
       exportButton(() => circuitSource(this), { title: 'Export this circuit — PNG, JPEG, PDF, Quantikz or TikZ (opens Export Options)' }));
 
@@ -326,9 +354,41 @@ export default class CircuitEditor {
     this.inspMacroWrap.append(step('−', 'One qubit fewer', -1), this.inspMacroN, step('+', 'One qubit more (adds a wire if needed)', +1));
     this.inspGroupWrap.append(gl, this.inspMacroWrap, this.inspGroupFold, small('Ungroup', 'Ungroup (Shift+G)', () => this.ungroupSelected()));
     this.inspGroupBtn = small('▭ Group', 'Group the steps of the selected gates into one gate (G)', () => this.groupSelected());
-    this.inspectorEl.append(this.inspTextEl, this.inspParamWrap, this.inspGroupWrap, this.inspGroupBtn);
+    // a slice from the selected gates' steps; a register from the selected wires
+    this.inspSliceBtn = small('▯ Slice', 'Highlight the steps of the selected gates as a slice (a layer: its matrix, step by step, is in the Numbers Editor)', () => this.sliceSelected());
+    this.inspRegisterBtn = small('▭ Register', 'Name the selected wires as a register: a labeled box round them, read out as one number', () => this.registerSelected());
+    // a register's or a slice's name, and removing it
+    this.inspNameWrap = document.createElement('label'); this.inspNameWrap.className = 'insp-field'; this.inspNameWrap.append('Name');
+    this.inspNameEl = document.createElement('input');
+    this.inspNameEl.type = 'text'; this.inspNameEl.spellcheck = false; this.inspNameEl.size = 8;
+    this.inspNameEl.title = 'Its name (LaTeX such as \\psi works)';
+    this.inspNameEl.addEventListener('change', () => {
+      const v = latexToUnicode(this.inspNameEl.value.trim()), s = this.selection;
+      if (!v || !s) return;
+      if (s.kind === 'register') this.doc.renameRegister(s.id, v);
+      if (s.kind === 'slice') this.doc.renameSlice(s.id, v);
+    });
+    this.inspNameEl.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.key === 'Enter' || e.key === 'Escape') { this.inspNameEl.blur(); this.stageWrap.focus({ preventScroll: true }); }
+    });
+    this.inspNameWrap.appendChild(this.inspNameEl);
+    this.inspRemoveBtn = small('Remove', 'Remove it (the wires and gates stay)', () => this.deleteSelected());
+    this.inspectorEl.append(this.inspTextEl, this.inspParamWrap, this.inspGroupWrap, this.inspGroupBtn, this.inspSliceBtn, this.inspRegisterBtn, this.inspNameWrap, this.inspRemoveBtn);
     bar.appendChild(this.inspectorEl);
     this.el.appendChild(bar);
+  }
+
+  /** The Readout switch: the chance of |1⟩ at the end of each wire, and each register's values. */
+  _readoutToggle() {
+    const lab = document.createElement('label');
+    lab.className = 'diagram-bar-field circuit-readout-toggle';
+    lab.title = 'Readout: at the end of each wire, the probability of measuring 1 there; for a register, the probability of each of its values (with every input set)';
+    const box = document.createElement('input'); box.type = 'checkbox'; box.checked = this.showReadout;
+    box.addEventListener('change', () => { this.showReadout = box.checked; this.render(); });
+    this.readoutBox = box;
+    lab.append(box, ' Readout');
+    return lab;
   }
 
   _buildStage() {
@@ -337,7 +397,7 @@ export default class CircuitEditor {
     this.stageWrap.tabIndex = 0;
     this.stageWrap.addEventListener('keydown', e => this._onKeyDown(e));
     this.stageWrap.addEventListener('pointerdown', e => {
-      if (e.target === this.stageWrap || e.target === this.stage || e.target.tagName === 'svg' || e.target.tagName === 'line') {
+      if (e.target === this.stageWrap || e.target === this.stage || e.target.tagName === 'svg' || e.target.tagName === 'line' || e.target.tagName === 'rect') {
         this._startMarquee(e);
       }
     });
@@ -356,6 +416,7 @@ export default class CircuitEditor {
     if (cell.gate === ANTI_CONTROL) { f.className = 'cg-actrl'; return f; }
     if (cell.gate === SWAP) { f.className = 'cg-swap'; f.textContent = '×'; return f; }
     if (cell.gate === MEASURE) { f.className = 'cg-gate cg-m'; f.innerHTML = METER; return f; }
+    if (cell.gate === IDENTITY) { f.className = 'cg-gate cg-id'; f.textContent = 'I'; return f; }
     const g = GATES[cell.gate];
     const family = cell.gate === 'H' ? 'h' : g.zx.spider === 'x' ? 'x' : g.zx.spider === 'z' ? 'z' : 'y';
     f.className = `cg-gate cg-${family}`;
@@ -379,6 +440,14 @@ export default class CircuitEditor {
     return f;
   }
 
+  /** A slice's tab (palette, dragging). */
+  _sliceFace(text) {
+    const f = document.createElement('div');
+    f.className = 'cg-slice';
+    f.textContent = text;
+    return f;
+  }
+
   /* ---------------- Rendering ---------------- */
 
   /**
@@ -389,15 +458,20 @@ export default class CircuitEditor {
    * the first carries on the circuit, all its wires again (wrap: false lays
    * it out on one line; steps: N wraps after every N slots — both for export).
    */
-  _geom({ wrap = true, steps = null } = {}) {
+  _geom({ wrap = true, steps = null, readout = null, trim = false, breaksAt = null } = {}) {
     const doc = this.doc, len = doc.columns.length, n = doc.nQubits;
     const byCount = Number.isInteger(steps) && steps > 0;
+    // the readouts need room past the output pickers (on screen when shown; in an export when asked for)
+    const withReadout = readout === null ? this.showReadout && wrap && !byCount : !!readout;
+    const RIGHT = withReadout ? RIGHT_BASE + READOUT_X - 4 + READOUT_W : RIGHT_BASE;
     const avail = wrap && !byCount && this.stageWrap ? Math.max(LEFT + DT + RIGHT, this.stageWrap.clientWidth - 24) : Infinity;
     const limit = avail - 28;                // room for the arrowheads; only the last band needs room for the output pickers
     const slots = [], bandEnd = [];
     let x = LEFT, band = 0, inBand = 0;
+    // breaksAt (exports, "as on screen"): the steps that start a new band (as the editor showed it)
+    const fixed = breaksAt ? new Set(breaksAt) : null;
     const put = (sl, w) => {
-      const full = byCount ? inBand >= steps && !sl.empty : x + w > limit && x > LEFT;
+      const full = fixed ? fixed.has(sl.t0) && x > LEFT : byCount ? inBand >= steps && !sl.empty : x + w > limit && x > LEFT;
       if (full) { bandEnd[band] = x; band++; x = LEFT; inBand = 0; }   // carry on in the next band
       inBand++;
       Object.assign(sl, { x0: x, w, cx: x + w / 2, band });
@@ -421,7 +495,7 @@ export default class CircuitEditor {
     bandEnd[band] = x;
     // the last band also holds the output pickers: what would run under them goes on to one more band
     const tail = slots.filter(sl => sl.band === band);
-    if (isFinite(avail) && x > avail - RIGHT && tail.length > 1) {
+    if (!fixed && isFinite(avail) && x > avail - RIGHT && tail.length > 1) {
       const over = tail.filter(sl => sl.x0 + sl.w > avail - RIGHT);
       if (over.length < tail.length) {
         bandEnd[band] = Math.max(...tail.filter(sl => !over.includes(sl)).map(sl => sl.x0 + sl.w));
@@ -435,11 +509,12 @@ export default class CircuitEditor {
     const bandY = b => b * (BAND_H + GAP);
     const slotOf = t => slots.find(sl => sl.t0 <= t && t <= sl.t1) || slots[slots.length - 1];
     const end = bandEnd[bands - 1];
-    const W = Math.max(isFinite(avail) ? avail : 0, ...bandEnd.slice(0, -1).map(e => e + 28), end + RIGHT), H = bands * BAND_H + (bands - 1) * GAP;
+    // trim (exports): only as wide as the circuit, not the panel
+    const W = Math.max(isFinite(avail) && !trim ? avail : 0, ...bandEnd.slice(0, -1).map(e => e + 28), end + RIGHT), H = bands * BAND_H + (bands - 1) * GAP;
     const alg = this.orientation === 'algebraic';
     const boundarySlot = b => slots.find(v => v.t0 === b) || null;
     return {
-      n, W, H, alg, slots, slotOf, end, bands, bandEnd: b => bandEnd[b], bandY, BAND_H, GAP,
+      n, W, H, alg, slots, slotOf, end, bands, readout: withReadout, RIGHT, readoutX: READOUT_X, readoutW: READOUT_W, DQ, TOP, bandEnd: b => bandEnd[b], bandY, BAND_H, GAP,
       colX: t => slotOf(t).cx,
       /** The band at a y on the stage, and the y within it. */
       bandAt: y => { const b = Math.max(0, Math.min(bands - 1, Math.floor(y / (BAND_H + GAP)))); return { b, ly: y - bandY(b) }; },
@@ -529,7 +604,7 @@ export default class CircuitEditor {
       }
     }
     doc.columns.forEach((col, t) => {
-      const qs = col.map((c, q) => (c && c.gate !== MEASURE ? q : -1)).filter(q => q >= 0);
+      const qs = col.map((c, q) => (c && c.gate !== MEASURE && c.gate !== IDENTITY ? q : -1)).filter(q => q >= 0);
       const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
       if (!linked || qs.length < 2 || G.hidden(t)) return;
       const x = G.colX(t), y0 = G.wireY(Math.min(...qs), t), y1 = G.wireY(Math.max(...qs), t);
@@ -551,6 +626,24 @@ export default class CircuitEditor {
       const bx = G.boundaryX(b);
       const by = G.bandY(G.boundaryBand(b));
       if (bx !== null) line(bx, by + TOP - 6, bx, by + G.BAND_H - 4, 'cw-bookmark' + (doc.shownBookmark === b ? ' shown' : ''));
+    }
+    // Registers and slices: tinted boxes behind everything
+    const under = (tag, attrs) => { const e = svgEl(tag, attrs); svg.insertBefore(e, svg.firstChild); return e; };
+    for (const r of doc.registers) {
+      const selected = this.selection && this.selection.kind === 'register' && this.selection.id === r.id;
+      for (let b = 0; b < G.bands; b++) {
+        const last = b === G.bands - 1;
+        const x0 = b === 0 ? 4 : LEFT - 30, x1 = last ? wireEnd + (this.showReadout ? READOUT_X + READOUT_W + 4 : 74) : G.bandEnd(b) + 14;
+        const y0 = G.wireY(r.q0, undefined, b) - DQ / 2 + 3, y1 = G.wireY(r.q1, undefined, b) + DQ / 2 - 3;
+        under('rect', { x: G.X(x0, x1 - x0), y: y0, width: x1 - x0, height: y1 - y0, rx: 8, class: 'cw-register' + (selected ? ' selected' : '') });
+      }
+    }
+    for (const x of doc.slices) {
+      const selected = this.selection && this.selection.kind === 'slice' && this.selection.id === x.id;
+      for (const part of this._sliceParts(G, x)) {
+        under('rect', { x: G.X(part.x0 + 2, part.x1 - part.x0 - 4), y: G.bandY(part.band) + 6, width: part.x1 - part.x0 - 4, height: G.BAND_H - 30, rx: 6,
+          class: 'cw-slice' + (selected ? ' selected' : '') });
+      }
     }
     st.appendChild(svg);
 
@@ -602,10 +695,19 @@ export default class CircuitEditor {
         const lab = document.createElement('div');
         lab.className = 'circuit-qubit-label' + (b ? ' cont' : '');
         lab.textContent = `q${q}`;
-        lab.title = b ? `Qubit ${q}, carried on from the band above (click to select it)` : 'Click to select this qubit (🗑 removes it)';
+        lab.title = b ? `Qubit ${q}, carried on from the band above (click to select it)` : 'Click to select this qubit (🗑 removes it) · shift-click another to select the wires between (▭ Register names them)';
         const sel = this.selection;
-        if (sel && sel.kind === 'qubit' && sel.q === q) lab.classList.add('selected');
-        lab.addEventListener('pointerdown', e => { e.stopPropagation(); this._select({ kind: 'qubit', q }); this.stageWrap.focus({ preventScroll: true }); });
+        if (sel && ((sel.kind === 'qubit' && sel.q === q) || (sel.kind === 'qubits' && sel.q0 <= q && q <= sel.q1))) lab.classList.add('selected');
+        // Shift-click (or ⊕) another label: the wires between, to name as a register
+        lab.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          const s = this.selection, add = e.shiftKey || e.metaKey || e.ctrlKey || this.addMode;
+          if (add && s && (s.kind === 'qubit' || s.kind === 'qubits')) {
+            const a = s.kind === 'qubit' ? s.q : s.anchor;
+            this._select(a === q ? { kind: 'qubit', q } : { kind: 'qubits', q0: Math.min(a, q), q1: Math.max(a, q), anchor: a });
+          } else this._select({ kind: 'qubit', q });
+          this.stageWrap.focus({ preventScroll: true });
+        });
         place(lab, b ? 72 : 88, G.wireY(q, undefined, b), 28, 20);
       }
       const classicalEnd = measuredAt[q] >= 0;
@@ -614,6 +716,10 @@ export default class CircuitEditor {
           : `Output of qubit ${q} (⏚ discards it)`),
         wireEnd + 40, G.wireY(q, undefined, G.bands - 1), 58, 22);
     }
+
+    this._renderRegisters(G, place, wireEnd);
+    this._renderSlices(G, place);
+    if (this.showReadout) this._renderReadout(G, place, wireEnd);
 
     // Hover-linking: a band over the step another view points at
     this.hlBand = document.createElement('div');
@@ -769,6 +875,123 @@ export default class CircuitEditor {
     return s;
   }
 
+  /** Where a slice is drawn: one part per band it is in, { band, x0, x1 } (circuit frame). */
+  _sliceParts(G, x) {
+    const byBand = new Map();
+    for (const sl of G.slots) {
+      if (sl.empty || sl.t1 < x.start || sl.t0 > x.end) continue;
+      const p = byBand.get(sl.band) || { band: sl.band, x0: Infinity, x1: -Infinity };
+      p.x0 = Math.min(p.x0, sl.x0); p.x1 = Math.max(p.x1, sl.x0 + sl.w);
+      byBand.set(sl.band, p);
+    }
+    return [...byBand.values()];
+  }
+
+  /** Registers: a name tab at the top left of each box (click to select it). */
+  _renderRegisters(G, place) {
+    for (const r of this.doc.registers) {
+      const lab = document.createElement('div');
+      lab.className = 'circuit-register-label';
+      if (this.selection && this.selection.kind === 'register' && this.selection.id === r.id) lab.classList.add('selected');
+      lab.textContent = r.label;
+      const k = r.q1 - r.q0 + 1;
+      lab.title = `Register ${r.label}: qubit${k === 1 ? ` ${r.q0}` : `s ${r.q0}–${r.q1}`} · click to select it (rename it in the inspector, 🗑 removes the register, not the wires)`;
+      lab.addEventListener('pointerdown', e => { e.stopPropagation(); this._select({ kind: 'register', id: r.id }); this.stageWrap.focus({ preventScroll: true }); });
+      const w = Math.max(22, 10 + 7.5 * r.label.length);
+      place(lab, 10 + w / 2, G.wireY(r.q0) - DQ / 2 + 4, w, 16);
+    }
+  }
+
+  /** Slices: a tab under each, ◂ label ▸ — drag the label to move it, a grip to resize it, click to select it. */
+  _renderSlices(G, place) {
+    for (const x of this.doc.slices) {
+      const parts = this._sliceParts(G, x);
+      if (!parts.length) continue;
+      const p = parts[0];
+      const tab = document.createElement('div');
+      tab.className = 'circuit-slice-tab';
+      if (this.selection && this.selection.kind === 'slice' && this.selection.id === x.id) tab.classList.add('selected');
+      const grip = (text, kind, title) => {
+        const g = document.createElement('span'); g.className = 'circuit-slice-grip'; g.textContent = text; g.title = title;
+        g.addEventListener('pointerdown', e => this._startDrag(e, { kind, slice: x.id }));
+        return g;
+      };
+      const name = document.createElement('span'); name.className = 'circuit-slice-name'; name.textContent = x.label;
+      name.title = `Slice ${x.label}: step${x.start === x.end ? ` ${x.start + 1}` : `s ${x.start + 1}–${x.end + 1}`} · click to see its matrix in the Numbers Editor · drag to move, off the circuit to remove`;
+      name.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'slice', slice: x.id, grab: this._stepTarget(e.clientX, e.clientY) }));
+      tab.append(grip('◂', 'slice-start', 'Drag to change the first step'), name, grip('▸', 'slice-end', 'Drag to change the last step'));
+      const w = Math.max(56, Math.min(p.x1 - p.x0 - 4, 40 + 7.5 * x.label.length));
+      place(tab, (p.x0 + p.x1) / 2, G.bandY(p.band) + G.BAND_H - 13, w, 18);
+    }
+  }
+
+  /**
+   * The readouts at the ends of the wires: the chance of measuring 1 on each wire, and for a register the
+   * chance of each of its values — of the state the circuit makes, before its outputs (a post-selection or a
+   * discard there is not applied). With an open input the circuit is a map, not a state: then a dash.
+   */
+  _renderReadout(G, place, wireEnd) {
+    const doc = this.doc, last = G.bands - 1;
+    const r = readoutOf(doc);
+    const { measuredAt } = wireKinds(doc);
+    const x0 = wireEnd + READOUT_X;
+    const none = el => { el.classList.add('none'); el.textContent = '—'; el.title = r.why; };
+    if (r.why) {
+      for (let q = 0; q < doc.nQubits; q++) if (!doc.registerOf(q)) {
+        const el = document.createElement('div'); el.className = 'circuit-readout'; none(el);
+        place(el, x0 + READOUT_W / 2, G.wireY(q, undefined, last), READOUT_W, 30);
+      }
+    }
+    for (const w of r.wires || []) {
+      const el = document.createElement('div');
+      el.className = 'circuit-readout';
+      const bar = document.createElement('div'); bar.className = 'circuit-readout-bar';
+      const fill = document.createElement('div'); fill.className = 'circuit-readout-fill'; fill.style.width = `${Math.max(0, Math.min(1, w.p1)) * 100}%`;
+      bar.appendChild(fill);
+      const txt = document.createElement('div'); txt.className = 'circuit-readout-text'; txt.textContent = `|1⟩ ${percentText(w.p1)}`;
+      el.append(txt, bar);
+      el.title = `Qubit ${w.q}: P(0) = ${percentText(1 - w.p1)}, P(1) = ${percentText(w.p1)} · Bloch vector (${w.bloch.map(v => v.toFixed(2)).join(', ')})`
+        + (w.purity > 0.999 ? ' — a pure state of its own' : ` — mixed (length ${w.purity.toFixed(2)}): ${measuredAt[w.q] >= 0 ? 'it was measured' : 'entangled with other wires'}`);
+      place(el, x0 + READOUT_W / 2, G.wireY(w.q, undefined, last), READOUT_W, 30);
+    }
+    for (const reg of doc.registers) {
+      const top = G.wireY(reg.q0, undefined, last) - DQ / 2 + 8, bottom = G.wireY(reg.q1, undefined, last) + DQ / 2 - 8;
+      const el = document.createElement('div');
+      el.className = 'circuit-readout register';
+      const rr = (r.registers || []).find(x => x.reg.id === reg.id);
+      if (!rr) none(el);
+      else {
+        const { k, p, ties } = rr;
+        const bin = v => v.toString(2).padStart(k, '0');
+        const head = document.createElement('div'); head.className = 'circuit-readout-text';
+        head.textContent = registerHeading(rr);
+        el.appendChild(head);
+        if (k <= 5) {
+          const hist = document.createElement('div'); hist.className = 'circuit-readout-hist';
+          p.forEach((pv, v) => {
+            const b = document.createElement('div'); b.className = 'circuit-readout-col' + (ties.includes(v) ? ' best' : '');
+            b.style.height = `${Math.max(pv > 1e-9 ? 4 : 0, pv * 100)}%`;
+            b.title = `${reg.label} = ${v} (${bin(v)}): ${percentText(pv)}`;
+            hist.appendChild(b);
+          });
+          el.appendChild(hist);
+          if (k <= 3) {                                   // up to 8 values: each one's number under its bar
+            const axis = document.createElement('div'); axis.className = 'circuit-readout-axis';
+            p.forEach((_, v) => { const t = document.createElement('span'); t.textContent = v; axis.appendChild(t); });
+            el.appendChild(axis);
+          }
+        } else {
+          const list = document.createElement('div'); list.className = 'circuit-readout-list';
+          list.textContent = p.map((pv, v) => [v, pv]).filter(([, pv]) => pv > 1e-9).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([v, pv]) => `${v}: ${percentText(pv)}`).join(' · ');
+          el.appendChild(list);
+        }
+        el.title = `Register ${reg.label} (qubit${k === 1 ? ` ${reg.q0}` : `s ${reg.q0}–${reg.q1}`}, ${doc.tensorOrder === 'little-endian' ? 'the top wire the last digit' : 'the top wire the first digit'}): the probability of each value\n`
+          + p.map((pv, v) => (pv > 1e-9 ? `${v} (${bin(v)}): ${percentText(pv)}` : null)).filter(Boolean).join('\n');
+      }
+      place(el, x0 + READOUT_W / 2, (top + bottom) / 2, READOUT_W, Math.max(30, bottom - top));
+    }
+  }
+
   /* ---------------- Selection & inspector ---------------- */
 
   _select(sel) {
@@ -792,10 +1015,12 @@ export default class CircuitEditor {
   _announceSelection() {
     if (!this.doc) return;
     const cells = this._selectedCells().map(({ t, q }) => ({ t, q }));
-    const key = this.doc.id + ':' + cells.map(c => `${c.t}.${c.q}`).join(',');
+    const sl = this.selection && this.selection.kind === 'slice' ? this.doc.slice(this.selection.id) : null;
+    const steps = sl ? [sl.start, sl.end] : null;
+    const key = this.doc.id + ':' + cells.map(c => `${c.t}.${c.q}`).join(',') + (steps ? `|${steps}` : '');
     if (key === this._announced) return;
     this._announced = key;
-    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection', { detail: { docId: this.doc.id, cells } }));
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection', { detail: { docId: this.doc.id, cells, steps } }));
   }
 
   _validateSelection() {
@@ -807,6 +1032,9 @@ export default class CircuitEditor {
     }
     if (s.kind === 'qubit' && s.q >= this.doc.nQubits) this.selection = null;
     if (s.kind === 'group' && !this.doc.group(s.id)) this.selection = null;
+    if (s.kind === 'qubits' && s.q1 >= this.doc.nQubits) this.selection = null;
+    if (s.kind === 'register' && !this.doc.register(s.id)) this.selection = null;
+    if (s.kind === 'slice' && !this.doc.slice(s.id)) this.selection = null;
   }
 
   _refreshInspector() {
@@ -815,6 +1043,23 @@ export default class CircuitEditor {
     const cells = this._selectedCells();
     this.inspGroupWrap.hidden = !grp;
     this.inspGroupBtn.hidden = !(s && s.kind === 'cells' && cells.length);
+    this.inspSliceBtn.hidden = !(s && (s.kind === 'cells' || s.kind === 'group') && cells.length);
+    this.inspRegisterBtn.hidden = !(s && (s.kind === 'qubit' || s.kind === 'qubits'));
+    const named = s && (s.kind === 'register' || s.kind === 'slice') ? (s.kind === 'register' ? this.doc.register(s.id) : this.doc.slice(s.id)) : null;
+    this.inspNameWrap.hidden = this.inspRemoveBtn.hidden = !named;
+    if (named) {
+      this.inspParamWrap.hidden = true;
+      if (document.activeElement !== this.inspNameEl) this.inspNameEl.value = named.label;
+      if (s.kind === 'register') {
+        const k = named.q1 - named.q0 + 1;
+        this.inspTextEl.textContent = `Register · qubit${k === 1 ? ` ${named.q0}` : `s ${named.q0}–${named.q1}`} · read out as a number from 0 to ${2 ** k - 1} (${this.doc.tensorOrder === 'little-endian' ? 'top wire last' : 'top wire first'})`;
+        this.inspRemoveBtn.title = 'Remove the register (the wires stay)';
+      } else {
+        this.inspTextEl.textContent = `Slice · step${named.start === named.end ? ` ${named.start + 1}` : `s ${named.start + 1}–${named.end + 1}`} · its matrix, step by step, is in the Numbers Editor`;
+        this.inspRemoveBtn.title = 'Remove the slice (the gates stay)';
+      }
+      return;
+    }
     if (grp) {
       this.inspParamWrap.hidden = true;
       const qs = this.doc.groupQubits(grp);
@@ -840,7 +1085,8 @@ export default class CircuitEditor {
         : 'Phase. You can type LaTeX: \\pi/4 → π/4, \\alpha → α, \\frac{\\pi}{2} → π/2';
     }
     if (!s) { this.inspTextEl.textContent = `Drag gates onto the wires · drag a box to select${clipboard ? ' · ⌘V pastes' : ''}`; return; }
-    if (s.kind === 'qubit') { this.inspTextEl.textContent = `Qubit ${s.q} selected (🗑 to remove)`; return; }
+    if (s.kind === 'qubit') { this.inspTextEl.textContent = `Qubit ${s.q} selected (🗑 to remove) · shift-click another label to select the wires between`; return; }
+    if (s.kind === 'qubits') { this.inspTextEl.textContent = `Qubits ${s.q0}–${s.q1} selected`; return; }
     if (!cell) {
       const steps = [...new Set(cells.map(c => c.t))].sort((a, b) => a - b);
       const qs = [...new Set(cells.map(c => c.q))].sort((a, b) => a - b);
@@ -849,9 +1095,32 @@ export default class CircuitEditor {
     }
     const sel1 = cells[0];
     const name = g ? (g.param ? g.label : g.label) : cell.gate === CONTROL ? 'Control •'
-      : cell.gate === ANTI_CONTROL ? 'Anti-control ∘' : cell.gate === MEASURE ? 'Measure' : 'Swap ×';
+      : cell.gate === ANTI_CONTROL ? 'Anti-control ∘' : cell.gate === MEASURE ? 'Measure' : cell.gate === IDENTITY ? 'Identity I (does nothing)' : 'Swap ×';
     this.inspTextEl.textContent = `${name} · step ${sel1.t + 1}, qubit ${sel1.q}`;
     if (g && g.param && document.activeElement !== this.inspParamEl) this.inspParamEl.value = cell.param || '';
+  }
+
+  /** A slice over the steps of the selected gates. */
+  sliceSelected() {
+    const cells = this._selectedCells();
+    if (!cells.length) { this._toast('Select some gates first: their steps become the slice'); return null; }
+    const ts = cells.map(c => c.t);
+    const x = this.doc.addSlice(Math.min(...ts), Math.max(...ts));
+    this._select({ kind: 'slice', id: x.id });
+    this._toast(`Slice ${x.label} · its matrix, step by step, is in the Numbers Editor`);
+    return x;
+  }
+
+  /** A register of the selected wires. */
+  registerSelected() {
+    const s = this.selection;
+    if (!s || (s.kind !== 'qubit' && s.kind !== 'qubits')) { this._toast('Select wires first: click a qubit label, shift-click another'); return null; }
+    const [q0, q1] = s.kind === 'qubit' ? [s.q, s.q] : [s.q0, s.q1];
+    try {
+      const r = this.doc.addRegister(q0, q1);
+      this._select({ kind: 'register', id: r.id });
+      return r;
+    } catch (err) { this._toast(err.message); return null; }
   }
 
   _setParam(value) {
@@ -865,6 +1134,9 @@ export default class CircuitEditor {
   deleteSelected() {
     const s = this.selection;
     if (!s) { this._toast('Select a gate or a qubit to delete'); return; }
+    if (s.kind === 'register') { this.doc.removeRegister(s.id); this._select(null); return; }
+    if (s.kind === 'slice') { this.doc.removeSlice(s.id); this._select(null); return; }
+    if (s.kind === 'qubits') { this._toast('Select one qubit to remove it'); return; }
     if (s.kind === 'cells' || s.kind === 'group') this.doc.clearCells(this._selectedCells());
     else if (this.doc.nQubits <= 1) { this._toast('A circuit needs at least one qubit'); return; }
     else this.doc.removeQubit(s.q);
@@ -902,7 +1174,7 @@ export default class CircuitEditor {
       const cells = this._selectedCells().flatMap(({ t, q }) => {
         const col = this.doc.columns[t];
         const linked = col.some(c => c && (c.gate === CONTROL || c.gate === ANTI_CONTROL || c.gate === SWAP));
-        return linked ? col.map((c, k) => (c && c.gate !== MEASURE ? { t, q: k } : null)).filter(Boolean) : [{ t, q }];
+        return linked ? col.map((c, k) => (c && c.gate !== MEASURE && c.gate !== IDENTITY ? { t, q: k } : null)).filter(Boolean) : [{ t, q }];
       });
       this.doc.clearCells(cells);
       this._select(null);
@@ -948,6 +1220,7 @@ export default class CircuitEditor {
     const ghost = document.createElement('div');
     ghost.className = 'circuit-ghost';
     if (info.kind === 'new-macro') ghost.appendChild(this._macroFace(MACROS[info.macro].label));
+    else if (SLICE_DRAGS.has(info.kind)) ghost.appendChild(this._sliceFace(info.kind === 'new-slice' ? '▯' : (this.doc.slice(info.slice) || { label: '▯' }).label));
     else if (info.kind === 'group') {
       const f = document.createElement('div'); f.className = 'cg-group-ghost'; f.textContent = info.label; ghost.appendChild(f);
     } else ghost.appendChild(info.cell ? this._cellFace(info.cell) : this._bookmarkFace(info.kind === 'bookmark' ? bookmarkName(info.from) : 'π'));
@@ -1033,6 +1306,13 @@ export default class CircuitEditor {
       d.preview.textContent = `${d.k} qubit${d.k === 1 ? '' : 's'}`;
       return;
     }
+    if (SLICE_DRAGS.has(d.kind)) {
+      d.target = this._stepTarget(e.clientX, e.clientY);
+      d.ghost.hidden = d.kind === 'slice-start' || d.kind === 'slice-end';
+      d.ghost.classList.toggle('removing', d.kind === 'slice' && d.target.off);
+      this._showSlicePreview(d.target.off ? null : this._sliceRange(d));
+      return;
+    }
     const bookmark = d.kind === 'bookmark' || d.kind === 'new-bookmark';
     // a group dragged by its bracket (under the wires) moves only in time: aim on the top wire
     let cy = e.clientY;
@@ -1055,6 +1335,7 @@ export default class CircuitEditor {
     d.ghost.remove();
     this._showIndicator(null);
     if (d.kind === 'bookmark' || d.kind === 'new-bookmark') { this._dropBookmark(d); return; }
+    if (SLICE_DRAGS.has(d.kind)) { this._showSlicePreview(null); this._dropSlice(d); return; }
     if (d.kind === 'groupctrl') { this._dropGroupControl(d); return; }
     if (d.kind === 'group') { if (d.moved) this._dropGroup(d); return; }
     if (d.kind === 'resize-macro') { this._dropResize(d); return; }
@@ -1173,6 +1454,70 @@ export default class CircuitEditor {
     else doc.moveBookmark(d.from, t.at);
     // a shown bookmark replaces the selection: selected gates would show their matrix instead of its state
     if (doc.shownBookmark !== null && this.selection) this._select(null);
+  }
+
+  /** The steps a slice drag would cover: [start, end], or null. */
+  _sliceRange(d) {
+    const len = this.doc.columns.length, t = d.target;
+    if (!t || t.off || !len) return null;
+    if (d.kind === 'new-slice') return [t.t0, t.t1];
+    const x = this.doc.slice(d.slice);
+    if (!x) return null;
+    if (d.kind === 'slice-start') return [Math.min(t.t0, x.end), Math.max(t.t0, x.end)];
+    if (d.kind === 'slice-end') return [Math.min(x.start, t.t1), Math.max(x.start, t.t1)];
+    const w = x.end - x.start, delta = d.grab && !d.grab.off ? t.t0 - d.grab.t0 : 0;
+    const start = Math.max(0, Math.min(len - 1 - w, x.start + delta));
+    return [start, start + w];
+  }
+
+  /** Outline the steps a slice drag would cover (null: none). */
+  _showSlicePreview(range) {
+    for (const el of this._slicePreview || []) el.remove();
+    this._slicePreview = [];
+    if (!range) return;
+    const G = this._geom();
+    for (const p of this._sliceParts(G, { start: range[0], end: range[1] })) {
+      const el = document.createElement('div');
+      el.className = 'circuit-slice-preview';
+      Object.assign(el.style, { left: G.X(p.x0 + 2, p.x1 - p.x0 - 4) + 'px', top: (G.bandY(p.band) + 6) + 'px', width: (p.x1 - p.x0 - 4) + 'px', height: (G.BAND_H - 30) + 'px' });
+      this.stage.appendChild(el);
+      this._slicePreview.push(el);
+    }
+  }
+
+  /** A slice let go: click (select it), place a new one, move or resize one, or remove one dragged off. */
+  _dropSlice(d) {
+    const doc = this.doc;
+    if (!d.moved) {
+      if (d.kind === 'new-slice') return;
+      const sel = this.selection && this.selection.kind === 'slice' && this.selection.id === d.slice;
+      if (sel && d.kind === 'slice') this._select(null);
+      else { if (doc.shownBookmark !== null) doc.showBookmark(null); this._select({ kind: 'slice', id: d.slice }); }
+      return;
+    }
+    if (d.target && d.target.off) { if (d.kind === 'slice') { doc.removeSlice(d.slice); this._select(null); } return; }
+    const range = this._sliceRange(d);
+    if (!range) { if (d.kind === 'new-slice') this._toast('Drop the slice onto a step (add gates first)'); return; }
+    if (doc.shownBookmark !== null) doc.showBookmark(null);
+    if (d.kind === 'new-slice') { const x = doc.addSlice(range[0], range[1]); this._select({ kind: 'slice', id: x.id }); }
+    else { doc.setSliceSteps(d.slice, range[0], range[1]); this._select({ kind: 'slice', id: d.slice }); }
+  }
+
+  /** The step under client (x, y) — { t0, t1 } (a collapsed group: its first and last step) — or { off: true }. */
+  _stepTarget(clientX, clientY) {
+    const wr = this.stageWrap.getBoundingClientRect();
+    if (clientX < wr.left || clientX > wr.right || clientY < wr.top || clientY > wr.bottom) return { off: true };
+    const r = this.stage.getBoundingClientRect();
+    const G = this._geom();
+    const x = clientX - r.left, y = clientY - r.top;
+    if (y > G.H + 10 || !this.doc.columns.length) return { off: true };
+    const cx = G.alg ? G.W - x : x;
+    const { b } = G.bandAt(y);
+    if (cx < LEFT - DT || cx > G.bandEnd(b) + DT) return { off: true };
+    const inBand = G.slots.filter(v => v.band === b && !v.empty);
+    if (!inBand.length) return { off: true };
+    const sl = inBand.find(v => cx < v.x0 + v.w) || inBand[inBand.length - 1];
+    return { t0: sl.t0, t1: sl.t1 };
   }
 
   /** The step boundary nearest client (x, y) — { at } (0: before the first step) — or { off: true }. */
@@ -1314,3 +1659,4 @@ function range(ns) {
   const consecutive = ns.every((n, i) => i === 0 || n === ns[i - 1] + 1);
   return ns.length > 2 && consecutive ? `${ns[0]}–${ns[ns.length - 1]}` : ns.join(', ');
 }
+

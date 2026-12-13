@@ -61,6 +61,7 @@
 .cg-h { background: var(--h-col, #cca700); color: var(--h-ink, #fff); }       /* Hadamard */
 .cg-y { background: #7a6aa8; }
 .cg-m { background: #e8e8e8; }       /* measurement (meter) */
+.cg-id { background: #2d2d2d; color: #c8c8c8; border: 1.5px dashed #8a8a8a; box-sizing: border-box; }   /* the identity: a placeholder */
 .cg-ctrl { width: 12px; height: 12px; border-radius: 50%; background: #e0e0e0; }
 .cg-actrl { width: 10px; height: 10px; border-radius: 50%; background: #1e1e1e; border: 2px solid #e0e0e0; }
 .cg-swap { color: #e0e0e0; font: 22px/1 sans-serif; }
@@ -159,3 +160,43 @@
   display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; font-size: 11px; color: var(--text-bright); background: rgba(79, 193, 255, 0.08); }
 .circuit-macro-size { display: inline-flex; align-items: center; gap: 4px; }
 .circuit-macro-n { min-width: 14px; text-align: center; font-weight: 600; }
+
+/* Registers: a labeled box round some wires */
+.circuit-stage svg rect.cw-register { fill: rgba(78, 201, 176, 0.07); stroke: rgba(78, 201, 176, 0.55); stroke-width: 1.2; }
+.circuit-stage svg rect.cw-register.selected { stroke: #4ec9b0; stroke-width: 2; fill: rgba(78, 201, 176, 0.12); }
+.circuit-register-label { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  border: 1px solid rgba(78, 201, 176, 0.7); border-radius: 4px; background: #1e2a28; color: #7fdcc8;
+  font-size: 11px; font-weight: 600; font-style: italic; font-family: var(--font-serif, Georgia, serif); cursor: pointer; user-select: none; }
+.circuit-register-label.selected { background: #4ec9b0; color: #1e1e1e; }
+
+/* Slices: a highlighted layer of steps, with a tab underneath (◂ name ▸) */
+.circuit-stage svg rect.cw-slice { fill: rgba(220, 180, 80, 0.08); stroke: rgba(220, 180, 80, 0.5); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.circuit-stage svg rect.cw-slice.selected { fill: rgba(220, 180, 80, 0.16); stroke: #dcb450; stroke-width: 2; stroke-dasharray: none; }
+.cg-slice { display: flex; align-items: center; justify-content: center; min-width: 22px; height: 18px; padding: 0 4px; box-sizing: border-box;
+  border: 1px solid #dcb450; border-radius: 9px 9px 3px 3px; background: rgba(220, 180, 80, 0.16); color: #ecd08a;
+  font-size: 11px; font-weight: 600; font-family: var(--font-mono, monospace); white-space: nowrap; }
+.circuit-slice-tab { position: absolute; z-index: 3; display: flex; align-items: stretch; box-sizing: border-box; user-select: none;
+  border: 1px solid #dcb450; border-radius: 9px 9px 3px 3px; background: #2a2618; color: #ecd08a; font-size: 11px; font-weight: 600;
+  font-family: var(--font-mono, monospace); overflow: hidden; }
+.circuit-slice-tab.selected { background: #dcb450; color: #1e1e1e; }
+.circuit-slice-name { flex: 1; display: flex; align-items: center; justify-content: center; cursor: grab; white-space: nowrap; }
+.circuit-slice-grip { width: 14px; display: flex; align-items: center; justify-content: center; cursor: ew-resize; opacity: 0.75; }
+.circuit-slice-grip:hover { opacity: 1; background: rgba(255, 255, 255, 0.12); }
+.circuit-slice-preview { position: absolute; z-index: 2; pointer-events: none; border: 2px dashed #dcb450; border-radius: 6px; background: rgba(220, 180, 80, 0.12); }
+
+/* Readouts at the ends of the wires */
+.circuit-readout { position: absolute; z-index: 2; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  padding: 2px 6px; border: 1px solid #3c3c3c; border-radius: 4px; background: #252526; font-size: 11px; color: #d4d4d4; cursor: default; }
+.circuit-readout.none { align-items: center; color: #808080; }
+.circuit-readout-text { font-family: var(--font-mono, monospace); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.circuit-readout-bar { height: 6px; border-radius: 3px; background: #3c3c3c; overflow: hidden; }
+.circuit-readout-fill { height: 100%; background: #4fc1ff; }
+.circuit-readout.register { justify-content: flex-start; border-color: rgba(78, 201, 176, 0.55); }
+.circuit-readout-hist { flex: 1; display: flex; align-items: flex-end; gap: 1px; min-height: 10px; border-bottom: 1px solid #555; }
+.circuit-readout-col { flex: 1; background: #4ec9b0; opacity: 0.55; min-width: 1px; }
+.circuit-readout-col.best { opacity: 1; }
+.circuit-readout-list { font-family: var(--font-mono, monospace); font-size: 10px; color: #a0a0a0; white-space: normal; }
+.circuit-readout-toggle { cursor: pointer; }
+.circuit-readout-axis { display: flex; gap: 1px; font-size: 9px; color: #909090; font-family: var(--font-mono, monospace); }
+.circuit-readout-axis span { flex: 1; text-align: center; }
+.circuit-readout.register .circuit-readout-text { white-space: normal; line-height: 1.25; }
