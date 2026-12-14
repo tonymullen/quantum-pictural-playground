@@ -145,7 +145,7 @@ export default class DiagramNode {
     const s = this.type.shape;
     if (s === 'box') return dx <= r && dy <= r;
     if (s === 'hbox') return dx <= this._hboxHalfWidth() + 4 && dy <= r;
-    if (s === 'morphbox') return dx <= this._boxWidth() / 2 + 4 && dy <= r;
+    if (s === 'morphbox') return dx <= this._boxWidth() / 2 + this._slantExtra() + 4 && dy <= r;
     if (s === 'wire') return dx <= 7 && dy <= r;
     if (s === 'cup' || s === 'cap') {
       const py = this.bendPortY(), ey = py + (s === 'cup' ? 1 : -1) * this.bendDepth();
@@ -175,7 +175,10 @@ export default class DiagramNode {
   /** The node's extent in world units, as drawn: { x0, y0, x1, y1 }. */
   bounds() {
     const s = this.type.shape, r = this.radius;
-    if (s === 'morphbox') { const hw = this._boxWidth() / 2; return { x0: this.x - hw, y0: this.y - r, x1: this.x + hw, y1: this.y + r }; }
+    if (s === 'morphbox') {
+      const hw = this._boxWidth() / 2, e = this._slantExtra(), left = this.flip && this.flip.h;
+      return { x0: this.x - hw - (left ? e : 0), y0: this.y - r, x1: this.x + hw + (left ? 0 : e), y1: this.y + r };
+    }
     if (s === 'cup' || s === 'cap') {
       const py = this.bendPortY(), ey = py + (s === 'cup' ? 1 : -1) * this.bendDepth(), hw = Math.max(r, this.bendWidth() / 2);
       return { x0: this.x - hw, y0: Math.min(py, ey), x1: this.x + hw, y1: Math.max(py, ey) };
@@ -187,6 +190,27 @@ export default class DiagramNode {
   }
 
   /** Width of a morphism box: wide enough for all its ports. */
+  /**
+   * How much further a box's slanted side reaches out than its straight one, so
+   * that its narrow end still spans every leg there. Legs are spaced evenly
+   * about the middle, and without this the outermost leg on the narrow end
+   * (more than one leg) would hang past the corner, looking unattached. Only the
+   * slanted side moves: the legs and the straight side stay where they are.
+   */
+  _slantExtra() {
+    if (this.type.shape !== 'morphbox') return 0;
+    const r = this.radius, w = this._boxWidth(), sl = Math.min(r * 2 * 0.6, w * 0.4);
+    const fv = this.flip && this.flip.v ? -1 : 1, fh = this.flip && this.flip.h ? -1 : 1;
+    let reach = -Infinity;     // the furthest a leg on the narrow end lies toward the slanted side
+    for (const [dir, n] of [['in', this.inputs], ['out', this.outputs]]) {
+      for (let i = 0; i < n; i++) {
+        const p = this._portPos(dir, i), dy = (p.y - this.y) * fv;
+        if (dy >= r) reach = Math.max(reach, fh * (p.x - this.x));    // the narrow end is at +y, before flips
+      }
+    }
+    return Number.isFinite(reach) ? Math.max(0, reach + 5 - (w / 2 - sl)) : 0;   // 5: the leg's dot (3) and a little
+  }
+
   _boxWidth() {
     if (this.portXOffsets && this.portXOffsets.length) {
       const o = this.portXOffsets;
@@ -348,8 +372,8 @@ export default class DiagramNode {
     const r = this.radius, s = this.type.shape;
     if (s === 'morphbox') {
       // PQP box: slanted right side, wider at the top (outputs); reflected per orientation
-      const w = this._boxWidth(), h = r * 2, sl = Math.min(h * 0.6, w * 0.4);
-      return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2 - sl, h / 2], [-w / 2, h / 2]];
+      const w = this._boxWidth(), h = r * 2, sl = Math.min(h * 0.6, w * 0.4), e = this._slantExtra();
+      return [[-w / 2, -h / 2], [w / 2 + e, -h / 2], [w / 2 + e - sl, h / 2], [-w / 2, h / 2]];
     }
     // PQP state/effect: a triangle with one corner clipped. Canonical state: flat
     // top, clipped top-left; its canonical effect is that reflected top↔bottom.
