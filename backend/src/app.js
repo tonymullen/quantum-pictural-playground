@@ -4,7 +4,8 @@
  * so CORS is answered here for the origins in ALLOWED_ORIGINS.
  */
 import express from 'express';
-import { loadUser, requireUser, authRouter, publicUser } from './auth.js';
+import { loadUser, requireUser, requireAdmin, authRouter, publicUser } from './auth.js';
+import { adminRouter } from './admin.js';
 import { classesRouter } from './classes.js';
 import { workbooksRouter } from './workbooks.js';
 import { progressRouter } from './progress.js';
@@ -39,6 +40,7 @@ function cors(config) {
 export function createApp({ db, config }) {
   const app = express();
   app.disable('x-powered-by');
+  if (config.trustProxy) app.set('trust proxy', config.trustProxy);
   app.use(cors(config));
 
   const api = express.Router();
@@ -52,6 +54,7 @@ export function createApp({ db, config }) {
   api.use('/progress', requireUser, progressRouter({ db }));
   api.use('/classes', requireUser, classesRouter({ db }));
   api.use('/assignments', requireUser, assignmentsRouter({ db }));
+  api.use('/admin', requireAdmin, adminRouter({ db, config }));
   api.use((req, res) => res.status(404).json({ error: 'No such API route' }));
   api.use((err, req, res, next) => {          // eslint-disable-line no-unused-vars
     if (err.type === 'entity.too.large') return res.status(413).json({ error: 'That workbook is too large to save' });

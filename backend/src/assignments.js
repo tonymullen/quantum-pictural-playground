@@ -19,7 +19,10 @@
  *   DELETE /api/assignments/:id                 → 204   withdraw it (instructors): students no longer
  *                                                 see it; their work and progress are kept
  *
- * Summary = { id, classId, exerciseId, number, title, level, assignedAt, updatedAt }
+ * Summary = { id, classId, exerciseId, number, title, level, assignedAt, updatedAt, hidden }
+ *
+ * hidden (set by the administrator): the class's instructors still see it, marked hidden; its
+ * students don't, as if it were withdrawn, until it is shown again.
  *
  * Anyone not in the class gets 404, so ids reveal nothing; a student asking
  * for an instructor's route gets 403.
@@ -43,17 +46,18 @@ const oid = (id, what = 'assignment') => objectId(id, what);
 export const assignmentSummary = a => ({
   id: String(a._id), classId: String(a.classId), exerciseId: exerciseIdOf(a._id), number: a.number,
   title: a.title, level: a.level, assignedAt: a.createdAt.toISOString(), updatedAt: a.updatedAt.toISOString(),
+  hidden: !!a.hidden,
 });
 
-/** A class's live assignments, in the order they were set. */
-export async function classAssignments(db, classId) {
-  const rows = await db.collection('assignments').find({ classId, removedAt: null },
+/** A class's live assignments, in the order they were set (hidden ones only for its instructors). */
+export async function classAssignments(db, classId, { includeHidden = false } = {}) {
+  const rows = await db.collection('assignments').find({ classId, removedAt: null, ...(includeHidden ? {} : { hidden: { $ne: true } }) },
     { projection: { content: 0 }, sort: { seq: 1 } }).toArray();
   return rows.map(assignmentSummary);
 }
 
 /** Check the workbook is an exercise, and make the copy students get. */
-function starterOf(wb, { id, number, className }) {
+export function starterOf(wb, { id, number, className }) {
   validateWorkbook(wb);
   const ex = wb.exercise;
   if (!ex || typeof ex !== 'object') throw new HttpError(400, 'This workbook is not an exercise (it has no exercise to assign)');
@@ -80,12 +84,15 @@ export function assignmentsRouter({ db }) {
     return c;
   }
 
-  /** The assignment, if I am in its class (and its instructor, if asked). */
+  /** The assignment, if I am in its class (and its instructor, if asked; a hidden one only for instructors). */
   async function assignment(req, instructor) {
     const a = await col.findOne({ _id: oid(req.params.id), removedAt: null });
     if (!a) throw new HttpError(404, 'No such assignment');
-    try { await classFor(req, String(a.classId), instructor); } catch (e) {
-      if (e.status === 404) throw new HttpError(404, 'No such assignment');
+    try {
+      await classFor(req, String(a.classId), instructor);
+      if (a.hidden && !instructor) await classFor(req, String(a.classId), true);
+    } catch (e) {
+      if (e.status === 404 || (a.hidden && !instructor)) throw new HttpError(404, 'No such assignment');
       throw e;
     }
     return a;
@@ -93,7 +100,8 @@ export function assignmentsRouter({ db }) {
 
   r.get('/', wrap(async (req, res) => {
     const c = await classFor(req, req.query.class, false);
-    res.json(await classAssignments(db, c._id));
+    const m = await members.findOne({ classId: c._id, userId: req.user._id });
+    res.json(await classAssignments(db, c._id, { includeHidden: m.role === 'instructor' }));
   }));
 
   r.post('/', wrap(async (req, res) => {

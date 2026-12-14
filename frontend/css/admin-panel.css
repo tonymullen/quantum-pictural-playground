@@ -1,0 +1,62 @@
+/* ===== Admin panel (the administrator's overview; reuses the Classes panel's pieces) ===== */
+.admin-panel {
+  flex: 1; min-height: 0; overflow: auto; padding: 10px 14px 16px; background: var(--bg-primary);
+  display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--text-primary);
+}
+.admin-panel h3 { font-size: 13px; color: var(--text-bright); font-weight: 600; margin: 8px 0 2px; }
+.admin-tabs { display: flex; gap: 2px; align-items: center; border-bottom: 1px solid var(--border-color); }
+.admin-tab {
+  background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-secondary);
+  padding: 6px 10px; font-size: 12px; cursor: pointer;
+}
+.admin-tab:hover { color: var(--text-bright); }
+.admin-tab.on { color: var(--text-bright); border-bottom-color: var(--accent); }
+.admin-spacer { flex: 1; }
+.admin-body { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.admin-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.admin-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px;
+  border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary);
+  color: var(--text-secondary); cursor: pointer; text-align: left;
+}
+.admin-tile:hover { border-color: var(--accent-dim); }
+.admin-tile-n { font-size: 22px; color: var(--text-bright); font-weight: 600; }
+.admin-tile-label { font-size: 12px; }
+.admin-note { max-width: 60em; line-height: 1.5; }
+.admin-toolbar { gap: 8px; }
+.admin-panel input.admin-search, .admin-panel input.admin-email { min-width: 220px; }
+.admin-panel input.admin-link { flex: 1; min-width: 240px; font-family: var(--font-mono); font-size: 11px; }
+.admin-select {
+  padding: 3px 5px; font-size: 12px; color: var(--text-primary);
+  background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+}
+.admin-scroll { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.admin-table th {
+  text-align: left; font-weight: 600; color: var(--text-secondary); padding: 4px 8px;
+  border-bottom: 1px solid var(--border-color); white-space: nowrap;
+}
+.admin-table td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.admin-table tr:hover td { background: rgba(255, 255, 255, 0.025); }
+.admin-faded td { opacity: 0.55; }
+.admin-name { color: var(--text-bright); }
+.admin-small { font-size: 11px; color: var(--text-secondary); }
+.admin-table .classes-role { margin-right: 4px; display: inline-block; }
+.classes-role.admin-warn { color: #e0b050; }
+.admin-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.admin-chip {
+  display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px 1px 7px; border-radius: 10px;
+  background: var(--bg-tertiary, var(--bg-secondary)); border: 1px solid var(--border-color); font-size: 11px;
+}
+.admin-chip.instructor { border-color: var(--accent-dim); }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: flex-end; }
+.admin-btn { font-size: 11px; padding: 2px 7px; }
+.admin-panel .classes-invites li { gap: 10px; flex-wrap: wrap; }
+.admin-panel .classes-msg { position: relative; display: flex; flex-direction: column; gap: 6px; padding-right: 28px; }
+.admin-msg-x { position: absolute; top: 4px; right: 4px; }
+.admin-link-row { gap: 6px; }
+.admin-panel input:not([type=radio]) {
+  padding: 4px 7px; font-size: 13px; color: var(--text-bright);
+  background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+}
+.admin-panel input:focus { outline: none; border-color: var(--accent); }

@@ -10,7 +10,7 @@
  *
  *   showSplash({ signedIn, hasServer, onDemand, onNew })
  */
-const DIAGRAM = `
+export const DIAGRAM = `
 <svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true">
   <g fill="none" stroke="#b0b0b0" stroke-width="2">
     <path d="M40 120 V24"/><path d="M110 120 V75"/>

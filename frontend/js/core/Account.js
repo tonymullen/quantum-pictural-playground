@@ -5,9 +5,15 @@
  *   Account.reachable                   a server answered
  *   Account.user                        { id, displayName, email } or null (signed out)
  *   await Account.login(email, password)
+ *   await Account.register({ email, password, displayName, token })   a new account (token: an invitation link's)
+ *   await Account.changePassword(current, password)
+ *   await Account.linkInfo(token)        what an invitation or reset link is for: { kind, email, role, hasAccount }
+ *   await Account.resetPassword(token, password)
  *   await Account.logout()
  *   await Account.api('GET', '/classes')   any API call, with the login cookie
- *   Account.onChange(fn)                fn(Account) after connecting, logging in or out
+ *   await Account.refresh()             ask again who I am: a new role (made a teacher) shows at once
+ *   Account.watch()                     refresh when the page comes back into view, and every minute
+ *   Account.onChange(fn)                fn(Account) after connecting, logging in or out, or a change to the user
  *
  * The login is a session cookie set by the server (HttpOnly: this page never
  * sees it); requests carry it with credentials: 'include'. Without a server
@@ -39,8 +45,54 @@ const Account = {
     return this.user;
   },
 
+  /**
+   * Ask the server who is signed in now, and tell the listeners only if that
+   * changed (a role given or taken away, a new name, a session that ended).
+   * Never throws.
+   */
+  async refresh() {
+    if (!this.baseUrl || !this.reachable) return this.user;
+    try {
+      const r = await fetch(`${this.baseUrl}/me`, { cache: 'no-store', credentials: 'include' });
+      if (!r.ok) return this.user;
+      const user = (await r.json()).user || null;
+      if (JSON.stringify(user) !== JSON.stringify(this.user)) { this.user = user; this._notify(); }
+    } catch { /* the server is away for now: keep what we know */ }
+    return this.user;
+  },
+
+  /** Keep the user fresh: when the page is shown again, and every minute while it is in view. */
+  watch(everyMs = 60e3) {
+    if (this._watching || typeof document === 'undefined') return;
+    this._watching = true;
+    const tick = () => { if (document.visibilityState === 'visible' && this.user) this.refresh(); };
+    document.addEventListener('visibilitychange', tick);
+    window.addEventListener('focus', tick);
+    setInterval(tick, everyMs);
+  },
+
   async login(email, password) {
     const { user } = await this.api('POST', '/auth/login', { email, password });
+    this.user = user;
+    this._notify();
+    return user;
+  },
+
+  async register({ email, password, displayName, token }) {
+    const { user } = await this.api('POST', '/auth/register', { email, password, displayName, token: token || undefined });
+    this.user = user;
+    this._notify();
+    return user;
+  },
+
+  async changePassword(current, password) {
+    await this.api('POST', '/auth/password', { current, password });
+  },
+
+  linkInfo(token) { return this.api('GET', `/auth/link/${encodeURIComponent(token)}`); },
+
+  async resetPassword(token, password) {
+    const { user } = await this.api('POST', '/auth/reset', { token, password });
     this.user = user;
     this._notify();
     return user;
