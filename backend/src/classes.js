@@ -118,7 +118,7 @@ export function classesRouter({ db }) {
       .map(m => ({ ...person(byId.get(String(m.userId))), joinedAt: m.joinedAt.toISOString() }))
       .sort((a, b) => (a.email || '').localeCompare(b.email || ''));
     const out = { ...summary(c, role), instructors: withRole('instructor').map(({ id, displayName }) => ({ id, displayName })),
-      assignments: await classAssignments(db, c._id) };
+      assignments: await classAssignments(db, c._id, { includeHidden: role === 'instructor' }) };
     if (role === 'instructor') {
       out.instructors = withRole('instructor');
       out.students = withRole('student');
@@ -195,7 +195,7 @@ export function classesRouter({ db }) {
 
   /** Which exercise ids an instructor of class `c` may see: the textbook's and the class's own assignments'. */
   async function visibleIn(c) {
-    const own = new Set((await classAssignments(db, c._id)).map(a => a.exerciseId));
+    const own = new Set((await classAssignments(db, c._id, { includeHidden: true })).map(a => a.exerciseId));
     return id => !assignmentOfExercise(id) || own.has(id);
   }
   const progressIn = (u, visible) => {

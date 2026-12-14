@@ -7,6 +7,8 @@
  *   false: never use a backend.
  * Without a backend, My Workbooks is kept in the visitor's browser.
  * (The backend must list this site's origin in its ALLOWED_ORIGINS.)
+ *
+ * Set it from frontend/.env (API_BASE) with `node tools/configure.mjs`.
  */
 window.QPP_CONFIG = {
   apiBase: null,

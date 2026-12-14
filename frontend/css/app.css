@@ -1,7 +1,19 @@
 /* ===== App-level UI: account, login dialog, welcome splash ===== */
-.app-account { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; }
+.app-account { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; flex-shrink: 0; }
+/* the name (and Log in / Create account) stay on one line, however crowded the bar */
+.app-account button { white-space: nowrap; flex-shrink: 0; }
 .app-user { color: var(--text-bright); font-size: 12px; }
 .app-login { border-color: var(--accent-dim); }
+.app-user-btn { max-width: 16em; overflow: hidden; text-overflow: ellipsis; background: none; border: 1px solid transparent; color: var(--text-bright); font-size: 12px; padding: 2px 6px; border-radius: var(--radius-sm); cursor: pointer; }
+.app-user-btn:hover, .app-user-btn[aria-expanded="true"] { border-color: var(--border-color); background: var(--bg-tertiary, var(--bg-secondary)); }
+.app-user-menu {
+  position: fixed; z-index: 950; min-width: 200px; padding: 4px 0;
+  background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column;
+}
+.app-user-menu .app-user-who { padding: 6px 12px; font-size: 11px; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); margin-bottom: 4px; }
+.app-user-menu button { text-align: left; background: none; border: none; color: var(--text-primary); font-size: 12px; padding: 6px 12px; cursor: pointer; }
+.app-user-menu button:hover { background: var(--accent-dim, rgba(255,255,255,0.08)); color: var(--text-bright); }
 
 /* Login dialog */
 .login-backdrop {
@@ -9,13 +21,29 @@
   display: flex; align-items: center; justify-content: center;
   background: rgba(0, 0, 0, 0.55);
 }
-.login-dialog {
-  width: min(360px, calc(100vw - 32px));
-  padding: 18px 20px; border-radius: var(--radius-md);
+/* a card like the welcome splash: its picture on the left, the form on the right */
+.login-card {
+  display: flex; align-items: stretch;
+  max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: auto;
+  border-radius: var(--radius-md);
   background: var(--bg-secondary); border: 1px solid var(--border-color);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  animation: splash-in 0.2s ease;
+}
+.login-art {
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px 10px 18px 22px; border-right: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+@media (max-width: 620px) { .login-art { display: none; } }
+.login-dialog {
+  width: min(340px, calc(100vw - 32px));
+  padding: 18px 20px;
   display: flex; flex-direction: column; gap: 10px;
 }
+.login-hint { color: var(--text-muted, var(--text-secondary)); opacity: 0.8; }
+.login-dialog input[readonly] { opacity: 0.75; }
+.login-note a { color: var(--accent); }
 .login-dialog h2 { font-size: 16px; color: var(--text-bright); font-weight: 600; }
 .login-dialog label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-secondary); }
 .login-dialog input {

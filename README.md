@@ -48,9 +48,10 @@ A live demo (front end only, no login) can be found
 
 ### Starting, signing in, and classes
 - **Landing**: the app opens on a new, empty workbook, under a welcome splash (after Blender's) that fades on the first mouse move, key or click. Pointers to the demos, the textbook and logging in are on the splash. A `?demo=<id>` or `?open=<file>` link opens that workbook instead, with no splash. `?nosplash` also skips it.
-- **Log in** (app bar, when the server is running): any email address with the password `password` during development. The first login creates the account. While you are signed in, My Workbooks and your exercise progress are kept on the server (`js/core/Account.js`, `js/ui/LoginDialog.js`)
+- **Accounts** (app bar, when the server is running): **Create account** with an email address, a password (at least 8 characters) and your name, then **Log in**. While you are signed in, My Workbooks and your exercise progress are kept on the server. Your name's menu has **Change password…** and **Log out**. The app sends no email: a forgotten password is reset with a link from the administrator (`js/core/Account.js`, `js/ui/AccountDialog.js`)
+- **🛡 Admin** (the administrator only: an account with `admin: true`, set in the database by hand; see `backend/README.md`): every account, class and teacher-made exercise in one panel. Make an account a teacher or a student, put people in classes, take them out or move them, and make a password-reset link for anyone. Hide an exercise from students or show it, withdraw or restore it, and move or copy it to another class. **Invite a teacher** by email: you get a link to send them, and the account they create with it is a teacher's (`js/editors/AdminPanel/`)
 - **👥 Classes** (a panel, `js/editors/ClassesPanel/`):
-  - Teachers create classes, and the creator becomes the class's instructor. A teacher is an account with the instructor role, granted with `npm run teacher -- <email>` in `backend/`. Other accounts can only join classes.
+  - Teachers create classes, and the creator becomes the class's instructor. A teacher is an account with the instructor role, granted by the administrator (🛡 Admin, or an invitation to teach), or with `npm run teacher -- <email>` in `backend/`. Other accounts can only join classes.
   - The instructor chooses how students join: **with the class code** (students enter it under *Join a class*; *New code* replaces it), or **only by the instructor, by email**. Adding by email works in either mode.
   - An address that hasn't logged in yet is invited, and joins the class at its first login.
   - Instructors see the roster, invitations, and a students × exercises table: ✓ solved, ◐ submitted, · opened, with hints and scores on hover. They can remove students and withdraw invitations.
@@ -270,8 +271,9 @@ when nothing changed), or keep cache lifetimes short. On Apache (`public_html`),
 </FilesMatch>
 ```
 
-Set where the backend is in **`frontend/config.js`** (`apiBase`). With no
-backend, My Workbooks is kept in the visitor's browser; on `localhost` the app
+Set where the backend is in **`frontend/.env`** (`API_BASE`; copy `frontend/.env.example`), then run
+`node frontend/tools/configure.mjs` to write it into `frontend/config.js` (the app is static files, so it can't
+read `.env` itself). With no backend, My Workbooks is kept in the visitor's browser; on `localhost` the app
 tries `http://localhost:8080/api` by default.
 
 **Backend** (`backend/`, optional): a JSON API only (Express + MongoDB), called
@@ -280,8 +282,12 @@ by the frontend across origins. See [backend/README.md](backend/README.md).
 ```bash
 cd backend
 npm install
-ALLOWED_ORIGINS=http://localhost:8000 npm start   # API on http://localhost:8080/api
+cp .env.example .env    # the MongoDB connection string, where the app is, allowed origins, …
+npm start               # API on http://localhost:8080/api
 ```
+
+Its settings, including **`MONGODB_URI`** (a local server, or a cloud cluster such as MongoDB Atlas), are in
+`backend/.env`, which git ignores; on a cloud host, set the same variables in its own settings instead.
 
 Tests: open `tests/test-fixtures.html` from the served frontend; the backend's
 with `cd backend && npm test`.

@@ -6,6 +6,8 @@
  *                one person can sign in with Google and GitHub alike; `progress`
  *                holds their progress through the textbook's exercises (progress.js)
  *   sessions     a login: the SHA-256 of the cookie's token, the user, an expiry
+ *   links        an invitation or a password-reset link: the SHA-256 of its token,
+ *                the email it is for, an expiry
  *   workbooks    one per saved workbook, owned by a user; `content` is the
  *                workbook JSON exactly as the app saves it (Workbook.js)
  *   classes      a classroom: name, how students join (enrollment), join code
@@ -35,6 +37,13 @@ export async function ensureIndexes(db) {
   ]);
   await db.collection('sessions').createIndexes([
     { key: { expiresAt: 1 }, name: 'expire', expireAfterSeconds: 0 },   // MongoDB removes expired sessions
+  ]);
+  await db.collection('links').createIndexes([
+    { key: { expiresAt: 1 }, name: 'expire', expireAfterSeconds: 0 },
+    { key: { kind: 1, email: 1 }, name: 'kind_email' },
+  ]);
+  await db.collection('sessions').createIndexes([
+    { key: { userId: 1 }, name: 'user' },                              // ending a user's other sessions
   ]);
   await db.collection('classes').createIndexes([
     { key: { joinCode: 1 }, name: 'joinCode', unique: true },

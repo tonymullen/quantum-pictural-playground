@@ -8,9 +8,11 @@
 import apiBase from './core/ApiBase.js';
 import { connectProgress } from './core/ProgressSync.js';
 import Account from './core/Account.js';
-import { openLoginDialog } from './ui/LoginDialog.js';
+import { openAccountDialog } from './ui/AccountDialog.js';
+import { toast as panelToast } from './ui/Toast.js';
 import { showSplash } from './ui/Splash.js';
 import ClassesPanel from './editors/ClassesPanel/ClassesPanel.js';
+import AdminPanel from './editors/AdminPanel/AdminPanel.js';
 import EditorRegistry from './editors/EditorRegistry.js';
 import DiagramEditor from './editors/DiagramEditor/DiagramEditor.js';
 import DiracEditor from './editors/DiracEditor/DiracEditor.js';
@@ -59,6 +61,7 @@ EditorRegistry.register(SumEditor);
 EditorRegistry.register(WorkbookBrowser);
 EditorRegistry.register(ExercisePanel);
 EditorRegistry.register(ClassesPanel);
+EditorRegistry.register(AdminPanel);
 
 // On a touch screen, a tap shows the tooltips a mouse sees by hovering
 installTapTips();
@@ -93,6 +96,8 @@ const bookLink = barBtn('a', '📖', 'Textbook', 'learning quantum picturalism w
 bookLink.classList.add('app-book');
 bookLink.href = 'textbook/index.html'; bookLink.target = '_blank'; bookLink.rel = 'noopener';
 const classesBtn = barBtn('button', '👥', 'Classes', 'join a class, or teach one (opens in the focused panel)');
+const adminBtn = barBtn('button', '🛡', 'Admin', 'everyone’s accounts, classes and exercises (opens in the focused panel)');
+adminBtn.hidden = true;
 const accountEl = el('span', 'app-account');
 // 🎨 Colors: green/red spiders, or a color-blind-safe set (core/Palette.js); kept in this browser, the textbook too
 const paletteBtn = barBtn('button', '🎨', 'Colors', '');
@@ -130,7 +135,7 @@ const renderFullscreen = () => {
 };
 document.addEventListener('fullscreenchange', renderFullscreen);
 document.addEventListener('webkitfullscreenchange', renderFullscreen);
-bar.append(title, el('span', 'app-sep', '·'), workbookEl, workspaceSel, el('span', 'app-spacer'), fullBtn, paletteBtn, bookLink, shareBtn, saveBtn, browseBtn, classesBtn, accountEl);
+bar.append(title, el('span', 'app-sep', '·'), workbookEl, workspaceSel, el('span', 'app-spacer'), fullBtn, paletteBtn, bookLink, shareBtn, saveBtn, browseBtn, classesBtn, adminBtn, accountEl);
 
 /** Share the open workbook by a link (the workbook is inside the link). */
 shareBtn.addEventListener('click', async () => {
@@ -231,27 +236,71 @@ function showClasses() {
 classesBtn.addEventListener('click', showClasses);
 window.addEventListener('qpp:show-classes', showClasses);   // e.g. “Back to the class” after reading a student's work
 
-// ---- Account: Log in / who is signed in / Log out ----
-const login = () => openLoginDialog(Account);
+/** Show the Admin panel (the administrator's; in its panel if open, otherwise in the focused panel). */
+function showAdmin() {
+  if ([...layout.areas.values()].some(a => a.editorType === AdminPanel.typeName)) return;
+  const area = layout.focusedArea();
+  if (area) area.setEditorType(AdminPanel.typeName);
+}
+adminBtn.addEventListener('click', showAdmin);
+
+// ---- Account: Log in or create an account / who is signed in (a menu: password, admin, log out) ----
+const login = () => openAccountDialog(Account, { mode: 'login' });
 window.addEventListener('qpp:login', login);
 // a panel whose state lives in the layout (the Scratchpad) says it changed: the workbook has unsaved changes
 window.addEventListener('qpp:panel-changed', () => Session.markDirty());
+let userMenu = null;
+const closeUserMenu = () => {
+  if (!userMenu) return;
+  userMenu.remove(); userMenu = null;
+  const b = accountEl.querySelector('.app-user-btn');
+  if (b) b.setAttribute('aria-expanded', 'false');
+  window.removeEventListener('pointerdown', onMenuAway, true);
+  window.removeEventListener('keydown', onMenuKey, true);
+};
+const onMenuAway = e => { if (userMenu && !userMenu.contains(e.target) && !e.target.closest('.app-user-btn')) closeUserMenu(); };
+const onMenuKey = e => { if (e.key === 'Escape') { e.stopPropagation(); closeUserMenu(); } };
+function openUserMenu(anchor) {
+  if (userMenu) { closeUserMenu(); return; }
+  const u = Account.user;
+  const role = u.admin ? 'administrator' : (u.roles || []).includes('instructor') ? 'teacher' : 'student';
+  const item = (text, fn) => { const b = el('button', null, text); b.addEventListener('click', () => { closeUserMenu(); fn(); }); return b; };
+  userMenu = el('div', 'app-user-menu');
+  userMenu.setAttribute('role', 'menu');
+  userMenu.append(el('div', 'app-user-who', `${u.email || u.displayName} · ${role}`),
+    item('Change password…', () => openAccountDialog(Account, { mode: 'change' })));
+  if (u.admin) userMenu.append(item('🛡 Admin', showAdmin));
+  userMenu.append(item('Log out', () => Account.logout().catch(e => console.error(e))));
+  const r = anchor.getBoundingClientRect();
+  userMenu.style.top = `${r.bottom + 4}px`;
+  userMenu.style.right = `${Math.max(4, window.innerWidth - r.right)}px`;
+  document.body.appendChild(userMenu);
+  anchor.setAttribute('aria-expanded', 'true');
+  window.addEventListener('pointerdown', onMenuAway, true);
+  window.addEventListener('keydown', onMenuKey, true);
+}
 function renderAccount() {
+  closeUserMenu();
   accountEl.innerHTML = '';
   classesBtn.hidden = !Account.reachable;
+  adminBtn.hidden = !(Account.user && Account.user.admin);
   if (!Account.reachable) return;
   if (!Account.user) {
     const b = el('button', 'wb-btn app-login', 'Log in');
     b.title = 'Log in to save your workbooks on the server and join a class';
     b.addEventListener('click', login);
-    accountEl.appendChild(b);
+    const make = el('button', 'wb-btn', 'Create account');
+    make.title = 'An account keeps your workbooks and progress on the server, and lets you join a class';
+    make.addEventListener('click', () => openAccountDialog(Account, { mode: 'register' }));
+    accountEl.append(b, make);
     return;
   }
-  const who = el('span', 'app-user', Account.user.displayName);
+  const who = el('button', 'app-user-btn', `${Account.user.displayName} ▾`);
   who.title = `Logged in as ${Account.user.email || Account.user.displayName}`;
-  const out = el('button', 'wb-btn', 'Log out');
-  out.addEventListener('click', () => Account.logout().catch(e => console.error(e)));
-  accountEl.append(who, out);
+  who.setAttribute('aria-haspopup', 'menu');
+  who.setAttribute('aria-expanded', 'false');
+  who.addEventListener('click', () => openUserMenu(who));
+  accountEl.append(who);
 }
 Account.onChange(renderAccount);
 window.addEventListener('qpp:close-browser', () => layout.closeTransients());
@@ -365,6 +414,7 @@ const params = new URLSearchParams(location.search);
 // The server, if there is one: who is signed in; My Workbooks and progress follow the login
 await Account.connect(apiBase());
 Session.followAccount(Account);
+Account.watch();          // a role given elsewhere (the administrator made me a teacher) shows without a reload
 let progress = null;
 Account.onChange(() => {
   if (Account.user && !progress) progress = connectProgress(Account.baseUrl);
@@ -387,13 +437,33 @@ try {
     await Session.open('demo', params.get('demo'));
   } else {
     Session.newWorkbook();
-    if (!params.has('nosplash')) showSplash({ signedIn: !!Account.user, hasServer: Account.reachable });
+    if (!params.has('nosplash') && !params.has('invite') && !params.has('reset')) showSplash({ signedIn: !!Account.user, hasServer: Account.reachable });
   }
 } catch (e) {
   console.warn('Could not open the starting workbook:', e.message);
   Session.newWorkbook();
 }
 renderBar();
+
+// ---- A link from the administrator: ?invite=<token> (create an account) or ?reset=<token> (set a password) ----
+const toast = msg => panelToast(appRoot, msg, 4000);
+async function followLink() {
+  const kind = params.has('invite') ? 'invite' : params.has('reset') ? 'reset' : null;
+  if (!kind) return;
+  const token = params.get(kind);
+  const q = new URLSearchParams(location.search);
+  q.delete('invite'); q.delete('reset');                 // the token leaves the address bar (and the history) at once
+  const qs = q.toString().replace(/=(?=&|$)/g, '');
+  history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash);
+  if (!Account.reachable) { toast('This link needs the server, and it could not be reached'); return; }
+  let link;
+  try { link = await Account.linkInfo(token); } catch (e) { toast(e.message); return; }
+  if (link.kind === 'invite' && link.hasAccount) { toast(`${link.email} already has an account: log in`); login(); return; }
+  if (Account.user && Account.user.email !== link.email) await Account.logout().catch(() => {});
+  const user = await openAccountDialog(Account, { mode: link.kind === 'invite' ? 'register' : 'reset', token, link });
+  if (user) toast(link.kind === 'invite' ? `Welcome, ${user.displayName}` : 'Your new password is set');
+}
+followLink();
 
 // ---- The address bar follows the work ----
 // So that a reload, or Back after leaving the page by mistake, comes back to

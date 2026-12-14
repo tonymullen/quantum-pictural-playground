@@ -342,6 +342,11 @@ export default class ClassesPanel {
         const li = h('li');
         li.append(h('b', null, `${a.number} `), document.createTextNode(a.title),
           h('span', 'classes-dim', ` ${LEVELS[a.level] || ''} · solved by ${solved} of ${d.students.length} · set ${new Date(a.assignedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`));
+        if (a.hidden) {
+          const tag = h('span', 'classes-role admin-warn', 'hidden');
+          tag.title = 'The administrator has hidden it: your students don’t see it for now';
+          li.append(document.createTextNode(' '), tag);
+        }
         const pv = h('button', 'wb-btn', 'Preview');
         pv.title = 'Open it as your students see it (nothing is saved or recorded)';
         pv.addEventListener('click', () => this._openWorkbook(() => Session.open('assignment', a.id, { preview: true })));

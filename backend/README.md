@@ -8,6 +8,7 @@ with credentials, for login cookies later).
 ```bash
 cd backend
 npm install
+cp .env.example .env # then edit it: the MongoDB connection string, where the app is, …
 npm start            # http://localhost:8080/api  (npm run dev restarts on changes)
 npm test             # API tests, in a throwaway database that is dropped afterwards
 ```
@@ -21,17 +22,23 @@ app's `frontend/js/workbooks/Workbook.js`; keep `FORMAT`, `VERSION` and
 `summarize` in step when the format changes. Nothing here imports frontend
 code.
 
+Settings come from the environment, or from **`backend/.env`** (copy `.env.example`; git ignores `.env`).
+What is already set in the environment wins, so on a cloud host you set them in its dashboard and leave the file out.
+
 | Setting | Default | |
 |---|---|---|
-| `PORT` | `8080` | |
-| `MONGODB_URI` | `mongodb://127.0.0.1:27017` | |
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017` | the database: a local server, or a cloud cluster's `mongodb+srv://…` string; required in production |
 | `DB_NAME` | `qpp` | |
-| `AUTH_MODE` | `password` | sign in with any email and the development password (see below); refused when `NODE_ENV=production` |
-| `DEV_PASSWORD` | `password` | the one password `AUTH_MODE=password` accepts |
-| `SESSION_DAYS` | `30` | how long a login lasts |
-| `COOKIE_SECURE` | off | `1` when the frontend is on another site (HTTPS): the session cookie becomes `SameSite=None; Secure` |
-| `MAX_WORKBOOK_BYTES` | 2 MB | the demos are ~25 KB |
+| `PORT` | `8080` | |
+| `PUBLIC_API_URL` | | where browsers reach this API (logged at start; the frontend's `.env` names it as `API_BASE`) |
+| `FRONTEND_URL` | the first `ALLOWED_ORIGINS` entry, or `http://localhost:8000/` | where the app is: invitation and password-reset links point there |
 | `ALLOWED_ORIGINS` | `*` (development) | comma-separated frontend origins allowed to call the API; required in production |
+| `SESSION_DAYS` | `30` | how long a login lasts |
+| `LINK_DAYS` | `7` | how long an invitation or reset link works |
+| `COOKIE_SECURE` | off | `1` when the frontend is on another site (HTTPS): the session cookie becomes `SameSite=None; Secure` |
+| `TRUST_PROXY` | off | `1` behind one proxy or load balancer (most cloud hosts), so login rate limits see each client's address |
+| `MAX_WORKBOOK_BYTES` | 2 MB | the demos are ~25 KB |
+| `NODE_ENV` | | `production` refuses to start without `ALLOWED_ORIGINS` and `MONGODB_URI` |
 
 ## API
 
@@ -43,9 +50,13 @@ reveal nothing.
 | | | |
 |---|---|---|
 | `GET /api/health` | | `{ ok: true }` (no user needed) |
-| `GET /api/me` | | `{ user: { id, displayName, email, providers } or null, authMode }`; signed out is not an error |
-| `POST /api/auth/login` | `{ email, password }` | `{ user }`, and sets the session cookie. The first login creates the user |
+| `GET /api/me` | | `{ user: { id, displayName, email, roles, admin, providers } or null, authMode: 'accounts' }`; signed out is not an error |
+| `POST /api/auth/register` | `{ email, password, displayName?, token? }` | `201 { user }`, and sets the session cookie. **409** if the email has an account already. `token`: an invitation link's (an invitation to teach makes the account a teacher's) |
+| `POST /api/auth/login` | `{ email, password }` | `{ user }`, and sets the session cookie. **401** "Wrong email or password" either way; **429** after 10 wrong tries for an email (or 100 from an address) in 15 minutes |
 | `POST /api/auth/logout` | | `204`; ends this session |
+| `POST /api/auth/password` | `{ current, password }` | change it; the user's other sessions end |
+| `GET /api/auth/link/:token` | | what a link is for: `{ kind: 'invite' or 'reset', email, role, hasAccount, expiresAt }` |
+| `POST /api/auth/reset` | `{ token, password }` | set a password from a reset link; all the user's sessions end, and this signs them in |
 | `GET /api/workbooks` | | the user's workbooks, newest first, without content: `[{ id, name, description, summary, exerciseId, savedAt, revision }]`. `exerciseId` names the textbook exercise a workbook is the student's work on, so the app can reopen it |
 | `GET /api/workbooks/:id` | | `{ id, revision, workbook }` |
 | `POST /api/workbooks` | `{ workbook }` | `201 { id, revision: 1 }` |
@@ -72,6 +83,25 @@ reveal nothing.
 | `PUT /api/assignments/:id` | `{ workbook }` | a new version of the starter (instructors). Students' saved work isn't changed; *Start over* gives them the new one |
 | `DELETE /api/assignments/:id` | | `204`; withdraw it (instructors). Students no longer see it; their work and progress are kept |
 
+**The administrator** (`/api/admin`, **403** for anyone else):
+
+| | | |
+|---|---|---|
+| `GET /api/admin/overview` | | counts: `users, teachers, students, classes, assignments, hiddenAssignments, invites, classInvites` |
+| `GET /api/admin/users` | | every user: `[{ id, email, displayName, admin, teacher, hasPassword, createdAt, lastSeenAt, classes: [{ id, name, role }] }]` |
+| `PATCH /api/admin/users/:id` | `{ teacher }` | make an account a teacher, or not (their classes are kept) |
+| `POST /api/admin/users/:id/reset-link` | | `{ link, expiresAt }`: a link to set a new password, to pass on |
+| `GET /api/admin/classes` | | every class, with its instructors and students and how many are invited |
+| `POST /api/admin/classes/:id/members` | `{ userId or email, role }` | put someone in a class as `student` or `instructor` (or change their role there); an email with no account is invited |
+| `DELETE /api/admin/classes/:id/members/:userId` | | take someone out of a class |
+| `GET /api/admin/assignments` | | every teacher-made exercise, with its class, author, `hidden` and `removed` |
+| `PATCH /api/admin/assignments/:id` | `{ hidden?, removed? }` | hide it from students or show it; withdraw it or restore it |
+| `POST /api/admin/assignments/:id/move` | `{ classId }` | to another class: numbered there anew; the same exercise id, so students' work and progress stay with it |
+| `POST /api/admin/assignments/:id/copy` | `{ classId }` | a new exercise in that class, with no work yet |
+| `GET /api/admin/invites` | | invitations to teach not yet taken up |
+| `POST /api/admin/invites` | `{ email }` | `201 { id, email, link, expiresAt }`, or `{ granted: true }` if the email has an account (it just becomes a teacher's) |
+| `DELETE /api/admin/invites/:id` | | withdraw it |
+
 Instructors see progress and work on the textbook's exercises and on their own class's assignments, not on other
 classes' assignments.
 
@@ -88,16 +118,17 @@ can later be checked with the same proof checker students see.
 **users**
 
 ```js
-{ _id, displayName, email, roles: ['instructor']?, identities: [{ provider, subject }], createdAt, lastSeenAt,
+{ _id, displayName, email, passwordHash, roles: ['instructor']?, admin: true?, identities: [{ provider, subject }], createdAt, lastSeenAt,
   progress: { <exercise id>: { firstSeenAt, lastActiveAt, hints: [n], submissions, bestPassed, total,
                                lastSubmission: { at, passed, total, failed: [check label] },
                                solvedAt, goalsSolved: [proof name] } } }
 ```
 
-A person is a user; a way of signing in is an *identity*. One user can link
-several identities (Google and GitHub alike), and an identity belongs to one
-user (unique index). There is no global role: being an instructor is a
-membership in a class, so the same person can teach one class and take another.
+A person is a user, with one account per email address (unique index). `passwordHash` is a salted scrypt hash
+(`src/passwords.js`); an account made for someone before they signed up (a class invitation, the teacher script)
+has none until they set one. `roles: ['instructor']` makes an account a **teacher**: it can create classes. Within a
+class, roles are memberships, so the same person can teach one class and take another. `admin: true` makes it the
+**administrator's** (below). `identities` records how the account signs in (`email` for now).
 
 `progress` has one entry per textbook exercise (ids like `pqp03-ex05`), built from the activity events the app
 and the textbook send (`src/progress.js`, `frontend/js/core/ProgressSync.js`):
@@ -139,6 +170,11 @@ numbers are never reused.
 **sessions** — `{ _id: sha256(token), userId, createdAt, expiresAt }`. The cookie holds the token; the
 database only its hash. A TTL index removes expired sessions.
 
+**links** — `{ _id: sha256(token), kind: 'invite' | 'reset', email, role, userId, createdBy, createdAt, expiresAt }`:
+an invitation to make an account (`role: 'teacher'` for an invitation to teach) or a password reset. As with
+sessions only the hash is kept, so a link is shown once, to whoever made it; a new one for the same email replaces
+the old. A link works once and expires after `LINK_DAYS`.
+
 **classes, memberships, invites**
 
 ```js
@@ -167,13 +203,31 @@ not a recomputation.
 Still to come: due dates for assignments, co-instructors, and re-grading submissions on the server with the app's
 own checker.
 
-## Login
+## Accounts and logging in
 
-`AUTH_MODE=password` is the development stand-in for real sign-in. Any email address logs in with the password
-`password` (`DEV_PASSWORD`), and the first login creates the user. A login ends in a session: a random token in an
-HttpOnly cookie, `qpp_session`. Requests carry it with `credentials: 'include'`. In development, the frontend at
-`localhost:8765` and the API at `localhost:8080` are one site, so the cookie is `SameSite=Lax`.
+An account is an **email address and a password**. Anyone can create one (the app's *Create account*); it is a
+student's until it is made a teacher's. Passwords are kept only as salted scrypt hashes, with Node's own crypto.
+A login ends in a session: a random token in an HttpOnly cookie, `qpp_session`. Requests carry it with
+`credentials: 'include'`. In development, the frontend at `localhost:8000` and the API at `localhost:8080` are one
+site, so the cookie is `SameSite=Lax`; a frontend on another site needs `COOKIE_SECURE=1` (HTTPS).
 
-Signing in with Google or GitHub (`AUTH_MODE=oauth`) will replace only the login route in `src/auth.js`. Like this
-one, it will end in a session. `findOrCreateUser` links each login (`{ provider, subject }`) to a user, so the other
-routes don't change.
+Wrong passwords are rate-limited per email and per address (in memory, so per server process). Changing or
+resetting a password ends the account's other sessions.
+
+**The app sends no email.** So there is no self-service "forgot password": the administrator makes a reset link
+(Admin ▸ People ▸ *Reset link*) and passes it on. Invitations to teach work the same way. An account set up for
+someone without a password (by a class invitation, or `npm run teacher`) is claimed by creating an account with
+that email, unless it is a teacher's or the administrator's: those need a link, so nobody can take one over by
+signing up first.
+
+**The administrator** is an account with `admin: true`, set in the database by hand (there is deliberately no
+interface for it). With `mongosh`:
+
+```js
+use qpp
+db.users.updateOne({ email: 'you@example.edu' }, { $set: { admin: true } })
+```
+
+Log out and in again (or reload) and the app bar shows **🛡 Admin**: every account, class and teacher-made exercise;
+making accounts teachers, putting people in classes, hiding, withdrawing, moving and copying exercises, and
+invitations to teach.

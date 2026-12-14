@@ -5,11 +5,13 @@
  *   npm run teacher -- someone@example.edu --revoke   revoke (their existing classes are kept)
  *   npm run teacher -- --list                         who are teachers
  *
- * Uses the same settings as the server (MONGODB_URI, DB_NAME).
+ * Uses the same settings as the server (backend/.env, or MONGODB_URI and DB_NAME).
+ * An account that has no password yet gets a link to set one, to pass on.
  */
+import '../src/env.js';
 import { loadConfig } from '../src/config.js';
 import { connect } from '../src/db.js';
-import { findOrCreateUser, normalEmail } from '../src/auth.js';
+import { findOrCreateUser, normalEmail, createLink } from '../src/auth.js';
 
 const args = process.argv.slice(2);
 const config = loadConfig();
@@ -29,6 +31,10 @@ try {
       const u = await findOrCreateUser(db, { provider: 'email', subject: email, email, displayName: email.split('@')[0] });
       await users.updateOne({ _id: u._id }, { $addToSet: { roles: 'instructor' } });
       console.log(`${email} is a teacher (db "${config.dbName}", user ${u._id}): they can create classes when they log in`);
+      if (!u.passwordHash) {
+        const { link } = await createLink(db, config, { kind: 'reset', email, userId: u._id });
+        console.log(`They have no password yet. Send them this link to set one (it works for ${config.linkDays} days):\n  ${link}`);
+      }
     }
   }
 } finally { await client.close(); }

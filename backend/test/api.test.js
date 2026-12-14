@@ -26,7 +26,8 @@ after(async () => {
   await client.close();
 });
 
-/** Call the API as a given user: they log in once (email + the development password) and keep the cookie. */
+/** Call the API as a given user: they create an account once (email + PW) and keep the cookie. */
+const PW = 'correct horse battery';
 const jars = new Map();
 const call = async (cookie, method, path, body) => {
   const r = await fetch(base + path, {
@@ -38,8 +39,9 @@ const call = async (cookie, method, path, body) => {
 };
 const cookieOf = r => (r.headers.get('set-cookie') || '').split(';')[0];
 const login = async email => {
-  const r = await call(null, 'POST', '/api/auth/login', { email, password: 'password' });
-  assert.equal(r.status, 200, `log in as ${email}`);
+  let r = await call(null, 'POST', '/api/auth/register', { email, password: PW });
+  if (r.status === 409) r = await call(null, 'POST', '/api/auth/login', { email, password: PW });
+  assert.ok(r.status === 200 || r.status === 201, `sign in as ${email}: ${JSON.stringify(r.body)}`);
   return cookieOf(r);
 };
 const as = name => async (method, path, body) => {
@@ -50,29 +52,51 @@ const as = name => async (method, path, body) => {
 const makeTeacher = email => db.collection('users').updateOne({ email }, { $addToSet: { roles: 'instructor' } });
 const alice = as('alice'), bob = as('bob'), anon = (method, path, body) => call(null, method, path, body);
 
-test('logging in: any email with the development password; the first login creates the user', async () => {
-  assert.deepEqual((await anon('GET', '/api/me')).body, { user: null, authMode: 'password' }, 'signed out is not an error');
+test('accounts: create one with an email and a password, log in, log out', async () => {
+  assert.deepEqual((await anon('GET', '/api/me')).body, { user: null, authMode: 'accounts' }, 'signed out is not an error');
   assert.equal((await anon('GET', '/api/workbooks')).status, 401, 'but workbooks need a login');
-  assert.equal((await anon('POST', '/api/auth/login', { email: 'alice@example.edu', password: 'secret' })).status, 401, 'wrong password');
-  assert.equal((await anon('POST', '/api/auth/login', { email: 'not an email', password: 'password' })).status, 400);
-  const r = await anon('POST', '/api/auth/login', { email: '  Alice@Example.EDU ', password: 'password' });
-  assert.equal(r.status, 200);
+  assert.equal((await anon('POST', '/api/auth/register', { email: 'not an email', password: PW })).status, 400);
+  assert.match((await anon('POST', '/api/auth/register', { email: 'alice@example.edu', password: 'short' })).body.error, /at least 8/);
+  assert.equal((await anon('POST', '/api/auth/login', { email: 'alice@example.edu', password: PW })).status, 401, 'no account yet');
+  const r = await anon('POST', '/api/auth/register', { email: '  Alice@Example.EDU ', password: PW, displayName: ' Alice  Liddell ' });
+  assert.equal(r.status, 201);
   assert.equal(r.body.user.email, 'alice@example.edu', 'emails are stored lower-cased');
-  assert.equal(r.body.user.displayName, 'alice');
+  assert.equal(r.body.user.displayName, 'Alice Liddell');
+  assert.equal(r.body.user.admin, false);
   assert.match(r.headers.get('set-cookie'), /qpp_session=.+; Path=\/; HttpOnly; SameSite=Lax/);
-  const cookie = cookieOf(r);
-  const me = await call(cookie, 'GET', '/api/me');
-  assert.equal(me.body.user.id, r.body.user.id);
-  const again = await anon('POST', '/api/auth/login', { email: 'alice@example.edu', password: 'password' });
+  const stored = await db.collection('users').findOne({ email: 'alice@example.edu' });
+  assert.match(stored.passwordHash, /^scrypt\$/, 'only a hash of the password is kept');
+  assert.ok(!stored.passwordHash.includes(PW));
+  assert.equal((await anon('POST', '/api/auth/register', { email: 'alice@example.edu', password: PW })).status, 409, 'one account per email');
+  assert.equal((await anon('POST', '/api/auth/login', { email: 'alice@example.edu', password: 'wrong password' })).body.error, 'Wrong email or password');
+  const again = await anon('POST', '/api/auth/login', { email: 'ALICE@example.edu', password: PW });
   assert.equal(again.body.user.id, r.body.user.id, 'the same user each time');
-  assert.equal(await db.collection('users').countDocuments({ email: 'alice@example.edu' }), 1);
-  const stored = await db.collection('sessions').findOne({});
-  assert.notEqual(stored._id, cookie.split('=')[1], 'only a hash of the token is stored');
+  const cookie = cookieOf(r);
+  assert.equal((await call(cookie, 'GET', '/api/me')).body.user.id, r.body.user.id);
+  const session = await db.collection('sessions').findOne({});
+  assert.notEqual(session._id, cookie.split('=')[1], 'only a hash of the session token is stored');
   // logging out ends that session only
   assert.equal((await call(cookie, 'POST', '/api/auth/logout')).status, 204);
   assert.equal((await call(cookie, 'GET', '/api/me')).body.user, null);
   assert.equal((await call(cookieOf(again), 'GET', '/api/me')).body.user.email, 'alice@example.edu', 'the other login still works');
-  assert.throws(() => loadConfig({ NODE_ENV: 'production', ALLOWED_ORIGINS: 'https://x.example' }), /password/);
+  jars.set('alice@example.edu', cookieOf(again));
+  assert.throws(() => loadConfig({ NODE_ENV: 'production', MONGODB_URI: 'mongodb://x' }), /ALLOWED_ORIGINS/);
+  assert.throws(() => loadConfig({ NODE_ENV: 'production', ALLOWED_ORIGINS: 'https://x.example' }), /MONGODB_URI/);
+});
+
+test('accounts: changing the password ends other logins; too many wrong tries are refused for a while', async () => {
+  const one = await login('dora@example.edu'), two = await login('dora@example.edu');
+  assert.equal((await call(one, 'POST', '/api/auth/password', { current: 'nope nope nope', password: 'a new password' })).status, 401);
+  assert.equal((await call(one, 'POST', '/api/auth/password', { current: PW, password: 'tiny' })).status, 400);
+  assert.equal((await call(one, 'POST', '/api/auth/password', { current: PW, password: 'a new password' })).status, 200);
+  assert.ok((await call(one, 'GET', '/api/me')).body.user, 'this login goes on');
+  assert.equal((await call(two, 'GET', '/api/me')).body.user, null, 'the other one ended');
+  assert.equal((await anon('POST', '/api/auth/login', { email: 'dora@example.edu', password: PW })).status, 401, 'the old password is gone');
+  assert.equal((await anon('POST', '/api/auth/login', { email: 'dora@example.edu', password: 'a new password' })).status, 200);
+  let last;
+  for (let k = 0; k < 11; k++) last = await anon('POST', '/api/auth/login', { email: 'dora@example.edu', password: 'guess ' + k });
+  assert.equal(last.status, 429, 'ten wrong guesses, then a pause');
+  assert.equal((await anon('POST', '/api/auth/login', { email: 'dora@example.edu', password: 'a new password' })).status, 429, 'even the right one waits');
 });
 
 test('save, list, load, overwrite, delete', async () => {
@@ -394,4 +418,120 @@ test('assignments: an instructor assigns their own exercise; students open it; p
   assert.deepEqual((await sam('GET', `/api/classes/${a.id}`)).body.assignments.map(x => x.number), ['A2']);
   assert.equal((await sam('GET', `/api/assignments/${made.body.id}`)).status, 404);
   assert.equal((await sam('GET', '/api/progress')).body.progress[exId].status, 'solved');
+});
+
+test('invitations to teach, password-reset links, and claiming an account set up for you', async () => {
+  const boss = as('boss');
+  await boss('GET', '/api/me');
+  assert.equal((await boss('GET', '/api/admin/overview')).status, 403, 'not the administrator yet');
+  assert.equal((await anon('GET', '/api/admin/overview')).status, 401);
+  await db.collection('users').updateOne({ email: 'boss@example.edu' }, { $set: { admin: true } });   // by hand, in the database
+  assert.equal((await boss('GET', '/api/me')).body.user.admin, true);
+
+  // an invitation to teach: a link, for that email only
+  const inv = await boss('POST', '/api/admin/invites', { email: 'Newprof@Example.edu' });
+  assert.equal(inv.status, 201);
+  assert.match(inv.body.link, /^https:\/\/frontend\.example\/\?invite=[\w-]{40,}$/, 'the link points at the app');
+  const token = inv.body.link.split('invite=')[1];
+  assert.deepEqual((await boss('GET', '/api/admin/invites')).body.map(i => i.email), ['newprof@example.edu']);
+  const info = (await anon('GET', `/api/auth/link/${token}`)).body;
+  assert.deepEqual([info.kind, info.email, info.role, info.hasAccount], ['invite', 'newprof@example.edu', 'teacher', false]);
+  assert.equal((await anon('POST', '/api/auth/register', { email: 'someone@example.edu', password: PW, token })).status, 400, 'not their invitation');
+  const reg = await anon('POST', '/api/auth/register', { email: 'newprof@example.edu', password: PW, token });
+  assert.equal(reg.status, 201);
+  assert.deepEqual(reg.body.user.roles, ['instructor'], 'the invitation made them a teacher');
+  assert.equal((await anon('GET', `/api/auth/link/${token}`)).status, 404, 'a link works once');
+  assert.deepEqual((await boss('GET', '/api/admin/invites')).body, []);
+  // inviting someone who already has an account just makes them a teacher
+  const bob = as('bobby');
+  await bob('GET', '/api/me');
+  assert.deepEqual((await boss('POST', '/api/admin/invites', { email: 'bobby@example.edu' })).body, { granted: true, email: 'bobby@example.edu' });
+  assert.deepEqual((await bob('GET', '/api/me')).body.user.roles, ['instructor']);
+
+  // an account set up for someone (the teacher script, a class invitation) with no password yet:
+  await db.collection('users').insertOne({ email: 'quiet@example.edu', displayName: 'quiet', identities: [{ provider: 'email', subject: 'quiet@example.edu' }], createdAt: new Date() });
+  assert.match((await anon('POST', '/api/auth/login', { email: 'quiet@example.edu', password: PW })).body.error, /no password yet/);
+  assert.equal((await anon('POST', '/api/auth/register', { email: 'quiet@example.edu', password: PW })).status, 200, 'a student’s is theirs to claim');
+  // …but a teacher's needs a link from the administrator
+  await db.collection('users').insertOne({ email: 'taught@example.edu', displayName: 'taught', roles: ['instructor'], identities: [{ provider: 'email', subject: 'taught@example.edu' }], createdAt: new Date() });
+  assert.equal((await anon('POST', '/api/auth/register', { email: 'taught@example.edu', password: PW })).status, 409);
+  const taught = await db.collection('users').findOne({ email: 'taught@example.edu' });
+  const reset = await boss('POST', `/api/admin/users/${taught._id}/reset-link`);
+  assert.match(reset.body.link, /\?reset=/);
+  const rt = reset.body.link.split('reset=')[1];
+  assert.equal((await anon('POST', '/api/auth/reset', { token: rt, password: 'short' })).status, 400);
+  const done = await anon('POST', '/api/auth/reset', { token: rt, password: PW });
+  assert.equal(done.status, 200);
+  assert.equal(done.body.user.email, 'taught@example.edu');
+  assert.equal((await anon('POST', '/api/auth/reset', { token: rt, password: PW })).status, 400, 'used up');
+  assert.equal((await anon('POST', '/api/auth/login', { email: 'taught@example.edu', password: PW })).status, 200);
+  // a teacher invitation can be withdrawn
+  const again = await boss('POST', '/api/admin/invites', { email: 'maybe@example.edu' });
+  assert.equal((await boss('DELETE', `/api/admin/invites/${again.body.id}`)).status, 204);
+  assert.equal((await anon('GET', `/api/auth/link/${again.body.link.split('invite=')[1]}`)).status, 404);
+});
+
+test('the administrator: everyone at a glance; teachers, class places, and exercises moved, copied or hidden', async () => {
+  const boss = as('boss'), prof = as('prof9'), stu = as('stu9'), other = as('stu10');
+  await db.collection('users').updateOne({ email: 'boss@example.edu' }, { $set: { admin: true } });
+  await prof('GET', '/api/me'); await stu('GET', '/api/me'); await other('GET', '/api/me');
+  assert.equal((await prof('GET', '/api/admin/users')).status, 403);
+
+  // make prof9 a teacher, from the user list
+  let list = (await boss('GET', '/api/admin/users')).body;
+  const id = email => list.find(u => u.email === email).id;
+  assert.equal(list.find(u => u.email === 'prof9@example.edu').teacher, false);
+  assert.equal((await boss('PATCH', `/api/admin/users/${id('prof9@example.edu')}`, { teacher: true })).status, 200);
+  const c1 = (await prof('POST', '/api/classes', { name: 'Admin class 1' })).body;
+  const c2 = (await prof('POST', '/api/classes', { name: 'Admin class 2' })).body;
+
+  // place students in classes: an account by id, an email with no account yet (invited)
+  assert.deepEqual((await boss('POST', `/api/admin/classes/${c1.id}/members`, { userId: id('stu9@example.edu'), role: 'student' })).body,
+    { added: id('stu9@example.edu'), role: 'student' });
+  assert.deepEqual((await boss('POST', `/api/admin/classes/${c1.id}/members`, { email: 'notyet@example.edu' })).body, { invited: 'notyet@example.edu' });
+  assert.equal((await boss('POST', `/api/admin/classes/${c1.id}/members`, { email: 'x@example.edu', role: 'king' })).status, 400);
+  assert.deepEqual((await stu('GET', '/api/classes')).body.map(c => c.name), ['Admin class 1']);
+  // move stu9 to class 2: out of one, into the other
+  assert.equal((await boss('DELETE', `/api/admin/classes/${c1.id}/members/${id('stu9@example.edu')}`)).status, 204);
+  await boss('POST', `/api/admin/classes/${c2.id}/members`, { userId: id('stu9@example.edu') });
+  assert.deepEqual((await stu('GET', '/api/classes')).body.map(c => c.name), ['Admin class 2']);
+  const classes = (await boss('GET', '/api/admin/classes')).body;
+  const k1 = classes.find(c => c.id === c1.id);
+  assert.deepEqual([k1.instructors.map(p => p.email), k1.students, k1.invited], [['prof9@example.edu'], [], 1]);
+
+  // exercises: prof9 assigns one in class 2
+  const draft = { ...demo, name: 'Ex', exercise: { title: 'Hide me', level: 1, statement: 'Do it.', checks: [] } };
+  const made = (await prof('POST', '/api/assignments', { classId: c2.id, workbook: draft })).body;
+  let all = (await boss('GET', '/api/admin/assignments')).body;
+  const mine = all.find(a => a.id === made.id);
+  assert.deepEqual([mine.className, mine.author.email, mine.hidden, mine.removed], ['Admin class 2', 'prof9@example.edu', false, false]);
+  // hidden: gone for students, marked for the instructor
+  await boss('PATCH', `/api/admin/assignments/${made.id}`, { hidden: true });
+  assert.deepEqual((await stu('GET', `/api/classes/${c2.id}`)).body.assignments, []);
+  assert.equal((await stu('GET', `/api/assignments/${made.id}`)).status, 404);
+  assert.equal((await prof('GET', `/api/classes/${c2.id}`)).body.assignments[0].hidden, true);
+  await boss('PATCH', `/api/admin/assignments/${made.id}`, { hidden: false });
+  assert.equal((await stu('GET', `/api/classes/${c2.id}`)).body.assignments.length, 1, 'shown again');
+  // copied to class 1: a new exercise there, numbered there
+  const copy = (await boss('POST', `/api/admin/assignments/${made.id}/copy`, { classId: c1.id })).body;
+  assert.notEqual(copy.id, made.id);
+  assert.deepEqual([copy.number, copy.className], ['A1', 'Admin class 1']);
+  assert.equal((await prof('GET', `/api/assignments/${copy.id}`)).body.workbook.exercise.id, `a-${copy.id}`);
+  // moved to class 1: the same exercise id, a new number, gone from class 2
+  const moved = (await boss('POST', `/api/admin/assignments/${made.id}/move`, { classId: c1.id })).body;
+  assert.deepEqual([moved.id, moved.number, moved.className], [made.id, 'A2', 'Admin class 1']);
+  assert.deepEqual((await stu('GET', `/api/classes/${c2.id}`)).body.assignments, []);
+  const wb = (await prof('GET', `/api/assignments/${made.id}`)).body.workbook.exercise;
+  assert.deepEqual([wb.id, wb.number, wb.className], [`a-${made.id}`, 'A2', 'Admin class 1']);
+  // withdrawn and restored
+  await boss('PATCH', `/api/admin/assignments/${copy.id}`, { removed: true });
+  assert.equal((await prof('GET', `/api/assignments/${copy.id}`)).status, 404);
+  await boss('PATCH', `/api/admin/assignments/${copy.id}`, { removed: false });
+  assert.equal((await prof('GET', `/api/assignments/${copy.id}`)).status, 200);
+
+  const o = (await boss('GET', '/api/admin/overview')).body;
+  assert.ok(o.users >= 4 && o.teachers >= 1 && o.classes >= 2 && o.assignments >= 2);
+  list = (await boss('GET', '/api/admin/users')).body;
+  assert.equal(list.find(u => u.email === 'boss@example.edu').admin, true);
+  assert.ok(list.every(u => u.passwordHash === undefined), 'no password hashes leave the server');
 });

@@ -167,7 +167,8 @@ export default class EditorArea {
   _populateSelect() {
     this.selectEl.innerHTML = '';
     // grouped, so the compilation editors (from Picturing Quantum Software) keep out of the way
-    const all = EditorRegistry.list(), used = new Set();
+    // an editor with `static get hiddenFromMenu() { return true; }` (the Admin panel) is listed only while it is shown
+    const all = EditorRegistry.list().filter(n => n === this.editorType || !(EditorRegistry.get(n) || {}).hiddenFromMenu), used = new Set();
     for (const [label, names] of EDITOR_GROUPS) {
       const here = names.filter(n => all.includes(n));
       if (!here.length) continue;
@@ -217,6 +218,7 @@ export default class EditorArea {
     }
     this._destroyEditor();
     this.editorType = type;
+    this._populateSelect();             // an editor kept out of the menu is listed while it is shown
     this.selectEl.value = type;
     this._initialState = state;
     this._mountEditor();
