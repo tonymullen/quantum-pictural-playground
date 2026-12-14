@@ -198,8 +198,6 @@ A live demo (front end only, no login) can be found
 - **Quantum conventions**: gates by name (H, X, Y, Z, S, T, CNOT, CZ, SWAP), kets, bras and brakets, ⊗, matrices (`pmatrix`), adjoints, transposes, inverses, powers, determinants and traces, commutators [A, B] and anticommutators {A, B}, and exponentials of matrices (e^{−iθX/2}). **Operations ▾** lists what can be done with a value: eigenvalues, the Bloch vector of a qubit state, probabilities, normalizing, …
 - **Undo and redo** every change (⌘Z / ⇧⌘Z): typing, lines, results and ink. The page is saved with the workbook (`js/editors/Scratchpad/Scratchpad.js`, `js/core/ScratchMath.js`)
 
-![The Scratchpad: a Bell state defined as CNOT (H ⊗ I)|00⟩ and written out as (|00⟩ + |11⟩)/√2, its norm 1, the Pauli equations XY = iZ and HXH = Z checked ✓, XZ = ZX marked ≈ (true only up to a factor) and circled in red ink, e^{−iθX/2} = cos(θ/2) I − i sin(θ/2) X checked for every θ, and e^{−iθX/2} at θ = π/2 written out as a matrix and underlined in blue ink; the Rule Reference beside it](docs/images/scratchpad.png)
-
 ### Compilation editors (from *Picturing Quantum Software*)
 The editor menu groups the editor types: **Make** (Circuit, Diagram, Proof, Mix & Superpose, Scratchpad), **See** (Dirac, Numbers, Amplitudes, Rule Reference), **Compilation (PQS)** (Optimizer, Boolean View, Stabilizer View, Pattern Editor, Code Editor) and **Workbook**. The **⚙ Compilation** workspace opens a circuit with the Optimizer beside it and its Boolean and stabilizer readings below.
 
