@@ -13,7 +13,7 @@
 import { withInk, LIGHT_INK, DARK_INK } from '../editors/DiagramEditor/Ink.js';
 import { drawSigma } from '../editors/DiagramEditor/DiagramCanvas.js';
 import { orient } from '../core/FlowDirection.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText } from '../core/CircuitGates.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText, gateText as gateTextOf } from '../core/CircuitGates.js';
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../core/NiceNumbers.js';
 import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
@@ -124,13 +124,14 @@ export function proofSource(proof, orientation, owner) {
 /* ------------------------------------------------------------------ */
 
 // gate colors follow the palette (core/Palette.js), read when a picture is drawn
-const familyColour = f => { const p = palette(); return { h: p.h, x: p.x, z: p.z, y: '#7a6aa8', id: '#6b6b6b' }[f]; };
+const familyColour = f => { const p = palette(); return { h: p.h, x: p.x, z: p.z, y: '#7a6aa8', id: '#6b6b6b', box: '#5b7eaa' }[f]; };
 const gateFamily = cell => {
   const g = GATES[cell.gate];
   if (cell.gate === IDENTITY) return 'id';
+  if (g && g.zx.named) return 'box';
   return cell.gate === 'H' ? 'h' : g && g.zx && g.zx.spider === 'x' ? 'x' : g && g.zx && g.zx.spider === 'z' ? 'z' : 'y';
 };
-const gateText = cell => { if (cell.gate === IDENTITY) return 'I'; const g = GATES[cell.gate]; return g ? (g.param ? g.label.replace('θ', cell.param || 'θ') : g.label) : cell.gate; };
+const gateText = cell => (cell.gate === IDENTITY ? 'I' : gateTextOf(cell));
 const STATE_TEXT = { 0: '|0⟩', 1: '|1⟩', '+': '|+⟩', '-': '|−⟩', '+i': '|+i⟩', '-i': '|−i⟩', T: '|T⟩' };
 const EFFECT_TEXT = { 0: '⟨0|', 1: '⟨1|', '+': '⟨+|', '-': '⟨−|', discard: '⏚' };
 

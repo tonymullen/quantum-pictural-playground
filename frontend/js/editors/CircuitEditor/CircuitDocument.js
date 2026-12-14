@@ -7,10 +7,11 @@
  *              magic state of PQS §3.3.1, normalized)
  *   outputs[q] 'open' | '0' | '1' | '+' | '-' | 'discard'   (fixed = post-selected effect; ⏚)
  *   columns[t][q]  Cell | null,  Cell = { gate, param? }
- *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP','RY')
+ *       gate ∈ CircuitGates.GATES ids ('H','X','Y','Z','S','Sdg','T','Tdg','P','XP','RY','BOX')
  *              or 'ctrl' (•), 'actrl' (∘), 'swap' (×), 'measure' (after it the wire is classical),
  *              'id' (the identity: a placeholder that does nothing)
- *       param: phase string for 'P' / 'XP', e.g. "π/8" or a symbol "α"; the angle for 'RY' (also radians, "0.927")
+ *       param: phase string for 'P' / 'XP', e.g. "π/8" or a symbol "α"; the angle for 'RY' (also radians, "0.927");
+ *              the name for 'BOX' (a named box: "U", "f†", …)
  *
  *   bookmarks  step boundaries [0 … columns.length] marked π_n: the state after
  *              the first n steps (0: the inputs). A bookmark keeps its place
@@ -31,6 +32,9 @@
  *   slices     [{ id, start, end, label }]: consecutive steps start…end highlighted
  *              as one layer; selecting one shows its matrix, step by step, in the
  *              Numbers Editor. A slice keeps its steps as steps come and go.
+ *
+ *   fromDiagram  the id of the diagram this circuit is a reading of (DiagramCircuitLink), or null;
+ *   reading      how it is read: 'drawn' | 'taut' | 'correct' (DiagramToCircuit.READINGS)
  *
  * Same document interface as DiagramDocument: onChange/offChange, undo/redo,
  * toIR(), generateDirac(). All edits go through methods that record an undo
@@ -98,6 +102,8 @@ export default class CircuitDocument {
     this.slices = [];
     this.tensorOrder = 'big-endian';   // see IR.TENSOR_ORDERS
     this.controlStyle = 'box';         // how its diagram draws gates with several controls: 'box' or 'hbox' (PQS §10.2)
+    this.fromDiagram = null;           // a reading of this diagram (DiagramCircuitLink): it is read again when the diagram changes
+    this.reading = 'drawn';
     this._undoStack = [];
     this._redoStack = [];
     this._maxUndo = 100;
@@ -713,12 +719,15 @@ export default class CircuitDocument {
       outputs: [...this.outputs], columns: this.columns.map(c => c.map(x => (x ? { ...x } : null))),
       bookmarks: [...this.bookmarks], shownBookmark: this.shownBookmark, groups: this.groups.map(g => ({ ...g })),
       ...(this.registers.length ? { registers: this.registers.map(r => ({ ...r })) } : {}),
-      ...(this.slices.length ? { slices: this.slices.map(x => ({ ...x })) } : {}) };
+      ...(this.slices.length ? { slices: this.slices.map(x => ({ ...x })) } : {}),
+      ...(this.fromDiagram ? { fromDiagram: this.fromDiagram, reading: this.reading } : {}) };
   }
   _restore(data) {
     this.name = data.name; this.nQubits = data.nQubits;
     this.tensorOrder = data.tensorOrder || 'big-endian';
     this.controlStyle = data.controlStyle === 'hbox' ? 'hbox' : 'box';
+    this.fromDiagram = data.fromDiagram || null;
+    this.reading = data.reading || 'drawn';
     this.inputs = [...data.inputs]; this.outputs = [...data.outputs];
     this.columns = data.columns.map(c => c.map(x => (x ? { ...x } : null)));
     this.bookmarks = (data.bookmarks || []).filter(b => Number.isInteger(b) && b >= 0 && b <= this.columns.length);

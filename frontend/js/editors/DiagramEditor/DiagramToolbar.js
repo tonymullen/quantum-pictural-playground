@@ -42,6 +42,7 @@ export default class DiagramToolbar {
     const edits = b => { if (b) b.dataset.edits = ''; return b; };
     if (callbacks.pullTaut) edits(mk('⟿', 'Pull taut (T): straighten the wires — snakes and crossings go, boxes slide round bends (a preview first). Select some cups, caps or wires first to pull only those taut', () => callbacks.pullTaut()));
     if (callbacks.insertSnake) edits(mk('∿', 'Insert snake (Y): put a cap and a cup into the selected wire — the yanking equation (4.8) backwards', () => callbacks.insertSnake()));
+    if (callbacks.readCircuit) mk('⇢▤', 'Read as a circuit: a cup becomes a Bell pair, a cap a post-selected Bell measurement, time running up the drawing. Opens it in a Circuit Editor, where you choose the reading: as drawn, pulled taut, or measured and corrected', () => callbacks.readCircuit());
     if (callbacks.copy) mk('⧉', 'Copy the selected nodes (Cmd+C) — paste into any diagram', () => callbacks.copy());
     if (callbacks.paste) edits(mk('📋', 'Paste (Cmd+V). With a matching selection, replaces it; Shift-click or Shift+Cmd+V pastes beside', e => callbacks.paste(e)));
     const deleteBtn = document.createElement('button');

@@ -75,6 +75,7 @@ function _boundary(labels, kind) {
 const _gateLatex = cell => {
   const g = GATES[cell.gate];
   if (!g.param) return g.latex();
+  if (g.param === 'name') return g.latex(cell.param);        // a named box: its name (f, f^\dagger, …)
   const ph = cellPhase(cell);
   if (!ph && g.param === 'angle' && isDecimal(cell.param)) return g.latex(String(cell.param).trim());
   return g.latex(ph ? ph.toLatex() : _symbolicPhase(cell.param));

@@ -19,6 +19,8 @@ import { ORIENTATIONS, firstWireSide, tensorOrderLabels } from '../../core/FlowD
 import { TENSOR_ORDERS } from '../../core/IR.js';
 import { exportButton } from '../../export/ExportHub.js';
 import { diagramSource } from '../../export/Sources.js';
+import { circuitFromDiagram } from '../CircuitEditor/DiagramCircuitLink.js';
+import { toast } from '../../ui/Toast.js';
 
 /** How an oriented symbol reads: f, fᵀ, f†, f̄ (for states: the adjoint is ⟨ψ|). */
 function orientedName(n) {
@@ -53,6 +55,7 @@ export default class DiagramEditor {
       deleteSelected: () => this.canvas.deleteSelected(),
       pullTaut: () => this.canvas.previewPullTaut(),
       insertSnake: () => this.canvas.insertSnake(),
+      readCircuit: () => this._readAsCircuit(),
       copy: () => this.canvas.copySelection(),
       paste: e => this.canvas.paste({ alongside: !!(e && e.shiftKey) }),
       // touch screens: buttons for what the keyboard does
@@ -632,6 +635,16 @@ export default class DiagramEditor {
     this.currentDocId = id;
     this.canvas.setDocument(doc);
     this._refreshDerivedNote();
+  }
+
+  /** Read this diagram as a circuit (DiagramToCircuit), kept in step with it, and show it in a Circuit Editor. */
+  _readAsCircuit() {
+    const doc = DocumentStore.get(this.currentDocId);
+    if (!doc || this._sum) return;
+    if (doc.derivedFrom) { toast(this.el, 'This diagram is drawn from a circuit: that circuit is the one to look at'); return; }
+    if (doc.ownerProof) { toast(this.el, 'A step of a proof: copy it into a diagram of its own to read it as a circuit'); return; }
+    const c = circuitFromDiagram(doc);
+    window.dispatchEvent(new CustomEvent('qpp:open-view', { detail: { type: 'Circuit Editor', docId: c.id, owner: this } }));
   }
 
   /** Why this diagram cannot be renamed here, or null. */
