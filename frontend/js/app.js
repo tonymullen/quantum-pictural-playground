@@ -84,10 +84,10 @@ title.title = 'Quantum Pictural Playground: show the welcome card';
 // Over anything but a fresh, empty workbook, the card also offers a new one (asking first if there are unsaved changes)
 const startFresh = () => {
   if (Session.dirty && !confirm('Start a new, empty workbook? Your unsaved changes to this one will be lost.')) return;
-  Session.newWorkbook();
+  Session.newWorkbook(undefined, { empty: true });
 };
 title.addEventListener('click', () => showSplash({ signedIn: !!Account.user, hasServer: Account.reachable, onDemand: true,
-  onNew: Session.current && Session.current.blank && !Session.dirty ? null : startFresh }));
+  onNew: Session.current && Session.current.empty && !Session.dirty ? null : startFresh }));
 const workbookEl = el('span', 'app-workbook');
 const saveBtn = el('button', 'wb-btn', 'Save');
 const browseBtn = barBtn('button', '▤', 'Workbooks', 'open the Workbook Browser in the focused panel');
@@ -437,7 +437,7 @@ try {
     await Session.open('demo', params.get('demo'));
   } else {
     Session.newWorkbook();
-    if (!params.has('nosplash') && !params.has('invite') && !params.has('reset')) showSplash({ signedIn: !!Account.user, hasServer: Account.reachable });
+    if (!params.has('nosplash') && !params.has('invite') && !params.has('reset')) showSplash({ signedIn: !!Account.user, hasServer: Account.reachable, onNew: startFresh });
   }
 } catch (e) {
   console.warn('Could not open the starting workbook:', e.message);

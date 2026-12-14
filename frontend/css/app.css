@@ -66,6 +66,7 @@
   pointer-events: none;
 }
 .splash.splash-out { opacity: 0; }
+.splash.splash-offers-new .splash-card { pointer-events: auto; }   /* the card is reachable, for its link */
 .splash.splash-on-demand { pointer-events: auto; cursor: pointer; animation: splash-in 0.2s ease; }
 @keyframes splash-in { from { opacity: 0; } to { opacity: 1; } }
 .splash-card {
