@@ -24,6 +24,7 @@
  * itself: it is a workbook like any other until it is assigned.
  */
 import DocumentStore from '../editors/DocumentStore.js';
+import CircuitDocument from '../editors/CircuitEditor/CircuitDocument.js';
 import Activity from '../core/Activity.js';
 import { captureWorkbook, openWorkbookDocuments } from './Workbook.js';
 import { DemoStore, LocalWorkbookStore, RemoteWorkbookStore, AssignmentStore } from './WorkbookStores.js';
@@ -238,13 +239,30 @@ const Session = {
   },
 
   /** Start an empty workbook with the default panels (each creates an empty document). */
-  newWorkbook(name = 'Untitled workbook') {
+  /**
+   * A new workbook in the default layout. The landing page's shows the
+   * circuit's own diagram beside it; empty: true (Start a new, empty
+   * workbook) starts as bare as it can: one qubit, and a blank diagram of its
+   * own, not linked to the circuit.
+   */
+  newWorkbook(name = 'Untitled workbook', { empty = false } = {}) {
     clearTimeout(this._autosaveTimer);
     this._loading = true;
     try {
       DocumentStore.clear();
-      this._layout.loadLayout(this._layout.constructor.defaultSpec());
-      this.current = { name, description: '', origin: 'new', storeId: null, exercise: null, blank: true };
+      const spec = this._layout.constructor.defaultSpec();
+      if (empty) {
+        const circuit = DocumentStore.add(CircuitDocument.fresh('Circuit 1', 1));
+        const diagram = DocumentStore.createDiagram('Diagram 1');
+        const visit = n => {
+          if (n.type === 'split') return n.children.forEach(visit);
+          if (n.editorType === 'Circuit Editor') n.state = { ...(n.state || {}), docId: circuit.id };
+          if (n.editorType === 'Diagram Editor') n.state = { ...(n.state || {}), docId: diagram.id };
+        };
+        visit(spec);
+      }
+      this._layout.loadLayout(spec);
+      this.current = { name, description: '', origin: 'new', storeId: null, exercise: null, blank: true, empty };
       this._names = new Map(DocumentStore.list().map(d => [d.id, d.name]));
     } finally {
       this._loading = false;

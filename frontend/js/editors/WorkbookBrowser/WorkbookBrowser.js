@@ -332,7 +332,7 @@ export default class WorkbookBrowser {
   _doReplace(p) {
     this.pending = null;
     // Opening replaces every panel, this browser included — nothing may touch `this` afterwards
-    if (p.kind === 'new') { Session.newWorkbook(); return; }
+    if (p.kind === 'new') { Session.newWorkbook(undefined, { empty: true }); return; }
     this._run(() => Session.open(p.origin, p.id));
   }
 

@@ -2,11 +2,14 @@
  * Splash — a welcome card over a fresh, empty workbook (after Blender's
  * splash screen). It is only a greeting: moving the mouse, pressing a key or
  * clicking makes it fade away, and the empty workbook underneath is ready.
+ * With onNew it offers "Start a new, empty workbook" (the landing workbook has
+ * a circuit and its diagram); then moving over the card leaves it up, so the
+ * link can be reached.
  *
  * Asked for again (the app bar's title: { onDemand: true }) it comes up over
  * whatever is open and stays until a click, a tap or a key; that click goes
  * no further, so it never edits what is underneath. Over a workbook that is
- * not a fresh, empty one, it also offers a new, empty workbook (onNew).
+ * not a new, empty one, it also offers a new, empty workbook (onNew).
  *
  *   showSplash({ signedIn, hasServer, onDemand, onNew })
  */
@@ -33,7 +36,7 @@ export const DIAGRAM = `
 export function showSplash({ signedIn = false, hasServer = false, onDemand = false, onNew = null } = {}) {
   if (document.querySelector('.splash')) return;
   const el = document.createElement('div');
-  el.className = onDemand ? 'splash splash-on-demand' : 'splash';
+  el.className = (onDemand ? 'splash splash-on-demand' : 'splash') + (onNew ? ' splash-offers-new' : '');
   el.innerHTML = `
     <div class="splash-card" role="dialog" aria-label="Welcome">
       <div class="splash-art">${DIAGRAM}</div>
@@ -42,7 +45,7 @@ export function showSplash({ signedIn = false, hasServer = false, onDemand = fal
         <p class="splash-tag">Draw and analyze quantum processes as diagrams
         after Coecke &amp; Kissinger’s <i>Picturing Quantum Processes</i>
         and Kissinger &amp; van de Wetering’s <i>Picturing Quantum Software</i>.</p>
-        ${onDemand && onNew ? '<p class="splash-new"><a href="#" class="splash-new-link">Start a new, empty workbook</a></p>' : ''}
+        ${onNew ? '<p class="splash-new"><a href="#" class="splash-new-link">Start a new, empty workbook</a></p>' : ''}
       </div>
     </div>`;
   document.body.appendChild(el);
@@ -74,7 +77,10 @@ export function showSplash({ signedIn = false, hasServer = false, onDemand = fal
   // Dismiss on the first real movement (not the jitter of the page appearing), a key or a click
   const shownAt = performance.now();
   let start = null;
-  const dismiss = () => {
+  const link = el.querySelector('.splash-new-link');
+  const onCard = e => onNew && e.target && e.target.closest && e.target.closest('.splash-card');
+  const dismiss = e => {
+    if (e && (e.type === 'mousedown' || e.type === 'touchstart') && link && link.contains(e.target)) return;   // the link does its own closing
     window.removeEventListener('mousemove', onMove, true);
     window.removeEventListener('keydown', dismiss, true);
     window.removeEventListener('mousedown', dismiss, true);
@@ -84,6 +90,7 @@ export function showSplash({ signedIn = false, hasServer = false, onDemand = fal
   };
   const onMove = e => {
     if (performance.now() - shownAt < 300) return;
+    if (onCard(e)) { start = null; return; }          // reaching for the link
     if (!start) { start = { x: e.clientX, y: e.clientY }; return; }
     if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 12) dismiss();
   };
@@ -91,4 +98,5 @@ export function showSplash({ signedIn = false, hasServer = false, onDemand = fal
   window.addEventListener('keydown', dismiss, true);
   window.addEventListener('mousedown', dismiss, true);
   window.addEventListener('touchstart', dismiss, true);
+  if (link) link.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); dismiss(); onNew(); });
 }

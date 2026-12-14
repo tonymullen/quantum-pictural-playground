@@ -237,7 +237,7 @@ export default class DiagramEditor {
     this.el.appendChild(this.docBarEl);
 
     // Listen for store changes (other editors may create/delete docs)
-    this._onStoreChange = () => this._refreshDocSelect();
+    this._onStoreChange = () => { if (this.canvas) this._refreshDocSelect(); };   // (not while the constructor makes its own diagram)
     DocumentStore.onListChange(this._onStoreChange);
     // whether ✎ is allowed depends on the open workbook (an exercise's documents keep their names)
     this._onSessionRename = () => this._refreshRenameBtn();
