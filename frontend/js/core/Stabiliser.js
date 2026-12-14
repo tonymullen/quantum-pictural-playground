@@ -27,7 +27,7 @@
  *
  * Qubit q is the circuit's q-th wire; Pauli strings are written q0 first.
  */
-import { analyzeColumn, MEASURE, circuitTensor } from './CircuitGates.js';
+import { analyzeColumn, MEASURE, circuitTensor, gateText } from './CircuitGates.js';
 import Tensor from './Tensor.js';
 import C from './Complex.js';
 import Phase from './Phase.js';
@@ -215,7 +215,7 @@ export function cliffordGates(circ) {
     }
     for (const { q, cell } of a.targets) {
       const c = a.controls;
-      if (!c.length) { if (!one(q, cell.gate, cell)) return { why: `step ${t + 1} has ${cell.gate === 'P' || cell.gate === 'XP' || cell.gate === 'RY' ? `${cell.gate === 'P' ? 'Z' : cell.gate === 'XP' ? 'X' : 'Ry'}(${cell.param})` : cell.gate} on qubit ${q}, which is not a Clifford gate` }; continue; }
+      if (!c.length) { if (!one(q, cell.gate, cell)) return { why: `step ${t + 1} has ${gateText(cell)} on qubit ${q}, which is not a Clifford gate` }; continue; }
       if (c.length === 1 && cell.gate === 'X') out.push({ g: 'CNOT', c: c[0].q, t: q });
       else if (c.length === 1 && cell.gate === 'Z') out.push({ g: 'CZ', a: c[0].q, b: q });
       else if (c.length === 1 && cell.gate === 'Y') out.push({ g: 'S', q }, { g: 'S', q }, { g: 'S', q }, { g: 'CNOT', c: c[0].q, t: q }, { g: 'S', q });

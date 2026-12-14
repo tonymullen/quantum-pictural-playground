@@ -60,6 +60,7 @@
 .cg-x { background: var(--x-col, #ce4a4a); }       /* X spiders */
 .cg-h { background: var(--h-col, #cca700); color: var(--h-ink, #fff); }       /* Hadamard */
 .cg-y { background: #7a6aa8; }
+.cg-box { background: #5b7eaa; }   /* a named box: no matrix; the label carries any flip (f†, fᵀ, f*) */
 .cg-m { background: #e8e8e8; }       /* measurement (meter) */
 .cg-id { background: #2d2d2d; color: #c8c8c8; border: 1.5px dashed #8a8a8a; box-sizing: border-box; }   /* the identity: a placeholder */
 .cg-ctrl { width: 12px; height: 12px; border-radius: 50%; background: #e0e0e0; }
@@ -200,3 +201,10 @@
 .circuit-readout-axis { display: flex; gap: 1px; font-size: 9px; color: #909090; font-family: var(--font-mono, monospace); }
 .circuit-readout-axis span { flex: 1; text-align: center; }
 .circuit-readout.register .circuit-readout-text { white-space: normal; line-height: 1.25; }
+
+/* A reading of a diagram (DiagramCircuitLink): which diagram, how, and what it means */
+.circuit-reading-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 3px 8px; font-size: 12px;
+  border-bottom: 1px solid var(--border, #3c3c3c); background: rgba(91, 126, 170, 0.12); }
+.circuit-reading-bar[hidden] { display: none; }
+.circuit-reading-text { flex: 1 1 240px; color: var(--text-secondary); }
+.circuit-reading-text.bad { color: #e07070; }

@@ -68,6 +68,7 @@ export function circuitGates(circ) {
       if (!p) return cellAngle(cell) === null ? `the angle ${cell.param} is a symbol` : `the angle ${cell.param} is not a multiple of π`;
       Zp(q, ph(-1, 2)); Xp(q, p); Zp(q, ph(1, 2)); return null;
     }
+    if (g === 'BOX') return `the named box ${cell.param || 'U'} has no matrix`;
     return `the gate ${g}`;
   };
   for (let t = 0; t < circ.columns.length; t++) {

@@ -38,7 +38,7 @@
  * x is input x_q; masks are bit sets over the inputs.
  */
 import Phase from './Phase.js';
-import { GATES, analyzeColumn, MEASURE, CONTROL } from './CircuitGates.js';
+import { GATES, analyzeColumn, MEASURE, CONTROL, gateText } from './CircuitGates.js';
 
 /** The phase a diagonal gate puts on |1⟩ (undefined: not diagonal; null: a symbolic phase). */
 const DIAGONAL = { Z: Phase.PI, S: new Phase(1, 2), Sdg: new Phase(-1, 2), T: new Phase(1, 4), Tdg: new Phase(-1, 4) };
@@ -63,8 +63,7 @@ export function whyNotClassical(circ) {
       if (c.gate === MEASURE) return `step ${t + 1} measures qubit ${q}`;
       if (c.gate === 'X' || c.gate === 'swap' || c.gate === CONTROL || c.gate === 'actrl' || c.gate === 'id') continue;
       if (diagonalPhase(c) === undefined) {
-        const g = GATES[c.gate];
-        return `step ${t + 1} has ${g ? g.label.replace('θ', c.param || 'θ') : c.gate} on qubit ${q}, which does not send basis states to basis states`;
+        return `step ${t + 1} has ${gateText(c)} on qubit ${q}, which does not send basis states to basis states`;
       }
     }
   }

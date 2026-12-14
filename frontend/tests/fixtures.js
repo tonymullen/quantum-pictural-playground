@@ -71,6 +71,10 @@ import * as SM from '../js/core/ScratchMath.js';
 import * as MF from '../js/core/MatrixFunctions.js';
 import { palette as currentPalette, setPalette, textOn } from '../js/core/Palette.js';
 import { encoderDiagram } from '../js/editors/CodeEditor/CodeEditor.js';
+import { diagramToCircuit, checkReading, chanceText } from '../js/core/DiagramToCircuit.js';
+import { boxName, gateText } from '../js/core/CircuitGates.js';
+import { circuitFromDiagram, setReading, copyReading } from '../js/editors/CircuitEditor/DiagramCircuitLink.js';
+import { readingText } from '../js/editors/CircuitEditor/CircuitEditor.js';
 
 const out = document.getElementById('out');
 let passed = 0, failed = 0;
@@ -5323,6 +5327,72 @@ log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in
   const m = mk(1, c => { c.setCell(0, 0, { gate: 'H' }); c.setCell(1, 0, { gate: 'measure' }); });
   assert(!circuitAmplitudes(open).latex && /every input/.test(circuitAmplitudes(open).info) && !circuitAmplitudes(m).latex && /mixture/.test(circuitAmplitudes(m).info),
     'None for an open input (an operator) or a measurement (a mixture), with the reason');
+}
+
+
+log('\n=== DC: Reading a diagram as a circuit ===');
+{
+  const snake = (box) => {
+    const d = new DiagramDocument('snake');
+    const cap = addN(d, NT.CAP, 100, 100), cup = addN(d, NT.CUP, 160, 260);
+    if (box) { const f = addN(d, NT.MORPHISM, 120, 180, { label: box }); w(d, cup, 0, f, 0); w(d, f, 0, cap, 1); }
+    else w(d, cup, 0, cap, 1);
+    d.fitBends();
+    return d;
+  };
+  const gates = c => c.columns.map(col => col.map(x => (x ? (x.gate === 'BOX' ? x.param : x.gate) : '')).join(',')).join(' | ');
+  const sn = snake();
+  const r = diagramToCircuit(sn);
+  assert(r.circuit.nQubits === 3 && r.circuit.inputs.join() === 'open,0,0' && r.circuit.outputs.join() === '0,0,open',
+    'A snake as drawn: its input, and a Bell pair from |00⟩; the cap post-selects ⟨00|, the third wire is the output');
+  assert(gates(r.circuit) === ',H, | ,ctrl,X | ctrl,X, | H,,', `…H and CNOT make the pair, CNOT and H undo one (${gates(r.circuit)})`);
+  const k = checkReading(sn, r);
+  assert(k.status === 'ok' && Math.abs(C.abs(k.scalar) - 2) < 1e-9 && chanceText(k.chance.every) === '1/4', 'The diagram is 2 × the circuit, and post-selection works 1/4 of the time, whatever the input');
+  const sf = snake('f'), rf = diagramToCircuit(sf), kf = checkReading(sf, rf);
+  assert(rf.circuit.columns.some(c => c.some(x => x && x.gate === 'BOX' && x.param === 'f')) && kf.status === 'ok' && kf.symbols.includes('f'),
+    'f on the middle leg is a named box on the Bell pair’s qubit, checked for random f');
+  const t = diagramToCircuit(sf, { reading: 'taut' });
+  assert(t.circuit.nQubits === 1 && gates(t.circuit) === 'fᵀ' && checkReading(sf, t).status === 'ok' && C.eq(checkReading(sf, t).scalar, C.ONE),
+    'Pulled taut: one wire with fᵀ on it, exactly the diagram');
+  const c = diagramToCircuit(sn, { reading: 'correct' }), kc = checkReading(sn, c);
+  assert(c.circuit.outputs.join() === 'discard,discard,open' && c.circuit.columns.some(col => col.filter(x => x && x.gate === 'measure').length === 2),
+    'Measure and correct: the cap’s two qubits are measured');
+  assert(kc.status === 'ok' && kc.deterministic && chanceText(kc.chance.every) === '1', '…and the corrections make every outcome give the diagram: teleportation, no post-selection');
+  const cf = diagramToCircuit(sf, { reading: 'correct' });
+  assert(!cf.correct && cf.notes.some(n => /not a Clifford/.test(n)), 'With f between the cap and the output, no correction exists: the cap stays post-selected, and the note says why');
+  const sh = new DiagramDocument('H'); const cap = addN(sh, NT.CAP, 100, 100), cup = addN(sh, NT.CUP, 160, 260), h = addN(sh, NT.HADAMARD, 120, 180);
+  w(sh, cup, 0, h, 0); w(sh, h, 0, cap, 1); sh.fitBends();
+  const ch = diagramToCircuit(sh, { reading: 'correct' });
+  assert(checkReading(sh, ch).deterministic, 'An H in the middle is Clifford: its correction is found (X and Z swap roles)');
+  const cn = new DiagramDocument('cnot'); const z = addN(cn, NT.Z_SPIDER, 100, 150, { inputs: 1, outputs: 2 }), x = addN(cn, NT.X_SPIDER, 170, 150, { inputs: 2, outputs: 1 });
+  w(cn, z, 1, x, 0);
+  const rc = diagramToCircuit(cn);
+  assert(rc.circuit.nQubits === 3 && checkReading(cn, rc).status === 'ok', 'Spiders: a copy is a CNOT onto a new |0⟩, a merge a CNOT post-selected on ⟨0| — the ZX CNOT reads back');
+  const big = new DiagramDocument('big'); addN(big, NT.MORPHISM, 100, 100, { label: 'g', inputs: 2, outputs: 2 });
+  assert(/one wire/.test(diagramToCircuit(big).why), 'A box on two wires: not read yet, with the reason');
+  const th = snake(); [...th.nodes.values()][0].thick = true;
+  assert(/doubled/.test(diagramToCircuit(th).why), 'The doubled picture: not read yet');
+  // the named box itself
+  assert(boxName('f†').flip.v && !boxName('f†').flip.h && boxName('fᵀ').flip.h && boxName('U^\\dagger').text === 'U†' && gateText({ gate: 'BOX', param: 'g*' }) === 'g*',
+    'A named box: †, ᵀ and * turn it; ^\\dagger is †');
+  const nb = new CircuitDocument('nb', 1); nb.setCell(0, 0, { gate: 'BOX', param: 'f' }); nb.setCell(1, 0, { gate: 'BOX', param: 'f†' });
+  assert(checkStep(nb.toIR(), circuitToIR({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: [[{ gate: 'BOX', param: 'f' }], [{ gate: 'BOX', param: 'f†' }]] }), '=').status === 'ok'
+    && /f/.test(nb.generateDirac().latex), 'A circuit with named boxes has an IR (checked by random values) and a Dirac form');
+  const cb = new CircuitDocument('cb', 2); cb.setCell(0, 0, { gate: 'ctrl' }); cb.setCell(0, 1, { gate: 'BOX', param: 'U' });
+  assert(cb.toIR().diagnostics.some(d => /cannot be controlled/.test(d.message)), 'A controlled named box: an error, not a wrong matrix');
+  // kept in step with the diagram, in the store
+  const d = snake(); DocumentStore.add(d);
+  const circ = circuitFromDiagram(d);
+  assert(circ.fromDiagram === d.id && circ.nQubits === 3 && /diagram = 2 × circuit/.test(readingText(circ.readingInfo, circ)), `The reading is a circuit of the workbook, and says what it means (${readingText(circ.readingInfo, circ)})`);
+  setReading(circ, 'taut');
+  assert(circ.nQubits === 1 && circ.reading === 'taut', 'Choosing “pulled taut” reads it again');
+  const wb = captureWorkbook({ name: 'r' }, null);
+  const { idMap } = openWorkbookDocuments(wb);
+  const back = DocumentStore.get(idMap.get(circ.id));
+  assert(back && back.fromDiagram === idMap.get(d.id) && back.reading === 'taut', 'A workbook keeps the reading and its diagram');
+  const copy = copyReading(back);
+  assert(!copy.fromDiagram && copy.nQubits === back.nQubits, 'Copy to edit: an ordinary circuit');
+  DocumentStore.clear();
 }
 
 // === Summary ===

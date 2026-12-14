@@ -13,6 +13,7 @@
  *   with controlStyle 'hbox': a controlled phase gate (Z, S, T, Z(θ), or X with H around it) on any
  *                            number of controls → Z spiders joined to one H-box (PQS (10.14)); an X target is
  *                            the H-box, a Hadamard and an X spider (PQS (10.15)); an anti-control has X(π) on its leg
+ *   named box U, f†, …     → PQP's box with that name (reflected for †, ᵀ, *): a symbol
  *   anything else          → one box over the involved qubits, carrying
  *                            its exact matrix (labeled e.g. "CCX", "CH")
  *   input |0⟩,|1⟩,|+⟩,|−⟩  → X(0), X(π), Z(0), Z(π) state spiders
@@ -40,7 +41,7 @@ import C from './Complex.js';
 import Tensor from './Tensor.js';
 import Phase from './Phase.js';
 import { IRGraph, IRNode, IREdge, IRPort, GenKind, applyTensorOrder } from './IR.js';
-import { GATES, MEASURE, analyzeColumn, columnOperator, cellPhase, cellMatrix, isMixedCircuit, wireKinds } from './CircuitGates.js';
+import { GATES, MEASURE, analyzeColumn, columnOperator, cellPhase, cellMatrix, isMixedCircuit, wireKinds, boxName, gateText } from './CircuitGates.js';
 
 const SQRT2 = Math.SQRT2;
 
@@ -115,6 +116,10 @@ export default function circuitToIR(circ) {
       cur[q] = { nodeId: dot.id, port: 0 };
     }
     if (targets.length === 0 && swaps.length === 0) return;
+    if (allControls.length && targets.some(x => GATES[x.cell.gate].zx.named)) {
+      g.addDiagnostic('error', `Step ${ci + 1}: a named box (${gateText(targets.find(x => GATES[x.cell.gate].zx.named).cell)}) has no matrix, so it cannot be controlled`);
+      return;
+    }
     const controls = allControls.filter(c => !classical.has(c.q));
     const cctl = allControls.filter(c => classical.has(c.q));
 
@@ -309,6 +314,11 @@ function _singleQubit(q, t, cell, cur, mk, spider, feed, lay) {
   const zx = GATES[cell.gate].zx;
   const append = node => { feed(q, node, 0); cur[q] = { nodeId: node.id, port: 0 }; };
   if (zx.h) { append(mk(GenKind.HADAMARD, 1, 1, lay(q, t, [q], [q]))); return C.ONE; }
+  if (zx.named) {    // PQP's box with that name, turned for f†, fᵀ, f*: a symbol
+    const b = boxName(cell.param), flip = b.flip.v || b.flip.h ? { flip: { ...b.flip } } : {};
+    append(mk(GenKind.MORPHISM, 1, 1, lay(q, t, [q], [q]), { label: b.name, ...flip }));
+    return C.ONE;
+  }
   if (zx.box) {      // a rotation: one box with its matrix (symbolic if its angle is)
     append(mk(GenKind.MORPHISM, 1, 1, lay(q, t, [q], [q]), { label: _boxLabel([], [{ q, cell }], []), tensor: cellMatrix(cell) }));
     return C.ONE;
@@ -327,7 +337,7 @@ function _singleQubit(q, t, cell, cur, mk, spider, feed, lay) {
 
 function _boxLabel(controls, targets, swaps) {
   const pre = controls.map(c => (c.anti ? 'C̄' : 'C')).join('');
-  const names = [...new Set(targets.map(x => GATES[x.cell.gate].label.replace('θ', x.cell.param || 'θ')))];
+  const names = [...new Set(targets.map(x => gateText(x.cell)))];
   const body = [...names, ...(swaps.length ? ['SWAP'] : [])].join('');
   return pre + (body || 'I');
 }

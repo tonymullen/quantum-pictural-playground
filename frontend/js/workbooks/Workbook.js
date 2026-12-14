@@ -33,6 +33,7 @@ import CircuitDocument from '../editors/CircuitEditor/CircuitDocument.js';
 import ProofDocument from '../editors/EquationEditor/ProofDocument.js';
 import SumDocument from '../editors/SumEditor/SumDocument.js';
 import { derivedDiagram } from '../editors/CircuitEditor/CircuitDiagramLink.js';
+import { follow as followDiagram } from '../editors/CircuitEditor/DiagramCircuitLink.js';
 
 export const FORMAT = 'qpp-workbook';
 export const VERSION = 1;
@@ -117,8 +118,11 @@ export function openWorkbookDocuments(wb) {
     idMap.set(d.id, s.id);
     DocumentStore.add(s);
   }
-  // 5. Generated diagrams follow their circuits again
-  for (const c of circuits) derivedDiagram(c);
+  // 5. Generated diagrams follow their circuits again, and readings of diagrams their diagrams
+  for (const c of circuits) {
+    if (c.fromDiagram) { c.fromDiagram = map(c.fromDiagram); followDiagram(c); }
+    derivedDiagram(c);
+  }
 
   return { layout: _remapLayout(wb.layout, map), idMap };
 }

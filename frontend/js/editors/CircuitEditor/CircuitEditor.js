@@ -63,7 +63,9 @@ import { latexToUnicode } from '../../core/LatexSymbols.js';
 import CircuitDocument, { MAX_QUBITS, copyCells, MACROS } from './CircuitDocument.js';
 import DocumentStore from '../DocumentStore.js';
 import { derivedDiagram } from './CircuitDiagramLink.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText } from '../../core/CircuitGates.js';
+import { follow as followDiagram, setReading, copyReading } from './DiagramCircuitLink.js';
+import { READINGS, chanceText, scalarText } from '../../core/DiagramToCircuit.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText, gateText, BOX_NAME } from '../../core/CircuitGates.js';
 import Highlight from '../../core/Highlight.js';
 import { bookmarkName } from '../Subject.js';
 import { exportButton } from '../../export/ExportHub.js';
@@ -74,13 +76,14 @@ const PALETTE = [
   { gate: 'H' }, { gate: 'X' }, { gate: 'Y' }, { gate: 'Z' },
   { gate: 'S' }, { gate: 'Sdg' }, { gate: 'T' }, { gate: 'Tdg' },
   // Z(θ) starts at π/8 (π/4 is T, already on the palette); its angle, like X(θ)'s and R_y(θ)'s, is set in the inspector
-  { gate: 'P', param: 'π/8' }, { gate: 'XP', param: 'π/4' }, { gate: 'RY', param: 'π/3' }, { gate: IDENTITY },
+  { gate: 'P', param: 'π/8' }, { gate: 'XP', param: 'π/4' }, { gate: 'RY', param: 'π/3' }, { gate: 'BOX', param: BOX_NAME }, { gate: IDENTITY },
   { gate: CONTROL }, { gate: ANTI_CONTROL }, { gate: SWAP }, { gate: MEASURE },
 ];
 const TITLES = {
   H: 'Hadamard', X: 'Pauli X (X spider, phase π)', Y: 'Pauli Y', Z: 'Pauli Z (Z spider, phase π)',
   S: 'S = Z(π/2)', Sdg: 'S† = Z(−π/2)', T: 'T = Z(π/4)', Tdg: 'T† = Z(−π/4)',
   P: 'Z-phase gate Z(θ) = diag(1, e^{iθ}), a Z spider. It starts at π/8; set θ in the inspector (π/4 is T, π/2 is S)', XP: 'X-phase gate — an X spider',
+  BOX: 'Named box U: a one-qubit gate known only by its name, like PQP’s box f — name it in the inspector. U†, Uᵀ and U* are the same box turned (adjoint, transpose, conjugate). It has no matrix, so it is checked with random values for it',
   RY: 'Y rotation R_y(θ) = [[cos θ/2, −sin θ/2], [sin θ/2, cos θ/2]] — real; controlled, onto a qubit in |0⟩, it sets a probability sin²(θ/2) (a channel of any strength)',
   [CONTROL]: 'Control: conditions every gate in its step on |1⟩',
   [ANTI_CONTROL]: 'Anti-control: conditions every gate in its step on |0⟩',
@@ -122,6 +125,7 @@ export default class CircuitEditor {
     this.container.appendChild(this.el);
     this._buildToolbar();
     this._buildDocBar();
+    this._buildReadingBar();
     this._buildStage();
     this._offHighlight = Highlight.on(h => this._onHighlight(h));
 
@@ -150,6 +154,7 @@ export default class CircuitEditor {
     this.doc.onChange(this._onDocChange);
     this.selection = null;
     derivedDiagram(doc);                   // make sure its diagram exists and follows it
+    if (doc.fromDiagram) followDiagram(doc);  // a reading of a diagram: it follows the diagram
     this._refreshDocSelect();
     this.render();
   }
@@ -391,6 +396,42 @@ export default class CircuitEditor {
     return lab;
   }
 
+  /** A reading of a diagram (DiagramCircuitLink): which diagram, how it is read, and what the reading means. */
+  _buildReadingBar() {
+    const bar = document.createElement('div');
+    bar.className = 'circuit-reading-bar';
+    bar.hidden = true;
+    const lab = document.createElement('span'); lab.className = 'circuit-dim';
+    this.readingFromEl = lab;
+    this.readingSelectEl = document.createElement('select');
+    this.readingSelectEl.className = 'editor-type-select';
+    for (const [v, r] of Object.entries(READINGS)) { const o = document.createElement('option'); o.value = v; o.textContent = r.label; o.title = r.title; this.readingSelectEl.appendChild(o); }
+    this.readingSelectEl.addEventListener('change', () => setReading(this.doc, this.readingSelectEl.value));
+    this.readingTextEl = document.createElement('span'); this.readingTextEl.className = 'circuit-reading-text';
+    const copy = document.createElement('button');
+    copy.className = 'diagram-tool-btn circuit-text-btn'; copy.textContent = 'Copy to edit';
+    copy.title = 'This circuit is read again from its diagram whenever the diagram changes, so edits here do not last: make an ordinary circuit of it to edit';
+    copy.addEventListener('click', () => { const c = copyReading(this.doc); this._setDoc(c); });
+    bar.append(lab, this.readingSelectEl, copy, this.readingTextEl);
+    this.readingBarEl = bar;
+    this.el.appendChild(bar);
+  }
+
+  _renderReadingBar() {
+    const doc = this.doc, bar = this.readingBarEl;
+    if (!bar) return;
+    const diagram = doc && doc.fromDiagram ? DocumentStore.get(doc.fromDiagram) : null;
+    bar.hidden = !doc || !doc.fromDiagram;
+    if (bar.hidden) return;
+    this.readingFromEl.textContent = `Read from diagram “${diagram ? diagram.name : '?'}”:`;
+    this.readingSelectEl.value = doc.reading;
+    this.readingSelectEl.title = READINGS[doc.reading].title;
+    const info = doc.readingInfo || {};
+    this.readingTextEl.textContent = readingText(info, doc);
+    this.readingTextEl.title = info.result ? info.result.notes.join('\n') : '';
+    this.readingTextEl.classList.toggle('bad', !!info.why || (info.check && info.check.status === 'fail'));
+  }
+
   _buildStage() {
     this.stageWrap = document.createElement('div');
     this.stageWrap.className = 'circuit-stage-wrap';
@@ -418,9 +459,9 @@ export default class CircuitEditor {
     if (cell.gate === MEASURE) { f.className = 'cg-gate cg-m'; f.innerHTML = METER; return f; }
     if (cell.gate === IDENTITY) { f.className = 'cg-gate cg-id'; f.textContent = 'I'; return f; }
     const g = GATES[cell.gate];
-    const family = cell.gate === 'H' ? 'h' : g.zx.spider === 'x' ? 'x' : g.zx.spider === 'z' ? 'z' : 'y';
+    const family = cell.gate === 'H' ? 'h' : g.zx.named ? 'box' : g.zx.spider === 'x' ? 'x' : g.zx.spider === 'z' ? 'z' : 'y';
     f.className = `cg-gate cg-${family}`;
-    f.textContent = g.param ? g.label.replace('θ', cell.param || 'θ') : g.label;
+    f.textContent = gateText(cell);
     return f;
   }
 
@@ -547,6 +588,7 @@ export default class CircuitEditor {
     const doc = this.doc;
     if (!doc) return;
     this._validateSelection();
+    this._renderReadingBar();
     const G = this._geom();
     this._wrapWidth = this.stageWrap.clientWidth;
     this.viewSelectEl.value = this.orientation;
@@ -678,7 +720,7 @@ export default class CircuitEditor {
       holder.title = TITLES[cell.gate];
       holder.addEventListener('pointerdown', e => this._startDrag(e, { kind: 'move', from: { t, q }, cell, add: e.shiftKey || e.metaKey || e.ctrlKey || this.addMode }));
       // hover-linking: this step ↔ its term in Dirac and its nodes in the diagram
-      holder.addEventListener('mouseenter', () => Highlight.emit({ circuitId: doc.id, columns: [t] }, 'circuit'));
+      holder.addEventListener('mouseenter', () => Highlight.emit({ circuitId: doc.id, columns: [t], ...this._readNodes([t]) }, 'circuit'));
       holder.addEventListener('mouseleave', () => Highlight.clear('circuit'));
       const w = face.className.startsWith('cg-gate') ? Math.max(GATE, 12 + 7.5 * face.textContent.length) : GATE;
       place(holder, G.cellX(t, q), G.wireY(q, t), w, GATE);
@@ -745,7 +787,7 @@ export default class CircuitEditor {
       const steps = g.start === g.end ? `step ${g.start + 1}` : `steps ${g.start + 1}–${g.end + 1}`;
       const columns = Array.from({ length: g.end - g.start + 1 }, (_, k) => g.start + k);
       const hover = el => {
-        el.addEventListener('mouseenter', () => Highlight.emit({ circuitId: doc.id, columns }, 'circuit'));
+        el.addEventListener('mouseenter', () => Highlight.emit({ circuitId: doc.id, columns, ...this._readNodes(columns) }, 'circuit'));
         el.addEventListener('mouseleave', () => Highlight.clear('circuit'));
       };
       if (g.collapsed) {
@@ -839,9 +881,22 @@ export default class CircuitEditor {
     return cells.length > 0 && cells.every(c => this._isSelected(c.t, c.q));
   }
 
+  /** A reading of a diagram: the diagram nodes these steps come from (for the diagram's hover-linking). */
+  _readNodes(columns) {
+    const d = this.doc;
+    if (!d || !d.fromDiagram || !d.columnNodes) return {};
+    const ids = [...new Set(columns.flatMap(t => (typeof t === 'number' && d.columnNodes[t]) || []))];
+    return ids.length ? { docId: d.fromDiagram, nodeIds: ids } : {};
+  }
+
   _onHighlight(h) {
     if (h.source === 'circuit') return;
-    const cols = !h.clear && h.circuitId && this.doc && h.circuitId === this.doc.id && h.columns ? h.columns : null;
+    let cols = !h.clear && h.circuitId && this.doc && h.circuitId === this.doc.id && h.columns ? h.columns : null;
+    // a node of the diagram this circuit reads: the steps it became
+    if (!cols && !h.clear && this.doc && this.doc.fromDiagram && h.docId === this.doc.fromDiagram && h.nodeIds && this.doc.columnNodes) {
+      const ts = this.doc.columnNodes.map((ns, t) => (ns.some(id => h.nodeIds.includes(id)) ? t : -1)).filter(t => t >= 0);
+      if (ts.length) cols = ts;
+    }
     this._hlColumns = cols;
     this._placeBand(cols);
   }
@@ -1076,7 +1131,11 @@ export default class CircuitEditor {
     const cell = cells.length === 1 ? this.doc.cell(cells[0].t, cells[0].q) : null;
     const g = cell && GATES[cell.gate];
     this.inspParamWrap.hidden = !(g && g.param);
-    if (g && g.param) {
+    if (g && g.param === 'name') {
+      this._inspParamName.data = 'Name';
+      this.inspParamEl.placeholder = 'U, f, f†, fᵀ, f*, …';
+      this.inspParamEl.title = 'The box’s name. After it, † (or ^\\dagger) is its adjoint, ᵀ (or ^T) its transpose, * its conjugate: the same box turned, as PQP draws them';
+    } else if (g && g.param) {
       const angle = g.param === 'angle';
       this._inspParamName.data = angle ? 'Angle' : 'Phase';
       this.inspParamEl.placeholder = angle ? 'π/3, 0.927 (radians), \\theta, …' : 'π/4, \\pi/2, \\alpha, …';
@@ -1094,7 +1153,7 @@ export default class CircuitEditor {
       return;
     }
     const sel1 = cells[0];
-    const name = g ? (g.param ? g.label : g.label) : cell.gate === CONTROL ? 'Control •'
+    const name = g ? (g.param === 'name' ? `Named box ${gateText(cell)}` : g.label) : cell.gate === CONTROL ? 'Control •'
       : cell.gate === ANTI_CONTROL ? 'Anti-control ∘' : cell.gate === MEASURE ? 'Measure' : cell.gate === IDENTITY ? 'Identity I (does nothing)' : 'Swap ×';
     this.inspTextEl.textContent = `${name} · step ${sel1.t + 1}, qubit ${sel1.q}`;
     if (g && g.param && document.activeElement !== this.inspParamEl) this.inspParamEl.value = cell.param || '';
@@ -1660,3 +1719,26 @@ function range(ns) {
   return ns.length > 2 && consecutive ? `${ns[0]}–${ns[ns.length - 1]}` : ns.join(', ');
 }
 
+/** What a reading of a diagram means, in a line: how it equals the diagram, how likely its post-selections are, its notes. */
+export function readingText(info, doc) {
+  if (info.why) return `Cannot be read as a circuit: ${info.why}${doc && doc.columns.length ? ' (showing the last reading that did)' : ''}`;
+  const { result, check } = info;
+  if (!result || !check) return '';
+  const parts = [];
+  if (check.status === 'fail') parts.push(`✗ not the diagram: ${check.hint}`);
+  else if (check.status !== 'ok') parts.push(`not checked: ${check.hint}`);
+  else {
+    const s = check.scalar ? scalarText(check.scalar) : '1';
+    const sym = check.symbols && check.symbols.length ? ` (checked for random values of ${check.symbols.join(', ')})` : '';
+    if (check.deterministic) parts.push(`every measurement outcome, corrected, gives the diagram${sym}`);
+    else parts.push(`${s === '1' ? 'circuit = diagram' : `diagram = ${s} × circuit`}${sym}`);
+  }
+  const ch = check.chance, ps = result.counts.postselected;
+  if (ch) {
+    const unit = ch.assumed && ch.assumed.length ? `, if ${ch.assumed.join(', ')} ${ch.assumed.length === 1 ? 'is' : 'are'} unitary` : '';
+    if (ps === 0 && ch.every !== undefined && Math.abs(ch.every - 1) < 1e-9) parts.push(`no post-selection: it works every time${unit}`);
+    else if (ch.every !== undefined) parts.push(`${ps} output${ps === 1 ? '' : 's'} post-selected: they all come out right with probability ${chanceText(ch.every)} for every input${unit}`);
+    else parts.push(`${ps} output${ps === 1 ? '' : 's'} post-selected: they all come out right with probability between ${chanceText(ch.min)} and ${chanceText(ch.max)}, depending on the input${unit}`);
+  }
+  return [...parts, ...result.notes].join(' · ');
+}
