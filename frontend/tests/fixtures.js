@@ -3,7 +3,9 @@
  * Run by opening tests/test-fixtures.html in a browser.
  */
 import DiagramDocument from '../js/editors/DiagramEditor/DiagramDocument.js';
-import DiagramNode, { NODE_TYPES as NT } from '../js/editors/DiagramEditor/DiagramNode.js';
+import DiagramNode, { NODE_TYPES as NT, phaseColor, screenPolar } from '../js/editors/DiagramEditor/DiagramNode.js';
+import DiagramCanvas from '../js/editors/DiagramEditor/DiagramCanvas.js';
+import { ORIENTATIONS } from '../js/core/FlowDirection.js';
 import DiagramWire from '../js/editors/DiagramEditor/DiagramWire.js';
 import diagramToDirac from '../js/core/DiagramToDirac.js';
 import contractIR from '../js/core/ContractIR.js';
@@ -5329,6 +5331,32 @@ log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in
     'None for an open input (an operator) or a measurement (a mixture), with the reason');
 }
 
+{
+  log('\nPD: A spider’s phase on its rim');
+  const sp = (type, label) => { const n = new DiagramNode(type, 0, 0); n.label = label; return n; };
+  const ang = l => sp(NT.Z_SPIDER, l).phaseAngle();
+  const near = (a, b) => a !== null && Math.abs(a - b) < 1e-9;
+  assert(ang('') === null && ang('0') === null && ang('2π') === null && ang('α') === null && ang('α+π') === null,
+    'No arc for phase 0 (however written) or a symbolic phase');
+  assert(near(ang('π/4'), Math.PI / 4) && near(ang('π'), Math.PI) && near(ang('-π/2'), -Math.PI / 2) && near(ang('3π/2'), -Math.PI / 2)
+    && near(sp(NT.X_SPIDER, '7π/4').phaseAngle(), -Math.PI / 4),
+    'The arc runs to the phase in (−π, π]: 3π/2 and −π/2 sweep the same quarter, clockwise');
+  assert(sp(NT.H_BOX, 'π/2').phaseAngle() === null && sp(NT.MORPHISM, 'π').phaseAngle() === null, 'Only Z and X spiders have a phase arc');
+  assert(phaseColor(0) === 'hsl(0, 80%, 55%)' && phaseColor(Math.PI) === 'hsl(180, 80%, 55%)' && phaseColor(-Math.PI / 2) === 'hsl(270, 80%, 55%)',
+    'Its color is the Amplitude Viewer’s hue for the phase');
+  const up = o => screenPolar(o, 0, 0, Math.PI / 2, 1);
+  const scr = (o, p) => ({ x: o.a * p.x + o.c * p.y, y: o.b * p.x + o.d * p.y });     // world → screen direction
+  assert(['pqp', 'topdown', 'circuit', 'algebraic'].every(k => { const s = scr(ORIENTATIONS[k], up(ORIENTATIONS[k])); return Math.abs(s.x) < 1e-9 && Math.abs(s.y + 1) < 1e-9; }),
+    'π/2 points up the screen in every view orientation');
+  // the label for the pointer in screen direction (sx, sy) (y up), in view o
+  const label = (o, sx, sy, fine) => { const p = screenPolar(ORIENTATIONS[o], 0, 0, Math.atan2(sy, sx), 10);
+    return DiagramCanvas.prototype._phaseLabelAt.call({ orientation: ORIENTATIONS[o] }, { x: 0, y: 0 }, p.x, p.y, fine); };
+  assert(label('pqp', 1, 0.1) === '' && label('pqp', 0.1, 1) === 'π/2' && label('pqp', -1, 0.05) === 'π' && label('pqp', -1, -0.05) === 'π'
+    && label('pqp', 1, -1) === '-π/4' && label('circuit', 0.05, 1) === 'π/2',
+    'Dragging the bead snaps to π/4, into (−π, π]: right is no label, up is π/2, left is π, lower right −π/4');
+  assert(label('pqp', Math.cos(0.7), Math.sin(0.7), true) === '5π/24' && label('pqp', Math.cos(0.7), Math.sin(0.7)) === 'π/4',
+    'Shift: finer, to π/24');
+}
 
 log('\n=== DC: Reading a diagram as a circuit ===');
 {

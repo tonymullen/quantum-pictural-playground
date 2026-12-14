@@ -52,18 +52,19 @@ function diagramBounds(doc, o) {
 
 const PAD = 18;
 
-/** Draw a diagram with its top-left corner (of its padded extent) at (x, y), at scale 1. */
-function drawDiagramAt(ctx, doc, o, x, y) {
+/** Draw a diagram with its top-left corner (of its padded extent) at (x, y), at scale 1. phaseArcs: false leaves spiders' phase arcs off. */
+function drawDiagramAt(ctx, doc, o, x, y, { phaseArcs = true } = {}) {
   const b = diagramBounds(doc, o);
   const sums = doc.sumIndices || [];
   const sx = sums.length ? 34 : 0;
   ctx.save();
   ctx.translate(x + PAD + sx - b.x0, y + PAD - b.y0);
   ctx.transform(o.a, o.b, o.c, o.d, 0, 0);
-  ctx.__orient = o;
+  ctx.__orient = o; ctx.__phaseArcs = phaseArcs;
   for (const w of doc.wires) { const s = w.selected; w.selected = false; w.draw(ctx, doc.nodes); w.selected = s; }
   for (const n of doc.nodes.values()) { const s = n.selected; n.selected = false; n.draw(ctx); n.selected = s; }
   ctx.restore();
+  ctx.__phaseArcs = undefined;
   if (sums.length) drawSigma(ctx, x + PAD + sx - 4, y + PAD + (b.y1 - b.y0) / 2, sums, Math.min(40, Math.max(22, (b.y1 - b.y0) * 0.5)));
   return diagramSize(doc, o);
 }
@@ -74,13 +75,13 @@ function diagramSize(doc, o) {
 
 const ORIENT_ID = { a: 1, b: 0, c: 0, d: 1 };
 
-/** A diagram, as on its canvas (in its view orientation). */
-export function diagramSource(doc, orientation, owner) {
+/** A diagram, as on its canvas (in its view orientation; phaseArcs as its ◔ toggle). */
+export function diagramSource(doc, orientation, owner, { phaseArcs = true } = {}) {
   const o = orientation || ORIENT_ID;
   return {
     kind: 'diagram', owner, title: `Diagram “${doc.name}”`, filename: slug(doc.name),
     size: () => diagramSize(doc, o),
-    draw: (ctx, theme) => withInk(theme.ink, () => drawDiagramAt(ctx, doc, o, 0, 0)),
+    draw: (ctx, theme) => withInk(theme.ink, () => drawDiagramAt(ctx, doc, o, 0, 0, { phaseArcs })),
     latexKinds: ['tikz'],
   };
 }
