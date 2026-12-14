@@ -18,7 +18,24 @@
 
 import Ink from './Ink.js';
 import { palette, onPalette, textOn } from '../../core/Palette.js';
-import { portOffsets } from '../../core/FlowDirection.js';
+import { portOffsets, unorient } from '../../core/FlowDirection.js';
+import Phase from '../../core/Phase.js';
+
+/**
+ * A phase's color: the Amplitude Viewer's hue for e^{iθ} (θ in radians), so a
+ * spider's phase arc and a circle of the same phase match.
+ */
+export const phaseColor = theta => `hsl(${(((theta * 180 / Math.PI) % 360 + 360) % 360).toFixed(0)}, 80%, 55%)`;
+
+/**
+ * The world point at distance d from (x, y) in the screen direction θ
+ * (anticlockwise from screen-right, as on the complex plane), whatever view
+ * orientation the canvas applies (ctx.__orient, or `o`).
+ */
+export function screenPolar(o, x, y, theta, d) {
+  const v = o ? unorient(o, d * Math.cos(theta), -d * Math.sin(theta)) : { x: d * Math.cos(theta), y: -d * Math.sin(theta) };
+  return { x: x + v.x, y: y + v.y };
+}
 
 /**
  * Draw text at world point (x, y) so it reads upright on screen, whatever
@@ -221,6 +238,44 @@ export default class DiagramNode {
   }
 
   /** Spiders (Z, X, and the white classical dot): their legs are interchangeable. */
+  /**
+   * A Z or X spider's phase in radians, in (−π, π], when it is a concrete
+   * nonzero one; null for phase 0, a symbolic phase (α) and other nodes.
+   */
+  phaseAngle() {
+    if (this.type.key !== 'z-spider' && this.type.key !== 'x-spider') return null;
+    const p = Phase.parse(this.label);
+    if (!p) return null;
+    const m = p.mod2();
+    if (m.isZero()) return null;
+    return m.num > m.den ? m.toRadians() - 2 * Math.PI : m.toRadians();
+  }
+
+  /** The radius (world units) of the phase arc round a spider's rim. */
+  phaseArcRadius() { return this.radius + (this.thick ? 4.5 : 3.5); }
+
+  /**
+   * The phase arc: from screen-right round to the phase (anticlockwise; a
+   * negative phase clockwise, so −π/2 mirrors π/2), just outside
+   * the rim, in the phase's color (the Amplitude Viewer's dial). Phase 0 has
+   * none, so a plain spider is still phase 0. ctx.__phaseArcs === false hides it.
+   */
+  drawPhaseArc(ctx) {
+    const theta = this.phaseAngle();
+    if (theta === null || ctx.__phaseArcs === false) return;
+    const R = this.phaseArcRadius(), steps = Math.max(4, Math.ceil(Math.abs(theta) / (Math.PI / 24)));
+    ctx.save();
+    ctx.beginPath();
+    for (let k = 0; k <= steps; k++) {
+      const p = screenPolar(ctx.__orient, this.x, this.y, theta * k / steps, R);
+      if (k) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+    }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash([]);
+    ctx.strokeStyle = Ink.bg; ctx.lineWidth = 5; ctx.stroke();        // a keyline, so the arc reads over wires
+    ctx.strokeStyle = phaseColor(theta); ctx.lineWidth = 3; ctx.stroke();
+    ctx.restore();
+  }
+
   isSpider() { return this.type.key === 'z-spider' || this.type.key === 'x-spider' || this.type.key === 'dot'; }
 
   /** Is this port thick (a quantum system in the doubled picture)? */
@@ -306,6 +361,7 @@ export default class DiagramNode {
 
     if (s === 'circle') {
       ctx.beginPath(); ctx.arc(this.x, this.y, r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      this.drawPhaseArc(ctx);
     } else if (s === 'hbox') {
       const hw = this._hboxHalfWidth();
       ctx.beginPath(); ctx.rect(this.x - hw, this.y - r, hw * 2, r * 2); ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke();

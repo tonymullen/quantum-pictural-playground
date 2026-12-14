@@ -4,6 +4,8 @@
  * One interaction mode, no tools:
  *   - Drag a port handle      → draw a wire (snaps to a compatible port)
  *   - Drag a spider's + handle → new leg; drop on another spider to join them
+ *   - Drag a selected spider's phase bead round its rim → set its phase
+ *     (snaps to π/4; Shift: π/24), read like the complex plane: 0 at screen-right, anticlockwise
  *   - B folds the selected nodes into one box (its definition kept: it means
  *     what is folded into it); U unfolds a folded box back into its nodes
  *   - A diagram generated from a circuit is view-only: select, hover, frame
@@ -22,7 +24,8 @@
  *   - T / the taut button       → pull the wires taut: an animated preview, then Apply (↵) or Cancel (Esc)
  *   - Alt+drag / middle-drag  → pan; wheel → zoom; F → frame the selection (or everything)
  */
-import DiagramNode, { uprightText } from './DiagramNode.js';
+import DiagramNode, { uprightText, phaseColor, screenPolar } from './DiagramNode.js';
+import Phase from '../../core/Phase.js';
 import { onPalette } from '../../core/Palette.js';
 import { ORIENTATIONS, orient, unorient } from '../../core/FlowDirection.js';
 import DiagramWire, { wireCurve, straightCurve, strokeCurve } from './DiagramWire.js';
@@ -45,6 +48,7 @@ const TOUCH_SCALE = typeof matchMedia === 'function' && matchMedia('(pointer: co
 const DRAG_THRESHOLD = 3 * TOUCH_SCALE; // screen px before a press becomes a drag (a fingertip wobbles more)
 const LEG_HANDLE_R = 7;   // screen-px radius of a spider's "+ new leg" handle
 const NODE_CORE = 0.55;   // the inner part of a node always grabs the node, not a port
+const PHASE_BEAD_R = 6;   // screen-px radius of a spider's phase bead
 const PLUG_R = 18;        // screen-px: a dropped node's free port this close to a fitting one is wired to it
 
 /** Draw "Σ" with its indices as a subscript, right-aligned at (x, y) in screen space. */
@@ -689,6 +693,7 @@ export default class DiagramCanvas {
     const o = this.orientation;
     ctx.transform(o.a, o.b, o.c, o.d, 0, 0);
     ctx.__orient = o;
+    ctx.__phaseArcs = this.showPhaseArcs !== false;
     this._drawGrid(ctx, w, h);
     if (this._taut || this._anim) {            // the pull-taut preview (or a slide playing) draws the frame itself
       if (this._anim && this._anim.ride) this._drawRide(ctx); else this._drawTaut(ctx);
@@ -884,6 +889,7 @@ export default class DiagramCanvas {
         ctx.strokeStyle = '#fff'; ctx.lineWidth = px(1.5); ctx.stroke();
       }
     }
+    this._drawPhaseDial(ctx);
     if (!g) {
       for (const h of this._slideHandles()) {
         const hot = this.hover && this.hover.kind === 'slide' && this.hover.nodeId === h.node.id && this.hover.side === h.opt.side;
@@ -902,6 +908,32 @@ export default class DiagramCanvas {
         ctx.beginPath(); ctx.arc(p.x, p.y, px(5.5), 0, Math.PI * 2);
         ctx.fillStyle = '#4fc1ff'; ctx.fill();
       }
+    }
+    ctx.restore();
+  }
+
+  /**
+   * The selected spider's phase dial: a faint circle on the rim and a bead at
+   * its phase, in the phase's color (hollow at phase 0), to drag round.
+   */
+  _drawPhaseDial(ctx) {
+    const node = this._phaseDialNode();
+    const g = this.gesture;
+    if (!node || (g && g.kind !== 'phase')) return;
+    const px = n => this.px(n), R = node.phaseArcRadius(), theta = node.phaseAngle();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(node.x, node.y, R, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(79,193,255,0.35)'; ctx.lineWidth = px(1); ctx.setLineDash([px(2), px(3)]); ctx.stroke();
+    ctx.setLineDash([]);
+    const p = this._phaseBeadPos(node);
+    const hot = (g && g.kind === 'phase') || (this.hover && this.hover.kind === 'phase');
+    ctx.beginPath(); ctx.arc(p.x, p.y, px(hot ? PHASE_BEAD_R + 1 : PHASE_BEAD_R), 0, Math.PI * 2);
+    ctx.fillStyle = theta === null ? Ink.bg : phaseColor(theta); ctx.fill();
+    ctx.strokeStyle = hot ? '#4fc1ff' : Ink.line; ctx.lineWidth = px(1.5); ctx.stroke();
+    if (g && g.kind === 'phase') {          // the phase, beside the bead while it turns
+      const q = screenPolar(this.orientation, node.x, node.y, this._phaseBeadAngle(node), R + px(20));
+      ctx.fillStyle = Ink.line; ctx.font = `${px(12)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      uprightText(ctx, node.label || '0', q.x, q.y);
     }
     ctx.restore();
   }
@@ -1082,8 +1114,57 @@ export default class DiagramCanvas {
 
   /** The + handle sits to the node's right on screen, whatever the orientation. */
   _legHandlePos(node) {
-    const off = unorient(this.orientation, node.radius + this.px(12), 0);
+    // ...unless the phase bead is there: then to its left
+    const bead = this._phaseDialNode() === node ? this._phaseBeadAngle(node) : null;
+    const side = bead !== null && Math.cos(bead) > 0.5 ? -1 : 1;
+    const off = unorient(this.orientation, side * (node.radius + this.px(12)), 0);
     return { x: node.x + off.x, y: node.y + off.y };
+  }
+
+  /**
+   * The spider whose phase dial shows: the one selected spider, when its
+   * phase is a number (a multiple of π; not symbolic, like α, which has no
+   * place on the circle) and the diagram can be edited.
+   */
+  _phaseDialNode() {
+    if (this.readOnly || this.givenStep) return null;
+    const g = this.gesture;
+    if (g && g.kind === 'phase') return g.node;
+    let one = null;
+    for (const n of this.nodes.values()) {
+      if (!n.selected) continue;
+      if (one) return null;
+      one = n;
+    }
+    if (!one || (one.type.key !== 'z-spider' && one.type.key !== 'x-spider')) return null;
+    return Phase.parse(one.label) ? one : null;
+  }
+
+  /** The screen angle of a spider's phase bead: its phase (0 for none). */
+  _phaseBeadAngle(node) { const t = node.phaseAngle(); return t === null ? 0 : t; }
+
+  _phaseBeadPos(node) {
+    return screenPolar(this.orientation, node.x, node.y, this._phaseBeadAngle(node), node.phaseArcRadius());
+  }
+
+  _phaseBeadAt(wx, wy) {
+    const n = this._phaseDialNode();
+    if (!n) return null;
+    const p = this._phaseBeadPos(n), r = this.px((PHASE_BEAD_R + 3) * TOUCH_SCALE);
+    return (wx - p.x) ** 2 + (wy - p.y) ** 2 <= r * r ? n : null;
+  }
+
+  /**
+   * The phase label for the pointer at (wx, wy) round a spider: its screen
+   * angle snapped to π/4 (fine: π/24), in (−π, π]; '' for phase 0.
+   */
+  _phaseLabelAt(node, wx, wy, fine) {
+    const v = orient(this.orientation, wx - node.x, wy - node.y);
+    const den = fine ? 24 : 4;
+    const k = Math.round(Math.atan2(-v.y, v.x) / (Math.PI / den));
+    let p = new Phase(k, den).mod2();
+    if (p.num > p.den) p = new Phase(p.num - 2 * p.den, p.den);
+    return p.isZero() ? '' : p.toString();
   }
 
   _legHandleAt(wx, wy) {
@@ -1671,6 +1752,15 @@ export default class DiagramCanvas {
     if (e.button === 1 || (e.button === 0 && e.altKey)) { this._startPan(e); return; }
     if (e.button !== 0) return;
 
+    // 0. A selected spider's phase bead → turn its phase
+    const beadNode = this._phaseBeadAt(x, y);
+    if (beadNode) {
+      this.gesture = { kind: 'phase', node: beadNode, from: beadNode.label, sx, sy, moved: false, snapshot: this.doc._snapshot() };
+      this.canvas.style.cursor = 'grabbing';
+      this.draw();
+      return;
+    }
+
     // 1. Port handle → start (or pick up) a wire
     const port = this.readOnly ? null : this._portAt(x, y);
     if (port) {
@@ -1752,6 +1842,13 @@ export default class DiagramCanvas {
         if (!this.hover || this.hover.kind !== 'slide' || this.hover.side !== hv.side) { this.hover = hv; this.draw(); }
         return;
       }
+      const bead = this._phaseBeadAt(x, y);
+      if (bead) {
+        this.canvas.style.cursor = 'grab';
+        this.canvas.title = 'Drag round the spider to set its phase: 0 at the right, anticlockwise, like the complex plane (snaps to π/4; Shift: π/24)';
+        if (!this.hover || this.hover.kind !== 'phase') { this.hover = { kind: 'phase', nodeId: bead.id }; this.draw(); }
+        return;
+      }
       this.canvas.title = '';
       const legNode = port ? null : this._legHandleAt(x, y);
       const node = port || legNode ? null : this._nodeAt(x, y);
@@ -1765,6 +1862,13 @@ export default class DiagramCanvas {
       const key = h => h ? `${h.kind}:${h.nodeId}:${h.dir}:${h.port}` : '';
       if (key(hover) !== key(this.hover)) { this.hover = hover; this.draw(); }
       this._emitHover(hover && hover.nodeId ? this.nodes.get(hover.nodeId) : null);
+      return;
+    }
+    if (g.kind === 'phase') {
+      if (!g.moved && Math.hypot(sx - g.sx, sy - g.sy) < DRAG_THRESHOLD) return;
+      g.moved = true;
+      const label = this._phaseLabelAt(g.node, x, y, e.shiftKey);
+      if (label !== g.node.label) { g.node.label = label; this.draw(); }
       return;
     }
     if (g.kind === 'move') {
@@ -1792,7 +1896,14 @@ export default class DiagramCanvas {
     const g = this.gesture;
     if (!g) return;
     this.gesture = null;
-    if (g.kind === 'move') {
+    if (g.kind === 'phase') {
+      this.canvas.style.cursor = 'grab';
+      if (g.node.label !== g.from) {          // the whole turn is one undo step
+        this.doc.pushUndo(g.snapshot);
+        this._commit();
+        this._selectionChanged();
+      }
+    } else if (g.kind === 'move') {
       if (g.moved && g.splice && this.wires.includes(g.splice) && !e.altKey) {
         const node = [...g.origins.keys()][0];
         this.doc.pushUndo(g.snapshot);

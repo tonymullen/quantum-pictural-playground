@@ -101,6 +101,7 @@ export default class DiagramEditor {
       this._refreshOrderLabels();
     }
     if (st.structure) { this.canvas.showStructure = true; this.structureBox.checked = true; }
+    if (st.phaseArcs === false) { this.canvas.showPhaseArcs = false; this.phaseArcsBox.checked = false; }
     if (st.view) {
       if (st.view.fitted) this.canvas._fitted = true;      // fits as soon as it has a size
       else Object.assign(this.canvas, { panX: st.view.panX, panY: st.view.panY, zoom: st.view.zoom });
@@ -222,7 +223,19 @@ export default class DiagramEditor {
     this.docBarEl.appendChild(structLab);
     this._structLabEl = structLab;
 
-    this._exportBtnEl = exportButton(() => diagramSource(this.canvas.doc, this.canvas.orientation, this),
+    // Phase arcs: each spider's (numeric) phase as a colored arc round its rim (a view option)
+    const arcLab = document.createElement('label');
+    arcLab.className = 'diagram-bar-field';
+    arcLab.title = 'Show each spider\'s phase as a colored arc round its rim: from the right, anticlockwise, like the complex plane, in the Amplitude Viewer\'s colors (phase 0 and symbolic phases have none). Select a spider to drag its phase round';
+    this.phaseArcsBox = document.createElement('input');
+    this.phaseArcsBox.type = 'checkbox';
+    this.phaseArcsBox.checked = true;
+    this.phaseArcsBox.addEventListener('change', () => { this.canvas.showPhaseArcs = this.phaseArcsBox.checked; this.canvas.draw(); });
+    arcLab.append(this.phaseArcsBox, '◔');
+    this.docBarEl.appendChild(arcLab);
+    this._arcLabEl = arcLab;
+
+    this._exportBtnEl = exportButton(() => diagramSource(this.canvas.doc, this.canvas.orientation, this, { phaseArcs: this.canvas.showPhaseArcs !== false }),
       { title: 'Export this diagram — PNG, JPEG, PDF or TikZ (opens Export Options)' });
     this.docBarEl.appendChild(this._exportBtnEl);
 
@@ -244,7 +257,7 @@ export default class DiagramEditor {
   /** Panel state for workbooks. */
   getState() {
     const c = this.canvas;
-    return { docId: this._sum ? this._sum.id : this.currentDocId, orientation: c.orientation.id, structure: !!c.showStructure,
+    return { docId: this._sum ? this._sum.id : this.currentDocId, orientation: c.orientation.id, structure: !!c.showStructure, ...(c.showPhaseArcs === false ? { phaseArcs: false } : {}),
       view: { panX: c.panX, panY: c.panY, zoom: c.zoom, fitted: !!c._fitted } };
   }
 
@@ -814,7 +827,7 @@ export default class DiagramEditor {
 
   /** The bar's fields that belong to a diagram (hidden while a mix is shown). */
   _diagramOnlyFields() {
-    return [this._sumLabEl, this._structLabEl, this._exportBtnEl, this.orderSelectEl && this.orderSelectEl.parentElement].filter(Boolean);
+    return [this._sumLabEl, this._structLabEl, this._arcLabEl, this._exportBtnEl, this.orderSelectEl && this.orderSelectEl.parentElement].filter(Boolean);
   }
 
   /** Back to the canvas. */
