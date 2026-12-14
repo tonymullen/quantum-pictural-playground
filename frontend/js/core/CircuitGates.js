@@ -35,8 +35,10 @@ const diag = z => Tensor.fromRows([[C.ONE, C.ZERO], [C.ZERO, z]]);
  *   zx     — ZX translation: { spider: 'z'|'x', phase } | { h: true } | { y: true }
  *   param  — true if the gate takes a phase parameter (a Phase.parse string);
  *            'angle' if it takes a rotation angle: a multiple of π, a decimal
- *            number of radians, or a symbol (cellAngle)
+ *            number of radians, or a symbol (cellAngle);
+ *            'name' for the named box, whose param is its name (boxName)
  *   zx: { box: true } — drawn as one box with the gate's matrix (no spider form)
+ *   zx: { named: true } — drawn as PQP's box with that name (no matrix: a symbol)
  */
 export const GATES = {
   H:   { id: 'H',   label: 'H',  latex: () => 'H',              zx: { h: true },                     matrix: () => K.H },
@@ -65,7 +67,52 @@ export const GATES = {
          zx: { box: true },
          matrix: a => a === null ? null
            : Tensor.fromRows([[[Math.cos(a / 2), 0], [-Math.sin(a / 2), 0]], [[Math.sin(a / 2), 0], [Math.cos(a / 2), 0]]]) },
+  // A named box: a one-qubit gate known only by its name, like PQP's box f. Its param is the name, with
+  // † (adjoint), ᵀ (transpose) or * (conjugate) after it for the same box turned (boxName). It has no
+  // matrix, so a circuit with one is checked by giving the name random values, as a diagram's box is.
+  BOX: { id: 'BOX', label: 'U', param: 'name',
+         latex: name => boxName(name).latex,
+         zx: { named: true },
+         matrix: () => null },
 };
+
+/** The name a named box starts with. */
+export const BOX_NAME = 'U';
+
+/**
+ * A named box's name read: the symbol, and how it is turned (PQP's f†, fᵀ, f*
+ * are f reflected: flip.v the adjoint, flip.h the conjugate, both the transpose).
+ * @returns {{ name: string, flip: {v: boolean, h: boolean}, latex: string, text: string }}
+ */
+export function boxName(param) {
+  let s = String(param ?? '').trim().replace(/\u0304/g, '*');      // f̄ (a combining bar) is the conjugate
+  let v = false, h = false;
+  const SUFFIX = [['†', 'v'], ['^\\dagger', 'v'], ['^{\\dagger}', 'v'], ['ᵀ', 'vh'], ['^T', 'vh'], ['^{T}', 'vh'], ['*', 'h'], ['^*', 'h'], ['^{*}', 'h']];
+  for (let more = true; more;) {
+    more = false;
+    for (const [suf, how] of SUFFIX) {
+      if (s.length > suf.length && s.endsWith(suf)) {
+        if (how.includes('v')) v = !v;
+        if (how.includes('h')) h = !h;
+        s = s.slice(0, -suf.length).trim(); more = true; break;
+      }
+    }
+  }
+  const name = s || BOX_NAME;
+  const base = name.replace(/α/g, '\\alpha ').replace(/β/g, '\\beta ').replace(/γ/g, '\\gamma ').replace(/θ/g, '\\theta ')
+    .replace(/φ/g, '\\phi ').replace(/ψ/g, '\\psi ').trim();
+  const latex = v && h ? `${base}^T` : v ? `${base}^\\dagger` : h ? `${base}^*` : base;
+  const text = v && h ? `${name}ᵀ` : v ? `${name}†` : h ? `${name}*` : name;
+  return { name, flip: { v, h }, latex, text };
+}
+
+/** What a gate cell says on its face: its label, with its phase, angle or name. */
+export function gateText(cell) {
+  const g = GATES[cell.gate];
+  if (!g) return cell.gate;
+  if (g.param === 'name') return boxName(cell.param).text;
+  return g.param ? g.label.replace('θ', cell.param || 'θ') : g.label;
+}
 
 /** Non-gate cells. */
 export const CONTROL = 'ctrl', ANTI_CONTROL = 'actrl', SWAP = 'swap', MEASURE = 'measure';
@@ -116,6 +163,7 @@ export function cellAngle(cell) {
 export function cellMatrix(cell) {
   const g = GATES[cell.gate];
   if (!g) return null;
+  if (g.param === 'name') return null;              // a named box is a symbol
   if (g.param === 'angle') return g.matrix(cellAngle(cell));
   return g.param ? g.matrix(cellPhase(cell)) : g.matrix();
 }

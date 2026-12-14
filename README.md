@@ -82,6 +82,8 @@ A live demo (front end only, no login) can be found
 - **Groups** — collapse a run of steps (a Grover diffusion, an oracle) into one labeled box to save space; expand it to edit it; put a control beside it to make it a controlled operation
 - **Copy and paste** gates (⌘C / ⌘X / ⌘V), within a circuit or into another
 - **Select gates, see their matrix** — click a gate, Shift-click more, or drag a box over several: the Numbers Editor shows the matrix of just those gates, on the qubits they touch
+- **Named boxes** — **U** on the palette is a one-qubit gate known only by its name, like PQP's box f: name it in the inspector (U, f, ψ …), and U†, Uᵀ and U* are the same box turned. It has no matrix, so the circuit is checked with random values for it, as a diagram's box is; its diagram draws it as PQP's box
+- **Circuits from diagrams** — **⇢▤** in the Diagram Editor reads the diagram as a circuit and opens it in a Circuit Editor, read again whenever the diagram changes (**Copy to edit** makes one to keep). Time runs up the drawing, and you choose how to read it: **As drawn** (a cup is a Bell pair made from |00⟩ with H and a CNOT; a cap is CNOT and H, post-selected on ⟨00|; spiders copy and merge with CNOTs onto fresh qubits; boxes are named boxes), **Pulled taut** (the wires straightened first, so a snake is a plain wire and a box round a bend is fᵀ), or **Measure and correct** (each cap a Bell measurement whose outcome is undone by Pauli gates controlled by it, when the gates between can carry them: a snake becomes teleportation). A line above the circuit says how it equals the diagram (diagram = 2 × circuit for a snake drawn as it is) and how likely its post-selections are (1/4, whatever the input). Hovering a step shows the pieces of the diagram it comes from, and the other way round. Diagrams of thin wires with one-wire boxes are read; the doubled picture, Σ sums and boxes on several wires are not yet
 - **Rotations of any angle** — **Ry(θ)** rotates about the Y axis by an angle set in the inspector: a multiple of π, a number of radians, or a symbol. It is real, so controlled it brings no phase: onto an environment in |0⟩ that is discarded, it gives a channel of chosen strength, such as amplitude damping with γ = sin²(θ/2)
 - **Readout** — past each output picker, the chance of measuring 1 on that wire, as a bar and a percentage; hover for P(0) and P(1), the qubit's Bloch vector, and whether it is a pure state of its own or entangled (or measured). It reads the state the circuit makes from its inputs, so it needs every input set (an open input makes the circuit a map: then a dash). The **Readout** switch in the doc bar turns it off
 - **Registers** — click a qubit label, shift-click another, and **▭ Register** puts a labeled box round those wires. A register is read out as one number: the probability of each of its values, as a histogram (in the circuit's ⊗ order: top wire first, or last in Qiskit's). Click its name to rename it; 🗑 removes the register, not the wires
@@ -330,6 +332,7 @@ js/
 │   ├── Phase.js                      # Rational π-multiple phases
 │   ├── IR.js                         # Internal representation: typed open graph
 │   ├── DiagramToIR.js                # Diagram → IR adapter + well-formedness checks
+│   ├── DiagramToCircuit.js           # Read a diagram as a circuit: as drawn, pulled taut, measured and corrected
 │   ├── ContractIR.js                 # Tensor network contraction
 │   ├── Interpret.js                  # Generator → tensor (spiders, cups, caps, etc.)
 │   ├── KnownGates.js                 # Recognition library (CNOT, H, Bell, etc.)
@@ -374,7 +377,8 @@ js/
 │   │   ├── CircuitEditor.js          # Drag-and-drop circuit editor (no tool modes)
 │   │   ├── CircuitDocument.js        # Circuit model (Quirk-style columns) + undo/redo
 │   │   ├── IRToDiagram.js            # Lay out a circuit's IR as a PQP diagram
-│   │   └── CircuitDiagramLink.js     # Keep a generated diagram in sync with a circuit
+│   │   ├── CircuitDiagramLink.js     # Keep a generated diagram in sync with a circuit
+│   │   └── DiagramCircuitLink.js     # Keep a circuit that reads a diagram in step with it
 │   ├── StabiliserView/
 │   │   └── StabiliserView.js         # A Clifford circuit's tableau, or a stabilizer state's generators (PQS)
 │   ├── PatternEditor/
