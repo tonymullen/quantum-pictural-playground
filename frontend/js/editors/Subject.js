@@ -32,8 +32,13 @@ export function subjectOf(doc, selection, { gates = true } = {}) {
   const fragmentIR = ids => {
     const d = new DiagramDocument('selection');
     d.tensorOrder = doc.tensorOrder;
-    pasteFragment(d, copyFragment(doc, ids), 0, 0);
-    return d.toIR();
+    const frag = copyFragment(doc, ids);
+    const added = pasteFragment(d, frag, 0, 0);
+    const ir = d.toIR();
+    // the copy's nodes have fresh ids: point the graph back at the diagram's own (hover-linking)
+    const original = new Map(added.map((n, i) => [n.id, frag.nodes[i].id]));
+    for (const n of ir.nodes.values()) if (n.provenance && original.has(n.provenance.elementId)) n.provenance = { ...n.provenance, elementId: original.get(n.provenance.elementId) };
+    return ir;
   };
   if (doc.kind === 'sum') return sumSubject(doc);
   if (doc.kind === 'diagram' && selection) {

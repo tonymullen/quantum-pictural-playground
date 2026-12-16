@@ -280,6 +280,7 @@ const RAW = [
   ['numbers', 'numbers-eigenvalues', 'Eigenvalues / singular values', ''],
   ['numbers', 'numbers-schmidt', 'Schmidt coefficients', 'Entanglement across each cut'],
   ['numbers', 'numbers-bloch', 'Bloch ball', '3D, turnable; color and circle by |r|'],
+  ['numbers', 'numbers-tensor', 'As a tensor', 'The numbers as an array, one axis per leg (each of length 2), or flattened to the vector/matrix; each leg in its color, and hovering an entry shows its index on each leg of the diagram (PQS ch. 2)'],
   ['numbers', 'numbers-process', 'Process: doubled matrix, causality', 'A quantum process’s doubled matrix and causal / not causal badge'],
   ['boolean', 'boolean-view', 'Boolean View', 'A classical circuit (X with controls, swaps, diagonal phases) as PQS reads it'],
   ['boolean', 'boolean-parity', 'Parity matrix', 'A CNOT (affine) circuit’s parity matrix over 𝔽₂, f(x) = A x ⊕ b (PQS §4.1)'],

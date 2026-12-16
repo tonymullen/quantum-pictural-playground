@@ -5,6 +5,7 @@
 import DiagramDocument from '../js/editors/DiagramEditor/DiagramDocument.js';
 import DiagramNode, { NODE_TYPES as NT, phaseColor, screenPolar } from '../js/editors/DiagramEditor/DiagramNode.js';
 import DiagramCanvas from '../js/editors/DiagramEditor/DiagramCanvas.js';
+import { legsOf, entryAt, rowCol } from '../js/editors/NumbersView/TensorArray.js';
 import { ORIENTATIONS } from '../js/core/FlowDirection.js';
 import DiagramWire from '../js/editors/DiagramEditor/DiagramWire.js';
 import diagramToDirac from '../js/core/DiagramToDirac.js';
@@ -5421,6 +5422,28 @@ log('\n=== DC: Reading a diagram as a circuit ===');
   const copy = copyReading(back);
   assert(!copy.fromDiagram && copy.nQubits === back.nQubits, 'Copy to edit: an ordinary circuit');
   DocumentStore.clear();
+}
+
+{
+  log('\nTA: A box as a tensor, an axis per leg');
+  const d = new DiagramDocument('t');
+  const c = addN(d, NT.Z_SPIDER, 100, 200, { inputs: 1, outputs: 2 }), t = addN(d, NT.X_SPIDER, 160, 200, { inputs: 2, outputs: 1 });
+  w(d, c, 1, t, 0);
+  const sj = subjectOf(d, { nodeIds: [c.id, t.id] });
+  const legs = legsOf(sj.ir);
+  assert(legs.map(l => l.name).join(',') === 'out 1,out 2,in 1,in 2' && new Set(legs.map(l => l.color)).size === 4,
+    'CNOT has four legs, outputs then inputs left to right, each in its own color');
+  assert(legs[0].port && legs[0].port.nodeId === c.id && legs[0].port.dir === 'out' && legs[1].port.nodeId === t.id && legs[2].port.nodeId === c.id && legs[3].port.nodeId === t.id && legs[3].port.port === 1,
+    'Each leg knows its port in the diagram, even for a selection (worked out on a copy)');
+  const { tensor: T } = evaluateDiagram(sj.ir);
+  const all = [0, 1].flatMap(a => [0, 1].flatMap(b => [0, 1].flatMap(x => [0, 1].map(y => [a, b, x, y]))));
+  assert(all.every(idx => { const { row, col } = rowCol(2, 2, idx); return row === 2 * idx[0] + idx[1] && col === 2 * idx[2] + idx[3] && entryAt(T, 2, 2, idx) === T.get(row, col); }),
+    'An entry’s multi-index: the output legs’ digits are its row, the input legs’ its column (first leg first)');
+  assert(all.filter(idx => Math.abs(entryAt(T, 2, 2, idx)[0]) > 1e-9).map(i => i.join('')).sort().join() === '0000,0101,1011,1110',
+    'CNOT’s nonzero entries sit where the output digits are (control, target ⊕ control) of the input digits');
+  const ket = addN(d, NT.X_SPIDER, 300, 200, { inputs: 0, outputs: 1 });
+  const kl = legsOf(subjectOf(d, { nodeIds: [ket.id] }).ir);
+  assert(kl.length === 1 && kl[0].dir === 'out', 'A ket: one leg (0 in, 1 out), so an array with one axis, of length 2');
 }
 
 // === Summary ===
