@@ -7,6 +7,7 @@
  */
 import DiagramNode, { NODE_TYPES } from '../DiagramEditor/DiagramNode.js';
 import DiagramWire from '../DiagramEditor/DiagramWire.js';
+import { latexToUnicode } from '../../core/LatexSymbols.js';
 
 const X0 = 120, DX = 110, Y0 = 520, DT = 80;
 const TYPE_BY_KEY = Object.fromEntries(Object.values(NODE_TYPES).map(t => [t.key, t]));
@@ -53,9 +54,9 @@ function circuitStep(t, ir) {
 
 function _label(n) {
   if (n.kind === 'z-spider' || n.kind === 'x-spider') {
-    if (n.phaseSymbolic) return n.label;
+    if (n.phaseSymbolic) return latexToUnicode(n.label);   // a gate's parameter may be LaTeX (\\alpha); the diagram shows Unicode
     return n.phase && !n.phase.isZero() ? n.phase.toString() : '';
   }
   if (n.kind === 'hadamard' || n.kind === 'identity') return '';
-  return n.label || '';
+  return latexToUnicode(n.label || '');
 }

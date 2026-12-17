@@ -1,0 +1,1325 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "3.2 Spider fusion: the GHZ circuit",
+ "description": "PQS Example 3.2.1: the circuit H, then two CNOTs, from |000⟩ makes the GHZ state. Its diagram simplifies to a single Z spider with three outputs in a few steps: a color change turns the X spider |0⟩ and the H into a Z spider (cc), spiders of the same color fuse (sp), and a phase-free X spider on one wire is removed (id). The 1/√2 makes it normalized.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "GHZ circuit",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "GHZ circuit · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-5",
+      "fromPort": 1,
+      "toNodeId": "node-6",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-7",
+      "fromPort": 1,
+      "toNodeId": "node-8",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-10",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-11",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-12",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-13",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-14",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-15",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-16",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-18",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-10",
+      "fromPort": 0,
+      "toNodeId": "node-13",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-9",
+      "fromNodeId": "node-13",
+      "fromPort": 0,
+      "toNodeId": "node-14",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-10",
+      "fromNodeId": "node-11",
+      "fromPort": 0,
+      "toNodeId": "node-15",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-11",
+      "fromNodeId": "node-14",
+      "fromPort": 1,
+      "toNodeId": "node-15",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-12",
+      "fromNodeId": "node-15",
+      "fromPort": 0,
+      "toNodeId": "node-16",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-13",
+      "fromNodeId": "node-12",
+      "fromPort": 0,
+      "toNodeId": "node-17",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-14",
+      "fromNodeId": "node-16",
+      "fromPort": 1,
+      "toNodeId": "node-17",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-19",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-20",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-21",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-22",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-23",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-24",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-25",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-26",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-15",
+      "fromNodeId": "node-19",
+      "fromPort": 0,
+      "toNodeId": "node-22",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-16",
+      "fromNodeId": "node-21",
+      "fromPort": 1,
+      "toNodeId": "node-22",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-17",
+      "fromNodeId": "node-22",
+      "fromPort": 0,
+      "toNodeId": "node-23",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-18",
+      "fromNodeId": "node-20",
+      "fromPort": 0,
+      "toNodeId": "node-24",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-19",
+      "fromNodeId": "node-23",
+      "fromPort": 1,
+      "toNodeId": "node-24",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-20",
+      "fromNodeId": "node-26",
+      "fromPort": 0,
+      "toNodeId": "node-21",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-4",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-27",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-28",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-29",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-30",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-31",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-32",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-33",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-21",
+      "fromNodeId": "node-27",
+      "fromPort": 0,
+      "toNodeId": "node-29",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-22",
+      "fromNodeId": "node-29",
+      "fromPort": 0,
+      "toNodeId": "node-30",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-23",
+      "fromNodeId": "node-28",
+      "fromPort": 0,
+      "toNodeId": "node-31",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-24",
+      "fromNodeId": "node-30",
+      "fromPort": 1,
+      "toNodeId": "node-31",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-25",
+      "fromNodeId": "node-33",
+      "fromPort": 0,
+      "toNodeId": "node-29",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-5",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-34",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-35",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-36",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-37",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-38",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-39",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-26",
+      "fromNodeId": "node-34",
+      "fromPort": 0,
+      "toNodeId": "node-36",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-27",
+      "fromNodeId": "node-35",
+      "fromPort": 1,
+      "toNodeId": "node-36",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-28",
+      "fromNodeId": "node-39",
+      "fromPort": 0,
+      "toNodeId": "node-35",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-29",
+      "fromNodeId": "node-38",
+      "fromPort": 0,
+      "toNodeId": "node-39",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-6",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-40",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-41",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-42",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-43",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-44",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-30",
+      "fromNodeId": "node-40",
+      "fromPort": 0,
+      "toNodeId": "node-42",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-31",
+      "fromNodeId": "node-41",
+      "fromPort": 1,
+      "toNodeId": "node-42",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-32",
+      "fromNodeId": "node-44",
+      "fromPort": 0,
+      "toNodeId": "node-41",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-7",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-45",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-46",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-47",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-48",
+      "typeKey": "z-spider",
+      "x": 175,
+      "y": 360,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-33",
+      "fromNodeId": "node-45",
+      "fromPort": 0,
+      "toNodeId": "node-46",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-34",
+      "fromNodeId": "node-48",
+      "fromPort": 0,
+      "toNodeId": "node-46",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-8",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-49",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-50",
+      "typeKey": "z-spider",
+      "x": 175,
+      "y": 360,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-51",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-35",
+      "fromNodeId": "node-50",
+      "fromPort": 0,
+      "toNodeId": "node-51",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-9",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-52",
+      "typeKey": "scalar",
+      "x": 450,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-53",
+      "typeKey": "z-spider",
+      "x": 175,
+      "y": 360,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-54",
+      "typeKey": "identity",
+      "x": 340,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-36",
+      "fromNodeId": "node-53",
+      "fromPort": 0,
+      "toNodeId": "node-54",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-1",
+   "data": {
+    "name": "Example 3.2.1: the GHZ circuit",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-2",
+      "relation": "≈",
+      "note": "",
+      "source": {
+       "id": "doc-1",
+       "name": "GHZ circuit · diagram"
+      }
+     },
+     {
+      "diagram": "doc-3",
+      "relation": "=",
+      "note": "color change (cc): X spider and H make a Z spider",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "colour",
+        "sel": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-4",
+      "relation": "=",
+      "note": "fuse spiders (sp)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         7,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-5",
+      "relation": "=",
+      "note": "fuse spiders (sp)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         0,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-6",
+      "relation": "=",
+      "note": "remove identity (id)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "identity",
+        "sel": [
+         5
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-7",
+      "relation": "=",
+      "note": "fuse spiders (sp)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         1,
+         4
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-8",
+      "relation": "=",
+      "note": "fuse spiders (sp)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         0,
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-9",
+      "relation": "=",
+      "note": "remove identity (id)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "identity",
+        "sel": [
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.62,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.35,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-1",
+       "selected": 0
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Rule Reference",
+    "state": {
+     "q": "pqs"
+    }
+   }
+  ]
+ }
+}

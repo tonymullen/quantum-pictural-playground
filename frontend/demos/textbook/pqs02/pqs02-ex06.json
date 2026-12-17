@@ -1,0 +1,316 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.6 Yanking a snake",
+ "description": "Pull a snake taut, then prove that a snake with a twist in its cup is a plain wire, using both equations of PQS (2.10).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "A snake",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 330,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "cup",
+      "x": 220,
+      "y": 300,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "cap",
+      "x": 150,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 260,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-2",
+      "fromPort": 1,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "A twisted snake is a wire step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-5",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 380,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "cup",
+      "x": 230,
+      "y": 380,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "swap",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "cap",
+      "x": 160,
+      "y": 160,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "identity",
+      "x": 290,
+      "y": 140,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-6",
+      "fromPort": 1,
+      "toNodeId": "node-7",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-7",
+      "fromPort": 1,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "A twisted snake is a wire step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-10",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 240,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-1",
+   "data": {
+    "name": "A twisted snake is a wire",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-2",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-3",
+      "relation": "=",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 1,
+     "relation": "="
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-1",
+       "selected": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex06",
+  "chapter": "2",
+  "number": "2.6",
+  "title": "Yanking a snake",
+  "level": 1,
+  "statement": "The cup and the cap satisfy the two equations of PQS (2.10): a snake, a cap after a cup, is a plain wire (yanking), and a swap after a cup is the cup (the cup is symmetric).\n\n- (a) In the diagram **A snake**, click the canvas and press **T** (Pull taut). The preview straightens the snake into a wire; **Enter** keeps it, **Esc** cancels.\n- (b) The proof **A twisted snake is a wire** starts from a snake with a swap on its cup and ends with a plain wire. Fill in one step between them, so that each step uses one of the equations of (2.10), and name the equation in each step’s **rule…** box.",
+  "done": "The Exercise Area shows ✓ Solved.",
+  "book": "textbook/pqs02.html#ex-2-6",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "A twisted snake is a wire",
+    "label": "(b) The proof is solved, naming each equation"
+   }
+  ],
+  "ungraded": [
+   "(a) pulling the snake taut"
+  ]
+ }
+}

@@ -13,8 +13,12 @@ import CircuitDocument, { CELL_IDS } from '../js/editors/CircuitEditor/CircuitDo
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import Tensor from '../js/core/Tensor.js';
+import { latexToUnicode } from '../js/core/LatexSymbols.js';
 import { pullTautChecked } from '../js/editors/DiagramEditor/PullTaut.js';
-import { rulesFor, applyRewrite } from '../js/editors/DiagramEditor/Rewrites.js';
+import { rulesFor, applyRewrite, setProofLookup } from '../js/editors/DiagramEditor/Rewrites.js';
+
+// Rewrites in a proof step look up its proof (its assumptions, its “for all” outcome variables), as the Proof Editor arranges in the app
+setProofLookup(id => DocumentStore.get(id));
 
 /* ---------------- Helpers ---------------- */
 
@@ -22,7 +26,7 @@ export const add = (doc, type, x, y, { i, o, label, tensor } = {}) => {
   const n = new DiagramNode(type, x, y);
   if (i !== undefined) n.inputs = i;
   if (o !== undefined) n.outputs = o;
-  if (label !== undefined) n.label = label;
+  if (label !== undefined) n.label = latexToUnicode(label);   // stored as Unicode, as the inspector stores it
   if (tensor) n.tensor = tensor;
   doc.nodes.set(n.id, n);
   return n;

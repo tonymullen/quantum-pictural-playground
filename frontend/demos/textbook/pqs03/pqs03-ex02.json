@@ -1,0 +1,175 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "3.2 Numbers from spiders",
+ "description": "Make the numbers −1 and ½ out of spiders alone (PQS Exercise 3.5 (a) and (c)).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 3,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Minus one",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "One half",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "1/√2: three wires",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 330,
+      "label": "",
+      "inputs": 0,
+      "outputs": 3,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 3,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-1",
+      "fromPort": 1,
+      "toNodeId": "node-2",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-1",
+      "fromPort": 2,
+      "toNodeId": "node-2",
+      "toPort": 2,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs03-ex02",
+  "chapter": "3",
+  "number": "3.2",
+  "title": "Numbers from spiders",
+  "level": 1,
+  "statement": "A ZX-diagram with no inputs and no outputs is a number, and putting two side by side multiplies them (PQS §3.1.4). PQS (3.26) lists a few: a single Z spider with no legs and phase α is $1 + e^{i\\alpha}$; a Z spider with phase α joined by one wire to an X spider with phase π is $\\sqrt{2}e^{i\\alpha}$; a Z and an X spider joined by three wires are $1/\\sqrt{2}$.\n\n- (a) In the diagram **Minus one**, make the number −1 from spiders only (no number pieces, boxes, states or effects).\n- (b) In **One half**, make ½ the same way.\n\nCheck your numbers in the Numbers Editor. *Adapted from PQS Exercise 3.5.*",
+  "done": "Both diagrams are the numbers asked for, made of spiders only.",
+  "book": "textbook/pqs03.html#ex-3-2",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Minus one",
+    "equals": "-1",
+    "nodes": {
+     "scalar": [],
+     "morphism": [],
+     "state": [],
+     "effect": []
+    },
+    "label": "(a) “Minus one” is −1, made of spiders only"
+   },
+   {
+    "kind": "diagram",
+    "doc": "One half",
+    "equals": "\\frac{1}{2}",
+    "nodes": {
+     "scalar": [],
+     "morphism": [],
+     "state": [],
+     "effect": []
+    },
+    "label": "(b) “One half” is ½, made of spiders only"
+   }
+  ],
+  "ungraded": []
+ }
+}

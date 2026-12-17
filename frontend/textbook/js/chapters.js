@@ -3,7 +3,8 @@
  *   Part I   follows Picturing Quantum Processes (B. Coecke and A. Kissinger):
  *            each chapter the PQP chapter with the same number
  *   Part II  follows Picturing Quantum Software (A. Kissinger and J. van de
- *            Wetering), each chapter the PQS chapter with the same number (from Chapter 4)
+ *            Wetering), each chapter the PQS chapter with the same number (from Chapter 2;
+ *            PQS Chapter 1 is its introduction)
  * A chapter without a page is not written yet; it is listed, grayed out.
  */
 export const PARTS = { 1: 'Part I · Picturing Quantum Processes', 2: 'Part II · Picturing Quantum Software' };
@@ -20,6 +21,8 @@ export const CHAPTERS = [
   { n: 11, title: 'Quantum foundations', page: 'ch11.html' },
   { n: 12, title: 'Quantum computation', page: 'ch12.html' },
   { n: 13, title: 'Quantum resources', page: 'ch13.html' },
+  { n: 2, part: 2, title: 'The quantum circuit model', page: 'pqs02.html' },
+  { n: 3, part: 2, title: 'The ZX-calculus', page: 'pqs03.html' },
   { n: 4, part: 2, title: 'CNOT circuits and parity matrices', page: 'pqs04.html' },
   { n: 5, part: 2, title: 'Clifford circuits and diagrams', page: 'pqs05.html' },
   { n: 6, part: 2, title: 'Stabilizer theory', page: 'pqs06.html' },

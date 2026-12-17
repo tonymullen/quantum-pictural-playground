@@ -1,0 +1,1439 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "3.8 Teleportation",
+ "description": "PQS §3.3.2. The diagram is a snake: Alice’s input goes into a cap, a cup is the Bell pair, and its other leg is Bob’s. The Circuit Editor reads it as a circuit (⇢▤). Choose the reading at the top of the Circuit Editor: “As drawn”, the cap is a Bell measurement post-selected on one outcome, which comes up a quarter of the time; “Pulled taut”, the snake is a wire and there is nothing to do; “Measure and correct”, the cap’s two qubits are measured and Bob corrects with X and Z gates controlled by the outcomes, so it works every time: teleportation. The proof is PQS’s, with the outcomes a and b as phases: every step is checked for all four values.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 1,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Teleportation: a snake · circuit",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "discard",
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ],
+     [
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      null,
+      {
+       "gate": "Z"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [],
+    "fromDiagram": "doc-1",
+    "reading": "correct"
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Teleportation: a snake",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "cap",
+      "x": 130,
+      "y": 140,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "cup",
+      "x": 190,
+      "y": 320,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-1",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "cup",
+      "x": 250,
+      "y": 470,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": [
+       -50,
+       50
+      ]
+     },
+     {
+      "id": "node-5",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 330,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 300,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 230,
+      "label": "bπ",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 230,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "z-spider",
+      "x": 300,
+      "y": 380,
+      "label": "bπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-11",
+      "typeKey": "x-spider",
+      "x": 300,
+      "y": 300,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-12",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-4",
+      "fromPort": 1,
+      "toNodeId": "node-10",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-5",
+      "fromPort": 1,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-9",
+      "fromNodeId": "node-10",
+      "fromPort": 0,
+      "toNodeId": "node-11",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-10",
+      "fromNodeId": "node-11",
+      "fromPort": 0,
+      "toNodeId": "node-12",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-13",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-14",
+      "typeKey": "cup",
+      "x": 250,
+      "y": 470,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": [
+       -50,
+       50
+      ]
+     },
+     {
+      "id": "node-15",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-16",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 330,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 230,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-18",
+      "typeKey": "z-spider",
+      "x": 300,
+      "y": 380,
+      "label": "bπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-19",
+      "typeKey": "x-spider",
+      "x": 300,
+      "y": 300,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-20",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-21",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 230,
+      "label": "bπ",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-11",
+      "fromNodeId": "node-14",
+      "fromPort": 0,
+      "toNodeId": "node-15",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-12",
+      "fromNodeId": "node-14",
+      "fromPort": 1,
+      "toNodeId": "node-18",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-13",
+      "fromNodeId": "node-13",
+      "fromPort": 0,
+      "toNodeId": "node-16",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-14",
+      "fromNodeId": "node-15",
+      "fromPort": 0,
+      "toNodeId": "node-16",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-15",
+      "fromNodeId": "node-16",
+      "fromPort": 0,
+      "toNodeId": "node-17",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-16",
+      "fromNodeId": "node-18",
+      "fromPort": 0,
+      "toNodeId": "node-19",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-17",
+      "fromNodeId": "node-19",
+      "fromPort": 0,
+      "toNodeId": "node-20",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-18",
+      "fromNodeId": "node-15",
+      "fromPort": 1,
+      "toNodeId": "node-21",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-4",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-22",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-23",
+      "typeKey": "cup",
+      "x": 250,
+      "y": 470,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": [
+       -50,
+       50
+      ]
+     },
+     {
+      "id": "node-24",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 330,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-25",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 230,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-26",
+      "typeKey": "z-spider",
+      "x": 300,
+      "y": 380,
+      "label": "bπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-27",
+      "typeKey": "x-spider",
+      "x": 300,
+      "y": 300,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-28",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-29",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 315,
+      "label": "bπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-19",
+      "fromNodeId": "node-23",
+      "fromPort": 1,
+      "toNodeId": "node-26",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-20",
+      "fromNodeId": "node-22",
+      "fromPort": 0,
+      "toNodeId": "node-24",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-21",
+      "fromNodeId": "node-24",
+      "fromPort": 0,
+      "toNodeId": "node-25",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-22",
+      "fromNodeId": "node-26",
+      "fromPort": 0,
+      "toNodeId": "node-27",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-23",
+      "fromNodeId": "node-27",
+      "fromPort": 0,
+      "toNodeId": "node-28",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-24",
+      "fromNodeId": "node-23",
+      "fromPort": 0,
+      "toNodeId": "node-29",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-25",
+      "fromNodeId": "node-29",
+      "fromPort": 0,
+      "toNodeId": "node-24",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-5",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-30",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-31",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 330,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-32",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 230,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-33",
+      "typeKey": "x-spider",
+      "x": 300,
+      "y": 300,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-34",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-35",
+      "typeKey": "z-spider",
+      "x": 250,
+      "y": 347.5,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-26",
+      "fromNodeId": "node-30",
+      "fromPort": 0,
+      "toNodeId": "node-31",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-27",
+      "fromNodeId": "node-31",
+      "fromPort": 0,
+      "toNodeId": "node-32",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-28",
+      "fromNodeId": "node-33",
+      "fromPort": 0,
+      "toNodeId": "node-34",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-29",
+      "fromNodeId": "node-35",
+      "fromPort": 0,
+      "toNodeId": "node-33",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-30",
+      "fromNodeId": "node-35",
+      "fromPort": 1,
+      "toNodeId": "node-31",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-6",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-36",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-37",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 330,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-38",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 230,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-39",
+      "typeKey": "x-spider",
+      "x": 300,
+      "y": 300,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-40",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-41",
+      "typeKey": "cup",
+      "x": 202.95090076042112,
+      "y": 347.5,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": [
+       81.0991117005018,
+       -81.09911170050178
+      ]
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-31",
+      "fromNodeId": "node-36",
+      "fromPort": 0,
+      "toNodeId": "node-37",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-32",
+      "fromNodeId": "node-37",
+      "fromPort": 0,
+      "toNodeId": "node-38",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-33",
+      "fromNodeId": "node-39",
+      "fromPort": 0,
+      "toNodeId": "node-40",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-34",
+      "fromNodeId": "node-41",
+      "fromPort": 0,
+      "toNodeId": "node-39",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-35",
+      "fromNodeId": "node-41",
+      "fromPort": 1,
+      "toNodeId": "node-37",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-7",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-42",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-43",
+      "typeKey": "x-spider",
+      "x": 300,
+      "y": 300,
+      "label": "aπ",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-44",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-45",
+      "typeKey": "cup",
+      "x": 206,
+      "y": 347.5,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": [
+       94,
+       -94
+      ]
+     },
+     {
+      "id": "node-46",
+      "typeKey": "x-spider",
+      "x": 100,
+      "y": 280,
+      "label": "aπ",
+      "inputs": 2,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-36",
+      "fromNodeId": "node-43",
+      "fromPort": 0,
+      "toNodeId": "node-44",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-37",
+      "fromNodeId": "node-45",
+      "fromPort": 0,
+      "toNodeId": "node-43",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-38",
+      "fromNodeId": "node-42",
+      "fromPort": 0,
+      "toNodeId": "node-46",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-39",
+      "fromNodeId": "node-45",
+      "fromPort": 1,
+      "toNodeId": "node-46",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-8",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-47",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-48",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-49",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 290,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-40",
+      "fromNodeId": "node-49",
+      "fromPort": 0,
+      "toNodeId": "node-48",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-41",
+      "fromNodeId": "node-47",
+      "fromPort": 0,
+      "toNodeId": "node-49",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-9",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2) step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-50",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-51",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-42",
+      "fromNodeId": "node-50",
+      "fromPort": 0,
+      "toNodeId": "node-51",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-1",
+   "data": {
+    "name": "Teleportation (PQS §3.3.2)",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-2",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-3",
+      "relation": "=",
+      "note": "color change (cc): H and X(bπ) make Z(bπ)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "colour",
+        "sel": [
+         5
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-4",
+      "relation": "=",
+      "note": "fuse spiders (sp)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         8,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-5",
+      "relation": "=",
+      "note": "fuse spiders (sp), through the Bell pair: bπ + bπ = 2bπ = 0",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         4,
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-6",
+      "relation": "=",
+      "note": "remove identity (id): the wire stays bent",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "identity",
+        "sel": [
+         5
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-7",
+      "relation": "=",
+      "note": "fuse spiders (sp)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         1,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-8",
+      "relation": "=",
+      "note": "fuse spiders (sp), along the bent wire: aπ + aπ = 2aπ = 0",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "fuse",
+        "sel": [
+         1,
+         4
+        ]
+       }
+      ]
+     },
+     {
+      "diagram": "doc-9",
+      "relation": "=",
+      "note": "remove identity (id)",
+      "source": null,
+      "ops": [
+       {
+        "op": "rewrite",
+        "rule": "identity",
+        "sel": [
+         2
+        ]
+       }
+      ]
+     }
+    ],
+    "form": "equation",
+    "parts": [
+     {
+      "label": "",
+      "steps": [
+       {
+        "diagram": "doc-2",
+        "relation": "≈",
+        "note": "",
+        "source": null
+       },
+       {
+        "diagram": "doc-3",
+        "relation": "=",
+        "note": "color change (cc): H and X(bπ) make Z(bπ)",
+        "source": null,
+        "ops": [
+         {
+          "op": "rewrite",
+          "rule": "colour",
+          "sel": [
+           5
+          ]
+         }
+        ]
+       },
+       {
+        "diagram": "doc-4",
+        "relation": "=",
+        "note": "fuse spiders (sp)",
+        "source": null,
+        "ops": [
+         {
+          "op": "rewrite",
+          "rule": "fuse",
+          "sel": [
+           8,
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "diagram": "doc-5",
+        "relation": "=",
+        "note": "fuse spiders (sp), through the Bell pair: bπ + bπ = 2bπ = 0",
+        "source": null,
+        "ops": [
+         {
+          "op": "rewrite",
+          "rule": "fuse",
+          "sel": [
+           4,
+           7
+          ]
+         }
+        ]
+       },
+       {
+        "diagram": "doc-6",
+        "relation": "=",
+        "note": "remove identity (id): the wire stays bent",
+        "source": null,
+        "ops": [
+         {
+          "op": "rewrite",
+          "rule": "identity",
+          "sel": [
+           5
+          ]
+         }
+        ]
+       },
+       {
+        "diagram": "doc-7",
+        "relation": "=",
+        "note": "fuse spiders (sp)",
+        "source": null,
+        "ops": [
+         {
+          "op": "rewrite",
+          "rule": "fuse",
+          "sel": [
+           1,
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "diagram": "doc-8",
+        "relation": "=",
+        "note": "fuse spiders (sp), along the bent wire: aπ + aπ = 2aπ = 0",
+        "source": null,
+        "ops": [
+         {
+          "op": "rewrite",
+          "rule": "fuse",
+          "sel": [
+           1,
+           4
+          ]
+         }
+        ]
+       },
+       {
+        "diagram": "doc-9",
+        "relation": "=",
+        "note": "remove identity (id)",
+        "source": null,
+        "ops": [
+         {
+          "op": "rewrite",
+          "rule": "identity",
+          "sel": [
+           2
+          ]
+         }
+        ]
+       }
+      ],
+      "lockEnds": false
+     }
+    ],
+    "forAll": [
+     "a",
+     "b"
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   },
+   {
+    "type": "leaf",
+    "editorType": "Proof Editor",
+    "state": {
+     "proofId": "proof-1",
+     "selected": 0
+    }
+   }
+  ]
+ }
+}

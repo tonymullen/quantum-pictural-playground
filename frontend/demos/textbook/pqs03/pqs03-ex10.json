@@ -1,0 +1,261 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "3.10 Magic state injection",
+ "description": "Complete the magic state injection protocol so that it applies T to any input, whatever the measurement gives (PQS §3.3.1, (3.85)–(3.86)).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Injection",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "discard"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      null,
+      {
+       "gate": "T"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Injection · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-3",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5",
+      "typeKey": "discard",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null,
+      "thick": true
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs03-ex10",
+  "chapter": "3",
+  "number": "3.10",
+  "title": "Magic state injection",
+  "level": 3,
+  "statement": "A T gate can be applied without a T gate on the qubit itself, by using up a magic state |T⟩ = |0⟩ + e^{iπ/4}|1⟩ (PQS §3.3.1). In the circuit **Injection**, q0 is the input and q1 is made into |T⟩ (normalized) by H and T.\n\n- (a) Add a CNOT from q0 to q1, measure q1, and add an S gate on q0 controlled by the measured q1 (a measured wire can be a control), so that the circuit, with q1 discarded at the end, is $\\rho \\mapsto T\\rho T^\\dagger$. Use no other T gate.\n- (b) and (c) Answer the questions below.",
+  "done": "“Injection” applies T to any input, and both questions are answered.",
+  "book": "textbook/pqs03.html#ex-3-10",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Injection",
+    "equals": "\\rho \\mapsto T \\rho T^\\dagger",
+    "maxT": 1,
+    "label": "(a) “Injection” is the channel ρ ↦ TρT†, with one T gate"
+   },
+   {
+    "kind": "choice",
+    "id": "phase",
+    "label": "(b) The outcome 1",
+    "question": "In PQS’s proof (3.86), what has happened to the phase on q0 when the measurement gives 1, before the correction?",
+    "options": [
+     "It is π/4, as wanted",
+     "It is −π/4: the π of the outcome passed through |T⟩’s spider by π-copy and flipped its phase",
+     "It is π/2",
+     "It is lost: the qubit is now in a basis state"
+    ],
+    "answer": 1,
+    "explain": "With a = 1, (π) turns Z(π/4) into Z(−π/4), and −π/4 + π/2 = π/4: the S gate, Z(π/2), puts it right. In general (−1)^a π/4 + a π/2 = π/4.",
+    "why": [
+     "That is the outcome 0: then no correction is needed.",
+     null,
+     "π/2 is what the correction adds.",
+     "The measured qubit is the one that is lost; q0 keeps a phase."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "cost",
+    "label": "(c) Why bother",
+    "question": "Why is this worth doing, rather than applying T directly?",
+    "options": [
+     "In fault-tolerant hardware, Clifford gates (CNOT, S, measurement) are cheap and T is not; T can be paid for with magic states made in advance",
+     "T gates cannot be applied to a qubit directly at all",
+     "It uses fewer gates",
+     "It makes T deterministic, where it would otherwise be random"
+    ],
+    "answer": 0,
+    "explain": "Everything in the protocol except the magic state is Clifford. Error-correcting codes give cheap Clifford gates but not T (PQS ch. 11–12), so T gates are made by preparing |T⟩ states separately (magic state distillation) and injecting them.",
+    "why": [
+     null,
+     "T is a perfectly good unitary; the question is its cost.",
+     "It uses more: a CNOT, a measurement and an S besides the state.",
+     "A T gate is deterministic already."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

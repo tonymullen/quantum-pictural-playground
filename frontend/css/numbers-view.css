@@ -64,3 +64,29 @@
 .numbers-product-term { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .numbers-product-cap { font-size: 12px; color: #c586c0; }
 .numbers-product-op { font-size: 20px; color: var(--text-secondary); padding: 0 2px; }
+
+/* As a tensor (TensorArray.js): an axis per leg, each leg in its color */
+.tensor-legs { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 8px; }
+.tensor-leg { border: 1px solid; border-radius: 10px; padding: 0 8px; font-size: 11px; font-family: var(--font-mono, monospace); cursor: default; }
+.tensor-leg.hot { background: rgba(255, 255, 255, 0.08); }
+.tensor-array { display: inline-block; padding: 4px 2px; font-family: var(--font-mono, monospace); }
+.tensor-axis { display: flex; }
+.tensor-axis.across { flex-direction: row; }
+.tensor-axis.down { flex-direction: column; }
+.tensor-part { display: flex; align-items: center; }
+.tensor-part.across { flex-direction: column; }      /* index on top of its block */
+.tensor-part.down { flex-direction: row; }           /* index to the left of its block */
+.tensor-axis-tag { font-size: 10px; line-height: 1; padding: 1px 4px; opacity: 0.85; cursor: default; }
+.tensor-part.across > .tensor-axis-tag { border-bottom: 2px solid; margin-bottom: 3px; align-self: stretch; text-align: center; }
+.tensor-part.down > .tensor-axis-tag { border-right: 2px solid; margin-right: 3px; align-self: stretch; display: flex; align-items: center; }
+.tensor-axis-tag.hot { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+.tensor-cell { min-width: 52px; padding: 3px 6px; border: 1px solid var(--border-color); border-radius: 3px; background: rgba(255, 255, 255, 0.03); text-align: center; }
+.tensor-cell.zero .tensor-cell-value { color: var(--text-secondary); opacity: 0.6; }
+.tensor-cell.hot { border-color: #4fc1ff; background: rgba(79, 193, 255, 0.12); }
+.tensor-cell-index { font-size: 9px; line-height: 1.1; opacity: 0.9; }
+.tensor-cell-value { font-size: 12px; white-space: nowrap; }
+.tensor-digit { font-weight: 600; }
+.tensor-sep { color: var(--text-secondary); margin: 0 2px; }
+.tensor-flat { display: grid; gap: 3px; align-items: center; }
+.tensor-flat-head { font-size: 11px; text-align: center; color: var(--text-secondary); }
+.tensor-flat-head.row { text-align: right; padding-right: 4px; }

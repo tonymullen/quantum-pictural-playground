@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 · The ZX-calculus — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css?v=aa470809">
+  <script src="../config.js"></script>
+  <!-- module versions (tools/stamp-assets.mjs) -->
+  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=a0e34fda","../js/core/Account.js":"../js/core/Account.js?v=0b8b0483","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=52a4a517","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=14ae96d6","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=8e5d7350","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=1af0aa25","../js/core/Classify.js":"../js/core/Classify.js?v=8e27ca1b","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=40a529b0","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=f7682f56","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToCircuit.js":"../js/core/DiagramToCircuit.js?v=c94a3e50","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=a46d824b","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=8d70d150","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=0402d0f0","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=32f251b6","../js/core/ExactSynthesis.js":"../js/core/ExactSynthesis.js?v=a51bbb78","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=48d212d6","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=86930725","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=eb38cc79","../js/core/Interpret.js":"../js/core/Interpret.js?v=49520d39","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=27e45cd1","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=dd472673","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=d69f7800","../js/core/MatrixFunctions.js":"../js/core/MatrixFunctions.js?v=0aca16b7","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/OutcomePhases.js":"../js/core/OutcomePhases.js?v=bf418abe","../js/core/Palette.js":"../js/core/Palette.js?v=7c202bc2","../js/core/Pattern.js":"../js/core/Pattern.js?v=8980d1d1","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=fbd22482","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=20bd2751","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=86f80da7","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=b6971da8","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=e3c0fd82","../js/core/ScratchMath.js":"../js/core/ScratchMath.js?v=1b2c5410","../js/core/SpiderNest.js":"../js/core/SpiderNest.js?v=28b7759a","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=87441e40","../js/core/StabiliserCode.js":"../js/core/StabiliserCode.js?v=4ee5337d","../js/core/StateParts.js":"../js/core/StateParts.js?v=80777dc1","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=a0aa4416","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=1f501661","../js/editors/AdminPanel/AdminPanel.js":"../js/editors/AdminPanel/AdminPanel.js?v=c8e7719d","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=76308aea","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=574926ff","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=a71efe43","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=ed57e23c","../js/editors/CircuitEditor/DiagramCircuitLink.js":"../js/editors/CircuitEditor/DiagramCircuitLink.js?v=1aa53acf","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=97ed8652","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=860470cf","../js/editors/CodeEditor/CodeEditor.js":"../js/editors/CodeEditor/CodeEditor.js?v=5fc77077","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=04694514","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=1fb341fa","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=37465184","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=7894b80d","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=1e11c127","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=6f5c77df","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=b195282b","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=5d37f942","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=b0442a70","../js/editors/DiagramEditor/Layers.js":"../js/editors/DiagramEditor/Layers.js?v=4f51f848","../js/editors/DiagramEditor/PauliBox.js":"../js/editors/DiagramEditor/PauliBox.js?v=462d0ab3","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=ce50c174","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=b7cfe739","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=c9c14c00","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=7e6dde90","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=78b81d9e","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=82ac882d","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=1cf1bc21","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=d64d8080","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=2d999471","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=2bb0bae9","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=84993b00","../js/editors/NumbersView/TensorArray.js":"../js/editors/NumbersView/TensorArray.js?v=c8127c41","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=12d2abe7","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=728836d9","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=d3573f84","../js/editors/Scratchpad/Scratchpad.js":"../js/editors/Scratchpad/Scratchpad.js?v=1d447e00","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=80918456","../js/editors/Subject.js":"../js/editors/Subject.js?v=81c95c1e","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=a0818534","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=f7c34101","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=72507b33","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=8e049fb4","../js/export/Sources.js":"../js/export/Sources.js?v=02ab001e","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=152d9fe8","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=007188b8","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=38d60e43","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=877e6157","../js/ui/AccountDialog.js":"../js/ui/AccountDialog.js?v=c0fadb43","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=69191684","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=a3fab7ea","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=73b07243","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=f9aa534d","./js/book.js":"./js/book.js?v=9f59479d","./js/chapters.js":"./js/chapters.js?v=46549732","./js/cheatsheets.js":"./js/cheatsheets.js?v=3f4dec11"}}</script>
+  <script type="module" src="js/book.js?v=9f59479d"></script>
+</head>
+<body data-figure-orientation="circuit">
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Part II · Chapter 3</p>
+    <h1>The ZX-calculus</h1>
+    <p class="chapter-pqp">Follows <em>Picturing Quantum Software</em> Chapter 3, §3.1–§3.4 <a class="cite" data-key="pqs" data-loc="Ch. 3"></a>.
+      Circuit-like diagrams and circuit optimization (§3.4.2) are only summarized, and the starred §3.6 (formal rewriting, exact scalars) is not covered.</p>
+
+    <p class="lead">Chapter 2 drew circuits as string diagrams and read them as tensor networks, but working out the matrix
+      of a diagram gets exponentially harder with every qubit. The ZX-calculus lets you skip the matrices. Its diagrams are
+      built from just two kinds of pieces, the Z and X <em>spiders</em>, and it comes with a handful of rules for
+      rewriting one diagram into another without changing the linear map it stands for. With seven rules you can verify
+      circuit identities, push Pauli gates through a circuit, prove teleportation correct and see which qubits a circuit
+      entangles. This chapter introduces the diagrams, the rules under PQS’s names, and four small applications, and ends
+      with the question of turning a diagram back into a circuit.</p>
+
+    <div class="box caveat">
+      <p class="box-title">Aside: if you read Part I</p>
+      <p>Part I met these pieces in PQP Chapters 8 and 9: spiders, phases, strong complementarity and the color changer.
+        PQS uses the same diagrams with time running left to right, names its rules differently, and often ignores
+        non-zero numbers. Nothing in this chapter depends on Part I.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: spiders, rewrites and readings</h2>
+    <p><a class="demo-link" data-demo="pqs03-tour">Open “3.0 Spiders, rules and readings” ↗</a></p>
+    <p>The demo shows a CNOT drawn with two spiders. In the Diagram Editor you add a spider from the toolbar (green
+      for Z, red for X), set its numbers of inputs and outputs in the inspector, and type its phase as its label, such as
+      <span class="ui">π/2</span> or <span class="ui">α</span>; no label means phase 0. The panel shows the diagram with time
+      running left to right, as PQS draws it (<span class="ui">View ▸ Circuit (time →)</span>). The Numbers Editor gives
+      the matrix of whatever the Diagram Editor shows, or of the pieces you select.</p>
+    <p>The rules of this chapter are one-click rewrites. In a Proof Editor step, select the pieces a rule applies to,
+      and the rewrites that fit appear as buttons, such as <span class="ui">Fuse spiders</span>, <span class="ui">Color
+      change</span> or <span class="ui">Strong complementarity (bialgebra)</span>. The Playground checks every step it makes,
+      and keeps track of any number a rule introduces. The Rule Reference lists every rule; it is opened here on a search
+      for <span class="ui">pqs</span>, so it shows the rules PQS names, each with its PQS name beside it.</p>
+    <p>The Circuit Editor in the demo shows something new: the diagram read back as a circuit. The Diagram Editor’s
+      <span class="ui">⇢▤</span> button opens this reading, and the Circuit Editor keeps it in step with the diagram. At its
+      top you choose how to read the diagram: <span class="ui">As drawn</span>, <span class="ui">Pulled taut</span>, or
+      <span class="ui">Measure and correct</span>. Next to that it says how the circuit relates to the diagram, and, when
+      the circuit needs post-selection, how likely that is to succeed. §3.3 and §3.4 below use these readings.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-3-1" data-nav="ZX-diagrams">ZX-diagrams <small>(PQS §3.1)</small></h2>
+
+    <h3 id="sec-3-1-1">Spiders <small>(PQS §3.1.1)</small></h3>
+    <p>A <strong>Z spider</strong> with m inputs, n outputs and phase α is the linear map that sends |0⋯0⟩ to |0⋯0⟩
+      and |1⋯1⟩ to e<sup>iα</sup>|1⋯1⟩, and every other basis state to zero (PQS (3.1)). Its matrix is 2ⁿ × 2ᵐ, all zeros
+      except a 1 in the top-left corner and e<sup>iα</sup> in the bottom-right. Unlike a gate, a spider can have different
+      numbers of inputs and outputs, so it need not be unitary, or even invertible. With one input and one output it is
+      the Z phase gate Z(α) (PQS (3.2)); with no phase written, α = 0. With no inputs it is a state: two outputs give the
+      Bell state |00⟩ + |11⟩, three the GHZ state |000⟩ + |111⟩, and one output with phase 0 or π gives |+⟩ or |−⟩, up to
+      a number (PQS (3.3)).</p>
+    <p>An <strong>X spider</strong> is the same thing in the X basis |+⟩, |−⟩ (PQS (3.4)). With one input and one output it
+      is the X phase gate X(α) (PQS (3.5)). Because the two bases are written in terms of each other symmetrically, a
+      one-legged X spider with phase 0 or π is |0⟩ or |1⟩, up to a number (PQS (3.6)). So basis states come from spiders
+      of the <em>other</em> color, which PQS calls a common “gotcha”. Written in the Z basis, the phase-free X spider with
+      two inputs and one output sends |x, y⟩ to |x ⊕ y⟩, up to a number: it is the XOR (PQS (3.8)). In general a
+      phase-free X spider checks the parity of all its legs.</p>
+    <section class="two-notations">
+      <p class="box-title">Two notations for spiders</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th class="familiar">Familiar</th><th class="pqp">PQS: a spider</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>|0⋯0⟩⟨0⋯0| + e<sup>iα</sup>|1⋯1⟩⟨1⋯1|</td><td>a Z spider with phase α</td><td class="source">PQS (3.1)</td></tr>
+          <tr><td>the phase gate diag(1, e<sup>iα</sup>); S for α = π/2, T for π/4</td><td>a Z spider with one input and one output</td><td class="source">PQS (3.2)</td></tr>
+          <tr><td>|0⟩ and |1⟩, up to √2</td><td>an X spider with one output, phase 0 or π</td><td class="source">PQS (3.6)</td></tr>
+          <tr><td>the XOR, |x, y⟩ ↦ |x ⊕ y⟩, up to 1/√2</td><td>an X spider with two inputs and one output</td><td class="source">PQS (3.8)</td></tr>
+          <tr><td>a tensor whose entries are 1 when all its indices agree (and e<sup>iα</sup> for all 1s): a Kronecker delta with many indices</td>
+            <td>a Z spider, with a leg for each index</td><td class="source">PQS §3.1.2.2</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <p><a class="demo-link" data-demo="pqs03-spiders">Open “3.1 Spiders and their matrices” ↗</a> — six small diagrams.
+      Choose one at the top of the Diagram Editor and the Numbers Editor follows; its <span class="ui">As a tensor</span>
+      section, from Chapter 2, shows a spider as an array with one axis per leg. Exercise 3.1 below asks for the X spider
+      with a phase π.</p>
+
+    <h3 id="sec-3-1-2">Building diagrams <small>(PQS §3.1.2)</small></h3>
+    <p>ZX-diagrams are built from spiders the way circuits are built from gates: side by side, which is the tensor product,
+      and one after the other, which is composition. The first example is the CNOT. A Z spider with one input and two
+      outputs copies the control’s basis value, and an X spider with two inputs and one output adds it into the target
+      (PQS (3.10)). Multiplying out the matrices gives the CNOT’s matrix, times 1/√2 (PQS (3.11)). Because spiders are
+      symmetric, it does not matter which way the wire between them slants, so PQS draws it straight up and down, just
+      like the CNOT in circuit notation (PQS (3.14)).</p>
+    <figure class="qpp-figure" data-demo="pqs03-spiders" data-diagram="A CNOT from two spiders">
+      <figcaption>A CNOT as a ZX-diagram, time running left to right: the control’s Z spider copies onto the X spider on the target.</figcaption>
+    </figure>
+    <p>A diagram also needs plain wires, swaps, cups and caps, and each of these can itself be made from spiders: a
+      phase-free spider with one input and one output is a wire (PQS (3.15)), three CNOTs make a swap (PQS (3.16)), and a
+      phase-free spider with two outputs is a cup (PQS (3.17)). PQS keeps them as pieces in their own right anyway. Seen as
+      a tensor network, a ZX-diagram puts a two-dimensional index on every wire and sums over the inner ones, as in
+      Chapter 2. A phase-free Z spider is then a Kronecker delta with any number of indices: it forces all its legs to
+      take the same value (PQS §3.1.2.2).</p>
+
+    <h3 id="sec-3-1-3">Only connectivity matters <small>(PQS §3.1.3)</small></h3>
+    <p>A spider’s tensor does not depend on the order of its indices, or on which of them are inputs and which outputs.
+      In pictures, a spider can slide along the wires of a swap, a cup or a cap, and its legs can be swapped among
+      themselves. So a ZX-diagram is really an undirected graph: what matters is which spiders are joined to which, and the
+      order of the diagram’s own inputs and outputs (PQS (3.23)–(3.25)). Proposition 3.1.1 makes this precise. A ZX-diagram
+      is specified by a multigraph of spiders, the ordered lists of inputs and outputs, and each spider’s color and phase.
+      You can drag pieces around in the Diagram Editor as you like; the Playground computes the same matrix whatever the
+      drawing.</p>
+
+    <h3 id="sec-3-1-4">Scalars <small>(PQS §3.1.4)</small></h3>
+    <p>A diagram with no inputs and no outputs is a number, and two of them side by side multiply. A Z spider with no legs
+      is 1 + e<sup>iα</sup>; a Z spider joined to an X spider by one wire is √2, and by three wires 1/√2 (PQS (3.26)). These
+      are enough to make any complex number, which Exercise 3.2 below asks you to try for −1 and ½. Most of the time PQS
+      does not keep track of non-zero numbers, and writes M ∝ N when M and N are equal up to one. The Playground keeps them:
+      a rewrite that introduces a number adds it to the diagram as a number piece, and a step that drops one is marked
+      ≈ instead of =, the Playground’s sign for ∝.</p>
+
+    <h3 id="sec-3-1-5">Conjugate, transpose and adjoint <small>(PQS §3.1.5)</small></h3>
+    <p>Three matrix operations are simple on ZX-diagrams. Negating every phase gives the complex conjugate. Turning every
+      input into an output and back, with cups and caps, gives the transpose, and doing both gives the adjoint. Applied to a
+      CNOT, the transpose slides back to the CNOT itself: the CNOT is its own transpose. Why Z and X and not Y? The Z and X
+      bases are their own complex conjugates, but the Y basis is not, so a Y spider would lose the symmetry between inputs and
+      outputs (Remark 3.1.2). Exercise 3.3 below asks you to draw all three operations for a Y eigenstate.</p>
+
+    <h3 id="sec-3-1-6">Hadamards and universality <small>(PQS §3.1.6–3.1.7)</small></h3>
+    <p>The last piece is the Hadamard gate, drawn as a small yellow box. It is its own transpose (PQS (3.29)), so it too can
+      be drawn either way round. With Z and X phase gates (and so, by the Euler decomposition, every single-qubit unitary)
+      and CNOTs, every unitary is a ZX-diagram (Proposition 3.1.3). Every state is one too (Proposition 3.1.4), and, by
+      bending wires, so is every linear map between qubits (Theorem 3.1.5). This is <strong>universality</strong>. It says
+      nothing about the diagram being small: for most unitaries it would be exponentially large.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-3-2" data-nav="The rules">The rules of the ZX-calculus <small>(PQS §3.2)</small></h2>
+    <p>The rules let you replace a small part of a diagram with another part that is the same linear map, without
+      computing anything. PQS uses the seven rules of its Figure 3.1. They are sometimes called the Clifford ZX-calculus,
+      and some of them hold only up to a non-zero number. Every rule also holds with the colors swapped, and, by bending
+      wires with cups and caps, with any of its legs turned round (Remark 3.2.2).</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>PQS</th><th>Name</th><th>What it says</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>(sp)</td><td>spider fusion</td><td>two spiders of one color joined by a wire are one spider; their phases add</td><td>Fuse spiders; backwards, Unfuse the phase and Unfuse these legs</td></tr>
+        <tr><td>(id)</td><td>identity</td><td>a phase-free spider with one input and one output is a wire</td><td>Remove identity</td></tr>
+        <tr><td>(π)</td><td>π-commutation</td><td>X(π) passes through a Z spider with phase α, leaving −α and an X(π) on every other leg</td><td>π-copy</td></tr>
+        <tr><td>(cc)</td><td>color change</td><td>a Hadamard on every leg of a spider changes its color</td><td>Color change</td></tr>
+        <tr><td>(hh)</td><td>Hadamard-Hadamard</td><td>two Hadamards in a row are a wire</td><td>Cancel H·H</td></tr>
+        <tr><td>(sc)</td><td>strong complementarity</td><td>a phase-free Z and X spider joined by one wire are a complete bipartite graph</td><td>Strong complementarity (bialgebra); Copy state for the case with no other legs</td></tr>
+        <tr><td>(eu)</td><td>Euler decomposition</td><td>H is Z(π/2) X(π/2) Z(π/2), up to a number</td><td>Euler decomposition of H</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The Playground has two more rewrites that PQS derives from these: <span class="ui">Disconnect
+      (complementarity)</span>, (3.64) below, and <span class="ui">Copy state</span>, the state-copy rule (3.48), which PQS
+      counts as a case of (sc). PQS often uses (sp) from right to left, to <em>unfuse</em> a spider, and the Playground has two
+      rewrites for it. <span class="ui">Unfuse the phase</span> moves a spider’s phase onto a new one-legged spider of the same
+      color. <span class="ui">Unfuse these legs</span> moves the legs to the pieces you select (a Wire piece stands for an open
+      leg) onto a new phase-free spider, joined to the old one by a wire. Both appear as (sp) in the Rule Reference. Like PQS,
+      the Playground also applies (id), (sp) and (π) when a wire is bent into a cup or a cap (Remark 3.2.2).</p>
+
+    <h3 id="sec-3-2-1">Spider fusion and identity removal <small>(PQS §3.2.1)</small></h3>
+    <p><strong>Spider fusion</strong> (sp) is the most basic rule: two spiders of the same color, joined by one or more
+      wires, fuse into one, and their phases add, modulo 2π (PQS (3.34)). It already proves several things. A Z phase gate
+      passes through the control of a CNOT, and an X phase gate through its target, because they fuse with the spider there
+      and unfuse on the other side. Two rotations about the same axis add up, and X(π) on |0⟩, two X spiders, fuses into
+      |1⟩ (PQS (3.36)). <strong>Identity removal</strong> (id) says that a phase-free spider with one input and one output
+      is a plain wire (PQS (3.38)), so a rotation by 0 does nothing. PQS’s Example 3.2.1 puts the two together to show
+      that H and two CNOTs make the GHZ state from |000⟩.</p>
+    <figure class="qpp-figure" data-demo="pqs03-fusion" data-proof="Example 3.2.1: the GHZ circuit">
+      <figcaption>PQS Example 3.2.1 in the Playground. The |0⟩ on the first qubit and its H become a Z spider (cc); then
+        each step fuses two spiders (sp) or removes a phase-free X spider on one wire (id), until one Z spider with three
+        outputs is left: |000⟩ + |111⟩, times the 1/√2 that the circuit’s diagram carries.</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs03-fusion">Open “3.2 Spider fusion: the GHZ circuit” ↗</a> — the circuit,
+      the proof, and the Rule Reference. Click a step to see which pieces the rewrite was applied to.</p>
+
+    <h3 id="sec-3-2-2">π-copy and state copy <small>(PQS §3.2.2)</small></h3>
+    <p>What happens when an X gate meets a Z spider? On a phase-free Z spider with one input, an X on the input is the
+      same as an X on each output (PQS (3.41)). With a phase α, the X gate also flips the phase to −α, up to a global
+      phase: this is <strong>π-commutation</strong> (π), and with the colors swapped it pushes a Z through an X spider
+      (PQS (3.44)). Likewise, a Z-basis state |0⟩ or |1⟩ on the input of a phase-free Z spider is <strong>copied</strong> onto
+      each of its outputs (PQS (3.48)). PQS calls these the state-copy rules, and later finds them to be a case of strong
+      complementarity. They work only for basis states, which is what you should expect: no process can clone an arbitrary
+      state, and the Z spider copies |0⟩ and |1⟩ only because they are orthogonal.</p>
+    <p>These rules make it easy to see where a Pauli gate goes when it passes through a circuit, which matters for error
+      correction and for measurement-based computing (Example 3.2.3). Push it forward with (π) where it meets a spider of
+      the other color, fuse it with (sp) where it meets its own color, and watch it multiply.</p>
+    <figure class="qpp-figure" data-demo="pqs03-copy" data-proof="A Z through a CNOT">
+      <figcaption>A Z on the target of a CNOT, pushed to the end. It passes through the X spider by π-copy, so a Z lands on
+        the target’s output and another on the wire to the control; that one fuses into the control’s Z spider, and
+        unfusing the spider’s input and its wire to the X spider onto a new phase-free spider leaves the Z on the first output
+        alone: Z on both outputs.</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs03-copy">Open “3.3 π-copy and state copy” ↗</a> — this proof, and one step of
+      state copy: |1⟩ copied through a Z spider. Exercise 3.5 below pushes an X through the control.</p>
+
+    <h3 id="sec-3-2-3">Color change <small>(PQS §3.2.3)</small></h3>
+    <p>The Hadamard swaps the Z and X bases, and two rules say how it meets spiders (PQS (3.50)). (hh): two Hadamards
+      cancel. (cc): a Hadamard on every leg of a spider changes the spider’s color. Together they explain why every rule
+      holds with the colors swapped: put pairs of Hadamards on every leg, move one of each pair through, apply the rule,
+      and move them back. They also turn a CNOT into a CZ. With a Hadamard before and after its target, the X spider changes
+      color, and what is left is two Z spiders joined through one Hadamard (PQS (3.54)). The diagram looks the same from
+      either qubit, which shows at a glance that a CZ is symmetric.</p>
+    <figure class="qpp-figure" data-demo="pqs03-color" data-proof="CZ from a CNOT (3.54)">
+      <figcaption>H, CNOT, H on the target. Color change on the X spider puts a Hadamard on each of its legs; two pairs of
+        Hadamards cancel (hh), leaving two Z spiders joined through one Hadamard: CZ.</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs03-color">Open “3.4 Color change: CZ” ↗</a>. Exercise 3.6 below uses the same
+      two rules to turn a CNOT round.</p>
+
+    <h3 id="sec-3-2-4">Strong complementarity <small>(PQS §3.2.4)</small></h3>
+    <p>Think of |0⟩ and |1⟩ as bits. Then the phase-free Z spider with one input copies a bit (COPY), and the X spider with
+      two inputs and one output is the XOR. Taking the XOR and then copying the result is the same as copying both bits and
+      taking two XORs (PQS (3.55)). For spiders, this is the <strong>bialgebra</strong> rule, which PQS calls
+      <strong>strong complementarity</strong> (sc): a Z and an X spider joined by one wire become a complete bipartite graph,
+      an X spider for each of the Z spider’s other legs and a Z spider for each of the X spider’s, every new X joined to every
+      new Z (PQS (3.56)). It holds for any numbers of legs (PQS (3.69)), and with no other legs on one side it is the
+      state-copy rule. A single step of it shows that a CNOT and then a CNOT the other way round is a CNOT followed by a
+      swap (PQS (3.59)), which Exercise 3.7 below asks you to do.</p>
+    <figure class="qpp-figure" data-demo="pqs03-sc" data-proof="Strong complementarity (3.56)">
+      <figcaption>Strong complementarity (sc), as the Playground applies it: XOR then COPY becomes two COPYs then two XORs,
+        with a number √2 that PQS leaves out.</figcaption>
+    </figure>
+    <p>Copying a bit and taking the XOR of the two copies always gives 0. For spiders, two wires between a Z and an X
+      spider disconnect: <strong>complementarity</strong>, also called the Hopf rule (PQS (3.64)). It can be derived from
+      strong complementarity, and with fusion it reduces any number of parallel wires between two spiders of different
+      colors to that number mod 2 (PQS (3.67)). Two warnings come with (sc) (PQS (3.71)–(3.73)). It needs both spiders to be
+      phase-free: with a phase α on one of them you get a phase gadget instead, a structure Part II comes back to. And when
+      you apply it from right to left, the bipartite graph must have no extra legs on its spiders; unfuse them first.</p>
+    <p><a class="demo-link" data-demo="pqs03-sc">Open “3.5 Strong complementarity” ↗</a> — (3.56) and (3.64), one step
+      each.</p>
+    <div class="box insight">
+      <p class="box-title">Why the picture helps</p>
+      <p>Strong complementarity is the hardest of the rules to spot. PQS offers a way to see it as pushing (PQS
+        §3.2.4.4). X(π) on one leg of a Z spider moves to all its other legs, by π-copy; strong complementarity does the same
+        with the X spider’s wire left open, as though it were “X(π) or not, depending on what comes in”. The Z spider
+        acquires a copy of the X spider on each of its other legs, just as it would acquire a copy of X(π).</p>
+    </div>
+
+    <h3 id="sec-3-2-5">Euler decomposition <small>(PQS §3.2.5)</small></h3>
+    <p>Every single-qubit unitary is a Z rotation, an X rotation and a Z rotation, up to a global phase. For the Hadamard all
+      three angles are π/2: H is Z(π/2) X(π/2) Z(π/2), and PQS writes the global phase in too (PQS (3.81)). This is the rule
+      (eu). It seems to single out π/2 over −π/2, but the set of rules stays symmetric: other ways of writing H
+      follow from it, with the colors swapped or the signs flipped (PQS (3.84)). So an equation can also be proved with every
+      phase negated, which takes the complex conjugate of both sides (Proposition 3.2.5). In the Playground the rewrite keeps the
+      global phase as a number, e<sup>−iπ/4</sup>, so the step is an equation.</p>
+    <figure class="qpp-figure" data-demo="pqs03-euler" data-proof="Euler decomposition (3.81)">
+      <figcaption>The Hadamard and its Euler decomposition: Z(π/2), X(π/2), Z(π/2), times the global phase the Playground
+        keeps.</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs03-euler">Open “3.6 Euler decomposition” ↗</a>. Exercise 3.9 below proves one of the
+      other decompositions of (3.84).</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-3-3" data-nav="ZX in action">ZX in action <small>(PQS §3.3)</small></h2>
+    <p>PQS’s four examples each use the rules on something a quantum programmer cares about. Two of them involve
+      measurements. PQS draws a measurement outcome a as an effect X(aπ), which is ⟨a| up to a number, and a gate applied only
+      when the outcome was 1 as a phase a·α, which is 0 when a = 0. The Playground’s proofs can do the same. A proof’s
+      “for all” variables (in its top bar) may appear in phases written with the variable before π, such as aπ or aπ/2, and
+      the Playground checks every step for each value 0 and 1. The rewrites know that a is a bit: fusion reduces aπ + aπ = 2aπ
+      to 0, and π-copy passes an X(aπ) through a spider, giving the phase each outcome needs.</p>
+
+    <h3 id="sec-3-3-1">Magic state injection <small>(PQS §3.3.1)</small></h3>
+    <p>The <strong>magic state</strong> |T⟩ = |0⟩ + e<sup>iπ/4</sup>|1⟩ can be used up to apply a T gate. Put it on a second
+      qubit, apply a CNOT from the input to it, and measure it. When the outcome is 0, the input has had T applied; when it is
+      1, apply S to the input as well (PQS (3.85)). PQS proves it in one line (PQS (3.86)). The outcome’s X(aπ) fuses into the
+      CNOT’s X spider. The next step has two cases. If a = 0, that spider is phase-free with two legs and goes by (id); if
+      a = 1, π-commutation passes the X(π) through |T⟩’s Z spider and turns its phase π/4 into −π/4. Either way the phase is
+      (−1)<sup>a</sup>π/4 = π/4 − aπ/2, and the Playground’s π-copy makes this step for both cases at once. It fuses into the
+      input’s spider, and the correction S<sup>a</sup> = Z(aπ/2) adds
+      aπ/2, leaving π/4. Everything in the protocol except the magic state is a Clifford
+      operation, which makes this the usual way to supply T gates on hardware where Clifford gates are cheap and T is not.</p>
+    <p><a class="demo-link" data-demo="pqs03-magic">Open “3.7 Magic state injection” ↗</a> — the circuit, with the
+      measurement and the classically controlled S; the Numbers Editor shows it as the channel ρ ↦ TρT†. Beside it is PQS’s proof,
+      for both outcomes at once. The second Circuit Editor reads a diagram: the outcome 0 after the first steps of the proof, the
+      input’s Z spider plugged into |T⟩, which takes a cap, a bent wire. With <span class="ui">Measure and correct</span>, the
+      reading measures the cap and looks for corrections. For two of the four outcomes no Pauli gate is enough, and the note says
+      so: it corrects them with an S on the input, controlled by the outcome. That is PQS’s point too. The correction of
+      magic state injection is a Clifford gate, but not a Pauli. Exercise 3.10 below has you build the protocol.</p>
+
+    <h3 id="sec-3-3-2">Teleportation <small>(PQS §3.3.2)</small></h3>
+    <p>Alice and Bob share a Bell pair. Alice applies a CNOT from her half of the pair to the qubit she wants to send, a
+      Hadamard to her half, and measures both, getting bits a and b. Bob applies Z if b = 1 and then X if a = 1, and ends up
+      with Alice’s state. In ZX, with the outcomes as phases, the proof takes four steps (PQS §3.3.2). The Hadamard and the
+      outcome b become a Z spider, which fuses through the Bell pair with Bob’s Z correction into a phase 2bπ. Since b is 0 or 1,
+      that is 0, and the spider goes by (id). Alice’s X(aπ) then meets Bob’s X(aπ) along the bent wire, and they fuse into
+      2aπ = 0. What is left is a single wire from Alice to Bob. The demo’s proof follows these steps for every a and b.</p>
+    <p>The diagram readings show the same thing from the other side. Strip teleportation down to its shape and you have a
+      <em>snake</em>: Alice’s input goes into a cap, and a cup, the Bell pair, carries the state to Bob. Read
+      <span class="ui">As drawn</span>, the cup becomes a Bell pair made from |00⟩ by H and a CNOT, and the cap a Bell measurement
+      (a CNOT and H) post-selected on its outcome 00. That succeeds a quarter of the time, and the Circuit Editor says so.
+      <span class="ui">Pulled taut</span>, the snake is a plain wire and there is nothing to do. <span class="ui">Measure and
+      correct</span> measures the cap’s two qubits and, for each outcome bit, finds the gates on Bob’s qubit that undo it:
+      X and Z, controlled by the measured qubits. That is the teleportation circuit, and the reading checks that every outcome,
+      corrected, gives the wire.</p>
+    <figure class="qpp-figure" data-demo="pqs03-teleport" data-proof="Teleportation (PQS §3.3.2)">
+      <figcaption>Teleportation as PQS draws it, with the outcomes a and b as phases (time running left to right; Alice’s qubit enters at the top left, Bob’s leaves at the bottom right). The H and the outcome X(bπ) become Z(bπ) (cc); fusions take it
+        through the Bell pair, a cup, to Bob’s Z(bπ), where 2bπ = 0, and the phase-free spider left is a bent wire again (id).
+        Alice’s X spider fuses with her outcome X(aπ), which meets Bob’s X(aπ) along the bent wire: 2aπ = 0, and a wire is left.
+        Every step is checked for all four values of a and b.</figcaption>
+    </figure>
+    <section class="two-notations">
+      <p class="box-title">Two descriptions of teleportation</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th class="familiar">Familiar: Dirac and circuits</th><th class="pqp">PQS: ZX</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>the Bell pair |00⟩ + |11⟩</td><td>a cup, or a phase-free Z spider with two outputs</td><td class="source">PQS (3.17), §3.3.2</td></tr>
+          <tr><td>measuring and getting a, ⟨a|</td><td>an effect X(aπ), up to a number</td><td class="source">PQS (3.6), §3.3.2</td></tr>
+          <tr><td>Z<sup>b</sup>, applied when b = 1</td><td>Z(bπ)</td><td class="source">PQS §3.3.2</td></tr>
+          <tr><td>expand in the Bell basis, four cases, each with its correction</td><td>fuse spiders and remove identities, once, for every a and b</td><td class="source">PQS §3.3.2</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <p><a class="demo-link" data-demo="pqs03-teleport">Open “3.8 Teleportation” ↗</a> — the snake, its reading (set to
+      Measure and correct; switch to the others at the top of the Circuit Editor), and the proof. Exercise 3.11 below asks about
+      the readings and has you add Bob’s corrections to PQS’s circuit.</p>
+
+    <h3 id="sec-3-3-3">Detecting entanglement <small>(PQS §3.3.3)</small></h3>
+    <p>PQS’s circuit (3.87) applies fourteen gates to |0000⟩. Its state, written as a vector, is
+      ½(|0000⟩ + i|0100⟩ + |1011⟩ + i|1111⟩), and it takes a trained eye to see that q1 is on its own while the other three
+      share a GHZ state. Simplifying the ZX-diagram makes it plain. PQS follows a simple routine: fuse spiders of the same color
+      wherever possible, remove identities, copy states through spiders, cancel parallel wires between spiders of different
+      colors, and move Hadamards out of the way with color change when nothing else applies. At the end, one spider sits alone
+      on q1 and one GHZ spider joins q0, q2 and q3. A routine this simple can be run by a computer, and Part II’s later
+      chapters build such programs.</p>
+    <figure class="qpp-figure" data-demo="pqs03-entangle" data-diagram="(3.87) simplified">
+      <figcaption>Where PQS’s simplification of (3.87) ends: a Z(π/2) spider alone on q1, (|0⟩ + i|1⟩) up to a number, and a
+        phase-free Z spider with three outputs on q0, q2 and q3, a GHZ state. The Playground checks that it is (3.87)’s state up to a
+        number.</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs03-entangle">Open “3.9 Detecting entanglement” ↗</a> — the circuit, its diagram,
+      and the Amplitude Viewer, which finds the same thing from the numbers: choose wires to see which have a state of their own.
+      The last panel reads the simplified diagram back as a circuit: four gates and a swap, with no post-selection, for the same
+      state. Exercise 3.4 below does this for PQS Exercise 3.17’s circuit.</p>
+
+    <h3 id="sec-3-3-4">Bernstein–Vazirani <small>(PQS §3.3.4)</small></h3>
+    <p>The Bernstein–Vazirani problem gives you a function f(x) = s · x on n bits, for a secret bit string s, and asks for s.
+      Classically that takes n queries; quantumly, one query to the oracle U<sub>f</sub>|x, y⟩ = |x, y ⊕ f(x)⟩ is enough. PQS
+      draws the oracle as a Z spider on each qubit i with s<sub>i</sub> = 1, all joined to one X spider on the last qubit
+      (PQS (3.88)). The Z spiders copy the bits and the X spider takes the XOR of the copies with y, which is y ⊕ s · x. Feed it
+      |+⟩ on the first n qubits and |−⟩, a Z(π) spider, on the last. The Z(π) is copied through the X spider and lands on
+      exactly the qubits with s<sub>i</sub> = 1. The first n qubits are then in an X-basis state, and the final Hadamards turn it
+      into |s⟩.</p>
+    <p><a class="demo-link" data-demo="pqs03-bv">Open “3.10 Bernstein–Vazirani” ↗</a> — the circuit for s = 101, its
+      amplitudes, and the oracle’s two CNOTs fused into PQS’s (3.88). Exercise 3.8 below proves the copying step for this secret. (Part II’s Chapter 2 built the same circuit from CNOTs and checked it with Dirac notation.)</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-3-4" data-nav="Back to circuits">Extracting circuits from ZX-diagrams <small>(PQS §3.4)</small></h2>
+    <p>Every circuit is a ZX-diagram, but not every ZX-diagram is a circuit: a diagram can be a map that is not unitary.
+      Even when a diagram is known to be unitary, getting a reasonably small circuit out of it is hard in general. PQS states
+      this as the <strong>circuit extraction</strong> problem (Problem 3.4.1). Part II comes back to it more than once.</p>
+    <p>With <strong>post-selection</strong>, though, any diagram is a circuit (PQS §3.4.1). Turn X spiders into Z spiders with
+      color change, and unfuse spiders until each has at most three legs. Then a spider that splits one wire into two is a CNOT
+      onto a fresh qubit in |0⟩. One that starts a wire is a fresh |+⟩. One that merges two wires is a CNOT followed by
+      post-selecting ⟨0|, and one that ends a wire is post-selecting ⟨+|. Hadamards and phases are gates. The result is a
+      circuit that does what the diagram says <em>when every post-selection succeeds</em>, and the chance of that usually
+      shrinks exponentially with the number of post-selections.</p>
+    <p>The Playground’s <span class="ui">As drawn</span> reading does exactly this, following time the way it runs in the
+      drawing. It also reads a cup as a Bell pair and a cap as a post-selected Bell measurement, and it reports the chance. Read this way,
+      even a unitary diagram can cost post-selections. The diagram below is the Bernstein–Vazirani oracle as PQS draws it, a
+      unitary. As drawn, its three-legged X spider merges qubits twice, so the reading needs six qubits and succeeds with chance
+      ¼, though the same map is two CNOTs.</p>
+    <figure class="qpp-figure" data-demo="pqs03-postselect" data-diagram="The oracle (3.88), drawn">
+      <figcaption>The Bernstein–Vazirani oracle for s = 101 as one X spider. It is unitary, but its reading as drawn uses two
+        extra qubits and two post-selections.</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs03-postselect">Open “3.11 Reading a diagram with post-selection” ↗</a> — the
+      diagram and its reading. Change the diagram and the reading follows.</p>
+    <p>Some diagrams can be turned back into circuits without post-selection. A diagram is <strong>circuit-like</strong>
+      when color change and unfusing alone break it into CZ, H and Z(α) gates (Definition 3.4.2). PQS’s Algorithm 3.4.3 optimizes
+      a circuit without ever leaving circuit-like diagrams: turn every X spider into a Z spider, apply (sp), (id), (hh) and an
+      all-Z form of complementarity (PQS (3.89)) as long as they shorten the diagram, and unfuse what is left back into gates.
+      These rewrites keep the diagram circuit-like (Proposition 3.4.4). The Optimizer, in the editor menu under
+      <span class="ui">Compilation (PQS)</span>, does this and more; Part II’s Chapters 4 and 5 explain how extraction works,
+      first for CNOT circuits and then for Clifford ones.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 3 · The ZX-calculus ▸ Exercises</span>.
+      Exercise numbers here are the book’s; “PQS Exercise 3.17” is PQS’s.</p>
+
+    <section class="exercise" data-exercise="pqs03-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Add an X spider, then set its inputs to 2 and its outputs to 1 in the inspector, and type π as its label. Give each leg a
+          wire piece so that it has inputs and an output.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), compare the matrix in the Numbers Editor with the phase-free XOR (open “XOR: an X spider”). Which output does
+          each input go to now?</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c) and (d), count the non-zero entries of the matrix, and look at where they are. A state is a single column.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Numbers multiply when they sit side by side, so build each number from pieces whose values you know from PQS (3.26).
+          The diagram “1/√2: three wires” is one of them.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A Z spider with phase π joined by one wire to an X spider with phase π is √2 e<sup>iπ</sup>. What do you need beside it
+          to make −1?</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>The conjugate only changes the phase. The number 1/√2 is real, so it stays as it is in all three.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A spider does not care which of its legs are inputs: the transpose of a one-output spider is the same spider with one
+          input instead. The diagram editor’s Transpose and Adjoint buttons, applied to a copy of ψ, show you the same.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A CNOT whose control is still |0⟩ does nothing, and a Hadamard on |0⟩ makes |+⟩, a Z spider. Start by removing what does
+          nothing.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>In the Amplitude Viewer, choose a single wire. If it has a state of its own, the viewer shows it; if not, it says the wire
+          is entangled with the others.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Select the X(π) and the control’s Z spider, and choose π-copy. Where do the copies of X(π) land?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>One copy sits on the wire into the target’s X spider. Fuse it in. Now the π has to come off onto the target’s output
+          alone: the legs that should end up phase-free are the target’s input (its Wire piece) and the wire to the control.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>Select the X(π) spider, the Wire piece on q1’s input and the control’s Z spider, and choose Unfuse these legs. If the step
+          into the goal only redraws, name it “Only connectivity matters”.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Color change on the control’s Z spider puts a Hadamard on each of its three legs. Two of them now sit next to the
+          Hadamards that were there already.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>When every leg of a spider goes into a Hadamard, color change can also remove all of them at once. If the last step to the
+          goal only tidies the drawing, name it “Only connectivity matters”.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Check that the four spiders really form a complete bipartite graph: each Z spider must be joined to each X spider, and each
+          spider must have exactly one leg besides.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Select all four and choose strong complementarity. The result is a Z and an X spider; follow the wires to see the swap.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Select the X spider and the Z(π) state on the last qubit, and choose Copy state. Where do the copies go, and which way
+          round are they?</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The copies on the wires into q0’s and q2’s Z spiders fuse into them, and so do the |+⟩ spiders below them. Each fusion
+          leaves one spider with one output on its qubit.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Aim for Z(π/2) X(π/2) Z(π/2), which (eu) turns into H. Color change turns an X spider into a Z spider with Hadamards on
+          both sides.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Change the colors of all three spiders. For the middle one, whose legs both go into Hadamards by then, the rewrite removes
+          them instead of adding more. You should be left with H, three spiders, H.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>Select the three spiders and apply the Euler decomposition backwards. Three Hadamards in a row are one.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Place the measurement on q1 after the CNOT. A control placed on a measured wire makes a classically controlled gate.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>The Numbers Editor shows the circuit as a channel. Compare it with what T does, and check each outcome in your head: with
+          outcome 1 the phase is −π/4 before the correction.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs03-ex11">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For (a), the text next to the reading says how likely the post-selection is. For (b), put a box on the snake in the Diagram
+          Editor and watch the note the reading adds.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), compare with the measure-and-correct reading of the snake: it finds the same kind of corrections, though its
+          circuit is laid out a little differently.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQS</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Z and X spiders: any arity, a phase; phase gates, GHZ states, |±⟩, XOR</td><td>§3.1.1, (3.1)–(3.8)</td><td>Diagram Editor and Numbers Editor; Exercise 3.1</td></tr>
+        <tr><td>ZX-diagrams are built like circuits and are tensor networks; the CNOT from two spiders</td><td>§3.1.2, (3.10)–(3.17)</td><td>“A CNOT from two spiders”</td></tr>
+        <tr><td>Only connectivity matters: a ZX-diagram is a graph with ordered inputs and outputs</td><td>§3.1.3, Prop. 3.1.1</td><td>Drag pieces; the matrix stays</td></tr>
+        <tr><td>Scalar diagrams; ∝ for “equal up to a non-zero number”</td><td>§3.1.4, (3.26)</td><td>Number pieces kept; ≈ steps; Exercise 3.2</td></tr>
+        <tr><td>Conjugate: negate phases; transpose: bend wires; adjoint: both</td><td>§3.1.5, Remark 3.1.2</td><td>Exercise 3.3</td></tr>
+        <tr><td>Universality</td><td>Props 3.1.3, 3.1.4, Thm 3.1.5</td><td>—</td></tr>
+        <tr><td>The seven rules (sp), (id), (π), (cc), (hh), (sc), (eu)</td><td>Fig. 3.1</td><td>One-click rewrites; Rule Reference with PQS names</td></tr>
+        <tr><td>Fusion and identity removal; the GHZ circuit</td><td>§3.2.1, Example 3.2.1</td><td>Fuse spiders, Unfuse, Remove identity</td></tr>
+        <tr><td>π-commutation and state copy; pushing Paulis</td><td>§3.2.2, (3.44), (3.48), Example 3.2.3</td><td>π-copy, Copy state; Exercise 3.5</td></tr>
+        <tr><td>Color change and H·H; CZ is symmetric</td><td>§3.2.3, (3.50), (3.54)</td><td>Color change, Cancel H·H; Exercise 3.6</td></tr>
+        <tr><td>Strong complementarity and complementarity</td><td>§3.2.4, (3.56), (3.59), (3.64)</td><td>Strong complementarity (bialgebra), Disconnect; Exercise 3.7</td></tr>
+        <tr><td>Euler decomposition of H, and its variants</td><td>§3.2.5, (3.81), (3.84)</td><td>Euler decomposition of H; Exercise 3.9</td></tr>
+        <tr><td>Magic state injection</td><td>§3.3.1, (3.85)–(3.86)</td><td>Measurement and classical control; outcomes as phases (aπ); the reading’s S correction; Exercise 3.10</td></tr>
+        <tr><td>Teleportation</td><td>§3.3.2</td><td>Diagram readings: as drawn, pulled taut, measure and correct; Exercise 3.11</td></tr>
+        <tr><td>Detecting entanglement by simplifying</td><td>§3.3.3, (3.87)</td><td>Amplitude Viewer; Exercise 3.4</td></tr>
+        <tr><td>Bernstein–Vazirani by copying a Z(π) through the oracle</td><td>§3.3.4, (3.88)</td><td>Copy state, Fuse spiders; Exercise 3.8</td></tr>
+        <tr><td>Any diagram is a post-selected circuit; circuit-like diagrams</td><td>§3.4, Problem 3.4.1, Def. 3.4.2, Alg. 3.4.3</td><td>The as-drawn reading and its chance; the Optimizer</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>

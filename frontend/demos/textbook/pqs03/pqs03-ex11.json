@@ -1,0 +1,570 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "3.11 Teleportation, read and built",
+ "description": "Read the teleportation snake as a circuit three ways, then add Bob’s corrections to PQS’s teleportation circuit (PQS §3.3.2, §3.4.1).",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Snake · circuit",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "0",
+     "0",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      null,
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": [],
+    "fromDiagram": "doc-1",
+    "reading": "drawn"
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-2",
+   "data": {
+    "name": "Teleportation",
+    "nQubits": 3,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "discard",
+     "discard",
+     "open"
+    ],
+    "columns": [
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "ctrl"
+      },
+      {
+       "gate": "X"
+      }
+     ],
+     [
+      {
+       "gate": "X"
+      },
+      {
+       "gate": "ctrl"
+      },
+      null
+     ],
+     [
+      null,
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "measure"
+      },
+      {
+       "gate": "measure"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Snake",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "cap",
+      "x": 130,
+      "y": 140,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "cup",
+      "x": 190,
+      "y": 320,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-1",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Teleportation · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-2",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-4",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-5",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-6",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-7",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-8",
+      "typeKey": "z-spider",
+      "x": 230,
+      "y": 280,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-9",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-10",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "thick": true
+     },
+     {
+      "id": "node-11",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-12",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 120,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        true
+       ],
+       "out": [
+        false
+       ]
+      }
+     },
+     {
+      "id": "node-13",
+      "typeKey": "dot",
+      "x": 120,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     },
+     {
+      "id": "node-14",
+      "typeKey": "dot",
+      "x": 230,
+      "y": 40,
+      "label": "",
+      "inputs": 1,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null,
+      "legThick": {
+       "in": [
+        false
+       ],
+       "out": []
+      }
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-6",
+      "fromPort": 1,
+      "toNodeId": "node-7",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-8",
+      "fromPort": 1,
+      "toNodeId": "node-9",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-8",
+      "fromPort": 0,
+      "toNodeId": "node-10",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-9",
+      "fromNodeId": "node-9",
+      "fromPort": 0,
+      "toNodeId": "node-11",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-10",
+      "fromNodeId": "node-10",
+      "fromPort": 0,
+      "toNodeId": "node-12",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-11",
+      "fromNodeId": "node-11",
+      "fromPort": 0,
+      "toNodeId": "node-13",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-12",
+      "fromNodeId": "node-12",
+      "fromPort": 0,
+      "toNodeId": "node-14",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.45,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-1",
+         "orientation": "circuit",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-1"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-2"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs03-ex11",
+  "chapter": "3",
+  "number": "3.11",
+  "title": "Teleportation, read and built",
+  "level": 3,
+  "statement": "A ZX-diagram is a circuit with post-selection (PQS §3.4.1), and a cup and a cap make teleportation (PQS §3.3.2). The diagram **Snake** is a cap and a cup joined into a plain wire, bent; the Circuit Editor on the right reads it as a circuit. Choose the reading at its top: As drawn, Pulled taut, Measure and correct.\n\n- (a) and (b) Answer the questions below.\n- (c) The circuit **Teleportation** is PQS’s, up to the measurements: q0 is Alice’s qubit, q1 and q2 a Bell pair, a CNOT from q1 to q0 and H on q1, and both of Alice’s qubits measured and discarded. Add Bob’s corrections on q2, a Z controlled by q1 and an X controlled by q0 (in PQS’s order), so that the circuit is $\\rho \\mapsto \\rho$.",
+  "done": "Both questions are answered, and “Teleportation” is the identity channel.",
+  "book": "textbook/pqs03.html#ex-3-11",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "drawn",
+    "label": "(a) As drawn",
+    "question": "Read as drawn, the cap is a Bell measurement post-selected on one outcome. How likely is that outcome, for any input?",
+    "options": [
+     "1",
+     "1/2",
+     "1/4",
+     "1/8"
+    ],
+    "answer": 2,
+    "explain": "A Bell measurement has four outcomes, all equally likely here whatever the input: the reading reports 1/4. Post-selecting k such caps costs (1/4)^k, which is why PQS §3.4.1 calls this approach unsatisfying.",
+    "why": [
+     "Then there would be nothing to correct: look at what the Circuit Editor reports.",
+     "There are two measured qubits.",
+     null,
+     "There is only one cap."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "correct",
+    "label": "(b) Measure and correct",
+    "question": "Put a box f (one input, one output) on the snake between the cup and the cap, and choose Measure and correct. Why does the reading now keep the cap post-selected?",
+    "options": [
+     "A correction would have to be f P f† for a Pauli P, and for an arbitrary f that is neither a Pauli nor a one-qubit Clifford gate",
+     "Boxes cannot be read as circuits",
+     "The snake with a box on it is no longer a wire, so there is nothing to teleport",
+     "Measurements cannot be followed by named boxes"
+    ],
+    "answer": 0,
+    "explain": "The reading looks for corrections on the output: Pauli gates first, then one-qubit Clifford gates. With f in the way, Bob would need f P f† for a Pauli P, which is a Clifford gate only when f is (Clifford gates are exactly those that carry Paulis to Paulis). With H in place of f the corrections are found: X and Z swap roles.",
+    "why": [
+     null,
+     "It reads a box as a named gate: try it.",
+     "It is fᵀ now (pulled taut), still worth teleporting.",
+     "The reading puts the measurement and corrections after everything else."
+    ]
+   },
+   {
+    "kind": "diagram",
+    "doc": "Teleportation",
+    "equals": "\\rho \\mapsto \\rho",
+    "only": [
+     "H",
+     "ctrl",
+     "X",
+     "Z",
+     "measure"
+    ],
+    "label": "(c) “Teleportation” is the identity channel ρ ↦ ρ"
+   }
+  ],
+  "ungraded": []
+ }
+}

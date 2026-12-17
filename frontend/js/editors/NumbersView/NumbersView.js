@@ -11,6 +11,9 @@
  *   · for a state: its state vector or its density matrix ρ = |ψ⟩⟨ψ| (a switch
  *     picks which); a mixed state has only ρ, unless ρ is pure (rank 1)
  *   · for one qubit: the Bloch sphere (a pure state on the surface, a mixed one inside)
+ *   · as a tensor (PQS ch. 2): the same numbers as an array with one axis per leg, each
+ *     of length 2, or flattened to the vector/matrix; each leg has a color, and hovering
+ *     an entry shows its index on each leg of the diagram (TensorArray.js)
  *   · for a quantum process (the doubled picture): its density operator /
  *     channel, and the probabilities of its classical outcomes
  *
@@ -27,6 +30,8 @@ import { densityOf, pureVector, basisLabels, choiOf } from '../../core/DensityMa
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
+import Highlight from '../../core/Highlight.js';
+import { legsOf, tensorArrayEl, MAX_LEGS } from './TensorArray.js';
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
 import { matrixKinds, rank, singularValues, schmidtCoefficients, hermitianEigenvalues } from '../../core/LinAlg.js';
 import { exportButton } from '../../export/ExportHub.js';
@@ -93,12 +98,14 @@ export default class NumbersView {
     this.doc = null; this.selection = null;
     this.matrixView = st.matrixView === 'colour' ? 'colour' : 'numbers';
     this.stateView = st.stateView === 'density' ? 'density' : 'vector';
+    this.tensorView = st.tensorView === 'flat' ? 'flat' : 'array';
+    this._source = 'numbers-' + Math.random().toString(36).slice(2, 8);   // hover-linking (Highlight.js)
     const start = (st.docId && DocumentStore.get(st.docId)) || DocumentStore.list('circuit')[0] || DocumentStore.list('diagram')[0];
     this._refreshSelect();
     this._link(start ? start.id : null);
   }
 
-  getState() { return { docId: this.doc ? this.doc.id : null, matrixView: this.matrixView, stateView: this.stateView }; }
+  getState() { return { docId: this.doc ? this.doc.id : null, matrixView: this.matrixView, stateView: this.stateView, tensorView: this.tensorView }; }
 
   _refreshSelect() { fillDocSelect(this.selectEl, this.doc ? this.doc.id : ''); }
 
@@ -199,6 +206,7 @@ export default class NumbersView {
   }
 
   render() {
+    Highlight.clear(this._source);        // the tensor's leg marks go with it
     this.bodyEl.innerHTML = '';
     this.tipEl.hidden = true;
     this.wholeBtn.hidden = !this.selection && !(this.doc && this.doc.kind === 'circuit' && this.doc.shownBookmark !== null);
@@ -209,6 +217,7 @@ export default class NumbersView {
     try { subj = this._subject(); } catch (e) { this._note(`Could not read the diagram: ${e.message}`); return; }
     if (subj.none) { this.selNoteEl.textContent = ''; this.wholeBtn.hidden = false; this._note(subj.none); return; }
     this.selNoteEl.textContent = subj.what;
+    this._subj = subj;
     const ir = subj.ir;
     if (subj.sum && !ir.isValid) { this._note(sumNote(subj)); return; }
     if (!ir.isValid) { this._note('The diagram has errors: ' + ir.diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('; ')); return; }
@@ -236,7 +245,7 @@ export default class NumbersView {
     const what = T.rows === 1 && T.cols === 1 ? 'a scalar' : nIn === 0 ? `a state of ${nOut} qubit${nOut === 1 ? '' : 's'}`
       : nOut === 0 ? `an effect on ${nIn} qubit${nIn === 1 ? '' : 's'}` : `a map from ${nIn} to ${nOut} qubit${nOut === 1 ? '' : 's'}`;
     this._head(`It is ${what}`, `${T.rows} × ${T.cols}`);
-    if (T.rows === 1 && T.cols === 1) { this._big(fmt(T.get(0, 0))); return; }
+    if (T.rows === 1 && T.cols === 1) { this._big(fmt(T.get(0, 0))); this._tensor(T, ir); return; }
     if (nIn === nOut && nIn > 0) {
       const U = T, UdU = Tensor.mul(Tensor.dagger(U), U), k = UdU.get(0, 0);
       const isUnitary = Math.abs(k[1]) < 1e-9 && k[0] > 1e-12 && Tensor.equal(UdU, Tensor.scale(k, Tensor.identity(T.cols)), 1e-8);
@@ -247,6 +256,7 @@ export default class NumbersView {
       this._state({ n: nOut, psi: T, rho: () => Tensor.mul(T, Tensor.dagger(T)), vecSub: 'its amplitudes, one per basis state',
         rhoSub: `a pure state: rank 1, tr ρ² = (tr ρ)²${Math.abs(norm2 - 1) > 1e-9 ? ` (tr ρ = ⟨ψ|ψ⟩ = ${round(norm2)})` : ''}` });
     } else this._matrix(nOut === 0 ? 'Row' : 'Matrix', T, basisLabels(nOut), basisLabels(nIn).map(bra));
+    this._tensor(T, ir);
     this._properties(T, nIn, nOut);
     if (nIn === 0) {
       if (nOut === 1) {
@@ -366,6 +376,73 @@ export default class NumbersView {
     const labels = choiLabels(kinds);
     this._matrix('Choi matrix Λ', L, labels, labels.map(bra),
       'Λ = Σᵢⱼ |i⟩⟨j| ⊗ Φ(|i⟩⟨j|): rows and columns are input ⊗ output — in PQP’s picture, the process with its input bent round a doubled cup');
+  }
+
+  /**
+   * As a tensor (PQS ch. 2): one axis per leg, each of length 2. The legs,
+   * each in its color; the array (or, with the switch, the same numbers
+   * flattened). Hovering it colors the legs in the diagram, and an entry
+   * writes its index (0 or 1) beside each one.
+   */
+  _tensor(T, ir) {
+    const legs = legsOf(ir), N = legs.length, nOut = legs.filter(l => l.dir === 'out').length, nIn = N - nOut;
+    // a leg whose wire has a name (an index, as PQS writes them) is called by it
+    if (this.doc && this.doc.kind === 'diagram') for (const l of legs) {
+      const name = l.port && wireName(this.doc, l.port);
+      if (name) l.name = `${name} (${l.name})`;
+    }
+    if ((1 << nOut) !== T.rows || (1 << nIn) !== T.cols) return;          // not one qubit per leg
+    const s = document.createElement('div'); s.className = 'numbers-section numbers-state-as';
+    const t = document.createElement('span'); t.textContent = 'As a tensor';
+    const sw = document.createElement('span'); sw.className = 'numbers-switch';
+    for (const [key, label, tip] of [['array', 'Array', 'An axis for each leg, each of length 2: nested grids, each block marked with its index on that axis'],
+      ['flat', 'Flattened', 'The same numbers in a line: the output legs’ digits make the row, the input legs’ the column — the vector or matrix above']]) {
+      const b = document.createElement('button');
+      b.className = 'numbers-btn' + (this.tensorView === key ? ' on' : ''); b.textContent = label; b.title = tip;
+      b.addEventListener('click', () => { if (this.tensorView !== key) { this.tensorView = key; this.render(); } });
+      sw.appendChild(b);
+    }
+    const sum = document.createElement('span'); sum.className = 'numbers-dim';
+    sum.textContent = N === 0 ? 'no legs: an array with no axes, which is a single number'
+      : `${N} leg${N === 1 ? '' : 's'} (${nIn} in, ${nOut} out): an array with ${N} ax${N === 1 ? 'is' : 'es'}, each of length 2 — 2${sup(N)} = ${1 << N} number${N ? 's' : ''}`;
+    s.append(t, sw, sum);
+    this.bodyEl.appendChild(s);
+    if (!N) return;
+    if (N > MAX_LEGS) { this._note(`Arrays are drawn up to ${MAX_LEGS} legs (${1 << MAX_LEGS} numbers)`); return; }
+
+    // the diagram's legs (or the circuit's wire ends), in their colors, while the pointer is over the tensor
+    // (an entry: its index on each leg)
+    const diagramId = this.doc && this.doc.kind === 'diagram' ? this.doc.id : null;
+    const wires = this.doc && this.doc.kind === 'circuit' ? circuitLegs(this.doc, this._subj, nIn, nOut) : null;
+    const emit = (idx, only = null) => {
+      const pick = (l, k) => only === null || only === k;
+      if (diagramId) {
+        const marks = legs.map((l, k) => l.port && pick(l, k) ? { ...l.port, color: l.color, value: idx ? idx[k] : null } : null).filter(Boolean);
+        Highlight.emit({ docId: diagramId, legs: marks }, this._source);
+      } else if (wires) {
+        const marks = legs.map((l, k) => pick(l, k) ? { dir: l.dir, q: wires[l.dir][l.k], color: l.color, value: idx ? idx[k] : null } : null).filter(Boolean);
+        Highlight.emit({ circuitId: this.doc.id, circuitLegs: marks }, this._source);
+      }
+    };
+    const chips = document.createElement('div'); chips.className = 'tensor-legs';
+    const chipEls = legs.map((l, k) => {
+      const c = document.createElement('span'); c.className = 'tensor-leg';
+      c.style.borderColor = l.color; c.style.color = l.color; c.textContent = l.name;
+      c.title = l.port ? `Leg ${l.name}: axis ${k + 1} of the array (hover to find it in the diagram)`
+        : wires ? `Leg ${l.name}: axis ${k + 1} of the array — qubit ${wires[l.dir][l.k]}’s ${l.dir === 'in' ? 'input' : 'output'} (hover to find it in the circuit)`
+        : `Leg ${l.name}: axis ${k + 1} of the array`;
+      c.addEventListener('mouseenter', () => { arr._mark(null, k); emit(null, k); });
+      c.addEventListener('mouseleave', () => { arr._mark(null); Highlight.clear(this._source); });
+      chips.appendChild(c);
+      return c;
+    });
+    const arr = tensorArrayEl({ T, legs, view: this.tensorView, onHover: (idx, leg) => {
+      chipEls.forEach((c, k) => { c.textContent = idx ? `${legs[k].name} = ${idx[k]}` : legs[k].name; c.classList.toggle('hot', leg === k); });
+      if (idx === null && leg === undefined) { Highlight.clear(this._source); return; }
+      emit(idx, leg === undefined ? null : leg);
+    } });
+    arr.addEventListener('mouseenter', () => emit(null));
+    this.bodyEl.append(chips, arr);
   }
 
   _note(text) { const p = document.createElement('div'); p.className = 'numbers-note'; p.textContent = text; this.bodyEl.appendChild(p); }
@@ -666,6 +743,7 @@ export default class NumbersView {
 
   onResize() {}
   destroy() {
+    Highlight.clear(this._source);
     window.removeEventListener('qpp:selection', this._onSelection);
     DocumentStore.offListChange(this._onStore);
     if (this.doc) this.doc.offChange(this._onDocChange);
@@ -677,7 +755,31 @@ export default class NumbersView {
 /* ---------------- Helpers ---------------- */
 
 const bra = l => l.replace('|', '⟨').replace('⟩', '|');
+
+/**
+ * A circuit's tensor legs as its qubits: { in: [q…], out: [q…] }, leg k of
+ * each kind on qubit in[k] / out[k] — the wires whose end is open, in ⊗ order
+ * (top wire first, or last for Qiskit's order). For the whole circuit or its
+ * selected gates; null when the legs can't be matched to wires.
+ */
+function wireName(doc, port) {
+  const n = doc.nodes.get(port.nodeId);
+  if (!n) return '';
+  let w = doc.wireOnPort(port.nodeId, port.dir, port.port);
+  if (!w && n.type.key === 'identity') w = doc.wireOnPort(port.nodeId, port.dir === 'in' ? 'out' : 'in', 0);   // a Wire piece's open end
+  return (w && w.label) || '';
+}
+
+function circuitLegs(doc, subj, nIn, nOut) {
+  if (!subj || subj.wires || subj.layer || subj.bookmark !== undefined) return null;
+  const c = subj.gates ? subj.gates.circuit : doc, qs = subj.gates ? subj.gates.qubits : [...Array(doc.nQubits).keys()];
+  const order = list => (c.tensorOrder === 'little-endian' ? [...list].reverse() : list);
+  const ins = order(qs.filter((q, i) => (c.inputs ? c.inputs[i] : 'open') === 'open'));
+  const outs = order(qs.filter((q, i) => (c.outputs ? c.outputs[i] : 'open') === 'open'));
+  return ins.length === nIn && outs.length === nOut ? { in: ins, out: outs } : null;
+}
 const sub = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+const sup = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
 /** Labels for the doubled picture's index: a pair (a, b) per quantum wire, one bit per classical wire. */
 const pairLabels = kinds => {
   let labels = [''];

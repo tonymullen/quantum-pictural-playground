@@ -1,0 +1,218 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "3.3 Conjugate, transpose, adjoint",
+ "description": "Draw the conjugate, the transpose and the adjoint of a one-qubit state as ZX-diagrams, and compose them with it (PQS §3.1.5, Exercise 3.6).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 4,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "ψ",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 320,
+      "label": "π/2",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 200,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "scalar",
+      "x": 290,
+      "y": 320,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Conjugate",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "Transpose",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-4",
+   "data": {
+    "name": "Adjoint",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-1",
+         "orientation": "circuit",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-2",
+         "orientation": "circuit",
+         "view": {
+          "fitted": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-2"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs03-ex03",
+  "chapter": "3",
+  "number": "3.3",
+  "title": "Conjugate, transpose, adjoint",
+  "level": 1,
+  "statement": "PQS §3.1.5: negating every phase of a ZX-diagram gives the **conjugate** of its matrix; turning every input into an output and back with cups and caps gives the **transpose**; doing both gives the **adjoint**. The diagram **ψ** is $\\frac{1}{\\sqrt{2}}$ times a Z spider with one output and phase π/2, the state $\\frac{1}{\\sqrt{2}}(|0\\rangle + i|1\\rangle)$.\n\n- (a) In **Conjugate**, draw the conjugate of ψ (a state).\n- (b) In **Transpose**, draw its transpose (an effect: one input, no outputs).\n- (c) In **Adjoint**, draw its adjoint.\n- (d) Answer the question below. *Adapted from PQS Exercise 3.6.*",
+  "done": "The three diagrams are the conjugate, the transpose and the adjoint of ψ, and the question is answered.",
+  "book": "textbook/pqs03.html#ex-3-3",
+  "checks": [
+   {
+    "kind": "matrix",
+    "doc": "Conjugate",
+    "of": "ψ",
+    "op": "conjugate",
+    "label": "(a) “Conjugate” is the conjugate of ψ"
+   },
+   {
+    "kind": "matrix",
+    "doc": "Transpose",
+    "of": "ψ",
+    "op": "transpose",
+    "label": "(b) “Transpose” is the transpose of ψ"
+   },
+   {
+    "kind": "matrix",
+    "doc": "Adjoint",
+    "of": "ψ",
+    "op": "adjoint",
+    "label": "(c) “Adjoint” is the adjoint of ψ"
+   },
+   {
+    "kind": "choice",
+    "id": "compose",
+    "label": "(d) Composing",
+    "question": "Plug ψ into its transpose, and into its adjoint. Which two numbers do you get?",
+    "options": [
+     "1 and 1",
+     "0 and 1",
+     "1 and 0",
+     "i and 1"
+    ],
+    "answer": 1,
+    "explain": "ψᵀψ = ½(1·1 + i·i) = 0, while ψ†ψ = ½(1 + (−i)(i)) = 1: the transpose does not conjugate, so it is not the inner product. This is why PQS works with Z and X and not Y (Remark 3.1.2): (|0⟩ + i|1⟩)/√2 is a Y eigenstate, and it is not its own conjugate.",
+    "why": [
+     "Work out ψᵀψ: the i is not conjugated.",
+     null,
+     "The other way round: ψ is normalized, so ψ†ψ = 1.",
+     "ψᵀψ = ½(1 + i²)."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

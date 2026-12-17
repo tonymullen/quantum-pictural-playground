@@ -208,3 +208,5 @@
 .circuit-reading-bar[hidden] { display: none; }
 .circuit-reading-text { flex: 1 1 240px; color: var(--text-secondary); }
 .circuit-reading-text.bad { color: #e07070; }
+/* the Numbers Editor's tensor: an entry's index beside a wire end, in its leg's color */
+.circuit-leg-index { position: absolute; border-radius: 50%; color: #1e1e1e; font: bold 11px/18px sans-serif; text-align: center; pointer-events: none; z-index: 5; }

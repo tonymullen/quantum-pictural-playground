@@ -1,0 +1,530 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.2 Plugging wires together",
+ "description": "PQS §2.1.6: joining an output to an input sums over the index the two share. “B after A” is two boxes with numbers, A’s output plugged into B’s input; the Numbers Editor shows BA, two legs and four numbers. Delete the wire between them and it shows A ⊗ B instead: four legs, sixteen numbers. The other diagram is PQS’s tensor network (2.6), with its feedback loop drawn as a cup and a cap; the proof “The interchange law” shows that moving boxes along their wires changes nothing.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "B after A",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 320,
+      "label": "A",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 200,
+      "label": "B",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "(2.6) as a tensor network",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 110,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 170,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "identity",
+      "x": 290,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 90,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 90,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "morphism",
+      "x": 140,
+      "y": 330,
+      "label": "f",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "morphism",
+      "x": 290,
+      "y": 330,
+      "label": "h",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "morphism",
+      "x": 220,
+      "y": 210,
+      "label": "g",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-11",
+      "typeKey": "cup",
+      "x": 370,
+      "y": 420,
+      "label": "",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-12",
+      "typeKey": "cap",
+      "x": 330,
+      "y": 120,
+      "label": "",
+      "inputs": 2,
+      "outputs": 0,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit",
+      "label": "a"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-4",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 1,
+      "wireType": "qubit",
+      "label": "b"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit",
+      "label": "c"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-8",
+      "fromPort": 0,
+      "toNodeId": "node-10",
+      "toPort": 0,
+      "wireType": "qubit",
+      "label": "x"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-8",
+      "fromPort": 1,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit",
+      "label": "d"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-9",
+      "fromPort": 0,
+      "toNodeId": "node-10",
+      "toPort": 1,
+      "wireType": "qubit",
+      "label": "y"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-10",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit",
+      "label": "e"
+     },
+     {
+      "id": "wire-9",
+      "fromNodeId": "node-10",
+      "fromPort": 1,
+      "toNodeId": "node-12",
+      "toPort": 0,
+      "wireType": "qubit",
+      "label": "z"
+     },
+     {
+      "id": "wire-10",
+      "fromNodeId": "node-11",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 1,
+      "wireType": "qubit",
+      "label": "z"
+     },
+     {
+      "id": "wire-11",
+      "fromNodeId": "node-11",
+      "fromPort": 1,
+      "toNodeId": "node-12",
+      "toPort": 1,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "The interchange law step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-13",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 320,
+      "label": "A",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-14",
+      "typeKey": "morphism",
+      "x": 260,
+      "y": 320,
+      "label": "C",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-15",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 200,
+      "label": "B",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-16",
+      "typeKey": "morphism",
+      "x": 260,
+      "y": 200,
+      "label": "D",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-12",
+      "fromNodeId": "node-13",
+      "fromPort": 0,
+      "toNodeId": "node-15",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-13",
+      "fromNodeId": "node-14",
+      "fromPort": 0,
+      "toNodeId": "node-16",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-4",
+   "data": {
+    "name": "The interchange law step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-17",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 360,
+      "label": "A",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-18",
+      "typeKey": "morphism",
+      "x": 150,
+      "y": 270,
+      "label": "B",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-19",
+      "typeKey": "morphism",
+      "x": 260,
+      "y": 230,
+      "label": "C",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-20",
+      "typeKey": "morphism",
+      "x": 260,
+      "y": 140,
+      "label": "D",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-14",
+      "fromNodeId": "node-17",
+      "fromPort": 0,
+      "toNodeId": "node-18",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-15",
+      "fromNodeId": "node-19",
+      "fromPort": 0,
+      "toNodeId": "node-20",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-1",
+   "data": {
+    "name": "The interchange law",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-3",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-4",
+      "relation": "=",
+      "note": "only connectivity matters: BA ⊗ DC = (B ⊗ D)(A ⊗ C)",
+      "source": null
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Diagram Editor",
+    "state": {
+     "docId": "doc-2",
+     "orientation": "circuit",
+     "view": {
+      "fitted": true
+     }
+    }
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

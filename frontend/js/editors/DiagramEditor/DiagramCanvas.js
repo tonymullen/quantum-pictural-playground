@@ -116,6 +116,12 @@ export default class DiagramCanvas {
 
   _onHighlight(h) {
     if (h.source === this._source) return;
+    // the Numbers View's tensor: its legs in their colors (an entry: its index on each), TensorArray.js
+    if (h.legs || (h.clear && this._legMarks && this._legMarks.source === h.source)) {
+      this._legMarks = h.legs && h.docId === this.doc.id && h.legs.length ? { source: h.source, legs: h.legs } : null;
+      this.draw();
+      if (h.legs) return;
+    }
     let ids = null;
     if (!h.clear) {
       if (h.docId === this.doc.id && h.nodeIds && h.nodeIds.length) ids = new Set(h.nodeIds);
@@ -461,6 +467,15 @@ export default class DiagramCanvas {
     this._commit();
   }
 
+  /** Name a wire (drawn beside it; evaluation ignores it). */
+  setWireLabel(wire, label) {
+    if (this._locked()) return;
+    if ((wire.label || '') === label) return;
+    this.doc.pushUndo();
+    wire.label = label;
+    this._commit();
+  }
+
   /** Add a Pauli box (PQS §6.2, PauliBox.js), for the string Z, at (x, y) or in the middle of the view. */
   addPauliBox(x, y) {
     if (this._locked()) return null;
@@ -723,6 +738,7 @@ export default class DiagramCanvas {
     }
     for (const node of this.nodes.values()) node.draw(ctx);
     this._drawBoundaryMarkers(ctx);
+    this._drawLegMarks(ctx);
     this._drawHandles(ctx);
     if (g && g.kind === 'wire') this._drawWiringPreview(ctx);
     if (g && g.kind === 'move' && g.moved && g.plugs) this._drawPlugPreview(ctx, g.plugs);
@@ -934,6 +950,31 @@ export default class DiagramCanvas {
       const q = screenPolar(this.orientation, node.x, node.y, this._phaseBeadAngle(node), R + px(20));
       ctx.fillStyle = Ink.line; ctx.font = `${px(12)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       uprightText(ctx, node.label || '0', q.x, q.y);
+    }
+    ctx.restore();
+  }
+
+  /**
+   * The legs of the tensor the Numbers View is showing: a ring in each leg's
+   * color and, for a hovered entry, its index (0 or 1) beside the leg.
+   */
+  _drawLegMarks(ctx) {
+    if (!this._legMarks) return;
+    const px = n => this.px(n);
+    ctx.save();
+    for (const m of this._legMarks.legs) {
+      const node = this.nodes.get(m.nodeId);
+      if (!node || m.port >= (m.dir === 'in' ? node.inputs : node.outputs)) continue;
+      const p = this._portPos(node, m.dir, m.port);
+      ctx.beginPath(); ctx.arc(p.x, p.y, px(7), 0, Math.PI * 2);
+      ctx.strokeStyle = m.color; ctx.lineWidth = px(3); ctx.stroke();
+      if (m.value === null || m.value === undefined) continue;
+      // the index, out along the leg (outputs go on up, inputs on down: the PQP frame)
+      const q = { x: p.x, y: p.y + (m.dir === 'out' ? -1 : 1) * px(34) };   // beyond the boundary's in/out labels
+      ctx.beginPath(); ctx.arc(q.x, q.y, px(9), 0, Math.PI * 2);
+      ctx.fillStyle = m.color; ctx.fill();
+      ctx.fillStyle = '#1e1e1e'; ctx.font = `bold ${px(12)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      uprightText(ctx, String(m.value), q.x, q.y + px(0.5));
     }
     ctx.restore();
   }

@@ -60,7 +60,7 @@ export const MAX_LINES = 8;
 export const READINGS = {
   drawn: { label: 'As drawn', title: 'Time runs up the drawing: a cup is a Bell pair made from |00⟩, a cap is a Bell measurement post-selected on its ⟨00| outcome' },
   taut: { label: 'Pulled taut', title: 'Pull the wires taut first (snakes go; a box round a bend comes out turned, fᵀ), then read it as drawn' },
-  correct: { label: 'Measure and correct', title: 'As drawn, but each cap is a Bell measurement whose outcome is corrected afterwards (Pauli gates controlled by the outcome) instead of post-selected: for a snake, teleportation' },
+  correct: { label: 'Measure and correct', title: 'As drawn, but each cap is a Bell measurement whose outcome is corrected afterwards (Pauli gates, or where none will do a Clifford gate, controlled by the outcome) instead of post-selected: for a snake, teleportation' },
 };
 
 const BASIS_STATE = { 0: '0', 1: '1', '+': '+', '-': '-', '−': '-' };
@@ -261,22 +261,55 @@ function evalWith(ctx, circ) {
   try { return evaluateWithRandomSymbols(ir, ctx.values, ctx.rand, ctx.assumptions).tensor || null; } catch { return null; }
 }
 
-/** A Pauli string on k qubits: ps[i] ∈ '', 'X', 'Y', 'Z' (qubit 0 the most significant). */
-function pauliMatrix(ps) {
-  let M = Tensor.identity(1);
-  for (const p of ps) M = Tensor.kron(M, p ? cellMatrix({ gate: p }) : Tensor.identity(2));
+/** A word of one-qubit gates, in time order (['X', 'S']: X, then S), as a matrix. */
+function wordMatrix(word) {
+  let M = Tensor.identity(2);
+  for (const g of word) M = Tensor.mul(cellMatrix({ gate: g }), M);
   return M;
 }
+
+/** A string of words on k qubits, one per qubit ([] for none; qubit 0 the most significant), as a matrix. */
+function stringMatrix(ws) {
+  let M = Tensor.identity(1);
+  for (const w of ws) M = Tensor.kron(M, w.length ? wordMatrix(w) : Tensor.identity(2));
+  return M;
+}
+
+/**
+ * The 24 one-qubit Clifford gates up to a phase, each as a shortest word in
+ * X, Y, Z, S, S†, H (found breadth first): the corrections tried when no
+ * Pauli will do (magic state injection's S).
+ */
+const CLIFFORDS = (() => {
+  const gates = ['X', 'Y', 'Z', 'S', 'Sdg', 'H'], found = [{ word: [], M: Tensor.identity(2) }];
+  const known = M => found.some(f => Tensor.equalUpToPhase(f.M, M, 1e-9).equal);
+  let layer = [[]];
+  while (found.length < 24 && layer.length) {
+    const next = [];
+    for (const w of layer) for (const g of gates) {
+      const word = [...w, g], M = wordMatrix(word);
+      if (!known(M)) { found.push({ word, M }); next.push(word); }
+    }
+    layer = next;
+  }
+  return found.slice(1).map(f => f.word);
+})();
+const isPauliWord = w => w.length === 1 && PAULI.includes(w[0]);
+
+/** The words a correction string uses, with their gate names (S† for Sdg) for a note: "S", "X then S". */
+const wordText = w => w.map(g => (g === 'Sdg' ? 'S†' : g)).join(' then ');
 
 /** The post-selected circuit with some of the caps' qubits post-selected on ⟨1| instead: one outcome of measuring them. */
 const outcome = (circ, ones) => ({ ...circ, outputs: circ.outputs.map((o, q) => (ones.has(q) ? '1' : o)) });
 
 /**
  * Turn the caps' post-selections into measurements with corrections: for each
- * outcome bit, the Pauli gates on the open outputs that bring that outcome
- * back to the ⟨00| one, found by trying each (the gates between the cap and
- * the outputs must carry a Pauli to a Pauli: Clifford gates). A cap whose
- * outcome cannot be corrected stays post-selected.
+ * outcome bit, the gates on the open outputs that bring that outcome back to
+ * the ⟨00| one. Pauli strings are tried first (the fewest gates first); where
+ * none will do, a one-qubit Clifford gate on one output with Paulis on the
+ * others (up to 3 open outputs). Every outcome, corrected, is then checked
+ * against the ⟨00…| one. A cap whose outcome cannot be corrected stays
+ * post-selected.
  */
 function correctCaps(r, notes) {
   if (!r.caps.length) { notes.push('There is no cap: nothing to measure'); return r; }
@@ -286,26 +319,50 @@ function correctCaps(r, notes) {
   const ctx = { values: new Map(), rand: seededRandom(777) };
   const A = evalWith(ctx, base);
   if (!A) return r;
-  const strings = [];
-  for (let k = 1; k < 4 ** open.length; k++) strings.push(open.map((_, i) => ['', ...PAULI][Math.floor(k / 4 ** (open.length - 1 - i)) % 4]));
-  strings.sort((x, y) => x.filter(Boolean).length - y.filter(Boolean).length);   // the fewest gates first
+  const k = open.length;
+  const paulis = [];
+  for (let v = 1; v < 4 ** k; v++) paulis.push(open.map((_, i) => { const p = ['', ...PAULI][Math.floor(v / 4 ** (k - 1 - i)) % 4]; return p ? [p] : []; }));
+  const size = ws => ws.reduce((t, w) => t + w.length, 0);
+  paulis.sort((x, y) => size(x) - size(y));                                 // the fewest gates first
+  // where no Pauli will do: one Clifford gate on one output, Paulis on the others
+  const cliffords = [];
+  if (k <= 3) for (let i = 0; i < k; i++) for (const c of CLIFFORDS) if (!isPauliWord(c))
+    for (const ps of [open.map(() => []), ...paulis]) if (!ps[i].length) cliffords.push(ps.map((w, j) => (j === i ? c : w)));
+  cliffords.sort((x, y) => size(x) - size(y));
   const fixFor = bit => {
     const B = evalWith(ctx, outcome(base, new Set([bit])));
     if (!B) return null;
-    for (const ps of strings) if (Tensor.equalUpToPhase(A, Tensor.mul(pauliMatrix(ps), B), 1e-7).equal) return ps;
+    for (const ws of paulis) if (Tensor.equalUpToPhase(A, Tensor.mul(stringMatrix(ws), B), 1e-7).equal) return ws;
+    for (const ws of cliffords) if (Tensor.equalUpToPhase(A, Tensor.mul(stringMatrix(ws), B), 1e-7).equal) return ws;
     return null;
   };
-  const measured = [], corrections = [], kept = [];
+  // every outcome of these bits, corrected (corrections in order), is the ⟨00…| one up to a phase
+  const correctsAll = (bits, corr) => {
+    for (let v = 1; v < 2 ** bits.length; v++) {
+      const ones = new Set(bits.filter((_, i) => (v >> i) & 1));
+      const B = evalWith(ctx, outcome(base, ones));
+      if (!B) return false;
+      let M = Tensor.identity(2 ** k);
+      for (const c of corr) if (ones.has(c.ctrl)) M = Tensor.mul(stringMatrix(open.map(q => (c.targets.find(t => t[0] === q) || [q, []])[1])), M);
+      if (!Tensor.equalUpToPhase(A, Tensor.mul(M, B), 1e-7).equal) return false;
+    }
+    return true;
+  };
+  const measured = [], corrections = [], kept = [], clifford = [];
   for (const cap of r.caps) {
     const fa = fixFor(cap.a), fb = fixFor(cap.b);
     if (!fa || !fb) { kept.push(cap); continue; }
+    const mine = [[cap.a, fa], [cap.b, fb]].map(([bit, ws]) => ({ ctrl: bit, targets: open.map((q, i) => [q, ws[i]]).filter(([, w]) => w.length) }));
+    if (!correctsAll([...measured, cap.a, cap.b], [...corrections, ...mine])) { kept.push(cap); continue; }
     measured.push(cap.a, cap.b);
-    for (const [bit, ps] of [[cap.a, fa], [cap.b, fb]]) corrections.push({ ctrl: bit, targets: open.map((q, i) => [q, ps[i]]).filter(([, p]) => p) });
+    corrections.push(...mine);
+    for (const c of mine) for (const [, w] of c.targets) if (!isPauliWord(w)) clifford.push(wordText(w));
   }
+  if (clifford.length) notes.push(`No Pauli gate corrects ${clifford.length === 1 ? 'one outcome' : 'some outcomes'}: the correction ${[...new Set(clifford)].join(', ')} is a Clifford gate, controlled by the outcome`);
   if (kept.length) {
     const all = kept.length === r.caps.length;
     const who = all ? (kept.length === 1 ? 'The cap' : 'The caps') : `${kept.length} of the ${r.caps.length} caps`;
-    notes.push(`${who} could not be corrected: its outcome would have to be undone through a box that is not a Clifford gate, so ${kept.length === 1 ? 'it stays' : 'they stay'} post-selected`);
+    notes.push(`${who} could not be corrected: no Pauli gate${k <= 3 ? ', or one-qubit Clifford gate,' : ''} on the outputs undoes ${kept.length === 1 ? 'its' : 'their'} other outcome${k > 3 ? ' (Clifford corrections are only searched for up to 3 outputs)' : ''}, so ${kept.length === 1 ? 'it stays' : 'they stay'} post-selected`);
   }
   if (!measured.length) return r;
   const columns = base.columns.map(c => c.map(x => (x ? { ...x } : null)));
@@ -313,11 +370,14 @@ function correctCaps(r, notes) {
   columns.push(m);
   const columnNodes = [...r.columnNodes, r.caps.filter(c => !kept.includes(c)).map(c => c.nodeId)];
   for (const c of corrections) {
-    const col = new Array(n).fill(null);
-    col[c.ctrl] = { gate: 'ctrl' };
-    for (const [q, p] of c.targets) col[q] = { gate: p };
-    columns.push(col);
-    columnNodes.push(r.caps.filter(x => x.a === c.ctrl || x.b === c.ctrl).map(x => x.nodeId));
+    const depth = Math.max(...c.targets.map(([, w]) => w.length));
+    for (let d = 0; d < depth; d++) {                                         // a word's gates, one step each, all controlled by the bit
+      const col = new Array(n).fill(null);
+      col[c.ctrl] = { gate: 'ctrl' };
+      for (const [q, w] of c.targets) if (w[d]) col[q] = { gate: w[d] };
+      columns.push(col);
+      columnNodes.push(r.caps.filter(x => x.a === c.ctrl || x.b === c.ctrl).map(x => x.nodeId));
+    }
   }
   const outputs = base.outputs.map((o, q) => (measured.includes(q) ? 'discard' : o));
   return {
@@ -402,9 +462,12 @@ function checkCorrected(doc, result) {
     const cols = circ.columns.map(c => [...c]);
     for (const c of corrections) {
       if (!ones.has(c.ctrl)) continue;
-      const col = new Array(base.nQubits).fill(null);
-      for (const [q, p] of c.targets) col[q] = { gate: p };
-      cols.push(col);
+      const depth = Math.max(...c.targets.map(([, w]) => w.length));
+      for (let d = 0; d < depth; d++) {
+        const col = new Array(base.nQubits).fill(null);
+        for (const [q, w] of c.targets) if (w[d]) col[q] = { gate: w[d] };
+        cols.push(col);
+      }
     }
     const branch = { ...circ, columns: cols, id: 'reading' };
     const cIR = circuitToIR(branch);
