@@ -1,14 +1,19 @@
 /**
  * Rewrites — PQP's diagrammatic rules, applied to a selection.
  *
- *   spider fusion        two connected spiders of one color → one; phases add   (PQP Thm 8.34, 9.15)
- *   identity             a phase-free spider with one input and one output → a wire
+ *   spider fusion        two connected spiders of one color → one; phases add   (PQP Thm 8.34, 9.15);
+ *                        also when they are joined through a cup or cap (a bent wire)
+ *   unfuse               (sp) backwards: a spider's phase onto a spider of its own, or the legs to the
+ *                        selected neighbors onto a new phase-free spider (PQS §3.2.1)
+ *   identity             a phase-free spider with two legs → a wire; with both legs inputs or both
+ *                        outputs, a cap or a cup (PQS Remark 3.2.2: only connectivity matters)
  *   identity box         a Wire node (the identity process 1_A drawn as a box) → a plain wire  (PQP 3.4)
  *   identity (selection) any selection that equals plain wires on its legs (checked, under the proof's
  *                        assumptions: V ∘ V† for a unitary V, H ∘ H, …) → those wires
  *   H–H                  two Hadamards in a row → a wire (H is self-inverse)
  *   color change        Z(α) ↔ X(α) with H on every leg  (and back)            (PQP (9.125))
- *   π-copy               X(π) through Z(α): Z(−α) with X(π) on every other leg  (PQP Prop. 9.116)
+ *   π-copy               X(π) through Z(α): Z(−α) with X(π) on every other leg  (PQP Prop. 9.116);
+ *                        the X(π) may have its two legs either way round (a bent one leaves a cup or cap)
  *   state copy           a basis state through a phase-free spider: copied      (PQP (8.21), Prop. 9.68)
  *   complementarity      a Z and an X spider joined by two wires: disconnected  (PQP (9.30), Hopf)
  *   basis copy           a computational basis state or effect (0, 1, or a summed index i) through a
@@ -48,6 +53,7 @@ import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { scalarLabel } from '../../core/CircuitToIR.js';
 import { parseScalarLabel } from '../../core/ScalarLabel.js';
 import { copyFragment, pasteFragment, regionBoundary, replaceRegion } from './Fragment.js';
+import { phaseWith, outcomeOf, outcomeVarsIn, assignments } from '../../core/OutcomePhases.js';
 
 /** What the proof a diagram is a step of assumes about its symbols (e.g. { V: 'unitary' }); none elsewhere. */
 let proofLookup = () => null;
@@ -120,6 +126,34 @@ function addPhases(a, b) {
   for (const [k, r] of Object.entries(b.symbols)) { s[k] = s[k] ? addRat(s[k], r) : r; if (!s[k].num) delete s[k]; }
   return { constant: a.constant.add(b.constant), symbols: s };
 }
+/** A proof's measurement-outcome variables (its "for all" bits a ∈ {0, 1}, written aπ in phases). */
+const outcomeVars = doc => ((proofOf(doc) || {}).forAll || []);
+/**
+ * An outcome term kaπ only matters mod 2π (a is 0 or 1), so its coefficient
+ * is taken mod 2, in (−1, 1]: 2aπ is 0, and −aπ is aπ.
+ */
+function reduceOutcomes(p, vars) {
+  if (!p || !vars.length) return p;
+  const symbols = {};
+  for (const [k, r] of Object.entries(p.symbols)) {
+    const v = outcomeOf(k);
+    if (!v || !vars.includes(v)) { symbols[k] = r; continue; }
+    let num = ((r.num % (2 * r.den)) + 2 * r.den) % (2 * r.den);
+    if (num > r.den) num -= 2 * r.den;
+    if (num) symbols[k] = { num, den: r.den };
+  }
+  return { constant: p.constant, symbols };
+}
+/** Is the phase an outcome π, kaπ with k odd (a an outcome variable): X(aπ), as PQS writes a measured X? */
+function outcomePi(p, vars) {
+  if (!p || !p.constant.mod2().isZero()) return null;
+  const ks = Object.entries(p.symbols);
+  if (ks.length !== 1) return null;
+  const [name, r] = ks[0], v = outcomeOf(name);
+  return v && vars.includes(v) && r.den === 1 && Math.abs(r.num) % 2 === 1 ? name : null;
+}
+/** A phase that is a number plus outcome terms with whole coefficients (each its own negative, mod 2π). */
+const numericBut = (p, vars) => !!p && Object.entries(p.symbols).every(([k, r]) => { const v = outcomeOf(k); return v && vars.includes(v) && r.den === 1; });
 const negPhase = p => ({ constant: p.constant.neg(), symbols: Object.fromEntries(Object.entries(p.symbols).map(([k, r]) => [k, { num: -r.num, den: r.den }])) });
 const isZeroPhase = p => p && p.constant.mod2().isZero() && !Object.keys(p.symbols).length;
 const isPiPhase = p => p && p.constant.mod2().isPI() && !Object.keys(p.symbols).length;
@@ -173,6 +207,30 @@ function bypass(doc, n) {
   if (wo) connect(doc, id, 0, doc.nodes.get(wo.toNodeId), wo.toPort);
   return id;
 }
+
+/**
+ * A two-legged node whose legs are both inputs (or both outputs) becomes a
+ * cap (or a cup) on the same wires: a bent piece of wire. Returns the bend.
+ */
+function toBend(doc, n) {
+  const cap = n.inputs === 2;
+  const b = add(doc, cap ? NODE_TYPES.CAP : NODE_TYPES.CUP, n.x, n.y, { thick: !!n.thick });
+  for (const l of legs(doc, n)) {
+    drop(doc, [l.w]);
+    if (cap) connect(doc, l.other, l.otherPort, b, l.port); else connect(doc, b, l.port, l.other, l.otherPort);
+  }
+  doc.nodes.delete(n.id);
+  doc.fitBends && doc.fitBends();
+  return b;
+}
+const twoLegged = n => n.inputs + n.outputs === 2;
+const isBend = n => n && (n.type.key === 'cup' || n.type.key === 'cap');
+/** Cups and caps joining a to b: one leg on each (a bent wire between them). */
+const bendsBetween = (doc, a, b) => {
+  const want = [a.id, b.id].sort().join('|');
+  return [...doc.nodes.values()].filter(k => isBend(k) && legs(doc, k).length === 2
+    && legs(doc, k).map(l => l.other.id).sort().join('|') === want);
+};
 
 /* ---------------- Graph-like diagrams (PQS ch. 5, 7) ---------------- */
 
@@ -470,11 +528,18 @@ const RULES = [
     id: 'fuse', name: 'Fuse spiders', ref: 'spider fusion (PQP Thm 8.34; with phases Thm 9.15)',
     match(doc, sel) {
       // white dots fuse too, whatever their legs (PQP Thm 8.34, and Thm 8.72 for dots joined by a thick wire)
-      const pair = (a, b) => a && b && a !== b && (isSpider(a) || isDot(a)) && a.type === b.type && (isDot(a) || !!a.thick === !!b.thick) && wireBetween(doc, a, b).length > 0;
+      const joined = (a, b) => wireBetween(doc, a, b).length > 0 || (isSpider(a) && bendsBetween(doc, a, b).length > 0);
+      const pair = (a, b) => a && b && a !== b && (isSpider(a) || isDot(a)) && a.type === b.type && (isDot(a) || !!a.thick === !!b.thick) && joined(a, b);
       if (sel.length === 2 && pair(sel[0], sel[1])) return { a: sel[0], b: sel[1] };
       if (sel.length === 1 && (isSpider(sel[0]) || isDot(sel[0]))) {
-        const ns = [...new Set(legs(doc, sel[0]).map(l => l.other))].filter(o => pair(sel[0], o));
+        const near = legs(doc, sel[0]).flatMap(l => (isBend(l.other) ? legs(doc, l.other).map(m => m.other) : [l.other]));
+        const ns = [...new Set(near)].filter(o => pair(sel[0], o));
         if (ns.length === 1) return { a: sel[0], b: ns[0] };
+      }
+      // a spider, a cup or cap, and the spider on its other leg
+      if (sel.length === 3) {
+        const k = sel.find(isBend), ab = sel.filter(n => n !== k);
+        if (k && ab.length === 2 && pair(ab[0], ab[1]) && bendsBetween(doc, ab[0], ab[1]).includes(k)) return { a: ab[0], b: ab[1] };
       }
       return null;
     },
@@ -482,8 +547,10 @@ const RULES = [
       if (isDot(a)) return { nodes: [fuseDots(doc, a, b)] };
       const pa = phaseOf(a.label), pb = phaseOf(b.label);
       if (!pa || !pb) return { ok: false, why: 'A phase is not of the form α, 2α−π/2, …' };
-      const between = new Set(wireBetween(doc, a, b));
-      const s = add(doc, a.type, (a.x + b.x) / 2, (a.y + b.y) / 2, { thick: !!a.thick, label: labelOf(addPhases(pa, pb)) });
+      // the wires between them, and any cup or cap joining them (a bent wire between them goes too)
+      const bends = bendsBetween(doc, a, b);
+      const between = new Set([...wireBetween(doc, a, b), ...bends.flatMap(k => legs(doc, k).map(l => l.w))]);
+      const s = add(doc, a.type, (a.x + b.x) / 2, (a.y + b.y) / 2, { thick: !!a.thick, label: labelOf(reduceOutcomes(addPhases(pa, pb), outcomeVars(doc))) });
       let nin = 0, nout = 0;
       const moves = [];
       for (const n of [a, b]) for (const l of legs(doc, n)) {
@@ -499,7 +566,64 @@ const RULES = [
         else connect(doc, s, port, l.other, l.otherPort);
       }
       doc.nodes.delete(a.id); doc.nodes.delete(b.id);
+      for (const k of bends) doc.nodes.delete(k.id);
       return { nodes: [s] };
+    },
+  },
+  {
+    // (sp) backwards (PQS §3.2.1): a spider's phase onto a one-legged spider of its own, joined by a new wire
+    id: 'unfuse-phase', name: 'Unfuse the phase', ref: 'spider fusion backwards: Z(α) is a phase-free Z spider joined to a one-legged Z(α) (PQS (sp), §3.2.1)',
+    match(doc, sel) {
+      const n = sel.length === 1 && sel[0];
+      if (!n || !isSpider(n)) return null;
+      const ph = phaseOf(n.label);
+      return ph && !isZeroPhase(ph) && n.inputs + n.outputs > 0 ? { n } : null;
+    },
+    apply(doc, { n }) {
+      // the phase spider feeds the spider from before it (in PQP's frame, below)
+      const t = add(doc, n.type, n.x - 26, n.y + 34, { label: n.label, thick: !!n.thick, inputs: 0, outputs: 1 });
+      n.inputs += 1;
+      connect(doc, t, 0, n, n.inputs - 1);
+      n.label = '';
+      doc.refreshLegs && doc.refreshLegs();
+      return { nodes: [n, t] };
+    },
+  },
+  {
+    // (sp) backwards: the legs to the selected neighbors move onto a new phase-free spider, joined to this one
+    // by a wire (one neighbor: an identity spider on that leg, (id) backwards)
+    id: 'unfuse-legs', name: 'Unfuse these legs', ref: 'spider fusion backwards: the legs to the selected pieces move onto a new phase-free spider of the same color, joined by one wire (PQS (sp), §3.2.1)',
+    match(doc, sel) {
+      if (sel.length < 2) return null;
+      const cands = sel.filter(n => isSpider(n) && sel.every(m => m === n || wireBetween(doc, n, m).length > 0));
+      if (cands.length !== 1) return null;                 // which spider is unfused must be clear
+      const n = cands[0];
+      return { n, near: sel.filter(m => m !== n) };
+    },
+    apply(doc, { n, near }) {
+      const nearIds = new Set(near.map(m => m.id));
+      const all = legs(doc, n), moved = all.filter(l => nearIds.has(l.other.id)), kept = all.filter(l => !nearIds.has(l.other.id));
+      const outMoved = moved.filter(l => l.dir === 'out').length, inMoved = moved.length - outMoved;
+      const after = outMoved >= inMoved;                    // the new spider comes after this one (it takes outputs), or before
+      const openIn = countOpen(doc, n, 'in'), openOut = countOpen(doc, n, 'out');
+      const cx = near.reduce((t, m) => t + m.x, 0) / near.length, cy = near.reduce((t, m) => t + m.y, 0) / near.length;
+      const a = add(doc, n.type, n.x, n.y, { label: n.label, thick: !!n.thick });
+      const b = add(doc, n.type, n.x + 0.45 * (cx - n.x), n.y + 0.45 * (cy - n.y) + (after ? -18 : 18), { label: '', thick: !!n.thick });
+      drop(doc, all.map(l => l.w));
+      const place = (s, ls) => {
+        let i = 0, o = 0;
+        for (const l of ls) {
+          if (l.dir === 'in') connect(doc, l.other, l.otherPort, s, i++); else connect(doc, s, o++, l.other, l.otherPort);
+        }
+        return { i, o };
+      };
+      const ka = place(a, kept), kb = place(b, moved);
+      a.inputs = ka.i + openIn + (after ? 0 : 1); a.outputs = ka.o + openOut + (after ? 1 : 0);
+      b.inputs = kb.i + (after ? 1 : 0); b.outputs = kb.o + (after ? 0 : 1);
+      if (after) connect(doc, a, a.outputs - 1, b, b.inputs - 1); else connect(doc, b, b.outputs - 1, a, a.inputs - 1);
+      doc.nodes.delete(n.id);
+      doc.refreshLegs && doc.refreshLegs();
+      return { nodes: [a, b] };
     },
   },
   {
@@ -507,9 +631,12 @@ const RULES = [
     match(doc, sel) {
       const n = sel.length === 1 && sel[0];
       if (n && isDot(n) && n.inputs === 1 && n.outputs === 1 && !n.portIsThick('in', 0) && !n.portIsThick('out', 0)) return { n };   // a classical wire (PQP (8.39)); thick legs would be decoherence
-      return n && isSpider(n) && n.inputs === 1 && n.outputs === 1 && isZeroPhase(phaseOf(n.label)) ? { n } : null;
+      return n && isSpider(n) && twoLegged(n) && isZeroPhase(phaseOf(n.label)) ? { n } : null;
     },
-    apply(doc, { n }) { const id = bypass(doc, n); return { nodes: id ? [id] : [] }; },
+    apply(doc, { n }) {
+      if (n.inputs !== 1) return { nodes: [toBend(doc, n)] };           // both legs one way: a cup or a cap (PQS Remark 3.2.2)
+      const id = bypass(doc, n); return { nodes: id ? [id] : [] };
+    },
   },
   {
     // PQP (3.4) and Def. 3.8(b): an identity box connected to another box vanishes
@@ -635,7 +762,10 @@ const RULES = [
   {
     id: 'picopy', name: 'π-copy', ref: 'π-copy: X(π) passes through Z(α), which becomes Z(−α) (PQP Prop. 9.116)',
     match(doc, sel) {
-      const isPi = (p, s) => p && isSpider(p) && p.type !== s.type && p.inputs === 1 && p.outputs === 1 && !!p.thick === !!s.thick && isPiPhase(phaseOf(p.label));
+      const vars = outcomeVars(doc);
+      // X(π), or X(aπ) for an outcome a when s's phase is a number (then (−1)^a times it is still a phase: c − 2c·aπ)
+      const isPi = (p, s) => p && isSpider(p) && p.type !== s.type && twoLegged(p) && !!p.thick === !!s.thick
+        && (isPiPhase(phaseOf(p.label)) || (outcomePi(phaseOf(p.label), vars) && numericBut(phaseOf(s.label), vars)));
       const piOn = s => legs(doc, s).filter(l => isPi(l.other, s));
       if (sel.length === 2) for (const [s, p] of [[sel[0], sel[1]], [sel[1], sel[0]]])
         if (isSpider(s) && isPi(p, s) && wireBetween(doc, s, p).length === 1 && phaseOf(s.label)) return { s, p };
@@ -648,21 +778,33 @@ const RULES = [
     apply(doc, { s, p }) {
       const link = wireBetween(doc, s, p)[0];
       const sDir = link.fromNodeId === s.id ? 'out' : 'in', sPort = sDir === 'out' ? link.fromPort : link.toPort;
-      // p's other leg (its far side) takes p's place on s
-      const far = legs(doc, p).find(l => l.w !== link);
-      drop(doc, [link, far ? far.w : null].filter(Boolean));
-      doc.nodes.delete(p.id);
-      // p sat on one wire: whatever was on its far side now meets s directly
-      if (far) {
-        if (sDir === 'in') connect(doc, far.other, far.otherPort, s, sPort);
-        else connect(doc, s, sPort, far.other, far.otherPort);
+      const typ = p.type;
+      if (p.inputs !== 1) {
+        // an X(π) with both legs one way is π on a bent wire: it moves off, and the wire stays bent (a cup or cap)
+        toBend(doc, p);
+      } else {
+        // p's other leg (its far side) takes p's place on s
+        const far = legs(doc, p).find(l => l.w !== link);
+        drop(doc, [link, far ? far.w : null].filter(Boolean));
+        doc.nodes.delete(p.id);
+        // p sat on one wire: whatever was on its far side now meets s directly
+        if (far) {
+          if (sDir === 'in') connect(doc, far.other, far.otherPort, s, sPort);
+          else connect(doc, s, sPort, far.other, far.otherPort);
+        }
       }
-      s.label = labelOf(negPhase(phaseOf(s.label)));
+      const vars = outcomeVars(doc), sp = phaseOf(s.label), out = outcomePi(phaseOf(p.label), vars);
+      if (out) {
+        // X(aπ) through Z(c + outcome terms): Z((−1)^a c + …) = Z(c − 2c·aπ + …) (the outcome terms are their own negatives)
+        const num = -2 * sp.constant.num, den = sp.constant.den, g = gcd(num, den);
+        const extra = { constant: Phase.ZERO, symbols: num ? { [out]: { num: num / g, den: den / g } } : {} };
+        s.label = labelOf(reduceOutcomes(addPhases(sp, extra), vars));
+      } else s.label = labelOf(reduceOutcomes(negPhase(sp), vars));
       doc.refreshLegs && doc.refreshLegs();
       const added = [];
-      const typ = p.type;
-      for (let i = 0; i < s.inputs; i++) if (!(sDir === 'in' && i === sPort)) added.push(insertOnLeg(doc, s, 'in', i, typ, { label: 'π', thick: !!s.thick }));
-      for (let i = 0; i < s.outputs; i++) if (!(sDir === 'out' && i === sPort)) added.push(insertOnLeg(doc, s, 'out', i, typ, { label: 'π', thick: !!s.thick }));
+      const piLabel = out ? p.label : 'π';                         // the copies: X(π), or X(aπ)
+      for (let i = 0; i < s.inputs; i++) if (!(sDir === 'in' && i === sPort)) added.push(insertOnLeg(doc, s, 'in', i, typ, { label: piLabel, thick: !!s.thick }));
+      for (let i = 0; i < s.outputs; i++) if (!(sDir === 'out' && i === sPort)) added.push(insertOnLeg(doc, s, 'out', i, typ, { label: piLabel, thick: !!s.thick }));
       return { nodes: [s, ...added] };
     },
   },
@@ -1347,6 +1489,19 @@ export function applyRewrite(doc, rule, ctx = rule.ctx) {
   let res;
   try { res = r.apply(doc, ctx) || {}; } catch (e) { doc._restore(snapshot); return { ok: false, why: e.message }; }
   if (res.ok === false) { doc._restore(snapshot); return res; }
+  // Outcome variables in phases (aπ, a ∈ {0, 1}): the rewrite must hold for every assignment, not for a random phase
+  const ovars = outcomeVarsIn([...before.nodes.values(), ...doc.nodes.values()].filter(n => isSpider(n) || n.type.key === 'h-box').map(n => n.label), outcomeVars(doc));
+  if (ovars.length) {
+    const put = (d, asg) => { const c = DiagramDocument.copyOf(d); for (const n of c.nodes.values()) if (isSpider(n) || n.type.key === 'h-box') n.label = phaseWith(n.label, asg); return c; };
+    const cases = assignments(ovars).map(asg => [put(before, asg), put(doc, asg)]);
+    const all = rel => cases.every(([b, a]) => checkStep(b.toIR(), a.toIR(), rel, { assumptions }).status === 'ok');
+    const relation = r.approx ? '≈' : all('=') ? '=' : '≈';
+    if (!all(relation)) {
+      doc._restore(snapshot);
+      return { ok: false, why: `This rewrite would change the diagram for some value of ${ovars.join(', ')} — left as it was` };
+    }
+    return { ok: true, relation, scalar: null, nodes: res.nodes || [] };
+  }
   // The scalar it introduces, when both sides are numeric
   let relation = '=', scalar = null;
   const tb = safeEval(before), ta = safeEval(doc);

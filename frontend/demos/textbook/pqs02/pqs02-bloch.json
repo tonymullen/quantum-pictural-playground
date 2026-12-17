@@ -1,0 +1,163 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.4 A qubit on the Bloch sphere",
+ "description": "PQS §2.2.2: a qubit state, up to a global phase, is cos(θ/2)|0⟩ + e^{iα} sin(θ/2)|1⟩, a point on the Bloch sphere. Here H makes |+⟩ and T = Z(π/4) turns it an eighth of a turn about the Z axis. The Numbers Editor draws the point (drag to turn the sphere); the Amplitude Viewer shows the two amplitudes and the Born-rule probabilities, ½ each. Swap T for S or Z and watch the point move round the equator.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "One qubit",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      }
+     ],
+     [
+      {
+       "gate": "T"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "One qubit · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 360,
+      "label": "π/4",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "vertical",
+  "ratio": 0.35,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-1"
+    }
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Amplitude Viewer",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

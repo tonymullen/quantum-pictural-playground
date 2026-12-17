@@ -1,0 +1,276 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.7 Traces from cups and caps",
+ "description": "Build the trace of a matrix and the partial trace of CNOT from cups and caps, and work out what the partial trace is.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Trace of M",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 240,
+      "label": "M",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         2,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Partial trace of CNOT",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 240,
+      "label": "CNOT",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.5,
+    "children": [
+     {
+      "type": "split",
+      "direction": "horizontal",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-1",
+         "orientation": "circuit",
+         "view": {
+          "fitted": true
+         }
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Diagram Editor",
+        "state": {
+         "docId": "doc-2",
+         "orientation": "circuit",
+         "view": {
+          "fitted": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-2"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex07",
+  "chapter": "2",
+  "number": "2.7",
+  "title": "Traces from cups and caps",
+  "level": 3,
+  "statement": "The partial trace Tr_X(f) sums f’s last input index together with its last output index (PQS §2.1.6). Drawn naively, it is a wire from an output back to an input; with a cup and a cap it is an ordinary diagram (§2.1.7).\n\n- (a) The diagram **Trace of M** holds a box M = (2 1) (0 3). Add a cup and a cap and wire them so that the diagram is tr M, a number.\n- (b) The diagram **Partial trace of CNOT** holds CNOT as a box, q0 (the control) on its first legs. Loop its **second** output round to its second input with a cup and a cap, leaving a map from one qubit to one qubit.\n- (c) Answer the question below.",
+  "done": "Both diagrams are right, made with a cup and a cap each, and the question is answered.",
+  "book": "textbook/pqs02.html#ex-2-7",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Trace of M",
+    "equals": "5",
+    "nodes": {
+     "morphism": [
+      "M"
+     ],
+     "cup": [
+      ""
+     ],
+     "cap": [
+      ""
+     ]
+    },
+    "label": "(a) “Trace of M” is tr M, made with a cup and a cap"
+   },
+   {
+    "kind": "diagram",
+    "doc": "Partial trace of CNOT",
+    "equals": "2|0\\rangle\\langle 0|",
+    "nodes": {
+     "morphism": [
+      "CNOT"
+     ],
+     "cup": [
+      ""
+     ],
+     "cap": [
+      ""
+     ]
+    },
+    "label": "(b) “Partial trace of CNOT” traces out the second qubit, with a cup and a cap"
+   },
+   {
+    "kind": "choice",
+    "id": "why",
+    "label": "(c) What is left",
+    "question": "Tracing out CNOT’s second qubit leaves 2|0⟩⟨0|. Why?",
+    "options": [
+     "CNOT is |0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ X, and tr I = 2 while tr X = 0",
+     "The cup and the cap each contribute a factor of √2",
+     "The trace of any unitary is 2",
+     "CNOT is its own inverse, so tracing it gives twice a projector"
+    ],
+    "answer": 0,
+    "explain": "Sums distribute over diagrams (§2.1.5): trace each term. |0⟩⟨0| ⊗ I gives |0⟩⟨0| tr I = 2|0⟩⟨0|, and |1⟩⟨1| ⊗ X gives |1⟩⟨1| tr X = 0. Tracing out the first qubit instead would give I + X.",
+    "why": [
+     null,
+     "The cup and cap of PQS (2.9) are unnormalized: Σᵢ|ii⟩ has no factor of 1/√2, and the snake is exactly a wire.",
+     "tr X = 0 and tr Z = 0, yet both are unitary.",
+     "Being its own inverse says nothing about its trace: X is its own inverse and tr X = 0."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

@@ -36,6 +36,7 @@ import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.j
 import SyncController from '../js/core/SyncController.js';
 import { checkStep, parsePhaseExpr } from '../js/core/ProofCheck.js';
 import { ruleById, searchRules } from '../js/core/RuleBook.js';
+import { phaseWith } from '../js/editors/EquationEditor/ProofDocument.js';
 import { analyse as booleanOf, synthesise as synthCNOT, subspaceOf, andForm, andFormOfTable, oracleOf } from '../js/core/BooleanCircuit.js';
 import { optimise as zxOptimise, gatesToColumns } from '../js/core/ZXOptimise.js';
 import * as Stab from '../js/core/Stabiliser.js';
@@ -3242,6 +3243,12 @@ log('\n=== X9: LaTeX in labels ===');
     ['\\Psi', 'Ψ'], ['\\foo', '\\foo'], ['plain', 'plain'], ['-\\pi', '-π']];
   for (const [i, o] of cases) assert(latexToUnicode(i) === o, `${i} → ${latexToUnicode(i)}`);
   assert(parsePhaseExpr(latexToUnicode('\\pi/2')) !== null, 'A phase typed as \\pi/2 is understood as π/2');
+  assert(latexToUnicode('\\mathrm{AND}') === 'AND' && latexToUnicode('e^{i\\pi/4}') === 'e^(iπ/4)',
+    'Font commands keep their text, and a superscript with no Unicode form loses its braces: \\mathrm{AND} → AND, e^{i\\pi/4} → e^(iπ/4)');
+  const cx = new CircuitDocument('controlled XP', 2);
+  cx._edit(() => { cx.columns.push([{ gate: 'ctrl' }, { gate: 'XP', param: '\\pi/2' }], [{ gate: 'P', param: '\\alpha' }, null]); });
+  const cxLabels = [...derivedDiagram(cx).nodes.values()].map(n => n.label).filter(Boolean);
+  assert(cxLabels.length && cxLabels.every(l => !l.includes('\\')), `A circuit's LaTeX gate parameters reach its diagram as Unicode: ${cxLabels.join(', ')}`);
   assert(parseScalarLabel(latexToUnicode('\\frac{1}{\\sqrt{2}}')) !== null, 'A number typed as \\frac{1}{\\sqrt{2}} is understood as 1/√2');
   // A label typed as \psi_1 is the symbol ψ₁, and a formula may write it either way
   const d = new DiagramDocument('t');
@@ -5388,7 +5395,15 @@ log('\n=== DC: Reading a diagram as a circuit ===');
     'Measure and correct: the cap’s two qubits are measured');
   assert(kc.status === 'ok' && kc.deterministic && chanceText(kc.chance.every) === '1', '…and the corrections make every outcome give the diagram: teleportation, no post-selection');
   const cf = diagramToCircuit(sf, { reading: 'correct' });
-  assert(!cf.correct && cf.notes.some(n => /not a Clifford/.test(n)), 'With f between the cap and the output, no correction exists: the cap stays post-selected, and the note says why');
+  assert(!cf.correct && cf.notes.some(n => /no Pauli gate, or one-qubit Clifford gate/.test(n)), 'With f between the cap and the output, no correction exists: the cap stays post-selected, and the note says why');
+  const snakeWith = phase => { const d = new DiagramDocument('t'); const cp = addN(d, NT.CAP, 100, 100), cu = addN(d, NT.CUP, 160, 260), t = addN(d, NT.Z_SPIDER, 120, 180, { label: phase });
+    w(d, cu, 0, t, 0); w(d, t, 0, cp, 1); d.fitBends(); return d; };
+  const st = snakeWith('π/4'), ct = diagramToCircuit(st, { reading: 'correct' });
+  assert(ct.correct && checkReading(st, ct).deterministic && ct.notes.some(n => /Clifford gate, controlled by the outcome/.test(n))
+    && ct.circuit.columns.flat().some(x => x && (x.gate === 'S' || x.gate === 'Sdg')),
+    'A T in the middle of the snake: no Pauli corrects it, but a Clifford gate does (T X T† is S X up to a phase), so every outcome is still corrected');
+  const s8 = snakeWith('π/8'), c8 = diagramToCircuit(s8, { reading: 'correct' });
+  assert(!c8.correct && c8.notes.some(n => /could not be corrected/.test(n)), 'With π/8 in the middle, not even a Clifford gate corrects it: the cap stays post-selected');
   const sh = new DiagramDocument('H'); const cap = addN(sh, NT.CAP, 100, 100), cup = addN(sh, NT.CUP, 160, 260), h = addN(sh, NT.HADAMARD, 120, 180);
   w(sh, cup, 0, h, 0); w(sh, h, 0, cap, 1); sh.fitBends();
   const ch = diagramToCircuit(sh, { reading: 'correct' });
@@ -5444,6 +5459,138 @@ log('\n=== DC: Reading a diagram as a circuit ===');
   const ket = addN(d, NT.X_SPIDER, 300, 200, { inputs: 0, outputs: 1 });
   const kl = legsOf(subjectOf(d, { nodeIds: [ket.id] }).ir);
   assert(kl.length === 1 && kl[0].dir === 'out', 'A ket: one leg (0 in, 1 out), so an array with one axis, of length 2');
+}
+
+{
+  log('\nRW: Rewrites for PQS-style proofs (bent wires, unfusing)');
+  const apply = (d, ids, id) => { const r = rulesFor(d, ids).find(x => x.id === id); return r ? applyRewrite(d, r) : { ok: false, why: 'does not apply' }; };
+  const kinds = d => [...d.nodes.values()].map(n => n.type.key).sort().join(',');
+  // (id) with both legs outputs: a cup
+  const d1 = new DiagramDocument('id'); const z1 = addN(d1, NT.Z_SPIDER, 100, 150, { inputs: 0, outputs: 2 });
+  const a1 = addN(d1, NT.IDENTITY, 80, 80), b1 = addN(d1, NT.IDENTITY, 120, 80); w(d1, z1, 0, a1, 0); w(d1, z1, 1, b1, 0);
+  const r1 = apply(d1, [z1.id], 'identity');
+  assert(r1.ok && r1.relation === '=' && kinds(d1) === 'cup,identity,identity', 'Remove identity: a phase-free spider with both legs outputs is a cup (PQS Remark 3.2.2)');
+  const d1b = new DiagramDocument('idx'); const x1 = addN(d1b, NT.X_SPIDER, 100, 150, { inputs: 2, outputs: 0 });
+  assert(apply(d1b, [x1.id], 'identity').ok && kinds(d1b) === 'cap', '…and an X spider with both legs inputs is a cap');
+  // fuse through a cap
+  const d2 = new DiagramDocument('fuse'); const p = addN(d2, NT.Z_SPIDER, 80, 150, { label: 'α' }), q = addN(d2, NT.Z_SPIDER, 140, 150, { label: 'β' });
+  const cap = addN(d2, NT.CAP, 110, 100); w(d2, p, 0, cap, 0); w(d2, q, 0, cap, 1); d2.fitBends();
+  // (an unrelated cup elsewhere is not between them)
+  const e1 = addN(d2, NT.IDENTITY, 300, 80), e2 = addN(d2, NT.IDENTITY, 340, 80), cu2 = addN(d2, NT.CUP, 320, 160); w(d2, cu2, 0, e1, 0); w(d2, cu2, 1, e2, 0);
+  const plain = new DiagramDocument('plain'); const pp = addN(plain, NT.Z_SPIDER, 80, 150), qq = addN(plain, NT.Z_SPIDER, 80, 80), cu3 = addN(plain, NT.CUP, 200, 160);
+  const g1 = addN(plain, NT.IDENTITY, 180, 80), g2 = addN(plain, NT.IDENTITY, 220, 80); w(plain, pp, 0, qq, 0); w(plain, cu3, 0, g1, 0); w(plain, cu3, 1, g2, 0);
+  assert(apply(plain, [pp.id, qq.id], 'fuse').ok, 'A cup elsewhere in the diagram does not get in the way of an ordinary fusion');
+  const r2 = apply(d2, [p.id], 'fuse');
+  const f2 = [...d2.nodes.values()].filter(n => n.type.key === 'z-spider');
+  assert(r2.ok && f2.length === 1 && [...d2.nodes.values()].filter(n => n.type.key === 'cap').length === 0 && f2[0].inputs === 2 && f2[0].outputs === 0 && /α/.test(f2[0].label) && /β/.test(f2[0].label),
+    'Fuse spiders: two Z spiders joined through a cap are one, with both phases');
+  // π-copy through a bent X(π)
+  const d3 = new DiagramDocument('pi'); const s3 = addN(d3, NT.Z_SPIDER, 100, 200, { label: 'α', inputs: 1, outputs: 2 });
+  const x3 = addN(d3, NT.X_SPIDER, 130, 120, { label: 'π', inputs: 2, outputs: 0 }), o3 = addN(d3, NT.IDENTITY, 160, 200);
+  const t3 = addN(d3, NT.IDENTITY, 70, 100);
+  w(d3, s3, 1, x3, 0); w(d3, o3, 0, x3, 1); w(d3, s3, 0, t3, 0);
+  const r3 = apply(d3, [x3.id, s3.id], 'picopy');
+  assert(r3.ok && kinds(d3).split(',').includes('cap') && [...d3.nodes.values()].some(n => n.type.key === 'z-spider' && n.label === '-α'),
+    'π-copy: an X(π) with both legs inputs copies through Z(α), which becomes Z(−α); the wire stays bent, a cap');
+  // unfuse the phase
+  const d4 = new DiagramDocument('un'); const z4 = addN(d4, NT.Z_SPIDER, 100, 150, { label: 'π/4' });
+  const r4 = apply(d4, [z4.id], 'unfuse-phase');
+  assert(r4.ok && r4.relation === '=' && [...d4.nodes.values()].filter(n => n.type.key === 'z-spider').map(n => n.label || '0').sort().join() === '0,π/4',
+    'Unfuse the phase: Z(π/4) is a phase-free Z spider joined to a one-legged Z(π/4) (sp backwards)');
+  // unfuse legs
+  const d5 = new DiagramDocument('legs'); const z5 = addN(d5, NT.X_SPIDER, 100, 150, { label: 'π/2', inputs: 1, outputs: 3 });
+  const ws5 = [0, 1, 2].map(i => { const n = addN(d5, NT.IDENTITY, 60 + 40 * i, 80); w(d5, z5, i, n, 0); return n; });
+  const r5 = apply(d5, [z5.id, ws5[1].id, ws5[2].id], 'unfuse-legs');
+  const sp5 = [...d5.nodes.values()].filter(n => n.type.key === 'x-spider');
+  assert(r5.ok && r5.relation === '=' && sp5.length === 2 && sp5.some(n => n.label === 'π/2' && n.inputs + n.outputs === 3) && sp5.some(n => !n.label && n.inputs + n.outputs === 3),
+    'Unfuse these legs: two of the spider’s legs move onto a new phase-free spider, joined to it by one wire');
+  const d6 = new DiagramDocument('one'); const z6 = addN(d6, NT.Z_SPIDER, 100, 150), n6 = addN(d6, NT.IDENTITY, 100, 80); w(d6, z6, 0, n6, 0);
+  assert(apply(d6, [z6.id, n6.id], 'unfuse-legs').ok && [...d6.nodes.values()].filter(n => n.type.key === 'z-spider').length === 2,
+    '…and with one leg, an identity spider is put on it ((id) backwards)');
+  assert(ruleById('unfuse-phase').pqs === 'sp' && ruleById('unfuse-legs').pqs === 'sp' && ruleById('copy').pqs === 'sc',
+    'The Rule Reference lists both unfusings under (sp), and the copy rule under (sc)');
+}
+
+{
+  log('\nBV: Measurement outcomes as phases (for all a ∈ {0, 1})');
+  assert(phaseWith('aπ', { a: '1' }) === 'π' && phaseWith('aπ', { a: '0' }) === '' && phaseWith('aπ/2', { a: '1' }) === 'π/2'
+    && phaseWith('aπ+bπ', { a: '1', b: '1' }) === '' && phaseWith('-aπ+α', { a: '1' }) === 'α+π',
+    'aπ with a = 1 is π, with a = 0 nothing; aπ/2, aπ + bπ and aπ + α work out the same way');
+  assert(phaseWith('α', { a: '1' }) === 'α' && phaseWith('π/4', { a: '0' }) === 'π/4', 'Phases without the variable are left as they are');
+  // a proof that holds only because a is 0 or 1: X(aπ) twice is the identity, for every a ∈ {0, 1}; not for a random real a
+  const p = DocumentStore.add(new ProofDocument('outcome'));
+  p.addEmptyStep(); const d0 = p.steps[0].diagram;
+  const x1 = addN(d0, NT.X_SPIDER, 100, 200, { label: 'aπ' }), x2 = addN(d0, NT.X_SPIDER, 100, 120, { label: 'aπ' });
+  w(d0, x1, 0, x2, 0);
+  p.addEmptyStep(); addN(p.steps[1].diagram, NT.IDENTITY, 100, 160); p.steps[1].relation = '=';
+  const without = p.checkStep(1);
+  p.setForAll(['a']);
+  const withA = p.checkStep(1);
+  assert(without.status !== 'ok' && withA.status === 'ok' && /every value of a/.test(withA.hint),
+    'X(aπ) X(aπ) = 1 fails for a random phase, and holds for every a ∈ {0, 1} once a is a for-all variable');
+  DocumentStore.clear();
+}
+
+{
+  log('\nPT: Partial traces in the Dirac Formula Editor');
+  const ev = latex => evalDirac(parseDirac(latex));
+  const I2 = Tensor.identity(2);
+  const X = Tensor.fromRows([[[0, 0], [1, 0]], [[1, 0], [0, 0]]]);
+  assert(Tensor.equal(ev('\\mathrm{Tr}_{2}(\\mathrm{SWAP})'), I2, 1e-9) && Tensor.equal(ev('\\mathrm{Tr}_{1}(\\mathrm{SWAP})'), I2, 1e-9),
+    'Tr₂(SWAP) = 1: a swap with one wire fed back is a plain wire (yanking, PQS §2.1.7)');
+  assert(Tensor.equal(ev('\\mathrm{Tr}_1(\\mathrm{CNOT})'), Tensor.add(I2, X), 1e-9) && Tensor.equal(ev('\\mathrm{Tr}_{2}(\\mathrm{CNOT})'), Tensor.scale([2, 0], Tensor.fromRows([[[1, 0], [0, 0]], [[0, 0], [0, 0]]])), 1e-9),
+    'Tr₁(CNOT) = 1 + X and Tr₂(CNOT) = 2|0⟩⟨0|: each wire of CNOT fed back');
+  const full = ev('\\mathrm{Tr}_{1,2}(\\mathrm{SWAP})');
+  assert(full.rows === 1 && Math.abs(full.get(0, 0)[0] - 2) < 1e-9, 'Tr_{1,2} traces both wires: tr(SWAP) = 2');
+  let threw = false; try { ev('\\mathrm{Tr}_{3}(\\mathrm{CNOT})'); } catch (e) { threw = /input wire/.test(e.message); }
+  assert(threw, 'A wire the matrix does not have is an error that says how many it has');
+}
+
+{
+  log('\nWL: Wire labels');
+  const d = new DiagramDocument('wl'); const a = addN(d, NT.MORPHISM, 100, 200, { label: 'f' }), b = addN(d, NT.MORPHISM, 100, 100, { label: 'g' });
+  w(d, a, 0, b, 0); d.wires[0].label = 'x';
+  const back = DiagramDocument.fromJSON(JSON.parse(JSON.stringify(d.toJSON())));
+  const clone = d.cloneKeepingIds();
+  assert(back.wires[0].label === 'x' && clone.wires[0].label === 'x', 'A wire’s name survives saving, copying and undo snapshots');
+  const plain = new DiagramDocument('p'); const a2 = addN(plain, NT.MORPHISM, 100, 200, { label: 'f' }), b2 = addN(plain, NT.MORPHISM, 100, 100, { label: 'g' }); w(plain, a2, 0, b2, 0);
+  assert(checkStep(d.toIR(), plain.toIR(), '=').status === 'ok', 'It is not part of the maths: a named wire is the same diagram');
+}
+
+{
+  log('\nFU: A formula check that asks for a partial trace');
+  DocumentStore.clear();
+  const d = DocumentStore.createDiagram('sw'); const sw = addN(d, NT.SWAP, 100, 150);
+  const ok = (text, uses) => gradeExercise([{ kind: 'formula', doc: 'sw', uses }], { store: DocumentStore, formulas: [{ docId: d.id, text }] }).passed === 1;
+  assert(ok('\\mathrm{SWAP}', ['SWAP']) && !ok('\\mathrm{SWAP}', ['Tr']) && ok('\\mathrm{SWAP}'),
+    'uses: [\'Tr\'] turns down a formula with no partial trace, even a right one; without it, any right formula passes');
+  DocumentStore.clear();
+}
+
+{
+  log('\nOR: Rewrites with measurement outcomes (aπ, a ∈ {0, 1})');
+  DocumentStore.clear();
+  setProofLookup(id => DocumentStore.get(id));
+  const p = DocumentStore.add(new ProofDocument('outcomes'));
+  p.setForAll(['a']);
+  p.addEmptyStep(); const d = p.steps[0].diagram;
+  const z1 = addN(d, NT.Z_SPIDER, 100, 220, { label: 'aπ' }), z2 = addN(d, NT.Z_SPIDER, 100, 140, { label: 'aπ' }); w(d, z1, 0, z2, 0);
+  const fr = rulesFor(d, [z1.id, z2.id]).find(r => r.id === 'fuse'), fres = applyRewrite(d, fr);
+  const fz = [...d.nodes.values()].filter(n => n.type.key === 'z-spider');
+  assert(fres.ok && fz.length === 1 && !fz[0].label, 'Fusing Z(aπ) with Z(aπ) gives Z(0): 2aπ = 0, since a is 0 or 1');
+  p.addEmptyStep(); const e = p.steps[1].diagram;
+  const s = addN(e, NT.Z_SPIDER, 100, 140, { label: 'π/4', inputs: 1, outputs: 1 }), x = addN(e, NT.X_SPIDER, 100, 220, { label: 'aπ' });
+  w(e, x, 0, s, 0);
+  const pr = rulesFor(e, [x.id, s.id]).find(r => r.id === 'picopy');
+  const pres = pr && applyRewrite(e, pr);
+  const zs = [...e.nodes.values()].find(n => n.type.key === 'z-spider'), xs = [...e.nodes.values()].filter(n => n.type.key === 'x-spider');
+  assert(pres && pres.ok && zs.label === '-aπ/2+π/4' && xs.length === 1 && xs[0].label === 'aπ',
+    'π-copy of X(aπ) through Z(π/4): Z(π/4 − aπ/2), as PQS writes it, with X(aπ) on the other leg — checked for a = 0 and a = 1');
+  const q = DocumentStore.add(new ProofDocument('no outcomes')); q.addEmptyStep(); const f = q.steps[0].diagram;
+  const s2 = addN(f, NT.Z_SPIDER, 100, 140, { label: 'π/4' }), x2 = addN(f, NT.X_SPIDER, 100, 220, { label: 'aπ' }); w(f, x2, 0, s2, 0);
+  assert(!rulesFor(f, [x2.id, s2.id]).some(r => r.id === 'picopy'), 'Without a as a for-all variable, X(aπ) is an arbitrary phase, and π-copy does not apply');
+  setProofLookup(() => null);
+  DocumentStore.clear();
 }
 
 // === Summary ===

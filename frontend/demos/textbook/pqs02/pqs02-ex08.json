@@ -1,0 +1,174 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.8 A point on the Bloch sphere",
+ "description": "Make |+i⟩ from |0⟩ with H and S, find it on the Bloch sphere, and work out a Born-rule probability (PQS Exercise 2.9, (2.14)).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Yours",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Yours · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "scalar",
+      "x": 230,
+      "y": 520,
+      "label": "1/√2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865475,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.35,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex08",
+  "chapter": "2",
+  "number": "2.8",
+  "title": "A point on the Bloch sphere",
+  "level": 1,
+  "statement": "PQS Exercise 2.9 places |+⟩ and |−⟩ on the X axis of the Bloch sphere and |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ on the Y axis. A Z-phase gate Z(α) turns the sphere about the Z axis by α (§2.2.2).\n\n- (a) In the circuit **Yours**, which starts in |0⟩, make |+i⟩ using only H and S gates. The Numbers Editor shows its point on the Bloch sphere.\n- (b) and (c) Answer the questions below. *Adapted from PQS Exercise 2.9.*",
+  "done": "“Yours” makes |+i⟩ from H and S gates, and both questions are answered.",
+  "book": "textbook/pqs02.html#ex-2-8",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Yours",
+    "equals": "\\frac{1}{\\sqrt{2}}(|0\\rangle + i|1\\rangle)",
+    "only": [
+     "H",
+     "S"
+    ],
+    "label": "(a) “Yours” makes |+i⟩, from H and S only"
+   },
+   {
+    "kind": "choice",
+    "id": "where",
+    "label": "(b) Where it is",
+    "question": "Where is |+i⟩ on the Bloch sphere, and what did S do to get it there?",
+    "options": [
+     "At the north pole: S rotated |+⟩ up to |0⟩",
+     "On the equator, on the X axis: S left |+⟩ where it was",
+     "On the equator, on the Y axis: S turned |+⟩ a quarter turn about the Z axis",
+     "At the south pole: S flipped the state"
+    ],
+    "answer": 2,
+    "explain": "S = Z(π/2) multiplies the amplitude of |1⟩ by i, adding π/2 to its phase: a quarter turn about the Z axis, from the X axis to the Y axis.",
+    "why": [
+     "The north pole is |0⟩. A Z rotation never moves a state off its circle of latitude.",
+     "S changes the phase of |1⟩’s amplitude, so the point moves round the equator.",
+     null,
+     "The south pole is |1⟩; a Z rotation keeps the probabilities of 0 and 1 as they were."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "born",
+    "label": "(c) The Born rule",
+    "question": "Measure |+i⟩ in the Z basis, M = {|0⟩⟨0|, |1⟩⟨1|}. By the Born rule (2.14), what is the probability of outcome 0?",
+    "options": [
+     "1/√2",
+     "1/2",
+     "i/√2",
+     "1"
+    ],
+    "answer": 1,
+    "explain": "⟨+i|0⟩⟨0|+i⟩ = |⟨0|+i⟩|² = |1/√2|² = 1/2. The Amplitude Viewer shows the same.",
+    "why": [
+     "That is the amplitude ⟨0|+i⟩; the probability is its absolute value squared.",
+     null,
+     "A probability is a real number between 0 and 1: ⟨ψ|M|ψ⟩ for a projector M always is.",
+     "Only a state at the north pole gives 0 for certain."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

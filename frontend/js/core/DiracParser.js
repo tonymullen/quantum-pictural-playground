@@ -13,6 +13,9 @@
  *            | \sum_{i,j} tensor        (a sum over the basis: |i⟩, ⟨i| take 0 and 1)
  *            | \hat{sum} | \widehat{sum}   (PQP's doubling: f̂ = f̄ ⊗ f, wire by wire)
  *            | \mathrm{tr} postfix     (trace)        | \det postfix
+ *            | \mathrm{Tr}_{k} postfix (partial trace: output wire k joined to input
+ *                                       wire k, a feedback loop; wires 1, 2, … in ⊗ order;
+ *                                       _{2,3} for several)
  *            | \begin{pmatrix} a & b \\ c & d \end{pmatrix}   (also bmatrix, matrix)
  *            | [A, B]   (commutator)  | \{A, B\}   (anticommutator)
  *            | \cos x, \sin x, \tan x, \ln x, \log x   (of a number)
@@ -34,7 +37,7 @@
  *   { type:'transpose', operand }       { type:'conjugate', operand }   (^T, \overline{…})
  *   { type:'operator', name }
  *   { type:'map', variable, body }      { type:'indexsum', indices:[], body }
- *   { type:'double', operand }          { type:'trace', operand }
+ *   { type:'double', operand }          { type:'trace', operand, wires? }   (wires: 1-based, a partial trace)
  *   { type:'matrix', rows:[[node]] }    { type:'power', operand, n }   (n = −1: the inverse)
  *   { type:'det', operand }             { type:'func', name, operand }   (cos, sin, tan, ln)
  *   { type:'commutator', a, b, anti }
@@ -192,7 +195,18 @@ class Parser {
       if (this.atCmd(cmd)) {
         this.eat(cmd);
         const name = this._braced().trim();
-        if (/^(tr|Tr|trace)$/.test(name)) return { type: 'trace', operand: this.parsePostfix() };
+        if (/^(tr|Tr|trace)$/.test(name)) {
+          // Tr_k / Tr_{2,3}: a partial trace over those wires
+          let wires = null;
+          this.skipWS();
+          if (this.peek() === '_') {
+            this.advance(); this.skipWS();
+            const sub = this.peek() === '{' ? this._braced() : this.src[this.pos++];
+            wires = sub.split(/[\s,]+/).filter(Boolean).map(Number);
+            if (!wires.length || wires.some(k => !Number.isInteger(k) || k < 1)) throw new ParseError(`The wires of a partial trace are numbers 1, 2, …, not '${sub}'`, this.pos);
+          }
+          return wires ? { type: 'trace', operand: this.parsePostfix(), wires } : { type: 'trace', operand: this.parsePostfix() };
+        }
         return { type: 'operator', name };
       }
     if (this.peek() === 'e' && this.src[this.pos + 1] === '^') {

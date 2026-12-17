@@ -3542,6 +3542,873 @@
    }
   },
   {
+   "id": "pqs02-tour",
+   "name": "2.0 A circuit, its diagram and its numbers",
+   "description": "The Playground’s three views of one thing. Top left, a circuit that makes a Bell state: H, then a CNOT, from |00⟩. Below it, the circuit’s own diagram, kept in step with it and drawn with time going right. On the right, the Numbers Editor: the state vector, and further down “As a tensor”, the same four numbers as a 2 × 2 array, one axis for each qubit; hover over an entry and the circuit marks each output with its index. Add a gate to the circuit and all three follow.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Demos"
+   ],
+   "file": "textbook/pqs02/pqs02-tour.json",
+   "book": "textbook/pqs02.html#playground"
+  },
+  {
+   "id": "pqs02-tensors",
+   "name": "2.1 Tensors as arrays",
+   "description": "PQS §2.1.4: a tensor is an array of numbers with one index for each wire. Four of them, each in its own diagram (switch with the diagram picker): a ket of one qubit (one leg, two numbers), a state of two qubits (two legs, a 2 × 2 array), a gate (two legs: rows for the output, columns for the input) and a CNOT as one box (four legs, sixteen numbers). In each Numbers Editor, “As a tensor” draws the array, one axis per leg in that leg’s color. Hover over an entry and its index appears beside each leg of the diagram. Flattened shows the same numbers as the vector or matrix above it.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 4,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Demos"
+   ],
+   "file": "textbook/pqs02/pqs02-tensors.json",
+   "book": "textbook/pqs02.html#sec-2-1-4"
+  },
+  {
+   "id": "pqs02-network",
+   "name": "2.2 Plugging wires together",
+   "description": "PQS §2.1.6: joining an output to an input sums over the index the two share. “B after A” is two boxes with numbers, A’s output plugged into B’s input; the Numbers Editor shows BA, two legs and four numbers. Delete the wire between them and it shows A ⊗ B instead: four legs, sixteen numbers. The other diagram is PQS’s tensor network (2.6), with its feedback loop drawn as a cup and a cap; the proof “The interchange law” shows that moving boxes along their wires changes nothing.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Demos"
+   ],
+   "file": "textbook/pqs02/pqs02-network.json",
+   "book": "textbook/pqs02.html#sec-2-1-6"
+  },
+  {
+   "id": "pqs02-cups",
+   "name": "2.3 Cups and caps",
+   "description": "PQS §2.1.7: the cup is the Bell state Σᵢ|ii⟩ and the cap its adjoint (2.9). The proof “Yanking” is (2.10): a snake is a plain wire. Below, the cup with its numbers: as a tensor it is a 2 × 2 array with 1s on the diagonal, the identity matrix bent round (2.11). The diagram “A trace” loops a box M round with a cup and a cap; its value is tr M = 5.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 2,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Demos"
+   ],
+   "file": "textbook/pqs02/pqs02-cups.json",
+   "book": "textbook/pqs02.html#sec-2-1-7"
+  },
+  {
+   "id": "pqs02-bloch",
+   "name": "2.4 A qubit on the Bloch sphere",
+   "description": "PQS §2.2.2: a qubit state, up to a global phase, is cos(θ/2)|0⟩ + e^{iα} sin(θ/2)|1⟩, a point on the Bloch sphere. Here H makes |+⟩ and T = Z(π/4) turns it an eighth of a turn about the Z axis. The Numbers Editor draws the point (drag to turn the sphere); the Amplitude Viewer shows the two amplitudes and the Born-rule probabilities, ½ each. Swap T for S or Z and watch the point move round the equator.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Demos"
+   ],
+   "file": "textbook/pqs02/pqs02-bloch.json",
+   "book": "textbook/pqs02.html#sec-2-2"
+  },
+  {
+   "id": "pqs02-gates",
+   "name": "2.5 Classical gates",
+   "description": "PQS §2.3.1: NOT, CNOT and Toffoli, the 0-, 1- and 2-controlled NOT gates. Each sends a basis state to a basis state, so the circuit’s 8 × 8 matrix (in the Numbers Editor) has one 1 in each row and each column: a permutation. Set the inputs to basis states and read the output from the matrix.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Demos"
+   ],
+   "file": "textbook/pqs02/pqs02-gates.json",
+   "book": "textbook/pqs02.html#sec-2-3"
+  },
+  {
+   "id": "pqs02-bv",
+   "name": "2.6 Bernstein–Vazirani",
+   "description": "PQS §2.4, circuit (2.23), for n = 3 and the secret string s = 101: H on three qubits, the oracle for f(x) = s·x (a CNOT from each qubit where s has a 1 onto the fourth qubit, which starts in |−⟩), H again, and measure. The Amplitude Viewer shows that the outcome is 101 every time: one query of f finds s.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Demos"
+   ],
+   "file": "textbook/pqs02/pqs02-bv.json",
+   "book": "textbook/pqs02.html#sec-2-4"
+  },
+  {
+   "id": "pqs02-ex01",
+   "name": "2.1 Counting legs, counting numbers",
+   "description": "A box with two inputs and one output: how many axes its array has, how many numbers, and how that fits with a vector’s dimension.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex01.json",
+   "book": "textbook/pqs02.html#ex-2-1",
+   "exercise": {
+    "number": "2.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs02-ex02",
+   "name": "2.2 A gate is a two-axis array",
+   "description": "Read the Pauli Y gate as a tensor: which leg indexes the rows, and when Array and Flattened differ.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex02.json",
+   "book": "textbook/pqs02.html#ex-2-2",
+   "exercise": {
+    "number": "2.2",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs02-ex03",
+   "name": "2.3 Product or entangled",
+   "description": "Make a two-qubit state that is not a product state, and spot product states from their 2 × 2 arrays (PQS Exercise 2.5).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex03.json",
+   "book": "textbook/pqs02.html#ex-2-3",
+   "exercise": {
+    "number": "2.3",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs02-ex04",
+   "name": "2.4 CNOT has four axes",
+   "description": "Read the CNOT gate as a tensor with four legs: where its 1s are, and how the nested grids are arranged.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex04.json",
+   "book": "textbook/pqs02.html#ex-2-4",
+   "exercise": {
+    "number": "2.4",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs02-ex05",
+   "name": "2.5 Plugging is summing",
+   "description": "Join two boxes with numbers by a wire, watch two legs and twelve numbers disappear, and say which sum gives an entry.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex05.json",
+   "book": "textbook/pqs02.html#ex-2-5",
+   "exercise": {
+    "number": "2.5",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs02-ex06",
+   "name": "2.6 Yanking a snake",
+   "description": "Pull a snake taut, then prove that a snake with a twist in its cup is a plain wire, using both equations of PQS (2.10).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex06.json",
+   "book": "textbook/pqs02.html#ex-2-6",
+   "exercise": {
+    "number": "2.6",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs02-ex07",
+   "name": "2.7 Traces from cups and caps",
+   "description": "Build the trace of a matrix and the partial trace of CNOT from cups and caps, and work out what the partial trace is.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex07.json",
+   "book": "textbook/pqs02.html#ex-2-7",
+   "exercise": {
+    "number": "2.7",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs02-ex08",
+   "name": "2.8 A point on the Bloch sphere",
+   "description": "Make |+i⟩ from |0⟩ with H and S, find it on the Bloch sphere, and work out a Born-rule probability (PQS Exercise 2.9, (2.14)).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex08.json",
+   "book": "textbook/pqs02.html#ex-2-8",
+   "exercise": {
+    "number": "2.8",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs02-ex09",
+   "name": "2.9 The CZ gate",
+   "description": "Build CZ from a CNOT and two Hadamards, both ways up, and read off its matrix (PQS Exercise 2.13); then a question on universality.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex09.json",
+   "book": "textbook/pqs02.html#ex-2-9",
+   "exercise": {
+    "number": "2.9",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs02-ex10",
+   "name": "2.10 Bernstein–Vazirani",
+   "description": "Build the oracle for f(x) = s·x with s = 110 inside the Bernstein–Vazirani circuit, so that one query finds s (PQS §2.4, (2.23)).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex10.json",
+   "book": "textbook/pqs02.html#ex-2-10",
+   "exercise": {
+    "number": "2.10",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs02-ex11",
+   "name": "2.11 A tensor network as a formula",
+   "description": "Write PQS’s tensor network (2.6) with ⊗, ∘, SWAP and a partial trace, and have the Playground check it (PQS Exercise 2.6).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 2 · The quantum circuit model",
+    "Exercises"
+   ],
+   "file": "textbook/pqs02/pqs02-ex11.json",
+   "book": "textbook/pqs02.html#ex-2-11",
+   "exercise": {
+    "number": "2.11",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs03-tour",
+   "name": "3.0 Spiders, rules and readings",
+   "description": "PQS §3.1: a CNOT drawn as a ZX-diagram, a Z spider joined to an X spider (PQS (3.10)), shown with time running left to right as PQS draws it. The Numbers Editor gives its matrix: the CNOT’s, times 1/√2 (PQS (3.11)). The Rule Reference lists the rules with their PQS names, and the Circuit Editor below shows the diagram read back as a circuit (the Diagram Editor’s ⇢▤): the Z spider copies onto a new qubit, the X spider merges two qubits and post-selects. Change the diagram and the matrix and the reading follow.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-tour.json",
+   "book": "textbook/pqs03.html#playground"
+  },
+  {
+   "id": "pqs03-spiders",
+   "name": "3.1 Spiders and their matrices",
+   "description": "PQS §3.1.1–3.1.4: a Z spider is |0…0⟩⟨0…0| + e^{iα}|1…1⟩⟨1…1|, an X spider the same in the basis |+⟩, |−⟩. Choose a diagram at the top of the Diagram Editor and the Numbers Editor follows: Z(π/2) on one wire is the phase gate S (PQS (3.2)); a phase-free Z spider with three outputs is the GHZ state |000⟩ + |111⟩; a one-legged X spider is √2|0⟩, so basis states come from spiders of the other color (PQS (3.6)); the X spider with two inputs and one output is the XOR (PQS (3.8)); and spiders with no legs left over are numbers (PQS (3.26)).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 6,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-spiders.json",
+   "book": "textbook/pqs03.html#sec-3-1"
+  },
+  {
+   "id": "pqs03-fusion",
+   "name": "3.2 Spider fusion: the GHZ circuit",
+   "description": "PQS Example 3.2.1: the circuit H, then two CNOTs, from |000⟩ makes the GHZ state. Its diagram simplifies to a single Z spider with three outputs in a few steps: a color change turns the X spider |0⟩ and the H into a Z spider (cc), spiders of the same color fuse (sp), and a phase-free X spider on one wire is removed (id). The 1/√2 makes it normalized.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-fusion.json",
+   "book": "textbook/pqs03.html#sec-3-2-1"
+  },
+  {
+   "id": "pqs03-copy",
+   "name": "3.3 π-copy and state copy",
+   "description": "PQS §3.2.2. First, the state-copy rule (3.48): |1⟩, an X(π) spider up to a number, copies through a phase-free Z spider. Then a Pauli Z on the target of a CNOT pushed to the end (PQS Example 3.2.3 does the same with more gates): it passes through the X spider by π-copy (π), the copy on the middle wire fuses into the Z spider (sp), and unfusing the legs that should stay phase-free (sp, right to left) leaves Z on both outputs.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 2,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-copy.json",
+   "book": "textbook/pqs03.html#sec-3-2-2"
+  },
+  {
+   "id": "pqs03-color",
+   "name": "3.4 Color change: CZ",
+   "description": "PQS (3.54): a CNOT with a Hadamard before and after its target is a CZ. Change the color of the X spider (cc): it becomes a Z spider with a Hadamard on each of its legs. Two pairs of Hadamards cancel (hh), and what is left is two Z spiders joined through one Hadamard, which looks the same from either qubit: CZ is symmetric.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-color.json",
+   "book": "textbook/pqs03.html#sec-3-2-3"
+  },
+  {
+   "id": "pqs03-sc",
+   "name": "3.5 Strong complementarity",
+   "description": "PQS §3.2.4. XOR and then COPY is the same as COPY on each input and then two XORs (3.55): for spiders this is strong complementarity (sc), a Z and an X spider joined by one wire becoming a complete bipartite graph (3.56). COPY and then XOR of the two copies always gives 0, whatever came in: complementarity (3.64), two wires between a Z and an X spider disconnect. Check each with the Numbers Editor.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 2,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-sc.json",
+   "book": "textbook/pqs03.html#sec-3-2-4"
+  },
+  {
+   "id": "pqs03-euler",
+   "name": "3.6 Euler decomposition",
+   "description": "PQS (3.81): the Hadamard is Z(π/2), X(π/2), Z(π/2) in a row, up to the global phase e^{−iπ/4}. The rewrite (eu) keeps that number, so the step is an equation. The diagram below is the three spiders on their own: compare its matrix with H’s.",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 1,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-euler.json",
+   "book": "textbook/pqs03.html#sec-3-2-5"
+  },
+  {
+   "id": "pqs03-magic",
+   "name": "3.7 Magic state injection",
+   "description": "PQS §3.3.1: the magic state |T⟩ = |0⟩ + e^{iπ/4}|1⟩ (made here on q1 with H and T) and a CNOT, a measurement, and an S gate when the measurement gives 1, apply T to q0 (PQS (3.85)). The Numbers Editor shows the whole circuit as a channel: ρ ↦ TρT†. The proof is PQS’s (3.86), with the outcome a as a phase: each step is checked for a = 0 and a = 1. The second Circuit Editor reads a diagram (⇢▤, Measure and correct): the outcome 0 after PQS’s first steps, the input’s Z spider plugged into |T⟩ through a cap. The reading measures the cap and finds the corrections: for two of the four outcomes a Pauli is not enough, and it uses an S gate controlled by the outcome, just as the protocol does.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 1,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-magic.json",
+   "book": "textbook/pqs03.html#sec-3-3-1"
+  },
+  {
+   "id": "pqs03-teleport",
+   "name": "3.8 Teleportation",
+   "description": "PQS §3.3.2. The diagram is a snake: Alice’s input goes into a cap, a cup is the Bell pair, and its other leg is Bob’s. The Circuit Editor reads it as a circuit (⇢▤). Choose the reading at the top of the Circuit Editor: “As drawn”, the cap is a Bell measurement post-selected on one outcome, which comes up a quarter of the time; “Pulled taut”, the snake is a wire and there is nothing to do; “Measure and correct”, the cap’s two qubits are measured and Bob corrects with X and Z gates controlled by the outcomes, so it works every time: teleportation. The proof is PQS’s, with the outcomes a and b as phases: every step is checked for all four values.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 1,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-teleport.json",
+   "book": "textbook/pqs03.html#sec-3-3-2"
+  },
+  {
+   "id": "pqs03-entangle",
+   "name": "3.9 Detecting entanglement",
+   "description": "PQS §3.3.3, circuit (3.87): four qubits from |0000⟩ and fourteen gates. Its state is ½(|0000⟩ + i|0100⟩ + |1011⟩ + i|1111⟩): q1 is on its own, in (|0⟩ + i|1⟩)/√2, and q0, q2, q3 share a GHZ state. PQS finds this by simplifying the diagram (below the circuit, shown with time running left to right). The Amplitude Viewer finds it from the numbers: choose wires to see which have a state of their own. The diagram “(3.87) simplified” is where PQS’s simplification ends, and the Circuit Editor at the bottom reads it back as a circuit (⇢▤): a shorter circuit for the same state, with no post-selection.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-entangle.json",
+   "book": "textbook/pqs03.html#sec-3-3-3"
+  },
+  {
+   "id": "pqs03-bv",
+   "name": "3.10 Bernstein–Vazirani",
+   "description": "PQS §3.3.4 with the secret s = 101: H on the first three qubits, the oracle U_f, and H again; the last qubit starts in |−⟩. The oracle is a CNOT onto q3 from each qubit where s has a 1. As a ZX-diagram the two X spiders on q3 fuse into one, joined to the Z spiders on q0 and q2: PQS’s (3.88). The Amplitude Viewer shows the outcome: |101⟩ on the first three qubits, with certainty.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-bv.json",
+   "book": "textbook/pqs03.html#sec-3-3-4"
+  },
+  {
+   "id": "pqs03-postselect",
+   "name": "3.11 Reading a diagram with post-selection",
+   "description": "PQS §3.4.1: any ZX-diagram is a circuit with post-selection. Here is the Bernstein–Vazirani oracle drawn as PQS’s (3.88), a unitary. Read as drawn (⇢▤), each Z spider copies onto a fresh qubit with a CNOT, and the X spider with three inputs merges them with CNOTs and post-selects ⟨0| twice: the reading says how likely that is. The same map is two CNOTs, with no post-selection at all, but finding them takes circuit extraction, which comes later in Part II.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Demos"
+   ],
+   "file": "textbook/pqs03/pqs03-postselect.json",
+   "book": "textbook/pqs03.html#sec-3-4"
+  },
+  {
+   "id": "pqs03-ex01",
+   "name": "3.1 Spiders as matrices",
+   "description": "Build the X spider with two inputs, one output and phase π, find the classical map it is (PQS Exercise 3.2), and the ranks a Z spider can have (Exercise 3.1).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 2,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex01.json",
+   "book": "textbook/pqs03.html#ex-3-1",
+   "exercise": {
+    "number": "3.1",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs03-ex02",
+   "name": "3.2 Numbers from spiders",
+   "description": "Make the numbers −1 and ½ out of spiders alone (PQS Exercise 3.5 (a) and (c)).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 3,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex02.json",
+   "book": "textbook/pqs03.html#ex-3-2",
+   "exercise": {
+    "number": "3.2",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs03-ex03",
+   "name": "3.3 Conjugate, transpose, adjoint",
+   "description": "Draw the conjugate, the transpose and the adjoint of a one-qubit state as ZX-diagrams, and compose them with it (PQS §3.1.5, Exercise 3.6).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 4,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex03.json",
+   "book": "textbook/pqs03.html#ex-3-3",
+   "exercise": {
+    "number": "3.3",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs03-ex04",
+   "name": "3.4 Which qubits are entangled?",
+   "description": "Find which qubit of PQS Exercise 3.17’s circuit is unentangled, and in which state (PQS §3.3.3).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex04.json",
+   "book": "textbook/pqs03.html#ex-3-4",
+   "exercise": {
+    "number": "3.4",
+    "level": 1
+   }
+  },
+  {
+   "id": "pqs03-ex05",
+   "name": "3.5 An X through a CNOT",
+   "description": "Prove with π-copy and spider fusion that X on the control before a CNOT is X on both qubits after it (PQS §3.2.2, Example 3.2.3).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex05.json",
+   "book": "textbook/pqs03.html#ex-3-5",
+   "exercise": {
+    "number": "3.5",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs03-ex06",
+   "name": "3.6 Hadamards turn a CNOT round",
+   "description": "Prove with color change that a CNOT with Hadamards on both qubits, before and after, is the CNOT the other way round (PQS §3.2.3).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex06.json",
+   "book": "textbook/pqs03.html#ex-3-6",
+   "exercise": {
+    "number": "3.6",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs03-ex07",
+   "name": "3.7 Two CNOTs and a swap",
+   "description": "Prove in one step of strong complementarity that a CNOT one way and then the other is a CNOT followed by a swap (PQS (3.59)).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex07.json",
+   "book": "textbook/pqs03.html#ex-3-7",
+   "exercise": {
+    "number": "3.7",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs03-ex08",
+   "name": "3.8 Bernstein–Vazirani, by copying",
+   "description": "Prove with state copy and spider fusion that the Bernstein–Vazirani oracle (3.88) puts |−⟩ exactly where the secret has a 1 (PQS §3.3.4).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex08.json",
+   "book": "textbook/pqs03.html#ex-3-8",
+   "exercise": {
+    "number": "3.8",
+    "level": 2
+   }
+  },
+  {
+   "id": "pqs03-ex09",
+   "name": "3.9 Another Euler decomposition",
+   "description": "Prove with (cc), (hh) and (eu) that X(π/2) Z(π/2) X(π/2) is a Hadamard too, up to a number (PQS (3.84), Exercise 3.16).",
+   "summary": {
+    "circuits": 0,
+    "diagrams": 0,
+    "proofs": 1,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex09.json",
+   "book": "textbook/pqs03.html#ex-3-9",
+   "exercise": {
+    "number": "3.9",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs03-ex10",
+   "name": "3.10 Magic state injection",
+   "description": "Complete the magic state injection protocol so that it applies T to any input, whatever the measurement gives (PQS §3.3.1, (3.85)–(3.86)).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex10.json",
+   "book": "textbook/pqs03.html#ex-3-10",
+   "exercise": {
+    "number": "3.10",
+    "level": 3
+   }
+  },
+  {
+   "id": "pqs03-ex11",
+   "name": "3.11 Teleportation, read and built",
+   "description": "Read the teleportation snake as a circuit three ways, then add Bob’s corrections to PQS’s teleportation circuit (PQS §3.3.2, §3.4.1).",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 1,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 3 · The ZX-calculus",
+    "Exercises"
+   ],
+   "file": "textbook/pqs03/pqs03-ex11.json",
+   "book": "textbook/pqs03.html#ex-3-11",
+   "exercise": {
+    "number": "3.11",
+    "level": 3
+   }
+  },
+  {
    "id": "pqs04-tour",
    "name": "4.0 Parity matrices",
    "description": "PQS §4.1: a CNOT circuit sends each basis state to one basis state, |x⟩ ↦ |Ax⟩, with A a parity matrix over 𝔽₂ (Prop. 4.1.3). The Boolean View writes A out, with each output as the parity of some inputs; the Numbers Editor shows the same circuit as its 8 × 8 matrix, a permutation of the basis states (PQS Remark 4.1.5: two matrices for one circuit). Add a CNOT and watch both change; Synthesize as CNOTs builds a circuit back from A.",

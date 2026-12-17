@@ -327,6 +327,7 @@ export default class DiagramEditor {
       this.inspLabel.value = label;
       this._showLabelPreview();
       if (n) this.canvas.setLabel(n, label);
+      else { const w = this._inspWire(); if (w) this.canvas.setWireLabel(w, label); }
     });
     this.inspLabel.addEventListener('keydown', e => {
       e.stopPropagation();
@@ -435,6 +436,13 @@ export default class DiagramEditor {
   }
 
   /** The single selected node (or the node of a selected leg), or null. */
+  /** The one wire selected (and no node): its label is edited here. */
+  _inspWire() {
+    if (!this.canvas || this.canvas.selectedNodes().length) return null;
+    const ws = this.canvas.wires.filter(w => w.selected);
+    return ws.length === 1 ? ws[0] : null;
+  }
+
   _inspNode() {
     if (!this.canvas) return null;
     const sel = this.canvas.selectedNodes();
@@ -469,6 +477,19 @@ export default class DiagramEditor {
       return;
     }
     this.inspLabelWrap.hidden = !n;
+    const wire = !n && sel.length === 0 ? this._inspWire() : null;
+    if (wire) {
+      // a wire: only its name (an index name, as PQS writes on tensor networks), drawn beside it
+      this.inspector.hidden = false;
+      this.inspLabelWrap.hidden = false;
+      for (const x of [this.inspIn.wrap, this.inspOut.wrap, this.inspOrient, this.inspThick, this.inspProcess, this.inspLeg, this.inspFold]) x.hidden = true;
+      this.inspType.textContent = 'Wire · a name for it (an index, as PQS writes a, i, x on a tensor network), drawn beside it and not part of the maths';
+      if (document.activeElement !== this.inspLabel || this._inspNodeId !== wire.id) { this.inspLabel.value = wire.label || ''; this._showLabelPreview(); }
+      this._inspNodeId = wire.id;
+      this.inspLabel.placeholder = 'e.g. a, i, x';
+      this._refreshRules([]);
+      return;
+    }
     const folded = !!(n && isFolded(n) && !(sp && sel.length === 0));
     this.inspFoldBtn.hidden = !(sel.length > 1 || (sel.length === 1 && !isFolded(sel[0])));
     this.inspUnfoldBtn.hidden = !sel.some(isFolded);

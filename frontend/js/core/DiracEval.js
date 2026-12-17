@@ -157,6 +157,7 @@ function _eval(node) {
     case 'trace': {
       const t = _eval(node.operand);
       if (!t) return null;
+      if (node.wires) return _partialTrace(t, node.wires);
       if (t.rows !== t.cols) throw new DiracEvalError(`The trace needs a square matrix, not ${_shape(t)}`);
       return _scalarToTensor(Tensor.trace(t));
     }
@@ -246,6 +247,32 @@ function _subst(label) {
 
 /** A symbol's value from ENV.symbols (a label like \psi is looked up as ψ), or null. */
 const SYMBOL_NAMES = GREEK;
+/**
+ * The partial trace over the given wires (1-based, ⊗ order): output wire k
+ * joined to input wire k, summed over — a feedback loop (PQS §2.1.6). The
+ * matrix needs at least k outputs and k inputs for each wire k.
+ */
+function _partialTrace(t, wires) {
+  const p = Math.round(Math.log2(t.rows)), q = Math.round(Math.log2(t.cols));
+  if (2 ** p !== t.rows || 2 ** q !== t.cols) throw new DiracEvalError(`A partial trace needs qubit wires, not ${_shape(t)}`);
+  const ks = [...new Set(wires)].sort((a, b) => a - b);
+  if (ks.some(k => k > p || k > q)) throw new DiracEvalError(`Tr_${ks.join(',')}: the matrix has ${q} input wire${q === 1 ? '' : 's'} and ${p} output${p === 1 ? '' : 's'}`);
+  const m = ks.length, P = p - m, Q = q - m;
+  const out = new Tensor(2 ** P, 2 ** Q, Array.from({ length: 2 ** (P + Q) }, () => [0, 0]));
+  // bit j (0-based from the first wire) of an n-wire index v
+  const bit = (v, j, n) => (v >> (n - 1 - j)) & 1;
+  const traced = new Set(ks.map(k => k - 1));
+  for (let r = 0; r < t.rows; r++) for (let c = 0; c < t.cols; c++) {
+    if (ks.some(k => bit(r, k - 1, p) !== bit(c, k - 1, q))) continue;     // the joined wires agree
+    let rr = 0, cc = 0;
+    for (let j = 0; j < p; j++) if (!traced.has(j)) rr = 2 * rr + bit(r, j, p);
+    for (let j = 0; j < q; j++) if (!traced.has(j)) cc = 2 * cc + bit(c, j, q);
+    const z = t.get(r, c), o = out.d[rr * out.cols + cc];
+    out.d[rr * out.cols + cc] = [o[0] + z[0], o[1] + z[1]];
+  }
+  return out;
+}
+
 function _symbol(kind, label) {
   if (!ENV.symbols) return null;
   const s = label.trim();

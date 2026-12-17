@@ -1,0 +1,252 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.9 The CZ gate",
+ "description": "Build CZ from a CNOT and two Hadamards, both ways up, and read off its matrix (PQS Exercise 2.13); then a question on universality.",
+ "summary": {
+  "circuits": 2,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "CZ",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "circuit",
+   "id": "circ-2",
+   "data": {
+    "name": "CZ, upside down",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open",
+     "open"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "CZ · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "CZ, upside down · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-2",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "split",
+      "direction": "vertical",
+      "ratio": 0.5,
+      "children": [
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-1"
+        }
+       },
+       {
+        "type": "leaf",
+        "editorType": "Circuit Editor",
+        "state": {
+         "docId": "circ-2"
+        }
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex09",
+  "chapter": "2",
+  "number": "2.9",
+  "title": "The CZ gate",
+  "level": 2,
+  "statement": "CZ applies Z to the target when the control is |1⟩ (PQS Exercise 2.13). PQS builds it from a CNOT with a Hadamard on each side of the target.\n\n- (a) In the circuit **CZ**, build CZ from H gates and one CNOT with its control on q0: at most three gates.\n- (b) In **CZ, upside down**, do the same with the CNOT’s control on q1 instead.\n- (c) and (d) Answer the questions below. *Adapted from PQS Exercise 2.13.*",
+  "done": "Both circuits are CZ, built from H and CNOT, and both questions are answered.",
+  "book": "textbook/pqs02.html#ex-2-9",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "CZ",
+    "equals": "|00\\rangle\\langle 00| + |01\\rangle\\langle 01| + |10\\rangle\\langle 10| - |11\\rangle\\langle 11|",
+    "only": [
+     "H",
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 3,
+    "label": "(a) “CZ” is CZ, from H and a CNOT"
+   },
+   {
+    "kind": "diagram",
+    "doc": "CZ, upside down",
+    "equals": "|00\\rangle\\langle 00| + |01\\rangle\\langle 01| + |10\\rangle\\langle 10| - |11\\rangle\\langle 11|",
+    "only": [
+     "H",
+     "ctrl",
+     "X"
+    ],
+    "maxGates": 3,
+    "label": "(b) “CZ, upside down” is CZ too"
+   },
+   {
+    "kind": "choice",
+    "id": "matrix",
+    "label": "(c) The matrix of CZ",
+    "question": "Which is the matrix of CZ, rows and columns in the order 00, 01, 10, 11?",
+    "options": [
+     "diag(1, 1, 1, −1)",
+     "diag(1, −1, 1, −1)",
+     "the CNOT matrix with its 1s negated",
+     "diag(1, 1, −1, −1)"
+    ],
+    "answer": 0,
+    "explain": "CZ|x, y⟩ = (−1)^{xy}|x, y⟩ (PQS §2.6): only |11⟩ picks up a sign. That formula treats x and y alike, which is why (b) works.",
+    "why": [
+     null,
+     "That is I ⊗ Z: a Z on the second qubit whatever the first one is.",
+     "CZ is diagonal: it changes no basis state into another.",
+     "That is Z ⊗ I."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "universal",
+    "label": "(d) Universality",
+    "question": "Which of these finite gate sets is approximately universal (PQS Definition 2.3.3)?",
+    "options": [
+     "{CNOT, H, S}",
+     "{CNOT, H, CZ}",
+     "{CNOT, H, T}",
+     "{H, T}"
+    ],
+    "answer": 2,
+    "explain": "Clifford+T is approximately universal (PQS §2.3.5); its T gate is what the Clifford set {CNOT, H, S} lacks.",
+    "why": [
+     "That is the Clifford set: its circuits are a finite family on each number of qubits, so they cannot approximate every unitary.",
+     "CZ is built from CNOT and H, so this is no more than {CNOT, H}, which cannot even make S.",
+     null,
+     "With no two-qubit gate it can never entangle two qubits."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

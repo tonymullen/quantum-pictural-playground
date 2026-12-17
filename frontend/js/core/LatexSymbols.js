@@ -48,6 +48,8 @@ export function latexToUnicode(s) {
     t = t.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, a, b) => `${wrap(a)}/${wrap(b)}`);
     if (t === before) break;
   }
+  // Font commands keep their text: \mathrm{AND} → AND
+  t = t.replace(/\\(?:mathrm|text|textrm|operatorname|mathsf|mathit|mathbf)\s*\{([^{}]*)\}/g, '$1');
   // Commands: \psi, \dagger, …; a following space only ends the command
   t = t.replace(/\\([a-zA-Z]+) ?/g, (m, name) => latexCommand(name) ?? m);
   t = t.replace(/\\([{}])/g, '$1');
@@ -55,7 +57,9 @@ export function latexToUnicode(s) {
   const script = (map) => (m, braced, single) => {
     const body = braced ?? single;
     const out = [...body].map(c => map[c]);
-    return out.every(Boolean) ? out.join('') : m;
+    if (out.every(Boolean)) return out.join('');
+    // no Unicode script for it (e^{iπ/4}): drop the braces, bracketing a longer body
+    return braced !== undefined ? `${m[0]}${body.length > 1 ? `(${body})` : body}` : m;
   };
   t = t.replace(/_(?:\{([^{}]*)\}|(.))/gu, script(SUB));
   t = t.replace(/\^(?:\{([^{}]*)\}|(.))/gu, script(SUP));

@@ -1,0 +1,227 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.4 CNOT has four axes",
+ "description": "Read the CNOT gate as a tensor with four legs: where its 1s are, and how the nested grids are arranged.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "CNOT as a box",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 260,
+      "label": "CNOT",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex04",
+  "chapter": "2",
+  "number": "2.4",
+  "title": "CNOT has four axes",
+  "level": 2,
+  "statement": "CNOT acts on two qubits, so it has two inputs and two outputs, and its array has four axes (PQS §2.1.4). The diagram **CNOT as a box** is CNOT as one box with numbers, its first leg on top (q0, the control). In its array, an index is written as the two output digits, a dot, then the two input digits: 10·11 is out 1 = 1, out 2 = 0, in 1 = 1, in 2 = 1.\n\n- (a) Hover over the cells that hold a 1 and watch the indices on the diagram’s legs. Which entries are 1?\n- (b) The array is drawn as a 2 × 2 grid of 2 × 2 grids. Which legs index the outer grid?\n- (c) Now switch to **Flattened**. In which row and column is entry 10·11?",
+  "done": "All three questions are answered.",
+  "book": "textbook/pqs02.html#ex-2-4",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "ones",
+    "label": "(a) The 1s of CNOT",
+    "question": "Which entries of CNOT are 1? (Tick all that apply.)",
+    "options": [
+     "00·00",
+     "11·11",
+     "01·01",
+     "11·10",
+     "10·10",
+     "10·11"
+    ],
+    "answer": [
+     0,
+     2,
+     3,
+     5
+    ],
+    "explain": "CNOT|x, y⟩ = |x, x ⊕ y⟩ (PQS §2.3.1), so the entry out·in is 1 exactly when out = (x, x ⊕ y) for in = (x, y): 00·00, 01·01, 11·10 and 10·11. Four 1s among sixteen numbers, one in each row and each column of the flattened matrix.",
+    "why": [
+     null,
+     "Input 11 has control 1, so the target flips: the output is 10, not 11.",
+     null,
+     null,
+     "Input 10 has control 1, so the target flips: the output is 11, not 10.",
+     null
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "outer",
+    "label": "(b) The outer grid",
+    "question": "Which legs index the outer 2 × 2 grid of the array?",
+    "options": [
+     "The two inputs: in 1 down, in 2 across",
+     "The two outputs: out 1 down, out 2 across",
+     "The first qubit’s legs: out 1 down, in 1 across",
+     "None: the outer grid is the flattened matrix"
+    ],
+    "answer": 1,
+    "explain": "The legs go in order out 1, out 2, in 1, in 2, and the first leg is outermost. So each small grid holds the entries for one output, out 1 out 2, with the inputs varying inside it.",
+    "why": [
+     "The inputs are the inner grids: hover over one cell of a small grid and see which legs change from cell to cell.",
+     null,
+     "Hover over the colored tags at the edges of the grids: each names its leg by its color.",
+     "Flattened is a 4 × 4 matrix without the nesting; the array keeps an axis per leg."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "flat",
+    "label": "(c) Flattened",
+    "question": "In the Flattened view, the output digits make the row and the input digits the column. Where is entry 10·11?",
+    "options": [
+     "Row |11⟩, column ⟨10|",
+     "Row |10⟩, column ⟨11|",
+     "Row |01⟩, column ⟨11|",
+     "Row |10⟩, column ⟨01|"
+    ],
+    "answer": 1,
+    "explain": "Out 10 is the row |10⟩ and in 11 the column ⟨11|, the third row and fourth column: CNOT|11⟩ = |10⟩.",
+    "why": [
+     "That swaps outputs and inputs: the transpose.",
+     null,
+     "The row is the output digits in order, out 1 then out 2.",
+     "The column is the input digits in order, in 1 then in 2."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

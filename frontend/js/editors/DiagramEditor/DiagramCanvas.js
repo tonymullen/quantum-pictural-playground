@@ -467,6 +467,15 @@ export default class DiagramCanvas {
     this._commit();
   }
 
+  /** Name a wire (drawn beside it; evaluation ignores it). */
+  setWireLabel(wire, label) {
+    if (this._locked()) return;
+    if ((wire.label || '') === label) return;
+    this.doc.pushUndo();
+    wire.label = label;
+    this._commit();
+  }
+
   /** Add a Pauli box (PQS §6.2, PauliBox.js), for the string Z, at (x, y) or in the middle of the view. */
   addPauliBox(x, y) {
     if (this._locked()) return null;

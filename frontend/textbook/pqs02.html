@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2 · The quantum circuit model — Learning Quantum Picturalism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/book.css?v=aa470809">
+  <script src="../config.js"></script>
+  <!-- module versions (tools/stamp-assets.mjs) -->
+  <script type="importmap" data-stamp>{"imports":{"../js/app.js":"../js/app.js?v=a0e34fda","../js/core/Account.js":"../js/core/Account.js?v=0b8b0483","../js/core/Activity.js":"../js/core/Activity.js?v=bbcaf439","../js/core/ApiBase.js":"../js/core/ApiBase.js?v=f4b7a099","../js/core/BooleanCircuit.js":"../js/core/BooleanCircuit.js?v=52a4a517","../js/core/CircuitGates.js":"../js/core/CircuitGates.js?v=14ae96d6","../js/core/CircuitToDirac.js":"../js/core/CircuitToDirac.js?v=8e5d7350","../js/core/CircuitToIR.js":"../js/core/CircuitToIR.js?v=1af0aa25","../js/core/Classify.js":"../js/core/Classify.js?v=8e27ca1b","../js/core/Complex.js":"../js/core/Complex.js?v=ad2f8e25","../js/core/Config.js":"../js/core/Config.js?v=40a529b0","../js/core/ContractIR.js":"../js/core/ContractIR.js?v=f7682f56","../js/core/DensityMatrix.js":"../js/core/DensityMatrix.js?v=6f2f6dde","../js/core/DiagramToCircuit.js":"../js/core/DiagramToCircuit.js?v=c94a3e50","../js/core/DiagramToDirac.js":"../js/core/DiagramToDirac.js?v=a46d824b","../js/core/DiagramToIR.js":"../js/core/DiagramToIR.js?v=8d70d150","../js/core/DiracEval.js":"../js/core/DiracEval.js?v=0402d0f0","../js/core/DiracParser.js":"../js/core/DiracParser.js?v=32f251b6","../js/core/ExactSynthesis.js":"../js/core/ExactSynthesis.js?v=a51bbb78","../js/core/ExerciseAuthoring.js":"../js/core/ExerciseAuthoring.js?v=48d212d6","../js/core/ExerciseGrader.js":"../js/core/ExerciseGrader.js?v=86930725","../js/core/FlowDirection.js":"../js/core/FlowDirection.js?v=faf08fea","../js/core/Highlight.js":"../js/core/Highlight.js?v=63a0a6dd","../js/core/IR.js":"../js/core/IR.js?v=eb38cc79","../js/core/Interpret.js":"../js/core/Interpret.js?v=49520d39","../js/core/KnownGates.js":"../js/core/KnownGates.js?v=27e45cd1","../js/core/LatexSymbols.js":"../js/core/LatexSymbols.js?v=dd472673","../js/core/LinAlg.js":"../js/core/LinAlg.js?v=d69f7800","../js/core/MatrixFunctions.js":"../js/core/MatrixFunctions.js?v=0aca16b7","../js/core/MiniMarkup.js":"../js/core/MiniMarkup.js?v=37d325a7","../js/core/MyProgress.js":"../js/core/MyProgress.js?v=0e66e7eb","../js/core/NiceNumbers.js":"../js/core/NiceNumbers.js?v=d9b3c48e","../js/core/OutcomePhases.js":"../js/core/OutcomePhases.js?v=bf418abe","../js/core/Palette.js":"../js/core/Palette.js?v=7c202bc2","../js/core/Pattern.js":"../js/core/Pattern.js?v=8980d1d1","../js/core/Phase.js":"../js/core/Phase.js?v=88f632de","../js/core/Picture.js":"../js/core/Picture.js?v=fbd22482","../js/core/ProcessDirac.js":"../js/core/ProcessDirac.js?v=20bd2751","../js/core/ProgressSync.js":"../js/core/ProgressSync.js?v=68e74255","../js/core/ProofCheck.js":"../js/core/ProofCheck.js?v=86f80da7","../js/core/RuleBook.js":"../js/core/RuleBook.js?v=b6971da8","../js/core/ScalarLabel.js":"../js/core/ScalarLabel.js?v=e3c0fd82","../js/core/ScratchMath.js":"../js/core/ScratchMath.js?v=1b2c5410","../js/core/SpiderNest.js":"../js/core/SpiderNest.js?v=28b7759a","../js/core/Stabiliser.js":"../js/core/Stabiliser.js?v=87441e40","../js/core/StabiliserCode.js":"../js/core/StabiliserCode.js?v=4ee5337d","../js/core/StateParts.js":"../js/core/StateParts.js?v=80777dc1","../js/core/SymbolicPrint.js":"../js/core/SymbolicPrint.js?v=a0aa4416","../js/core/SyncController.js":"../js/core/SyncController.js?v=9f6ec8d5","../js/core/Tensor.js":"../js/core/Tensor.js?v=295edd9b","../js/core/Verify.js":"../js/core/Verify.js?v=24c7a241","../js/core/ZXOptimise.js":"../js/core/ZXOptimise.js?v=1f501661","../js/editors/AdminPanel/AdminPanel.js":"../js/editors/AdminPanel/AdminPanel.js?v=c8e7719d","../js/editors/AmplitudeViewer/AmplitudeViewer.js":"../js/editors/AmplitudeViewer/AmplitudeViewer.js?v=76308aea","../js/editors/BooleanView/BooleanView.js":"../js/editors/BooleanView/BooleanView.js?v=574926ff","../js/editors/CircuitEditor/CircuitDiagramLink.js":"../js/editors/CircuitEditor/CircuitDiagramLink.js?v=7f6825cf","../js/editors/CircuitEditor/CircuitDocument.js":"../js/editors/CircuitEditor/CircuitDocument.js?v=a71efe43","../js/editors/CircuitEditor/CircuitEditor.js":"../js/editors/CircuitEditor/CircuitEditor.js?v=ed57e23c","../js/editors/CircuitEditor/DiagramCircuitLink.js":"../js/editors/CircuitEditor/DiagramCircuitLink.js?v=1aa53acf","../js/editors/CircuitEditor/IRToDiagram.js":"../js/editors/CircuitEditor/IRToDiagram.js?v=97ed8652","../js/editors/ClassesPanel/ClassesPanel.js":"../js/editors/ClassesPanel/ClassesPanel.js?v=860470cf","../js/editors/CodeEditor/CodeEditor.js":"../js/editors/CodeEditor/CodeEditor.js?v=5fc77077","../js/editors/DiagramEditor/DiagramCanvas.js":"../js/editors/DiagramEditor/DiagramCanvas.js?v=04694514","../js/editors/DiagramEditor/DiagramDocument.js":"../js/editors/DiagramEditor/DiagramDocument.js?v=1fb341fa","../js/editors/DiagramEditor/DiagramEditor.js":"../js/editors/DiagramEditor/DiagramEditor.js?v=37465184","../js/editors/DiagramEditor/DiagramNode.js":"../js/editors/DiagramEditor/DiagramNode.js?v=7894b80d","../js/editors/DiagramEditor/DiagramToolbar.js":"../js/editors/DiagramEditor/DiagramToolbar.js?v=1e11c127","../js/editors/DiagramEditor/DiagramWire.js":"../js/editors/DiagramEditor/DiagramWire.js?v=6f5c77df","../js/editors/DiagramEditor/Fold.js":"../js/editors/DiagramEditor/Fold.js?v=b195282b","../js/editors/DiagramEditor/Fragment.js":"../js/editors/DiagramEditor/Fragment.js?v=5d37f942","../js/editors/DiagramEditor/Ink.js":"../js/editors/DiagramEditor/Ink.js?v=b0442a70","../js/editors/DiagramEditor/Layers.js":"../js/editors/DiagramEditor/Layers.js?v=4f51f848","../js/editors/DiagramEditor/PauliBox.js":"../js/editors/DiagramEditor/PauliBox.js?v=462d0ab3","../js/editors/DiagramEditor/PullTaut.js":"../js/editors/DiagramEditor/PullTaut.js?v=ce50c174","../js/editors/DiagramEditor/Rewrites.js":"../js/editors/DiagramEditor/Rewrites.js?v=b7cfe739","../js/editors/DiagramEditor/SumPicture.js":"../js/editors/DiagramEditor/SumPicture.js?v=be0a171f","../js/editors/DiracEditor/DiracEditor.js":"../js/editors/DiracEditor/DiracEditor.js?v=c9c14c00","../js/editors/DocumentStore.js":"../js/editors/DocumentStore.js?v=7e6dde90","../js/editors/EditorRegistry.js":"../js/editors/EditorRegistry.js?v=78b81d9e","../js/editors/EquationEditor/EquationEditor.js":"../js/editors/EquationEditor/EquationEditor.js?v=82ac882d","../js/editors/EquationEditor/ProofDocument.js":"../js/editors/EquationEditor/ProofDocument.js?v=1cf1bc21","../js/editors/EquationEditor/ProofLogic.js":"../js/editors/EquationEditor/ProofLogic.js?v=d64d8080","../js/editors/ExercisePanel/ExerciseAuthor.js":"../js/editors/ExercisePanel/ExerciseAuthor.js?v=2d999471","../js/editors/ExercisePanel/ExercisePanel.js":"../js/editors/ExercisePanel/ExercisePanel.js?v=2bb0bae9","../js/editors/ExportEditor/ExportEditor.js":"../js/editors/ExportEditor/ExportEditor.js?v=49ac0789","../js/editors/NumbersView/NumbersView.js":"../js/editors/NumbersView/NumbersView.js?v=84993b00","../js/editors/NumbersView/TensorArray.js":"../js/editors/NumbersView/TensorArray.js?v=c8127c41","../js/editors/Optimiser/Optimiser.js":"../js/editors/Optimiser/Optimiser.js?v=12d2abe7","../js/editors/PatternEditor/PatternEditor.js":"../js/editors/PatternEditor/PatternEditor.js?v=728836d9","../js/editors/RuleReference/RuleReference.js":"../js/editors/RuleReference/RuleReference.js?v=d3573f84","../js/editors/Scratchpad/Scratchpad.js":"../js/editors/Scratchpad/Scratchpad.js?v=1d447e00","../js/editors/StabiliserView/StabiliserView.js":"../js/editors/StabiliserView/StabiliserView.js?v=80918456","../js/editors/Subject.js":"../js/editors/Subject.js?v=81c95c1e","../js/editors/SumEditor/SumDocument.js":"../js/editors/SumEditor/SumDocument.js?v=a0818534","../js/editors/SumEditor/SumEditor.js":"../js/editors/SumEditor/SumEditor.js?v=f7c34101","../js/editors/WorkbookBrowser/WorkbookBrowser.js":"../js/editors/WorkbookBrowser/WorkbookBrowser.js?v=72507b33","../js/export/ExportHub.js":"../js/export/ExportHub.js?v=d8150614","../js/export/Pdf.js":"../js/export/Pdf.js?v=d802c93c","../js/export/Save.js":"../js/export/Save.js?v=8e049fb4","../js/export/Sources.js":"../js/export/Sources.js?v=02ab001e","../js/export/TikzContext.js":"../js/export/TikzContext.js?v=152d9fe8","../js/layout/EditorArea.js":"../js/layout/EditorArea.js?v=007188b8","../js/layout/LayoutManager.js":"../js/layout/LayoutManager.js?v=38d60e43","../js/layout/SplitHandle.js":"../js/layout/SplitHandle.js?v=f1b0a306","../js/layout/Workspaces.js":"../js/layout/Workspaces.js?v=877e6157","../js/ui/AccountDialog.js":"../js/ui/AccountDialog.js?v=c0fadb43","../js/ui/DocPicker.js":"../js/ui/DocPicker.js?v=85e39020","../js/ui/InlineRename.js":"../js/ui/InlineRename.js?v=079d2d1f","../js/ui/ShareDialog.js":"../js/ui/ShareDialog.js?v=3ac0a097","../js/ui/Splash.js":"../js/ui/Splash.js?v=69191684","../js/ui/TapTips.js":"../js/ui/TapTips.js?v=750aa0d8","../js/ui/Toast.js":"../js/ui/Toast.js?v=2e86568b","../js/workbooks/ShareLink.js":"../js/workbooks/ShareLink.js?v=de2c695b","../js/workbooks/Workbook.js":"../js/workbooks/Workbook.js?v=a3fab7ea","../js/workbooks/WorkbookSession.js":"../js/workbooks/WorkbookSession.js?v=73b07243","../js/workbooks/WorkbookStores.js":"../js/workbooks/WorkbookStores.js?v=8e4c2536","./js/bib.js":"./js/bib.js?v=f9aa534d","./js/book.js":"./js/book.js?v=9f59479d","./js/chapters.js":"./js/chapters.js?v=46549732","./js/cheatsheets.js":"./js/cheatsheets.js?v=3f4dec11"}}</script>
+  <script type="module" src="js/book.js?v=9f59479d"></script>
+</head>
+<body data-figure-orientation="circuit">
+<div class="book">
+  <nav id="book-nav" aria-label="Chapters"></nav>
+  <main>
+    <p class="chapter-kicker">Part II · Chapter 2</p>
+    <h1>The quantum circuit model</h1>
+    <p class="chapter-pqp">Follows <em>Picturing Quantum Software</em> Chapter 2, §2.1–§2.5 (printed pages 16–70)
+      <a class="cite" data-key="pqs" data-loc="Ch. 2"></a>. Complex numbers, Hilbert spaces and the kinds of linear map
+      (§2.1.1–§2.1.3) are only summarized, as are algorithms and complexity (§2.4–§2.5). The starred material in §2.7 is not covered.</p>
+
+    <p class="lead">Part II of this book follows <em>Picturing Quantum Software</em> by Aleks Kissinger and John van de
+      Wetering (PQS from here on). PQS is about quantum software: how to write quantum circuits down, how to simplify
+      them, how to compile them for real hardware and how to protect them from errors. Its main tool is the ZX-calculus,
+      a language of diagrams that the next chapter introduces. This chapter lays the ground. It sets out the linear
+      algebra quantum computing runs on, with one idea that most courses skip and that everything later depends on:
+      a <em>tensor</em>, and the <em>string diagrams</em> that draw networks of tensors. Then it gives a quick account of
+      quantum theory and of quantum circuits. Along the way you meet the Quantum Pictural Playground, the app this book
+      teaches alongside PQS.</p>
+
+    <div class="box caveat">
+      <p class="box-title">Aside: if you read Part I</p>
+      <p>Part I followed PQS’s predecessor, <em>Picturing Quantum Processes</em>, and much of this chapter will be
+        familiar: Part I’s Chapters 3 to 5 cover string diagrams, cups and caps, and the linear algebra behind them.
+        What is new here is PQS’s notation (time from left to right, indices on wires) and the Numbers Editor’s
+        <span class="ui">As a tensor</span> section. Nothing in Part II needs Part I.</p>
+    </div>
+
+    <div class="box caveat">
+      <p class="box-title">Conventions in Part II</p>
+      <p>PQS draws time from left to right, as circuits are drawn. The Playground’s diagrams can do the same
+        (<span class="ui">View ▸ Circuit (time →)</span>), and the figures on these pages are drawn that way, with the first
+        wire on top. Some workbooks open with the Playground’s default view, time going up, which a reader of Part I knows;
+        switch the view whenever you like, since it changes only how the diagram is drawn. PQS often ignores non-zero
+        numbers, writing ∝ for “equal up to a non-zero number” (PQS Remark 2.3.1); the Playground keeps them. From
+        Chapter 3 on, PQS names its rules (sp), (cc), (π), (sc), (id), (hh), (eu), and the Rule Reference gives each
+        rule’s PQS name. The editors made for Part II are in the editor menu under
+        <span class="ui">Compilation (PQS)</span>. Bits and kets are written qubit by qubit, q0 (the top wire) first;
+        Qiskit’s order, top wire last, is a choice in each circuit’s ⊗ order menu.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="playground" data-nav="In the Playground">In the Playground: a first tour</h2>
+    <p><a class="demo-link" data-demo="pqs02-tour">Open “2.0 A circuit, its diagram and its numbers” ↗</a> — the workbook
+      opens the Playground in a new tab, so you can keep this page beside it.</p>
+    <p>The window is divided into <strong>panels</strong>. Each panel’s header has a menu of editors, grouped under
+      <span class="ui">Make</span>, <span class="ui">See</span>, <span class="ui">Compilation (PQS)</span> and
+      <span class="ui">Workbook</span>, and any panel can show any editor. To split a panel, drag its top-right or
+      bottom-left corner grip into it; to merge two, drag the grip onto the neighbor. Drag the border between panels to
+      resize them. Everything in the window belongs to one <strong>workbook</strong>: <span class="ui">▤ Workbooks</span>
+      opens the Workbook Browser, where the book’s demos and exercises are, and <span class="ui">Save a copy…</span> keeps
+      your own version of a demo.</p>
+
+    <h3>The Circuit Editor (top left)</h3>
+    <p>A circuit is drawn as PQS draws it: one wire per qubit, q0 on top, time running to the right. Drag a gate from the
+      palette onto a wire to place it, drag a placed gate to move it, and drag it off the circuit to remove it. A
+      <strong>control</strong> is a dot from the palette: dropped in the same step as a gate, it makes that gate controlled,
+      so the CNOT here is a control on q0 and an X on q1. The picker at the left end of each wire sets its input
+      (|0⟩, |1⟩, |+⟩, |−⟩, …, or open, for a circuit that is a map rather than a state). Past the right end, the readout
+      gives each qubit’s chance of being measured as 1. Undo with <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd>.</p>
+
+    <h3>The Diagram Editor (bottom left)</h3>
+    <p>Every circuit keeps a <strong>diagram</strong> of itself, generated from it and kept in step: change the circuit
+      and the diagram follows. It is read-only, since the circuit is where you edit. Diagrams of your own are drawn in the
+      same editor: add pieces with the toolbar (boxes, states, effects, cups, caps, swaps, wires, …), wire them by
+      dragging from one port’s handle to another, select by clicking or by dragging a rectangle, and delete with
+      <kbd>Del</kbd>. A diagram picker in the header switches between the workbook’s diagrams. The generated diagram draws
+      the CNOT as two small colored dots joined by a wire; Chapter 3 explains what they are.</p>
+
+    <h3>The Numbers Editor (right)</h3>
+    <p>The Numbers Editor is linked, through its own menu, to a circuit or a diagram, and shows its numbers: here, the
+      two-qubit state the circuit makes, (|00⟩ + |11⟩)/√2. For a map it shows the matrix, and for a single qubit it draws
+      the state on the Bloch sphere. Further down is <span class="ui">As a tensor</span>, the same numbers arranged with
+      one axis per wire, which the next sections use a great deal. Hover over one of its entries and the circuit outlines
+      each output’s end in its wire’s color, with that wire’s index beside it: the entry for |11⟩ puts a 1 at both. Select
+      some gates in the circuit and the Numbers Editor shows just their matrix, with their inputs and outputs marked the same way. Another See editor, the <strong>Amplitude Viewer</strong>, lists a state’s amplitudes and
+      their probabilities.</p>
+
+    <div class="box try">
+      <p class="box-title">Try it</p>
+      <p>Drag a Z gate from the palette onto q1, after the CNOT. The diagram gains a piece, and the state becomes
+        (|00⟩ − |11⟩)/√2. Now change q0’s input to |1⟩ with its picker and watch both again. Each exercise in this book
+        has a starter workbook like this one, with an <span class="ui">Exercise Area</span> panel that states the task and
+        checks your work when you press Submit. The hints are here in the book.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-2-1" data-nav="Preliminaries">Hilbert spaces and Dirac notation <small>(PQS §2.1.1–§2.1.3)</small></h2>
+    <p>Quantum computing is done with complex numbers, and PQS starts by recalling them: a complex number
+      re<sup>iα</sup> has a magnitude r and a phase α, and the numbers of magnitude 1, the <em>phases</em> e<sup>iα</sup>,
+      play a large part in what follows (§2.1.1). A <strong>Hilbert space</strong> is a complex vector space with an inner
+      product ⟨ψ|φ⟩, linear in its second argument, conjugate-symmetric and positive-definite (Definition 2.1.1). The main
+      example is ℂⁿ, with ⟨ψ|φ⟩ = Σᵢ ψ̄ᵢ φᵢ (Example 2.1.2, (2.3)). PQS counts indices from 0, and writes them as
+      superscripts or subscripts, so ψ² is the third entry of ψ, not its square. An orthonormal basis is one with
+      ⟨hᵢ|hⱼ⟩ = δᵢⱼ (Definition 2.1.3).</p>
+    <p>In Dirac notation a vector is a <strong>ket</strong> |ψ⟩ and its adjoint, the conjugate transpose, is a
+      <strong>bra</strong> ⟨ψ|. Plugging a ket into a bra gives a number, the inner product. PQS draws a ket as a triangle
+      with a wire coming out, a process that starts from nothing and gives a vector, and a bra as the mirror image, which
+      swallows a vector and leaves a number. A linear map M is a box with a wire in and a wire out, and composing maps is
+      plugging wires together. The standard basis of ℂⁿ is |0⟩, …, |n−1⟩, and for a qubit, ℂ², it is |0⟩ and |1⟩.</p>
+    <p>The adjoint picks out the kinds of map quantum theory uses (§2.1.3): an <strong>isometry</strong> has U†U = I
+      (Definition 2.1.5), and a map from a space to itself can be normal, unitary, self-adjoint, positive or a projector
+      (Definition 2.1.6). Each of these can be diagonalized, and each kind is told apart by its eigenvalues: real for
+      self-adjoint, 0 or 1 for a projector, phases for a unitary (PQS Exercise 2.4). The Numbers Editor lists which of these
+      properties a matrix has.</p>
+    <section class="two-notations">
+      <p class="box-title">Two notations for the same composite</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th class="familiar">Familiar: Dirac notation</th><th class="pqp">PQS: a string diagram</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>|ψ⟩, ⟨φ|, M</td><td>a triangle with an output wire, one with an input wire, a box with both</td>
+            <td class="source">PQS §2.1.2</td></tr>
+          <tr><td>BA|ψ⟩, read right to left: “B after A”</td><td>ψ, then A, then B along one wire, read in the direction of time</td>
+            <td class="source">PQS §2.1.2; Remark 2.1.4</td></tr>
+          <tr><td>wires carry no names</td><td>a wire may be labeled with its Hilbert space, showing what can plug into what</td>
+            <td class="source">PQS §2.1.2</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-2-1-4" data-nav="Tensors">Tensors and the tensor product <small>(PQS §2.1.4)</small></h2>
+    <p>Two bits have four possible values, 00, 01, 10 and 11, and two qubits accordingly have four basis states. The
+      <strong>tensor product</strong> H ⊗ K of a space of dimension m and one of dimension n is the space of dimension mn
+      with a basis vector |i⟩ ⊗ |j⟩ for each pair of basis vectors (PQS Definition 2.1.7). For qubits PQS writes
+      |0⟩ ⊗ |1⟩ as |01⟩, and so on. Two states combine by multiplying out, and as columns of numbers that is (2.4):</p>
+    <p>\[\begin{pmatrix}\psi^0\\ \psi^1\end{pmatrix}\otimes\begin{pmatrix}\phi^0\\ \phi^1\end{pmatrix}
+      = \begin{pmatrix}\psi^0\phi^0\\ \psi^0\phi^1\\ \psi^1\phi^0\\ \psi^1\phi^1\end{pmatrix}\]</p>
+    <p>The four basis states are counted in base 2, |00⟩ first, so the result is a vector in ℂ⁴. Matrices combine the same
+      way, by the <strong>Kronecker product</strong>: A ⊗ B is the block matrix with a block aᵢʲB for each entry of A
+      (Definition 2.1.8). It is not commutative: B ⊗ A has the same entries as A ⊗ B, in other places.</p>
+
+    <h3 id="sec-2-1-4-tensors">Tensors: indices on wires</h3>
+    <p>Instead of packing every index into one row and one column, PQS keeps them apart. A <strong>tensor</strong> is a
+      “generalized matrix” with any number of input indices and any number of output indices, each running over its own
+      range (§2.1.4, p. 29). PQS writes output indices up and input indices down, so a tensor with m inputs and n outputs
+      has entries t<sup>j₀…jₙ₋₁</sup><sub>i₀…iₘ₋₁</sub>. In a diagram each index is a wire, and a tensor is a box with
+      a leg for each index. You have met tensors already: a ket has no inputs and one output, a bra one input and no
+      outputs, a matrix one of each, and a number none at all.</p>
+
+    <div class="box insight">
+      <p class="box-title">Two ways to count</p>
+      <p>It is easy to get lost here, because the word <em>dimension</em> does two jobs. Take a state of three qubits.</p>
+      <ul>
+        <li>As a vector it lives in ℂ⁸, a space of <strong>dimension 8</strong>: it has eight amplitudes, one for each
+          basis state |000⟩, …, |111⟩.</li>
+        <li>As a tensor in a diagram it has <strong>three legs</strong>, all outputs, one per qubit. Each leg has
+          dimension 2, because a qubit’s index is 0 or 1. Its array has three axes, each of length 2, and holds
+          2 × 2 × 2 = 8 numbers.</li>
+      </ul>
+      <p>So the number of legs is the number of axes, the dimension of each leg is the length of its axis, and the
+        dimension of the vector space is the product of those lengths, 2ⁿ for n qubit legs. PQS’s summary uses the
+        first sense when it calls a vector a one-dimensional array and a matrix a two-dimensional one (§2.6). The two
+        pictures carry the same data: PQS notes that two indices of dimensions n and n′ hold exactly what one index of
+        dimension nn′ holds (p. 30). Merging legs into one turns the array into the familiar vector or matrix, and
+        splitting the index again gives back the legs. A diagram of qubits keeps one leg per qubit.</p>
+    </div>
+
+    <p><a class="demo-link" data-demo="pqs02-tensors">Open “2.1 Tensors as arrays” ↗</a> — the Numbers Editor’s section
+      <span class="ui">As a tensor</span> draws exactly this. Its first line counts: for the two-qubit state on the left
+      it reads “2 legs (0 in, 2 out): an array with 2 axes, each of length 2 — 2² = 4 numbers”. Below that, one chip per leg
+      (out 1, out 2, …, then in 1, …), each in its own color. Then comes the array. The last leg runs across, the leg
+      before it runs down, and with more legs the grids nest, each block tagged with its index on the axis it belongs to.
+      Hover over an entry and its index appears beside every leg of the diagram, in that leg’s color; hover over a chip
+      and its leg lights up. (Linked to a circuit, the same hover outlines the circuit’s input and output ends instead.)
+      You can also give a wire a name, as PQS names its indices: select the wire and type the name in the inspector. As a
+      tensor then calls that leg by it, so a leg on a wire named a shows as “a (in 1)”. The switch beside the title changes <span class="ui">Array</span> to
+      <span class="ui">Flattened</span>: the same numbers with the output digits as the row and the input digits as the
+      column, which is the vector or matrix shown higher up.</p>
+
+    <figure class="qpp-figure" data-demo="pqs02-tensors" data-diagram="A two-qubit state">
+      <figcaption>A state of two qubits, |0⟩ ⊗ |+⟩, drawn as one state with two legs. Its array is 2 × 2, rows for the
+        first leg and columns for the second: (1/√2 1/√2) over (0 0). Flattened, it is the column (2.4) gives.</figcaption>
+    </figure>
+
+    <p>Go through the four diagrams in the demo with the diagram picker:</p>
+    <ul>
+      <li><strong>A ket</strong>, |+⟩: one leg, so one axis of length 2, drawn down like a column.</li>
+      <li><strong>A two-qubit state</strong>: two legs, a 2 × 2 array. Row i, column j holds the amplitude of |ij⟩. The
+        state is a product, so each row is a multiple of one row, (1 1)/√2 here.</li>
+      <li><strong>A gate</strong>, the Hadamard: one input and one output, again a 2 × 2 array. The output leg picks the
+        row and the input leg the column, so the array is the matrix, and Array and Flattened look the same.</li>
+      <li><strong>CNOT as a box</strong>: two inputs and two outputs, so four axes and 2⁴ = 16 numbers, a 2 × 2 grid of
+        2 × 2 grids. Flattened, it is the familiar 4 × 4 CNOT matrix.</li>
+    </ul>
+
+    <figure class="qpp-figure" data-demo="pqs02-tensors" data-diagram="CNOT as a box">
+      <figcaption>CNOT as a single box with numbers: four legs, two in and two out. Its first legs (the top ones) belong to the control.</figcaption>
+    </figure>
+
+    <p>PQS also defines the tensor product of tensors directly, (A ⊗ B)<sup>k,l</sup><sub>i,j</sub> = aᵢᵏ bⱼˡ, and draws
+      it by stacking boxes. Putting two boxes side by side in a diagram is this tensor product: their legs together are the
+      legs of the result. <strong>Composing</strong> is the other operation. For matrices, the entries of BA are
+      (BA)ᵢᵏ = Σⱼ aᵢʲ bⱼᵏ: the output index of A and the input index of B are made the same and summed over, or
+      <em>contracted</em>. For tensors with several wires between them, every shared index is summed (p. 30). A state
+      that is a product, |ψ⟩ ⊗ |φ⟩, has a 2 × 2 array with entries ψⁱφʲ, so not every two-qubit state is one (PQS Exercise 2.5).
+      Exercise 2.3 below has you make one that is not.</p>
+
+    <section class="two-notations">
+      <p class="box-title">Two notations for one tensor</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th class="familiar">Familiar: vectors and matrices</th><th class="pqp">PQS: tensors</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>an n-qubit state: a column of 2ⁿ amplitudes</td><td>a tensor with n output legs, each of dimension 2</td>
+            <td class="source">PQS §2.1.4; in the Playground, As a tensor: Flattened vs Array</td></tr>
+          <tr><td>a two-qubit gate: a 4 × 4 matrix</td><td>a tensor with two input and two output legs, 16 entries t<sup>kl</sup><sub>ij</sub></td>
+            <td class="source">PQS §2.1.4</td></tr>
+          <tr><td>A ⊗ B: the Kronecker product, a block matrix</td><td>two boxes stacked side by side</td>
+            <td class="source">PQS Definition 2.1.8; p. 30</td></tr>
+          <tr><td>BA: matrix multiplication</td><td>A’s output wire plugged into B’s input: the shared index summed</td>
+            <td class="source">PQS p. 30</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <h3 id="sec-2-1-5">Sums and diagrams <small>(PQS §2.1.5)</small></h3>
+    <p>Diagrams describe linear maps, so they can be added and multiplied by numbers, entry by entry. PQS sums up every
+      linearity law in one principle: <strong>sums distribute over string diagrams</strong>. A sum anywhere inside a
+      diagram can be pulled out to the outside. The (unnormalized) <strong>Bell state</strong> |Φ⟩ = Σᵢ|ii⟩ is the
+      example. It satisfies the <em>yanking equation</em> (I ⊗ ⟨Φ|)(|Φ⟩ ⊗ I) = I, (2.5): drawn as a diagram the left side
+      is a zigzag, and pulling the two sums out leaves Σᵢⱼ δᵢⱼ |j⟩⟨i|, the identity.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-2-1-6" data-nav="Tensor networks">Tensor networks and string diagrams <small>(PQS §2.1.6)</small></h2>
+    <p>Compose A then B, and C then D, and put the two results side by side: you get BA ⊗ DC. Put A and C side by side
+      first, then B and D, and compose: you get (B ⊗ D)(A ⊗ C). Writing out the entries shows that the two are equal, the
+      <strong>interchange law</strong>. As diagrams the two are the same picture, four boxes on two wires, and the law
+      says nothing at all. PQS calls it bureaucracy that a good notation should swallow.</p>
+    <figure class="qpp-figure" data-demo="pqs02-network" data-proof="The interchange law">
+      <figcaption>The interchange law: A and C side by side, then B and D (left), and B after A beside D after C, drawn at
+        other places along the wires (right). Only the connections matter, so the proof checker accepts the step.</figcaption>
+    </figure>
+    <p>In general a <strong>tensor network</strong> multiplies the entries of some tensors together and sums over some
+      pairs of matched indices. As a string diagram, the tensors are boxes and the indices are wires. A wire with an open
+      end is a free index, an input or output of the whole network; a wire joined at both ends is a bound index, summed
+      over. PQS’s example (2.6) joins three boxes f, g and h, and names its wires to write the network out as
+      (2.7): Φ<sup>de</sup><sub>abc</sub> = Σ<sub>xyz</sub> f<sup>xd</sup><sub>ab</sub> g<sup>ez</sup><sub>xy</sub>
+      h<sup>y</sup><sub>cz</sub>. The figure below names its wires the same way, using the Diagram Editor’s wire names.
+      Every free index of (2.7), a to e, is an open wire, and every summed one, x, y and z, joins two boxes. Moving the boxes about, or letting wires cross, describes the same sum. PQS’s mantra for
+      this is <strong>only connectivity matters</strong>.</p>
+    <figure class="qpp-figure" data-demo="pqs02-network" data-diagram="(2.6) as a tensor network">
+      <figcaption>The tensor network (2.6), redrawn with its wires named as in (2.7): inputs a, b and c come in on the left,
+        outputs d and e leave on the right. Its wire z runs from an output of g back to an input of h, a feedback loop,
+        drawn here with a cap after g and a cup before h (see §2.1.7 below).</figcaption>
+    </figure>
+    <p>Two more ingredients make any tensor network out of ∘ and ⊗. The <strong>swap</strong> exchanges two wires,
+      |ψ⟩ ⊗ |φ⟩ ↦ |φ⟩ ⊗ |ψ⟩, and its matrix for two qubits is (2.8). The <strong>partial trace</strong> Tr<sub>X</sub>(f)
+      sums a map’s last input index together with its last output index, Tr<sub>X</sub>(f)ᵢʲ = Σₖ fᵢₖʲᵏ; with one input
+      and one output it is the ordinary trace. PQS draws it as a wire from the output back round to the input, and the
+      Playground accepts such a wire too. In the Dirac Formula Editor, $\mathrm{Tr}_{k}(\ldots)$ is the partial trace that
+      joins output wire k to input wire k, and $\mathrm{SWAP}$ is the swap. With them, PQS Exercise 2.6 asks you to write
+      (2.6) as a formula; Exercise 2.11 below has the Playground check yours.</p>
+    <p><a class="demo-link" data-demo="pqs02-network">Open “2.2 Plugging wires together” ↗</a> — “B after A” is two boxes
+      with numbers, joined by a wire, and the Numbers Editor shows BA: two legs, four numbers. Delete the wire and it shows
+      A ⊗ B instead, with four legs and sixteen numbers. A wire between two legs removes both from the count and sums over
+      their shared index. On the left is the figure above, with its wire names. Exercise 2.5 below asks you to do this yourself.</p>
+
+    <h3 id="sec-2-1-7">Cups and caps <small>(PQS §2.1.7)</small></h3>
+    <p>A wire that runs backwards in time can look worrying. It is only an index contracted “in the wrong order”, but it
+      can also be split into two pieces you have already met: the Bell state |Φ⟩ and its bra ⟨Φ|. PQS draws them as a
+      <strong>cup</strong> and a <strong>cap</strong> (2.9). The yanking equation then says that a snake, a cup followed by
+      a cap, can be pulled straight; and the cup is symmetric, so a swap on its two legs does nothing (2.10). For qubits the
+      cup is the column (1, 0, 0, 1) and the cap the row (1 0 0 1) (2.11). In index notation both are the Kronecker delta,
+      δ<sup>ij</sup> and δᵢⱼ, while the identity is δ<sup>i</sup>ⱼ: cups and caps are bent identities. A trace is then a cup,
+      a wire and a cap, with every input joined to an output.</p>
+    <figure class="qpp-figure" data-demo="pqs02-cups" data-proof="Yanking">
+      <figcaption>Yanking (2.10): a cap after a cup, read from left to right, is a plain wire. The proof checker confirms the step by
+        computing both sides.</figcaption>
+    </figure>
+    <p><a class="demo-link" data-demo="pqs02-cups">Open “2.3 Cups and caps” ↗</a> — the proof above, the cup with its
+      numbers, and a trace built from a cup and a cap. In <span class="ui">As a tensor</span> the cup is a 2 × 2 array with
+      1s on the diagonal, the identity matrix bent round. Compare the Bell state of the tour: (|00⟩ + |11⟩)/√2 is the cup
+      divided by √2. In a diagram you can straighten a snake yourself: click the canvas and press
+      <kbd>T</kbd> (<span class="ui">Pull taut</span>).</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-2-2" data-nav="Quantum theory">A short account of quantum theory <small>(PQS §2.2)</small></h2>
+    <p>PQS sums quantum theory up in four postulates it calls <strong>SCUM</strong>: <strong>s</strong>tates are vectors in a
+      Hilbert space, <strong>c</strong>ompound systems are tensor products, <strong>u</strong>nitaries evolve states in time,
+      and <strong>m</strong>easurements follow the Born rule (§2.2).</p>
+    <p><strong>States.</strong> A state is a normalized vector |ψ⟩, but |ψ⟩ and e<sup>iα</sup>|ψ⟩ make the same
+      predictions: they differ by a <em>global phase</em>. The normalized vectors of a one-dimensional subspace are exactly
+      the e<sup>iα</sup>|ψ⟩ (Proposition 2.2.1), so a state is really such a subspace. The projector |ψ⟩⟨ψ| describes it
+      without any phase to ignore. PQS works almost entirely with these <em>pure</em> states (Remark 2.2.2).</p>
+    <p><strong>Qubits and the Bloch sphere.</strong> A qubit lives in ℂ². Normalization and a choice of global phase leave
+      two angles, cos(θ/2)|0⟩ + e<sup>iα</sup> sin(θ/2)|1⟩, so a qubit state is a point on a sphere, the
+      <strong>Bloch sphere</strong> (§2.2.2). Opposite points are orthogonal states. |0⟩ and |1⟩ are the poles of the Z axis,
+      |±⟩ = (|0⟩ ± |1⟩)/√2 lie on the X axis, and |±i⟩ = (|0⟩ ± i|1⟩)/√2 on the Y axis (PQS Exercise 2.9).</p>
+    <p><strong>Unitaries.</strong> The phase gate Z(α) = |0⟩⟨0| + e<sup>iα</sup>|1⟩⟨1| turns the sphere by α about the Z axis.
+      Every qubit unitary is, up to a global phase, a turn like this about some axis (2.12), and any turn can be made of
+      Z and X rotations, the Euler decomposition. PQS mentions the Schrödinger equation behind unitary evolution only to
+      set it aside (§2.2.3).</p>
+    <p><strong>Measurements.</strong> A measurement is a set of projectors Mᵢ that add up to the identity, and the
+      probability of outcome i on the state |ψ⟩ is given by the <strong>Born rule</strong>, Prob(i|ψ) = ⟨ψ|Mᵢ|ψ⟩ (2.14).
+      Afterwards the state is projected by Mᵢ and renormalized. The commonest case measures in an orthonormal basis, with
+      the projectors |φᵢ⟩⟨φᵢ|; measuring just one qubit of several uses |φᵢ⟩⟨φᵢ| ⊗ I (§2.2.4).</p>
+    <p><a class="demo-link" data-demo="pqs02-bloch">Open “2.4 A qubit on the Bloch sphere” ↗</a> — H, then T = Z(π/4), on
+      |0⟩. The Numbers Editor draws the state on the Bloch sphere (drag it to turn it), and the Amplitude Viewer shows its
+      two amplitudes and their probabilities, which are ½ each. Replace the T by S or Z and the point moves round the
+      equator, while the probabilities stay put.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-2-3" data-nav="Gates and circuits">Gates and circuits <small>(PQS §2.3)</small></h2>
+    <p>In the <strong>quantum circuit model</strong>, a computation prepares some qubits in a fixed state, applies a circuit,
+      measures some of the qubits, and sometimes processes the outcomes classically (§2.3). A circuit builds a large
+      unitary from small ones, the <em>gates</em>, by composition and tensor product.</p>
+    <p><strong>Classical gates</strong> (§2.3.1). A reversible function on bits permutes the basis states, and so is a
+      unitary. NOT swaps |0⟩ and |1⟩. CNOT|x, y⟩ = |x, x ⊕ y⟩ flips its target when its control is 1, and the Toffoli gate
+      TOF|x, y, z⟩ = |x, y, xy ⊕ z⟩ flips its target when both controls are 1. These are the 0-, 1- and 2-controlled NOT
+      gates. Any classical function f becomes a unitary U<sub>f</sub>|x, y⟩ = |x, f(x) ⊕ y⟩, an <em>oracle</em> for f, by
+      keeping a copy of the input (PQS calls this the Bennett trick).</p>
+    <p><a class="demo-link" data-demo="pqs02-gates">Open “2.5 Classical gates” ↗</a> — NOT, CNOT and Toffoli in a row. The
+      circuit’s 8 × 8 matrix has exactly one 1 in each row and each column: a permutation of the basis states.</p>
+    <p><strong>Pauli and phase gates</strong> (§2.3.2). The Pauli matrices X, Y and Z of (2.17) are unitary and self-adjoint,
+      half-turns of the Bloch sphere about its three axes. The phase gates X(α), Y(α) and Z(α) turn by α about those axes (2.18).
+      Two Z-phase gates have names of their own: S = Z(π/2) and T = Z(π/4), with T² = S and S² = Z. Equations between gates
+      often hold only up to a global phase, which is where PQS writes ∝ (Remark 2.3.1).</p>
+    <p><strong>The Hadamard</strong> (§2.3.3) swaps the Z basis and the X basis: H|x⟩ = (1/√2) Σ<sub>y</sub> (−1)<sup>xy</sup>|y⟩
+      (2.21), and on n qubits at once H<sup>⊗n</sup>|x⃗⟩ = 2<sup>−n/2</sup> Σ<sub>y⃗</sub> (−1)<sup>x⃗·y⃗</sup>|y⃗⟩ (2.22).</p>
+    <p><strong>Controlled unitaries</strong> (§2.3.4) apply U to some qubits when a control qubit is |1⟩, a quantum “if”.
+      CNOT is a controlled X, and CZ, a controlled Z, can be made from a CNOT and two Hadamards (PQS Exercise 2.13; Exercise 2.9
+      below).</p>
+    <p><strong>Universality</strong> (§2.3.5). A gate set is <em>exactly universal</em> if it builds every unitary; CNOT, H and
+      every Z(α) are. Such a set must be infinite, so PQS prefers <em>approximately universal</em> sets: U′ ε-approximates U if
+      ‖U|ψ⟩ − U′|ψ⟩‖ ≤ ε for every normalized |ψ⟩ (Definition 2.3.2), and a set is approximately universal if it can
+      ε-approximate any unitary, for any ε > 0 (Definition 2.3.3). The standard example is <strong>Clifford+T</strong> =
+      {CNOT, H, T}. Without T, {CNOT, H, S} is the Clifford set, the subject of Part II’s Chapter 5. The Solovay–Kitaev
+      theorem says that the approximations can be found efficiently.</p>
+    <p><strong>Circuit notation</strong> (§2.3.6). Qubits are lines running left to right, drawn top to bottom; gates are boxes,
+      with ⊕ for NOT and a black dot joined to a gate for a control; a swap crosses two wires. A meter is a measurement in the
+      Z basis, and its output, a classical bit, is drawn as a double wire that can control later gates. The Circuit Editor
+      has all of these on its palette: H, X, Y, Z, S, S†, T, T†, Z(θ), X(θ), the control, the swap and the measurement.</p>
+    <section class="two-notations">
+      <p class="box-title">One circuit, three readings</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th class="familiar">Familiar</th><th class="pqp">PQS</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>circuit notation: wires, gate boxes, ⊕ and control dots</td><td>a string diagram, time left to right: the
+            circuit is a tensor network of its gates</td><td class="source">PQS §2.3.6, §2.1.6; in the Playground, the circuit’s generated diagram</td></tr>
+          <tr><td>a 2ⁿ × 2ⁿ unitary: the gates’ Kronecker products, multiplied</td><td>the network contracted: every inner wire summed over</td>
+            <td class="source">PQS §2.1.4–§2.1.6; the Numbers Editor</td></tr>
+          <tr><td>CZ|x, y⟩ = (−1)<sup>xy</sup>|x, y⟩</td><td>the same, symmetric in x and y: either qubit can be called the control</td>
+            <td class="source">PQS §2.6; Exercise 2.9 below</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="sec-2-4" data-nav="Algorithms and complexity">A taste of algorithms and complexity <small>(PQS §2.4–§2.5)</small></h2>
+    <p>Many quantum algorithms follow one template: prepare a superposition, apply an oracle U<sub>f</sub> for a classical
+      function f, measure, and post-process, to learn a <em>global</em> property of f that would classically take many
+      evaluations (§2.4). In the <strong>Bernstein–Vazirani</strong> problem, f(x⃗) = s⃗·x⃗ (mod 2) for a secret bit string s⃗.
+      Classically each evaluation gives one bit of s⃗, so it takes n of them. The circuit (2.23) does it with one: H on n
+      qubits in |0⟩, U<sub>f</sub> with its target in |−⟩, H again, and measure, which gives s⃗ with certainty. The reason
+      is that U<sub>f</sub> leaves the |−⟩ alone and puts a sign (−1)<sup>f(x⃗)</sup> on |x⃗⟩ instead (PQS Exercise 2.15), and the
+      second layer of Hadamards turns those signs into |s⃗⟩ by (2.22). PQS promises a nicer derivation in Chapter 3, with
+      diagrams. Simon’s problem, a cousin, gives an exponential speed-up in the number of queries.</p>
+    <p><a class="demo-link" data-demo="pqs02-bv">Open “2.6 Bernstein–Vazirani” ↗</a> — the circuit for n = 3 and s⃗ = 101: a
+      CNOT onto the fourth qubit from each qubit where s⃗ has a 1. The Amplitude Viewer shows the outcome 101 with
+      probability 1.</p>
+    <p>PQS ends the chapter with the complexity theory it uses later (§2.5). A function is O(n<sup>k</sup>) when it is
+      bounded by a constant times n<sup>k</sup> (Definition 2.5.1), and “efficient” means bounded by a polynomial in every
+      relevant size. P is the class of decision problems solvable in polynomial time, NP of those whose answers can be
+      checked in polynomial time, BPP of those solvable with bounded error by a randomized algorithm, and
+      <strong>BQP</strong> of those solvable with bounded error by a quantum computer. P ⊆ BPP ⊆ BQP; whether NP ⊆ BQP is
+      unknown, and it is widely believed not to be (§2.5.3).</p>
+
+    <!-- ============================================================ -->
+    <h2 id="exercises" data-nav="Exercises">Exercises</h2>
+    <p>Each exercise has a starter workbook. Open it with the button, or find it under
+      <span class="ui">▤ Workbooks ▸ Demos ▸ Textbook ▸ Part II · Picturing Quantum Software ▸ Chapter 2 · The quantum circuit model ▸ Exercises</span>.</p>
+
+    <section class="exercise" data-exercise="pqs02-ex01">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Count the legs of the box, inputs and outputs together. Each leg is one axis of the array, and each qubit leg has two values.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), more than one answer is right. Think of the two ways to count in the box “Two ways to count”, and of
+          which one is the Flattened view.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex02">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Each cell writes its index output first, then input, as out·in. You can also hover over a cell and read the indices off the diagram’s legs.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), think about how many legs each one has, and what Flattened does with them: outputs to rows, inputs to columns.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex03">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Single-qubit gates on |00⟩ only ever give product states: each acts on one row or column of the array at a time.
+          You need a gate that acts on both qubits at once.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A control on a qubit that is |0⟩ does nothing. Put it into a superposition first.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (b), ask of each array whether its second row is a multiple of its first.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex04">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Use CNOT|x, y⟩ = |x, x ⊕ y⟩: the entry out·in is 1 when the output is what CNOT makes of the input.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), hover over the colored tags at the edges of the grids, or watch which legs’ indices change as you move
+          from cell to cell inside one small grid.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex05">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>B after A means A acts first. Drag from the handle of A’s output to B’s input, whichever side of the box it is on
+          in your view.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), the index on the wire between A and B, the one you named j, is A’s output index and B’s input index at
+          once. Write BA[1, 0] as a sum over that one index.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex06">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Click the first step and press ＋ Step to copy it. In the copy, delete the swap and join the cup’s two legs directly
+          to the cap and to the output wire, so that the copy is an ordinary snake.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>Your step is the symmetry of the cup; the last step is yanking. Both are in (2.10). Type something like that in
+          each step’s rule box.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex07">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>A trace joins a box’s output to its input. With a cup and a cap: the cup feeds the box’s input and one leg of the
+          cap, and the box’s output goes into the cap’s other leg.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), do the same with CNOT’s second output and second input only, the lower ones in the circuit view. Its first
+          input and output stay open. The Numbers Editor shows what you get.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>For (c), write CNOT as a sum of two terms, one for each value of the control, and trace each term’s second factor.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex08">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>First get to the equator of the Bloch sphere, then turn about the Z axis.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (c), the Born rule squares the absolute value of an amplitude.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex09">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>HXH = Z, so a controlled X with an H on each side of its target is a controlled Z.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>For (b), the Hadamards go where the target is. Compare the two circuits’ matrices in the Numbers Editor (its menu
+          picks the circuit).</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex10">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>For s = 110, f(x) = x₀ ⊕ x₁. The oracle has to add f(x) to the fourth qubit, one parity at a time.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>A CNOT from qubit i onto the fourth qubit adds xᵢ to it. Drop a gate into the gap between the two layers of H to
+          add a step there.</p></details>
+    </section>
+
+    <section class="exercise" data-exercise="pqs02-ex11">
+      <details class="hint" data-n="1"><summary>Hint 1</summary>
+        <p>Cut the loop z first. What is left is a network with inputs a, b, c, z and outputs d, e, z, made of f and h side by
+          side and then g. Write that with ⊗ and ∘, then trace the two z’s together.</p></details>
+      <details class="hint" data-n="2"><summary>Hint 2</summary>
+        <p>$\mathrm{Tr}_{k}$ joins output k to input k, so the output z and the input z must be the same number in their lists.
+          A swap on the inputs can move z to where it needs to be. Swaps are also what bring x and y next to each other for g.</p></details>
+      <details class="hint" data-n="3"><summary>Hint 3</summary>
+        <p>If Verify says the formula has the wrong shape, count the wires: each factor of a ⊗ must have as many inputs as the
+          step before it has outputs.</p></details>
+    </section>
+
+    <!-- ============================================================ -->
+    <h2 id="summary" data-nav="Summary">Summary</h2>
+    <div class="table-scroll">
+    <table class="summary">
+      <thead><tr><th>Idea</th><th>PQS</th><th>In the Playground</th></tr></thead>
+      <tbody>
+        <tr><td>Hilbert spaces, kets and bras; isometries, unitaries, projectors</td><td>Defs 2.1.1–2.1.6</td><td>Numbers Editor: properties</td></tr>
+        <tr><td>The tensor product: dimensions multiply; product states multiply out</td><td>Def. 2.1.7, (2.4), Def. 2.1.8</td><td>Exercise 2.3</td></tr>
+        <tr><td>A tensor has a leg per index; its array has an axis per leg, of length 2 for a qubit</td><td>§2.1.4, §2.6</td><td>As a tensor; Exercises 2.1, 2.2, 2.4</td></tr>
+        <tr><td>Legs can be merged into one index: the vector or matrix</td><td>§2.1.4 (p. 30)</td><td>As a tensor: Flattened</td></tr>
+        <tr><td>Composing contracts shared indices; stacking is the tensor product</td><td>§2.1.4 (p. 30)</td><td>Exercise 2.5</td></tr>
+        <tr><td>Sums distribute over diagrams</td><td>§2.1.5, (2.5)</td><td>—</td></tr>
+        <tr><td>Tensor networks; only connectivity matters; swap; partial trace</td><td>§2.1.6, (2.6)–(2.8)</td><td>Wire names; Tr<sub>k</sub> in the Dirac Formula Editor; Exercises 2.7, 2.11</td></tr>
+        <tr><td>Cups and caps: yanking, symmetry, bent identities</td><td>(2.9)–(2.11)</td><td>Pull taut; Exercises 2.6, 2.7</td></tr>
+        <tr><td>SCUM; the Bloch sphere; the Born rule</td><td>§2.2, Prop. 2.2.1, (2.14)</td><td>Bloch sphere, Amplitude Viewer; Exercise 2.8</td></tr>
+        <tr><td>Classical, Pauli, phase and Hadamard gates; controlled unitaries</td><td>§2.3.1–§2.3.4, (2.17)–(2.22)</td><td>The Circuit Editor; Exercise 2.9</td></tr>
+        <tr><td>Approximate universality; Clifford+T</td><td>Defs 2.3.2, 2.3.3</td><td>Exercise 2.9</td></tr>
+        <tr><td>Bernstein–Vazirani: one query finds s</td><td>§2.4, (2.23), Ex. 2.15</td><td>Exercise 2.10</td></tr>
+        <tr><td>Big O; P, NP, BPP, BQP</td><td>Def. 2.5.1, §2.5.3</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <section class="refs">
+      <h2 id="references" data-nav="References">References</h2>
+      <ol data-refs></ol>
+    </section>
+    <nav id="book-pager"></nav>
+  </main>
+</div>
+</body>
+</html>
