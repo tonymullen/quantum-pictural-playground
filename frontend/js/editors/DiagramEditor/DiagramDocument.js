@@ -116,6 +116,7 @@ export default class DiagramDocument {
     for (const wd of data.wires) {
       const w = new DiagramWire(ids.get(wd.fromNodeId), wd.fromPort, ids.get(wd.toNodeId), wd.toPort);
       w.wireType = wd.wireType || 'qubit';
+      w.label = wd.label || '';
       doc.wires.push(w);
     }
     doc.fitBends();
@@ -217,7 +218,7 @@ export default class DiagramDocument {
     const wires = this.wires.map(w => ({
       id: w.id, fromNodeId: w.fromNodeId, fromPort: w.fromPort,
       toNodeId: w.toNodeId, toPort: w.toPort, selected: w.selected,
-      wireType: w.wireType
+      wireType: w.wireType, label: w.label || undefined
     }));
     return JSON.stringify({ nodes, wires, sumIndices: this.sumIndices });
   }
@@ -245,6 +246,7 @@ export default class DiagramDocument {
       const w = new DiagramWire(wd.fromNodeId, wd.fromPort, wd.toNodeId, wd.toPort);
       w.id = wd.id; w.selected = wd.selected;
       w.wireType = wd.wireType || 'qubit';
+      w.label = wd.label || '';
       return w;
     });
   }

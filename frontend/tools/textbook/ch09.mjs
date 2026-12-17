@@ -21,7 +21,7 @@ import {
 } from '../demo-kit.mjs';
 import ProofDocument from '../../js/editors/EquationEditor/ProofDocument.js';
 import SumDocument from '../../js/editors/SumEditor/SumDocument.js';
-import { rulesFor, applyRewrite, setProofLookup } from '../../js/editors/DiagramEditor/Rewrites.js';
+import { rulesFor, applyRewrite } from '../../js/editors/DiagramEditor/Rewrites.js';
 
 /* ---------------- Little diagrams ---------------- */
 
@@ -80,7 +80,6 @@ const swapNode = d => { const a = inWire(d, 150, 320), b = inWire(d, 250, 320), 
 
 /* ---------------- Proofs built the way the Proof Editor builds them ---------------- */
 
-setProofLookup(id => DocumentStore.get(id));
 const pos = (d, n) => [...d.nodes.keys()].indexOf(n.id);
 const all = (d, pred) => [...d.nodes.values()].filter(pred);
 const ofType = t => n => n.type.key === t;

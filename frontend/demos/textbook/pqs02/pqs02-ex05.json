@@ -1,0 +1,235 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.5 Plugging is summing",
+ "description": "Join two boxes with numbers by a wire, watch two legs and twelve numbers disappear, and say which sum gives an entry.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "B after A",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 420,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 330,
+      "label": "A",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 190,
+      "label": "B",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 100,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit",
+      "label": "i"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit",
+      "label": "k"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex05",
+  "chapter": "2",
+  "number": "2.5",
+  "title": "Plugging is summing",
+  "level": 2,
+  "statement": "Composing two tensors joins an output of one to an input of the other and sums over the index they now share: for matrices, (BA)ᵢᵏ = Σⱼ aᵢʲ bⱼᵏ (PQS §2.1.4). The diagram **B after A** holds two one-qubit boxes with numbers, A = (1 2) (0 1) and B = (1 0) (3 1), not yet joined.\n\nA’s input wire is named i and B’s output wire k, as in that formula, and the Numbers Editor calls the legs by those names.\n\n- (a) Look at the Numbers Editor first: with nothing joined, it shows A ⊗ B. Then draw a wire from A’s output to B’s input, so the diagram is B after A. Select your new wire and name it j in the inspector: it is the index the sum runs over.\n- (b) and (c) Answer the questions below.",
+  "done": "“B after A” is the map BA, and both questions are answered.",
+  "book": "textbook/pqs02.html#ex-2-5",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "B after A",
+    "equals": "|0\\rangle\\langle 0| + 2|0\\rangle\\langle 1| + 3|1\\rangle\\langle 0| + 7|1\\rangle\\langle 1|",
+    "nodes": {
+     "morphism": [
+      "A",
+      "B"
+     ]
+    },
+    "label": "(a) “B after A” is A, then B"
+   },
+   {
+    "kind": "choice",
+    "id": "where",
+    "label": "(b) Where the numbers went",
+    "question": "Before the wire, the Numbers Editor showed four legs and sixteen numbers; after it, two legs and four numbers. What happened?",
+    "options": [
+     "The two legs the wire joins became one index that is summed over",
+     "The wire threw away the input’s numbers",
+     "The sixteen numbers were added up in groups of four, in any order",
+     "Nothing: the four numbers were there all along"
+    ],
+    "answer": 0,
+    "explain": "A joined wire is a bound index (PQS §2.1.6): its value is summed over, so it no longer labels an entry. The two free legs left, B’s output and A’s input, give 2 × 2 = 4 numbers.",
+    "why": [
+     null,
+     "No number is thrown away: each entry of BA uses entries of both A and B.",
+     "The groups are fixed: the terms that agree on the shared index, A’s output = B’s input.",
+     "With nothing joined, the diagram is A ⊗ B, a different map with four legs."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "entry",
+    "label": "(c) One entry, as a sum",
+    "question": "Write X[out, in] for the entry of X with that output and input index. Which sum is BA[1, 0]?",
+    "options": [
+     "A[1, 0]·B[0, 0] + A[1, 1]·B[1, 0]",
+     "B[1, 0]·A[1, 0]",
+     "B[1, 0]·A[0, 0] + B[1, 1]·A[1, 0]",
+     "B[1, 0] + A[1, 0]"
+    ],
+    "answer": 2,
+    "explain": "The shared wire’s index j runs over 0 and 1: BA[1, 0] = Σⱼ B[1, j]·A[j, 0] = 3·1 + 1·0 = 3. Check it by hovering over that entry.",
+    "why": [
+     "That is AB[1, 0], A after B: the wire would run from B’s output to A’s input.",
+     "There is no sum: the index on the wire between them has to run over both its values.",
+     null,
+     "Composing multiplies entries; adding entries is the sum of two maps, A + B."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

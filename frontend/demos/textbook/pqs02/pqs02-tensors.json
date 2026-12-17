@@ -1,0 +1,261 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.1 Tensors as arrays",
+ "description": "PQS §2.1.4: a tensor is an array of numbers with one index for each wire. Four of them, each in its own diagram (switch with the diagram picker): a ket of one qubit (one leg, two numbers), a state of two qubits (two legs, a 2 × 2 array), a gate (two legs: rows for the output, columns for the input) and a CNOT as one box (four legs, sixteen numbers). In each Numbers Editor, “As a tensor” draws the array, one axis per leg in that leg’s color. Hover over an entry and its index appears beside each leg of the diagram. Flattened shows the same numbers as the vector or matrix above it.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 4,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "A ket",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "+",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "A two-qubit state",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-2",
+      "typeKey": "state",
+      "x": 200,
+      "y": 300,
+      "label": "\\psi",
+      "inputs": 0,
+      "outputs": 2,
+      "tensor": {
+       "rows": 4,
+       "cols": 1,
+       "d": [
+        [
+         0.7071067811865476,
+         0
+        ],
+        [
+         0.7071067811865476,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-3",
+   "data": {
+    "name": "A gate",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-3",
+      "typeKey": "hadamard",
+      "x": 200,
+      "y": 260,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-4",
+   "data": {
+    "name": "CNOT as a box",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-4",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 260,
+      "label": "CNOT",
+      "inputs": 2,
+      "outputs": 2,
+      "tensor": {
+       "rows": 4,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.5,
+  "children": [
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-2",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-2"
+      }
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-4",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-4"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

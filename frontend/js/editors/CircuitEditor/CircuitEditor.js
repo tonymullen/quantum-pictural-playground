@@ -729,9 +729,10 @@ export default class CircuitEditor {
     this._renderGroups(G, place);
 
     // Wire ends: input pickers, qubit labels (in every band), output pickers
+    this._ends = { in: [], out: [], place, G, x: { in: 38, out: wireEnd + 40 } };          // (the Numbers Editor's tensor colors them: _placeLegMarks)
     for (let q = 0; q < G.n; q++) {
       const y = G.wireY(q);
-      place(this._picker(STATE_LABELS, doc.inputs[q], v => doc.setInput(q, v), `Input of qubit ${q}`),
+      place(this._ends.in[q] = this._picker(STATE_LABELS, doc.inputs[q], v => doc.setInput(q, v), `Input of qubit ${q}`),
         38, y, 58, 22);
       for (let b = 0; b < G.bands; b++) {
         const lab = document.createElement('div');
@@ -753,7 +754,7 @@ export default class CircuitEditor {
         place(lab, b ? 72 : 88, G.wireY(q, undefined, b), 28, 20);
       }
       const classicalEnd = measuredAt[q] >= 0;
-      place(this._picker(classicalEnd ? CLASSICAL_OUT_LABELS : EFFECT_LABELS, doc.outputs[q], v => doc.setOutput(q, v),
+      place(this._ends.out[q] = this._picker(classicalEnd ? CLASSICAL_OUT_LABELS : EFFECT_LABELS, doc.outputs[q], v => doc.setOutput(q, v),
         classicalEnd ? `Output of qubit ${q} (classical after its measurement): read the bit, post-select 0 or 1, or delete it ⏚`
           : `Output of qubit ${q} (⏚ discards it)`),
         wireEnd + 40, G.wireY(q, undefined, G.bands - 1), 58, 22);
@@ -769,6 +770,7 @@ export default class CircuitEditor {
     this.hlBand.hidden = true;
     st.appendChild(this.hlBand);
     this._placeBand(this._hlColumns);
+    this._placeLegMarks(this._legMarks);
 
     // Drop indicator
     this.indicator = document.createElement('div');
@@ -891,6 +893,12 @@ export default class CircuitEditor {
 
   _onHighlight(h) {
     if (h.source === 'circuit') return;
+    // the Numbers Editor's tensor: its legs (wire ends) in their colors, an entry's index beside each
+    if (h.circuitLegs || (h.clear && this._legMarks && this._legMarks.source === h.source)) {
+      this._legMarks = h.circuitLegs && this.doc && h.circuitId === this.doc.id ? { source: h.source, legs: h.circuitLegs } : null;
+      this._placeLegMarks(this._legMarks);
+      if (h.circuitLegs) return;
+    }
     let cols = !h.clear && h.circuitId && this.doc && h.circuitId === this.doc.id && h.columns ? h.columns : null;
     // a node of the diagram this circuit reads: the steps it became
     if (!cols && !h.clear && this.doc && this.doc.fromDiagram && h.docId === this.doc.fromDiagram && h.nodeIds && this.doc.columnNodes) {
@@ -899,6 +907,32 @@ export default class CircuitEditor {
     }
     this._hlColumns = cols;
     this._placeBand(cols);
+  }
+
+  /**
+   * The legs of the tensor the Numbers Editor shows: each wire end (input or
+   * output picker) outlined in its leg's color, and for a hovered entry its
+   * index (0 or 1) beside it.
+   */
+  _placeLegMarks(marks) {
+    if (!this._ends) return;
+    for (const dir of ['in', 'out']) for (const el of this._ends[dir]) if (el) el.style.outline = '';
+    for (const el of this._legEls || []) el.remove();
+    this._legEls = [];
+    if (!marks) return;
+    const { place, G } = this._ends;
+    for (const m of marks.legs) {
+      const el = this._ends[m.dir][m.q];
+      if (!el) continue;
+      el.style.outline = `2px solid ${m.color}`; el.style.outlineOffset = '1px';
+      if (m.value === null || m.value === undefined) continue;
+      const b = document.createElement('div');
+      b.className = 'circuit-leg-index'; b.textContent = String(m.value); b.style.background = m.color;
+      // on the picker's top-right corner
+      const y = m.dir === 'in' ? G.wireY(m.q) : G.wireY(m.q, undefined, G.bands - 1);
+      place(b, this._ends.x[m.dir] + 27, y - 13, 18, 18);
+      this._legEls.push(b);
+    }
   }
 
   /** Show the band over a step (or over the inputs / outputs). */

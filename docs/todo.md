@@ -15,7 +15,7 @@ Software the textbook chapters still need is listed separately, in [textbook-gap
 
 ## *Picturing Quantum Software*
 
-Done. The textbook's Part II now follows PQS chapters 4–7 and 9–12 (PQS chapter 8 is cheatsheets, which the book's
-Cheatsheets page answers, and chapters 1–3 are covered by Part I). Everything once listed here as a possible
+Done. The textbook's Part II now follows PQS chapters 2–7 and 9–12 and stands on its own, without Part I (PQS chapter 1
+is its introduction, and chapter 8 is cheatsheets, which the book's Cheatsheets page answers). Everything once listed here as a possible
 extension is built: graph-like simplification, local complementation and pivoting, circuit extraction (the
 Optimizer), phase gadgets, H-boxes, and the rule labels in PQS's style beside PQP's.

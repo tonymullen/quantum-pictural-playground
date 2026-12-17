@@ -22,10 +22,12 @@
  *       times any non-zero number (PQP's “equal up to a number”). sameAs (a document
  *       name) in place of `equals`: the same map as that document (without `doc`:
  *       some other circuit of the workbook is).
- *   { kind: 'formula', doc, tensor?, orderMatters?, label }
+ *   { kind: 'formula', doc, tensor?, orderMatters?, uses?, label }
  *       A formula the student wrote (in a Dirac Formula Editor linked to the
  *       document, or saved in any editor's list) is exactly the document.
  *       tensor: true / false asks for one written with / without ⊗.
+ *       uses: ['Tr', 'SWAP'] asks for one written with a partial trace
+ *       \mathrm{Tr}_{k} and/or a named \mathrm{SWAP} (not, say, with cups and caps).
  *       orderMatters (circuits): it must also NOT be the same circuit read in
  *       the other ⊗ order, so a formula that verifies either way (a symmetric
  *       state like the Bell state) does not count.
@@ -106,6 +108,8 @@ import { readCode, distance, inGroup, parseCode, parsePauliText, weight as pauli
 const toIR = doc => (typeof doc.toIR === 'function' ? doc.toIR() : diagramToIR(doc));
 const STRUCTURAL = new Set(['cup', 'cap', 'swap', 'identity']);
 const hasTensor = latex => /\\otimes|⊗/.test(latex);
+/** What a formula check's `uses` can ask for: a partial trace Tr_k, a named SWAP. */
+const USES = { Tr: /\\(?:mathrm|operatorname|text)\{(?:Tr|tr|trace)\}\s*_/, SWAP: /\\(?:mathrm|operatorname|text)\{SWAP\}|SWAP/ };
 
 /**
  * @param {object[]} checks — the exercise's checks
@@ -424,10 +428,11 @@ const GRADERS = {
   },
 
   formula(c, { store, formulas }) {
+    // (what `uses` can ask for: a partial trace, a named SWAP)
     const doc = byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc);
     if (!doc) return { detail: `There is no diagram called “${c.doc}” any more` };
     const texts = [...new Set(formulas.filter(f => f.text && (f.docId === doc.id || f.docId === null)).map(f => f.text.trim()))];
-    const wanted = texts.filter(t => c.tensor === undefined || hasTensor(t) === c.tensor);
+    const wanted = texts.filter(t => (c.tensor === undefined || hasTensor(t) === c.tensor) && (c.uses || []).every(u => USES[u] && USES[u].test(t)));
     // the same circuit in the other ⊗ order (a copy: the student's circuit is not touched)
     const flipped = c.orderMatters && doc.kind === 'circuit'
       ? doc.constructor.fromJSON({ ...doc.toJSON(), tensorOrder: doc.tensorOrder === 'little-endian' ? 'big-endian' : 'little-endian' }) : null;
@@ -438,7 +443,8 @@ const GRADERS = {
       return { ok: true, detail: '' };
     }
     if (either) return { detail: `Your formula for “${c.doc}” verifies in both ⊗ orders, so it cannot tell them apart yet — change the circuit so that the order makes a difference` };
-    const how = c.tensor === true ? ' written with ⊗' : c.tensor === false ? ' written without ⊗' : '';
+    const parts = [c.tensor === true ? '⊗' : null, ...(c.uses || []).map(u => (u === 'Tr' ? 'a partial trace Tr_k' : u))].filter(Boolean);
+    const how = c.tensor === false ? ' written without ⊗' : parts.length ? ` written with ${parts.join(' and ')}` : '';
     if (!wanted.length) return { detail: `No formula${how} for “${c.doc}” yet: write one in the Dirac Formula Editor (choose “${c.doc}” in its menu), or keep it with ＋ Save Formula` };
     return { detail: `None of your formulas${how} for “${c.doc}” is equal to it yet — press Verify to see why` };
   },

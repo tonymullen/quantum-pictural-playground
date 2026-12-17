@@ -8,6 +8,9 @@
  *                 <ol data-refs></ol> lists the works this page cites
  *   Figures       <figure class="qpp-figure" data-demo="pqp03-tour" data-diagram="ψ, f and π">
  *                 or data-proof="…" (every step, with its relation and rule) — drawn
+ *                 with time going up (PQP), or as data-orientation says ("circuit": time
+ *                 left to right, as PQS draws it); <body data-figure-orientation="circuit">
+ *                 sets it for every figure of a page (Part II's)
  *                 from the demo workbook itself by the app's own drawing code, so
  *                 the book shows exactly what the Playground shows
  *   Workbooks     <a class="starter" data-demo="pqp03-ex04"></a>, <a class="demo-link" data-demo="…">
@@ -176,7 +179,7 @@ async function buildFigure(fig) {
     if (fig.dataset.diagram) {
       const entry = wb.documents.find(x => x.kind === 'diagram' && x.data.name === fig.dataset.diagram);
       if (!entry) throw new Error(`no diagram “${fig.dataset.diagram}”`);
-      holder.appendChild(canvasFor(DiagramDocument.fromJSON(entry.data), size));
+      holder.appendChild(canvasFor(DiagramDocument.fromJSON(entry.data), size, orientationOf(fig)));
     } else if (fig.dataset.proof) {
       const entry = wb.documents.find(x => x.kind === 'proof' && x.data.name === fig.dataset.proof);
       if (!entry) throw new Error(`no proof “${fig.dataset.proof}”`);
@@ -191,7 +194,7 @@ async function buildFigure(fig) {
           holder.appendChild(rel);
         }
         const d = diagramFrom(wb, st.diagram);
-        if (d) holder.appendChild(canvasFor(d, size));
+        if (d) holder.appendChild(canvasFor(d, size, orientationOf(fig)));
       });
     }
     if (!fig.classList.contains('no-link')) {
@@ -208,10 +211,16 @@ async function buildFigure(fig) {
   }
 }
 
-function canvasFor(doc, size) {
+/** A figure's view orientation: its own data-orientation, else the page's, else PQP's (time going up). */
+function orientationOf(fig) {
+  const id = fig.dataset.orientation || document.body.dataset.figureOrientation;
+  return ORIENTATIONS[id] || ORIENTATIONS.pqp;
+}
+
+function canvasFor(doc, size, orientation = ORIENTATIONS.pqp) {
   const cv = document.createElement('canvas');
   cv.className = 'fig-canvas';
-  drawThumbnail(cv, doc, ORIENTATIONS.pqp, size);
+  drawThumbnail(cv, doc, orientation, size);
   return cv;
 }
 

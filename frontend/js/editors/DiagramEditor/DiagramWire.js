@@ -3,6 +3,7 @@
  * an input port of another node.
  */
 import Ink from './Ink.js';
+import { uprightText } from './DiagramNode.js';
 import { portOffsets } from '../../core/FlowDirection.js';
 
 let _wireId = 0;
@@ -50,6 +51,7 @@ export default class DiagramWire {
     this.toPort = toPort;
     this.selected = false;
     this.wireType = 'qubit';   // 'qubit' | 'qubit-thick' | 'classical'
+    this.label = '';           // a name for the wire (PQS's index names: a, i, x): drawn beside it, not part of the maths
   }
 
   /** Control points in world space, or null if an endpoint node is missing. */
@@ -77,6 +79,16 @@ export default class DiagramWire {
     ctx.strokeStyle = this.selected ? '#4fc1ff' : Ink.wire;
     ctx.lineWidth = (thick ? 5 : 2) + (this.selected ? 1 : 0);
     strokeCurve(ctx, pts);
+    if (this.label) {
+      // at the middle of the curve, a little to its right on screen (whatever the view orientation)
+      const [p1, c1, c2, p2] = pts;
+      const mid = { x: (p1.x + 3 * c1.x + 3 * c2.x + p2.x) / 8, y: (p1.y + 3 * c1.y + 3 * c2.y + p2.y) / 8 };
+      const o = ctx.__orient || { a: 1, b: 0, c: 0, d: 1 };
+      const off = { x: o.a * 9, y: o.c * 9 };                       // screen-right, in world units (unorient)
+      ctx.fillStyle = this.selected ? '#4fc1ff' : Ink.mark;
+      ctx.font = 'italic 12px serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      uprightText(ctx, this.label, mid.x + off.x, mid.y + off.y);
+    }
     ctx.restore();
   }
 

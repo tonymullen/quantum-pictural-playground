@@ -23,7 +23,9 @@
  *               ("from H₁, by PQP Prop. 6.80"), as a textbook proof would say
  *   premises    equations that cannot hold (a contradiction ends in one of these)
  *   cases       { variable, values }: one line per value (proof by cases)
- *   forAll      basis variables (i, j, …): each step is checked for every value
+ *   forAll      basis variables (i, j, …): each step is checked for every value (0 and 1).
+ *               A state's or effect's label uses them as basis labels (|i⟩); a spider's
+ *               phase as a measurement outcome, aπ (PQS's a ∈ {0, 1}: aπ, aπ/2, aπ + α, …)
  *   assumptions what it assumes about its symbols ({ U: 'unitary', λ: 'nonzero' })
  *
  * Step diagrams (and the hypotheses' and premises' sides) are registered in
@@ -39,6 +41,8 @@
 import DocumentStore from '../DocumentStore.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import { checkStep } from '../../core/ProofCheck.js';
+import { phaseWith, assignments } from '../../core/OutcomePhases.js';
+export { phaseWith };
 import contractIR from '../../core/ContractIR.js';
 import { samePicture } from '../../core/Picture.js';
 import { ruleById, ruleNamed, strictAllows } from '../../core/RuleBook.js';
@@ -70,17 +74,16 @@ function instantiate(doc, assign) {
   const c = doc.cloneKeepingIds();
   c.ownerProof = doc.ownerProof;
   for (const n of c.nodes.values()) {
-    if (!(n.type.key === 'state' || n.type.key === 'effect') || !n.label) continue;
+    if (!n.label) continue;
+    if (PHASED.has(n.type.key)) { n.label = phaseWith(n.label, assign); continue; }
+    if (!(n.type.key === 'state' || n.type.key === 'effect')) continue;
     if ([...n.label].every(ch => vars.includes(ch) || /[01+\-−]/.test(ch))) n.label = [...n.label].map(ch => (ch in assign ? assign[ch] : ch)).join('');
   }
   return c;
 }
-/** Every assignment of basis values to the variables. */
-function assignments(vars, values = ['0', '1']) {
-  let out = [{}];
-  for (const v of vars) out = out.flatMap(a => values.map(x => ({ ...a, [v]: x })));
-  return out;
-}
+
+/** Nodes whose label is a phase. */
+const PHASED = new Set(['z-spider', 'x-spider', 'h-box']);
 
 /**
  * Is step b the same picture as step a, only drawn differently? The same

@@ -1,0 +1,475 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "3.8 Bernstein–Vazirani, by copying",
+ "description": "Prove with state copy and spider fusion that the Bernstein–Vazirani oracle (3.88) puts |−⟩ exactly where the secret has a 1 (PQS §3.3.4).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 0,
+  "proofs": 1,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Bernstein–Vazirani for s = 101 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 400,
+      "y": 150,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "z-spider",
+      "x": 100,
+      "y": 470,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 470,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "z-spider",
+      "x": 300,
+      "y": 470,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "z-spider",
+      "x": 400,
+      "y": 470,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "z-spider",
+      "x": 100,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "z-spider",
+      "x": 300,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 2,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-11",
+      "typeKey": "x-spider",
+      "x": 400,
+      "y": 280,
+      "label": "",
+      "inputs": 3,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-9",
+      "fromPort": 0,
+      "toNodeId": "node-1",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-9",
+      "fromPort": 1,
+      "toNodeId": "node-11",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-2",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-10",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-10",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-7",
+      "fromNodeId": "node-10",
+      "fromPort": 1,
+      "toNodeId": "node-11",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-8",
+      "fromNodeId": "node-8",
+      "fromPort": 0,
+      "toNodeId": "node-11",
+      "toPort": 2,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-9",
+      "fromNodeId": "node-11",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "Bernstein–Vazirani for s = 101 step",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": "proof-1",
+    "nodes": [
+     {
+      "id": "node-12",
+      "typeKey": "z-spider",
+      "x": 100,
+      "y": 330,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-13",
+      "typeKey": "identity",
+      "x": 100,
+      "y": 180,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-14",
+      "typeKey": "z-spider",
+      "x": 200,
+      "y": 330,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-15",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 180,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-16",
+      "typeKey": "z-spider",
+      "x": 300,
+      "y": 330,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-17",
+      "typeKey": "identity",
+      "x": 300,
+      "y": 180,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-18",
+      "typeKey": "z-spider",
+      "x": 400,
+      "y": 330,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-19",
+      "typeKey": "identity",
+      "x": 400,
+      "y": 180,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-10",
+      "fromNodeId": "node-12",
+      "fromPort": 0,
+      "toNodeId": "node-13",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-11",
+      "fromNodeId": "node-14",
+      "fromPort": 0,
+      "toNodeId": "node-15",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-12",
+      "fromNodeId": "node-16",
+      "fromPort": 0,
+      "toNodeId": "node-17",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-13",
+      "fromNodeId": "node-18",
+      "fromPort": 0,
+      "toNodeId": "node-19",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "proof",
+   "id": "proof-1",
+   "data": {
+    "name": "Bernstein–Vazirani for s = 101",
+    "assumptions": {},
+    "steps": [
+     {
+      "diagram": "doc-1",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     },
+     {
+      "diagram": "doc-2",
+      "relation": "≈",
+      "note": "",
+      "source": null
+     }
+    ],
+    "goal": {
+     "minSteps": 3,
+     "relation": "≈"
+    }
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.62,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Proof Editor",
+      "state": {
+       "proofId": "proof-1",
+       "selected": 0
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Rule Reference",
+      "state": {
+       "q": "copy"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs03-ex08",
+  "chapter": "3",
+  "number": "3.8",
+  "title": "Bernstein–Vazirani, by copying",
+  "level": 2,
+  "statement": "In the Bernstein–Vazirani problem, f(x) = s · x for a secret bit string s, and one query to the oracle $U_f|x, y\rangle = |x, y oplus f(x)\rangle$ finds s (PQS §3.3.4). As a ZX-diagram the oracle is a Z spider on each qubit i with sᵢ = 1, all joined to one X spider on the last qubit (PQS (3.88)). Here s = 101, and the inputs are |+⟩, a phase-free Z spider, on the first three qubits and |−⟩, a Z(π) spider, on the last (PQS (3.3)).\n\n- (a) In the Proof Editor, the first step is the oracle with these inputs, and the last is Z(π), Z(0), Z(π), Z(π): |−⟩|+⟩|−⟩|−⟩, up to a number (≈). Fill in the steps between, each one rewrite. Start by copying the |−⟩ through the X spider: it is a state of the other color, so it copies (PQS: the π-labeled Z spider is copied through the X spider).\n- (b) and (c) Answer the questions below.",
+  "done": "The proof is solved, and both questions are answered.",
+  "book": "textbook/pqs03.html#ex-3-8",
+  "checks": [
+   {
+    "kind": "goal",
+    "proof": "Bernstein–Vazirani for s = 101",
+    "label": "(a) The proof is solved"
+   },
+   {
+    "kind": "choice",
+    "id": "measure",
+    "label": "(b) Reading out s",
+    "question": "The first three qubits end in |−⟩|+⟩|−⟩. What does the algorithm do next to get s = 101?",
+    "options": [
+     "Apply H to each and measure in the Z basis: |−⟩ gives 1 and |+⟩ gives 0",
+     "Measure each in the Z basis straight away",
+     "Apply the oracle again",
+     "Nothing: the state is |101⟩ already"
+    ],
+    "answer": 0,
+    "explain": "H|−⟩ = |1⟩ and H|+⟩ = |0⟩, so measuring after the final Hadamards gives s with certainty. Measuring |±⟩ in the Z basis straight away would give random bits.",
+    "why": [
+     null,
+     "|+⟩ and |−⟩ give 0 and 1 with probability ½ each in the Z basis.",
+     "One query is the point.",
+     "|−⟩ is not |1⟩: they differ by a Hadamard."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "minus",
+    "label": "(c) Why |−⟩",
+    "question": "Why does the last qubit start in |−⟩?",
+    "options": [
+     "Its π copies through the X spider onto every qubit with sᵢ = 1, which marks exactly those qubits",
+     "It keeps the last qubit from being entangled, for no other reason",
+     "Any state would do",
+     "Because |−⟩ is a Z-basis state"
+    ],
+    "answer": 0,
+    "explain": "The π of |−⟩ ∝ Z(π) passes through the oracle’s X spider and lands on the wires to the qubits with sᵢ = 1, where it fuses into their |+⟩ spiders and makes them |−⟩. With |+⟩ there instead, a phase-free Z spider, there would be no π to copy, and the first qubits would be left alone.",
+    "why": [
+     null,
+     "It does more than that: it is what puts s on the first qubits.",
+     "With |+⟩ on the last qubit, the copies would be phase-free and change nothing.",
+     "|−⟩ is an X-basis state: a Z spider, which is why it copies through the X spider."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

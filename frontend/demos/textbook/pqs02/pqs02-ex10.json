@@ -1,0 +1,358 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.10 Bernstein–Vazirani",
+ "description": "Build the oracle for f(x) = s·x with s = 110 inside the Bernstein–Vazirani circuit, so that one query finds s (PQS §2.4, (2.23)).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Bernstein–Vazirani",
+    "nQubits": 4,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0",
+     "0",
+     "-"
+    ],
+    "outputs": [
+     "open",
+     "open",
+     "open",
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "H"
+      },
+      {
+       "gate": "H"
+      },
+      {
+       "gate": "H"
+      },
+      null
+     ],
+     [
+      {
+       "gate": "H"
+      },
+      {
+       "gate": "H"
+      },
+      {
+       "gate": "H"
+      },
+      null
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Bernstein–Vazirani · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "x-spider",
+      "x": 340,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "z-spider",
+      "x": 450,
+      "y": 520,
+      "label": "π",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-5",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-6",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-7",
+      "typeKey": "hadamard",
+      "x": 340,
+      "y": 440,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-8",
+      "typeKey": "hadamard",
+      "x": 120,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-9",
+      "typeKey": "hadamard",
+      "x": 230,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-10",
+      "typeKey": "hadamard",
+      "x": 340,
+      "y": 360,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-11",
+      "typeKey": "scalar",
+      "x": 560,
+      "y": 520,
+      "label": "1/4",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.24999999999999992,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-5",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-6",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-7",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-4",
+      "fromNodeId": "node-5",
+      "fromPort": 0,
+      "toNodeId": "node-8",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-5",
+      "fromNodeId": "node-6",
+      "fromPort": 0,
+      "toNodeId": "node-9",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-6",
+      "fromNodeId": "node-7",
+      "fromPort": 0,
+      "toNodeId": "node-10",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.45,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Amplitude Viewer",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex10",
+  "chapter": "2",
+  "number": "2.10",
+  "title": "Bernstein–Vazirani",
+  "level": 3,
+  "statement": "In the Bernstein–Vazirani problem, f(x) = s·x (mod 2) for a secret bit string s, and the circuit (2.23) finds s with one use of the oracle U_f|x, y⟩ = |x, y ⊕ f(x)⟩ (PQS §2.4). The circuit **Bernstein–Vazirani** has three qubits in |0⟩ and a fourth in |−⟩, with the two layers of H already in place.\n\n- (a) Between the two layers of H, build U_f for s = 110 from CNOTs. The first three qubits should end in |110⟩. Leave out the measurements: the Amplitude Viewer shows what they would give.\n- (b) and (c) Answer the questions below.",
+  "done": "The circuit leaves |110⟩ on the first three qubits, through an oracle of CNOTs, and both questions are answered.",
+  "book": "textbook/pqs02.html#ex-2-10",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "Bernstein–Vazirani",
+    "equals": "\\frac{1}{\\sqrt{2}}(|1100\\rangle - |1101\\rangle)",
+    "only": [
+     "H",
+     "ctrl",
+     "X"
+    ],
+    "gates": {
+     "H": 6,
+     "ctrl": 1
+    },
+    "label": "(a) The circuit finds s = 110"
+   },
+   {
+    "kind": "choice",
+    "id": "classical",
+    "label": "(b) Classically",
+    "question": "Without a quantum computer, evaluating f on one input at a time, how many evaluations does it take to find s for n = 3?",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "8"
+    ],
+    "answer": 2,
+    "explain": "f(eᵢ) = sᵢ gives one bit of s per evaluation, and each evaluation can give at most one bit, so n = 3 (PQS §2.4).",
+    "why": [
+     "One evaluation of f is one bit; s has three.",
+     "Two bits cannot tell eight possible strings s apart.",
+     null,
+     "There is no need to try every input: the three strings with a single 1 are enough."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "kickback",
+    "label": "(c) Why the fourth qubit is |−⟩",
+    "question": "What does U_f do to |x⟩ ⊗ |−⟩ (PQS Exercise 2.15)?",
+    "options": [
+     "It makes |x⟩ ⊗ |f(x)⟩",
+     "It gives (−1)^{f(x)} |x⟩ ⊗ |−⟩",
+     "It gives |x ⊕ s⟩ ⊗ |−⟩",
+     "It entangles x with the fourth qubit"
+    ],
+    "answer": 1,
+    "explain": "y ⊕ f(x) swaps |0⟩ and |1⟩ when f(x) = 1, and that turns |−⟩ into −|−⟩. The sign lands on |x⟩, the fourth qubit is left alone, and the second layer of H turns the signs (−1)^{s·x} into |s⟩.",
+    "why": [
+     "That is what happens with the fourth qubit in |0⟩.",
+     null,
+     "U_f never changes x.",
+     "The fourth qubit stays |−⟩, a product with the rest."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

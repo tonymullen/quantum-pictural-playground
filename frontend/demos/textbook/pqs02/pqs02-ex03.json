@@ -1,0 +1,163 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.3 Product or entangled",
+ "description": "Make a two-qubit state that is not a product state, and spot product states from their 2 × 2 arrays (PQS Exercise 2.5).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Entangled",
+    "nQubits": 2,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "outputs": [
+     "open",
+     "open"
+    ],
+    "columns": [],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Entangled · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "x-spider",
+      "x": 120,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "x-spider",
+      "x": 230,
+      "y": 520,
+      "label": "",
+      "inputs": 0,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "scalar",
+      "x": 340,
+      "y": 520,
+      "label": "1/2",
+      "inputs": 0,
+      "outputs": 0,
+      "tensor": {
+       "rows": 1,
+       "cols": 1,
+       "d": [
+        [
+         0.4999999999999999,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex03",
+  "chapter": "2",
+  "number": "2.3",
+  "title": "Product or entangled",
+  "level": 2,
+  "statement": "A product state |ψ⟩ ⊗ |φ⟩ has the amplitudes ψⁱφʲ (PQS (2.4)). As a 2 × 2 array, rows for the first qubit and columns for the second, row i is ψⁱ times the same row (φ⁰ φ¹). PQS Exercise 2.5 asks for a state of ℂ² ⊗ ℂ² that is not of this form.\n\n- (a) In the circuit **Entangled**, which starts in |00⟩, add gates so that its state is not a product state. Watch its array in the Numbers Editor as you go.\n- (b) Answer the question below. *Adapted from PQS Exercise 2.5.*",
+  "done": "“Entangled” makes a state that is not a product state, and the question is answered.",
+  "book": "textbook/pqs02.html#ex-2-3",
+  "checks": [
+   {
+    "kind": "matrix",
+    "doc": "Entangled",
+    "schmidtRank": 2,
+    "label": "(a) “Entangled” makes a state that is not a product state"
+   },
+   {
+    "kind": "choice",
+    "id": "product",
+    "label": "(b) Which is a product",
+    "question": "Each array lists a two-qubit state’s amplitudes: (ψ⁰⁰ ψ⁰¹) on the first row, (ψ¹⁰ ψ¹¹) on the second. Which is a product state?",
+    "options": [
+     "½ (1 1) (1 −1)",
+     "½ (1 −1) (−1 1)",
+     "1/√2 (1 0) (0 1)",
+     "1/√2 (0 1) (1 0)"
+    ],
+    "answer": 1,
+    "explain": "The second row is −1 times the first, so it is (1, −1)/√2 ⊗ (1, −1)/√2 = |−⟩ ⊗ |−⟩. In general a 2 × 2 array is a product exactly when ψ⁰⁰ψ¹¹ = ψ⁰¹ψ¹⁰, which is why the equation of Exercise 2.5 cannot always be solved.",
+    "why": [
+     "The rows (1 1) and (1 −1) are not multiples of each other: ψ⁰⁰ψ¹¹ = −1 but ψ⁰¹ψ¹⁰ = 1.",
+     null,
+     "That is the Bell state: ψ⁰⁰ψ¹¹ = ½ but ψ⁰¹ψ¹⁰ = 0.",
+     "ψ⁰⁰ψ¹¹ = 0 but ψ⁰¹ψ¹⁰ = ½."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "2.1 Counting legs, counting numbers",
+ "description": "A box with two inputs and one output: how many axes its array has, how many numbers, and how that fits with a vector’s dimension.",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 1,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "AND",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "morphism",
+      "x": 200,
+      "y": 260,
+      "label": "\\mathrm{AND}",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": {
+       "rows": 2,
+       "cols": 4,
+       "d": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.4,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs02-ex01",
+  "chapter": "2",
+  "number": "2.1",
+  "title": "Counting legs, counting numbers",
+  "level": 1,
+  "statement": "PQS counts a tensor’s **inputs and outputs**, one index for each (§2.1.4). The dimension of a vector space counts something else: how many numbers a vector has. The diagram **AND** is one box with two inputs and one output, holding the numbers of the classical AND gate, |x y⟩ ↦ |x·y⟩. The Numbers Editor below it is linked to it: scroll down to **As a tensor**.\n\n- (a) How many axes does AND’s array have, and how many numbers?\n- (b) A state of three qubits is a vector in ℂ⁸, a space of dimension 8. Which descriptions of it as a tensor are right?\n- (c) Hover over the entries of the array; each one writes its index beside the legs of the diagram. Which entry with output index 1 is 1?",
+  "done": "All three questions are answered.",
+  "book": "textbook/pqs02.html#ex-2-1",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "axes",
+    "label": "(a) Axes and numbers",
+    "question": "How many axes does the array of AND have, and how many numbers does it hold?",
+    "options": [
+     "Two axes, of lengths 2 and 4: eight numbers",
+     "Three axes, each of length 2: eight numbers",
+     "Three axes, each of length 3: 27 numbers",
+     "One axis of length 8: eight numbers"
+    ],
+    "answer": 1,
+    "explain": "One axis per leg, and each leg is a qubit wire, whose index is 0 or 1. Three legs give 2 × 2 × 2 = 8 numbers.",
+    "why": [
+     "That is the Flattened view: the two input legs packed into one index of length 4 (the columns of a 2 × 4 matrix). The array keeps an axis for each leg.",
+     null,
+     "Each wire carries a qubit, and a qubit’s index takes two values, 0 and 1.",
+     "That would be one leg of dimension 8. AND has three legs."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "dimension",
+    "label": "(b) Dimension and legs",
+    "question": "A state of three qubits is a vector in ℂ⁸. Which of these describe it as a tensor? (Tick all that apply.)",
+    "options": [
+     "Three outputs, each of dimension 2",
+     "Eight outputs, each of dimension 2",
+     "One output, of dimension 8",
+     "Three inputs, each of dimension 2"
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "explain": "Both hold the same eight numbers: PQS notes that two indices of dimensions n and n′ carry the same data as one index of dimension nn′ (§2.1.4). A diagram of qubits draws one wire per qubit, so three legs; the vector in ℂ⁸ is the Flattened view, one leg of dimension 8.",
+    "why": [
+     null,
+     "Eight is the number of entries, 2³, not the number of legs.",
+     null,
+     "A state has no inputs: it is a ket, all outputs (PQS p. 29)."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "entry",
+    "label": "(c) Reading an entry",
+    "question": "Indices are written output first, then a dot, then the two inputs (as in the array’s cells). Which entry with output index 1 is 1?",
+    "options": [
+     "1·00",
+     "1·01",
+     "1·11",
+     "0·11"
+    ],
+    "answer": 2,
+    "explain": "The output of AND is 1 only when both inputs are 1.",
+    "why": [
+     "With inputs 0 and 0, AND gives 0: the 1 is in entry 0·00.",
+     "With inputs 0 and 1, AND gives 0.",
+     null,
+     "That entry is 0: with both inputs 1, the output is 1, not 0."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}

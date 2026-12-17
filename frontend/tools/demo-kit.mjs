@@ -14,7 +14,10 @@ import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
 import { derivedDiagram } from '../js/editors/CircuitEditor/CircuitDiagramLink.js';
 import Tensor from '../js/core/Tensor.js';
 import { pullTautChecked } from '../js/editors/DiagramEditor/PullTaut.js';
-import { rulesFor, applyRewrite } from '../js/editors/DiagramEditor/Rewrites.js';
+import { rulesFor, applyRewrite, setProofLookup } from '../js/editors/DiagramEditor/Rewrites.js';
+
+// Rewrites in a proof step look up its proof (its assumptions, its “for all” outcome variables), as the Proof Editor arranges in the app
+setProofLookup(id => DocumentStore.get(id));
 
 /* ---------------- Helpers ---------------- */
 

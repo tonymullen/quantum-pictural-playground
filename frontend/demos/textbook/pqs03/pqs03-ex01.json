@@ -1,0 +1,226 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "3.1 Spiders as matrices",
+ "description": "Build the X spider with two inputs, one output and phase π, find the classical map it is (PQS Exercise 3.2), and the ranks a Z spider can have (Exercise 3.1).",
+ "summary": {
+  "circuits": 0,
+  "diagrams": 2,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "XOR with a phase",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [],
+    "wires": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-2",
+   "data": {
+    "name": "XOR: an X spider",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": null,
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "identity",
+      "x": 150,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-2",
+      "typeKey": "identity",
+      "x": 250,
+      "y": 400,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-3",
+      "typeKey": "x-spider",
+      "x": 200,
+      "y": 280,
+      "label": "",
+      "inputs": 2,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     },
+     {
+      "id": "node-4",
+      "typeKey": "identity",
+      "x": 200,
+      "y": 160,
+      "label": "",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": [
+     {
+      "id": "wire-1",
+      "fromNodeId": "node-1",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 0,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-2",
+      "fromNodeId": "node-2",
+      "fromPort": 0,
+      "toNodeId": "node-3",
+      "toPort": 1,
+      "wireType": "qubit"
+     },
+     {
+      "id": "wire-3",
+      "fromNodeId": "node-3",
+      "fromPort": 0,
+      "toNodeId": "node-4",
+      "toPort": 0,
+      "wireType": "qubit"
+     }
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "horizontal",
+    "ratio": 0.55,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Diagram Editor",
+      "state": {
+       "docId": "doc-1",
+       "orientation": "circuit",
+       "view": {
+        "fitted": true
+       }
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Numbers Editor",
+      "state": {
+       "docId": "doc-1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs03-ex01",
+  "chapter": "3",
+  "number": "3.1",
+  "title": "Spiders as matrices",
+  "level": 1,
+  "statement": "A Z spider with m inputs, n outputs and phase α is $|0\\cdots 0\\rangle\\langle 0\\cdots 0| + e^{i\\alpha}|1\\cdots 1\\rangle\\langle 1\\cdots 1|$, and an X spider is the same with $|+\\rangle, |-\\rangle$ in place of $|0\\rangle, |1\\rangle$ (PQS (3.1), (3.4)). Phase-free, the X spider with two inputs and one output is the XOR, $|x, y\\rangle \\mapsto |x \\oplus y\\rangle$ up to a number (PQS (3.8)).\n\n- (a) In the diagram **XOR with a phase**, draw an X spider with two inputs, one output and phase π. Give it its two input wires and its output wire; the Numbers Editor beside it shows its matrix.\n- (b), (c) and (d) Answer the questions below. *Adapted from PQS Exercises 3.1 and 3.2.*",
+  "done": "“XOR with a phase” is the X spider asked for, and the questions are answered.",
+  "book": "textbook/pqs03.html#ex-3-1",
+  "checks": [
+   {
+    "kind": "diagram",
+    "doc": "XOR with a phase",
+    "equals": "\\frac{1}{\\sqrt{2}}(|1\\rangle\\langle 00| + |0\\rangle\\langle 01| + |0\\rangle\\langle 10| + |1\\rangle\\langle 11|)",
+    "label": "(a) “XOR with a phase” is the X spider with two inputs, one output and phase π"
+   },
+   {
+    "kind": "choice",
+    "id": "map",
+    "label": "(b) The classical map",
+    "question": "Which map of bits is the X spider with two inputs, one output and phase π, up to a number?",
+    "options": [
+     "|x, y⟩ ↦ |x ⊕ y⟩, the XOR",
+     "|x, y⟩ ↦ |x ⊕ y ⊕ 1⟩, the XOR followed by NOT",
+     "|x, y⟩ ↦ |x AND y⟩",
+     "|x, y⟩ ↦ (−1)^(x⊕y) |x ⊕ y⟩"
+    ],
+    "answer": 1,
+    "explain": "The phase π makes the coefficient 1 − e^{iπ} = 2 when x ⊕ y = 1 and 1 + e^{iπ} = 0 when it is 0, on the output |0⟩; so the output is |1⟩ exactly when the parity is even. It is the XOR followed by an X gate: X(π) fused onto the XOR.",
+    "why": [
+     "That is the phase-free X spider: look at the Numbers Editor for the one with phase π.",
+     null,
+     "AND is not linear over 𝔽₂, and no single spider computes it: (1,1) and (0,0) give different outputs here.",
+     "The matrix has no minus signs: look again."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "rank",
+    "label": "(c) The rank of a Z spider",
+    "question": "A Z spider with m ≥ 1 inputs and n ≥ 1 outputs is a 2ⁿ × 2ᵐ matrix. What is its rank?",
+    "options": [
+     "1",
+     "2",
+     "min(2ᵐ, 2ⁿ)",
+     "It depends on the phase"
+    ],
+    "answer": 1,
+    "explain": "Its matrix has exactly two non-zero entries, a 1 and e^{iα}, in different rows and columns (|0…0⟩⟨0…0| and |1…1⟩⟨1…1|), so its rank is 2 whatever α is.",
+    "why": [
+     "There are two non-zero entries, in different rows and different columns.",
+     null,
+     "Most of its entries are 0: only two are not.",
+     "e^{iα} is never 0, so the phase cannot change the rank."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "rank0",
+    "label": "(d) With no inputs",
+    "question": "Now let m = 0 (a state, or a number if n = 0 too). Which ranks can a Z spider have?",
+    "options": [
+     "Only 1",
+     "1, or 0 when n = 0 and α = π",
+     "Only 2",
+     "0, 1 or 2"
+    ],
+    "answer": 1,
+    "explain": "A state |0…0⟩ + e^{iα}|1…1⟩ is a non-zero vector, rank 1. With n = 0 it is the number 1 + e^{iα}, which is 0 exactly when α = π (PQS (3.26)).",
+    "why": [
+     "Look at PQS (3.26): one of these numbers is 0.",
+     null,
+     "A state is a single column: its rank is at most 1.",
+     "A single column cannot have rank 2."
+    ]
+   }
+  ],
+  "ungraded": []
+ }
+}
