@@ -3243,6 +3243,12 @@ log('\n=== X9: LaTeX in labels ===');
     ['\\Psi', 'Ψ'], ['\\foo', '\\foo'], ['plain', 'plain'], ['-\\pi', '-π']];
   for (const [i, o] of cases) assert(latexToUnicode(i) === o, `${i} → ${latexToUnicode(i)}`);
   assert(parsePhaseExpr(latexToUnicode('\\pi/2')) !== null, 'A phase typed as \\pi/2 is understood as π/2');
+  assert(latexToUnicode('\\mathrm{AND}') === 'AND' && latexToUnicode('e^{i\\pi/4}') === 'e^(iπ/4)',
+    'Font commands keep their text, and a superscript with no Unicode form loses its braces: \\mathrm{AND} → AND, e^{i\\pi/4} → e^(iπ/4)');
+  const cx = new CircuitDocument('controlled XP', 2);
+  cx._edit(() => { cx.columns.push([{ gate: 'ctrl' }, { gate: 'XP', param: '\\pi/2' }], [{ gate: 'P', param: '\\alpha' }, null]); });
+  const cxLabels = [...derivedDiagram(cx).nodes.values()].map(n => n.label).filter(Boolean);
+  assert(cxLabels.length && cxLabels.every(l => !l.includes('\\')), `A circuit's LaTeX gate parameters reach its diagram as Unicode: ${cxLabels.join(', ')}`);
   assert(parseScalarLabel(latexToUnicode('\\frac{1}{\\sqrt{2}}')) !== null, 'A number typed as \\frac{1}{\\sqrt{2}} is understood as 1/√2');
   // A label typed as \psi_1 is the symbol ψ₁, and a formula may write it either way
   const d = new DiagramDocument('t');
