@@ -3,6 +3,7 @@
  * Has a header with editor-type selector and split/close actions.
  */
 import EditorRegistry from '../editors/EditorRegistry.js';
+import { keepScroll } from '../ui/ScrollKeeper.js';
 
 let _areaIdCounter = 0;
 
@@ -103,6 +104,7 @@ export default class EditorArea {
     this.bodyEl = document.createElement('div');
     this.bodyEl.className = 'editor-area-body';
     this.el.appendChild(this.bodyEl);
+    this._stopKeepScroll = keepScroll(this.bodyEl);   // a redraw keeps where the editor was scrolled to
 
     // Focus handling
     this.el.addEventListener('pointerdown', () => this.layoutManager.setFocus(this.id));
@@ -358,6 +360,7 @@ export default class EditorArea {
 
   destroy() {
     if (this._ro) this._ro.disconnect();
+    if (this._stopKeepScroll) this._stopKeepScroll();
     this._destroyEditor();
     this.el.remove();
   }

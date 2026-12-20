@@ -2,6 +2,8 @@
 .numbers-view { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text-primary); font-size: 12px; }
 .numbers-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
 .numbers-dim { color: var(--text-secondary); font-size: 11px; }
+.numbers-show, .numbers-steps { display: inline-flex; align-items: center; gap: 4px; }
+.numbers-step-input { width: 44px; background: var(--bg-input, #1e1e1e); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 4px; font-size: 11px; }
 .numbers-btn { background: none; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 1px 7px; font-size: 11px; cursor: pointer; }
 .numbers-body { flex: 1; overflow: auto; padding: 8px 12px 16px; }
 .numbers-note { color: var(--text-secondary); padding: 12px 0; }

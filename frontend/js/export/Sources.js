@@ -13,7 +13,7 @@
 import { withInk, LIGHT_INK, DARK_INK } from '../editors/DiagramEditor/Ink.js';
 import { drawSigma } from '../editors/DiagramEditor/DiagramCanvas.js';
 import { orient } from '../core/FlowDirection.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText, gateText as gateTextOf } from '../core/CircuitGates.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, readoutOutcome, registerHeading, percentText, gateText as gateTextOf } from '../core/CircuitGates.js';
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../core/NiceNumbers.js';
 import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
@@ -338,9 +338,9 @@ function drawReadout(ctx, doc, G, theme, X, text, wireEnd) {
     const y = G.wireY(q, undefined, last), w = (r.wires || []).find(v => v.q === q);
     frame(y - 15, 30, theme.faint);
     if (!w) { text('—', cx, y, theme.faint, '13px sans-serif'); continue; }
-    left(`|1⟩ ${percentText(w.p1)}`, x0 + 6, y - 5, theme.text, mono);
+    left(`${readoutOutcome(w)} ${percentText(w.p)}`, x0 + 6, y - 5, theme.text, mono);
     fillBox(x0 + 6, y + 5, W - 12, 5, theme.track);
-    fillBox(x0 + 6, y + 5, (W - 12) * Math.max(0, Math.min(1, w.p1)), 5, '#4fc1ff');
+    fillBox(x0 + 6, y + 5, (W - 12) * Math.max(0, Math.min(1, w.p)), 5, '#4fc1ff');
   }
   for (const reg of doc.registers) {
     const top = G.wireY(reg.q0, undefined, last) - DQ / 2 + 8, bottom = G.wireY(reg.q1, undefined, last) + DQ / 2 - 8;
@@ -442,7 +442,7 @@ export function quantikz(doc, width, breaks = [], { readout = false, marks = tru
     const pc = p => percentText(p).replace('%', '\\%');
     for (const w of ro.wires) {
       if (doc.outputs[w.q] === 'discard') continue;
-      const txt = `$|1\\rangle$ ${pc(w.p1)}`;
+      const txt = w.bra ? pc(w.p) : `$${readoutOutcome(w, true)}$ ${pc(w.p)}`;   // an effect is already written as the output
       outs[w.q] = outs[w.q] ? outs[w.q].replace(/\}$/, ` \\quad ${txt}}`) : `\\rstick{${txt}}`;
     }
     for (const r of ro.registers) {

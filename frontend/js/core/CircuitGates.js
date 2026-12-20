@@ -427,8 +427,37 @@ export function reducedQubit(rho, n, q) {
  * What the readouts at the ends of a circuit's wires show (the Circuit Editor, and its exports): for each wire
  * not in a register, the chance of 1; for each register (circ.registers), the chance of each value, in the
  * circuit's ⊗ order, with the most likely value(s). Or why there is nothing to read out.
- * @returns {{ why: string }|{ wires: {q, p1, bloch, purity}[], registers: {reg, k, p: number[], ties: number[], top: number}[] }}
+ * A wire whose output is an effect ⟨0|, ⟨1|, ⟨+| or ⟨−| reads out the chance of that outcome instead:
+ * `bra` is the effect, `p` the chance shown (p1 when the output is open or discarded). `joint` is the chance
+ * that every such wire comes out right together (not the product of theirs when they are entangled).
+ * @returns {{ why: string }|{ wires: {q, p1, p, bra, bloch, purity}[], joint: number|null,
+ *            registers: {reg, k, p: number[], ties: number[], top: number}[] }}
  */
+/** |x⟩⟨x| for an output effect ⟨x| (real entries). */
+const BRA_PROJECTOR = { '0': [[1, 0], [0, 0]], '1': [[0, 0], [0, 1]], '+': [[0.5, 0.5], [0.5, 0.5]], '-': [[0.5, -0.5], [-0.5, 0.5]] };
+
+/** The chance Tr(ρ P) that each listed wire q gives its effect x ([q, x] pairs) when all are measured together. */
+export function effectChance(rho, n, pairs) {
+  let t = 0;
+  for (let i = 0; i < rho.rows; i++) for (let j = 0; j < rho.cols; j++) {
+    let w = 1;
+    for (let q = 0; q < n && w; q++) {
+      const m = 1 << (n - 1 - q), a = (i & m) ? 1 : 0, b = (j & m) ? 1 : 0;
+      const pr = pairs.find(([pq]) => pq === q);
+      w *= pr ? BRA_PROJECTOR[pr[1]][b][a] : (a === b ? 1 : 0);
+    }
+    if (w) t += w * rho.get(i, j)[0];
+  }
+  return Math.abs(t) < 5e-12 ? 0 : t;
+}
+
+/** A wire readout's outcome, as it is shown: |1⟩ (an open output), or the output's effect ⟨0|, ⟨+|, …; `latex` for LaTeX. */
+export function readoutOutcome(w, latex = false) {
+  if (!w.bra) return latex ? '|1\\rangle' : '|1⟩';
+  const x = w.bra === '-' ? (latex ? '-' : '−') : w.bra;
+  return latex ? `\\langle ${x}|` : `⟨${x}|`;
+}
+
 export function readoutOf(circ) {
   const out = outputDensity(circ);
   if (!out) return { why: 'A gate has a symbol (α, θ): no numbers to read out' };
@@ -441,15 +470,20 @@ export function readoutOf(circ) {
   const wires = [];
   for (let q = 0; q < n; q++) {
     if (inReg(q)) continue;
-    wires.push({ q, p1: wireDistribution(out.rho, n, [q])[1], ...reducedQubit(out.rho, n, q) });
+    const p1 = wireDistribution(out.rho, n, [q])[1], red = reducedQubit(out.rho, n, q);
+    const bra = BRA_PROJECTOR[circ.outputs[q]] ? circ.outputs[q] : null;
+    const p = !bra ? p1 : bra === '1' ? p1 : bra === '0' ? 1 - p1 : (1 + (bra === '+' ? 1 : -1) * red.bloch[0]) / 2;
+    wires.push({ q, p1, p, bra, ...red });
   }
+  const fixed = wires.filter(w => w.bra);
+  const joint = fixed.length > 1 ? effectChance(out.rho, n, fixed.map(w => [w.q, w.bra])) : null;
   const registers = regs.map(reg => {
     const ws = []; for (let q = reg.q0; q <= reg.q1; q++) ws.push(q);
     if (circ.tensorOrder === 'little-endian') ws.reverse();       // the top wire is the last digit
     const p = wireDistribution(out.rho, n, ws), top = Math.max(...p);
     return { reg, k: ws.length, p, top, ties: p.map((pv, v) => (Math.abs(pv - top) < 1e-9 ? v : -1)).filter(v => v >= 0) };
   });
-  return { wires, registers };
+  return { wires, joint, registers };
 }
 
 /** A register's readout heading: "a = 5 · 62%", "a ∈ {0, 3} · 50% each", "a: 4 values · 25% each". */

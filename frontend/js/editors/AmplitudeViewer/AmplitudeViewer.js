@@ -94,6 +94,20 @@ export default class AmplitudeViewer {
       if (this.doc && this.doc.kind === 'circuit') this.doc.showBookmark(null);
       this.render();
     });
+    // A circuit: the state after which step (default: the end, the circuit's output)
+    this.step = null;
+    this.stepWrap = document.createElement('span'); this.stepWrap.className = 'amp-step'; this.stepWrap.hidden = true;
+    const stepLab = document.createElement('span'); stepLab.className = 'amp-dim'; stepLab.textContent = 'After step';
+    this.stepEl = document.createElement('select'); this.stepEl.className = 'editor-type-select';
+    this.stepEl.title = 'The state after which step of the circuit: 0 is the inputs; the last is the end, the circuit’s output';
+    this.stepEl.addEventListener('change', () => {
+      const v = this.stepEl.value;
+      this.step = v === 'end' ? null : +v;
+      if (this.doc && this.doc.shownBookmark !== null) this.doc.showBookmark(null);   // the menu says what is shown
+      this._bm = null;
+      this.render();
+    });
+    this.stepWrap.append(stepLab, this.stepEl);
     this.legendEl = document.createElement('span');
     this.legendEl.className = 'amp-dim amp-legend';
     this.view = st.view === 'list' ? 'list' : 'circles';
@@ -117,7 +131,7 @@ export default class AmplitudeViewer {
     this.splitEl.append(this.splitBox, document.createTextNode(' Split by outcome'));
     this.splitEl.title = 'One panel per outcome of the measured wires: each outcome leaves the other wires in a state of their own, with amplitudes';
     this.exportBtn = exportButton(() => this._exportSource(), { title: 'Export what is shown — circles or list — as PNG, JPEG, PDF or TikZ (opens Export Options)' });
-    bar.append(lab, this.selectEl, this.switchEl, this.whatEl, this.outBtn, this.wiresEl, this.splitEl, this.exportBtn, this.legendEl);
+    bar.append(lab, this.selectEl, this.switchEl, this.stepWrap, this.whatEl, this.outBtn, this.wiresEl, this.splitEl, this.exportBtn, this.legendEl);
     this.el.appendChild(bar);
 
     this.bodyEl = document.createElement('div');
@@ -168,7 +182,7 @@ export default class AmplitudeViewer {
     const was = this.doc;
     this.doc = id ? DocumentStore.get(id) : null;
     this.selection = null; this.whole = false;
-    if (was && was !== this.doc) this.show = null;
+    if (was && was !== this.doc) { this.show = null; this.step = null; }
     if (this.doc) this.doc.onChange(this._onDocChange);
     this.selectEl.value = this.doc ? this.doc.id : '';
     this.render();
@@ -187,7 +201,11 @@ export default class AmplitudeViewer {
     const doc = this.doc;
     if (!doc) return { none: 'Link a circuit or diagram to see its state in circle notation' };
     let subj;
-    try { subj = subjectOf(doc, this.whole ? null : this.selection, { gates: false }); } catch (e) { return { none: `Could not read it: ${e.message}` }; }
+    try {
+      subj = doc.kind === 'circuit' && this.step !== null
+        ? { ir: doc.stateAt(this.step).toIR(), bookmark: this.step, what: this.step === 0 ? 'The inputs (before step 1)' : `After step ${this.step}` }
+        : subjectOf(doc, this.whole ? null : this.selection, { gates: false });
+    } catch (e) { return { none: `Could not read it: ${e.message}` }; }
     if (subj.none) return subj;
     const ir = subj.ir;
     const circuit = doc.kind === 'circuit';
@@ -254,7 +272,23 @@ export default class AmplitudeViewer {
     return { amps, n, mixed, purity, normalised, wireNames, labels: basisLabels(n) };
   }
 
+  /** The After step menu (a circuit): 0 (the inputs) … the end; a bookmark shown in the circuit takes it over. */
+  _refreshStep() {
+    const doc = this.doc, circ = !!doc && doc.kind === 'circuit';
+    this.stepWrap.hidden = !circ;
+    if (!circ) return;
+    const n = doc.columns.length, bm = doc.shownBookmark;
+    if (bm !== this._bm) { if (bm !== null) this.step = null; this._bm = bm; }   // a bookmark clicked in the circuit is shown
+    if (this.step !== null && this.step >= n) this.step = null;                  // that step is gone: the end
+    const opts = [];
+    for (let t = 0; t < n; t++) opts.push([String(t), t === 0 ? '0 · the inputs' : String(t)]);
+    opts.push(['end', n === 0 ? '0 · the inputs' : `${n} · the end`]);
+    this.stepEl.replaceChildren(...opts.map(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; }));
+    this.stepEl.value = this.step !== null ? String(this.step) : bm !== null && bm < n ? String(bm) : 'end';
+  }
+
   render() {
+    this._refreshStep();
     this.state = this._evaluate();
     this._key = null;
     for (const b of this.switchEl.children) b.className = b.dataset.view === this.view ? 'on' : '';
@@ -263,14 +297,14 @@ export default class AmplitudeViewer {
     const circuit = this.doc && this.doc.kind === 'circuit';
     const bookmarked = circuit && this.doc.shownBookmark !== null;
     this.whatEl.textContent = s.what || '';
-    this.outBtn.hidden = !(bookmarked || this.selection);
+    this.outBtn.hidden = circuit || !this.selection;
     const back = this.selection && this.whole;
     this.outBtn.textContent = back ? 'Selection' : circuit ? 'Show the output' : 'Whole diagram';
     this.outBtn.title = back ? 'Show the selection again'
       : circuit ? `Show the circuit's output rather than ${bookmarked ? bookmarkName(this.doc.shownBookmark) : 'the selection'}` : 'Show the whole diagram rather than the selection';
     this._renderWires(s);
     if (s.none) {
-      this.legendEl.textContent = circuit && !bookmarked ? 'Tip: drag a π bookmark between two steps of the circuit to see the state there' : '';
+      this.legendEl.textContent = '';
       this.bodyEl.innerHTML = '';
       const p = document.createElement('div'); p.className = 'amp-note'; p.textContent = s.none;
       this.bodyEl.appendChild(p);
