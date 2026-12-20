@@ -21,7 +21,7 @@ import circuitToIR from '../js/core/CircuitToIR.js';
 import circuitToDirac, { circuitAmplitudes } from '../js/core/CircuitToDirac.js';
 import { circuitTensor, circuitChannel, outputDensity, wireDistribution, readoutOf, registerHeading } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
-import { evaluateDiagram } from '../js/core/ProcessDirac.js';
+import { evaluateDiagram, symbolsNote } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
 import { rulesFor, applyRewrite, setProofLookup, niceScalar } from '../js/editors/DiagramEditor/Rewrites.js';
 import { whyNotClassical } from '../js/core/BooleanCircuit.js';
@@ -3245,6 +3245,11 @@ log('\n=== X9: LaTeX in labels ===');
   assert(parsePhaseExpr(latexToUnicode('\\pi/2')) !== null, 'A phase typed as \\pi/2 is understood as π/2');
   assert(latexToUnicode('\\mathrm{AND}') === 'AND' && latexToUnicode('e^{i\\pi/4}') === 'e^(iπ/4)',
     'Font commands keep their text, and a superscript with no Unicode form loses its braces: \\mathrm{AND} → AND, e^{i\\pi/4} → e^(iπ/4)');
+  { const d = new DiagramDocument('a new state'); const n = new DiagramNode(NT.STATE, 100, 100); n.outputs = 2; d.nodes.set(n.id, n);
+    const note = symbolsNote(diagramToIR(d));
+    assert(/ψ/.test(note) && /0\+/.test(note) && !/phase/.test(note), `A new state's note names it and says how to give it numbers: ${note}`);
+    n.label = '0+'; const v = evaluateDiagram(diagramToIR(d)).tensor;
+    assert(v && Math.abs(v.get(1, 0)[0] - Math.SQRT1_2) < 1e-12, 'Labeled 0+, the two-legged state has numbers: |0⟩ ⊗ |+⟩'); }
   const cx = new CircuitDocument('controlled XP', 2);
   cx._edit(() => { cx.columns.push([{ gate: 'ctrl' }, { gate: 'XP', param: '\\pi/2' }], [{ gate: 'P', param: '\\alpha' }, null]); });
   const cxLabels = [...derivedDiagram(cx).nodes.values()].map(n => n.label).filter(Boolean);

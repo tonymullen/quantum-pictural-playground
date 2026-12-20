@@ -31,7 +31,7 @@
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, bookmarkName, sumNote } from '../Subject.js';
-import { evaluateDiagram } from '../../core/ProcessDirac.js';
+import { evaluateDiagram, symbolsNote } from '../../core/ProcessDirac.js';
 import { stateFromDoubled, basisLabels } from '../../core/DensityMatrix.js';
 import { stateParts, outer } from '../../core/StateParts.js';
 import Tensor from '../../core/Tensor.js';
@@ -195,7 +195,7 @@ export default class AmplitudeViewer {
     if (subj.sum && !subj.ir.isValid) return { what: where, none: sumNote(subj) };
     if (!ir.isValid) return { what: where, none: 'It has errors: ' + ir.diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('; ') };
     const { tensor: T, symbolic, reason } = evaluateDiagram(ir);
-    if (!T) return { what: where, none: symbolic ? 'It has symbols (boxes f, phases α, …), so it has no numbers — give them values to see it' : (reason || 'No numbers for this') };
+    if (!T) return { what: where, none: symbolic ? symbolsNote(ir) : (reason || 'No numbers for this') };
     const kinds = ir.doubled && ir.boundaryKinds ? ir.boundaryKinds : null;
     const openIn = kinds ? kinds.in.length : Math.round(Math.log2(T.cols));
     const nOut = kinds ? kinds.out.length : Math.round(Math.log2(T.rows));
