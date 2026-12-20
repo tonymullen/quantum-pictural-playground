@@ -14,6 +14,7 @@
  *
  *   processToDirac(doc) → { familiar, pqp, latex, info, category, reason }
  *   evaluateDiagram(ir) → { tensor, symbolic?, reason? }   (contraction, summing Σ indices)
+ *   symbolsNote(ir)     → why it has no numbers, and how to give it some
  */
 import DiagramDocument from '../editors/DiagramEditor/DiagramDocument.js';
 import diagramToIR from './DiagramToIR.js';
@@ -22,6 +23,7 @@ import { irToDirac, tensorToLatex } from './DiagramToDirac.js';
 import parseDirac from './DiracParser.js';
 import evalDirac, { evalProcess } from './DiracEval.js';
 import Tensor from './Tensor.js';
+import { generatorTensor } from './Interpret.js';
 import { seededRandom, evaluateWithRandomSymbols, symbolValues } from './ProofCheck.js';
 
 const INDEX_NAMES = ['i', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 'u', 'v', 'w'];
@@ -44,6 +46,30 @@ export function evaluateDiagram(ir) {
     total = total ? Tensor.add(total, r.tensor) : r.tensor;
   }
   return { tensor: total };
+}
+
+/**
+ * Why a graph has no numbers, and how to give it some: which nodes are symbols,
+ * with a tip for each kind (a state's basis label, a spider's numeric phase, …).
+ * @param {object} ir
+ * @param {string} [it] — what the note calls the subject ('it')
+ */
+export function symbolsNote(ir, it = 'It') {
+  const sums = new Set(ir.sumIndices || []);
+  const sym = [...ir.nodes.values()].filter(n => !generatorTensor(n)
+    && !((n.kind === 'state' || n.kind === 'effect') && sums.has(n.label)));
+  if (!sym.length) return `${it} has symbols, so it has no numbers`;
+  const names = [...new Set(sym.map(n => n.label || n.kind))];
+  const named = names.slice(0, 3).join(', ') + (names.length > 3 ? ', …' : '');
+  const has = k => sym.some(n => k.includes(n.kind));
+  const tips = [];
+  const se = [has(['state']) && 'state', has(['effect']) && 'effect'].filter(Boolean).join(' or ');
+  if (se) tips.push(`label the ${se} with basis symbols, one per leg: 0, 1, + or − (0+ is |0⟩ ⊗ |+⟩)`);
+  if (has(['z-spider', 'x-spider', 'h-box'])) tips.push('give a phase a number, such as π/2');
+  if (has(['scalar'])) tips.push('write a number as a number, such as 1/√2');
+  if (has(['morphism'])) tips.push('a box has numbers when it comes from a circuit (put the gates in the Circuit Editor)');
+  const tip = tips.join('; ');
+  return `${it} has symbols (${named}), so it has no numbers yet. To give ${sym.length === 1 ? 'it' : 'them'} values, ${tip}`;
 }
 
 /**
