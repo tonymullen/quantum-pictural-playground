@@ -83,14 +83,30 @@ export function keepScroll(root) {
     if (s.raf) { cancelAnimationFrame(s.raf); s.raf = 0; }
   };
 
-  /** The content changed (or the size): hold the view where it was, and settle once it has laid out. */
-  const restore = el => {
+  /**
+   * The content changed (or the size): hold the view where it was, and settle once it has laid out.
+   * Only a move the content or the layout forced counts: the view pushed back to the end of shorter
+   * content (a redraw clears it first), or any move with a resize. Any other change of place since the last scroll event is the user's own scrolling
+   * (a hover redraws bits of the panel while they scroll): it is taken as theirs, not undone.
+   */
+  const restore = (el, resized = false, cleared = false) => {
     const m = mem.get(el);
     if (!m) return;
     const s = st(el);
     if (s.anim) { cancelAnimationFrame(s.anim); s.anim = 0; m.at = el.scrollTop; }
-    if (Math.abs(el.scrollTop - m.at) >= 1 || el.scrollTop > maxTop(el)) holdAt(el, m.at);
-    else if (s.spacer && s.spacer.parentNode === el && s.spacer !== el.lastChild) el.appendChild(s.spacer);   // keep it last
+    const moved = Math.abs(el.scrollTop - m.at) >= 1;
+    // (or put back at the top while the content was cleared, before it was built again)
+    // (a resize is never the user scrolling: whatever moved the view then, the layout did)
+    const forced = moved && (resized || (el.scrollTop < m.at && (el.scrollTop >= maxTop(el) - 1 || (cleared && el.scrollTop < 1))));
+    if (moved && !forced && !s.raf) {
+      mem.set(el, { want: el.scrollTop, at: el.scrollTop, left: el.scrollLeft, ...anchorOf(el) });
+      return;
+    }
+    const holding = s.spacer && s.spacer.parentNode === el;
+    if (forced) holdAt(el, m.at);
+    else if (holding && s.spacer !== el.lastChild) el.appendChild(s.spacer);   // keep it last
+    // nothing to settle: the view is where the user put it, and the content didn't push it
+    if (!forced && !resized && !holding && Math.abs(m.want - m.at) < 1) return;
     if (s.raf) return;
     // two frames: let anything laid out after the redraw (resize observers, fonts) land first
     s.raf = requestAnimationFrame(() => { s.raf = requestAnimationFrame(() => { s.raf = 0; settle(el); }); });
@@ -137,7 +153,7 @@ export function keepScroll(root) {
   };
   // a resize reflows the content: keep the anchor where it was
   const ro = new ResizeObserver(entries => {
-    for (const { target: el } of entries) if (el.isConnected && mem.has(el)) restore(el);
+    for (const { target: el } of entries) if (el.isConnected && mem.has(el)) restore(el, true);
   });
   root.addEventListener('scroll', onScroll, { capture: true, passive: true });
   root.addEventListener('wheel', onUser, { capture: true, passive: true });
@@ -148,7 +164,7 @@ export function keepScroll(root) {
     if (records.every(r => [...r.addedNodes, ...r.removedNodes].every(ours))) return;   // only our spacer moved
     for (const el of tracked) {
       if (!el.isConnected) { tracked.delete(el); ro.unobserve(el); continue; }
-      restore(el);
+      restore(el, false, records.some(r => r.removedNodes.length && el.contains(r.target) && [...r.removedNodes].some(n => !ours(n))));
     }
   });
   mo.observe(root, { childList: true, subtree: true });
