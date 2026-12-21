@@ -356,6 +356,9 @@ export default class EditorArea {
     if (this.editorInstance && typeof this.editorInstance.onResize === 'function') {
       this.editorInstance.onResize();
     }
+    // the layout rebuilds itself (a divider moved, the window resized), taking every panel out of the
+    // page and putting it back: that resets their scroll positions, so put them back
+    if (this._stopKeepScroll) this._stopKeepScroll.reattached();
   }
 
   destroy() {

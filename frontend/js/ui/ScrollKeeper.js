@@ -16,7 +16,9 @@
  * enough again to go back to `want`), it glides there. Wheeling or touching
  * stops a glide.
  *
- *   keepScroll(root) → stop()
+ *   keepScroll(root) → stop(), with stop.reattached(): call it when `root` was taken out of the
+ *   page and put back (the layout rebuilds itself when a divider moves): that puts every view
+ *   back at the top, with no change inside `root` to show it
  */
 const SPACER = 'scroll-keeper-spacer';
 const GLIDE_MS = 320;
@@ -169,10 +171,18 @@ export function keepScroll(root) {
   });
   mo.observe(root, { childList: true, subtree: true });
 
-  return () => {
+  const stopAll = () => {
     mo.disconnect(); ro.disconnect();
     root.removeEventListener('scroll', onScroll, { capture: true });
     root.removeEventListener('wheel', onUser, { capture: true });
     root.removeEventListener('touchstart', onUser, { capture: true });
   };
+  // taken out of the page and put back: every view was reset, like a resize (the layout moved it)
+  stopAll.reattached = () => {
+    for (const el of tracked) {
+      if (!el.isConnected) { tracked.delete(el); ro.unobserve(el); continue; }
+      restore(el, true);
+    }
+  };
+  return stopAll;
 }
