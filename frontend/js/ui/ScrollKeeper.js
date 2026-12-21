@@ -95,7 +95,7 @@ export function keepScroll(root) {
     const m = mem.get(el);
     if (!m) return;
     const s = st(el);
-    if (s.anim) { cancelAnimationFrame(s.anim); s.anim = 0; m.at = el.scrollTop; }
+    if (s.anim) { cancelAnimationFrame(s.anim); s.anim = 0; }   // m.at is where the glide had got to (the view itself may have been reset)
     const moved = Math.abs(el.scrollTop - m.at) >= 1;
     // (or put back at the top while the content was cleared, before it was built again)
     // (a resize is never the user scrolling: whatever moved the view then, the layout did)
@@ -105,7 +105,11 @@ export function keepScroll(root) {
       return;
     }
     const holding = s.spacer && s.spacer.parentNode === el;
-    if (forced) holdAt(el, m.at);
+    if (forced) {
+      const a = resized ? anchoredTop(el, m) : null;
+      if (a !== null) { holdAt(el, Math.max(0, a)); m.at = el.scrollTop; }   // the same content in view, now
+      else holdAt(el, m.at);
+    }
     else if (holding && s.spacer !== el.lastChild) el.appendChild(s.spacer);   // keep it last
     // nothing to settle: the view is where the user put it, and the content didn't push it
     if (!forced && !resized && !holding && Math.abs(m.want - m.at) < 1) return;
@@ -124,6 +128,8 @@ export function keepScroll(root) {
     if (a !== null) m.want = Math.max(0, a);         // the same content in view, wherever it reflowed to
     const target = Math.max(0, Math.min(m.want, max));
     el.scrollLeft = m.left;
+    // on its anchor, and reachable: go there at once (the content stays still; a glide would show it moving)
+    if (a !== null && a <= max + 0.5) { dropSpacer(el); el.scrollTop = target; m.at = target; return; }
     if (Math.abs(target - m.at) < 1) { dropSpacer(el); el.scrollTop = target; m.at = target; return; }
     holdAt(el, m.at);
     const from = m.at, t0 = performance.now(), s = st(el);
