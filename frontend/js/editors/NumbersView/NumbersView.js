@@ -109,8 +109,11 @@ export default class NumbersView {
       if (!this.doc || e.detail.docId !== this.doc.id) return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [], cells = e.detail.cells || [];
       const layers = Array.isArray(e.detail.layers) ? e.detail.layers : null, steps = Array.isArray(e.detail.steps) ? e.detail.steps : null;
+      // Showing the whole circuit, and the selection is just what was added (a dropped gate, a paste):
+      // keep showing the whole circuit, with the new selection there to show when asked for
+      const showingWhole = !this.steps && (this.whole || !this.selection) && !(this.doc.kind === 'circuit' && this.doc.shownBookmark !== null);
       this.selection = nodeIds.length || wireIds.length || cells.length || layers || steps ? { nodeIds, wireIds, cells, layers, steps } : null;
-      this.whole = false;                  // a new selection is shown (but chosen steps stay until Show changes)
+      this.whole = !!(e.detail.created && showingWhole && this.selection);   // else a new selection is shown (but chosen steps stay until Show changes)
       this._scheduleRender();
     };
     window.addEventListener('qpp:selection', this._onSelection);

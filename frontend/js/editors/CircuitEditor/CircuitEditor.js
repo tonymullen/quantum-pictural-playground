@@ -1096,6 +1096,9 @@ export default class CircuitEditor {
     this.selection = sel;
     this.render();
   }
+  /** Select what was just made (a dropped gate, a paste): other views may keep showing what they did. */
+  _selectNew(sel) { this._newSel = true; this._select(sel); this._newSel = false; }
+  _selectNewCells(cells) { this._selectNew(cells.length ? { kind: 'cells', cells } : null); }
 
   /** Select some cells [{t, q}, …] (none: nothing). */
   _selectCells(cells) { this._select(cells.length ? { kind: 'cells', cells } : null); }
@@ -1118,7 +1121,8 @@ export default class CircuitEditor {
     const key = this.doc.id + ':' + cells.map(c => `${c.t}.${c.q}`).join(',') + (steps ? `|${steps}` : '');
     if (key === this._announced) return;
     this._announced = key;
-    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection', { detail: { docId: this.doc.id, cells, steps } }));
+    // created: the selection is what was just added (it was selected for you, not chosen)
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection', { detail: { docId: this.doc.id, cells, steps, created: !!this._newSel } }));
   }
 
   _validateSelection() {
@@ -1299,7 +1303,7 @@ export default class CircuitEditor {
     if (clipboard.height > MAX_QUBITS) { this._toast(`It needs ${clipboard.height} qubits (at most ${MAX_QUBITS})`); return null; }
     const placed = this._typed(() => this.doc.pasteCells(clipboard, at, top));
     if (!placed) return null;
-    this._selectCells(placed);
+    this._selectNewCells(placed);
     this.stageWrap.focus({ preventScroll: true });
     return placed;
   }
@@ -1449,7 +1453,7 @@ export default class CircuitEditor {
         if (pos) {
           const g = this.doc.group(t.beside);
           if (d.cell.gate === CONTROL || d.cell.gate === ANTI_CONTROL) this._toast(`Every gate in “${g.label}” is now controlled by qubit ${t.q}`);
-          this._selectCells(pos);
+          if (d.kind === 'move') this._selectCells(pos); else this._selectNewCells(pos);
         }
       } catch (err) { this._toast(err.message); }
       return;
@@ -1467,7 +1471,7 @@ export default class CircuitEditor {
     if (d.kind === 'new') {
       if (t.off) return;
       const pos = this._typed(() => (t.insert ? this.doc.insertCell(t.t, t.q, d.cell) : this.doc.setCell(t.t, t.q, d.cell)));
-      this._selectCells(pos ? [pos] : []);
+      this._selectNewCells(pos ? [pos] : []);
     } else if (t.off) {
       this._typed(() => this.doc.setCell(d.from.t, d.from.q, null));       // dragged off the circuit: remove
       this._select(null);
@@ -1503,7 +1507,7 @@ export default class CircuitEditor {
     if (k < 2 && n >= 2) { q0 = n - 2; k = 2; }
     try {
       const g = this._typed(() => this.doc.insertMacro(d.macro, t.t, q0, Math.max(1, k)));
-      if (g) { this._select({ kind: 'group', id: g.id }); this._toast(`${g.label} on qubits ${g.q0}–${g.q1} · drag its bottom edge (or − / + in the inspector) to resize it`); }
+      if (g) { this._selectNew({ kind: 'group', id: g.id }); this._toast(`${g.label} on qubits ${g.q0}–${g.q1} · drag its bottom edge (or − / + in the inspector) to resize it`); }
     } catch (err) { this._toast(err.message); }
   }
 
