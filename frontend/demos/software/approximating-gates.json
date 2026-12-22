@@ -1,0 +1,111 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "Approximating any gate with H and T",
+ "description": "Ry(π/3) is not a Clifford+T gate, so no circuit of H and T gates is exactly it, but they come as close as you like. The Approximation View draws every word of H and T gates up to a T-count as a point of the Bloch ball: drag the slider and watch the ball fill in, and turn it by dragging. Below, the best word at each T-count, the error against the T-count, and the Solovay–Kitaev algorithm, level by level. Click a level to see its group commutator drawn, and open any word as a circuit. Change the target in the Circuit Editor, Z(π/7) say, and everything follows. (Textbook: Part II, §11.1.2 and the Solovay–Kitaev theorem.)",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Ry(π/3)",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "RY",
+       "param": "π/3"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Ry(π/3) · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "morphism",
+      "x": 120,
+      "y": 440,
+      "label": "Ry(π/3)",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": {
+       "rows": 2,
+       "cols": 2,
+       "d": [
+        [
+         0.8660254037844387,
+         0
+        ],
+        [
+         -0.49999999999999994,
+         0
+        ],
+        [
+         0.49999999999999994,
+         0
+        ],
+        [
+         0.8660254037844387,
+         0
+        ]
+       ]
+      },
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "vertical",
+  "ratio": 0.2,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-1"
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Approximation View",
+    "state": {
+     "docId": "circ-1",
+     "cloudT": 7,
+     "picture": "ball",
+     "depth": 3,
+     "level": 1
+    }
+   }
+  ]
+ }
+}

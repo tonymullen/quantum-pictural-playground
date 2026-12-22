@@ -581,3 +581,20 @@ DEMOS.push({
       leaf('Rule Reference', {}));
   },
 });
+
+DEMOS.push({
+  id: 'approximating-gates',
+  name: 'Approximating any gate with H and T',
+  description: 'Ry(π/3) is not a Clifford+T gate, so no circuit of H and T gates is exactly it, but they come as close as '
+    + 'you like. The Approximation View draws every word of H and T gates up to a T-count as a point of the Bloch ball: '
+    + 'drag the slider and watch the ball fill in, and turn it by dragging. Below, the best word at each T-count, the '
+    + 'error against the T-count, and the Solovay–Kitaev algorithm, level by level. Click a level to see its group '
+    + 'commutator drawn, and open any word as a circuit. Change the target in the Circuit Editor, Z(π/7) say, and '
+    + 'everything follows. (Textbook: Part II, §11.1.2 and the Solovay–Kitaev theorem.)',
+  features: ['approx-view', 'approx-cloud', 'approx-best', 'approx-chart', 'approx-sk', 'approx-commutator', 'approx-open', 'gate-ry'],
+  build() {
+    const c = circuit('Ry(π/3)', 1, [[0, 0, 'RY', 'π/3']]);
+    return split('vertical', 0.2, leaf('Circuit Editor', { docId: c.id }),
+      leaf('Approximation View', { docId: c.id, cloudT: 7, picture: 'ball', depth: 3, level: 1 }));
+  },
+});

@@ -21,7 +21,9 @@
  *       also accepts it times a global phase e^{iα} (PQS ch. 6), and upToScalar: true
  *       times any non-zero number (PQP's “equal up to a number”). sameAs (a document
  *       name) in place of `equals`: the same map as that document (without `doc`:
- *       some other circuit of the workbook is).
+ *       some other circuit of the workbook is). With sameAs, `within: ε` (one-qubit
+ *       gates) accepts any gate at most ε from it, min over phases of the operator-norm
+ *       distance (PQS §11.1.2: approximate synthesis).
  *   { kind: 'formula', doc, tensor?, orderMatters?, uses?, label }
  *       A formula the student wrote (in a Dirac Formula Editor linked to the
  *       document, or saved in any editor's list) is exactly the document.
@@ -99,6 +101,7 @@ import { evaluateDiagram } from './ProcessDirac.js';
 import Tensor from './Tensor.js';
 import Phase from './Phase.js';
 import C from './Complex.js';
+import { quatOf, dist as gateDistance } from './ApproxSynthesis.js';
 import { matrixKinds, schmidtCoefficients, rank } from './LinAlg.js';
 import { gflow, angleProblem, patternTensor } from './Pattern.js';
 import { stabilisersOf, outcomesOf, allOutcomes } from './Stabiliser.js';
@@ -389,9 +392,22 @@ const GRADERS = {
       const B = numbersOf(t);
       if (!B) return { detail: `The matrix of “${t.name}” cannot be worked out` };
       let near = null;
+      // within: close enough, up to a global phase (one-qubit gates)
+      const gate2 = T => T.rows === 2 && T.cols === 2 ? [[T.d[0], T.d[1]], [T.d[2], T.d[3]]] : null;
+      if (c.within != null && !gate2(B)) return { detail: `“${t.name}” is not a one-qubit gate` };
+      let closest = null;
       for (const d of docs) {
         const A = numbersOf(d);
         if (!A) continue;
+        if (c.within != null) {
+          if (!gate2(A)) continue;
+          const eps = gateDistance(quatOf(gate2(A)), quatOf(gate2(B)));
+          if (eps > c.within) { if (!closest || eps < closest.eps) closest = { d, eps }; continue; }
+          const wrong = circuitRule(d, c) || (gatesMatch(d, c.gates) ? null : 'it does not have the gates asked for');
+          if (!wrong) return { ok: true, detail: named ? `ε = ${eps.toPrecision(2)}` : `“${d.name}”, ε = ${eps.toPrecision(2)}` };
+          near = near || `“${d.name}” is close enough (ε = ${eps.toPrecision(2)}), but ${wrong}`;
+          continue;
+        }
         let same = A.rows === B.rows && A.cols === B.cols && Tensor.equal(A, B, 1e-8);
         if (!same && (c.upToPhase || c.upToScalar) && proportional(B, A)) {
           const k = A.d.findIndex(z => C.abs(z) > 1e-9);
@@ -403,6 +419,7 @@ const GRADERS = {
         near = near || `“${d.name}” is the right map, but ${wrong}`;
       }
       if (near) return { detail: near };
+      if (c.within != null) return { detail: closest ? `“${closest.d.name}” is ε = ${closest.eps.toPrecision(2)} from “${t.name}”, and it should be within ${c.within}` : `No one-qubit circuit is near “${t.name}” yet` };
       return { detail: named ? `“${named.name}” is not the same map as “${t.name}” yet` : `No circuit is the same map as “${t.name}” yet` };
     }
     const docs = c.doc ? [byName(store, 'diagram', c.doc) || byName(store, 'circuit', c.doc)].filter(Boolean) : store.list('diagram');

@@ -1,0 +1,90 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.1 Words of H and T near Z(π/7)",
+ "description": "Z(π/7) is not a Clifford+T gate: no circuit of H and T gates is exactly it. The Approximation View lists every word of H and T gates up to a T-count, each gate once, and draws them as points of the Bloch ball. Move the slider: the ball fills in, and the nearest word gets nearer. The table gives the best word at each T-count up to 16, found by trying them all, and the chart shows how ε falls as the T-count grows.",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Z(π/7)",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "P",
+       "param": "π/7"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Z(π/7) · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π/7",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "vertical",
+  "ratio": 0.2,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Circuit Editor",
+    "state": {
+     "docId": "circ-1"
+    }
+   },
+   {
+    "type": "leaf",
+    "editorType": "Approximation View",
+    "state": {
+     "docId": "circ-1",
+     "cloudT": 6,
+     "picture": "ball",
+     "depth": 3,
+     "level": 1
+    }
+   }
+  ]
+ }
+}
