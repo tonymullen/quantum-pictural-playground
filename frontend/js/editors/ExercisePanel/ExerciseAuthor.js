@@ -15,10 +15,10 @@
  * The workbook itself keeps the author's own work (the model answer); only
  * the starter is assigned. See core/ExerciseAuthoring.js.
  */
-import Session from '../../workbooks/WorkbookSession.js';
-import DocumentStore from '../DocumentStore.js';
-import Account from '../../core/Account.js';
-import { renderMiniMarkup } from '../../core/MiniMarkup.js';
+import Session from '../../../core/js/workbooks/WorkbookSession.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
+import Account from '../../../core/js/lib/Account.js';
+import { renderMiniMarkup } from '../../../core/js/lib/MiniMarkup.js';
 import { gradeExercise, patternsInLayout, codesInLayout } from '../../core/ExerciseGrader.js';
 import {
   CHECK_KINDS, MATRIX_PROPERTIES, newCheck, hasDefaultLabel, captureFormula, captureNodes, nodesText,
@@ -38,7 +38,7 @@ function h(tag, cls, text) {
 const keepKeys = el => { el.addEventListener('keydown', e => e.stopPropagation()); return el; };
 
 export default class ExerciseAuthor {
-  /** @param {import('./ExercisePanel.js').default} panel */
+  /** @param {import('../../../core/js/editors/ExercisePanel/ExercisePanel.js').default} panel */
   constructor(panel) {
     this.panel = panel;
     this.trial = null;          // { here, starter } — the last "Try the checks"

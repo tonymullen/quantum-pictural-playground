@@ -17,7 +17,7 @@ import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, reado
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../core/NiceNumbers.js';
 import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
-import { textToLatex } from './TikzContext.js';
+import { textToLatex } from '../../core/js/export/TikzContext.js';
 import { palette, textOn } from '../core/Palette.js';
 import { phaseColour as phaseColourOf, drawPhaseWheel, MIXED_GREY } from '../core/PhaseColour.js';
 import { qsphereLayout } from '../core/QSphere.js';

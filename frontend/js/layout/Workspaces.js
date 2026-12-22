@@ -11,7 +11,7 @@
  *
  * An exercise keeps its Exercise Area: it is put back beside the workspace.
  */
-import DocumentStore from '../editors/DocumentStore.js';
+import DocumentStore from '../../core/js/editors/DocumentStore.js';
 import { derivedDiagram } from '../editors/CircuitEditor/CircuitDiagramLink.js';
 import SumDocument from '../editors/SumEditor/SumDocument.js';
 import { withExerciseArea } from '../core/ExerciseAuthoring.js';

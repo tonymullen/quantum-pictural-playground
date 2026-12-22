@@ -23,18 +23,18 @@
  * PQP makes the point that pictures and numbers say the same thing; this
  * panel keeps the numbers one glance away.
  */
-import DocumentStore from '../DocumentStore.js';
-import { fillDocSelect } from '../../ui/DocPicker.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
+import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
 import { subjectOf, sumNote, bookmarkName } from '../Subject.js';
 import { densityOf, pureVector, basisLabels, choiOf } from '../../core/DensityMatrix.js';
 import { evaluateDiagram, symbolsNote } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
-import Highlight from '../../core/Highlight.js';
+import Highlight from '../../../core/js/lib/Highlight.js';
 import { legsOf, tensorArrayEl, MAX_LEGS } from './TensorArray.js';
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
 import { matrixKinds, rank, singularValues, schmidtCoefficients, hermitianEigenvalues } from '../../core/LinAlg.js';
-import { exportButton } from '../../export/ExportHub.js';
+import { exportButton } from '../../../core/js/export/ExportHub.js';
 import { blochColour } from '../../core/PhaseColour.js';
 import { reducedQubit } from '../../core/CircuitGates.js';
 import { sphereCanvas, drawFrame, drawBlochVector, BLOCH_AXES, HOME_VIEW } from '../../ui/SphereView.js';

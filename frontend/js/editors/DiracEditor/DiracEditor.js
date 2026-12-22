@@ -16,10 +16,10 @@
  * A circuit can be written step by step (C_k ⋯ C_1 |00⟩) or, when every input
  * is set, as its output state's amplitudes on the basis states ("Write as").
  */
-import DocumentStore from '../DocumentStore.js';
-import { fillDocSelect } from '../../ui/DocPicker.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
+import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
 import SyncController from '../../core/SyncController.js';
-import Highlight from '../../core/Highlight.js';
+import Highlight from '../../../core/js/lib/Highlight.js';
 import { tensorOrderLabels } from '../../core/FlowDirection.js';
 import { circuitAmplitudes } from '../../core/CircuitToDirac.js';
 

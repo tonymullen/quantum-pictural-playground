@@ -5,15 +5,15 @@
  * connects to the server (if there is one) and opens a new, empty workbook
  * under a welcome splash (or the workbook a ?demo= / ?open= link names).
  */
-import apiBase from './core/ApiBase.js';
-import { connectProgress } from './core/ProgressSync.js';
-import Account from './core/Account.js';
-import { openAccountDialog } from './ui/AccountDialog.js';
-import { toast as panelToast } from './ui/Toast.js';
-import { showSplash } from './ui/Splash.js';
-import ClassesPanel from './editors/ClassesPanel/ClassesPanel.js';
-import AdminPanel from './editors/AdminPanel/AdminPanel.js';
-import EditorRegistry from './editors/EditorRegistry.js';
+import apiBase from '../core/js/lib/ApiBase.js';
+import { connectProgress } from '../core/js/lib/ProgressSync.js';
+import Account from '../core/js/lib/Account.js';
+import { openAccountDialog } from '../core/js/ui/AccountDialog.js';
+import { toast as panelToast } from '../core/js/ui/Toast.js';
+import { showSplash } from '../core/js/ui/Splash.js';
+import ClassesPanel from '../core/js/editors/ClassesPanel/ClassesPanel.js';
+import AdminPanel from '../core/js/editors/AdminPanel/AdminPanel.js';
+import EditorRegistry from '../core/js/editors/EditorRegistry.js';
 import DiagramEditor from './editors/DiagramEditor/DiagramEditor.js';
 import DiracEditor from './editors/DiracEditor/DiracEditor.js';
 import CircuitEditor from './editors/CircuitEditor/CircuitEditor.js';
@@ -27,20 +27,20 @@ import StabiliserView from './editors/StabiliserView/StabiliserView.js';
 import PatternEditor from './editors/PatternEditor/PatternEditor.js';
 import CodeEditor from './editors/CodeEditor/CodeEditor.js';
 import Scratchpad from './editors/Scratchpad/Scratchpad.js';
-import ExportEditor from './editors/ExportEditor/ExportEditor.js';
+import ExportEditor from '../core/js/editors/ExportEditor/ExportEditor.js';
 import RuleReference from './editors/RuleReference/RuleReference.js';
 import SumEditor from './editors/SumEditor/SumEditor.js';
-import { shareURL, decodeWorkbook, workFromHash, workHash } from './workbooks/ShareLink.js';
-import { openShareDialog } from './ui/ShareDialog.js';
-import WorkbookBrowser from './editors/WorkbookBrowser/WorkbookBrowser.js';
-import ExercisePanel from './editors/ExercisePanel/ExercisePanel.js';
-import LayoutManager from './layout/LayoutManager.js';
-import DocumentStore from './editors/DocumentStore.js';
+import { shareURL, decodeWorkbook, workFromHash, workHash } from '../core/js/workbooks/ShareLink.js';
+import { openShareDialog } from '../core/js/ui/ShareDialog.js';
+import WorkbookBrowser from '../core/js/editors/WorkbookBrowser/WorkbookBrowser.js';
+import ExercisePanel from '../core/js/editors/ExercisePanel/ExercisePanel.js';
+import LayoutManager from '../core/js/layout/LayoutManager.js';
+import DocumentStore from '../core/js/editors/DocumentStore.js';
 import CircuitDocument from './editors/CircuitEditor/CircuitDocument.js';
 import { derivedDiagram } from './editors/CircuitEditor/CircuitDiagramLink.js';
-import Session from './workbooks/WorkbookSession.js';
+import Session from '../core/js/workbooks/WorkbookSession.js';
 import { WORKSPACES, applyWorkspace, workspaceById } from './layout/Workspaces.js';
-import { installTapTips } from './ui/TapTips.js';
+import { installTapTips } from '../core/js/ui/TapTips.js';
 import { palette, setPalette, PALETTES } from './core/Palette.js';
 
 // Register available editor types

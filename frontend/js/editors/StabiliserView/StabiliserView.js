@@ -18,8 +18,8 @@
  * and a unitary that is not Clifford is checked for level 3 of the Clifford
  * hierarchy: does it send every Pauli to a Clifford (PQS §6.5)?
  */
-import DocumentStore from '../DocumentStore.js';
-import { fillDocSelect } from '../../ui/DocPicker.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
+import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
 import { subCircuit } from '../CircuitEditor/CircuitDocument.js';
 import { tableauOf, stabilisersOf, push, parsePauli, pauliText, bitText, symplecticOf, isSymplectic, levelThree, outcomesOf, sampleOutcomes, allOutcomes } from '../../core/Stabiliser.js';
 import { readCode, distance } from '../../core/StabiliserCode.js';

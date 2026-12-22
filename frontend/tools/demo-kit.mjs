@@ -5,7 +5,7 @@
  * Everything here uses the app's own document model, so a workbook built
  * with it is exactly what the app would save.
  */
-import DocumentStore from '../js/editors/DocumentStore.js';
+import DocumentStore from '../core/js/editors/DocumentStore.js';
 import DiagramDocument from '../js/editors/DiagramEditor/DiagramDocument.js';
 import DiagramNode, { NODE_TYPES as NT } from '../js/editors/DiagramEditor/DiagramNode.js';
 import DiagramWire from '../js/editors/DiagramEditor/DiagramWire.js';

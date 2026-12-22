@@ -14,7 +14,7 @@
  *   Invitations  invite someone to teach (a link to pass on: the app sends no email);
  *                the invitations not yet taken up, and withdrawing them
  */
-import Account from '../../core/Account.js';
+import Account from '../../lib/Account.js';
 
 const TABS = [['overview', 'Overview'], ['people', 'People'], ['classes', 'Classes'], ['exercises', 'Exercises'], ['invites', 'Invitations']];
 const when = iso => (iso ? new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '—');

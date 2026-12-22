@@ -16,7 +16,7 @@
  * It is a view: the Diagram Editor shows it read-only, and it is edited in
  * the Mix & Superpose Editor.
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import { derivedDiagram } from '../CircuitEditor/CircuitDiagramLink.js';
 import { drawThumbnail } from '../EquationEditor/EquationEditor.js';
 import { weightLatex } from '../SumEditor/SumDocument.js';

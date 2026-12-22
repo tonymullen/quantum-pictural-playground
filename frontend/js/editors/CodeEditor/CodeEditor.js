@@ -15,7 +15,7 @@
  *
  * The code is kept in the panel's state, so it is saved with the workbook.
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import CircuitDocument from '../CircuitEditor/CircuitDocument.js';
 import DiagramNode, { NODE_TYPES } from '../DiagramEditor/DiagramNode.js';
 import DiagramWire from '../DiagramEditor/DiagramWire.js';

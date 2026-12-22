@@ -20,9 +20,9 @@
  *
  * Signed out (or with no server) it says what is needed instead.
  */
-import Account from '../../core/Account.js';
+import Account from '../../lib/Account.js';
 import Session from '../../workbooks/WorkbookSession.js';
-import MyProgress from '../../core/MyProgress.js';
+import MyProgress from '../../lib/MyProgress.js';
 import { LEVELS } from '../ExercisePanel/ExercisePanel.js';
 
 /** Where the panel was (the class and student shown), kept while the page is open. */

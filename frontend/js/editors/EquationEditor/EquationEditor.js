@@ -24,19 +24,19 @@
  */
 import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRename.js';
 import { namesUsedBy } from '../../core/ExerciseGrader.js';
-import Session from '../../workbooks/WorkbookSession.js';
+import Session from '../../../core/js/workbooks/WorkbookSession.js';
 import ProofDocument, { ASSUMPTIONS, FORMS } from './ProofDocument.js';
 import { RULES, ruleById } from '../../core/RuleBook.js';
 import { applyEquation, equationsOf, equationKey, SUB, stepName } from './ProofLogic.js';
-import DocumentStore from '../DocumentStore.js';
-import { toast } from '../../ui/Toast.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
+import { toast } from '../../../core/js/ui/Toast.js';
 import DiagramEditor from '../DiagramEditor/DiagramEditor.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import { drawSigma } from '../DiagramEditor/DiagramCanvas.js';
 import { derivedDiagram } from '../CircuitEditor/CircuitDiagramLink.js';
 import { orient } from '../../core/FlowDirection.js';
 import { rulesFor, applyRewrite, setProofLookup } from '../DiagramEditor/Rewrites.js';
-import { exportButton } from '../../export/ExportHub.js';
+import { exportButton } from '../../../core/js/export/ExportHub.js';
 import { proofSource } from '../../export/Sources.js';
 
 const THUMB_W = 112, THUMB_H = 78;

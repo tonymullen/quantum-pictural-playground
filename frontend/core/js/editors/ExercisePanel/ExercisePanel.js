@@ -31,13 +31,13 @@
  */
 import Session from '../../workbooks/WorkbookSession.js';
 import DocumentStore from '../DocumentStore.js';
-import Activity from '../../core/Activity.js';
-import { renderMiniMarkup } from '../../core/MiniMarkup.js';
-import { gradeExercise, patternsInLayout, codesInLayout } from '../../core/ExerciseGrader.js';
-import Account from '../../core/Account.js';
-import MyProgress from '../../core/MyProgress.js';
-import ExerciseAuthor, { confirmClick } from './ExerciseAuthor.js';
-import { newDraft, draftFrom, applyGoals } from '../../core/ExerciseAuthoring.js';
+import Activity from '../../lib/Activity.js';
+import { renderMiniMarkup } from '../../lib/MiniMarkup.js';
+import { gradeExercise, patternsInLayout, codesInLayout } from '../../../../js/core/ExerciseGrader.js';
+import Account from '../../lib/Account.js';
+import MyProgress from '../../lib/MyProgress.js';
+import ExerciseAuthor, { confirmClick } from '../../../../js/editors/ExercisePanel/ExerciseAuthor.js';
+import { newDraft, draftFrom, applyGoals } from '../../../../js/core/ExerciseAuthoring.js';
 
 export const LEVELS = { 1: '★ Warm-up', 2: '★★ Practice', 3: '★★★ Challenge' };
 

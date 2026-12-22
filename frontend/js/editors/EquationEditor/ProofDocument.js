@@ -38,7 +38,7 @@
  * step diagram changes. Structural edits are undoable; edits inside a step
  * diagram use that diagram's own undo.
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import { checkStep } from '../../core/ProofCheck.js';
 import { phaseWith, assignments } from '../../core/OutcomePhases.js';

@@ -20,7 +20,7 @@
  * The controls are rebuilt only when the sum's shape changes (terms, mode,
  * symbols), so a slider keeps its drag while the results follow it.
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import SumDocument, { kindsText } from './SumDocument.js';
 import { densityOf } from '../../core/DensityMatrix.js';
 import { rank } from '../../core/LinAlg.js';

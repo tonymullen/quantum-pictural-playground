@@ -27,7 +27,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 import { DocumentStore } from './demo-kit.mjs';
-import { captureWorkbook, openWorkbookDocuments } from '../js/workbooks/Workbook.js';
+import { captureWorkbook, openWorkbookDocuments } from '../core/js/workbooks/Workbook.js';
 import { DEMOS as SOFTWARE } from './demos/software.mjs';
 import { withQuestions } from './textbook/questions.mjs';
 import { gradeExercise, namesUsedBy, patternsInLayout, codesInLayout } from '../js/core/ExerciseGrader.js';

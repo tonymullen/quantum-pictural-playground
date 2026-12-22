@@ -24,11 +24,11 @@
  * itself: it is a workbook like any other until it is assigned.
  */
 import DocumentStore from '../editors/DocumentStore.js';
-import CircuitDocument from '../editors/CircuitEditor/CircuitDocument.js';
-import Activity from '../core/Activity.js';
+import CircuitDocument from '../../../js/editors/CircuitEditor/CircuitDocument.js';
+import Activity from '../lib/Activity.js';
 import { captureWorkbook, openWorkbookDocuments } from './Workbook.js';
 import { DemoStore, LocalWorkbookStore, RemoteWorkbookStore, AssignmentStore } from './WorkbookStores.js';
-import { renameInChecks } from '../core/ExerciseAuthoring.js';
+import { renameInChecks } from '../../../js/core/ExerciseAuthoring.js';
 
 const Session = {
   /** Where workbooks come from: Demos (read-only) and My Workbooks. */

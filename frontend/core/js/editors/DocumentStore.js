@@ -6,7 +6,7 @@
  * generateDirac(); a proof owns diagram documents (its steps). Editors list
  * the kinds they can show; the Dirac editor links to diagrams and circuits.
  */
-import DiagramDocument from './DiagramEditor/DiagramDocument.js';
+import DiagramDocument from '../../../js/editors/DiagramEditor/DiagramDocument.js';
 
 /** @type {Map<string, object>} */
 const _docs = new Map();

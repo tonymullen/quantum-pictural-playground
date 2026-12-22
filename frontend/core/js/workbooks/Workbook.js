@@ -28,12 +28,12 @@
  * document a panel shows).
  */
 import DocumentStore from '../editors/DocumentStore.js';
-import DiagramDocument from '../editors/DiagramEditor/DiagramDocument.js';
-import CircuitDocument from '../editors/CircuitEditor/CircuitDocument.js';
-import ProofDocument from '../editors/EquationEditor/ProofDocument.js';
-import SumDocument from '../editors/SumEditor/SumDocument.js';
-import { derivedDiagram } from '../editors/CircuitEditor/CircuitDiagramLink.js';
-import { follow as followDiagram } from '../editors/CircuitEditor/DiagramCircuitLink.js';
+import DiagramDocument from '../../../js/editors/DiagramEditor/DiagramDocument.js';
+import CircuitDocument from '../../../js/editors/CircuitEditor/CircuitDocument.js';
+import ProofDocument from '../../../js/editors/EquationEditor/ProofDocument.js';
+import SumDocument from '../../../js/editors/SumEditor/SumDocument.js';
+import { derivedDiagram } from '../../../js/editors/CircuitEditor/CircuitDiagramLink.js';
+import { follow as followDiagram } from '../../../js/editors/CircuitEditor/DiagramCircuitLink.js';
 
 export const FORMAT = 'qpp-workbook';
 export const VERSION = 1;

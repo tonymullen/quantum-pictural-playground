@@ -13,7 +13,7 @@
  *   { result, check }               DiagramToCircuit's reading and checkReading's verdict
  * circuit.columnNodes[t]: the diagram nodes step t comes from (hover-linking).
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import CircuitDocument from './CircuitDocument.js';
 import { diagramToCircuit, checkReading, READINGS } from '../../core/DiagramToCircuit.js';
 

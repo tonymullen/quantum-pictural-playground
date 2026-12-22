@@ -14,7 +14,7 @@
  * otherwise the file is downloaded.
  */
 import { currentExport, onExport, offExport } from '../../export/ExportHub.js';
-import { THEMES } from '../../export/Sources.js';
+import { THEMES } from '../../../../js/export/Sources.js';
 import TikzContext from '../../export/TikzContext.js';
 import { saveBlob, canChooseLocation } from '../../export/Save.js';
 import { jpegToPdf } from '../../export/Pdf.js';
