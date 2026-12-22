@@ -4942,7 +4942,23 @@ log('\n=== M1w0: the Q-sphere and the colors (Amplitude Viewer, Numbers Editor) 
   const list = ampListSource({ n: 3, amps, mixed: false }, 'GHZ', null);
   assert(list.size({ wheel: 'yes' }).w > list.size({ wheel: 'no' }).w && list.size({ wheel: 'yes' }).h >= 120, '…the list’s export grows a column for the wheel');
   const stack = stackedSource([{ source: list, caption: 'a' }, { source: ampListSource({ n: 3, amps, mixed: false }, 'b', null), caption: 'b' }], 'two', 'amplist', null);
-  assert(stack.options.length === 1 && stack.size({ wheel: 'no' }).w === 580 && stack.size({ wheel: 'yes' }).w === 700, '…outcomes stacked: one Color wheel option for them all, sized with it');
+  assert(stack.options.length === 1 && stack.size({ wheel: 'yes' }).w === stack.size({ wheel: 'no' }).w + 120, '…outcomes stacked: one Color wheel option for them all, sized with it');
+  // the list's columns fit what is in them: a long amplitude does not run into its label
+  {
+    const z = (a, b) => [a, b], r8 = 1 / (4 * Math.SQRT2);
+    const long = ampListSource({ n: 3, amps: [z(r8, r8), z(-r8, r8), z(0.5, 0), z(0, 0.5), z(r8, -r8), z(-r8, -r8), z(0.25, 0.25), z(0, 0)], mixed: false }, 'long', null);
+    const texts = [];
+    const rec = new Proxy({ textAlign: 'left', font: '' }, { get: (t, k) => (k === 'fillText' ? (txt, x, y) => texts.push({ txt: String(txt), x, y, align: t.textAlign, font: t.font }) : k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
+    long.draw(rec, THEMES.white, { wheel: 'no' });
+    const rowsAt = new Map();
+    for (const t of texts.filter(t => /14px monospace/.test(t.font))) { if (!rowsAt.has(t.y)) rowsAt.set(t.y, []); rowsAt.get(t.y).push(t); }
+    let clash = 0;
+    for (const row of rowsAt.values()) {
+      const [lab, amp] = row;           // label, then amplitude, both right-aligned
+      if (amp && amp.x - [...amp.txt].length * 8.5 < lab.x + 6) clash++;
+    }
+    assert(rowsAt.size === 8 && clash === 0 && long.size({ wheel: 'no' }).w > 580, `the list export: every amplitude clear of its label, even 1/(4√2) + i/(4√2) (${long.size({ wheel: 'no' }).w} px wide)`);
+  }
   const mixedSrc = qsphereSource({ n: 1, amps: [[Math.SQRT1_2, 0], [Math.SQRT1_2, 0]], mixed: true }, { az: 0, el: 0 }, 'mixed', null);
   const t2 = new TikzContext(); mixedSrc.draw(t2, THEMES.white);
   assert(new RegExp(MIXED_GREY.slice(1), 'i').test(t2.toTikz({ width: '\\columnwidth', naturalWidth: 440 })) && !mixedSrc.options.length, '…a mixed state’s dots are gray: no phases, and no color wheel to offer');
