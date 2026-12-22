@@ -27,6 +27,7 @@ import CircuitDocument from '../CircuitEditor/CircuitDocument.js';
 import { circuitTensor } from '../../core/CircuitGates.js';
 import { matrixOf } from '../../core/ExactSynthesis.js';
 import * as A from '../../core/ApproxSynthesis.js';
+import { sphereCanvas, drawFrame, BLOCH_AXES, HOME_VIEW } from '../../ui/SphereView.js';
 
 const SEARCH_T = 16;                 // the best words are searched up to this T-count (about 5 million words)
 const CLOUD_MAX = 10;                // the cloud goes up to this T-count (about 74 000 words)
@@ -89,7 +90,7 @@ export default class ApproxView {
     this.net = [6, 8, 10].includes(st.net) ? st.net : 8;
     this.depth = Number.isInteger(st.depth) ? Math.max(0, Math.min(4, st.depth)) : 3;
     this.level = Number.isInteger(st.level) ? st.level : 1;
-    this.view = { az: 25 * Math.PI / 180, el: 18 * Math.PI / 180 };
+    this.view = { ...HOME_VIEW };
 
     this._onStore = () => this._refreshSelect();
     DocumentStore.onListChange(this._onStore);
@@ -268,58 +269,14 @@ export default class ApproxView {
   }
 
   /**
-   * An orthographic Bloch sphere, turned by dragging (double-click: back to the usual view). draw(ctx, P, R)
-   * paints on it; P(p) → { px, py, d } (d > 0: the front).
+   * A Bloch sphere you turn by dragging (SphereView.js; double-click: back to the usual view), labeled by the states
+   * at its axes, or, for the ball of turns, by the axes X, Y, Z. paint(ctx, P, R) draws on it.
    */
   _sphere(host, paint, { ball = false, size = 300 } = {}) {
-    const S = size, dpr = window.devicePixelRatio || 1, R = S * 0.38, cx = S / 2, cy = S / 2;
-    const cv = el('canvas', 'approx-canvas');
-    cv.width = S * dpr; cv.height = S * dpr; cv.style.width = S + 'px'; cv.style.height = S + 'px';
-    cv.title = 'Drag to turn the sphere · double-click for the usual view';
-    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-    const view = this.view;
-    const draw = () => {
-      const { az, el: e } = view;
-      const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(e), se = Math.sin(e);
-      const u = [-sa, ca, 0], v = [-se * ca, -se * sa, ce], w = [ce * ca, ce * sa, se];
-      const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-      const P = p => ({ px: cx + R * dot(p, u), py: cy - R * dot(p, v), d: dot(p, w) });
-      ctx.clearRect(0, 0, S, S);
-      ctx.strokeStyle = '#6a6a6a'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-      for (const front of [false, true]) {                // the equator
-        ctx.strokeStyle = front ? '#5a5a5a' : '#3a3a3a'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath();
-        let pen = false;
-        for (let k = 0; k <= 96; k++) {
-          const t = 2 * Math.PI * k / 96, p = P([Math.cos(t), Math.sin(t), 0]);
-          if ((p.d >= 0) !== front) { pen = false; continue; }
-          pen ? ctx.lineTo(p.px, p.py) : ctx.moveTo(p.px, p.py); pen = true;
-        }
-        ctx.stroke(); ctx.setLineDash([]);
-      }
-      const labels = ball ? [[[0, 0, 1], 'Z'], [[1, 0, 0], 'X'], [[0, 1, 0], 'Y']] : [[[0, 0, 1], '|0⟩'], [[0, 0, -1], '|1⟩'], [[1, 0, 0], '|+⟩'], [[0, 1, 0], '|+i⟩']];
-      for (const [a, label] of labels) {
-        const p = P(a), o = P([0, 0, 0]);
-        ctx.strokeStyle = p.d < 0 ? '#353535' : '#4a4a4a'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(o.px, o.py); ctx.lineTo(p.px, p.py); ctx.stroke();
-        const t = P(a.map(c => c * 1.16));
-        ctx.fillStyle = p.d < 0 ? '#6e6e6e' : '#a8a8a8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(label, t.px, t.py);
-      }
-      paint(ctx, P, R);
-    };
-    draw();
-    let drag = null;
-    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: view.az, el: view.el }; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', e => {
-      if (!drag) return;
-      view.az = drag.az - (e.clientX - drag.x) * 0.012;
-      view.el = Math.max(-1.45, Math.min(1.45, drag.el + (e.clientY - drag.y) * 0.012));
-      draw();
-    });
-    const end = () => { drag = null; };
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-    cv.addEventListener('dblclick', () => { view.az = 25 * Math.PI / 180; view.el = 18 * Math.PI / 180; draw(); });
-    host.appendChild(cv);
+    const axes = ball ? [{ v: [0, 0, 1], label: 'Z' }, { v: [1, 0, 0], label: 'X' }, { v: [0, 1, 0], label: 'Y' }] : BLOCH_AXES;
+    const s = sphereCanvas({ size, view: this.view, title: 'Drag to turn the sphere · double-click for the usual view',
+      paint: (ctx, P, geom) => { drawFrame(ctx, P, geom, { axes }); paint(ctx, P, geom.R); } });
+    host.appendChild(s.canvas);
   }
 
   /* ---------------- ε against T-count ---------------- */
