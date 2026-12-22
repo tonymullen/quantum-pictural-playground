@@ -288,6 +288,7 @@ const RAW = [
   ['numbers', 'numbers-eigenvalues', 'Eigenvalues / singular values', ''],
   ['numbers', 'numbers-schmidt', 'Schmidt coefficients', 'Entanglement across each cut'],
   ['numbers', 'numbers-bloch', 'Bloch ball', '3D, turnable; color and circle by |r|'],
+  ['numbers', 'numbers-bloch-each', 'Each qubit on its own', 'A Bloch ball per qubit of a state of several: its reduced state, inside the ball when entangled; the balls turn together'],
   ['numbers', 'numbers-tensor', 'As a tensor', 'The numbers as an array, one axis per leg (each of length 2), or flattened to the vector/matrix; each leg in its color, and hovering an entry shows its index on each leg of the diagram (PQS ch. 2)'],
   ['numbers', 'numbers-process', 'Process: doubled matrix, causality', 'A quantum process’s doubled matrix and causal / not causal badge'],
   ['boolean', 'boolean-view', 'Boolean View', 'A classical circuit (X with controls, swaps, diagonal phases) as PQS reads it'],
@@ -335,12 +336,13 @@ const RAW = [
   // ---- Amplitude Viewer ----
   ['amp', 'amp-circles', 'Circle notation', 'Area = probability, line and hue = phase'],
   ['amp', 'amp-list', 'Amplitude list', 'Amplitude, probability and phase per basis state'],
+  ['amp', 'amp-qsphere', 'Q-sphere', 'A dot per basis state, height by its number of 1s (as in Qiskit), facing the qubits that are 1: area = probability, hue = phase, with a color wheel; turnable, up to 7 qubits'],
   ['amp', 'amp-mixed', 'Mixed states as probabilities', 'A mixed state shows gray probability circles'],
   ['amp', 'amp-wires', 'Partial states (wire chips)', 'Show or hide wires; the state of a part'],
   ['amp', 'amp-entangled-note', 'Entanglement note', 'A part entangled with hidden wires is gray, naming them'],
   ['amp', 'amp-split-outcome', 'Split by outcome', 'One panel per outcome of the measured wires'],
   ['amp', 'amp-follows-bookmark', 'Amplitudes at a bookmark', 'Follows π_n or the selected wires'],
-  ['amp', 'amp-export', 'Export amplitudes', 'Circles, list or stacked outcomes'],
+  ['amp', 'amp-export', 'Export amplitudes', 'Circles, list, Q-sphere or stacked outcomes'],
 
   // ---- Mix & Superpose Editor ----
   ['mix', 'mix-editor', 'Mix & Superpose Editor', 'Combine circuits or diagrams of the same type, with weights'],

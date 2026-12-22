@@ -60,7 +60,9 @@ import { niceReal, niceComplex, niceMatrix, nicePhase, phaseDegrees } from '../j
 import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
 import { foldRegion, unfoldBox, unfoldAll, isFolded } from '../js/editors/DiagramEditor/Fold.js';
 import TikzContext, { textToLatex } from '../js/export/TikzContext.js';
-import { diagramSource, matrixSource, quantikz, niceToLatex, THEMES } from '../js/export/Sources.js';
+import { diagramSource, matrixSource, quantikz, niceToLatex, THEMES, qsphereSource, ampListSource, stackedSource } from '../js/export/Sources.js';
+import { qsphereLayout } from '../js/core/QSphere.js';
+import { phaseColour as phaseColourOf, blochColour as blochColourOf, MIXED_GREY } from '../js/core/PhaseColour.js';
 import { jpegToPdf } from '../js/export/Pdf.js';
 import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../js/workbooks/ShareLink.js';
 import SumDocument, { liftPure, reverseWires, weightValue, weightSymbols, weightLatex } from '../js/editors/SumEditor/SumDocument.js';
@@ -76,7 +78,7 @@ import * as MF from '../js/core/MatrixFunctions.js';
 import { palette as currentPalette, setPalette, textOn } from '../js/core/Palette.js';
 import { encoderDiagram } from '../js/editors/CodeEditor/CodeEditor.js';
 import { diagramToCircuit, checkReading, chanceText } from '../js/core/DiagramToCircuit.js';
-import { boxName, gateText } from '../js/core/CircuitGates.js';
+import { boxName, gateText, reducedQubit } from '../js/core/CircuitGates.js';
 import { circuitFromDiagram, setReading, copyReading } from '../js/editors/CircuitEditor/DiagramCircuitLink.js';
 import { readingText } from '../js/editors/CircuitEditor/CircuitEditor.js';
 
@@ -4822,6 +4824,57 @@ log('\n=== M1v: Part II Chapter 11 — its exercises solved, and sameAs in the g
     assert(!g({ doc: 'B', sameAs: 'A' }).ok && g({ doc: 'B', sameAs: 'A', upToPhase: true }).ok, 'sameAs: S and ω·S are the same map only up to a phase');
     assert(/no diagram called “C”/.test(g({ doc: 'B', sameAs: 'C' }).detail), 'sameAs: a missing target is reported');
   }
+}
+
+log('\n=== M1w0: the Q-sphere and the colors (Amplitude Viewer, Numbers Editor) ===');
+{
+  const labels3 = ['|000⟩', '|001⟩', '|010⟩', '|011⟩', '|100⟩', '|101⟩', '|110⟩', '|111⟩'];
+  const L = qsphereLayout(labels3);
+  const near = (p, q) => p.every((v, i) => Math.abs(v - q[i]) < 1e-12);
+  assert(near(L[0].p, [0, 0, 1]) && near(L[7].p, [0, 0, -1]) && L.every(e => Math.abs(Math.hypot(...e.p) - 1) < 1e-12),
+    'Q-sphere, 3 qubits: |000⟩ at the north pole, |111⟩ at the south, every state on the sphere');
+  const heights = w => [...new Set(L.filter(e => e.weight === w).map(e => e.p[2].toFixed(9)))];
+  assert(heights(1).length === 1 && heights(2).length === 1 && Math.abs(+heights(1)[0] - Math.cos(Math.PI / 3)) < 1e-9 && L.filter(e => e.weight === 1).length === 3,
+    '…the three states with one 1 on one circle at polar angle π/3, and those with two 1s on the next');
+  const flat = new Set(L.filter(e => e.weight === 1).map(e => e.p.map(v => v.toFixed(6)).join()));
+  assert(flat.size === 3, '…spread around their circle, no two in the same place');
+  const lon = e => Math.round(((Math.atan2(e.p[1], e.p[0]) * 180 / Math.PI) + 360) % 360);
+  assert(lon(L[4]) === 0 && lon(L[2]) === 120 && lon(L[1]) === 240 && lon(L[6]) === 60 && lon(L[3]) === 180 && lon(L[5]) === 300,
+    '…longitude: |100⟩, |010⟩, |001⟩ face q0, q1, q2 (0°, 120°, 240°); |110⟩ is between q0 and q1, and each state faces away from its complement');
+  // states one bit flip apart are closer than with the circles in index order
+  const ang = (p, q) => Math.acos(Math.max(-1, Math.min(1, p[0] * q[0] + p[1] * q[1] + p[2] * q[2])));
+  const meanFlip = (LL, n) => { let t = 0, c = 0; for (let i = 0; i < LL.length; i++) for (let k = 0; k < n; k++) { const j = i ^ (1 << k); if (j > i) { t += ang(LL[i].p, LL[j].p); c++; } } return t / c; };
+  const L5 = qsphereLayout(Array.from({ length: 32 }, (_, i) => `|${i.toString(2).padStart(5, '0')}⟩`));
+  let minSep = 9; for (let i = 0; i < 32; i++) for (let j = i + 1; j < 32; j++) minSep = Math.min(minSep, ang(L5[i].p, L5[j].p));
+  assert(meanFlip(L5, 5) * 180 / Math.PI < 60 && minSep > 0.5, `5 qubits: one-flip neighbors ${(meanFlip(L5, 5) * 180 / Math.PI).toFixed(1)}° apart on average (71° in index order), no two dots closer than ${(minSep * 180 / Math.PI).toFixed(0)}°`);
+  // the colors mean the same everywhere: phase 0 red, π/2 green, π cyan (hue = the phase in degrees)
+  assert(phaseColourOf([1, 0]) === 'hsl(0, 80%, 55%)' && phaseColourOf([0, 1]) === 'hsl(90, 80%, 55%)' && phaseColourOf([-1, 0], 50) === 'hsl(180, 80%, 50%)',
+    'phase colors: 0 → hue 0 (red), π/2 → 90 (green), π → 180 (cyan); exports a little darker');
+  assert(blochColourOf(0).startsWith('hsl(0,') && blochColourOf(1).startsWith('hsl(120,'), 'Bloch vectors by length: red 0, green 1');
+  // the Q-sphere exports, as TikZ too, in the phases' colors
+  const amps = [[Math.SQRT1_2, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, Math.SQRT1_2]];
+  const src = qsphereSource({ n: 3, amps, mixed: false }, { az: 0.4, el: 0.3 }, 'GHZ', null);
+  const t = new TikzContext(); src.draw(t, THEMES.white);
+  const tikz = t.toTikz({ width: '\\columnwidth', naturalWidth: src.size().w });
+  const colours = new Set((tikz.match(/\\definecolor\{qpp\d+\}\{HTML\}\{([0-9A-F]{6})\}/g) || []).map(x => x.slice(-7, -1)));
+  assert(/\\begin\{tikzpicture\}/.test(tikz) && /\\fill\[qpp\d+\]/.test(tikz) && /000/.test(tikz) && colours.size >= 3,
+    'the Q-sphere of |000⟩ + i|111⟩ exports as TikZ: filled dots and labels');
+  // the color wheel: an export option, on unless asked not to, as TikZ too; a list makes room for it
+  const count = src2 => { const t3 = new TikzContext(); src2.draw(t3, THEMES.white, {}); const x = t3.toTikz({ width: '\\columnwidth', naturalWidth: 440 }); return { fills: (x.match(/\\fill\[/g) || []).length, tikz: x }; };
+  const noWheel = (() => { const t4 = new TikzContext(); src.draw(t4, THEMES.white, { wheel: 'no' }); return (t4.toTikz({ width: '\\columnwidth', naturalWidth: 440 }).match(/\\fill\[/g) || []).length; })();
+  const withWheel = count(src);
+  assert(src.options.some(o => o.key === 'wheel' && o.value === 'yes') && withWheel.fills >= noWheel + 48 && /−i|\$-i\$|-i/.test(withWheel.tikz),
+    `the Q-sphere's export has a Color wheel option, on by default: ${withWheel.fills - noWheel} more filled shapes with it, and 1, i, −1, −i marked`);
+  const list = ampListSource({ n: 3, amps, mixed: false }, 'GHZ', null);
+  assert(list.size({ wheel: 'yes' }).w > list.size({ wheel: 'no' }).w && list.size({ wheel: 'yes' }).h >= 120, '…the list’s export grows a column for the wheel');
+  const stack = stackedSource([{ source: list, caption: 'a' }, { source: ampListSource({ n: 3, amps, mixed: false }, 'b', null), caption: 'b' }], 'two', 'amplist', null);
+  assert(stack.options.length === 1 && stack.size({ wheel: 'no' }).w === 580 && stack.size({ wheel: 'yes' }).w === 700, '…outcomes stacked: one Color wheel option for them all, sized with it');
+  const mixedSrc = qsphereSource({ n: 1, amps: [[Math.SQRT1_2, 0], [Math.SQRT1_2, 0]], mixed: true }, { az: 0, el: 0 }, 'mixed', null);
+  const t2 = new TikzContext(); mixedSrc.draw(t2, THEMES.white);
+  assert(new RegExp(MIXED_GREY.slice(1), 'i').test(t2.toTikz({ width: '\\columnwidth', naturalWidth: 440 })) && !mixedSrc.options.length, '…a mixed state’s dots are gray: no phases, and no color wheel to offer');
+  // each qubit on its own: a Bell pair's qubits are at the center of their balls
+  const bell = Tensor.fromRows([[[0.5, 0], [0, 0], [0, 0], [0.5, 0]], [[0, 0], [0, 0], [0, 0], [0, 0]], [[0, 0], [0, 0], [0, 0], [0, 0]], [[0.5, 0], [0, 0], [0, 0], [0.5, 0]]]);
+  assert([0, 1].every(q => reducedQubit(bell, 2, q).bloch.every(v => Math.abs(v) < 1e-12)), 'a Bell pair: each qubit’s reduced Bloch vector is 0, the center of its ball');
 }
 
 log('\n=== M1w: Code Editor — stabilizer codes, decoding, transversal gates and encoders (PQS ch. 12) ===');

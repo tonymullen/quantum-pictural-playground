@@ -35,8 +35,13 @@ import { legsOf, tensorArrayEl, MAX_LEGS } from './TensorArray.js';
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
 import { matrixKinds, rank, singularValues, schmidtCoefficients, hermitianEigenvalues } from '../../core/LinAlg.js';
 import { exportButton } from '../../export/ExportHub.js';
+import { blochColour } from '../../core/PhaseColour.js';
+import { reducedQubit } from '../../core/CircuitGates.js';
+import { sphereCanvas, drawFrame, drawBlochVector, BLOCH_AXES, HOME_VIEW } from '../../ui/SphereView.js';
 import { matrixSource } from '../../export/Sources.js';
 
+
+const MAX_BALLS = 8;              // a Bloch ball per qubit, up to this many qubits
 /** What the reader does to an entry: hover with a mouse, tap with a finger. */
 const POINT = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'tap' : 'hover';
 const MAX_DIM = 64;           // matrices up to 64 × 64 (6 qubits) are drawn
@@ -336,6 +341,7 @@ export default class NumbersView {
     this._tensor(T, ir);
     this._properties(T, nIn, nOut);
     if (nIn === 0) {
+      if (nOut >= 2) this._blochEach(Tensor.mul(T, Tensor.dagger(T)), nOut, this._wireNames(nOut));
       if (nOut === 1) {
         const a = T.get(0, 0), b = T.get(1, 0);
         const rho = Tensor.mul(T, Tensor.dagger(T));
@@ -428,8 +434,9 @@ export default class NumbersView {
       this._section('Classical outcomes', 'the probability of each value of the classical wires');
       this._bars([...probs].sort().map(([k, p]) => ({ label: k, p })));
     }
+    if (n >= 2 && kinds.out.every(k => k === 'q')) this._blochEach(rho, n, this._wireNames(n));
     if (n === 1 && kinds.out[0] === 'q') {
-      this._section('Bloch sphere', 'a mixed state is inside the sphere; its length is its purity');
+      this._section('Bloch sphere', 'a mixed state is inside the sphere: the shorter the vector, the more mixed');
       this._bloch(blochOf(rho), `purity tr ρ² = ${round(purity)}`);
     }
   }
@@ -538,6 +545,14 @@ export default class NumbersView {
   }
   _badge(text) { const b = document.createElement('div'); b.className = 'numbers-badge'; b.textContent = text; this.bodyEl.appendChild(b); }
   _big(text) { const b = document.createElement('div'); b.className = 'numbers-big'; b.textContent = text; this.bodyEl.appendChild(b); }
+  /** The wires' names, as the Amplitude Viewer gives them: the subject's own, else q0 … (a circuit, in ⊗ order) or out0 …. */
+  _wireNames(n) {
+    const subj = this._subj, doc = this.doc;
+    if (subj && subj.wireNames && subj.wireNames.length === n) return subj.wireNames;
+    const circuit = doc && doc.kind === 'circuit';
+    return Array.from({ length: n }, (_, k) => (circuit ? `q${doc.tensorOrder === 'little-endian' ? n - 1 - k : k}` : `out${k}`));
+  }
+
   _section(title, sub) {
     const s = document.createElement('div'); s.className = 'numbers-section';
     const t = document.createElement('span'); t.textContent = title;
@@ -709,120 +724,76 @@ export default class NumbersView {
     this.bodyEl.appendChild(box);
   }
 
-  /** A Bloch sphere with the state's vector (x, y, z). */
   /**
-   * The Bloch ball, in a true (orthographic) projection you can turn by
-   * dragging (double-click: back to the usual view). The vector is colored
-   * by its length |r| — green 1 (pure), yellow ½, red 0 (maximally mixed) —
-   * and the dashed circle through its tip is the sphere of radius |r|: in an
-   * orthographic view a sphere is always a circle, so the length can be
-   * read off from any angle. A dashed drop line to the equator separates
-   * height from direction; what is behind the center is drawn dimmer, and a
-   * vector pointing away from you has a hollow tip.
+   * The Bloch ball with one qubit's vector (x, y, z) (SphereView.js): colored by its length |r|, green 1 (pure),
+   * yellow ½, red 0 (maximally mixed), with that scale beneath it.
    */
   _bloch({ x, y, z }, caption) {
-    const S = 220, dpr = window.devicePixelRatio || 1, R = 80, cx = S / 2, cy = S / 2 + 4;
-    const cv = document.createElement('canvas');
-    cv.width = S * dpr; cv.height = S * dpr; cv.style.width = S + 'px'; cv.style.height = S + 'px';
-    cv.className = 'numbers-bloch-canvas';
-    cv.title = 'Drag to turn the ball · double-click for the usual view';
-    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-    const r = Math.min(1, Math.hypot(x, y, z));
-    const col = blochColour(r);
-    if (!this._blochView) this._blochView = { ...BLOCH_VIEW };
-    const view = this._blochView;
-
-    const draw = () => {
-      const { az, el } = view;
-      const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
-      // camera: w toward the viewer, u to the right, v up
-      const u = [-sa, ca, 0], v = [-se * ca, -se * sa, ce], w = [ce * ca, ce * sa, se];
-      const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-      const P = p => ({ px: cx + R * dot(p, u), py: cy - R * dot(p, v), d: dot(p, w) });
-      ctx.clearRect(0, 0, S, S);
-      const line = (a, b, style, width = 1, dash = []) => {
-        const A = P(a), B = P(b);
-        ctx.strokeStyle = style; ctx.lineWidth = width; ctx.setLineDash(dash);
-        ctx.beginPath(); ctx.moveTo(A.px, A.py); ctx.lineTo(B.px, B.py); ctx.stroke(); ctx.setLineDash([]);
-      };
-      // the equator, its far half dimmer
-      for (const front of [false, true]) {
-        ctx.strokeStyle = front ? '#6a6a6a' : '#454545'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        let pen = false;
-        for (let k = 0; k <= 96; k++) {
-          const t = 2 * Math.PI * k / 96, p = P([Math.cos(t), Math.sin(t), 0]);
-          if ((p.d >= 0) !== front) { pen = false; continue; }
-          pen ? ctx.lineTo(p.px, p.py) : ctx.moveTo(p.px, p.py); pen = true;
-        }
-        ctx.stroke(); ctx.setLineDash([]);
-      }
-      // axes (both directions), labeled at the + ends and at |1⟩
-      for (const [a, label] of [[[0, 0, 1], '|0⟩'], [[0, 0, -1], '|1⟩'], [[1, 0, 0], '|+⟩'], [[-1, 0, 0], ''], [[0, 1, 0], '|+i⟩'], [[0, -1, 0], '']]) {
-        const back = P(a).d < -1e-9;
-        line([0, 0, 0], a, back ? '#3e3e3e' : '#5a5a5a');
-        if (label) {
-          const t = P(a.map(c => c * 1.2));
-          ctx.fillStyle = back ? '#6e6e6e' : '#a8a8a8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(label, t.px, t.py);
-        }
-      }
-      // the outline: a circle in any orthographic view
-      ctx.strokeStyle = '#7a7a7a'; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-      // the sphere of radius |r| (its outline: a circle of radius |r|·R)
-      if (r > 0.02 && r < 0.995) {
-        ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
-        ctx.beginPath(); ctx.arc(cx, cy, R * r, 0, Math.PI * 2); ctx.stroke();
-        ctx.setLineDash([]); ctx.globalAlpha = 1;
-      }
-      // drop line: tip → its shadow on the equator plane → center
-      const tip = [x, y, z], foot = [x, y, 0];
-      if (Math.abs(z) > 0.02 && Math.hypot(x, y) > 0.02) {
-        line(tip, foot, '#8a8a8a', 1, [2, 2]);
-        line([0, 0, 0], foot, '#6a6a6a', 1, [2, 2]);
-        const F = P(foot); ctx.fillStyle = '#8a8a8a'; ctx.beginPath(); ctx.arc(F.px, F.py, 2, 0, Math.PI * 2); ctx.fill();
-      }
-      // the vector
-      const T = P(tip), O = P([0, 0, 0]), away = T.d < -1e-6;
-      ctx.globalAlpha = away ? 0.75 : 1;
-      ctx.strokeStyle = col; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(O.px, O.py); ctx.lineTo(T.px, T.py); ctx.stroke();
-      ctx.beginPath(); ctx.arc(T.px, T.py, 4.5, 0, Math.PI * 2);
-      if (away) { ctx.fillStyle = '#1e1e1e'; ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); }
-      else { ctx.fillStyle = col; ctx.fill(); }
-      ctx.globalAlpha = 1;
-      if (r <= 0.02) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill(); }
-    };
-    draw();
-
-    // drag to turn
-    let drag = null;
-    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: view.az, el: view.el }; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', e => {
-      if (!drag) return;
-      view.az = drag.az - (e.clientX - drag.x) * 0.012;
-      view.el = Math.max(-1.45, Math.min(1.45, drag.el + (e.clientY - drag.y) * 0.012));
-      draw();
-    });
-    const end = () => { drag = null; };
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-    cv.addEventListener('dblclick', () => { Object.assign(view, BLOCH_VIEW); draw(); });
-
+    const r = Math.min(1, Math.hypot(x, y, z)), col = blochColour(r);
+    const ball = this._ball({ x, y, z }, 220, false);
     const wrap = document.createElement('div'); wrap.className = 'numbers-bloch';
     const cap = document.createElement('div'); cap.className = 'numbers-dim';
     const len = document.createElement('b'); len.style.color = col; len.textContent = `|r| = ${round(r)}`;
     cap.append(`r = (${round(x)}, ${round(y)}, ${round(z)}), `, len, caption ? ' · ' + caption : '');
-    // the length scale: red (maximally mixed) → yellow → green (pure)
+    wrap.append(ball, cap, this._blochScale(r));
+    this.bodyEl.appendChild(wrap);
+  }
+
+  /** A Bloch ball (a canvas) turned with every other ball of this panel. */
+  _ball(vec, size, small) {
+    if (!this._blochView) this._blochView = { ...HOME_VIEW };
+    if (!this._balls) this._balls = [];
+    // (the balls of a redraw are not in the page yet when they are made: the ones of earlier redraws are dropped
+    // when the view turns, not here, or each new ball would drop the ones made just before it)
+    const s = sphereCanvas({ size, view: this._blochView,
+      onTurn: () => { this._balls = this._balls.filter(b => b.canvas.isConnected); this._balls.forEach(b => b.draw()); },
+      title: 'Drag to turn the ball (every ball here turns with it) · double-click for the usual view',
+      paint: (ctx, P, geom) => { drawFrame(ctx, P, geom, { axes: BLOCH_AXES }); drawBlochVector(ctx, P, geom, vec, { small }); } });
+    if (this._balls.length > 64) this._balls = this._balls.filter(b => b.canvas.isConnected);
+    this._balls.push(s);
+    return s.canvas;
+  }
+
+  /** The length scale, red (maximally mixed) → yellow → green (pure), with r marked (none: no mark). */
+  _blochScale(r) {
     const scale = document.createElement('div'); scale.className = 'numbers-bloch-scale';
     const bar = document.createElement('span'); bar.className = 'numbers-bloch-bar';
-    const mark = document.createElement('i'); mark.style.left = `${r * 100}%`; bar.appendChild(mark);
+    if (r !== null) { const mark = document.createElement('i'); mark.style.left = `${r * 100}%`; bar.appendChild(mark); }
     const l0 = document.createElement('span'); l0.textContent = '0 maximally mixed';
     const l1 = document.createElement('span'); l1.textContent = '1 pure';
     scale.append(l0, bar, l1);
     scale.title = 'The length of the Bloch vector: 1 on the surface (a pure state), less inside (mixed), 0 at the center (I/2)';
-    wrap.append(cv, cap, scale);
-    this.bodyEl.appendChild(wrap);
+    return scale;
+  }
+
+  /**
+   * Each qubit on its own: for a state of several qubits, every qubit's reduced state ρ_q = Tr_others ρ as a Bloch
+   * ball. A qubit entangled with the others has a vector shorter than 1 (for a Bell pair, both are at the center):
+   * the balls show how much of each qubit's state is its own. They turn together.
+   */
+  _blochEach(rho, n, names) {
+    if (n < 2 || n > MAX_BALLS) return;
+    const tr = Tensor.trace(rho)[0] || 1;
+    this._section('Each qubit on its own', 'its reduced state, the others traced out: inside the ball when it is entangled with them (or the state is mixed)');
+    const row = document.createElement('div'); row.className = 'numbers-balls';
+    for (let q = 0; q < n; q++) {
+      const { bloch } = reducedQubit(rho, n, q);
+      const [x, y, z] = bloch.map(v => v / tr), r = Math.min(1, Math.hypot(x, y, z));
+      const cell = document.createElement('div'); cell.className = 'numbers-ball';
+      const cap = document.createElement('div'); cap.className = 'numbers-dim';
+      const len = document.createElement('b'); len.style.color = blochColour(r); len.textContent = `|r| = ${round(r)}`;
+      cap.append(`${names[q]}: `, len);
+      cap.title = `${names[q]}: r = (${round(x)}, ${round(y)}, ${round(z)}), |r| = ${round(r)}`;
+      cell.append(this._ball({ x, y, z }, 150, true), cap);
+      row.appendChild(cell);
+    }
+    this.bodyEl.appendChild(row);
+    this.bodyEl.appendChild(this._blochScale(null));
+    if (this.doc) {
+      const more = document.createElement('div'); more.className = 'numbers-dim';
+      more.textContent = 'The whole state’s amplitudes on a sphere: the Amplitude Viewer’s Q-sphere.';
+      this.bodyEl.appendChild(more);
+    }
   }
 
   onResize() {}
@@ -877,14 +848,6 @@ const choiLabels = kinds => {
   return bits(kinds.in.length).flatMap(i => bits(kinds.out.length).map(r => `|${[i, r].filter(Boolean).join(' ')}⟩`));
 };
 
-/** The usual view of the Bloch ball: z up, x toward the viewer (a little to the left), y to the right. */
-const BLOCH_VIEW = { az: 25 * Math.PI / 180, el: 18 * Math.PI / 180 };
-
-/** A Bloch vector's color by its length: red 0 → yellow ½ → green 1 (hue 0° → 60° → 120°). */
-export function blochColour(r) {
-  const t = Math.max(0, Math.min(1, r));
-  return `hsl(${Math.round(120 * t)}, 80%, ${Math.round(52 - 6 * Math.abs(t - 0.5))}%)`;
-}
 
 /** Bloch vector of a one-qubit (possibly unnormalized) density matrix. */
 function blochOf(rho) {

@@ -19,6 +19,9 @@ import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
 import { textToLatex } from './TikzContext.js';
 import { palette, textOn } from '../core/Palette.js';
+import { phaseColour as phaseColourOf, drawPhaseWheel } from '../core/PhaseColour.js';
+import { qsphereLayout } from '../core/QSphere.js';
+import { projector, drawQSphere } from '../ui/SphereView.js';
 
 export const THEMES = {
   white: { key: 'white', bg: '#ffffff', ink: LIGHT_INK, text: '#1a1a1a', faint: '#777777', track: '#e6e6e6', rim: '#555555' },
@@ -29,7 +32,7 @@ export const THEMES = {
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 const sub = n => String(n).split('').map(d => SUB[+d]).join('');
 const slug = s => (String(s || 'export').normalize('NFKD').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'export').toLowerCase();
-const phaseColour = z => `hsl(${phaseDegrees(z).toFixed(0)}, 80%, 50%)`;
+const phaseColour = z => phaseColourOf(z, 50);        // a little darker than on screen, for paper (PhaseColour.js)
 
 /* ------------------------------------------------------------------ */
 /* Diagrams                                                            */
@@ -542,6 +545,28 @@ export function circlesSource(state, cols, title, owner) {
   };
 }
 
+/** The Color wheel option of a state's export (only a state with phases has one): shown in a corner, or not. */
+const WHEEL_OPTION = () => ({ key: 'wheel', label: 'Color wheel', value: 'yes',
+  choices: [['yes', 'Shown', 'The phase colors on the complex unit circle, in a corner: a key to the colors'], ['no', 'None', 'No key']] });
+const wheelOn = (state, o) => !state.mixed && (o ? o.wheel : 'yes') !== 'no';
+const WHEEL_R = 34;                       // the exported wheel's radius; with its labels it takes about 110 × 110
+
+/** A state on the Q-sphere, seen from where the panel was turned to: a dot per basis state, area the probability, color the phase. */
+export function qsphereSource(state, view, title, owner) {
+  const S = 440;
+  return {
+    kind: 'qsphere', owner, title: `Q-sphere · ${title}`, filename: slug(`qsphere ${title}`),
+    options: state.mixed ? [] : [WHEEL_OPTION()],
+    size: () => ({ w: S, h: S }),
+    draw: (ctx, theme, o) => {
+      const geom = { S, R: S * 0.36, cx: S / 2, cy: S / 2 + 2 };
+      drawQSphere(ctx, projector({ ...view }, geom), geom, { layout: qsphereLayout(basisLabels(state.n)), amps: state.amps, mixed: state.mixed, theme, light: 50 });
+      if (wheelOn(state, o)) drawPhaseWheel(ctx, S - 56, S - 56, WHEEL_R, { ink: theme.faint, light: 50 });   // the corner the sphere leaves free
+    },
+    latexKinds: ['tikz'],
+  };
+}
+
 /** A state as a list: a row per basis state — amplitude, probability bar (colored by phase), probability, phase. */
 export function ampListSource(state, title, owner) {
   const names = basisLabels(state.n);
@@ -549,8 +574,11 @@ export function ampListSource(state, title, owner) {
   const ROW = 24, HEAD = 22, COLS = { label: 70, amp: 170, bar: 190, barW: 220, p: 480, ph: 560 };
   return {
     kind: 'amplist', owner, title: `Amplitudes · ${title}`, filename: slug(`amplitudes ${title}`),
-    size: () => ({ w: 580, h: HEAD + rows.length * ROW + 6 }),
-    draw: (ctx, theme) => {
+    options: state.mixed ? [] : [WHEEL_OPTION()],
+    // with the wheel: a column for it on the right, and at least its height
+    size: o => (wheelOn(state, o) ? { w: 700, h: Math.max(HEAD + rows.length * ROW + 6, 120) } : { w: 580, h: HEAD + rows.length * ROW + 6 }),
+    draw: (ctx, theme, o) => {
+      if (wheelOn(state, o)) drawPhaseWheel(ctx, 640, 60, WHEEL_R, { ink: theme.faint, light: 50 });
       ctx.font = '11px sans-serif'; ctx.fillStyle = theme.faint; ctx.textBaseline = 'middle';
       ctx.textAlign = 'right'; if (!state.mixed) ctx.fillText('amplitude', COLS.amp, HEAD / 2);
       ctx.textAlign = 'left'; ctx.fillText('probability', COLS.bar, HEAD / 2);
@@ -577,12 +605,14 @@ export function ampListSource(state, title, owner) {
  */
 export function stackedSource(items, title, kind, owner) {
   const CAP = 30;
-  const sizes = items.map(it => it.source.size());
-  const w = Math.max(320, ...sizes.map(z => z.w));
+  // the panels' own options (the color wheel), offered once for them all: the first one with any
+  const options = (items.find(it => (it.source.options || []).length) || { source: {} }).source.options || [];
+  const sizesOf = o => items.map(it => it.source.size(o));
   return {
-    kind, owner, title, filename: slug(title),
-    size: () => ({ w, h: sizes.reduce((a, z) => a + z.h + CAP, 0) }),
+    kind, owner, title, filename: slug(title), options,
+    size: o => { const sizes = sizesOf(o); return { w: Math.max(320, ...sizes.map(z => z.w)), h: sizes.reduce((a, z) => a + z.h + CAP, 0) }; },
     draw: (ctx, theme, opts) => {
+      const sizes = sizesOf(opts);
       let y = 0;
       items.forEach((it, k) => {
         ctx.fillStyle = theme.text; ctx.font = '14px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
