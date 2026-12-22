@@ -25,7 +25,7 @@
  */
 import DocumentStore from '../DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
-import { subjectOf, sumNote } from '../Subject.js';
+import { subjectOf, sumNote, bookmarkName } from '../Subject.js';
 import { densityOf, pureVector, basisLabels, choiOf } from '../../core/DensityMatrix.js';
 import { evaluateDiagram, symbolsNote } from '../../core/ProcessDirac.js';
 import Tensor from '../../core/Tensor.js';
@@ -73,7 +73,27 @@ export default class NumbersView {
       if (this.doc && this.doc.kind === 'circuit') this.doc.showBookmark(null);
       this.render();
     });
-    bar.append(lab, this.selectEl, this.selNoteEl, this.wholeBtn);
+    // A circuit: what to show — the selection (or the shown bookmark), the whole circuit, or any steps a…b (a slice)
+    this.showWrap = document.createElement('span'); this.showWrap.className = 'numbers-show'; this.showWrap.hidden = true;
+    const showLab = document.createElement('span'); showLab.className = 'numbers-dim'; showLab.textContent = 'Show';
+    this.showEl = document.createElement('select'); this.showEl.className = 'editor-type-select';
+    this.showEl.title = 'What to show: the selection in the circuit, the whole circuit, or any of its steps (a slice: their matrix, step by step)';
+    this.showEl.addEventListener('change', () => this._setShow(this.showEl.value));
+    this.stepsWrap = document.createElement('span'); this.stepsWrap.className = 'numbers-steps'; this.stepsWrap.hidden = true;
+    const num = title => { const i = document.createElement('input'); i.type = 'number'; i.min = 1; i.step = 1; i.className = 'numbers-step-input'; i.title = title;
+      i.addEventListener('change', () => this._readSteps()); i.addEventListener('keydown', e => e.stopPropagation()); return i; };
+    this.stepFromEl = num('The first step of the slice'); this.stepToEl = num('The last step of the slice');
+    const dash = document.createElement('span'); dash.className = 'numbers-dim'; dash.textContent = '–';
+    this.stepsWrap.append(this.stepFromEl, dash, this.stepToEl);
+    // hovering the step fields shades those steps in the circuit
+    this.stepsWrap.addEventListener('mouseenter', () => {
+      if (!this.steps || !this.doc) return;
+      const [a, b] = this._clampSteps();
+      Highlight.emit({ circuitId: this.doc.id, columns: Array.from({ length: b - a + 1 }, (_, k) => a + k) }, this._source);
+    });
+    this.stepsWrap.addEventListener('mouseleave', () => Highlight.clear(this._source));
+    this.showWrap.append(showLab, this.showEl, this.stepsWrap);
+    bar.append(lab, this.selectEl, this.showWrap, this.selNoteEl, this.wholeBtn);
     this.el.appendChild(bar);
     this.bodyEl = document.createElement('div');
     this.bodyEl.className = 'numbers-body';
@@ -89,8 +109,11 @@ export default class NumbersView {
       if (!this.doc || e.detail.docId !== this.doc.id) return;
       const nodeIds = e.detail.nodeIds || [], wireIds = e.detail.wireIds || [], cells = e.detail.cells || [];
       const layers = Array.isArray(e.detail.layers) ? e.detail.layers : null, steps = Array.isArray(e.detail.steps) ? e.detail.steps : null;
+      // Showing the whole circuit, and the selection is just what was added (a dropped gate, a paste):
+      // keep showing the whole circuit, with the new selection there to show when asked for
+      const showingWhole = !this.steps && (this.whole || !this.selection) && !(this.doc.kind === 'circuit' && this.doc.shownBookmark !== null);
       this.selection = nodeIds.length || wireIds.length || cells.length || layers || steps ? { nodeIds, wireIds, cells, layers, steps } : null;
-      this.whole = false;                  // a new selection is shown
+      this.whole = !!(e.detail.created && showingWhole && this.selection);   // else a new selection is shown (but chosen steps stay until Show changes)
       this._scheduleRender();
     };
     window.addEventListener('qpp:selection', this._onSelection);
@@ -112,7 +135,7 @@ export default class NumbersView {
   _link(id) {
     if (this.doc) this.doc.offChange(this._onDocChange);
     this.doc = id ? DocumentStore.get(id) : null;
-    this.selection = null; this.whole = false;
+    this.selection = null; this.whole = false; this.steps = null;
     if (this.doc) this.doc.onChange(this._onDocChange);
     this.selectEl.value = this.doc ? this.doc.id : '';
     this.render();
@@ -128,7 +151,60 @@ export default class NumbersView {
    * wires selected, what is on them (their past); otherwise the whole document.
    * @returns {{ ir, what: string, wires?: object }|{ none: string }}
    */
-  _subject() { return subjectOf(this.doc, this.whole ? null : this.selection); }
+  _subject() {
+    if (this.steps && this.doc.kind === 'circuit') return subjectOf(this.doc, { steps: this._clampSteps() });
+    return subjectOf(this.doc, this.whole ? null : this.selection);
+  }
+
+  /** The chosen steps, inside the circuit as it is now (0-based, first ≤ last). */
+  _clampSteps() {
+    const last = Math.max(0, this.doc.columns.length - 1), c = t => Math.max(0, Math.min(last, t));
+    const [a, b] = this.steps.map(c);
+    return a <= b ? [a, b] : [b, a];
+  }
+
+  /** The Show menu (a circuit): 'auto' (the selection, or the shown bookmark), 'whole', or 'steps'. */
+  _setShow(v) {
+    if (v === 'steps') {
+      if (!this.steps) {
+        // start from the selected gates' steps, else every step
+        const sel = this.selection, ts = sel && Array.isArray(sel.steps) ? sel.steps : sel && sel.cells && sel.cells.length ? sel.cells.map(c => c.t) : null;
+        this.steps = ts ? [Math.min(...ts), Math.max(...ts)] : [0, Math.max(0, this.doc.columns.length - 1)];
+      }
+    } else {
+      this.steps = null;
+      this.whole = v === 'whole' && !!this.selection;
+      if (v === 'whole') this.doc.showBookmark(null);
+    }
+    this.render();
+  }
+
+  _readSteps() {
+    const n = this.doc ? this.doc.columns.length : 0;
+    const a = Math.round(+this.stepFromEl.value || 1), b = Math.round(+this.stepToEl.value || n);
+    this.steps = [a - 1, b - 1];
+    this.render();
+  }
+
+  /** The Show menu's options and the step fields, as things are now. */
+  _refreshShow() {
+    const circ = !!this.doc && this.doc.kind === 'circuit' && this.doc.columns.length > 0;
+    this.showWrap.hidden = !circ;
+    this.wholeBtn.hidden = this.wholeBtn.hidden || circ;
+    if (!circ) return;
+    const b = this.doc.shownBookmark, opts = [];
+    if (this.selection) opts.push(['auto', 'Selection']);
+    else if (b !== null && b !== undefined) opts.push(['auto', `At ${bookmarkName(b)}`]);
+    opts.push([this.selection || (b !== null && b !== undefined) ? 'whole' : 'auto', 'Whole circuit'], ['steps', 'Steps']);
+    this.showEl.replaceChildren(...opts.map(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; }));
+    this.showEl.value = this.steps ? 'steps' : this.whole ? 'whole' : 'auto';
+    this.stepsWrap.hidden = !this.steps;
+    if (this.steps) {
+      const n = this.doc.columns.length, [a, c] = this._clampSteps();
+      for (const i of [this.stepFromEl, this.stepToEl]) i.max = n;
+      this.stepFromEl.value = a + 1; this.stepToEl.value = c + 1;
+    }
+  }
 
   /** A note saying which wires the selected gates' matrix acts on. */
   _gatesNote(g) {
@@ -212,10 +288,11 @@ export default class NumbersView {
     this.wholeBtn.hidden = !this.selection && !(this.doc && this.doc.kind === 'circuit' && this.doc.shownBookmark !== null);
     if (this.doc) this.wholeBtn.textContent = this.selection && this.whole ? 'Selection' : this.doc.kind === 'circuit' ? 'Whole circuit' : 'Whole diagram';
     this.wholeBtn.title = this.selection && this.whole ? 'Show the selection again' : 'Show the whole circuit or diagram rather than the selection';
+    this._refreshShow();
     if (!this.doc) { this._note('Link a circuit or diagram to see its numbers'); this.selNoteEl.textContent = ''; return; }
     let subj;
     try { subj = this._subject(); } catch (e) { this._note(`Could not read the diagram: ${e.message}`); return; }
-    if (subj.none) { this.selNoteEl.textContent = ''; this.wholeBtn.hidden = false; this._note(subj.none); return; }
+    if (subj.none) { this.selNoteEl.textContent = ''; this.wholeBtn.hidden = this.doc.kind === 'circuit'; this._note(subj.none); return; }
     this.selNoteEl.textContent = subj.what;
     this._subj = subj;
     const ir = subj.ir;
@@ -385,6 +462,13 @@ export default class NumbersView {
    * writes its index (0 or 1) beside each one.
    */
   _tensor(T, ir) {
+    // a product of steps or layers (Subject.js) has no boundary of its own: its legs are its matrix's shape
+    if (!ir.inputBoundary || !ir.outputBoundary) {
+      const bits = n => Math.round(Math.log2(n));
+      if ((1 << bits(T.rows)) !== T.rows || (1 << bits(T.cols)) !== T.cols) return;
+      const end = k => Array.from({ length: k }, (_, i) => ({ nodeId: null, portIndex: i }));
+      ir = { nodes: new Map(), outputBoundary: end(bits(T.rows)), inputBoundary: end(bits(T.cols)) };
+    }
     const legs = legsOf(ir), N = legs.length, nOut = legs.filter(l => l.dir === 'out').length, nIn = N - nOut;
     // a leg whose wire has a name (an index, as PQS writes them) is called by it
     if (this.doc && this.doc.kind === 'diagram') for (const l of legs) {

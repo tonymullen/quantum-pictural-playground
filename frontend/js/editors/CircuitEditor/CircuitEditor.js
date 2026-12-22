@@ -65,7 +65,7 @@ import DocumentStore from '../DocumentStore.js';
 import { derivedDiagram } from './CircuitDiagramLink.js';
 import { follow as followDiagram, setReading, copyReading } from './DiagramCircuitLink.js';
 import { READINGS, chanceText, scalarText } from '../../core/DiagramToCircuit.js';
-import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, registerHeading, percentText, gateText, BOX_NAME } from '../../core/CircuitGates.js';
+import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, readoutOutcome, registerHeading, percentText, gateText, BOX_NAME } from '../../core/CircuitGates.js';
 import Highlight from '../../core/Highlight.js';
 import { bookmarkName } from '../Subject.js';
 import { exportButton } from '../../export/ExportHub.js';
@@ -388,7 +388,7 @@ export default class CircuitEditor {
   _readoutToggle() {
     const lab = document.createElement('label');
     lab.className = 'diagram-bar-field circuit-readout-toggle';
-    lab.title = 'Readout: at the end of each wire, the probability of measuring 1 there; for a register, the probability of each of its values (with every input set)';
+    lab.title = 'Readout: at the end of each wire, the probability of measuring 1 there (of its effect ⟨0|, ⟨+|, … when its output is one); for a register, the probability of each of its values (with every input set)';
     const box = document.createElement('input'); box.type = 'checkbox'; box.checked = this.showReadout;
     box.addEventListener('change', () => { this.showReadout = box.checked; this.render(); });
     this.readoutBox = box;
@@ -941,9 +941,15 @@ export default class CircuitEditor {
     const c = cols && cols.find(x => x !== undefined && x !== null);
     if (c === undefined || c === null) { this.hlBand.hidden = true; return; }
     const G = this._geom();
-    const cx = c === 'in' ? 38 : c === 'out' ? G.end + 44 : G.colX(c);
-    const w = c === 'in' || c === 'out' ? 66 : G.slotOf(c).w - 6;
+    let cx = c === 'in' ? 38 : c === 'out' ? G.end + 44 : G.colX(c);
+    let w = c === 'in' || c === 'out' ? 66 : G.slotOf(c).w - 6;
     const band = c === 'in' ? 0 : c === 'out' ? G.bands - 1 : G.bandOf(c);
+    if (typeof c === 'number') {
+      // several steps (a slice): one band over all of them in this row of the circuit
+      const ts = cols.filter(t => typeof t === 'number' && t < this.doc.columns.length && G.bandOf(t) === band);
+      const x0 = Math.min(...ts.map(t => G.colX(t) - (G.slotOf(t).w - 6) / 2)), x1 = Math.max(...ts.map(t => G.colX(t) + (G.slotOf(t).w - 6) / 2));
+      cx = (x0 + x1) / 2; w = x1 - x0;
+    }
     this.hlBand.style.left = G.X(cx - w / 2, w) + 'px';
     this.hlBand.style.top = (G.bandY(band) + 2) + 'px';
     this.hlBand.style.width = w + 'px';
@@ -1035,11 +1041,14 @@ export default class CircuitEditor {
       const el = document.createElement('div');
       el.className = 'circuit-readout';
       const bar = document.createElement('div'); bar.className = 'circuit-readout-bar';
-      const fill = document.createElement('div'); fill.className = 'circuit-readout-fill'; fill.style.width = `${Math.max(0, Math.min(1, w.p1)) * 100}%`;
+      const fill = document.createElement('div'); fill.className = 'circuit-readout-fill'; fill.style.width = `${Math.max(0, Math.min(1, w.p)) * 100}%`;
       bar.appendChild(fill);
-      const txt = document.createElement('div'); txt.className = 'circuit-readout-text'; txt.textContent = `|1⟩ ${percentText(w.p1)}`;
+      const txt = document.createElement('div'); txt.className = 'circuit-readout-text'; txt.textContent = `${readoutOutcome(w)} ${percentText(w.p)}`;
       el.append(txt, bar);
-      el.title = `Qubit ${w.q}: P(0) = ${percentText(1 - w.p1)}, P(1) = ${percentText(w.p1)} · Bloch vector (${w.bloch.map(v => v.toFixed(2)).join(', ')})`
+      const fixed = (r.wires || []).filter(v => v.bra).length;
+      el.title = (w.bra ? `Qubit ${w.q}: the chance it gives ${readoutOutcome(w)} is ${percentText(w.p)}, on its own`
+          + (r.joint != null ? `; all ${fixed} post-selected wires together come out right with ${percentText(r.joint)}` : '') + '\n' : '')
+        + `Qubit ${w.q}: P(0) = ${percentText(1 - w.p1)}, P(1) = ${percentText(w.p1)} · Bloch vector (${w.bloch.map(v => v.toFixed(2)).join(', ')})`
         + (w.purity > 0.999 ? ' — a pure state of its own' : ` — mixed (length ${w.purity.toFixed(2)}): ${measuredAt[w.q] >= 0 ? 'it was measured' : 'entangled with other wires'}`);
       place(el, x0 + READOUT_W / 2, G.wireY(w.q, undefined, last), READOUT_W, 30);
     }
@@ -1087,6 +1096,9 @@ export default class CircuitEditor {
     this.selection = sel;
     this.render();
   }
+  /** Select what was just made (a dropped gate, a paste): other views may keep showing what they did. */
+  _selectNew(sel) { this._newSel = true; this._select(sel); this._newSel = false; }
+  _selectNewCells(cells) { this._selectNew(cells.length ? { kind: 'cells', cells } : null); }
 
   /** Select some cells [{t, q}, …] (none: nothing). */
   _selectCells(cells) { this._select(cells.length ? { kind: 'cells', cells } : null); }
@@ -1109,7 +1121,8 @@ export default class CircuitEditor {
     const key = this.doc.id + ':' + cells.map(c => `${c.t}.${c.q}`).join(',') + (steps ? `|${steps}` : '');
     if (key === this._announced) return;
     this._announced = key;
-    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection', { detail: { docId: this.doc.id, cells, steps } }));
+    // created: the selection is what was just added (it was selected for you, not chosen)
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('qpp:selection', { detail: { docId: this.doc.id, cells, steps, created: !!this._newSel } }));
   }
 
   _validateSelection() {
@@ -1290,7 +1303,7 @@ export default class CircuitEditor {
     if (clipboard.height > MAX_QUBITS) { this._toast(`It needs ${clipboard.height} qubits (at most ${MAX_QUBITS})`); return null; }
     const placed = this._typed(() => this.doc.pasteCells(clipboard, at, top));
     if (!placed) return null;
-    this._selectCells(placed);
+    this._selectNewCells(placed);
     this.stageWrap.focus({ preventScroll: true });
     return placed;
   }
@@ -1440,7 +1453,7 @@ export default class CircuitEditor {
         if (pos) {
           const g = this.doc.group(t.beside);
           if (d.cell.gate === CONTROL || d.cell.gate === ANTI_CONTROL) this._toast(`Every gate in “${g.label}” is now controlled by qubit ${t.q}`);
-          this._selectCells(pos);
+          if (d.kind === 'move') this._selectCells(pos); else this._selectNewCells(pos);
         }
       } catch (err) { this._toast(err.message); }
       return;
@@ -1458,7 +1471,7 @@ export default class CircuitEditor {
     if (d.kind === 'new') {
       if (t.off) return;
       const pos = this._typed(() => (t.insert ? this.doc.insertCell(t.t, t.q, d.cell) : this.doc.setCell(t.t, t.q, d.cell)));
-      this._selectCells(pos ? [pos] : []);
+      this._selectNewCells(pos ? [pos] : []);
     } else if (t.off) {
       this._typed(() => this.doc.setCell(d.from.t, d.from.q, null));       // dragged off the circuit: remove
       this._select(null);
@@ -1494,7 +1507,7 @@ export default class CircuitEditor {
     if (k < 2 && n >= 2) { q0 = n - 2; k = 2; }
     try {
       const g = this._typed(() => this.doc.insertMacro(d.macro, t.t, q0, Math.max(1, k)));
-      if (g) { this._select({ kind: 'group', id: g.id }); this._toast(`${g.label} on qubits ${g.q0}–${g.q1} · drag its bottom edge (or − / + in the inspector) to resize it`); }
+      if (g) { this._selectNew({ kind: 'group', id: g.id }); this._toast(`${g.label} on qubits ${g.q0}–${g.q1} · drag its bottom edge (or − / + in the inspector) to resize it`); }
     } catch (err) { this._toast(err.message); }
   }
 

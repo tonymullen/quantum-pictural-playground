@@ -19,7 +19,7 @@ import C from '../js/core/Complex.js';
 import { verify } from '../js/core/Verify.js';
 import circuitToIR from '../js/core/CircuitToIR.js';
 import circuitToDirac, { circuitAmplitudes } from '../js/core/CircuitToDirac.js';
-import { circuitTensor, circuitChannel, outputDensity, wireDistribution, readoutOf, registerHeading } from '../js/core/CircuitGates.js';
+import { circuitTensor, circuitChannel, outputDensity, wireDistribution, readoutOf, readoutOutcome, registerHeading } from '../js/core/CircuitGates.js';
 import { evalProcess } from '../js/core/DiracEval.js';
 import { evaluateDiagram, symbolsNote } from '../js/core/ProcessDirac.js';
 import { pullTautChecked, planPullTaut, insertSnake, spanBetween } from '../js/editors/DiagramEditor/PullTaut.js';
@@ -5314,6 +5314,31 @@ log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in
     'Wrapped: the register again in each row, the slice split where the row breaks');
   const plain = quantikz(c, '\\textwidth', [], { readout: false, marks: false });
   assert(!/gategroup|50\\%/.test(plain), 'Both can be left out');
+}
+
+// === EX4: A readout for the effect a wire ends in ===
+{
+  log('\nEX4: A readout for the effect a wire ends in');
+  const c = new CircuitDocument('effects', 3);
+  for (const q of [0, 1, 2]) c.setInput(q, '0');
+  c.setCell(0, 0, { gate: 'H' }); c.setCell(0, 2, { gate: 'H' });
+  c.setCell(1, 0, { gate: 'ctrl' }); c.setCell(1, 1, { gate: 'X' });    // q0, q1 a Bell pair; q2 is |+⟩
+  c.setOutput(0, '0'); c.setOutput(1, '0'); c.setOutput(2, '-');
+  let r = readoutOf(c);
+  const [w0, w1, w2] = r.wires;
+  assert(w0.bra === '0' && Math.abs(w0.p - 0.5) < 1e-9 && readoutOutcome(w0) === '⟨0|', 'A wire ending in ⟨0| reads out its chance of 0: ⟨0| 50%');
+  assert(w2.bra === '-' && Math.abs(w2.p) < 1e-9 && Math.abs(w2.p1 - 0.5) < 1e-9 && readoutOutcome(w2) === '⟨−|',
+    'A |+⟩ wire ending in ⟨−| reads ⟨−| 0%, though its chance of 1 is 50%');
+  assert(Math.abs(r.joint) < 1e-9, 'Together with ⟨−| on |+⟩, the post-selection never succeeds');
+  c.setOutput(2, 'open'); r = readoutOf(c);
+  assert(Math.abs(r.joint - 0.5) < 1e-9 && Math.abs(r.wires[0].p * r.wires[1].p - 0.25) < 1e-9,
+    'A Bell pair with ⟨0| ⟨0|: 50% each, and 50% together, not the product 25%');
+  assert(!r.wires[2].bra && readoutOutcome(r.wires[2]) === '|1⟩' && r.wires[2].p === r.wires[2].p1, 'An open output reads out |1⟩, as before');
+  c.setOutput(1, 'open'); assert(readoutOf(c).joint === null, 'With one post-selected wire there is no joint chance to give');
+  c.setOutput(2, '+');
+  const tex = quantikz(c, '\\textwidth', [], { readout: true });
+  assert(/\\rstick\{\$\\langle \+\|\$ \\quad 100\\%\}/.test(tex) && (tex.match(/langle \+/g) || []).length === 1,
+    'Quantikz writes the effect once, then its chance: ⟨+| 100%');
 }
 
 // === DA1: A circuit written as amplitudes of basis states ===
