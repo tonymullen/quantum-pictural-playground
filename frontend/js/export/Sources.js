@@ -19,7 +19,7 @@ import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
 import { textToLatex } from './TikzContext.js';
 import { palette, textOn } from '../core/Palette.js';
-import { phaseColour as phaseColourOf, drawPhaseWheel } from '../core/PhaseColour.js';
+import { phaseColour as phaseColourOf, drawPhaseWheel, MIXED_GREY } from '../core/PhaseColour.js';
 import { qsphereLayout } from '../core/QSphere.js';
 import { projector, drawQSphere } from '../ui/SphereView.js';
 
@@ -570,29 +570,39 @@ export function qsphereSource(state, view, title, owner) {
 /** A state as a list: a row per basis state — amplitude, probability bar (colored by phase), probability, phase. */
 export function ampListSource(state, title, owner) {
   const names = basisLabels(state.n);
-  const rows = state.amps.map((z, i) => ({ z, i, p: C.abs2(z) })).filter(r => state.amps.length <= 32 || r.p > 1e-12);
-  const ROW = 24, HEAD = 22, COLS = { label: 70, amp: 170, bar: 190, barW: 220, p: 480, ph: 560 };
+  const rows = state.amps.map((z, i) => ({ z, i, p: C.abs2(z), amp: C.abs2(z) < 1e-12 ? '0' : niceComplex(z), ph: C.abs2(z) < 1e-12 ? '' : nicePhase(z) }))
+    .filter(r => state.amps.length <= 32 || r.p > 1e-12);
+  // the columns, as wide as what is in them (14px monospace: about 8.5px a character), so a long amplitude such
+  // as 1/(4√2) + i/(4√2) never runs into its label
+  const CH = 8.5, GAP = 18, ROW = 24, HEAD = 22;
+  const longest = (list, min = 0) => Math.max(min, ...list.map(t => [...String(t)].length));
+  const label = 8 + longest(rows.map(r => names[r.i])) * CH;
+  const amp = state.mixed ? label : label + GAP + longest(rows.map(r => r.amp), 9) * CH;
+  const bar = amp + GAP, barW = 220;
+  const p = bar + barW + GAP + 6 * CH;
+  const ph = state.mixed ? p : p + GAP + longest(rows.map(r => r.ph), 5) * CH;
+  const W = Math.ceil(ph + 16), WHEEL_W = 120;
   return {
     kind: 'amplist', owner, title: `Amplitudes · ${title}`, filename: slug(`amplitudes ${title}`),
     options: state.mixed ? [] : [WHEEL_OPTION()],
     // with the wheel: a column for it on the right, and at least its height
-    size: o => (wheelOn(state, o) ? { w: 700, h: Math.max(HEAD + rows.length * ROW + 6, 120) } : { w: 580, h: HEAD + rows.length * ROW + 6 }),
+    size: o => (wheelOn(state, o) ? { w: W + WHEEL_W, h: Math.max(HEAD + rows.length * ROW + 6, 120) } : { w: W, h: HEAD + rows.length * ROW + 6 }),
     draw: (ctx, theme, o) => {
-      if (wheelOn(state, o)) drawPhaseWheel(ctx, 640, 60, WHEEL_R, { ink: theme.faint, light: 50 });
+      if (wheelOn(state, o)) drawPhaseWheel(ctx, W + WHEEL_W / 2, 60, WHEEL_R, { ink: theme.faint, light: 50 });
       ctx.font = '11px sans-serif'; ctx.fillStyle = theme.faint; ctx.textBaseline = 'middle';
-      ctx.textAlign = 'right'; if (!state.mixed) ctx.fillText('amplitude', COLS.amp, HEAD / 2);
-      ctx.textAlign = 'left'; ctx.fillText('probability', COLS.bar, HEAD / 2);
-      ctx.textAlign = 'right'; if (!state.mixed) ctx.fillText('phase', COLS.ph, HEAD / 2);
+      ctx.textAlign = 'right'; if (!state.mixed) ctx.fillText('amplitude', amp, HEAD / 2);
+      ctx.textAlign = 'left'; ctx.fillText('probability', bar, HEAD / 2);
+      ctx.textAlign = 'right'; if (!state.mixed) ctx.fillText('phase', ph, HEAD / 2);
       rows.forEach((r, k) => {
         const y = HEAD + k * ROW + ROW / 2, zero = r.p < 1e-12;
         ctx.font = '14px monospace'; ctx.textAlign = 'right';
-        ctx.fillStyle = theme.faint; ctx.fillText(names[r.i], COLS.label, y);
+        ctx.fillStyle = theme.faint; ctx.fillText(names[r.i], label, y);
         ctx.fillStyle = zero ? theme.faint : theme.text;
-        if (!state.mixed) ctx.fillText(zero ? '0' : niceComplex(r.z), COLS.amp, y);
-        ctx.fillStyle = theme.track; ctx.fillRect(COLS.bar, y - 6, COLS.barW, 12);
-        if (!zero) { ctx.fillStyle = state.mixed ? '#8a8a8a' : phaseColour(r.z); ctx.fillRect(COLS.bar, y - 6, COLS.barW * Math.min(1, r.p), 12); }
-        ctx.fillStyle = zero ? theme.faint : theme.text; ctx.fillText(pct(r.p), COLS.p, y);
-        if (!state.mixed && !zero) { ctx.fillStyle = theme.faint; ctx.fillText(nicePhase(r.z), COLS.ph, y); }
+        if (!state.mixed) ctx.fillText(r.amp, amp, y);
+        ctx.fillStyle = theme.track; ctx.fillRect(bar, y - 6, barW, 12);
+        if (!zero) { ctx.fillStyle = state.mixed ? MIXED_GREY : phaseColour(r.z); ctx.fillRect(bar, y - 6, barW * Math.min(1, r.p), 12); }
+        ctx.fillStyle = zero ? theme.faint : theme.text; ctx.fillText(pct(r.p), p, y);
+        if (!state.mixed && !zero) { ctx.fillStyle = theme.faint; ctx.fillText(r.ph, ph, y); }
       });
     },
     latexKinds: ['tikz'],
