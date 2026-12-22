@@ -6033,8 +6033,46 @@
    "book": "textbook/pqs11.html#playground"
   },
   {
+   "id": "pqs11-approx",
+   "name": "11.1 Words of H and T near Z(π/7)",
+   "description": "Z(π/7) is not a Clifford+T gate: no circuit of H and T gates is exactly it. The Approximation View lists every word of H and T gates up to a T-count, each gate once, and draws them as points of the Bloch ball. Move the slider: the ball fills in, and the nearest word gets nearer. The table gives the best word at each T-count up to 16, found by trying them all, and the chart shows how ε falls as the T-count grows.",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Demos"
+   ],
+   "file": "textbook/pqs11/pqs11-approx.json",
+   "book": "textbook/pqs11.html#sec-11-1-2"
+  },
+  {
+   "id": "pqs11-sk",
+   "name": "11.2 Solovay–Kitaev, level by level",
+   "description": "The Solovay–Kitaev algorithm on Z(π/7), from a base of every word with T-count at most 8. Each level fixes what the level before got wrong, a small turn Δ, by writing it as a group commutator v w v† w† of two bigger turns. The Approximation View’s table shows ε shrinking fast and the words growing about five times per level; pick a level to see its commutator drawn. Beside the target, U₁ itself as a circuit: ninety-odd gates for ε = 0.025, where the best word with that error has thirteen T gates and 37 gates in all.",
+   "summary": {
+    "circuits": 2,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Demos"
+   ],
+   "file": "textbook/pqs11/pqs11-sk.json",
+   "book": "textbook/pqs11.html#sec-11-1-sk"
+  },
+  {
    "id": "pqs11-nest",
-   "name": "11.1 A spider nest",
+   "name": "11.3 A spider nest",
    "description": "PQS (11.9): all fifteen phase gadgets on four qubits, built as CNOT ladders, with π/4 (a T) on those with an odd number of legs and −π/4 (a T†) on the others. The Numbers Editor shows that the whole circuit is the identity. The Boolean View’s **π/4 gadgets and spider nests** section explains why: the gadgets are strongly 3-even (PQS Definition 11.2.2, Proposition 11.2.3), and their indicator polynomial is the constant 1, of degree 0 ≤ n − 4.",
    "summary": {
     "circuits": 1,
@@ -6053,7 +6091,7 @@
   },
   {
    "id": "pqs11-decode",
-   "name": "11.2 Fewer T gates by decoding",
+   "name": "11.4 Fewer T gates by decoding",
    "description": "PQS §11.2 and §11.3.1: ten π/4 gadgets on four qubits, ten T gates. More than half of the fifteen gadgets of (11.9) are there, so adding the whole spider nest toggles them, and only 15 − 10 = 5 are left, at the cost of a Clifford. The Boolean View finds this by Reed–Muller decoding, and **Build it with 5 T gates** makes the new circuit. Beside it, the Optimizer’s own ZX route, for comparison.",
    "summary": {
     "circuits": 1,
@@ -6072,7 +6110,7 @@
   },
   {
    "id": "pqs11-catalysis",
-   "name": "11.3 Catalysis",
+   "name": "11.5 Catalysis",
    "description": "PQS (11.30), drawn as the circuit (11.33): q1 starts in the magic state |T⟩ = T|+⟩. A CNOT from q0 to q1 and then a controlled S apply a T to q0, and q1 ends in |T⟩ again, so it can be used for the next T. Below, the plain T gate with the same |T⟩ sitting idle. The two Numbers Editors show the same 4 × 2 matrix, global phase included.",
    "summary": {
     "circuits": 2,
@@ -6179,6 +6217,29 @@
    "exercise": {
     "number": "11.4",
     "level": 1
+   }
+  },
+  {
+   "id": "pqs11-ex05",
+   "name": "11.5 Approximate synthesis",
+   "description": "How Solovay–Kitaev gets better level by level, and a word of H and T gates within 0.03 of Z(π/7) with few T gates (PQS §11.1.2, §11.7).",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Textbook",
+    "Part II · Picturing Quantum Software",
+    "Chapter 11 · Clifford+T",
+    "Exercises"
+   ],
+   "file": "textbook/pqs11/pqs11-ex05.json",
+   "book": "textbook/pqs11.html#ex-11-5",
+   "exercise": {
+    "number": "11.5",
+    "level": 2
    }
   },
   {
@@ -6616,6 +6677,21 @@
     "Software tour"
    ],
    "file": "software/kinds-of-proof.json"
+  },
+  {
+   "id": "approximating-gates",
+   "name": "Approximating any gate with H and T",
+   "description": "Ry(π/3) is not a Clifford+T gate, so no circuit of H and T gates is exactly it, but they come as close as you like. The Approximation View draws every word of H and T gates up to a T-count as a point of the Bloch ball: drag the slider and watch the ball fill in, and turn it by dragging. Below, the best word at each T-count, the error against the T-count, and the Solovay–Kitaev algorithm, level by level. Click a level to see its group commutator drawn, and open any word as a circuit. Change the target in the Circuit Editor, Z(π/7) say, and everything follows. (Textbook: Part II, §11.1.2 and the Solovay–Kitaev theorem.)",
+   "summary": {
+    "circuits": 1,
+    "diagrams": 0,
+    "proofs": 0,
+    "sums": 0
+   },
+   "folder": [
+    "Software tour"
+   ],
+   "file": "software/approximating-gates.json"
   }
  ]
 }

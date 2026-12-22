@@ -17,6 +17,7 @@ import { circuit, leaf, split, withExercise, CircuitDocument } from '../demo-kit
 import { circuitTensor } from '../../js/core/CircuitGates.js';
 import * as Exact from '../../js/core/ExactSynthesis.js';
 import * as Nest from '../../js/core/SpiderNest.js';
+import * as Approx from '../../js/core/ApproxSynthesis.js';
 
 const demos = [];
 const exercises = [];
@@ -96,6 +97,23 @@ if (tCount(word(LONG)) !== 9 || LONG_SYN.tCount !== 5) throw new Error('pqs11: t
 const LONG_SHORT = word(LONG_SYN.gates.map(g => g.gate));
 if (!sameUpToPhase(mapOf(1, LONG_SHORT), mapOf(1, word(LONG)))) throw new Error('pqs11: exact synthesis of the long word is wrong');
 
+/* ---------------- Approximating Z(π/7) (PQS §11.1.2; Solovay–Kitaev) ---------------- */
+
+const Z7 = [[0, 0, 'P', 'π/7']];
+const Z7_Q = Approx.quatOf((() => { const T = mapOf(1, Z7); return [[T.d[0], T.d[1]], [T.d[2], T.d[3]]]; })());
+// the best words: ε ≤ 0.03 needs T-count 13 (exercise 11.5)
+const Z7_BEST = Approx.bestWords(Z7_Q, 13);
+if (!(Z7_BEST[12].eps > 0.05 && Z7_BEST[13].eps < 0.025 && Z7_BEST[13].tCount === 13))
+  throw new Error(`pqs11: the best words for Z(π/7) are not as the text says (T ≤ 12: ${Z7_BEST[12].eps}, T ≤ 13: ${Z7_BEST[13].eps})`);
+const Z7_CLOSE = word(Z7_BEST[13].gates);
+// Solovay–Kitaev from all words with T ≤ 8: better at every level, about five times as long
+const Z7_SK = Approx.solovayKitaev(Z7_Q, 4, { net: Approx.baseNet(8) });
+if (!Z7_SK.every((k, i) => i === 0 || (k.eps < Z7_SK[i - 1].eps && k.gates.length > 3 * Z7_SK[i - 1].gates.length)) || Z7_SK[4].eps > 1e-4)
+  throw new Error('pqs11: Solovay–Kitaev on Z(π/7) does not get better at every level');
+if (Z7_SK[2].eps > 0.03 || Z7_SK[2].tCount <= 13) throw new Error('pqs11: Solovay–Kitaev’s U₂ should be close enough for exercise 11.5 but have too many T gates');
+const Z7_U1 = word(Approx.simplify(Z7_SK[1].gates));
+if (Approx.dist(Approx.wordQuat(Z7_U1.map(c => c[2])), Z7_SK[1].q) > 1e-9) throw new Error('pqs11: merging U₁’s gates changed it');
+
 /* ---------------- Spider nests (PQS (11.9)) ---------------- */
 
 // all fifteen gadgets on four qubits: odd ones π/4, even ones −π/4
@@ -149,9 +167,40 @@ demos.push({
   },
 });
 demos.push({
+  id: 'pqs11-approx',
+  anchor: 'sec-11-1-2',
+  name: '11.1 Words of H and T near Z(π/7)',
+  description: 'Z(π/7) is not a Clifford+T gate: no circuit of H and T gates is exactly it. The Approximation View lists '
+    + 'every word of H and T gates up to a T-count, each gate once, and draws them as points of the Bloch ball. Move the '
+    + 'slider: the ball fills in, and the nearest word gets nearer. The table gives the best word at each T-count up to 16, '
+    + 'found by trying them all, and the chart shows how ε falls as the T-count grows.',
+  features: ['approx-view', 'approx-cloud', 'approx-best', 'approx-chart', 'approx-open', 'gate-z-phase'],
+  build() {
+    const c = C('Z(π/7)', 1, Z7);
+    return split('vertical', 0.2, leaf('Circuit Editor', { docId: c.id }), leaf('Approximation View', { docId: c.id, cloudT: 6, picture: 'ball', depth: 3, level: 1 }));
+  },
+});
+demos.push({
+  id: 'pqs11-sk',
+  anchor: 'sec-11-1-sk',
+  name: '11.2 Solovay–Kitaev, level by level',
+  description: 'The Solovay–Kitaev algorithm on Z(π/7), from a base of every word with T-count at most 8. Each level fixes what '
+    + 'the level before got wrong, a small turn Δ, by writing it as a group commutator v w v† w† of two bigger turns. The '
+    + 'Approximation View’s table shows ε shrinking fast and the words growing about five times per level; pick a level '
+    + 'to see its commutator drawn. Beside the target, U₁ itself as a circuit: ninety-odd gates for ε = 0.025, where '
+    + 'the best word with that error has thirteen T gates and 37 gates in all.',
+  features: ['approx-view', 'approx-sk', 'approx-commutator', 'approx-chart', 'gate-z-phase', 'gate-h', 'gate-t', 'gate-s'],
+  build() {
+    const c = C('Z(π/7)', 1, Z7), u = C('U₁ (Solovay–Kitaev)', 1, Z7_U1);
+    return split('vertical', 0.3,
+      split('horizontal', 0.25, leaf('Circuit Editor', { docId: c.id }), leaf('Circuit Editor', { docId: u.id })),
+      leaf('Approximation View', { docId: c.id, cloudT: 6, picture: 'ball', depth: 4, level: 2 }));
+  },
+});
+demos.push({
   id: 'pqs11-nest',
   anchor: 'sec-11-2',
-  name: '11.1 A spider nest',
+  name: '11.3 A spider nest',
   description: 'PQS (11.9): all fifteen phase gadgets on four qubits, built as CNOT ladders, with π/4 (a T) on those with '
     + 'an odd number of legs and −π/4 (a T†) on the others. The Numbers Editor shows that the whole circuit is the identity. '
     + 'The Boolean View’s **π/4 gadgets and spider nests** section explains why: the gadgets are strongly 3-even (PQS '
@@ -166,7 +215,7 @@ demos.push({
 demos.push({
   id: 'pqs11-decode',
   anchor: 'sec-11-3-1',
-  name: '11.2 Fewer T gates by decoding',
+  name: '11.4 Fewer T gates by decoding',
   description: 'PQS §11.2 and §11.3.1: ten π/4 gadgets on four qubits, ten T gates. More than half of the fifteen '
     + 'gadgets of (11.9) are there, so adding the whole spider nest toggles them, and only 15 − 10 = 5 are left, at the '
     + 'cost of a Clifford. The Boolean View finds this by Reed–Muller decoding, and **Build it with 5 T gates** makes '
@@ -181,7 +230,7 @@ demos.push({
 demos.push({
   id: 'pqs11-catalysis',
   anchor: 'sec-11-4',
-  name: '11.3 Catalysis',
+  name: '11.5 Catalysis',
   description: 'PQS (11.30), drawn as the circuit (11.33): q1 starts in the magic state |T⟩ = T|+⟩. A CNOT from q0 to q1 '
     + 'and then a controlled S apply a T to q0, and q1 ends in |T⟩ again, so it can be used for the next T. Below, the '
     + 'plain T gate with the same |T⟩ sitting idle. The two Numbers Editors show the same 4 × 2 matrix, global phase '
@@ -317,7 +366,7 @@ exercises.push({
       answer: 0,
       explain: 'S = T², CZ = CS² and the Clifford diagonal gates change aⱼ by 2 and bᵢⱼ by 2, and nothing else. So only '
         + 'the parities matter, which is why the problem becomes one about a binary 3-tensor (Definition 11.3.1).',
-      why: [null, 'That is when they are the same map exactly (Exercise 11.5). Up to a Clifford, less is needed.', 'Ten gadgets and five can be the same map up to a Clifford: demo 11.2.',
+      why: [null, 'That is when they are the same map exactly (PQS Exercise 11.5). Up to a Clifford, less is needed.', 'Ten gadgets and five can be the same map up to a Clifford: demo 11.4.',
         'A single T gate has a = 1 and is not a Clifford.'] },
     { kind: 'choice', id: 'cost', label: '(c) What catalysis costs',
       question: 'With catalysts and an adder (PQS §11.4.1), about how many Toffolis does a phase gate Z(α) cost, to precision ε?',
@@ -335,6 +384,50 @@ exercises.push({
   },
 });
 
+// 11.5: approximate synthesis (PQS §11.1.2, §11.7; Solovay–Kitaev)
+exercises.push({
+  title: 'Approximate synthesis',
+  level: 2,
+  summary: 'How Solovay–Kitaev gets better level by level, and a word of H and T gates within 0.03 of Z(π/7) with few T gates (PQS §11.1.2, §11.7).',
+  statement: 'Z(π/7) is not a Clifford+T gate, so it can only be approximated. Distances are ε = min over φ of '
+    + '‖U − e^{iφ}V‖, as in the Approximation View.\n\n'
+    + '- (a) and (b) Answer the questions below.\n'
+    + '- (c) Make a circuit, in this workbook, within ε = 0.03 of **Target** with at most 13 T and T† gates, from H, X, Z, '
+    + 'S, S†, T and T†. Solovay–Kitaev’s U₂ is close enough, but look at its T-count. The Approximation View can open '
+    + 'words for you.',
+  done: 'Both questions are answered, and some circuit is within 0.03 of “Target” with 13 T gates or fewer.',
+  features: ['approx-view', 'approx-best', 'approx-sk', 'approx-open', 'circuit-place-gates', 'exercise-choice'],
+  checks: [
+    { kind: 'choice', id: 'rate', label: '(a) One more level',
+      question: 'With a good enough base, Solovay–Kitaev’s level n − 1 is within ε of U. About how close is level n?',
+      options: ['c·ε^(3/2), for a constant c', 'ε/5', 'ε²', 'c·√ε, for a constant c'],
+      answer: 0,
+      explain: 'The level-n correction V W V† W† is built from approximations of v and w good to ε, and in the commutator '
+        + 'their errors mostly cancel: what is left is about ε·φ, and φ ≈ √(2θ) with θ about ε. So the error goes from ε to '
+        + 'about c·ε^(3/2). Repeated, the number of digits of precision grows by half each level, while the word grows five '
+        + 'times, which is how the length comes out as a power of log(1/ε).',
+      why: [null, 'Five is how much longer each level is, not how much better.', 'That would need the errors in V and W to cancel completely.',
+        'That would be worse than ε for small ε: each level must improve on the one before.'] },
+    { kind: 'choice', id: 'why-commutator', label: '(b) Why a commutator',
+      question: 'Level n must fix Δ = U U_{n−1}†, a small turn. Why does Solovay–Kitaev write Δ = v w v† w† instead of just approximating Δ at level n − 1?',
+      options: ['Level n − 1 approximates any gate only to ε, and Δ is itself about ε from doing nothing, so that would gain nothing; in v w v† w† the errors of V and W mostly cancel',
+        'Because v w v† w† is always a Clifford gate', 'Because it makes the word shorter', 'Because Δ is not unitary, and v and w are'],
+      answer: 0,
+      explain: 'Approximating Δ to ε is no better than leaving it out, since Δ is about ε from the identity. The commutator '
+        + 'turns two coarse approximations, V and W, into a fine one, because what V and W get wrong appears with both signs.',
+      why: [null, 'v and w are turns by angles like √(2θ), not Clifford gates, and their commutator is the small turn Δ.',
+        'It makes it about five times longer: U_{n−1} once, and V, W and their adjoints.', 'Δ = U U_{n−1}† is a product of unitaries, so it is unitary.'] },
+    { kind: 'diagram', sameAs: 'Target', within: 0.03, maxT: 13, only: ONE_QUBIT,
+      label: '(c) Some circuit is within 0.03 of “Target”, with at most 13 T gates' },
+  ],
+  ungraded: [],
+  build() {
+    const g = C('Target', 1, Z7);
+    g._undoStack = [];
+    return withExercise(split('vertical', 0.22, leaf('Circuit Editor', { docId: g.id }), leaf('Approximation View', { docId: g.id, cloudT: 6, picture: 'ball', depth: 3, level: 1 })));
+  },
+});
+
 export default {
   number: 11,
   prefix: 'pqs',
@@ -347,4 +440,4 @@ export default {
 };
 
 // what the tests use to check the exercises' intended solutions
-export const SOLUTIONS = { LONG_SHORT, FOUR_TDG, CATALYSIS };
+export const SOLUTIONS = { LONG_SHORT, FOUR_TDG, CATALYSIS, Z7_CLOSE, Z7_SK2: word(Approx.simplify(Z7_SK[2].gates)) };

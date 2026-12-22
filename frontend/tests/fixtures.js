@@ -71,6 +71,7 @@ import { rank as matRank } from '../js/core/LinAlg.js';
 import { WORKSPACES, workspaceSpec, currentDocs, applyWorkspace, specHas } from '../js/layout/Workspaces.js';
 import { pastOf, copyFragment, pasteFragment, fits, replaceRegion, regionBoundary, plugCandidates } from '../js/editors/DiagramEditor/Fragment.js';
 import * as ExactSyn from '../js/core/ExactSynthesis.js';
+import * as Approx from '../js/core/ApproxSynthesis.js';
 import * as Nest from '../js/core/SpiderNest.js';
 import * as SCode from '../js/core/StabiliserCode.js';
 import * as SM from '../js/core/ScratchMath.js';
@@ -4758,6 +4759,60 @@ log('\n=== M1u: Clifford+T — exact synthesis over 𝔻[ω], spider nests and R
   assert(ok === tries && fewer > 10, `…and Reed–Muller decoding builds the same map with no more T gates every time, fewer in ${fewer}`);
 }
 
+log('\n=== M1u2: approximate synthesis — H and T words, and Solovay–Kitaev (PQS §11.1.2) ===');
+{
+  const one = gates => ({ nQubits: 1, inputs: ['open'], outputs: ['open'], columns: gates.map(g => [{ gate: g }]) });
+  const quatOfCirc = c => { const T = circuitTensor(c); return Approx.quatOf([[T.d[0], T.d[1]], [T.d[2], T.d[3]]]); };
+  // quaternions agree with the circuits' matrices, and products with circuits
+  const gs = ['H', 'X', 'Y', 'Z', 'S', 'Sdg', 'T', 'Tdg'];
+  assert(gs.every(g => Approx.dist(quatOfCirc(one([g])), Approx.gateQuat(g)) < 1e-12), 'each gate’s quaternion is its matrix, up to a phase');
+  let seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >>> 16) % n; };
+  let agree = 0;
+  for (let t = 0; t < 50; t++) { const w = Array.from({ length: 1 + rnd(20) }, () => gs[rnd(gs.length)]); if (Approx.dist(quatOfCirc(one(w)), Approx.wordQuat(w)) < 1e-9) agree++; }
+  assert(agree === 50, `50 random words: the product of quaternions is the circuit’s matrix (${agree}/50)`);
+  assert(Approx.CLIFFORDS.length === 24 && Approx.CLIFFORDS.every(c => Approx.tCount(c.gates) === 0), 'the 24 one-qubit Cliffords, with no T gates');
+  // the normal form: 72·2ⁿ − 48 words up to T-count n, all different (Matsumoto–Amano: 192(3·2ⁿ − 2), with 8 phases)
+  for (const n of [0, 3, 5]) {
+    const keys = new Set(); let count = 0, codesOk = true;
+    Approx.eachWord(n, (q, code) => {
+      count++;
+      const i = q.findIndex(v => Math.abs(v) > 1e-9), sg = q[i] < 0 ? -1 : 1; keys.add(q.map(v => Math.round(sg * v * 1e7)).join());
+      const g = Approx.wordGates(code);
+      if (Approx.tCount(g) !== code.t + code.m || Approx.dist(Approx.wordQuat(g), q) > 1e-9) codesOk = false;
+    });
+    assert(count === 72 * 2 ** n - 48 && keys.size === count && codesOk, `T-count ≤ ${n}: ${count} words, every one a different gate, each with its T-count and gates (${keys.size} different)`);
+  }
+  // distance: ε = min over phases of ‖U − e^{iφ}V‖; a phase does not count
+  const z = a => [Math.cos(a / 2), 0, 0, Math.sin(a / 2)];
+  assert(Math.abs(Approx.dist(z(0), z(0.1)) - 2 * Math.sin(0.025)) < 1e-12 && Approx.dist(z(0.3), z(0.3).map(v => -v)) === 0,
+    'ε between Z turns 0.1 apart is 2 sin(0.1/4), and −q is the same gate as q');
+  assert(Math.abs(Approx.blochTurn(Approx.dist(z(0), z(0.1))) - 0.1) < 1e-12, '…and blochTurn gives the 0.1 back');
+  // best words: no better at a lower T-count, and exact for a Clifford+T target
+  const target = z(Math.PI / 7), best = Approx.bestWords(target, 12);
+  assert(best.every((b, i) => i === 0 || b.eps <= best[i - 1].eps + 1e-15) && best.every(b => b.tCount <= b.k && Math.abs(Approx.dist(b.q, target) - b.eps) < 1e-12),
+    'the best words for Z(π/7): ε never rises with the T-count allowed, and each is what it says');
+  const ht = Approx.wordQuat(['H', 'T', 'H', 'T', 'S', 'H', 'T']);
+  assert(Approx.bestWords(ht, 3)[3].eps < 1e-9, 'a Clifford+T gate with T-count 3 is found exactly');
+  // the group commutator: v w v† w† = Δ, v and w turn by φ
+  let gcOk = 0;
+  for (let t = 0; t < 30; t++) {
+    const th = 0.001 + rnd(1000) / 1000, ax = [rnd(100) - 50, rnd(100) - 50, rnd(100) - 49], n = Math.hypot(...ax);
+    const d = [Math.cos(th / 2), ...ax.map(c => Math.sin(th / 2) * c / n)];
+    const { v, w, phi } = Approx.groupCommutator(d);
+    const c = Approx.mul(Approx.mul(v, w), Approx.mul(Approx.conj(v), Approx.conj(w)));
+    if (Approx.dist(c, d) < 1e-9 && Math.abs(Approx.rotationOf(v).angle - phi) < 1e-9 && Math.abs(Approx.rotationOf(w).angle - phi) < 1e-9) gcOk++;
+  }
+  assert(gcOk === 30, `30 random small turns Δ: v w v† w† = Δ, with v and w both turns by φ (${gcOk}/30)`);
+  // Solovay–Kitaev: each level's word is what it says, and better than the level before, on Z(π/7)
+  const sk = Approx.solovayKitaev(target, 3, { net: Approx.baseNet(8) });
+  assert(sk.every(k => Math.abs(Approx.dist(Approx.wordQuat(k.gates), target) - k.eps) < 1e-9) && sk.every((k, i) => i === 0 || k.eps < sk[i - 1].eps),
+    `Solovay–Kitaev on Z(π/7): ε = ${sk.map(k => k.eps.toExponential(1)).join(', ')}, falling at each level, each word what it says`);
+  assert(sk.every((k, i) => i === 0 || k.gates.length > 3 * sk[i - 1].gates.length), `…and each level is more than three times as long (${sk.map(k => k.gates.length).join(', ')} gates)`);
+  const merged = Approx.simplify(sk[2].gates);
+  assert(merged.length < sk[2].gates.length && Approx.dist(Approx.wordQuat(merged), sk[2].q) < 1e-9 && Approx.simplify(['H', 'T', 'T', 'Tdg', 'Tdg', 'H']).length === 0,
+    'merging neighbors shortens U₂ and keeps it the same map; H T T T† T† H merges to nothing');
+}
+
 log('\n=== M1v: Part II Chapter 11 — its exercises solved, and sameAs in the grader (PQS §11.1–11.4) ===');
 {
   const inNode = typeof process !== 'undefined' && process.versions && process.versions.node;
@@ -4814,6 +4869,25 @@ log('\n=== M1v: Part II Chapter 11 — its exercises solved, and sameAs in the g
   {
     const ex = await open('pqs11-ex04');
     assert(grade(ex, answers(ex)).every(ok => ok) && grade(ex, wrong(ex)).every(ok => !ok), 'Exercise 11.4: the right answers pass and wrong ones fail');
+  }
+  // 11.5: approximate synthesis — within 0.03 of Z(π/7), at most 13 T gates
+  {
+    const ex = await open('pqs11-ex05');
+    assert(grade(ex).every(ok => !ok) && grade(ex, wrong(ex)).every(ok => !ok), 'Exercise 11.5: nothing passes on the starter, or with wrong answers');
+    const target = circ('Target'), T = circuitTensor({ ...target, inputs: ['open'], outputs: ['open'] });
+    const q = Approx.quatOf([[T.d[0], T.d[1]], [T.d[2], T.d[3]]]), best = Approx.bestWords(q, 13);
+    const mine = DocumentStore.add(new CircuitDocument('Mine', 1));
+    const res = () => gradeExercise(ex.checks, { store: DocumentStore, formulas: [], answers: answers(ex) }).results[2];
+    setC('Mine', word(best[12].gates));
+    let r = res();
+    assert(!r.ok && /ε = 0\.0[56]/.test(r.detail), `…the best word with T-count 12 is not close enough (${r.detail})`);
+    const sk = Approx.solovayKitaev(q, 2, { net: Approx.baseNet(8) });
+    setC('Mine', word(Approx.simplify(sk[2].gates)));
+    r = res();
+    assert(!r.ok && /close enough/.test(r.detail) && /T gates/.test(r.detail), `…Solovay–Kitaev’s U₂ is close enough, but has too many T gates (${r.detail})`);
+    setC('Mine', word(best[13].gates));
+    assert(grade(ex, answers(ex)).every(ok => ok), '…the best word with T-count 13 (ε ≈ 0.02) passes, with both answers');
+    DocumentStore.remove(mine.id);
   }
   // sameAs: a missing document, and upToPhase
   {

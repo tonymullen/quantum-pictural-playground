@@ -345,6 +345,38 @@ export const BIB = {
     note: 'The toy-theory ZX-calculus and its completeness. Published online in 2015, the year PQP gives (arXiv:1411.1618).',
     checked: 'The publisher’s record (Crossref, doi:10.1007/s10701-015-9957-7: pages 70–103, volume 46, issue 1; online 2015-10-07), 2026-12-03.',
   },
+  kitaev1997: {
+    short: 'Kitaev 1997',
+    authors: 'A. Yu. Kitaev',
+    title: 'Quantum computations: algorithms and error correction',
+    journal: 'Russian Mathematical Surveys', volume: '52', issue: '6', pages: '1191–1249', year: 1997, doi: '10.1070/RM1997v052n06ABEH002155',
+    note: 'Among much else, the Solovay–Kitaev theorem and algorithm, as PQS §11.7 cites it.',
+    checked: 'The publisher’s record (Crossref, doi:10.1070/RM1997v052n06ABEH002155: volume 52, issue 6, pages 1191–1249), 2026-12-21.',
+  },
+  dawson2006: {
+    short: 'Dawson & Nielsen 2006',
+    authors: 'Christopher M. Dawson and Michael A. Nielsen',
+    title: 'The Solovay–Kitaev algorithm',
+    journal: 'Quantum Information and Computation', volume: '6', issue: '1', pages: '81–95', year: 2006, doi: '10.26421/QIC6.1-6',
+    note: 'The version of the algorithm the Approximation View runs: balanced group commutators, sequences of O(log^3.97(1/ε)) gates found in O(log^2.71(1/ε)) time (arXiv:quant-ph/0505030).',
+    checked: 'The publisher’s record (Crossref, doi:10.26421/QIC6.1-6: volume 6, issue 1, pages 81–95, January 2006); the exponents from the arXiv abstract, 2026-12-21.',
+  },
+  matsumoto2008: {
+    short: 'Matsumoto & Amano 2008',
+    authors: 'Ken Matsumoto and Kazuyuki Amano',
+    title: 'Representation of quantum circuits with Clifford and π/8 gates',
+    arxiv: '0806.3834', year: 2008,
+    note: 'A normal form for one-qubit Clifford+T circuits, unique for each unitary, and the count 192(3·2ⁿ − 2) of unitaries with at most n T gates (the 192 counts the eight global phases ω^k).',
+    checked: 'The arXiv record and abstract (submitted 24 June 2008), 2026-12-21.',
+  },
+  ross2016: {
+    short: 'Ross & Selinger 2016',
+    authors: 'Neil J. Ross and Peter Selinger',
+    title: 'Optimal ancilla-free Clifford+T approximation of z-rotations',
+    journal: 'Quantum Information and Computation', volume: '16', issue: '11–12', pages: '901–953', year: 2016, doi: '10.26421/QIC16.11-12-1',
+    note: 'Z rotations with about 3 log₂(1/ε) T gates, which is optimal, as PQS §11.7 cites it.',
+    checked: 'The publisher’s record (Crossref, doi:10.26421/QIC16.11-12-1: volume 16, issue 11&12, pages 901–953, September 2016); the optimality as PQS §11.7 states it, 2026-12-21.',
+  },
 };
 
 /** The full reference as HTML-safe text parts. */

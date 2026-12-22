@@ -1,0 +1,171 @@
+{
+ "format": "qpp-workbook",
+ "version": 1,
+ "name": "11.5 Approximate synthesis",
+ "description": "How Solovay–Kitaev gets better level by level, and a word of H and T gates within 0.03 of Z(π/7) with few T gates (PQS §11.1.2, §11.7).",
+ "summary": {
+  "circuits": 1,
+  "diagrams": 0,
+  "proofs": 0,
+  "sums": 0
+ },
+ "documents": [
+  {
+   "kind": "circuit",
+   "id": "circ-1",
+   "data": {
+    "name": "Target",
+    "nQubits": 1,
+    "tensorOrder": "big-endian",
+    "inputs": [
+     "open"
+    ],
+    "outputs": [
+     "open"
+    ],
+    "columns": [
+     [
+      {
+       "gate": "P",
+       "param": "π/7"
+      }
+     ]
+    ],
+    "bookmarks": [],
+    "shownBookmark": null,
+    "groups": []
+   }
+  },
+  {
+   "kind": "diagram",
+   "id": "doc-1",
+   "data": {
+    "name": "Target · diagram",
+    "tensorOrder": "big-endian",
+    "sumIndices": [],
+    "derivedFrom": "circ-1",
+    "ownerProof": null,
+    "nodes": [
+     {
+      "id": "node-1",
+      "typeKey": "z-spider",
+      "x": 120,
+      "y": 440,
+      "label": "π/7",
+      "inputs": 1,
+      "outputs": 1,
+      "tensor": null,
+      "portXOffsets": null
+     }
+    ],
+    "wires": []
+   }
+  }
+ ],
+ "layout": {
+  "type": "split",
+  "direction": "horizontal",
+  "ratio": 0.27,
+  "children": [
+   {
+    "type": "leaf",
+    "editorType": "Exercise Area",
+    "state": {}
+   },
+   {
+    "type": "split",
+    "direction": "vertical",
+    "ratio": 0.22,
+    "children": [
+     {
+      "type": "leaf",
+      "editorType": "Circuit Editor",
+      "state": {
+       "docId": "circ-1"
+      }
+     },
+     {
+      "type": "leaf",
+      "editorType": "Approximation View",
+      "state": {
+       "docId": "circ-1",
+       "cloudT": 6,
+       "picture": "ball",
+       "depth": 3,
+       "level": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "exercise": {
+  "id": "pqs11-ex05",
+  "chapter": "11",
+  "number": "11.5",
+  "title": "Approximate synthesis",
+  "level": 2,
+  "statement": "Z(π/7) is not a Clifford+T gate, so it can only be approximated. Distances are ε = min over φ of ‖U − e^{iφ}V‖, as in the Approximation View.\n\n- (a) and (b) Answer the questions below.\n- (c) Make a circuit, in this workbook, within ε = 0.03 of **Target** with at most 13 T and T† gates, from H, X, Z, S, S†, T and T†. Solovay–Kitaev’s U₂ is close enough, but look at its T-count. The Approximation View can open words for you.",
+  "done": "Both questions are answered, and some circuit is within 0.03 of “Target” with 13 T gates or fewer.",
+  "book": "textbook/pqs11.html#ex-11-5",
+  "checks": [
+   {
+    "kind": "choice",
+    "id": "rate",
+    "label": "(a) One more level",
+    "question": "With a good enough base, Solovay–Kitaev’s level n − 1 is within ε of U. About how close is level n?",
+    "options": [
+     "c·ε^(3/2), for a constant c",
+     "ε/5",
+     "ε²",
+     "c·√ε, for a constant c"
+    ],
+    "answer": 0,
+    "explain": "The level-n correction V W V† W† is built from approximations of v and w good to ε, and in the commutator their errors mostly cancel: what is left is about ε·φ, and φ ≈ √(2θ) with θ about ε. So the error goes from ε to about c·ε^(3/2). Repeated, the number of digits of precision grows by half each level, while the word grows five times, which is how the length comes out as a power of log(1/ε).",
+    "why": [
+     null,
+     "Five is how much longer each level is, not how much better.",
+     "That would need the errors in V and W to cancel completely.",
+     "That would be worse than ε for small ε: each level must improve on the one before."
+    ]
+   },
+   {
+    "kind": "choice",
+    "id": "why-commutator",
+    "label": "(b) Why a commutator",
+    "question": "Level n must fix Δ = U U_{n−1}†, a small turn. Why does Solovay–Kitaev write Δ = v w v† w† instead of just approximating Δ at level n − 1?",
+    "options": [
+     "Level n − 1 approximates any gate only to ε, and Δ is itself about ε from doing nothing, so that would gain nothing; in v w v† w† the errors of V and W mostly cancel",
+     "Because v w v† w† is always a Clifford gate",
+     "Because it makes the word shorter",
+     "Because Δ is not unitary, and v and w are"
+    ],
+    "answer": 0,
+    "explain": "Approximating Δ to ε is no better than leaving it out, since Δ is about ε from the identity. The commutator turns two coarse approximations, V and W, into a fine one, because what V and W get wrong appears with both signs.",
+    "why": [
+     null,
+     "v and w are turns by angles like √(2θ), not Clifford gates, and their commutator is the small turn Δ.",
+     "It makes it about five times longer: U_{n−1} once, and V, W and their adjoints.",
+     "Δ = U U_{n−1}† is a product of unitaries, so it is unitary."
+    ]
+   },
+   {
+    "kind": "diagram",
+    "sameAs": "Target",
+    "within": 0.03,
+    "maxT": 13,
+    "only": [
+     "H",
+     "X",
+     "Z",
+     "S",
+     "Sdg",
+     "T",
+     "Tdg"
+    ],
+    "label": "(c) Some circuit is within 0.03 of “Target”, with at most 13 T gates"
+   }
+  ],
+  "ungraded": []
+ }
+}

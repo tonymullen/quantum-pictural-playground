@@ -1,0 +1,42 @@
+/* Approximation View — H and T words near any one-qubit gate; Solovay–Kitaev (PQS §11.1.2) */
+.approx { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text-primary); font-size: 12px; }
+.approx-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+.approx-dim { color: var(--text-secondary); font-size: 11px; font-weight: normal; }
+.approx-body { flex: 1; overflow: auto; padding: 8px 12px 16px; }
+.approx-note { color: var(--text-secondary); padding: 6px 0; line-height: 1.45; max-width: 78ch; }
+.approx-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; margin-bottom: 2px; }
+.approx-section { display: flex; gap: 8px; align-items: baseline; margin: 16px 0 4px; font-weight: 600; flex-wrap: wrap; }
+.approx-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+.approx-range { width: 140px; }
+.approx-mono { font-family: var(--font-mono, monospace); font-size: 11px; color: var(--text-secondary); }
+.approx-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.approx-figure { display: flex; flex-direction: column; gap: 4px; width: 300px; }
+.approx-canvas { display: block; cursor: grab; touch-action: none; }
+.approx-canvas:active { cursor: grabbing; }
+.approx-caption { color: var(--text-secondary); font-size: 11px; line-height: 1.45; max-width: 46ch; display: flex; flex-direction: column; gap: 4px; }
+.approx-side { flex: 1; min-width: 260px; }
+.approx-best-line { line-height: 1.5; }
+.approx-word { font-family: var(--font-mono, monospace); font-size: 11px; margin: 4px 0 6px; word-break: break-word; max-width: 60ch; }
+.approx-btn { background: none; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 3px; padding: 2px 9px; font-size: 11px; cursor: pointer; margin-bottom: 8px; }
+.approx-btn:hover:not(:disabled) { border-color: var(--accent); }
+.approx-btn:disabled { opacity: 0.5; cursor: default; }
+.approx-actions { margin: 6px 0; }
+.approx-scroll { overflow-x: auto; }
+.approx-table { border-collapse: collapse; font-family: var(--font-mono, monospace); margin: 2px 0 4px; }
+.approx-table th { color: var(--text-secondary); font-weight: normal; padding: 2px 10px; text-align: right; }
+.approx-table td { padding: 2px 10px; text-align: right; }
+.approx-table tr.on td { color: var(--text-bright); background: rgba(51, 140, 237, 0.16); }
+.approx-table tr.pick { cursor: pointer; }
+.approx-table tr.pick:hover td { background: rgba(255, 255, 255, 0.05); }
+.approx-sk tr.on td { background: rgba(231, 102, 36, 0.16); }
+.approx-key { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; color: var(--text-secondary); font-size: 11px; }
+.approx-key i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.approx-key i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.approx-key i.ring { width: 8px; height: 8px; border-radius: 50%; border: 2px solid; background: none; }
+.approx-key i.dash { height: 0; border-top: 2px dashed #8a8a8a; border-radius: 0; }
+.approx-legend { display: flex; flex-wrap: wrap; gap: 2px 0; margin: 2px 0 4px; }
+.approx-chart .grid { stroke: #333; stroke-width: 1; }
+.approx-chart .tick { fill: var(--text-secondary); font-size: 10px; font-family: var(--font-sans); }
+.approx-chart .axis { fill: var(--text-secondary); font-size: 11px; font-family: var(--font-sans); }
+.approx-chart .ref { fill: none; stroke: #8a8a8a; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.approx-btn.approx-mini { margin: 0; padding: 0 6px; font-family: var(--font-sans); }
