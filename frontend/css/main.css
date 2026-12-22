@@ -76,3 +76,7 @@ body.resizing-v * {
 
 /* `hidden` must win over component display rules (e.g. display: flex) */
 [hidden] { display: none !important; }
+
+/* A sphere you turn by dragging (SphereView.js): Bloch balls, the Q-sphere */
+.sphere-canvas { display: block; cursor: grab; touch-action: none; }
+.sphere-canvas:active { cursor: grabbing; }

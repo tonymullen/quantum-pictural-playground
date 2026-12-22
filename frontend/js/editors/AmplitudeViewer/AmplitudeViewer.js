@@ -38,9 +38,13 @@ import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
 import { niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
 import { exportButton } from '../../export/ExportHub.js';
-import { circlesSource, ampListSource, stackedSource } from '../../export/Sources.js';
+import { circlesSource, ampListSource, stackedSource, qsphereSource } from '../../export/Sources.js';
+import { phaseColour, MIXED_GREY } from '../../core/PhaseColour.js';
+import { qsphereLayout } from '../../core/QSphere.js';
+import { sphereCanvas, drawQSphere, HOME_VIEW } from '../../ui/SphereView.js';
 
 const MAX_QUBITS = 10;          // up to 1024 circles
+const QSPHERE_MAX = 7;          // up to 128 dots on the Q-sphere
 const LABEL = 0.3;              // a label's height, as a fraction of a circle's cell
 const MAX_CELL = 180;           // one qubit does not fill a whole screen
 
@@ -109,11 +113,12 @@ export default class AmplitudeViewer {
     });
     this.stepWrap.append(stepLab, this.stepEl);
     this.legendEl = document.createElement('span');
-    this.legendEl.className = 'amp-dim amp-legend';
-    this.view = st.view === 'list' ? 'list' : 'circles';
+    this.legendEl.className = 'amp-legend';
+    this.view = ['list', 'qsphere'].includes(st.view) ? st.view : 'circles';
+    this._qview = { ...HOME_VIEW };       // every Q-sphere of the panel is seen from here
     this.switchEl = document.createElement('span');
     this.switchEl.className = 'numbers-switch amp-switch';
-    for (const [key, label, tip] of [['circles', 'Circles', 'Circle notation: a circle per basis state'], ['list', 'List', 'A row per basis state: amplitude, probability, phase']]) {
+    for (const [key, label, tip] of [['circles', 'Circles', 'Circle notation: a circle per basis state'], ['list', 'List', 'A row per basis state: amplitude, probability, phase'], ['qsphere', 'Q-sphere', 'The Q-sphere (as in Qiskit): a dot per basis state, higher the fewer 1s it has; area the probability, color the phase']]) {
       const b = document.createElement('button');
       b.textContent = label; b.title = tip; b.dataset.view = key;
       b.addEventListener('click', () => { if (this.view !== key) { this.view = key; this.render(); } });
@@ -130,9 +135,14 @@ export default class AmplitudeViewer {
     this.splitBox.addEventListener('change', () => { this.split = this.splitBox.checked; this.render(); });
     this.splitEl.append(this.splitBox, document.createTextNode(' Split by outcome'));
     this.splitEl.title = 'One panel per outcome of the measured wires: each outcome leaves the other wires in a state of their own, with amplitudes';
-    this.exportBtn = exportButton(() => this._exportSource(), { title: 'Export what is shown — circles or list — as PNG, JPEG, PDF or TikZ (opens Export Options)' });
-    bar.append(lab, this.selectEl, this.switchEl, this.stepWrap, this.whatEl, this.outBtn, this.wiresEl, this.splitEl, this.exportBtn, this.legendEl);
+    this.exportBtn = exportButton(() => this._exportSource(), { title: 'Export what is shown — circles, list or Q-sphere — as PNG, JPEG, PDF or TikZ (opens Export Options)' });
+    bar.append(lab, this.selectEl, this.switchEl, this.stepWrap, this.whatEl, this.outBtn, this.wiresEl, this.splitEl, this.exportBtn);
     this.el.appendChild(bar);
+    // the key, on a row of its own under the bar (it wraps, left-aligned)
+    this.el.appendChild(this.legendEl);
+    // the phase colors on the complex unit circle, in the corner (Q-sphere and List: the circles have their hands)
+    this.wheelEl = phaseWheel();
+    this.el.appendChild(this.wheelEl);
 
     this.bodyEl = document.createElement('div');
     this.bodyEl.className = 'amp-body';
@@ -151,7 +161,7 @@ export default class AmplitudeViewer {
     };
     window.addEventListener('qpp:selection', this._onSelection);
     if (typeof ResizeObserver !== 'undefined') {
-      this._ro = new ResizeObserver(() => this._layout());
+      this._ro = new ResizeObserver(() => this.onResize());
       this._ro.observe(this.bodyEl);
     }
 
@@ -169,10 +179,11 @@ export default class AmplitudeViewer {
     if (!s || s.none || !s.panels.length) return null;
     const what = `${this.doc ? this.doc.name : ''}${s.what ? ` · ${s.what}` : ''}`;
     const svg = this.bodyEl.querySelector('.circle-grid');
-    const one = (P, title) => (this.view === 'list' ? ampListSource(P, title, this) : circlesSource(P, svg ? +svg.dataset.cols : null, title, this));
+    const one = (P, title) => (this.view === 'list' ? ampListSource(P, title, this)
+      : this.view === 'qsphere' ? qsphereSource(P, this._qview, title, this) : circlesSource(P, svg ? +svg.dataset.cols : null, title, this));
     if (s.panels.length === 1 && !s.panels[0].caption && !s.panels[0].kind) return one(s.panels[0], what);
     return stackedSource(s.panels.map(P => ({ source: one(P, what), caption: [P.caption, P.short].filter(Boolean).join(' · ') })),
-      `${this.view === 'list' ? 'Amplitudes' : 'Circle notation'} · ${what}`, this.view === 'list' ? 'amplist' : 'circles', this);
+      `${this.view === 'list' ? 'Amplitudes' : this.view === 'qsphere' ? 'Q-sphere' : 'Circle notation'} · ${what}`, this.view === 'list' ? 'amplist' : this.view, this);
   }
 
   _refreshSelect() { fillDocSelect(this.selectEl, this.doc ? this.doc.id : ''); }
@@ -293,6 +304,7 @@ export default class AmplitudeViewer {
     this._key = null;
     for (const b of this.switchEl.children) b.className = b.dataset.view === this.view ? 'on' : '';
     this.bodyEl.classList.toggle('list', this.view === 'list');
+    this.bodyEl.classList.toggle('qsphere', this.view === 'qsphere');
     const s = this.state;
     const circuit = this.doc && this.doc.kind === 'circuit';
     const bookmarked = circuit && this.doc.shownBookmark !== null;
@@ -305,6 +317,7 @@ export default class AmplitudeViewer {
     this._renderWires(s);
     if (s.none) {
       this.legendEl.textContent = '';
+      this.wheelEl.hidden = true;
       this.bodyEl.innerHTML = '';
       const p = document.createElement('div'); p.className = 'amp-note'; p.textContent = s.none;
       this.bodyEl.appendChild(p);
@@ -316,9 +329,11 @@ export default class AmplitudeViewer {
     this.legendEl.textContent = (!anyPure
       ? `${ent ? 'entangled with wires not shown' : `mixed${P.length === 1 ? ` (purity ${P[0].purity.toFixed(3)})` : ''}`}: no amplitudes, so no phases · ${list ? 'bar' : 'filled area'}: probability`
       : list ? 'bar: probability, colored by phase (red 0, green π/2, cyan π, violet 3π/2)'
-        : 'filled area: probability · line and color: phase (right is 0, anticlockwise)')
+        : this.view === 'qsphere' ? 'dot area: probability · color: phase (red 0, green π/2, cyan π, violet 3π/2) · height: the number of 1s, |0…\u20600⟩ at the top'
+          : 'filled area: probability · line and color: phase (right is 0, anticlockwise)')
       + (P.some(x => x.normalised) ? ' · normalized' : '') + (P.some(x => x.part && !x.mixed && x.n) ? ' · phases relative (a part has no global phase)' : '');
-    if (list) this._list(); else this._layout();
+    this.wheelEl.hidden = !(anyPure && this.view !== 'circles');
+    if (list) this._list(); else if (this.view === 'qsphere') this._qspheres(); else this._layout();
   }
 
   /** The Wires chips (which wires to show) and the Split switch (with measured wires). */
@@ -402,7 +417,7 @@ export default class AmplitudeViewer {
       const track = cell('', 'amp-track');
       const fill = document.createElement('span'); fill.className = 'amp-fill';
       fill.style.width = `${Math.min(1, p) * 100}%`;
-      fill.style.background = s.mixed ? '#8a8a8a' : phaseColour(z);
+      fill.style.background = s.mixed ? MIXED_GREY : phaseColour(z);
       track.appendChild(fill);
       cell(pct(p), 'amp-p');
       cell(s.mixed || zero ? '' : nicePhase(z), 'amp-phase');
@@ -470,7 +485,7 @@ export default class AmplitudeViewer {
       grp.appendChild(tip);
       grp.appendChild(el('circle', { cx, cy, r: R, class: 'bg' }));
       if (m > 1e-9) {
-        grp.appendChild(el('circle', { cx, cy, r: (R * m).toFixed(2), class: s.mixed ? 'fill mixed' : 'fill', fill: s.mixed ? '#8a8a8a' : phaseColour(z) }));
+        grp.appendChild(el('circle', { cx, cy, r: (R * m).toFixed(2), class: s.mixed ? 'fill mixed' : 'fill', fill: s.mixed ? MIXED_GREY : phaseColour(z) }));
         if (!s.mixed) {
           const a = phaseDegrees(z) * Math.PI / 180;
           const line = { x1: cx, y1: cy, x2: (cx + R * Math.cos(a)).toFixed(2), y2: (cy - R * Math.sin(a)).toFixed(2) };
@@ -489,7 +504,66 @@ export default class AmplitudeViewer {
     return svg;
   }
 
-  onResize() { this._layout(); }
+  /**
+   * The Q-spheres: one per panel (one, or one per outcome), as big as the panels' arrangement allows. They are all
+   * seen from the same side, and turn together.
+   */
+  _qspheres() {
+    const s = this.state;
+    if (!s || s.none || this.view !== 'qsphere') return;
+    const P = s.panels, k = P.length;
+    const pad = 12, HEAD = P.some(x => x.caption || x.note || x.part) ? (P.some(x => x.note) ? 80 : 22) : 0, GAP = 14;
+    const W = Math.max(40, this.bodyEl.clientWidth - 2 * pad), H = Math.max(40, this.bodyEl.clientHeight - 2 * pad);
+    let best = null;
+    for (let pc = 1; pc <= k; pc++) {
+      const pr = Math.ceil(k / pc), size = Math.min((W - GAP * (pc - 1)) / pc, (H - GAP * (pr - 1)) / pr - HEAD);
+      if (!best || size > best.size) best = { pc, size };
+    }
+    const size = Math.round(Math.max(140, Math.min(520, best.size)));
+    const key = `q:${k}:${best.pc}:${size}`;
+    if (key === this._key && this.bodyEl.firstChild && this._drawn === s) return;
+    this._key = key; this._drawn = s;
+    this._spheres = [];
+    const box = document.createElement('div');
+    box.className = 'amp-panels';
+    box.style.gridTemplateColumns = `repeat(${best.pc}, auto)`;
+    for (const x of P) {
+      const wrap = document.createElement('div'); wrap.className = 'amp-panel' + (x.kind ? ` ${x.kind}` : '');
+      wrap.style.maxWidth = `${Math.max(size, 260)}px`;
+      if (HEAD) wrap.appendChild(this._panelHead(x));
+      if (x.n > QSPHERE_MAX) {
+        const m = document.createElement('div'); m.className = 'amp-note';
+        m.textContent = `${x.n} qubits: ${2 ** x.n} dots are too many to read on the Q-sphere (up to ${QSPHERE_MAX} qubits). Circles and List show up to ${MAX_QUBITS}.`;
+        wrap.appendChild(m);
+      } else if (x.n) wrap.appendChild(this._qsphere(x, size));
+      box.appendChild(wrap);
+    }
+    this.bodyEl.innerHTML = '';
+    this.bodyEl.appendChild(box);
+  }
+
+  /** One panel's Q-sphere, a canvas size × size; hovering a dot says which basis state it is, and its amplitude. */
+  _qsphere(x, size) {
+    const layout = qsphereLayout(x.labels), part = x.wireNames.length < this.state.n ? ` of ${x.wireNames.join(' ')}` : '';
+    let dots = [];
+    const sp = sphereCanvas({ size, view: this._qview,
+      title: 'Drag to turn the Q-sphere · double-click for the usual view · hover a dot for its amplitude',
+      onTurn: () => this._spheres.forEach(c => c.canvas.isConnected && c.draw()),
+      paint: (ctx, Pj, geom) => { dots = drawQSphere(ctx, Pj, geom, { layout, amps: x.amps, mixed: x.mixed }); },
+      hit: (px, py) => {
+        for (let i = dots.length - 1; i >= 0; i--) {          // the front ones were drawn last
+          const d = dots[i];
+          if (Math.hypot(px - d.px, py - d.py) > d.r + 3) continue;
+          const z = x.amps[d.index], m2 = C.abs2(z);
+          return `${x.labels[d.index]}${part} (${d.index}): ${x.mixed ? '' : `amplitude ${niceComplex(z)} · `}probability ${pct(m2)}${!x.mixed && m2 > 1e-12 ? ` · phase ${nicePhase(z)}` : ''}`;
+        }
+        return '';
+      } });
+    this._spheres.push(sp);
+    return sp.canvas;
+  }
+
+  onResize() { if (this.view === 'qsphere') this._qspheres(); else this._layout(); }
 
   destroy() {
     window.removeEventListener('qpp:selection', this._onSelection);
@@ -501,7 +575,30 @@ export default class AmplitudeViewer {
   }
 }
 
-/** The color map's hue for a phase, at full strength. */
-function phaseColour(z) {
-  return `hsl(${phaseDegrees(z).toFixed(0)}, 80%, 55%)`;
+/**
+ * A small color wheel: the complex unit circle, each phase in its color (phaseColour), 1, i, −1, −i marked. A
+ * reminder of what the colors mean, wherever there are no clock hands to say it.
+ */
+function phaseWheel() {
+  const NS = 'http://www.w3.org/2000/svg', S = 78, c = S / 2, r = 20, w = 8;
+  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const box = document.createElement('div');
+  box.className = 'amp-wheel';
+  box.title = 'Phase colors: the amplitude’s phase on the complex unit circle — red 0 (1), green π/2 (i), cyan π (−1), violet 3π/2 (−i)';
+  const svg = el('svg', { width: S, height: S, viewBox: `0 0 ${S} ${S}`, 'aria-label': 'phase color wheel' });
+  const N = 72;
+  for (let k = 0; k < N; k++) {
+    const a0 = 2 * Math.PI * k / N, a1 = 2 * Math.PI * (k + 1.06) / N, mid = (a0 + a1) / 2;
+    const pt = (a, rr) => `${(c + rr * Math.cos(a)).toFixed(2)},${(c - rr * Math.sin(a)).toFixed(2)}`;
+    const R1 = r + w / 2, R0 = r - w / 2;
+    svg.appendChild(el('path', { d: `M${pt(a0, R0)} L${pt(a0, R1)} A${R1},${R1} 0 0 0 ${pt(a1, R1)} L${pt(a1, R0)} A${R0},${R0} 0 0 1 ${pt(a0, R0)} Z`,
+      fill: phaseColour([Math.cos(mid), Math.sin(mid)]) }));
+  }
+  svg.appendChild(el('line', { x1: c - r + w, y1: c, x2: c + r - w, y2: c, class: 'axis' }));
+  svg.appendChild(el('line', { x1: c, y1: c - r + w, x2: c, y2: c + r - w, class: 'axis' }));
+  for (const [x, y, t, anchor] of [[S - 2, c, '1', 'end'], [c, 6, 'i', 'middle'], [2, c, '−1', 'start'], [c, S - 5, '−i', 'middle']]) {
+    const tx = el('text', { x, y, 'text-anchor': anchor, 'dominant-baseline': 'middle', class: 'lab' }); tx.textContent = t; svg.appendChild(tx);
+  }
+  box.appendChild(svg);
+  return box;
 }

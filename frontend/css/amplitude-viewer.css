@@ -5,7 +5,12 @@
 .amp-step { display: inline-flex; align-items: center; gap: 4px; }
 .amp-what { font-size: 11px; color: var(--text-bright); }
 .amp-what:empty { display: none; }
-.amp-legend { flex: 1 1 200px; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.amp-legend { padding: 3px 10px 0; font-size: 11px; color: var(--text-secondary); text-align: left; line-height: 1.4; }   /* under the bar; wraps */
+.amp-legend:empty { display: none; }
+.amp-wheel { position: absolute; right: 8px; bottom: 8px; z-index: 2; padding: 2px; border-radius: 6px; background: rgba(30, 30, 30, 0.82); pointer-events: auto; line-height: 0; }
+.amp-wheel[hidden] { display: none; }
+.amp-wheel .axis { stroke: #6a6a6a; stroke-width: 1; }
+.amp-wheel .lab { fill: var(--text-secondary); font-size: 10px; font-family: var(--font-mono, monospace); }
 .amp-body { flex: 1; min-height: 0; overflow: hidden; padding: 12px; display: flex; align-items: center; justify-content: center; }
 .amp-note { color: var(--text-secondary); max-width: 440px; text-align: center; line-height: 1.5; }
 .circle-grid { display: block; }
