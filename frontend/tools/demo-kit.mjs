@@ -5,7 +5,8 @@
  * Everything here uses the app's own document model, so a workbook built
  * with it is exactly what the app would save.
  */
-import DocumentStore from '../js/editors/DocumentStore.js';
+import '../js/QppSetup.js';                 // the app's document kinds and settings (core/js/App.js)
+import DocumentStore from '../core/js/editors/DocumentStore.js';
 import DiagramDocument from '../js/editors/DiagramEditor/DiagramDocument.js';
 import DiagramNode, { NODE_TYPES as NT } from '../js/editors/DiagramEditor/DiagramNode.js';
 import DiagramWire from '../js/editors/DiagramEditor/DiagramWire.js';
@@ -174,7 +175,7 @@ export const copyInto = src => d => { const c = DiagramDocument.copyOf(src); d.n
 
 /** A standalone diagram in the workbook (shown in Diagram Editor panels, insertable in proofs). */
 export function diagram(name, build) {
-  const d = DocumentStore.createDiagram(name);
+  const d = DocumentStore.create('diagram', name);
   build(d);
   d._undoStack = [];
   return d;

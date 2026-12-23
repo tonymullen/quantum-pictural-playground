@@ -28,7 +28,7 @@
  * amplitudes of its own: it is drawn in gray (the probabilities of measuring
  * just it), and the panel says so, naming the wires it is entangled with.
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, bookmarkName, sumNote } from '../Subject.js';
 import { evaluateDiagram, symbolsNote } from '../../core/ProcessDirac.js';
@@ -37,7 +37,7 @@ import { stateParts, outer } from '../../core/StateParts.js';
 import Tensor from '../../core/Tensor.js';
 import C from '../../core/Complex.js';
 import { niceComplex, nicePhase, phaseDegrees, percent as pct } from '../../core/NiceNumbers.js';
-import { exportButton } from '../../export/ExportHub.js';
+import { exportButton } from '../../../core/js/export/ExportHub.js';
 import { circlesSource, ampListSource, stackedSource, qsphereSource } from '../../export/Sources.js';
 import { phaseColour, MIXED_GREY } from '../../core/PhaseColour.js';
 import { qsphereLayout } from '../../core/QSphere.js';

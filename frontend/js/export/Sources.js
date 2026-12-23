@@ -10,6 +10,7 @@
  * A theme is how the page looks: THEMES.white (dark lines on white — for
  * papers), THEMES.transparent, THEMES.dark (as on screen).
  */
+import { THEMES } from '../../core/js/export/Themes.js';
 import { withInk, LIGHT_INK, DARK_INK } from '../editors/DiagramEditor/Ink.js';
 import { drawSigma } from '../editors/DiagramEditor/DiagramCanvas.js';
 import { orient } from '../core/FlowDirection.js';
@@ -17,17 +18,13 @@ import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, reado
 import { niceMatrix, niceComplex, nicePhase, phaseDegrees, percent as pct } from '../core/NiceNumbers.js';
 import { basisLabels } from '../core/DensityMatrix.js';
 import C from '../core/Complex.js';
-import { textToLatex } from './TikzContext.js';
+import { textToLatex } from '../../core/js/export/TikzContext.js';
 import { palette, textOn } from '../core/Palette.js';
 import { phaseColour as phaseColourOf, drawPhaseWheel, MIXED_GREY } from '../core/PhaseColour.js';
 import { qsphereLayout } from '../core/QSphere.js';
 import { projector, drawQSphere } from '../ui/SphereView.js';
 
-export const THEMES = {
-  white: { key: 'white', bg: '#ffffff', ink: LIGHT_INK, text: '#1a1a1a', faint: '#777777', track: '#e6e6e6', rim: '#555555' },
-  transparent: { key: 'transparent', bg: null, ink: LIGHT_INK, text: '#1a1a1a', faint: '#777777', track: '#e6e6e6', rim: '#555555' },
-  dark: { key: 'dark', bg: '#1e1e1e', ink: DARK_INK, text: '#e8e8e8', faint: '#9a9a9a', track: '#2a2a2a', rim: '#9a9a9a' },
-};
+export { THEMES };      // (core/js/export/Themes.js)
 
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 const sub = n => String(n).split('').map(d => SUB[+d]).join('');

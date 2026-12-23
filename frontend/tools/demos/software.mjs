@@ -293,7 +293,7 @@ DEMOS.push({
       { build: d => add(d, NT.DISCARD, 200, 190), relation: '=', note: 'Ĥ is unitary, so ⏚ ∘ Ĥ = ⏚' },
     ]);
     // A diagram to experiment with: a general state ρ, measured, the outcome copied
-    const play = DocumentStore.createDiagram('Measure and copy');
+    const play = DocumentStore.create('diagram', 'Measure and copy');
     {
       const rho = T(play, NT.STATE, 200, 330, { label: 'ρ' }); rho.process = true;
       const m = dot(play, 200, 230, ['q'], ['c']);

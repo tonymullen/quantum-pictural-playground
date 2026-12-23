@@ -4,7 +4,7 @@
  * "(none)" option. Used by the Numbers, Amplitude and Dirac editors, and the
  * Boolean View (circuits only: kinds = ['circuit']).
  */
-import DocumentStore from '../editors/DocumentStore.js';
+import DocumentStore from '../../core/js/editors/DocumentStore.js';
 
 export function fillDocSelect(select, current, { sums = true, kinds = null } = {}) {
   select.innerHTML = '';

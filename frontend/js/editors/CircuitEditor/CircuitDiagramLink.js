@@ -6,7 +6,7 @@
  * changes, so it can be opened in any Diagram Editor panel. It is a view of
  * the circuit: edits made to it are replaced on the next circuit change.
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';
 import irToDiagram from './IRToDiagram.js';
 import circuitToIR from '../../core/CircuitToIR.js';

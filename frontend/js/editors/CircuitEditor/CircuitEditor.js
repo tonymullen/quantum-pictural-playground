@@ -58,18 +58,18 @@
  */
 import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRename.js';
 import { namesUsedBy } from '../../core/ExerciseGrader.js';
-import Session from '../../workbooks/WorkbookSession.js';
+import Session from '../../../core/js/workbooks/WorkbookSession.js';
 import { latexToUnicode } from '../../core/LatexSymbols.js';
 import CircuitDocument, { MAX_QUBITS, copyCells, MACROS } from './CircuitDocument.js';
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import { derivedDiagram } from './CircuitDiagramLink.js';
 import { follow as followDiagram, setReading, copyReading } from './DiagramCircuitLink.js';
 import { READINGS, chanceText, scalarText } from '../../core/DiagramToCircuit.js';
 import { GATES, CONTROL, ANTI_CONTROL, SWAP, MEASURE, IDENTITY, wireKinds, readoutOf, readoutOutcome, registerHeading, percentText, gateText, BOX_NAME } from '../../core/CircuitGates.js';
-import Highlight from '../../core/Highlight.js';
+import Highlight from '../../../core/js/lib/Highlight.js';
 import { bookmarkName } from '../Subject.js';
-import { exportButton } from '../../export/ExportHub.js';
-import { toast } from '../../ui/Toast.js';
+import { exportButton } from '../../../core/js/export/ExportHub.js';
+import { toast } from '../../../core/js/ui/Toast.js';
 import { circuitSource } from '../../export/Sources.js';
 
 const PALETTE = [

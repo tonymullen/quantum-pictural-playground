@@ -19,6 +19,7 @@
  * A draft has no id, so nothing about it is recorded as progress and it does
  * not save itself; the server gives the assigned copy its id (a-…).
  */
+import { newDraft, draftFrom } from '../../core/js/exercises/Drafts.js';
 import DiagramDocument from '../editors/DiagramEditor/DiagramDocument.js';
 import CircuitDocument from '../editors/CircuitEditor/CircuitDocument.js';
 import ProofDocument from '../editors/EquationEditor/ProofDocument.js';
@@ -47,19 +48,7 @@ export const CHECK_KINDS = {
 export const MATRIX_PROPERTIES = { unitary: 'unitary', isometry: 'an isometry', selfAdjoint: 'self-adjoint', positive: 'positive', projector: 'a projector' };
 
 /** A new draft for the open workbook. */
-export function newDraft(title = '') {
-  return { draft: true, title, level: 1, statement: '', done: '', ungraded: [], checks: [], starter: null, assigned: [] };
-}
-
-/**
- * The author's own version of an existing exercise (e.g. a textbook one):
- * the same statement and checks, as a draft of theirs. The open workbook
- * becomes its starter.
- */
-export function draftFrom(ex, starter = null) {
-  const { id, number, book, chapter, className, answers, ...rest } = JSON.parse(JSON.stringify(ex));   // eslint-disable-line no-unused-vars
-  return { ...newDraft(), ...rest, title: rest.title || '', draft: true, starter, assigned: [] };
-}
+export { newDraft, draftFrom };
 
 /** A new check of `kind`, with sensible first values for the documents there are. */
 export function newCheck(kind, docs) {

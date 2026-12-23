@@ -92,3 +92,7 @@
 .tensor-flat { display: grid; gap: 3px; align-items: center; }
 .tensor-flat-head { font-size: 11px; text-align: center; color: var(--text-secondary); }
 .tensor-flat-head.row { text-align: right; padding-right: 4px; }
+
+/* A sphere you turn by dragging (SphereView.js): Bloch balls, the Q-sphere */
+.sphere-canvas { display: block; cursor: grab; touch-action: none; }
+.sphere-canvas:active { cursor: grabbing; }

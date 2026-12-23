@@ -93,6 +93,7 @@
  *
  * Feedback says what is missing, never what the answer is.
  */
+import { gradeExercise, registerChecks } from '../../core/js/exercises/Grader.js';
 import diagramToIR from './DiagramToIR.js';
 import SyncController from './SyncController.js';
 import { checkStep, diagramSymbols } from './ProofCheck.js';
@@ -122,15 +123,7 @@ const USES = { Tr: /\\(?:mathrm|operatorname|text)\{(?:Tr|tr|trace)\}\s*_/, SWAP
  *   Editors' patterns (patternsInLayout)
  * @returns {{ results: {label: string, ok: boolean, detail: string}[], passed: number, total: number }}
  */
-export function gradeExercise(checks, ctx) {
-  const results = (checks || []).map(c => {
-    let r;
-    try { r = GRADERS[c.kind] ? GRADERS[c.kind](c, ctx) : { ok: false, detail: `Unknown check ${c.kind}` }; }
-    catch (e) { r = { ok: false, detail: `Could not check this: ${e.message}` }; }
-    return { label: c.label, ok: !!r.ok, detail: r.detail || '', ...(c.id ? { id: c.id } : {}), kind: c.kind };
-  });
-  return { results, passed: results.filter(r => r.ok).length, total: results.length };
-}
+export { gradeExercise };
 
 /** The patterns held by Pattern Editors in a layout tree (a workbook's, or the session's, serialized). */
 export function patternsInLayout(tree) {
@@ -269,7 +262,7 @@ const OPS = {
 };
 const PROP_NAMES = { selfAdjoint: 'self-adjoint', positive: 'positive', projector: 'a projector', isometry: 'an isometry', unitary: 'unitary' };
 
-const GRADERS = {
+const GRADERS = {   // (the core knows 'choice' itself: core/js/exercises/Grader.js)
   code(c, { codes = [] }) {
     if (!codes.length) return { detail: 'There is no Code Editor with a code in it yet' };
     let best = null;
@@ -577,19 +570,7 @@ const GRADERS = {
     return { ok: true, detail: '' };
   },
 
-  choice(c, { answers = {} } = {}) {
-    const given = answers ? answers[c.id] : undefined;
-    const got = (Array.isArray(given) ? given : given === undefined || given === null ? [] : [given]).map(Number).sort((a, b) => a - b);
-    if (!got.length) return { detail: 'Not answered yet' };
-    const multi = Array.isArray(c.answer);
-    const want = (multi ? c.answer : [c.answer]).map(Number).sort((a, b) => a - b);
-    if (got.length === want.length && got.every((x, k) => x === want[k])) return { ok: true, detail: '' };
-    const wrong = got.find(x => !want.includes(x));
-    const why = wrong !== undefined && Array.isArray(c.why) ? c.why[wrong] : null;
-    if (why) return { detail: why };
-    if (multi && wrong === undefined) return { detail: 'Right so far, but there is more to tick' };
-    return { detail: multi ? 'Not quite: one you ticked is wrong' : 'Not that one: think again and try another' };
-  },
+
 
   newProof(c, { store }) {
     const exclude = new Set(c.exclude || []);
@@ -613,3 +594,5 @@ const GRADERS = {
       : 'None of your proofs uses a concrete piece (a state labeled 0 or +, an H box, a number)' };
   },
 };
+
+registerChecks(GRADERS);

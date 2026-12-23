@@ -2,6 +2,7 @@
  * Test fixtures for the diagram→Dirac translation pipeline.
  * Run by opening tests/test-fixtures.html in a browser.
  */
+import '../js/QppSetup.js';                 // the app's document kinds and settings (core/js/App.js)
 import DiagramDocument from '../js/editors/DiagramEditor/DiagramDocument.js';
 import DiagramNode, { NODE_TYPES as NT, phaseColor, screenPolar } from '../js/editors/DiagramEditor/DiagramNode.js';
 import DiagramCanvas from '../js/editors/DiagramEditor/DiagramCanvas.js';
@@ -47,24 +48,24 @@ import { addPauliBox, rebuildPauliBox, isPauliBox, isPauliString } from '../js/e
 import { circuitFromGraph } from '../js/core/ZXOptimise.js';
 import { orientTensor } from '../js/core/Interpret.js';
 import ProofDocument from '../js/editors/EquationEditor/ProofDocument.js';
-import DocumentStore from '../js/editors/DocumentStore.js';
-import EditorRegistry from '../js/editors/EditorRegistry.js';
-import { captureWorkbook, openWorkbookDocuments, summaryText } from '../js/workbooks/Workbook.js';
-import { DemoStore, LocalWorkbookStore } from '../js/workbooks/WorkbookStores.js';
+import DocumentStore from '../core/js/editors/DocumentStore.js';
+import EditorRegistry from '../core/js/editors/EditorRegistry.js';
+import { captureWorkbook, openWorkbookDocuments, summaryText } from '../core/js/workbooks/Workbook.js';
+import { DemoStore, LocalWorkbookStore } from '../core/js/workbooks/WorkbookStores.js';
 import { parseScalarLabel } from '../js/core/ScalarLabel.js';
-import { renderMiniMarkup } from '../js/core/MiniMarkup.js';
+import { renderMiniMarkup } from '../core/js/lib/MiniMarkup.js';
 import { latexToUnicode } from '../js/core/LatexSymbols.js';
 import { matrixKinds, rank, hermitianEigenvalues, singularValues, schmidtCoefficients } from '../js/core/LinAlg.js';
 import { gradeExercise, patternsInLayout, codesInLayout, namesUsedBy } from '../js/core/ExerciseGrader.js';
 import { niceReal, niceComplex, niceMatrix, nicePhase, phaseDegrees } from '../js/core/NiceNumbers.js';
 import { newDraft, draftFrom, newCheck, renameInChecks, captureFormula, captureNodes, assignmentWorkbook, starterStore, withExerciseArea } from '../js/core/ExerciseAuthoring.js';
 import { foldRegion, unfoldBox, unfoldAll, isFolded } from '../js/editors/DiagramEditor/Fold.js';
-import TikzContext, { textToLatex } from '../js/export/TikzContext.js';
+import TikzContext, { textToLatex } from '../core/js/export/TikzContext.js';
 import { diagramSource, matrixSource, quantikz, niceToLatex, THEMES, qsphereSource, ampListSource, stackedSource } from '../js/export/Sources.js';
 import { qsphereLayout } from '../js/core/QSphere.js';
 import { phaseColour as phaseColourOf, blochColour as blochColourOf, MIXED_GREY } from '../js/core/PhaseColour.js';
-import { jpegToPdf } from '../js/export/Pdf.js';
-import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../js/workbooks/ShareLink.js';
+import { jpegToPdf } from '../core/js/export/Pdf.js';
+import { encodeWorkbook, decodeWorkbook, shareURL, sharedFromHash } from '../core/js/workbooks/ShareLink.js';
 import SumDocument, { liftPure, reverseWires, weightValue, weightSymbols, weightLatex } from '../js/editors/SumEditor/SumDocument.js';
 import { densityOf, choiOf } from '../js/core/DensityMatrix.js';
 import { rank as matRank } from '../js/core/LinAlg.js';
@@ -5539,6 +5540,23 @@ log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in
     'Shift: finer, to π/24');
 }
 
+log('\n=== CORE: the playground (core/) and the Quantum Pictural Playground kept apart ===');
+if (typeof process !== 'undefined' && process.versions && process.versions.node) {
+  const { coreViolations } = await import('../tools/check-core.mjs');
+  const v = coreViolations();
+  assert(v.length === 0, `nothing under core/ imports from outside it${v.length ? `: ${v.slice(0, 3).map(x => `${x.file} → ${x.imports}`).join('; ')}` : ''}`);
+}
+{
+  const Kinds = await import('../core/js/workbooks/DocumentKinds.js');
+  const App = (await import('../core/js/App.js')).default;
+  assert(Kinds.kinds().map(k => k.kind).join() === 'circuit,diagram,proof,sum' && App.workbookFormat === 'qpp-workbook',
+    'the app registered its document kinds, in the order they open, and its workbook format');
+  const W = await import('../core/js/workbooks/Workbook.js');
+  assert(W.summaryText({ circuits: 1, diagrams: 2, proofs: 0, sums: 1 }) === '1 circuit · 2 diagrams · 1 mix/superposition', 'listings name the app’s kinds in its words');
+  const G = await import('../core/js/exercises/Grader.js');
+  assert(['choice', 'diagram', 'proof', 'goal', 'formula'].every(k => G.checkKinds().includes(k)), 'the core grades choices; the app registered its own kinds of check');
+}
+
 log('\n=== DC: Reading a diagram as a circuit ===');
 {
   const snake = (box) => {
@@ -5733,7 +5751,7 @@ log('\n=== DC: Reading a diagram as a circuit ===');
 {
   log('\nFU: A formula check that asks for a partial trace');
   DocumentStore.clear();
-  const d = DocumentStore.createDiagram('sw'); const sw = addN(d, NT.SWAP, 100, 150);
+  const d = DocumentStore.create('diagram', 'sw'); const sw = addN(d, NT.SWAP, 100, 150);
   const ok = (text, uses) => gradeExercise([{ kind: 'formula', doc: 'sw', uses }], { store: DocumentStore, formulas: [{ docId: d.id, text }] }).passed === 1;
   assert(ok('\\mathrm{SWAP}', ['SWAP']) && !ok('\\mathrm{SWAP}', ['Tr']) && ok('\\mathrm{SWAP}'),
     'uses: [\'Tr\'] turns down a formula with no partial trace, even a right one; without it, any right formula passes');

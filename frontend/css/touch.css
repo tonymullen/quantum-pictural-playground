@@ -1,5 +1,6 @@
 /*
- * Touch and pen: what a finger can drag, and room for it to aim.
+ * Touch and pen in the Quantum Pictural Playground's editors: what a finger can drag, and room for it to aim
+ * (the playground's own parts: core/css/touch.css).
  *
  * Every drag in the app uses pointer events (a mouse, a finger or a pen).
  * `touch-action: none` on a drag surface tells the browser that a finger
@@ -23,8 +24,6 @@
 .circuit-group-bracket,
 .circuit-group-ctrl,
 .cg-group-grip,
-.split-handle,
-.split-grip,
 .equation-card,
 .sphere-canvas {
   touch-action: none;
@@ -54,23 +53,12 @@
 
 /* ---- A touch screen: bigger targets ---- */
 @media (pointer: coarse) {
-  /* dividers: the line stays thin, the area that catches a finger is 24 px */
-  .split-handle::before { content: ''; position: absolute; }
-  .split-handle.horizontal::before { top: 0; bottom: 0; left: -10px; right: -10px; }
-  .split-handle.vertical::before { left: 0; right: 0; top: -10px; bottom: -10px; }
-
-  /* corner grips: always shown (there is no hover), and larger */
-  .split-grip { opacity: 0.7; width: 22px; height: 22px; }
-  .split-grip.top-right { border-top-width: 22px; border-left-width: 22px; }
-  .split-grip.bottom-left { border-bottom-width: 22px; border-right-width: 22px; }
-
   /* toolbar and palette buttons: icon buttons become 40 px squares; text buttons
      (＋ New, ◇ Diagram, ＋ Step …) keep their width and just get taller */
   .diagram-tool-btn { width: 40px; height: 40px; font-size: 17px; }
   .diagram-tool-btn.circuit-text-btn { width: auto; height: auto; min-height: 36px; padding: 0 10px; font-size: 12px; }
   .circuit-palette-btn { min-width: 40px; min-height: 40px; }
-  .numbers-btn, .wb-btn { min-height: 34px; padding-left: 10px; padding-right: 10px; }
-  .editor-area-actions button { min-width: 34px; min-height: 30px; }
+  .numbers-btn { min-height: 34px; padding-left: 10px; padding-right: 10px; }
   .palette-item { padding-top: 8px; padding-bottom: 8px; }
 
   /* toolbars wrap rather than scroll sideways: every button stays in sight, and a swipe
@@ -79,30 +67,14 @@
 }
 
 /* Buttons for what the keyboard does elsewhere (undo, select all, frame, move a step):
-   only on a touch screen */
-.touch-only { display: none !important; }
+   only on a touch screen (.touch-only: core/css/touch.css) */
 @media (pointer: coarse) {
   .tool-group.touch-only { display: flex !important; }
   .diagram-tool-btn.touch-only { display: flex !important; }
   .diagram-tool-btn.circuit-text-btn.touch-only { display: inline-flex !important; align-items: center; }
-  #app-bar .app-bar-btn.touch-only:not([hidden]) { display: inline-flex !important; }
   .diagram-tool-btn.touch-only.active { background: var(--accent-dim); color: #fff; border-color: var(--accent); }
 }
 
-/* A tooltip shown by a tap (js/ui/TapTips.js): a finger cannot hover */
-.tap-tip {
-  position: fixed;
-  z-index: 2000;
-  padding: 6px 10px;
-  border-radius: var(--radius-md);
-  background: rgba(30, 30, 30, 0.97);
-  border: 1px solid var(--accent-dim);
-  color: var(--text-bright);
-  font-size: 12px;
-  line-height: 1.4;
-  pointer-events: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-}
 @media (pointer: coarse) {
   .equation-step-move.touch-only { display: inline-flex !important; gap: 2px; flex: none; }
 }

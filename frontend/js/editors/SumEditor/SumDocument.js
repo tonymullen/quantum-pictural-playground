@@ -26,7 +26,7 @@
  *                     doubled picture in DensityMatrix's pair order)
  *   generateDirac() → { latex, familiar, pqp, info, … }
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import { evaluateDiagram } from '../../core/ProcessDirac.js';
 import { parseScalarLabel } from '../../core/ScalarLabel.js';
 import Tensor from '../../core/Tensor.js';

@@ -38,7 +38,7 @@ import { rulesFor, applyRewrite } from './Rewrites.js';
 import { foldRegion, unfoldBox, isFolded, cannotFold } from './Fold.js';
 import { addPauliBox, rebuildPauliBox, isPauliBox, isPauliString } from './PauliBox.js';
 import Ink from './Ink.js';
-import Highlight from '../../core/Highlight.js';
+import Highlight from '../../../core/js/lib/Highlight.js';
 
 // Handle sizes are in SCREEN pixels (converted with px()), so ports, wires and
 // the + handle stay grabbable however far the view is zoomed out.

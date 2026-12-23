@@ -5,7 +5,7 @@
  */
 import { renameButton, renameInPlace, renameBlockedBy } from '../../ui/InlineRename.js';
 import { namesUsedBy } from '../../core/ExerciseGrader.js';
-import Session from '../../workbooks/WorkbookSession.js';
+import Session from '../../../core/js/workbooks/WorkbookSession.js';
 import { latexToUnicode } from '../../core/LatexSymbols.js';
 import DiagramCanvas from './DiagramCanvas.js';
 import DiagramToolbar from './DiagramToolbar.js';
@@ -13,14 +13,14 @@ import { rulesFor } from './Rewrites.js';
 import { isFolded } from './Fold.js';
 import { isPauliBox } from './PauliBox.js';
 import { NODE_TYPES } from './DiagramNode.js';
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import { renderSumPicture } from './SumPicture.js';
 import { ORIENTATIONS, firstWireSide, tensorOrderLabels } from '../../core/FlowDirection.js';
 import { TENSOR_ORDERS } from '../../core/IR.js';
-import { exportButton } from '../../export/ExportHub.js';
+import { exportButton } from '../../../core/js/export/ExportHub.js';
 import { diagramSource } from '../../export/Sources.js';
 import { circuitFromDiagram } from '../CircuitEditor/DiagramCircuitLink.js';
-import { toast } from '../../ui/Toast.js';
+import { toast } from '../../../core/js/ui/Toast.js';
 
 /** How an oriented symbol reads: f, fᵀ, f†, f̄ (for states: the adjoint is ⟨ψ|). */
 function orientedName(n) {
@@ -88,7 +88,7 @@ export default class DiagramEditor {
       || DocumentStore.list('diagram').find(d => !d.ownerProof);
     let sumToShow = null;                  // a saved panel showing a mix: the canvas waits behind it
     if (doc && doc.kind === 'sum') { sumToShow = doc; doc = DocumentStore.list('diagram').find(d => !d.ownerProof); }
-    if (!doc) doc = DocumentStore.createDiagram(`Diagram ${DocumentStore.list('diagram').filter(d => !d.ownerProof).length + 1}`);
+    if (!doc) doc = DocumentStore.create('diagram', `Diagram ${DocumentStore.list('diagram').filter(d => !d.ownerProof).length + 1}`);
     this.currentDocId = doc.id;
 
     // Canvas — pass the shared document
@@ -690,7 +690,7 @@ export default class DiagramEditor {
     let k = DocumentStore.list('diagram').length + 1;
     while (DocumentStore.list('diagram').some(d => d.name === `Diagram ${k}`)) k++;
     const name = `Diagram ${k}`;
-    const doc = DocumentStore.createDiagram(name);
+    const doc = DocumentStore.create('diagram', name);
     this._leaveSum();
     this.currentDocId = doc.id;
     this.canvas.setDocument(doc);

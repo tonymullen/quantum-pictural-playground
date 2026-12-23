@@ -105,11 +105,6 @@
 }
 .circuit-ghost.removing { opacity: 0.35; filter: grayscale(1); }
 
-.circuit-toast {
-  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
-  padding: 6px 14px; border-radius: 4px; font-size: 12px;
-  background: #886600; color: #fff; pointer-events: none; z-index: 20;
-}
 
 /* Hover-linking: the step another view points at */
 .circuit-hl-band { position: absolute; z-index: 0; pointer-events: none; border-radius: 5px;

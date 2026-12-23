@@ -21,7 +21,7 @@
  *
  * Words can be opened as new circuits of the workbook.
  */
-import DocumentStore from '../DocumentStore.js';
+import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import { fillDocSelect } from '../../ui/DocPicker.js';
 import CircuitDocument from '../CircuitEditor/CircuitDocument.js';
 import { circuitTensor } from '../../core/CircuitGates.js';

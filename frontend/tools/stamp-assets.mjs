@@ -44,7 +44,7 @@ function jsFiles(dir) {
   return out.sort();
 }
 
-const MODULES = [...jsFiles('js'), ...jsFiles('textbook/js')];
+const MODULES = [...jsFiles('core/js'), ...jsFiles('js'), ...jsFiles('textbook/js')];   // core/: the playground's own (core/README.md)
 const stamps = new Map(MODULES.map(f => [f, hash(path.join(ROOT, f))]));
 
 /** The pages that load the app's modules. */
@@ -57,8 +57,8 @@ for (const page of PAGES) {
   const before = readFileSync(abs, 'utf8');
   let html = before;
 
-  // 1. stylesheets and scripts the page links to (css/… js/… beside the page)
-  html = html.replace(/(href|src)="((?:css|js)\/[^"?]+\.(?:css|js))(?:\?v=[^"]*)?"/g, (all, attr, file) =>
+  // 1. stylesheets and scripts the page links to (css/… js/… beside the page, or in core/ or above it)
+  html = html.replace(/(href|src)="((?:\.\.\/)*(?:core\/)?(?:css|js)\/[^"?]+\.(?:css|js))(?:\?v=[^"]*)?"/g, (all, attr, file) =>
     `${attr}="${file}?v=${hash(path.join(ROOT, dir, file))}"`);
 
   // 2. the import map: every module, as this page's URLs reach it ("./js/…", "../js/…")

@@ -26,16 +26,17 @@
  * Everything is relative to this folder, so the book works wherever the
  * frontend is deployed.
  */
+import '../../js/QppSetup.js';              // the app's document kinds and settings (core/js/App.js)
 import { CHAPTERS, PARTS, partOf } from './chapters.js';
 import { BIB, formatEntry } from './bib.js';
-import Activity from '../../js/core/Activity.js';
+import Activity from '../../core/js/lib/Activity.js';
 import DiagramDocument from '../../js/editors/DiagramEditor/DiagramDocument.js';
 import { drawThumbnail } from '../../js/editors/EquationEditor/EquationEditor.js';
 import { ORIENTATIONS } from '../../js/core/FlowDirection.js';
-import { DemoStore, RemoteWorkbookStore } from '../../js/workbooks/WorkbookStores.js';
-import apiBase from '../../js/core/ApiBase.js';
-import { connectProgress } from '../../js/core/ProgressSync.js';
-import { renderMiniMarkup } from '../../js/core/MiniMarkup.js';
+import { DemoStore, RemoteWorkbookStore } from '../../core/js/workbooks/WorkbookStores.js';
+import apiBase from '../../core/js/lib/ApiBase.js';
+import { connectProgress } from '../../core/js/lib/ProgressSync.js';
+import { renderMiniMarkup } from '../../core/js/lib/MiniMarkup.js';
 
 globalThis.QPP_PAGE = 'textbook';
 
