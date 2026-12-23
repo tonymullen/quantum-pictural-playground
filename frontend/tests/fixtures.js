@@ -5542,9 +5542,9 @@ log('\n=== M2a: Scratchpad — matrices, powers, commutators and exponentials in
 
 log('\n=== CORE: the playground (core/) and the Quantum Pictural Playground kept apart ===');
 if (typeof process !== 'undefined' && process.versions && process.versions.node) {
-  const { coreViolations } = await import('../tools/check-core.mjs');
+  const { coreViolations } = await import('../core/tools/check-core.mjs');
   const v = coreViolations();
-  assert(v.length === 0, `nothing under core/ imports from outside it${v.length ? `: ${v.slice(0, 3).map(x => `${x.file} → ${x.imports}`).join('; ')}` : ''}`);
+  assert(v.length === 0, `nothing under core/ imports from outside it (core/tools/check-core.mjs)${v.length ? `: ${v.slice(0, 3).map(x => `${x.file} → ${x.imports}`).join('; ')}` : ''}`);
 }
 {
   const Kinds = await import('../core/js/workbooks/DocumentKinds.js');

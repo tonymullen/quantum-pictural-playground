@@ -1,0 +1,11 @@
+{
+  "core": "frontend/core",
+  "prepare": [
+    { "cwd": "frontend", "run": "node tools/stamp-assets.mjs" }
+  ],
+  "checks": [
+    { "cwd": "frontend", "run": "node tests/run-node.mjs" },
+    { "cwd": "frontend", "run": "node tools/build-demos.mjs" },
+    { "cwd": "frontend", "run": "node tools/feature-coverage.mjs --check" }
+  ]
+}

@@ -6,7 +6,8 @@
  *   node tests/run-node.mjs --all      every line
  *
  * A tiny stand-in for the DOM: the page's #out element, localStorage, and
- * window events. Exit code 1 if anything fails.
+ * window events. Then the asset-stamp check and the core's own tests
+ * (core/tests/run.mjs). Exit code 1 if anything fails.
  */
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -36,5 +37,14 @@ for (const l of text.split('\n')) {
   const r = spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'tools', 'stamp-assets.mjs'), '--check'], { encoding: 'utf8' });
   if (r.status !== 0) { failed = true; console.log((r.stderr || r.stdout).trim()); }
   else if (all) console.log(r.stdout.trim());
+}
+// The core's own tests (core/tests/run.mjs), against its made-up app
+{
+  const { spawnSync } = await import('node:child_process');
+  const r = spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'core', 'tests', 'run.mjs')], { encoding: 'utf8' });
+  const said = (r.stdout || '').trim() + (r.stderr ? `\n${r.stderr.trim()}` : '');
+  if (r.status !== 0) failed = true;
+  if (all || r.status !== 0) console.log(`core: ${said}`);
+  else console.log(`core: ${said.split('\n').pop()}`);
 }
 process.exit(failed ? 1 : 0);
