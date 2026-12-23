@@ -14,17 +14,20 @@
  * otherwise the file is downloaded.
  */
 import { currentExport, onExport, offExport } from '../../export/ExportHub.js';
-import { THEMES } from '../../../../js/export/Sources.js';
+import { THEMES } from '../../export/Themes.js';
+import App from '../../App.js';
 import TikzContext from '../../export/TikzContext.js';
 import { saveBlob, canChooseLocation } from '../../export/Save.js';
 import { jpegToPdf } from '../../export/Pdf.js';
 
 const FORMATS = [['png', 'PNG'], ['jpg', 'JPEG'], ['pdf', 'PDF'], ['tex', 'LaTeX']];
-const LATEX_KIND = { tikz: 'TikZ', quantikz: 'Quantikz', amsmath: 'amsmath (pmatrix)' };
+/** The LaTeX kinds an export can offer: TikZ and amsmath, and the app's own (App.latexKinds). */
+const CORE_LATEX = { tikz: { label: 'TikZ', tip: 'The picture itself, in TikZ', package: '\\usepackage{tikz}' },
+  amsmath: { label: 'amsmath (pmatrix)', tip: 'The entries as a pmatrix', package: '\\usepackage{amsmath}' } };
+const latexKind = k => ({ ...CORE_LATEX.tikz, label: k, ...CORE_LATEX[k], ...(App.latexKinds[k] || {}) });
 /** ACM two-column (acmart sigconf): \textwidth ≈ 7 in, \columnwidth ≈ 3.33 in. */
 const WIDTHS = { full: { tex: '\\textwidth', pt: '506pt', label: 'Full width — \\textwidth (7 in, figure*)' },
   half: { tex: '\\columnwidth', pt: '241pt', label: 'Half width — \\columnwidth (3.33 in, figure)' } };
-const PACKAGE = { tikz: '\\usepackage{tikz}', quantikz: '\\usepackage{tikz}\n\\usepackage{quantikz}', amsmath: '\\usepackage{amsmath}' };
 
 /** Draw a source onto a new canvas `width` pixels wide. */
 export function renderToCanvas(source, width, theme, opts = {}) {
@@ -49,7 +52,7 @@ export function latexFor(source, { kind = source.latexKinds[0], width = 'half', 
     body = t.toTikz({ width: W, naturalWidth: source.size(opts).w });
   }
   if (!standalone) return body;
-  return [`\\documentclass[border=4pt${kind === 'amsmath' ? ',varwidth' : ''}]{standalone}`, PACKAGE[kind] || PACKAGE.tikz, '\\usepackage{xcolor}',
+  return [`\\documentclass[border=4pt${kind === 'amsmath' ? ',varwidth' : ''}]{standalone}`, latexKind(kind).package, '\\usepackage{xcolor}',
     '\\begin{document}', body, '\\end{document}', ''].join('\n');
 }
 
@@ -102,7 +105,7 @@ export default class ExportEditor {
     }
     el.appendChild(head);
     if (!s) {
-      el.appendChild(h('div', 'export-note', 'Click ⤓ Export in a Diagram, Proof, Circuit, Amplitude Viewer or Numbers editor (each matrix and vector has one) to export it here.'));
+      el.appendChild(h('div', 'export-note', App.exportNote));
       return;
     }
     const form = h('div', 'export-form');
@@ -142,7 +145,7 @@ export default class ExportEditor {
       row('Background', choice('bg', [['white', 'White', 'Dark lines on white — for papers'],
         ['transparent', 'Transparent', 'No background (PNG only)', o.format !== 'png'], ['dark', 'Dark', 'As on screen']], o.bg, v => { o.bg = v; }));
     } else {
-      row('LaTeX', choice('latexKind', s.latexKinds.map(k => [k, LATEX_KIND[k], k === 'quantikz' ? 'The circuit in Quantikz (needs the quantikz package)' : k === 'amsmath' ? 'The entries as a pmatrix' : 'The picture itself, in TikZ']), o.latexKind, v => { o.latexKind = v; }));
+      row('LaTeX', choice('latexKind', s.latexKinds.map(k => [k, latexKind(k).label, latexKind(k).tip]), o.latexKind, v => { o.latexKind = v; }));
       if (o.latexKind !== 'amsmath') {
         row('Size', choice('latexWidth', Object.entries(WIDTHS).map(([k, w]) => [k, k === 'full' ? 'Full width' : 'Half width', w.label]), o.latexWidth, v => { o.latexWidth = v; }),
           h('span', 'export-dim', o.latexWidth === 'full' ? '\\textwidth · 7 in (ACM two-column)' : '\\columnwidth · 3.33 in (ACM two-column)'));
@@ -198,7 +201,7 @@ export default class ExportEditor {
     el.appendChild(foot);
     this.statusEl = h('div', 'export-status',
       canChooseLocation() ? 'Save… asks where to save the file.' : 'This browser saves to its downloads folder (Chrome and Edge let you choose where).');
-    if (o.format === 'tex') this.statusEl.textContent += ` Needs ${PACKAGE[o.latexKind].replace(/\n/g, ' ')}${o.latexKind === 'tikz' ? ' and xcolor' : ''}.`;
+    if (o.format === 'tex') this.statusEl.textContent += ` Needs ${latexKind(o.latexKind).package.replace(/\n/g, ' ')}${o.latexKind === 'tikz' ? ' and xcolor' : ''}.`;
     el.appendChild(this.statusEl);
   }
 

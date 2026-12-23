@@ -340,7 +340,7 @@ export default class CodeEditor {
     if (code.gens.some(g => signOf(g)) || [...L.X, ...L.Z].some(P => signOf(P))) { this._say('The diagram is drawn for generators and logical operators with + signs'); return; }
     const form = this.state.form;
     if (L[form].some(P => (form === 'X' ? P.z : P.x))) { this._say(`The ${form}-form needs all-${form} ${form}̄s`); return; }
-    const d = DocumentStore.createDiagram(`Encoder, ${form}-form (⟦${code.n},${code.k}⟧)`);
+    const d = DocumentStore.create('diagram', `Encoder, ${form}-form (⟦${code.n},${code.k}⟧)`);
     encoderDiagram(d, code, L, form);
     d._undoStack = [];
     d.notify && d.notify();

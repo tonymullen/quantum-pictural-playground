@@ -17,7 +17,7 @@
  * exponent, and the circuit that comes out, with its T-count.
  */
 import DocumentStore from '../../../core/js/editors/DocumentStore.js';
-import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import CircuitDocument from '../CircuitEditor/CircuitDocument.js';
 import { optimise, gatesToColumns } from '../../core/ZXOptimise.js';
 import { circuitTensor } from '../../core/CircuitGates.js';

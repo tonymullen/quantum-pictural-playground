@@ -13,7 +13,7 @@
  * There is no "forgot password" email: the app sends none. The administrator
  * (or a teacher, through them) makes a reset link instead, and the dialog says so.
  */
-import { DIAGRAM } from './Splash.js';
+import { art } from './Splash.js';
 
 const MIN = 8;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -62,7 +62,7 @@ export function openAccountDialog(account, { mode = 'login', token = null, link 
     back.className = 'login-backdrop';
     back.innerHTML = `
       <div class="login-card" role="dialog" aria-modal="true">
-        <div class="login-art">${DIAGRAM}</div>
+        <div class="login-art">${art()}</div>
         <form class="login-dialog" novalidate></form>
       </div>`;
     document.body.appendChild(back);

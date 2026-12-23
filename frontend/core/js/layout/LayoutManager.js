@@ -3,6 +3,7 @@
  * LeafNode: { type:'leaf', areaId, area }
  * SplitNode: { type:'split', direction, ratio, children:[node,node], handle }
  */
+import App from '../App.js';
 import EditorArea from './EditorArea.js';
 import SplitHandle from './SplitHandle.js';
 import EditorRegistry from '../editors/EditorRegistry.js';
@@ -170,21 +171,8 @@ export default class LayoutManager {
     for (const a of this.areas.values()) a.onResize();
   }
 
-  /**
-   * The default layout:
-   *   ┌──────────────┬──────────────┐
-   *   │ Circuit      │ Diagram      │
-   *   ├──────────────┴──────────────┤
-   *   │ Dirac                       │
-   *   └─────────────────────────────┘
-   */
-  static defaultSpec() {
-    return { type: 'split', direction: 'vertical', ratio: 0.6, children: [
-      { type: 'split', direction: 'horizontal', ratio: 0.45, children: [
-        { type: 'leaf', editorType: 'Circuit Editor' },
-        { type: 'leaf', editorType: 'Diagram Editor' } ] },
-      { type: 'leaf', editorType: 'Dirac Formula Editor' } ] };
-  }
+  /** The panels of a new workbook: the app's (App.defaultLayout). */
+  static defaultSpec() { return App.defaultLayout(); }
 
   /** The layout as plain data: splits, plus each panel's editor type and state. */
   serialize() {

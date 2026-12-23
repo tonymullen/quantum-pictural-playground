@@ -15,6 +15,7 @@
  * The workbook itself keeps the author's own work (the model answer); only
  * the starter is assigned. See core/ExerciseAuthoring.js.
  */
+import { confirmClick } from '../../../core/js/ui/ConfirmClick.js';
 import Session from '../../../core/js/workbooks/WorkbookSession.js';
 import DocumentStore from '../../../core/js/editors/DocumentStore.js';
 import Account from '../../../core/js/lib/Account.js';
@@ -305,11 +306,10 @@ export default class ExerciseAuthor {
   /** Grade the draft's checks on this workbook and on its starter (used by tests and drives too). */
   tryChecks() {
     const ex = this.ex;
-    const formulas = this.panel.constructor.writtenFormulas();
     applyGoals(DocumentStore.list('proof'), ex.checks);
-    const here = gradeExercise(ex.checks, { store: DocumentStore, formulas, patterns: this.panel.constructor.writtenPatterns(), codes: this.panel.constructor.writtenCodes() });
+    const here = gradeExercise(ex.checks, this.panel.gradingContext());
     const st = starterStore(ex);
-    const starter = st ? gradeExercise(ex.checks, { store: st, formulas: [], patterns: patternsInLayout(ex.starter.layout), codes: codesInLayout(ex.starter.layout) }) : null;
+    const starter = st ? gradeExercise(ex.checks, { store: st, patterns: patternsInLayout(ex.starter.layout), codes: codesInLayout(ex.starter.layout), formulas: [] }) : null;
     this.trial = { here, starter };
     this.panel.render();
     return this.trial;
@@ -404,15 +404,7 @@ export default class ExerciseAuthor {
   }
 }
 
-/** A second click confirms (the app has no dialogs). */
-export function confirmClick(btn, question, action) {
-  if (btn.dataset.armed) { action(); return; }
-  btn.dataset.armed = '1';
-  const was = btn.textContent;
-  btn.textContent = question;
-  btn.classList.add('armed');
-  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = was; btn.classList.remove('armed'); } }, 4000);
-}
+export { confirmClick };
 
 /**
  * Each check kind's fields (called with `this` = the ExerciseAuthor).

@@ -245,7 +245,7 @@ export default class PatternEditor {
   _asDiagram() {
     const p = this.pattern;
     if (!p.vertices.length) { this._say('Add some vertices first'); return; }
-    const d = DocumentStore.createDiagram(`Pattern (${p.vertices.length} vertices)`);
+    const d = DocumentStore.create('diagram', `Pattern (${p.vertices.length} vertices)`);
     const maxX = Math.max(...p.vertices.map(v => v.x));
     const at = v => ({ x: 80 + v.y * 1.2, y: 80 + (maxX - v.x) * 1.2 });   // the pattern's x is time: up the page
     const other = v => !v.output && planeOf(v) !== 'XY';               // XZ, YZ: its effect is an X spider on a leg of its own

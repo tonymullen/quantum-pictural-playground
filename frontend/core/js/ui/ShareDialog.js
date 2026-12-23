@@ -5,6 +5,7 @@
  *
  *   openShareDialog(url, { name })
  */
+import App from '../App.js';
 import { LONG_LINK } from '../workbooks/ShareLink.js';
 
 export function openShareDialog(url, { name = 'this workbook' } = {}) {
@@ -19,7 +20,7 @@ export function openShareDialog(url, { name = 'this workbook' } = {}) {
   field.readOnly = true; field.spellcheck = false; field.value = url; field.rows = 3;
   box.appendChild(field);
   const long = url.length > LONG_LINK;
-  box.appendChild(h('p', 'login-note', 'Anyone who opens this link gets their own copy of the workbook: its circuits, diagrams, proofs and panels. '
+  box.appendChild(h('p', 'login-note', `Anyone who opens this link gets their own copy of the workbook: ${App.shareNote}. `
     + 'Their changes don’t come back to you, and yours don’t reach them. The workbook is inside the link itself, so no account or server is needed.'));
   box.appendChild(h('p', 'login-note' + (long ? ' share-long' : ''), long
     ? `This link is long (${url.length.toLocaleString()} characters): some chat apps and mail programs cut long links short. If it doesn’t open for the other person, send it as a file or a message attachment instead.`

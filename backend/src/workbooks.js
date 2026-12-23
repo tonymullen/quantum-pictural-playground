@@ -19,9 +19,7 @@
  */
 import express from 'express';
 import { HttpError, objectId, wrap } from './http.js';
-import { FORMAT, VERSION, summarize } from './workbookFormat.js';
-
-const KINDS = new Set(['circuit', 'diagram', 'proof', 'sum']);
+import { FORMAT, VERSION, summarize, kindOk } from './workbookFormat.js';
 
 
 /** Check a workbook's shape (the app checks the meaning when it opens one). */
@@ -34,7 +32,7 @@ export function validateWorkbook(wb) {
   if (wb.description !== undefined && (typeof wb.description !== 'string' || wb.description.length > 5000)) bad('description too long');
   if (!Array.isArray(wb.documents)) bad('documents must be a list');
   for (const d of wb.documents) {
-    if (!d || !KINDS.has(d.kind) || typeof d.id !== 'string' || !d.data || typeof d.data !== 'object') bad('a document is malformed');
+    if (!d || !kindOk(d.kind) || typeof d.id !== 'string' || !d.data || typeof d.data !== 'object') bad('a document is malformed');
   }
   if (!wb.layout || typeof wb.layout !== 'object') bad('layout missing');
   if (wb.exercise !== undefined && wb.exercise !== null) {
@@ -74,7 +72,7 @@ export function workbooksRouter({ db }) {
     res.json({ id: String(w._id), revision: w.revision, workbook: JSON.parse(w.content) });
   }));
 
-  const fields = wb => ({ name: wb.name.trim(), description: wb.description || '', summary: summarize(wb.documents),
+  const fields = wb => ({ name: wb.name.trim(), description: wb.description || '', summary: summarize(wb.documents, wb.summary),
     exerciseId: exerciseIdOf(wb), format: wb.format, version: wb.version, content: JSON.stringify(wb) });
 
   r.post('/', wrap(async (req, res) => {

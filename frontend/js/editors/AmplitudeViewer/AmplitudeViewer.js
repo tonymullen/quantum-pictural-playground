@@ -29,7 +29,7 @@
  * just it), and the panel says so, naming the wires it is entangled with.
  */
 import DocumentStore from '../../../core/js/editors/DocumentStore.js';
-import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, bookmarkName, sumNote } from '../Subject.js';
 import { evaluateDiagram, symbolsNote } from '../../core/ProcessDirac.js';
 import { stateFromDoubled, basisLabels } from '../../core/DensityMatrix.js';

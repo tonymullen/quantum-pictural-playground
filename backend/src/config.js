@@ -21,6 +21,8 @@
  *   TRUST_PROXY         1 behind one proxy or load balancer (most cloud hosts), so the
  *                       rate limits on logging in see each client's own address
  *   NODE_ENV            "production" turns on the production checks below
+ *   WORKBOOK_FORMAT, DOCUMENT_KINDS  which app's workbooks it keeps (workbookFormat.js)
+ *   COOKIE_NAME         the session cookie (qpp_session); APP_NAME the name it gives itself in its log
  */
 export function loadConfig(env = process.env) {
   const production = env.NODE_ENV === 'production';

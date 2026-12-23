@@ -21,7 +21,7 @@
  * Any other gate (H, a rotation, a measurement) is named, and nothing is shown.
  */
 import DocumentStore from '../../../core/js/editors/DocumentStore.js';
-import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import CircuitDocument, { subCircuit } from '../CircuitEditor/CircuitDocument.js';
 import { analyse, synthesise, parityText, subspaceOf, andForm, andFormOfTable, oracleOf } from '../../core/BooleanCircuit.js';
 import DiagramDocument from '../DiagramEditor/DiagramDocument.js';

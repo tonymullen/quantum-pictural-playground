@@ -43,14 +43,14 @@ A live demo (front end only, no login) can be found
 
   ![Exercise 4.3 done both ways: the proof done PQP's way (through a snake) and the one-click slide are both solved, and Submit shows all checks passing](docs/images/exercise-submit.png)
 
-- **Your work and progress** (signed in): an exercise keeps its own work. Your first change to a starter saves a copy to My Workbooks, "3.8 … (my work)", and later changes save to it a moment after you make them. Opening the exercise again opens your copy, whether from the Demos, the book's starter link or a reload. **Start over** puts the starter back. The Exercise Area also shows what the server has recorded: "✓ Solved Nov 22", or your last submission and the checks it still lacked, and the hints you opened (`js/core/MyProgress.js`). Signed out, it suggests logging in to keep both
-- **Activity**: opening a hint or a starter, solving an exercise and each Submit (with its score) are recorded as events (`js/core/Activity.js`). With a backend, they are sent to it in batches (`js/core/ProgressSync.js`; kept and retried if a send fails) and kept as the student's **progress** on their user record: each exercise opened, hints seen, submissions and best score, and when it was solved (see `backend/README.md`)
+- **Your work and progress** (signed in): an exercise keeps its own work. Your first change to a starter saves a copy to My Workbooks, "3.8 … (my work)", and later changes save to it a moment after you make them. Opening the exercise again opens your copy, whether from the Demos, the book's starter link or a reload. **Start over** puts the starter back. The Exercise Area also shows what the server has recorded: "✓ Solved Nov 22", or your last submission and the checks it still lacked, and the hints you opened (`core/js/lib/MyProgress.js`). Signed out, it suggests logging in to keep both
+- **Activity**: opening a hint or a starter, solving an exercise and each Submit (with its score) are recorded as events (`core/js/lib/Activity.js`). With a backend, they are sent to it in batches (`core/js/lib/ProgressSync.js`; kept and retried if a send fails) and kept as the student's **progress** on their user record: each exercise opened, hints seen, submissions and best score, and when it was solved (see `backend/README.md`)
 
 ### Starting, signing in, and classes
 - **Landing**: the app opens on a new, empty workbook, under a welcome splash (after Blender's) that fades on the first mouse move, key or click. Pointers to the demos, the textbook and logging in are on the splash. A `?demo=<id>` or `?open=<file>` link opens that workbook instead, with no splash. `?nosplash` also skips it.
-- **Accounts** (app bar, when the server is running): **Create account** with an email address, a password (at least 8 characters) and your name, then **Log in**. While you are signed in, My Workbooks and your exercise progress are kept on the server. Your name's menu has **Change password…** and **Log out**. The app sends no email: a forgotten password is reset with a link from the administrator (`js/core/Account.js`, `js/ui/AccountDialog.js`)
-- **🛡 Admin** (the administrator only: an account with `admin: true`, set in the database by hand; see `backend/README.md`): every account, class and teacher-made exercise in one panel. Make an account a teacher or a student, put people in classes, take them out or move them, and make a password-reset link for anyone. Hide an exercise from students or show it, withdraw or restore it, and move or copy it to another class. **Invite a teacher** by email: you get a link to send them, and the account they create with it is a teacher's (`js/editors/AdminPanel/`)
-- **👥 Classes** (a panel, `js/editors/ClassesPanel/`):
+- **Accounts** (app bar, when the server is running): **Create account** with an email address, a password (at least 8 characters) and your name, then **Log in**. While you are signed in, My Workbooks and your exercise progress are kept on the server. Your name's menu has **Change password…** and **Log out**. The app sends no email: a forgotten password is reset with a link from the administrator (`core/js/lib/Account.js`, `core/js/ui/AccountDialog.js`)
+- **🛡 Admin** (the administrator only: an account with `admin: true`, set in the database by hand; see `backend/README.md`): every account, class and teacher-made exercise in one panel. Make an account a teacher or a student, put people in classes, take them out or move them, and make a password-reset link for anyone. Hide an exercise from students or show it, withdraw or restore it, and move or copy it to another class. **Invite a teacher** by email: you get a link to send them, and the account they create with it is a teacher's (`core/js/editors/AdminPanel/`)
+- **👥 Classes** (a panel, `core/js/editors/ClassesPanel/`):
   - Teachers create classes, and the creator becomes the class's instructor. A teacher is an account with the instructor role, granted by the administrator (🛡 Admin, or an invitation to teach), or with `npm run teacher -- <email>` in `backend/`. Other accounts can only join classes.
   - The instructor chooses how students join: **with the class code** (students enter it under *Join a class*; *New code* replaces it), or **only by the instructor, by email**. Adding by email works in either mode.
   - An address that hasn't logged in yet is invited, and joins the class at its first login.
@@ -302,7 +302,10 @@ with `cd backend && npm test`.
 
 ```
 frontend/                 # the app: static files, no build step
-  index.html, css/, js/   #   (js/ below)
+  core/                   #   the playground itself, with no quantum in it: app bar, panels, workbooks,
+                          #   accounts and classes, exercises, export (core/README.md: how an app plugs in)
+  index.html, css/, js/   #   the Quantum Pictural Playground on top of it (js/ below; js/QppSetup.js and
+                          #   js/app.js describe it to the core)
   textbook/               #   the textbook: static pages (index, ch03, references), css/, js/
   demos/                  #   Demo workbooks (JSON, generated): index.json, textbook/chNN/, software/
   tests/                  #   browser unit tests (tests/test-fixtures.html)
@@ -314,19 +317,20 @@ docs/                     # design notes and README images
 ```
 
 ```
+core/js/                              # the playground (core/README.md)
+├── App.js, Shell.js                  # What the app says it is (configure); the app bar, layout, first workbook
+├── workbooks/                        # Workbook format and document kinds, stores (Demos, My Workbooks), session, share links
+├── layout/                           # Panels: LayoutManager, EditorArea, SplitHandle
+├── editors/                          # DocumentStore, EditorRegistry; Workbook Browser, Exercise Area, Classes, Admin, Export Options
+├── exercises/                        # The grader (choice; the app's checks registered) and drafts
+├── export/                           # ExportHub, Themes, TikzContext (anything that draws itself becomes TikZ), Pdf, Save
+├── lib/                              # Account, ApiBase, Activity, ProgressSync, MyProgress, Highlight, MiniMarkup
+└── ui/                               # Splash, AccountDialog, ShareDialog, Toast, TapTips, ScrollKeeper, ConfirmClick
+
 js/
-├── app.js                            # Boot: register editors, app bar, account; a new workbook under the splash
-├── workbooks/
-│   ├── Workbook.js                   # Workbook format: capture / open (documents + layout)
-│   ├── WorkbookStores.js             # Demos (read-only), My Workbooks (the server, or browser storage)
-│   ├── WorkbookSession.js            # The open workbook, unsaved changes, save / save a copy
-│   └── ShareLink.js                  # A workbook in a link: compressed into the URL's #wb= fragment
-├── export/                           # Export: what each editor exports, and how
-│   ├── ExportHub.js                  # The thing being exported; the ⤓ Export buttons
-│   ├── Sources.js                    # Diagrams, proofs, circuits (+ Quantikz), circles, amplitude lists, matrices (+ pmatrix)
-│   ├── TikzContext.js                # A stand-in canvas that writes TikZ: anything that draws itself becomes TikZ
-│   ├── Pdf.js                        # A one-page PDF around a JPEG, written by hand
-│   └── Save.js                       # Save dialog (File System Access) or download
+├── app.js, QppSetup.js               # The Quantum Pictural Playground described to the core: editors, menu, workspaces,
+│                                     # splash, bar buttons; its document kinds, workbook format, names (Node-safe)
+├── export/Sources.js                 # Diagrams, proofs, circuits (+ Quantikz), circles, amplitude lists, matrices (+ pmatrix)
 ├── core/                             # Sync engine (pure computation, no DOM)
 │   ├── FlowDirection.js              # Single source of truth for diagram convention
 │   ├── Complex.js                    # Complex arithmetic as [re,im] pairs

@@ -22,6 +22,7 @@
  * be provable). The JSON files are the data the app ships; edit these
  * scripts, not them.
  */
+import '../js/QppSetup.js';                 // the app's document kinds and settings (core/js/App.js)
 import { writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';

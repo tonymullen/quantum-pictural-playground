@@ -24,7 +24,7 @@
  * panel keeps the numbers one glance away.
  */
 import DocumentStore from '../../../core/js/editors/DocumentStore.js';
-import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subjectOf, sumNote, bookmarkName } from '../Subject.js';
 import { densityOf, pureVector, basisLabels, choiOf } from '../../core/DensityMatrix.js';
 import { evaluateDiagram, symbolsNote } from '../../core/ProcessDirac.js';

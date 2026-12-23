@@ -33,11 +33,12 @@ import Session from '../../workbooks/WorkbookSession.js';
 import DocumentStore from '../DocumentStore.js';
 import Activity from '../../lib/Activity.js';
 import { renderMiniMarkup } from '../../lib/MiniMarkup.js';
-import { gradeExercise, patternsInLayout, codesInLayout } from '../../../../js/core/ExerciseGrader.js';
+import { gradeExercise } from '../../exercises/Grader.js';
 import Account from '../../lib/Account.js';
 import MyProgress from '../../lib/MyProgress.js';
-import ExerciseAuthor, { confirmClick } from '../../../../js/editors/ExercisePanel/ExerciseAuthor.js';
-import { newDraft, draftFrom, applyGoals } from '../../../../js/core/ExerciseAuthoring.js';
+import { confirmClick } from '../../ui/ConfirmClick.js';
+import { newDraft, draftFrom } from '../../exercises/Drafts.js';
+import App from '../../App.js';
 
 export const LEVELS = { 1: '★ Warm-up', 2: '★★ Practice', 3: '★★★ Challenge' };
 
@@ -51,7 +52,7 @@ export default class ExercisePanel {
     this.container.appendChild(this.el);
     this._grade = null;          // the last submission's results, kept until the exercise changes
     this._gradeFor = null;
-    this.author = new ExerciseAuthor(this);
+    this.author = App.authoring ? new App.authoring.Author(this) : null;   // the teachers' authoring form, if the app has one
     this._preview = false;       // an author looking at their draft as students will
     this._quiet = false;         // the authoring form's own edits: no re-render (it keeps its focus)
     this._onChange = () => { if (this._grade) this._grade.stale = true; if (!this._quiet) this._schedule(); };
@@ -94,7 +95,7 @@ export default class ExercisePanel {
     if (!ex) {
       this._preview = false;
       el.appendChild(this._p('This workbook is not an exercise. The textbook’s exercises are in ▤ Workbooks ▸ Demos ▸ Textbook, one folder per chapter; your class’s assignments are in 👥 Classes.', 'exercise-dim'));
-      if (this._teacher()) {
+      if (this._teacher() && this.author) {
         const b = document.createElement('button');
         b.className = 'wb-btn exercise-make';
         b.textContent = '✎ Make this workbook an exercise';
@@ -104,7 +105,7 @@ export default class ExercisePanel {
       }
       return;
     }
-    if (ex.draft && !this._preview) { this.author.render(el); return; }
+    if (ex.draft && !this._preview && this.author) { this.author.render(el); return; }
     if (ex.draft) {
       const bar = document.createElement('div');
       bar.className = 'exercise-viewing';
@@ -136,8 +137,8 @@ export default class ExercisePanel {
       done.innerHTML = `<span class="exercise-done-label">You're done when:</span> ${renderMiniMarkup(ex.done).replace(/^<p>|<\/p>$/g, '')}`;
       el.appendChild(done);
     }
-    // Live progress of the proofs that are this exercise's goals
-    for (const p of DocumentStore.list('proof')) {
+    // Live progress of the documents that are this exercise's goals (a proof to finish)
+    for (const p of DocumentStore.list().filter(d => typeof d.goalStatus === 'function')) {
       const st = p.goalStatus && p.goalStatus();
       if (!st) continue;
       const row = this._p(`${p.name}: ${st.message}`, 'exercise-status ' + (st.solved ? 'solved' : 'open'));
@@ -161,26 +162,21 @@ export default class ExercisePanel {
       a.addEventListener('click', () => Activity.log('exercise-book-opened', { exercise: ex.id }));
       el.appendChild(a);
     }
-    if (this._teacher() && !ex.draft && Session.current.origin !== 'view') {
+    if (this._teacher() && this.author && !ex.draft && Session.current.origin !== 'view') {
       const own = document.createElement('button');
       own.className = 'wb-btn exercise-make';
       own.textContent = '✎ Make my own version';
       own.title = 'Turn this into a draft of your own — the same statement and checks, with this workbook as its starter — to change and assign to a class';
       own.addEventListener('click', () => confirmClick(own, 'Make this workbook your own draft (it stops being this exercise)? Click again', () => {
         const wb = Session.capture();
-        // (a textbook goal keeps its step count and relation on the proof: the draft's goal checks carry them)
-        const proofs = DocumentStore.list('proof');
-        const checks = (ex.checks || []).map(c => {
-          const g = c.kind === 'goal' && (proofs.find(p => p.name === c.proof) || {}).goal;
-          return g ? { ...c, minSteps: g.minSteps || 1, ...(g.relation ? { relation: g.relation } : {}) } : c;
-        });
-        const draft = draftFrom({ ...ex, checks }, { documents: wb.documents, layout: wb.layout, savedAt: new Date().toISOString() });
+        const draft = draftFrom(App.authoring.prepareDraft ? App.authoring.prepareDraft(ex, DocumentStore) : ex,
+          { documents: wb.documents, layout: wb.layout, savedAt: new Date().toISOString() });
         // (a demo, an assignment, or one's work on an exercise is not saved over: the draft starts unsaved)
         const inPlace = Session.current.origin === 'mine' && !ex.id;
         Session.current = { ...Session.current, preview: false, name: `${ex.title || 'Exercise'} (my version)`,
           ...(inPlace ? {} : { origin: 'new', storeId: null }) };
         Session.setExercise(draft);
-        applyGoals(DocumentStore.list('proof'), draft.checks);
+        if (App.authoring.afterDraft) App.authoring.afterDraft(draft, DocumentStore);
       }));
       el.appendChild(own);
     }
@@ -390,7 +386,7 @@ export default class ExercisePanel {
     const ex = Session.current.exercise;
     if (!ex || !ex.checks) return null;
     const answers = { ...(ex.answers || {}) };
-    const g = gradeExercise(ex.checks, { store: DocumentStore, formulas: ExercisePanel.writtenFormulas(), answers, patterns: ExercisePanel.writtenPatterns(), codes: ExercisePanel.writtenCodes() });
+    const g = gradeExercise(ex.checks, { ...this.gradingContext(), answers });
     this._grade = { ...g, stale: false, answers };
     this._gradeFor = ex.id;
     if (!this._records()) { this.render(); return g; }   // a student's work, a preview, a draft: not your own submission
@@ -401,29 +397,11 @@ export default class ExercisePanel {
     return g;
   }
 
-  /**
-   * What the student has written in Dirac Formula Editors: each editor's own
-   * expression (if they typed it, not Generate) for its linked document, and
-   * every saved formula (each saved for the document it was written for).
-   */
-  static writtenFormulas() {
-    const out = [];
-    const walk = n => {
-      if (!n) return;
-      if (n.type === 'split') { n.children.forEach(walk); return; }
-      const st = n.state;
-      if (n.editorType !== 'Dirac Formula Editor' || !st) return;
-      if (st.authored && st.text) out.push({ docId: st.docId || null, text: st.text });
-      for (const f of st.formulas || []) out.push(typeof f === 'string' ? { docId: null, text: f } : { docId: f.docId || null, text: f.text });
-    };
-    walk(Session._layout && Session._layout.serialize());
-    return out;
+  /** What the grader is given about the open work: the documents, and whatever else the app's checks read. */
+  gradingContext() {
+    const spec = Session._layout && Session._layout.serialize();
+    return { store: DocumentStore, ...(App.gradingContext ? App.gradingContext(spec, DocumentStore) : {}) };
   }
-
-  /** The patterns in the session's Pattern Editors (for a 'pattern' check). */
-  static writtenPatterns() { return patternsInLayout(Session._layout && Session._layout.serialize()); }
-  /** The codes in the session's Code Editors (for a 'code' check). */
-  static writtenCodes() { return codesInLayout(Session._layout && Session._layout.serialize()); }
 
   _p(text, cls) { const p = document.createElement('p'); p.className = cls; p.textContent = text; return p; }
   _span(text, cls) { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; }

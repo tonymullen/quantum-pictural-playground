@@ -17,7 +17,7 @@
  * is set, as its output state's amplitudes on the basis states ("Write as").
  */
 import DocumentStore from '../../../core/js/editors/DocumentStore.js';
-import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import SyncController from '../../core/SyncController.js';
 import Highlight from '../../../core/js/lib/Highlight.js';
 import { tensorOrderLabels } from '../../core/FlowDirection.js';

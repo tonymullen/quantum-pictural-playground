@@ -10,7 +10,7 @@ const { client, db } = await connect(config).catch(e => {
   process.exit(1);
 });
 const server = createApp({ db, config }).listen(config.port, () => {
-  console.log(`Quantum Pictural Playground API on http://localhost:${config.port}/api  (db "${config.dbName}", origins: ${config.allowedOrigins.join(', ')}, links to ${config.frontendUrl})`);
+  console.log(`${process.env.APP_NAME || 'Quantum Pictural Playground'} API on http://localhost:${config.port}/api  (db "${config.dbName}", origins: ${config.allowedOrigins.join(', ')}, links to ${config.frontendUrl})`);
 });
 const stop = async () => { server.close(); await client.close(); process.exit(0); };
 process.on('SIGINT', stop);

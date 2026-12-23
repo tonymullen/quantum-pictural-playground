@@ -3,17 +3,14 @@
  * Has a header with editor-type selector and split/close actions.
  */
 import EditorRegistry from '../editors/EditorRegistry.js';
+import App from '../App.js';
 import { keepScroll } from '../ui/ScrollKeeper.js';
 
 let _areaIdCounter = 0;
 
-/** The editor menu's groups (an editor type not listed here goes under Other). */
-const EDITOR_GROUPS = [
-  ['Make', ['Circuit Editor', 'Diagram Editor', 'Proof Editor', 'Mix & Superpose Editor', 'Scratchpad']],
-  ['See', ['Dirac Formula Editor', 'Numbers Editor', 'Amplitude Viewer', 'Rule Reference']],
-  ['Compilation (PQS)', ['Optimizer', 'Approximation View', 'Boolean View', 'Stabilizer View', 'Pattern Editor', 'Code Editor']],
-  ['Workbook', ['Exercise Area', 'Export Options', 'Workbook Browser', 'Classes']],
-];
+/** The editor menu's groups: the app's (App.editorMenu), then the core's own panels (any other type goes under Other). */
+const CORE_GROUP = ['Workbook', ['Exercise Area', 'Export Options', 'Workbook Browser', 'Classes']];
+const editorGroups = () => [...App.editorMenu, CORE_GROUP];
 
 export default class EditorArea {
   /** A panel smaller than this folds its tools away by itself (until someone unfolds it). */
@@ -171,7 +168,7 @@ export default class EditorArea {
     // grouped, so the compilation editors (from Picturing Quantum Software) keep out of the way
     // an editor with `static get hiddenFromMenu() { return true; }` (the Admin panel) is listed only while it is shown
     const all = EditorRegistry.list().filter(n => n === this.editorType || !(EditorRegistry.get(n) || {}).hiddenFromMenu), used = new Set();
-    for (const [label, names] of EDITOR_GROUPS) {
+    for (const [label, names] of editorGroups()) {
       const here = names.filter(n => all.includes(n));
       if (!here.length) continue;
       const g = document.createElement('optgroup'); g.label = label;

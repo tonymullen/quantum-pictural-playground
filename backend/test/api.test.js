@@ -108,7 +108,7 @@ test('save, list, load, overwrite, delete', async () => {
   const list = await alice('GET', '/api/workbooks');
   assert.equal(list.body.length, 1);
   assert.equal(list.body[0].name, demo.name);
-  assert.deepEqual(list.body[0].summary, { circuits: 1, diagrams: 0, proofs: 1, sums: 0 }, 'summary recomputed by the server');
+  assert.deepEqual(list.body[0].summary, demo.summary, 'the summary is the app’s own (which documents count is its business)');
   assert.equal(list.body[0].content, undefined, 'listings carry no content');
   assert.equal(list.body[0].exerciseId, null, 'not an exercise');
   const ex = await alice('POST', '/api/workbooks', { workbook: { ...demo, name: '3.5 (my work)', exercise: { id: 'pqp03-ex05', number: '3.5' } } });
@@ -116,10 +116,20 @@ test('save, list, load, overwrite, delete', async () => {
   await alice('DELETE', `/api/workbooks/${ex.body.id}`);
   // a workbook with a mix (a sum document, from the Mix & Superpose Editor) saves too, and is counted
   const mix = { kind: 'sum', id: 'sum-0', data: { name: 'Mix', mode: 'mix', terms: [], params: {}, record: false } };
-  const withMix = await alice('POST', '/api/workbooks', { workbook: { ...demo, name: 'With a mix', documents: [...demo.documents, mix] } });
+  const withMix = await alice('POST', '/api/workbooks', { workbook: { ...demo, name: 'With a mix', documents: [...demo.documents, mix], summary: { ...demo.summary, sums: 1 } } });
   assert.equal(withMix.status, 201, 'a workbook with a mix is a workbook');
   assert.equal((await alice('GET', '/api/workbooks')).body.find(w => w.id === withMix.body.id).summary.sums, 1, 'its mix is counted');
   await alice('DELETE', `/api/workbooks/${withMix.body.id}`);
+  // a summary that is not a small object of counts: the documents are counted by kind instead
+  const odd = await alice('POST', '/api/workbooks', { workbook: { ...demo, name: 'Odd summary', summary: { circuits: 'many' } } });
+  const counts = {}; for (const d of demo.documents) counts[`${d.kind}s`] = (counts[`${d.kind}s`] || 0) + 1;
+  assert.deepEqual((await alice('GET', '/api/workbooks')).body.find(w => w.id === odd.body.id).summary, counts, 'a malformed summary: counted by kind');
+  await alice('DELETE', `/api/workbooks/${odd.body.id}`);
+  // any kind of document an app has (a well-formed name) is kept; a malformed kind is not
+  const other = await alice('POST', '/api/workbooks', { workbook: { ...demo, name: 'Another app', documents: [{ kind: 'network', id: 'n1', data: { layers: [] } }] } });
+  assert.equal(other.status, 201, 'another kind of document is accepted');
+  await alice('DELETE', `/api/workbooks/${other.body.id}`);
+  assert.equal((await alice('POST', '/api/workbooks', { workbook: { ...demo, documents: [{ kind: 'Not a kind!', id: 'x', data: {} }] } })).status, 400, 'a malformed kind is refused');
 
   const loaded = await alice('GET', `/api/workbooks/${id}`);
   assert.deepEqual(loaded.body.workbook, demo, 'the workbook comes back exactly as saved');

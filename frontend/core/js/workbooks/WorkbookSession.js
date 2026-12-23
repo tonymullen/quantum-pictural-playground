@@ -24,11 +24,10 @@
  * itself: it is a workbook like any other until it is assigned.
  */
 import DocumentStore from '../editors/DocumentStore.js';
-import CircuitDocument from '../../../js/editors/CircuitEditor/CircuitDocument.js';
 import Activity from '../lib/Activity.js';
 import { captureWorkbook, openWorkbookDocuments } from './Workbook.js';
 import { DemoStore, LocalWorkbookStore, RemoteWorkbookStore, AssignmentStore } from './WorkbookStores.js';
-import { renameInChecks } from '../../../js/core/ExerciseAuthoring.js';
+import App from '../App.js';
 
 const Session = {
   /** Where workbooks come from: Demos (read-only) and My Workbooks. */
@@ -59,7 +58,8 @@ const Session = {
     const before = this._names;
     this._names = names;
     const ex = this.current.exercise;
-    if (this._loading || !before || !ex || !ex.draft) return;
+    const renameInChecks = App.authoring && App.authoring.renameInChecks;
+    if (this._loading || !before || !ex || !ex.draft || !renameInChecks) return;
     let checks = ex.checks;
     for (const [id, name] of names) {
       const was = before.get(id);
@@ -250,17 +250,8 @@ const Session = {
     this._loading = true;
     try {
       DocumentStore.clear();
-      const spec = this._layout.constructor.defaultSpec();
-      if (empty) {
-        const circuit = DocumentStore.add(CircuitDocument.fresh('Circuit 1', 1));
-        const diagram = DocumentStore.createDiagram('Diagram 1');
-        const visit = n => {
-          if (n.type === 'split') return n.children.forEach(visit);
-          if (n.editorType === 'Circuit Editor') n.state = { ...(n.state || {}), docId: circuit.id };
-          if (n.editorType === 'Diagram Editor') n.state = { ...(n.state || {}), docId: diagram.id };
-        };
-        visit(spec);
-      }
+      // the app's documents for a new workbook, in its default panels (App.freshWorkbook)
+      const spec = App.freshWorkbook(this._layout.constructor.defaultSpec(), { empty }) || this._layout.constructor.defaultSpec();
       this._layout.loadLayout(spec);
       this.current = { name, description: '', origin: 'new', storeId: null, exercise: null, blank: true, empty };
       this._names = new Map(DocumentStore.list().map(d => [d.id, d.name]));

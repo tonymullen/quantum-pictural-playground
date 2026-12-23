@@ -19,7 +19,7 @@
  * hierarchy: does it send every Pauli to a Clifford (PQS §6.5)?
  */
 import DocumentStore from '../../../core/js/editors/DocumentStore.js';
-import { fillDocSelect } from '../../../core/js/ui/DocPicker.js';
+import { fillDocSelect } from '../../ui/DocPicker.js';
 import { subCircuit } from '../CircuitEditor/CircuitDocument.js';
 import { tableauOf, stabilisersOf, push, parsePauli, pauliText, bitText, symplecticOf, isSymplectic, levelThree, outcomesOf, sampleOutcomes, allOutcomes } from '../../core/Stabiliser.js';
 import { readCode, distance } from '../../core/StabiliserCode.js';

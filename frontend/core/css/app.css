@@ -98,3 +98,10 @@
 /* Workspaces menu (app bar): ready-made layouts */
 .app-workspace { margin-left: 10px; padding-right: 6px; max-width: 190px; }
 .app-workspace option { background: var(--bg-secondary); color: var(--text-bright); }
+
+/* A brief message over a panel (ui/Toast.js) */
+.app-toast {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  padding: 6px 14px; border-radius: 4px; font-size: 12px;
+  background: #886600; color: #fff; pointer-events: none; z-index: 20;
+}

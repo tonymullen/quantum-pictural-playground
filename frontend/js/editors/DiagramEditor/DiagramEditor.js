@@ -88,7 +88,7 @@ export default class DiagramEditor {
       || DocumentStore.list('diagram').find(d => !d.ownerProof);
     let sumToShow = null;                  // a saved panel showing a mix: the canvas waits behind it
     if (doc && doc.kind === 'sum') { sumToShow = doc; doc = DocumentStore.list('diagram').find(d => !d.ownerProof); }
-    if (!doc) doc = DocumentStore.createDiagram(`Diagram ${DocumentStore.list('diagram').filter(d => !d.ownerProof).length + 1}`);
+    if (!doc) doc = DocumentStore.create('diagram', `Diagram ${DocumentStore.list('diagram').filter(d => !d.ownerProof).length + 1}`);
     this.currentDocId = doc.id;
 
     // Canvas — pass the shared document
@@ -690,7 +690,7 @@ export default class DiagramEditor {
     let k = DocumentStore.list('diagram').length + 1;
     while (DocumentStore.list('diagram').some(d => d.name === `Diagram ${k}`)) k++;
     const name = `Diagram ${k}`;
-    const doc = DocumentStore.createDiagram(name);
+    const doc = DocumentStore.create('diagram', name);
     this._leaveSum();
     this.currentDocId = doc.id;
     this.canvas.setDocument(doc);

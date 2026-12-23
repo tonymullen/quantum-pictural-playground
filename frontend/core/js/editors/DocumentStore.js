@@ -1,12 +1,11 @@
 /**
- * DocumentStore — Singleton registry of all documents (diagrams and circuits).
+ * DocumentStore — Singleton registry of the open workbook's documents.
  *
- * Every document has { id, kind: 'diagram'|'circuit'|'proof'|'sum', name }.
- * Diagrams and circuits share the interface onChange/offChange, toIR(),
- * generateDirac(); a proof owns diagram documents (its steps). Editors list
- * the kinds they can show; the Dirac editor links to diagrams and circuits.
+ * Every document has { id, kind, name }, its kind one the app registered (DocumentKinds.js), and may have
+ * onChange/offChange (edits), dispose() (when it is removed) and goalStatus() (an exercise's goal).
  */
-import DiagramDocument from '../../../js/editors/DiagramEditor/DiagramDocument.js';
+import { kindOf } from '../workbooks/DocumentKinds.js';
+import App from '../App.js';
 
 /** @type {Map<string, object>} */
 const _docs = new Map();
@@ -35,24 +34,20 @@ const DocumentStore = {
     return doc;
   },
 
-  /** Create and register a new diagram. */
-  createDiagram(name) { return DocumentStore.add(new DiagramDocument(name)); },
+  /** Create and register a new document of a kind (its registered create(name): DocumentKinds.js). */
+  create(kind, name) {
+    const k = kindOf(kind);
+    if (!k || !k.create) throw new Error(`Documents of kind ${kind} cannot be created by name`);
+    return DocumentStore.add(k.create(name));
+  },
 
   /**
    * How a document is labeled in menus. A diagram generated from a circuit
    * says so: "Bell — PQP diagram (generated)".
    */
   displayName(doc) {
-    if (doc.kind === 'diagram' && doc.ownerProof) {
-      const p = _docs.get(doc.ownerProof);
-      const i = p ? p.steps.findIndex(s => s.diagram === doc) : -1;
-      if (p && i >= 0) return `${p.name} — step D${i + 1}`;
-    }
-    if (doc.kind === 'diagram' && doc.derivedFrom) {
-      const src = _docs.get(doc.derivedFrom);
-      return `${src ? src.name : doc.name} — PQP diagram (generated)`;
-    }
-    return doc.name;
+    const n = App.displayName ? App.displayName(doc, DocumentStore) : null;   // the app's (a generated diagram says so)
+    return n || doc.name;
   },
 
   /** Delete a document by id. */

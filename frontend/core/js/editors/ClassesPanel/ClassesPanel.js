@@ -20,6 +20,7 @@
  *
  * Signed out (or with no server) it says what is needed instead.
  */
+import App from '../../App.js';
 import Account from '../../lib/Account.js';
 import Session from '../../workbooks/WorkbookSession.js';
 import MyProgress from '../../lib/MyProgress.js';
@@ -30,10 +31,9 @@ const remembered = { open: null, student: null };
 
 const STATUS = { solved: '✓', attempted: '◐', opened: '·' };
 
-/** "pqp03-ex05" → "3.5" (other ids as they are). */
+/** An exercise id as its number, as the app reads it ("pqp03-ex05" → "3.5"; App.exerciseNumber), or as it is. */
 export function exerciseLabel(id) {
-  const m = /^pqp(\d\d)-ex(\d\d)$/.exec(id);
-  return m ? `${Number(m[1])}.${Number(m[2])}` : id;
+  return App.exerciseNumber(id) || id;
 }
 
 export default class ClassesPanel {
@@ -440,7 +440,7 @@ export default class ClassesPanel {
       `Solved ${solved} of ${catalogue.length} · ${tried} submitted, not yet solved · ${hints} hint${hints === 1 ? '' : 's'} opened`));
 
     // chapter by chapter
-    const chapterOf = id => { const m = /^pqp(\d\d)-/.exec(id); return m ? Number(m[1]) : /^a-/.test(id) ? 'A' : null; };
+    const chapterOf = id => (/^a-/.test(id) ? 'A' : App.exerciseChapter(id) ?? null);   // A: the class's own assignments
     const rank = ch => (ch === 'A' ? 98 : ch ?? 99);
     const chapters = [...new Set(entries.map(x => chapterOf(x.c.id)))].sort((a, b) => rank(a) - rank(b));
     for (const ch of chapters) {

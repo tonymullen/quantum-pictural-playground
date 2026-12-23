@@ -26,6 +26,7 @@
  * Everything is relative to this folder, so the book works wherever the
  * frontend is deployed.
  */
+import '../../js/QppSetup.js';              // the app's document kinds and settings (core/js/App.js)
 import { CHAPTERS, PARTS, partOf } from './chapters.js';
 import { BIB, formatEntry } from './bib.js';
 import Activity from '../../core/js/lib/Activity.js';

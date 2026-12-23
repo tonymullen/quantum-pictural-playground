@@ -13,7 +13,7 @@
  *   workFromHash(hash)        → { code, from } (work in progress the app keeps in the address bar)
  *   await workHash(wb, from)  → that fragment
  */
-import { FORMAT } from './Workbook.js';
+import { format } from './Workbook.js';
 
 const enc = new TextEncoder(), dec = new TextDecoder();
 const canCompress = () => typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
@@ -53,7 +53,7 @@ export async function decodeWorkbook(code) {
   }
   let wb;
   try { wb = JSON.parse(dec.decode(bytes)); } catch { throw new Error('This link is damaged (it may have been cut short)'); }
-  if (!wb || wb.format !== FORMAT || !Array.isArray(wb.documents)) throw new Error('This link does not hold a workbook');
+  if (!wb || wb.format !== format() || !Array.isArray(wb.documents)) throw new Error('This link does not hold a workbook');
   return wb;
 }
 

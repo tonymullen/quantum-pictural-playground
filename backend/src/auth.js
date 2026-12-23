@@ -28,7 +28,7 @@ import express from 'express';
 import { HttpError, wrap } from './http.js';
 import { hashPassword, verifyPassword, passwordProblem, DUMMY_HASH } from './passwords.js';
 
-export const COOKIE = 'qpp_session';
+export const COOKIE = process.env.COOKIE_NAME || 'qpp_session';   // (persisted in browsers: changing it logs everyone out)
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{1,60}$/;
 export const hash = token => crypto.createHash('sha256').update(token).digest('hex');
 const newToken = () => crypto.randomBytes(32).toString('base64url');

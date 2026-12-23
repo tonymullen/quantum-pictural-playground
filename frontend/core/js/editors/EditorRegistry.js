@@ -10,12 +10,13 @@
  */
 
 const _editors = new Map();
-/** Names editor types used to have (saved layouts still say them). */
-const RENAMED = { 'Diagram Equation Editor': 'Proof Editor', 'Sum Editor': 'Mix & Superpose Editor',
-  // American spelling since December 2026
-  ['Stabili' + 'ser View']: 'Stabilizer View', ['Optimi' + 'ser']: 'Optimizer' };
+/** Names editor types used to have (saved layouts still say them): the app adds its own (renamed()). */
+const RENAMED = {};
 
 const EditorRegistry = {
+  /** Old names for editor types: { old: current } (an app whose editors were renamed keeps its saved layouts). */
+  renamed(map) { Object.assign(RENAMED, map); },
+
   /**
    * Register an editor class.
    * @param {Function} EditorClass - class with static typeName getter
