@@ -256,6 +256,27 @@ The editor menu groups the editor types: **Make** (Circuit, Diagram, Proof, Mix 
 No build step required — pure vanilla ES modules + one CDN dependency (KaTeX).
 The frontend and backend are independent: deploy them separately.
 
+**Two parts live in their own repositories**, as git submodules. They're private for now, so cloning them
+needs access:
+
+- `frontend/core/` is the playground itself, with no quantum code in it:
+  [tonymullen/playground-core](https://github.com/tonymullen/playground-core), described in `frontend/core/README.md`.
+- `backend/` is the server: [tonymullen/playground-server](https://github.com/tonymullen/playground-server).
+
+Clone with them, and update them, like this:
+
+```
+git clone --recurse-submodules https://github.com/tonymullen/quantum-pictural-playground.git
+git submodule update --init --recursive        # in a clone made without them
+```
+
+**To change the core or the server**, work inside its directory: it's a clone of its own repository.
+
+1. Commit and push there.
+2. Commit the new pointer here (`git add frontend/core`). Each app then moves to the new version when it's ready.
+
+When deploying the frontend, include `frontend/core/`.
+
 **Frontend** (`frontend/`): static files. Copy the folder's contents to any
 web directory (e.g. a subfolder of `public_html`) and serve them with any HTTP
 server; every path in the app is relative. For local work, serve `frontend/`
