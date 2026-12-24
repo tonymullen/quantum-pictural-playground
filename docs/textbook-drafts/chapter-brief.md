@@ -4,7 +4,7 @@
 
 You are drafting one chapter of *Learning Quantum Picturalism with the Quantum Pictural Playground*: an online tutorial textbook that follows **PQP** (Coecke & Kissinger, *Picturing Quantum Processes*, authors' PDF) chapter by chapter, and teaches the Playground app (a browser app for circuits, string diagrams, proofs and numbers) along the way. Chapters 3–5 are written and reviewed in style; you write one of chapters 6–13 **to the same standard and format**.
 
-Paths below are relative to `/Users/tonymullen/Dropbox/Programming/QuantumPicturalPlayground/frontend/` unless absolute. `SCRATCH` = `/private/tmp/claude-501/-Users-tonymullen-Dropbox-Programming-QuantumPicturalPlayground/02de0bee-b44e-4270-820b-b8cbc5e1c741/scratchpad`.
+Paths below are relative to `/Users/tonymullen/Dropbox/Programming/Playgrounds/QuantumPicturalPlayground/frontend/` unless absolute. `SCRATCH` = `/private/tmp/claude-501/-Users-tonymullen-Dropbox-Programming-QuantumPicturalPlayground/02de0bee-b44e-4270-820b-b8cbc5e1c741/scratchpad`.
 
 ## Read first
 
